@@ -607,19 +607,6 @@ IMG_FOUR = concept_image(
 )
 
 # ------------------------------------------------------------------ diagram on a question
-DIAG_HOTS2_SOL = diagram(
-    title=r"Where z plus its reciprocal is real",
-    description=r"The coordinate plane with the whole x-axis except the origin and the unit circle highlighted.",
-    spec=r"White background, 16:9, coordinate plane with equal units on both axes, x from -2.5 to 2.5, y from -1.5 to 1.5, thin axes in ink #2B2B2B named 'x' and 'y'. Draw the horizontal axis a second time as a thick green #009E73 line along its whole visible length, broken at the origin by a small hollow circle (white fill, vermilion #D55E00 outline) to show that the origin is excluded. Draw the circle of radius 1 centred at the origin as a thick green curve. Tick labels '1' and '−1' on both axes. Label the circle 'x² + y² = 1' above it to the right, and the highlighted axis 'y = 0' near its right end.",
-    alt=r"The solution set is the real axis without the origin together with the circle of radius one.",
-    checks=["the circle has radius 1 and centre at the origin", "the origin is a hollow point", "the highlighted axis extends on both sides beyond the circle"],
-    must_not_show=["a filled dot at the origin"],
-    labels=["x", "y", "1", "−1", "x² + y² = 1", "y = 0"],
-    reason="The answer is a locus; a picture helps, although the algebraic statement is already complete.",
-    reason_codes=["SPATIAL_GEOMETRY"],
-    diagram_type="coordinate_plane",
-)
-
 MEDIA = dict(
     cards={
         r"Adding Complex Numbers": dict(image=IMG_ADD),
@@ -635,7 +622,6 @@ MEDIA = dict(
         "ex4.1.q5": dict(video=V251),
         "ex4.1.q6": dict(video=V252),
         "ex4.1.q7": dict(video=V253),
-        "m2.hots2": dict(s_diagram=DIAG_HOTS2_SOL),
     },
     replace_videos={"C4-V201": V201, "C4-V202": V202, "C4-V203": V203},
     diagrams={
@@ -643,15 +629,5 @@ MEDIA = dict(
         "ex4.1.q5": ("none", "none", "LATEX_ARITHMETIC: a difference"),
         "ex4.1.q6": ("none", "none", "LATEX_ARITHMETIC: a difference with fractions"),
         "ex4.1.q7": ("none", "none", "LATEX_ARITHMETIC: a sum and a difference"),
-        "m2.mcq1": ("none", "none", "LATEX_ARITHMETIC: a sum"),
-        "m2.mcq2": ("none", "none", "LATEX_ARITHMETIC: a product"),
-        "m2.mcq3": ("none", "none", "LATEX_ARITHMETIC: an inverse"),
-        "m2.ar": ("none", "none", "TEXT_SUFFICIENT: assertion about the inverse"),
-        "m2.case": ("none", "none", "LATEX_ARITHMETIC: iterating a rule; points in a plane are not yet introduced"),
-        "m2.hots": ("none", "none", "TEXT_SUFFICIENT: an algebraic proof"),
-        "m2.hots2": ("none", "optional", "SPATIAL_GEOMETRY: the answer is a line and a circle; the algebraic statement is complete without it"),
-        "m2.exit1": ("none", "none", "LATEX_ARITHMETIC: a combined sum"),
-        "m2.exit2": ("none", "none", "LATEX_ARITHMETIC: a product"),
-        "m2.exit3": ("none", "none", "LATEX_ARITHMETIC: a quotient"),
     },
 )

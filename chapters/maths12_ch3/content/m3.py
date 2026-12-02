@@ -354,102 +354,7 @@ QUESTIONS = [
       answer=r"$x = 2$, $y = 4$, $z = 1$, $w = 3$",
       verify=["eq(3*M([[2, 4], [1, 3]]), M([[2, 6], [-1, 6]]) + M([[4, 6], [4, 3]]))"]),
 
-    # challenge
-    q(qid="m3.mcq1", kind="mcq", level="easy",
-      question=r"$A$ has order $2 \times 3$ and $B$ has order $3 \times 2$. Which statement is true?" "\n"
-               r"(A) $A + B$ has order $2 \times 2$." "\n"
-               r"(B) $A + B$ has order $3 \times 3$." "\n"
-               r"(C) $A + B$ is not defined." "\n"
-               r"(D) $A + B$ has order $2 \times 3$.",
-      steps=["A sum is defined only for matrices of the same order.",
-             r"$2 \times 3$ and $3 \times 2$ are different orders."],
-      answer=r"(C) $A + B$ is not defined.",
-      verify=["M.zeros(2, 3).shape != M.zeros(3, 2).shape"]),
-    q(qid="m3.mcq2", kind="mcq", level="medium",
-      question=r"If $A = \begin{bmatrix}2 & -1\\0 & 3\end{bmatrix}$ and $I$ is the identity matrix of order $2$, then $3A - 2I$ equals" "\n"
-               r"(A) $\begin{bmatrix}4 & -3\\0 & 7\end{bmatrix}$" "\n"
-               r"(B) $\begin{bmatrix}4 & -5\\-2 & 7\end{bmatrix}$" "\n"
-               r"(C) $\begin{bmatrix}4 & -3\\0 & 9\end{bmatrix}$" "\n"
-               r"(D) $\begin{bmatrix}0 & -3\\0 & 3\end{bmatrix}$",
-      steps=[r"$3A = \begin{bmatrix}6 & -3\\0 & 9\end{bmatrix}$ and $2I = \begin{bmatrix}2 & 0\\0 & 2\end{bmatrix}$.",
-             r"Subtract: only the diagonal entries change."],
-      answer=r"(A) $\begin{bmatrix}4 & -3\\0 & 7\end{bmatrix}$",
-      verify=["eq(3*M([[2, -1], [0, 3]]) - 2*eye(2), M([[4, -3], [0, 7]]))"]),
-    q(qid="m3.mcq3", kind="mcq", level="medium",
-      question=r"If $k\begin{bmatrix}1 & 2\\3 & 4\end{bmatrix} = \begin{bmatrix}-3 & x\\y & -12\end{bmatrix}$, then $x + y$ equals" "\n"
-               r"(A) $-9$" "\n" r"(B) $-15$" "\n" r"(C) $15$" "\n" r"(D) $-5$",
-      steps=[r"Position $(1, 1)$ gives $k = -3$, and position $(2, 2)$ agrees: $4k = -12$.",
-             r"$x = 2k = -6$ and $y = 3k = -9$."],
-      answer=r"(B) $-15$",
-      verify=["eq((-3)*M([[1, 2], [3, 4]]), M([[-3, -6], [-9, -12]])) and -6 + (-9) == -15"]),
-    q(qid="m3.ar", kind="ar", level="medium", competency=True,
-      question=r"Assertion (A): For matrices $A$ and $B$ of the same order, $A - B = B - A$ holds only when $A = B$." "\n"
-               "Reason (R): Subtraction of matrices is commutative.\n"
-               "Choose the correct option.\n"
-               "(A) Both A and R are true and R is the correct explanation of A.\n"
-               "(B) Both A and R are true but R is not the correct explanation of A.\n"
-               "(C) A is true but R is false.\n"
-               "(D) A is false but R is true.",
-      steps=[r"If $A - B = B - A$, add $A + B$ to both sides to get $2A = 2B$, so $A = B$. Also $A = B$ makes both sides $O$. So A is true.",
-             r"R is false: for $A = [1]$ and $B = [0]$, $A - B = [1]$ but $B - A = [-1]$."],
-      answer="(C) A is true but R is false.",
-      verify=["M([[1]]) - M([[0]]) != M([[0]]) - M([[1]])", "solve(a - b - (b - a), a) == [b]"]),
-    q(qid="m3.case", kind="case", level="medium", competency=True,
-      question=r"Two milk collection centres, $P$ and $Q$, record the litres collected on one day. In each matrix the rows are cow milk and buffalo milk, and the columns are morning and evening." "\n"
-               r"$P = \begin{bmatrix}120 & 90\\80 & 70\end{bmatrix}$, $Q = \begin{bmatrix}100 & 110\\60 & 50\end{bmatrix}$" "\n"
-               "(i) Write the matrix of the total collection of the two centres.\n"
-               r"(ii) Find $P - Q$ and explain the entry in row $1$, column $2$." "\n"
-               r"(iii) On the next day every quantity at centre $P$ is $10\%$ more. Write the new matrix as a scalar multiple of $P$ and compute it." "\n"
-               "(iv) A bonus of ₹$2$ per litre is paid on the total collection of part (i). Find the bonus matrix.\n"
-               r"(v) The combined target is $T = \begin{bmatrix}250 & 200\\150 & 150\end{bmatrix}$. Find $X$ such that $P + Q + X = T$.",
-      steps=[r"(i) $P + Q = \begin{bmatrix}220 & 200\\140 & 120\end{bmatrix}$",
-             r"(ii) $P - Q = \begin{bmatrix}20 & -20\\20 & 20\end{bmatrix}$. The entry $-20$ means that in the evening centre $P$ collected $20$ litres less cow milk than centre $Q$.",
-             r"(iii) $1.1P = \begin{bmatrix}132 & 99\\88 & 77\end{bmatrix}$",
-             r"(iv) $2(P + Q) = \begin{bmatrix}440 & 400\\280 & 240\end{bmatrix}$, in rupees.",
-             r"(v) $X = T - (P + Q) = \begin{bmatrix}30 & 0\\10 & 30\end{bmatrix}$, in litres still needed."],
-      answer=r"(i) $\begin{bmatrix}220 & 200\\140 & 120\end{bmatrix}$ (ii) $\begin{bmatrix}20 & -20\\20 & 20\end{bmatrix}$; in the evening centre $P$ had $20$ litres less cow milk than centre $Q$. (iii) $1.1P = \begin{bmatrix}132 & 99\\88 & 77\end{bmatrix}$ (iv) $\begin{bmatrix}440 & 400\\280 & 240\end{bmatrix}$ rupees (v) $\begin{bmatrix}30 & 0\\10 & 30\end{bmatrix}$",
-      verify=["eq(M([[120, 90], [80, 70]]) + M([[100, 110], [60, 50]]), M([[220, 200], [140, 120]]))",
-              "eq(M([[120, 90], [80, 70]]) - M([[100, 110], [60, 50]]), M([[20, -20], [20, 20]]))",
-              "eq(R(11, 10)*M([[120, 90], [80, 70]]), M([[132, 99], [88, 77]]))",
-              "eq(2*M([[220, 200], [140, 120]]), M([[440, 400], [280, 240]]))",
-              "eq(M([[250, 200], [150, 150]]) - M([[220, 200], [140, 120]]), M([[30, 0], [10, 30]]))"]),
-    q(qid="m3.hots", kind="hots", level="hard",
-      question=r"$A$, $B$ and $C$ are matrices of the same order with $A + C = B + C$. Using only the laws of matrix addition, prove that $A = B$, naming the law used at each step.",
-      steps=[r"Add $-C$ to both sides (it exists by the additive inverse law): $(A + C) + (-C) = (B + C) + (-C)$.",
-             r"By the associative law: $A + (C + (-C)) = B + (C + (-C))$.",
-             r"By the additive inverse law: $A + O = B + O$.",
-             r"By the additive identity law: $A = B$."],
-      answer=r"$A = B$: matrix addition obeys a cancellation law.",
-      verify=["eq((M([[1, 2], [3, 4]]) + M([[5, -1], [0, 2]])) - M([[5, -1], [0, 2]]), M([[1, 2], [3, 4]]))"]),
-    q(qid="m3.hots2", kind="hots", level="hard",
-      question=r"Find all real values of $x$ for which $x^2\begin{bmatrix}1\\1\end{bmatrix} + x\begin{bmatrix}-5\\-2\end{bmatrix} = \begin{bmatrix}-6\\3\end{bmatrix}$.",
-      steps=[r"The left side is $\begin{bmatrix}x^2 - 5x\\x^2 - 2x\end{bmatrix}$.",
-             r"Position $1$: $x^2 - 5x + 6 = 0$ gives $x = 2$ or $x = 3$.",
-             r"Position $2$: $x^2 - 2x - 3 = 0$ gives $x = 3$ or $x = -1$.",
-             r"Both positions must hold for the same $x$, so only $x = 3$ works."],
-      answer=r"$x = 3$",
-      verify=["solve(x**2 - 5*x + 6, x) == [2, 3] and solve(x**2 - 2*x - 3, x) == [-1, 3]",
-              "eq(9*M([1, 1]) + 3*M([-5, -2]), M([-6, 3]))"]),
 
-    # exit check
-    q(qid="m3.exit1", kind="exit", level="easy",
-      question=r"If $A = \begin{bmatrix}2 & -1\\3 & 0\end{bmatrix}$ and $B = \begin{bmatrix}1 & 4\\-2 & 5\end{bmatrix}$, find $3A - 2B$.",
-      steps=[r"$3A = \begin{bmatrix}6 & -3\\9 & 0\end{bmatrix}$ and $2B = \begin{bmatrix}2 & 8\\-4 & 10\end{bmatrix}$.",
-             "Subtract position by position."],
-      answer=r"$\begin{bmatrix}4 & -11\\13 & -10\end{bmatrix}$",
-      verify=["eq(3*M([[2, -1], [3, 0]]) - 2*M([[1, 4], [-2, 5]]), M([[4, -11], [13, -10]]))"]),
-    q(qid="m3.exit2", kind="exit", level="easy",
-      question=r"$A$ is a $2 \times 3$ matrix and $B$ is a $3 \times 2$ matrix. Is $A + B$ defined? Is $2A + 3A$ defined? Give reasons.",
-      steps=[r"$A$ and $B$ have different orders, so $A + B$ is not defined.",
-             r"$2A$ and $3A$ both have order $2 \times 3$, so their sum is defined, and $2A + 3A = (2 + 3)A = 5A$."],
-      answer=r"$A + B$ is not defined. $2A + 3A$ is defined and equals $5A$.",
-      verify=["eq(2*M([[1, 2, 3], [4, 5, 6]]) + 3*M([[1, 2, 3], [4, 5, 6]]), 5*M([[1, 2, 3], [4, 5, 6]]))"]),
-    q(qid="m3.exit3", kind="exit", level="medium",
-      question=r"Find $X$ if $2X + \begin{bmatrix}1 & -3\\5 & 0\end{bmatrix} = \begin{bmatrix}7 & 1\\-1 & 4\end{bmatrix}$.",
-      steps=[r"$2X = \begin{bmatrix}7 & 1\\-1 & 4\end{bmatrix} - \begin{bmatrix}1 & -3\\5 & 0\end{bmatrix} = \begin{bmatrix}6 & 4\\-6 & 4\end{bmatrix}$",
-             r"Multiply by $\frac{1}{2}$."],
-      answer=r"$X = \begin{bmatrix}3 & 2\\-3 & 2\end{bmatrix}$",
-      verify=["eq(2*M([[3, 2], [-3, 2]]) + M([[1, -3], [5, 0]]), M([[7, 1], [-1, 4]]))"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -667,9 +572,6 @@ TOPICS = [
     qtopic(group="Exercise 3.2",
            qids=["ex3.2.q7", "ex3.2.q8", "ex3.2.q9", "ex3.2.q10", "ex3.2.q11", "ex3.2.q12"],
            summary="Matrix equations in one or two unknown matrices and equations for unknown entries."),
-    qtopic(group="Challenge on Addition and Scalars",
-           qids=["m3.mcq1", "m3.mcq2", "m3.mcq3", "m3.ar", "m3.case", "m3.hots", "m3.hots2"],
-           summary="Multiple choice, reasoning, case study and deeper questions on sums and scalar multiples."),
     topic(
         name="Look Back: Addition and Scalars", sections=["3.4.1", "3.4.2", "3.4.3", "3.4.4"],
         objective="Summarise the operations and their laws and correct common mistakes.",
@@ -696,8 +598,6 @@ TOPICS = [
             ),
         ],
     ),
-    qtopic(group="Exit Check on Addition and Scalars", qids=["m3.exit1", "m3.exit2", "m3.exit3"],
-           summary="Three short questions to confirm combinations, existence of sums and solving."),
 ]
 
 MODULE = module(
@@ -735,15 +635,10 @@ MODULE = module(
         "Derive and Prove": ("Four addition laws and two scalar laws proved through a general entry.", "Cards on laws; video C3-V302"),
         "Apply": ("Combinations, a sales problem and matrix equations.", "Examples 6 to 11; tool C3-T301; partly worked examples"),
         "Practise": ("Computation, verification and solving for unknowns.", "Exercise 3.2 questions 2 and 4 to 12; videos C3-V303 and C3-V304"),
-        "Challenge": ("MCQs, assertion and reason, milk collection case study, a cancellation law and a two condition equation.", "Challenge on Addition and Scalars"),
-        "Reflect": ("Formula summary, two mistakes with counter examples, exit check.", "Look Back and Exit Check"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": ("Formula summary, two mistakes with counter examples.", "Look Back card"),
     },
     misconceptions=["MC3"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m3.exit1", "A scalar is not applied to every entry, or signs are lost while subtracting."),
-        ("m3.exit2", "The condition of equal order for a sum is not understood, or the scalar law is not used."),
-        ("m3.exit3", "The steps for isolating an unknown matrix are not applied in the right order."),
-    ],
 )

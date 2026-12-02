@@ -230,94 +230,7 @@ $\frac{(3 + i\sqrt{5})(3 - i\sqrt{5})}{(\sqrt{3} + \sqrt{2}\,i) - (\sqrt{3} - i\
       answer=r"$0 - \frac{7\sqrt{2}}{2}i$",
       verify=[r"eq((3 + i_*sqrt(5))*(3 - i_*sqrt(5))/((sqrt(3) + sqrt(2)*i_) - (sqrt(3) - i_*sqrt(2))), -7*sqrt(2)*i_/2)"]),
 
-    q(qid="m4.mcq1", kind="mcq", level="easy",
-      question=r"""If $z = -2 - 5i$, then $\overline{z}$ is
-(A) $2 + 5i$
-(B) $2 - 5i$
-(C) $-2 - 5i$
-(D) $-2 + 5i$""",
-      steps=[r"Keep the real part $-2$ and change the sign of the imaginary part."],
-      answer=r"(D) $-2 + 5i$",
-      verify=[r"eq(conjugate(-2 - 5*i_), -2 + 5*i_)"]),
-    q(qid="m4.mcq2", kind="mcq", level="medium",
-      question=r"""$|(3 + 4i)(5 - 12i)|$ equals
-(A) $18$
-(B) $65$
-(C) $63$
-(D) $17$""",
-      steps=[r"$|(3 + 4i)(5 - 12i)| = |3 + 4i|\,|5 - 12i| = 5 \times 13 = 65$."],
-      answer=r"(B) $65$",
-      verify=[r"eq(abs(expand((3 + 4*i_)*(5 - 12*i_))), 65)"]),
-    q(qid="m4.mcq3", kind="mcq", level="easy",
-      question=r"""For a non-zero complex number $z$, the multiplicative inverse $z^{-1}$ equals
-(A) $\frac{z}{|z|}$
-(B) $\frac{\overline{z}}{|z|}$
-(C) $\frac{\overline{z}}{|z|^2}$
-(D) $\frac{z}{|z|^2}$""",
-      steps=[r"Since $z\,\overline{z} = |z|^2$, we get $z \cdot \frac{\overline{z}}{|z|^2} = 1$."],
-      answer=r"(C) $\frac{\overline{z}}{|z|^2}$",
-      verify=[r"eq(1/(2 + 3*i_), conjugate(2 + 3*i_)/13)"]),
-    q(qid="m4.ar", kind="ar", level="medium", competency=True,
-      question=r"""Assertion (A): If $|z| = 1$, then $\frac{1}{z} = z$.
-Reason (R): $z\,\overline{z} = |z|^2$ for every complex number $z$.
-Choose the correct option.
-(A) Both A and R are true and R is the correct explanation of A.
-(B) Both A and R are true but R is not the correct explanation of A.
-(C) A is true but R is false.
-(D) A is false but R is true.""",
-      steps=[r"R is true: $(a + ib)(a - ib) = a^2 + b^2$.",
-             r"If $|z| = 1$ then by R, $z\,\overline{z} = 1$, so $\frac{1}{z} = \overline{z}$, not $z$.",
-             r"One case is enough to show that A is false: $|i| = 1$, but $\frac{1}{i} = -i$, which is not $i$. So A is false and R is true."],
-      answer=r"(D)",
-      verify=[r"eq(1/i_, -i_)", r"not eq(1/i_, i_)", r"eq(1/(R(3,5) + R(4,5)*i_), R(3,5) - R(4,5)*i_)"]),
-    q(qid="m4.case", kind="case", level="medium", competency=True,
-      question=r"""In signal processing, the effect of an audio filter on a tone of one particular pitch is described by a complex number $H$. The modulus $|H|$ is the factor by which the filter changes the strength of the tone. For one tone, $H = \frac{3 + 4i}{1 + 2i}$.
-(i) Find $|3 + 4i|$ and $|1 + 2i|$.
-(ii) Without dividing, find the strength factor $|H|$.
-(iii) Express $H$ in the form $a + ib$.
-(iv) Check that your answer to (iii) has the modulus found in (ii).
-(v) Two such filters are joined one after the other, so that the combined number is $H^2$. Find the combined strength factor.""",
-      steps=[r"(i) $|3 + 4i| = \sqrt{9 + 16} = 5$ and $|1 + 2i| = \sqrt{5}$.",
-             r"(ii) $|H| = \frac{|3 + 4i|}{|1 + 2i|} = \frac{5}{\sqrt{5}} = \sqrt{5}$.",
-             r"(iii) $H = \frac{(3 + 4i)(1 - 2i)}{5} = \frac{11 - 2i}{5} = \frac{11}{5} - \frac{2}{5}i$.",
-             r"(iv) $|H| = \frac{\sqrt{121 + 4}}{5} = \frac{\sqrt{125}}{5} = \sqrt{5}$.",
-             r"(v) $|H^2| = |H|^2 = 5$."],
-      answer=r"(i) $5$ and $\sqrt{5}$ (ii) $\sqrt{5}$ (iii) $\frac{11}{5} - \frac{2}{5}i$ (iv) it agrees (v) $5$",
-      verify=[r"eq((3 + 4*i_)/(1 + 2*i_), R(11,5) - R(2,5)*i_)", r"eq(abs(R(11,5) - R(2,5)*i_), sqrt(5))",
-              r"eq(abs(expand((R(11,5) - R(2,5)*i_)**2)), 5)"]),
-    q(qid="m4.hots", kind="hots", level="hard",
-      question=r"""Extension: Let $z$ be a complex number with $|z| = 1$ and $z \neq -1$. Prove that the real part of $\frac{z - 1}{z + 1}$ is $0$.""",
-      steps=[r"Let $z = x + iy$. Multiply above and below by $\overline{z + 1} = \overline{z} + 1$: $\frac{z - 1}{z + 1} = \frac{(z - 1)(\overline{z} + 1)}{|z + 1|^2}$.",
-             r"The numerator is $z\,\overline{z} + z - \overline{z} - 1 = |z|^2 - 1 + (z - \overline{z})$.",
-             r"Here $|z|^2 = 1$ and $z - \overline{z} = 2iy$.",
-             r"So $\frac{z - 1}{z + 1} = \frac{2iy}{|z + 1|^2}$. Since $|z + 1|^2$ is a positive real number, the real part is $0$."],
-      answer=r"The quotient equals $0 + i\,\frac{2y}{|z + 1|^2}$, so its real part is $0$.",
-      verify=[r"eq((R(3,5) + R(4,5)*i_ - 1)/(R(3,5) + R(4,5)*i_ + 1), i_/2)"]),
-    q(qid="m4.hots2", kind="hots", level="hard",
-      question=r"""Extension: Find the complex number $z$ for which $|z| + z = 2 + 8i$.""",
-      steps=[r"Let $z = x + iy$. Then $\sqrt{x^2 + y^2} + x + iy = 2 + 8i$.",
-             r"Equate parts: $y = 8$ and $\sqrt{x^2 + 64} = 2 - x$.",
-             r"Square: $x^2 + 64 = 4 - 4x + x^2$, so $x = -15$.",
-             r"Check: $2 - x = 17 \geq 0$ and $\sqrt{225 + 64} = 17$."],
-      answer=r"$z = -15 + 8i$",
-      verify=[r"eq(abs(-15 + 8*i_) + (-15 + 8*i_), 2 + 8*i_)"]),
 
-    q(qid="m4.exit1", kind="exit", level="easy",
-      question=r"""For $z = -6 + 8i$, write $\overline{z}$ and $|z|$.""",
-      steps=[r"$\overline{z} = -6 - 8i$.", r"$|z| = \sqrt{36 + 64} = 10$."],
-      answer=r"$\overline{z} = -6 - 8i$, $|z| = 10$.",
-      verify=[r"eq(conjugate(-6 + 8*i_), -6 - 8*i_)", r"eq(abs(-6 + 8*i_), 10)"]),
-    q(qid="m4.exit2", kind="exit", level="medium",
-      question=r"""Find the multiplicative inverse of $1 - 4i$.""",
-      steps=[r"$\overline{z} = 1 + 4i$ and $|z|^2 = 17$."],
-      answer=r"$\frac{1}{17} + \frac{4}{17}i$",
-      verify=[r"eq((1 - 4*i_)*(R(1,17) + R(4,17)*i_), 1)"]),
-    q(qid="m4.exit3", kind="exit", level="medium",
-      question=r"""Without multiplying out, find $|(1 + i)(2 - i)(1 + 3i)|$.""",
-      steps=[r"The modulus of a product is the product of the moduli.",
-             r"$\sqrt{2} \times \sqrt{5} \times \sqrt{10} = \sqrt{100} = 10$."],
-      answer=r"$10$",
-      verify=[r"eq(abs(expand((1 + i_)*(2 - i_)*(1 + 3*i_))), 10)"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -496,9 +409,6 @@ Check: $\sqrt{5}$, $\sqrt{10}$, product $\sqrt{50} = 5\sqrt{2}$."""),
             ),
         ],
     ),
-    qtopic(group="Challenge on Modulus and Conjugate",
-           qids=["m4.mcq1", "m4.mcq2", "m4.mcq3", "m4.ar", "m4.case", "m4.hots", "m4.hots2"],
-           summary=r"Objective, reasoning, case based and higher order questions on modulus and conjugate."),
     topic(
         name=r"Look Back: Modulus and Conjugate",
         sections=["4.4"],
@@ -525,8 +435,6 @@ I know which claims about modulus are false."""),
             ),
         ],
     ),
-    qtopic(group="Exit Check on Modulus and Conjugate", qids=["m4.exit1", "m4.exit2", "m4.exit3"],
-           summary=r"Three quick questions: conjugate and modulus, an inverse and a modulus of a product."),
 ]
 
 MODULE = module(
@@ -562,15 +470,10 @@ MODULE = module(
         "Derive and Prove": (r"The inverse formula and all five results.", "Teaching cards, C4-V402, C4-V425"),
         "Apply": (r"Solved examples on an inverse and a quotient.", "Examples 5 and 6, C4-V403"),
         "Practise": (r"Exercise 4.1 questions 11 to 14.", "ex4.1.q11 to ex4.1.q14"),
-        "Challenge": (r"Audio filter case study, assertion and reason and two extension problems.", "m4.case, m4.ar, m4.hots, m4.hots2"),
-        "Reflect": (r"Two misconceptions and exit check.", "Look Back card, m4.exit1 to m4.exit3"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": (r"Two misconceptions.", "Look Back card"),
     },
     misconceptions=["MC4", "MC5"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m4.exit1", r"Writing $6 - 8i$ or $6 + 8i$ shows that the sign of the real part was changed, as well as or instead of the sign of the imaginary part."),
-        ("m4.exit2", r"A denominator of $-15$ shows that $|z|^2$ was computed as $1 - 16$."),
-        ("m4.exit3", r"Adding the three moduli instead of multiplying them shows the product rule is not yet secure."),
-    ],
 )

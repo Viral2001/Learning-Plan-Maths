@@ -36,6 +36,7 @@ from gates import media_content  # noqa: E402
 ASSET = ("https://media.singularity-learn.com/learning_plan_assets/V2/cbse/cbse/english/"
          "class_%s/mathematics/ch_%s")
 BANNED = re.compile(r"\bNCERT\b|\bCBSE\b|\btextbook\b|\bpage\s+\d+\b", re.IGNORECASE)
+BOOK_QID = re.compile(r"^(eg\d+|ex\d+\.\d+\.q\d+|misc\.q\d+)$")
 ASSIGN_WORD = {"a": "video", "b": "guided", "c": "independent"}
 # the house text of chapter_template/media_specs.py.template
 HOUSE_REJECTIONS = [
@@ -632,9 +633,10 @@ class Builder:
                     name = entry["name"]
                     # the prerequisite card sits right before the starting check, so the recall questions (with
                     # their answers) go to the first card after it instead of giving that check away
-                    has_diagnostic = any(x["kind"] == "diag" for x in mod["questions"])
-                    takes_recall = entry["kind"] == "teaching" and not (has_diagnostic
-                                                                       and entry["concepts"][0]["role"] == "recall")
+                    # module 1 opens with a prerequisites card ("What You Already Know"); the recall questions, with
+                    # their answers, go to the first card after it, as they always have
+                    takes_recall = entry["kind"] == "teaching" and not (
+                        mod["mid"] == "M1" and entry["concepts"][0]["role"] == "recall")
                     recall = mod["recall"] if (takes_recall and first_teaching) else None
                     if takes_recall:
                         first_teaching = False
@@ -884,24 +886,10 @@ def structure_problems(ch, modules, partial):
                     placed[qid] = placed.get(qid, 0) + 1
         if mod["topics"][0]["type"] == "qtopic":
             problems.append("%s: a module cannot start with a Questions topic" % mod["mid"])
-        kinds = {}
         for item in mod["questions"]:
-            kinds.setdefault(item["kind"], []).append(item)
-        if not mod["revision"]:
-            for kind, least in (("case", 1), ("ar", 1), ("mcq", 3), ("hots", 1), ("exit", 2)):
-                if len(kinds.get(kind, [])) < least:
-                    problems.append("%s: needs at least %d '%s' item(s)" % (mod["mid"], least, kind))
-            if len(kinds.get("exit", [])) > 3:
-                problems.append("%s: exit check is 2 to 3 questions" % mod["mid"])
-            reveals = {a for a, _ in mod["exit_reveals"]}
-            for item in kinds.get("exit", []):
-                if item["qid"] not in reveals:
-                    problems.append("%s: exit_reveals is missing %s" % (mod["mid"], item["qid"]))
-        for item in kinds.get("case", []):
-            parts = len(re.findall(r"^\s*\((?:i|ii|iii|iv|v)\)", item["question"], re.M))
-            if not 4 <= parts <= 5:
-                problems.append("%s: case study needs 4 or 5 sub-parts on their own lines as (i) to (v), has %d"
-                                % (item["qid"], parts))
+            if not BOOK_QID.match(item["qid"]):
+                problems.append("%s: %s is not a textbook question; the plan holds textbook questions only"
+                                % (mod["mid"], item["qid"]))
         for item in mod["questions"]:
             if item["kind"] in ("example", "exercise", "misc") and not item["verify"] \
                     and not re.search(r"prove|show|verify|why|explain", item["question"], re.I):
@@ -961,22 +949,10 @@ def structure_problems(ch, modules, partial):
             problems.append("misconception %s names unknown module %s" % (mc[0], mc[3]))
         elif mc[0] not in next(m for m in modules if m["mid"] == mc[3])["misconceptions"]:
             problems.append("module %s does not list misconception %s" % (mc[3], mc[0]))
-    diag = [q for q, (_, i) in questions.items() if i["kind"] == "diag"]
-    if len(diag) != 5:
-        problems.append("the diagnostic check needs exactly 5 questions, has %d" % len(diag))
-    tests = [i for _, i in questions.values() if i["kind"] == "test"]
-    if not tests:
-        problems.append("no chapter test items")
-    else:
-        got = sum(sum(m for _, m in i["marking"]) for i in tests)
-        planned = sum(int(t[1]) * int(t[2]) for t in ch["test_blueprint"])
-        if got != planned:
-            problems.append("chapter test marking totals %d but the blueprint totals %d" % (got, planned))
-        count = sum(int(t[1]) for t in ch["test_blueprint"])
-        if count != len(tests):
-            problems.append("blueprint has %d questions, the test has %d" % (count, len(tests)))
     for when, qids in ch["spaced_review"]:
         for qid in qids:
+            if not BOOK_QID.match(qid):
+                problems.append("spaced review %s names %s, which is not a textbook question" % (when, qid))
             if qid not in questions:
                 problems.append("spaced review %s names unknown question %s" % (when, qid))
     return problems
@@ -1193,12 +1169,11 @@ def design_document(ch, modules, builder, verify_count, verify_items, warnings):
     if ch["book_errata"]:
         out += ["", "**Printing slips found in the book** (the plan uses the corrected value):", "",
                 table(["Page", "Book prints", "Correct"], ch["book_errata"])]
-    diag = [(m, x) for m in modules for x in m["questions"] if x["kind"] == "diag"]
-    out += ["", "## 3. Prerequisites and diagnostic check", "",
+    out += ["", "## 3. Prerequisites", "",
             table(["Prerequisite", "Learnt in", "Needed for"], ch["prerequisites"]), "",
-            "### Diagnostic check (5 questions)", ""]
-    out += [md_question(x, qi.get(x["qid"])) for _, x in diag]
-    out += ["## 4. Module list and learning sequence", ""]
+            "The plan holds the textbook's own questions only (solved examples, exercises and the miscellaneous "
+            "exercise); it has no diagnostic, challenge, exit or chapter-test questions of its own.", "",
+            "## 4. Module list and learning sequence", ""]
     rows = []
     for m in modules:
         covered = [short_ref(x["qid"]) for x in m["questions"] if x["kind"] in ("example", "exercise", "misc")]
@@ -1258,10 +1233,8 @@ def design_document(ch, modules, builder, verify_count, verify_items, warnings):
                 for t in tools] or ["None in this module.", ""]
         out += ["### Practice and assessment", ""]
         groups = (("Solved examples", ("example",)), ("Guided practice (b)", ("b",)),
-                  ("Independent practice (c)", ("c",)), ("Exercise questions solved in a video (a)", ("a",)),
-                  ("Case-based, assertion-reason, MCQ and HOTS", ("case", "ar", "mcq", "hots")),
-                  ("Exit check", ("exit",)), ("Chapter test", ("test",)))
-        reveals = dict(m["exit_reveals"])
+                  ("Independent practice (c)", ("c",)), ("Exercise questions solved in a video (a)", ("a",)))
+        reveals = {}
         for title, keys in groups:
             items = [x for x in m["questions"] if (x["assign"] in keys if keys[0] in ("a", "b", "c") else x["kind"] in keys)]
             if not items:
@@ -1278,11 +1251,7 @@ def design_document(ch, modules, builder, verify_count, verify_items, warnings):
     out += ["## 6. Chapter assessment, revision and spaced review", "", "### Mixed revision set", "",
             table(["Miscellaneous Exercise question", "Assignment", "Level", "Module"],
                   [[short_ref(x["qid"]), ASSIGN_LONG[x["assign"]], x["level"], qi[x["qid"]]["module"]] for x in revision]),
-            "", "### Chapter test blueprint", "",
-            table(["Question type", "Number", "Marks each", "Modules covered"], ch["test_blueprint"]), "",
-            "Total: %d marks. The questions, answer key and step-wise marking scheme are in the final module above."
-            % sum(int(t[1]) * int(t[2]) for t in ch["test_blueprint"]), "",
-            "### Spaced-review plan", "",
+            "", "### Spaced-review plan", "",
             table(["When", "Items that reappear in Recall"],
                   [[w, [short_ref(x) for x in ids]] for w, ids in ch["spaced_review"]]), "",
             "### Summary sheet", "", bullets(ch["summary_sheet"]), "", "### Concept map", "",

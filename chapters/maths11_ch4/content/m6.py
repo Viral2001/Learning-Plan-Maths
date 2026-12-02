@@ -232,156 +232,6 @@ $(a^2 + b^2)(c^2 + d^2)(e^2 + f^2)(g^2 + h^2) = A^2 + B^2$.""",
       answer=r"$m = 4$",
       verify=[r"eq(expand_complex((1 + i_)/(1 - i_)), i_)", r"[k_ for k_ in range(1, 9) if i_**k_ == 1][0] == 4"]),
 
-    # -------------------------------------------------------- chapter test (30 marks)
-    q(qid="test.q1", kind="test", level="easy",
-      question=r"""If $(2x - 3) + i(y + 1) = 7 - 4i$, where $x, y$ are real, then $(x, y)$ is
-(A) $(5, -5)$
-(B) $(2, -5)$
-(C) $(5, 3)$
-(D) $(5, -3)$""",
-      steps=[r"$2x - 3 = 7$ gives $x = 5$.", r"$y + 1 = -4$ gives $y = -5$."],
-      answer=r"(A) $(5, -5)$",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq((2*5 - 3) + i_*(-5 + 1), 7 - 4*i_)"]),
-    q(qid="test.q2", kind="test", level="easy",
-      question=r"""$(1 + 2i)(3 - i)$ equals
-(A) $3 - 2i$
-(B) $5 + 5i$
-(C) $1 + 5i$
-(D) $5 - 7i$""",
-      steps=[r"$(1 + 2i)(3 - i) = 3 - i + 6i - 2i^2 = 5 + 5i$."],
-      answer=r"(B) $5 + 5i$",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq((1 + 2*i_)*(3 - i_), 5 + 5*i_)"]),
-    q(qid="test.q3", kind="test", level="easy",
-      question=r"""$i^{103}$ equals
-(A) $1$
-(B) $i$
-(C) $-1$
-(D) $-i$""",
-      steps=[r"$103 = 4 \times 25 + 3$, so $i^{103} = i^3 = -i$."],
-      answer=r"(D) $-i$",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq(i_**103, -i_)"]),
-    q(qid="test.q4", kind="test", level="medium",
-      question=r"""The modulus of $\frac{3 - 4i}{1 + i}$ is
-(A) $5$
-(B) $5\sqrt{2}$
-(C) $\frac{5}{\sqrt{2}}$
-(D) $\frac{1}{\sqrt{2}}$""",
-      steps=[r"$\frac{|3 - 4i|}{|1 + i|} = \frac{5}{\sqrt{2}}$."],
-      answer=r"(C) $\frac{5}{\sqrt{2}}$",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq(abs(expand_complex((3 - 4*i_)/(1 + i_))), 5/sqrt(2))"]),
-    q(qid="test.q5", kind="test", level="easy",
-      question=r"""In the Argand plane, the points representing $5 - 2i$ and $5 + 2i$ are mirror images of each other in
-(A) the real axis
-(B) the imaginary axis
-(C) the line $y = x$
-(D) the line $y = -x$""",
-      steps=[r"The two numbers are conjugates of each other, and conjugation reflects in the real axis."],
-      answer=r"(A) the real axis",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq(conjugate(5 - 2*i_), 5 + 2*i_)"]),
-    q(qid="test.q6", kind="test", level="medium",
-      question=r"""The additive inverse and the multiplicative inverse of $i$ are, in this order,
-(A) $-i$ and $i$
-(B) $-i$ and $-i$
-(C) $i$ and $-i$
-(D) $-1$ and $1$""",
-      steps=[r"$i + (-i) = 0$, so the additive inverse is $-i$.",
-             r"$i(-i) = 1$, so the multiplicative inverse is also $-i$."],
-      answer=r"(B) $-i$ and $-i$",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq(i_ + (-i_), 0)", r"eq(i_*(-i_), 1)"]),
-    q(qid="test.q7", kind="test", level="medium", competency=True,
-      question=r"""Assertion (A): $\sqrt{-9} \times \sqrt{-16} = -12$.
-Reason (R): $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$ holds for all real numbers $a$ and $b$.
-Choose the correct option.
-(A) Both A and R are true and R is the correct explanation of A.
-(B) Both A and R are true but R is not the correct explanation of A.
-(C) A is true but R is false.
-(D) A is false but R is true.""",
-      steps=[r"$\sqrt{-9}\,\sqrt{-16} = (3i)(4i) = -12$, so A is true.",
-             r"R fails when both numbers are negative: it would give $\sqrt{144} = 12$. So R is false."],
-      answer=r"(C)",
-      marking=[(r"Correct option", 1)],
-      verify=[r"eq(sqrt(-9)*sqrt(-16), -12)", r"sqrt((-9)*(-16)) == 12"]),
-    q(qid="test.q8", kind="test", level="medium", competency=True,
-      question=r"""A communications engineer describes the effect of each stage of an amplifier on a certain signal by a complex number. Stage P multiplies the signal by $p = 3 - 4i$ and stage Q by $q = 1 + i$. The strength factor of a stage is the modulus of its number, and stages joined one after another multiply their numbers.
-(i) Find the strength factor of each stage.
-(ii) Find the number $pq$ of the combined system in the form $a + ib$.
-(iii) Verify that the strength factor of the combined system is the product of the two strength factors.
-(iv) A third stage must undo stage P, that is, its number $r$ satisfies $pr = 1$. Find $r$.""",
-      steps=[r"(i) $|p| = \sqrt{9 + 16} = 5$ and $|q| = \sqrt{2}$.",
-             r"(ii) $pq = (3 - 4i)(1 + i) = 3 + 3i - 4i + 4 = 7 - i$.",
-             r"(iii) $|7 - i| = \sqrt{50} = 5\sqrt{2} = |p|\,|q|$.",
-             r"(iv) $r = \frac{\overline{p}}{|p|^2} = \frac{3 + 4i}{25}$."],
-      answer=r"(i) $5$ and $\sqrt{2}$ (ii) $7 - i$ (iii) both are $5\sqrt{2}$ (iv) $\frac{3}{25} + \frac{4}{25}i$",
-      marking=[(r"(i) Both moduli", 1), (r"(ii) Product $7 - i$", 1),
-               (r"(iii) Modulus of the product and comparison", 1), (r"(iv) Inverse of $p$", 1)],
-      verify=[r"eq((3 - 4*i_)*(1 + i_), 7 - i_)", r"eq(abs(7 - i_), 5*sqrt(2))",
-              r"eq((3 - 4*i_)*(R(3,25) + R(4,25)*i_), 1)"]),
-    q(qid="test.q9", kind="test", level="medium", competency=True,
-      question=r"""A designer draws a logo on the Argand plane, with one unit equal to one centimetre. The corner P represents $z = 4 + 3i$. The logo is symmetric about the real axis, so there is a corner Q that is the mirror image of P in the real axis. O is the origin.
-(i) Write the complex number represented by Q.
-(ii) Find the distances OP and OQ.
-(iii) Find the length PQ.
-(iv) Find the area of triangle OPQ.""",
-      steps=[r"(i) Q represents $\overline{z} = 4 - 3i$.",
-             r"(ii) $OP = |4 + 3i| = 5$ cm and $OQ = |4 - 3i| = 5$ cm.",
-             r"(iii) P and Q have the same real part and imaginary parts $3$ and $-3$, so $PQ = 6$ cm.",
-             r"(iv) Take PQ as base. The height from O is $4$ cm, so the area is $\frac{1}{2} \times 6 \times 4 = 12$ square centimetres."],
-      answer=r"(i) $4 - 3i$ (ii) $5$ cm each (iii) $6$ cm (iv) $12$ square centimetres",
-      marking=[(r"(i) Conjugate", 1), (r"(ii) Both distances", 1), (r"(iii) Length of PQ", 1), (r"(iv) Area", 1)],
-      verify=[r"eq(conjugate(4 + 3*i_), 4 - 3*i_)", r"eq(abs(4 + 3*i_), 5)", r"eq(R(1,2)*6*4, 12)"]),
-    q(qid="test.q10", kind="test", level="medium", competency=True,
-      question=r"""A program starts with $S = 0$ and, for $n = 1, 2, 3, \dots, 30$ in turn, adds $i^n$ to $S$. Find the final value of $S$ in the form $a + ib$.""",
-      steps=[r"$S = i + i^2 + \dots + i^{30}$.",
-             r"Any four consecutive powers add to $0$. The first $28$ terms make $7$ such blocks.",
-             r"So $S = i^{29} + i^{30} = i - 1$."],
-      answer=r"$-1 + i$",
-      marking=[(r"Grouping into blocks of four with sum $0$", 1), (r"Reducing $i^{29}$ and $i^{30}$", 1),
-               (r"Answer in the form $a + ib$", 1)],
-      verify=[r"eq(sum(i_**k_ for k_ in range(1, 31)), -1 + i_)"]),
-    q(qid="test.q11", kind="test", level="medium", competency=True,
-      question=r"""In an alternating current circuit, the voltage $V$, current $I$ and impedance $Z$ are complex numbers with $V = IZ$. If $V = 10 + 5i$ volts and $Z = 3 + 4i$ ohms, find the current $I$ in the form $a + ib$ and find $|I|$.""",
-      steps=[r"$I = \frac{V}{Z} = \frac{10 + 5i}{3 + 4i} \times \frac{3 - 4i}{3 - 4i}$.",
-             r"$= \frac{30 - 40i + 15i + 20}{25} = \frac{50 - 25i}{25} = 2 - i$ amperes.",
-             r"$|I| = \sqrt{4 + 1} = \sqrt{5}$ amperes."],
-      answer=r"$I = 2 - i$ amperes and $|I| = \sqrt{5}$ amperes.",
-      marking=[(r"$I = \frac{V}{Z}$ and multiplying by the conjugate", 1), (r"$I = 2 - i$", 1), (r"$|I| = \sqrt{5}$", 1)],
-      verify=[r"eq((10 + 5*i_)/(3 + 4*i_), 2 - i_)", r"eq(abs(2 - i_), sqrt(5))"]),
-    q(qid="test.q12", kind="test", level="easy",
-      question=r"""Express $(7 - 2i) - (3 + 5i) + i(2 - i)$ in the form $a + ib$.""",
-      steps=[r"$i(2 - i) = 2i - i^2 = 1 + 2i$.",
-             r"$(7 - 2i) - (3 + 5i) + (1 + 2i) = 5 - 5i$."],
-      answer=r"$5 - 5i$",
-      marking=[(r"Simplifying $i(2 - i)$", 1), (r"Collecting real and imaginary parts", 1)],
-      verify=[r"eq((7 - 2*i_) - (3 + 5*i_) + i_*(2 - i_), 5 - 5*i_)"]),
-    q(qid="test.q13", kind="test", level="medium",
-      question=r"""Express $(1 - 2i)^3$ in the form $a + ib$.""",
-      steps=[r"$(1 - 2i)^3 = 1 - 3(2i) + 3(2i)^2 - (2i)^3$.",
-             r"$= 1 - 6i - 12 + 8i = -11 + 2i$."],
-      answer=r"$-11 + 2i$",
-      marking=[(r"Correct expansion with the cube identity", 1), (r"Reducing powers of $i$ and final answer", 1)],
-      verify=[r"eq((1 - 2*i_)**3, -11 + 2*i_)"]),
-    q(qid="test.q14", kind="test", level="hard",
-      question=r"""Let $z_1 = 2 + 3i$ and $z_2 = 1 - 2i$.
-(i) Find $\overline{z_1}$, $|z_2|$ and $z_1 z_2$.
-(ii) Verify that $\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}$.
-(iii) Express $\frac{z_1}{z_2}$ in the form $a + ib$.
-(iv) Prove that $\left|\frac{w_1}{w_2}\right| = \frac{|w_1|}{|w_2|}$ for complex numbers $w_1, w_2$ with $w_2 \neq 0$, using $|w_1 w_2| = |w_1|\,|w_2|$. Then use it to check the modulus of your answer to (iii).""",
-      steps=[r"(i) $\overline{z_1} = 2 - 3i$, $|z_2| = \sqrt{5}$ and $z_1 z_2 = 2 - 4i + 3i + 6 = 8 - i$.",
-             r"(ii) $\overline{z_1 z_2} = 8 + i$ and $\overline{z_1}\,\overline{z_2} = (2 - 3i)(1 + 2i) = 8 + i$.",
-             r"(iii) $\frac{z_1}{z_2} = \frac{(2 + 3i)(1 + 2i)}{5} = -\frac{4}{5} + \frac{7}{5}i$.",
-             r"(iv) Let $w = \frac{w_1}{w_2}$. Then $w w_2 = w_1$, so $|w|\,|w_2| = |w_1|$. Since $|w_2| \neq 0$, $|w| = \frac{|w_1|}{|w_2|}$.",
-             r"Check: $\frac{\sqrt{16 + 49}}{5} = \frac{\sqrt{65}}{5}$ and $\frac{|z_1|}{|z_2|} = \frac{\sqrt{13}}{\sqrt{5}} = \frac{\sqrt{65}}{5}$."],
-      answer=r"(i) $2 - 3i$, $\sqrt{5}$, $8 - i$ (ii) both equal $8 + i$ (iii) $-\frac{4}{5} + \frac{7}{5}i$ (iv) proved; both moduli equal $\frac{\sqrt{65}}{5}$",
-      marking=[(r"(i) All three values", 1), (r"(ii) Both sides computed", 1), (r"(iii) Quotient using the conjugate", 1),
-               (r"(iv) Proof from the product rule", 1), (r"(iv) Numerical check", 1)],
-      verify=[r"eq((2 + 3*i_)*(1 - 2*i_), 8 - i_)", r"eq((2 - 3*i_)*(1 + 2*i_), 8 + i_)",
-              r"eq((2 + 3*i_)/(1 - 2*i_), -R(4,5) + R(7,5)*i_)", r"eq(sqrt(65)/5, sqrt(13)/sqrt(5))"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -436,8 +286,6 @@ Check: $\frac{\sqrt{5}}{\sqrt{5}}$; the value is $1$."""),
            summary=r"A conjugate of a quotient and a proof about real and imaginary parts."),
     qtopic(group="Miscellaneous Exercise", qids=["misc.q%d" % k for k in range(1, 15)],
            summary=r"Fourteen mixed questions from the whole chapter."),
-    qtopic(group="Chapter Test", qids=["test.q%d" % k for k in range(1, 15)],
-           summary=r"A test of $30$ marks with multiple choice, reasoning, case based, short and long questions."),
     topic(
         name=r"Chapter Summary",
         kind="summary",
@@ -482,7 +330,7 @@ MODULE = module(
     short="Revision",
     sections="4.1 to 4.5",
     pages="85 to 88",
-    summary=r"Mixed examples, the miscellaneous exercise, a chapter test and the chapter summary.",
+    summary=r"Mixed examples, the miscellaneous exercise and the chapter summary.",
     objectives=[
         r"Choose methods for mixed problems on complex numbers.",
         r"Prove relations using modulus and conjugate.",
@@ -509,7 +357,7 @@ MODULE = module(
         "Derive and Prove": (r"Proofs in Example 8 and the miscellaneous questions.", "eg8, misc.q2, misc.q4, misc.q6, misc.q10, misc.q13"),
         "Apply": (r"Miscellaneous examples.", "eg7, eg8"),
         "Practise": (r"Miscellaneous Exercise questions 1 to 14.", "misc.q1 to misc.q14, C4-V601, C4-V602"),
-        "Challenge": (r"Chapter test with case based and long questions.", "test.q1 to test.q14"),
+        "Challenge": (r"The miscellaneous exercise and the mixed examples, at the difficulty of the book.", "Questions: Miscellaneous Exercise"),
         "Reflect": (r"Summary sheet and concept map.", "Chapter Summary"),
     },
     misconceptions=["MC3", "MC4", "MC7"],

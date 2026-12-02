@@ -15,6 +15,13 @@ document. Read these first, in this order:
 
 All paths are relative to `/root/maths-learning-plan/Learning-Plan-Maths`.
 
+> **2 December 2026, supersedes everything below about extra questions.** The plans hold **textbook questions only**:
+> every solved example, exercise question and miscellaneous question of the chapter (ids `eg*`, `ex*.q*`, `misc.q*`),
+> nothing else. Do not write diagnostic, challenge (MCQ, assertion-reason, case, higher order), exit-check or
+> chapter-test items; the builder fails on any other question id, and `chapter.py` has no test blueprint. The recall
+> questions on a module's first card, the partly worked examples inside cards, video pauses and post-video checks and
+> the tools' challenge tiers stay: they are teaching scaffolding, not question cards.
+
 User decisions already taken: English; videos, tools and diagrams are **specs only** (nothing
 rendered, coded or drawn); students see the **Class 6-8 layout** (concept topics, each followed by
 "Questions: ..." topics with a question card and an answer card per question); build straight

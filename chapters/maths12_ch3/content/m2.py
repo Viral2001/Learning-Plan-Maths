@@ -237,92 +237,7 @@ QUESTIONS = [
       verify=["solve(3*x + 7, x) == [R(-7, 3)] and solve(2 - 3*x - 4, x) == [R(-2, 3)]",
               "solve(y - 2 - 5, y) == [7] and solve(y + 1 - 8, y) == [7]"]),
 
-    # challenge
-    q(qid="m2.mcq1", kind="mcq", level="easy",
-      question="Which of the following is a scalar matrix but not an identity matrix?\n"
-               r"(A) $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$" "\n"
-               r"(B) $\begin{bmatrix}5 & 0\\0 & 5\end{bmatrix}$" "\n"
-               r"(C) $\begin{bmatrix}5 & 0\\0 & -5\end{bmatrix}$" "\n"
-               r"(D) $\begin{bmatrix}5 & 5\\5 & 5\end{bmatrix}$",
-      steps=["A scalar matrix has zeros off the diagonal and equal entries on it.",
-             r"(B) does, with $k = 5 \neq 1$. (A) is the identity, (C) has unequal diagonal entries and (D) is not diagonal."],
-      answer=r"(B) $\begin{bmatrix}5 & 0\\0 & 5\end{bmatrix}$",
-      verify=["eq(M([[5, 0], [0, 5]]), 5*eye(2)) and M([[5, 0], [0, 5]]) != eye(2)"]),
-    q(qid="m2.mcq2", kind="mcq", level="easy",
-      question=r"If $\begin{bmatrix}x+y & 3\\4 & x-y\end{bmatrix} = \begin{bmatrix}7 & 3\\4 & 1\end{bmatrix}$, then $(x, y)$ equals" "\n"
-               r"(A) $(3, 4)$" "\n" r"(B) $(7, 1)$" "\n" r"(C) $(5, 2)$" "\n" r"(D) $(4, 3)$",
-      steps=[r"$x + y = 7$ and $x - y = 1$.",
-             r"Adding gives $2x = 8$, so $x = 4$ and $y = 3$."],
-      answer=r"(D) $(4, 3)$",
-      verify=["solve([x+y-7, x-y-1], [x, y]) == {x: 4, y: 3}"]),
-    q(qid="m2.mcq3", kind="mcq", level="medium",
-      question=r"The matrix $\begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$ is" "\n"
-               "(A) a zero matrix that is not square\n"
-               "(B) a scalar matrix\n"
-               "(C) a diagonal matrix\n"
-               "(D) a row matrix",
-      steps=[r"All entries are zero, so it is a zero matrix. Its order is $2 \times 3$, so it is not square.",
-             "Diagonal and scalar matrices must be square, and a row matrix has only one row."],
-      answer="(A) a zero matrix that is not square",
-      verify=["M.zeros(2, 3).is_zero_matrix and M.zeros(2, 3).shape[0] != M.zeros(2, 3).shape[1]"]),
-    q(qid="m2.ar", kind="ar", level="medium", competency=True,
-      question="Assertion (A): Every scalar matrix is a diagonal matrix.\n"
-               "Reason (R): Every identity matrix is a scalar matrix.\n"
-               "Choose the correct option.\n"
-               "(A) Both A and R are true and R is the correct explanation of A.\n"
-               "(B) Both A and R are true but R is not the correct explanation of A.\n"
-               "(C) A is true but R is false.\n"
-               "(D) A is false but R is true.",
-      steps=["A is true: a scalar matrix is by definition a diagonal matrix with equal diagonal entries.",
-             r"R is true: an identity matrix is a scalar matrix with $k = 1$.",
-             "R speaks about identity matrices. It gives no reason why scalar matrices are diagonal."],
-      answer="(B) Both A and R are true but R is not the correct explanation of A.",
-      verify=["(3*eye(3)).is_diagonal() and eye(3).is_diagonal()"]),
-    q(qid="m2.case", kind="case", level="medium", competency=True,
-      question=r"A display panel has $9$ lamps arranged in $3$ rows and $3$ columns. Its pattern is recorded as a $3 \times 3$ matrix in which $1$ means a lamp is on and $0$ means it is off." "\n"
-               "(i) Only the three lamps on the diagonal from top left to bottom right are on. Write the matrix and name every special type it belongs to.\n"
-               "(ii) All lamps are off. Name this matrix.\n"
-               r"(iii) The pattern $\begin{bmatrix}x & 0 & 0\\0 & y & 0\\0 & 0 & 1\end{bmatrix}$ is the same as the pattern of part (i). Find $x$ and $y$." "\n"
-               "(iv) How many different patterns have every lamp off the diagonal switched off?\n"
-               "(v) How many of the patterns in part (iv) are scalar matrices?",
-      steps=[r"(i) The matrix is $\begin{bmatrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{bmatrix} = I_3$: square, diagonal, scalar and identity.",
-             r"(ii) It is the zero matrix $O$ of order $3 \times 3$. By the definitions it is also square, diagonal and scalar with $k = 0$.",
-             r"(iii) Equal matrices have equal corresponding entries, so $x = 1$ and $y = 1$.",
-             r"(iv) Each of the $3$ diagonal lamps is on or off independently: $2^3 = 8$ patterns.",
-             r"(v) A scalar matrix needs the three diagonal entries equal: all $0$ or all $1$, so $2$ patterns."],
-      answer=r"(i) $I_3$: square, diagonal, scalar, identity. (ii) The zero matrix $O$. (iii) $x = 1$, $y = 1$. (iv) $8$. (v) $2$.",
-      verify=["len([1 for p in (0, 1) for s in (0, 1) for t in (0, 1)]) == 8",
-              "len([1 for p in (0, 1) for s in (0, 1) for t in (0, 1) if p == s == t]) == 2"]),
-    q(qid="m2.hots", kind="hots", level="hard",
-      question=r"Find all values of $x$ and $y$ for which $\begin{bmatrix}x^2-1 & y^2-3y+2\\x+y-3 & 3\end{bmatrix}$ is a scalar matrix.",
-      steps=[r"Both off diagonal entries must be $0$ and the two diagonal entries must be equal.",
-             r"$y^2 - 3y + 2 = 0$ gives $y = 1$ or $y = 2$.",
-             r"$x + y - 3 = 0$ gives $x = 3 - y$, so the candidates are $(x, y) = (2, 1)$ and $(1, 2)$.",
-             r"$x^2 - 1 = 3$ needs $x^2 = 4$. Only $(2, 1)$ satisfies this."],
-      answer=r"$x = 2$, $y = 1$, which gives $\begin{bmatrix}3 & 0\\0 & 3\end{bmatrix}$.",
-      verify=["solve([y**2 - 3*y + 2, x + y - 3, x**2 - 4], [x, y], dict=True) == [{x: 2, y: 1}]"]),
 
-    # exit check
-    q(qid="m2.exit1", kind="exit", level="medium",
-      question="Name every type among row, column, square, diagonal, scalar, identity and zero that applies to each matrix.\n"
-               r"(i) $\begin{bmatrix}4 & 0\\0 & 4\end{bmatrix}$" "\n"
-               r"(ii) $\begin{bmatrix}0 & 0 & 0\end{bmatrix}$",
-      steps=[r"(i) It is $2 \times 2$, so square. Off diagonal entries are $0$, so diagonal. Diagonal entries are both $4$, so scalar. $4 \neq 1$, so not identity.",
-             r"(ii) It has one row and all its entries are $0$. It is not square, since its order is $1 \times 3$."],
-      answer="(i) Square, diagonal, scalar. (ii) Row, zero.",
-      verify=["(4*eye(2)).is_diagonal() and 4*eye(2) != eye(2)", "M([[0, 0, 0]]).is_zero_matrix and M([[0, 0, 0]]).shape == (1, 3)"]),
-    q(qid="m2.exit2", kind="exit", level="easy",
-      question=r"Find $x$ and $y$ if $\begin{bmatrix}2x-1 & 4\\0 & y+3\end{bmatrix} = \begin{bmatrix}5 & 4\\0 & -2\end{bmatrix}$.",
-      steps=[r"$2x - 1 = 5$ gives $x = 3$.",
-             r"$y + 3 = -2$ gives $y = -5$."],
-      answer=r"$x = 3$, $y = -5$",
-      verify=["eq(M([[2*3-1, 4], [0, -5+3]]), M([[5, 4], [0, -2]]))"]),
-    q(qid="m2.exit3", kind="exit", level="easy",
-      question=r"Are $\begin{bmatrix}1 & 2 & 3\end{bmatrix}$ and $\begin{bmatrix}1\\2\\3\end{bmatrix}$ equal matrices? Give a reason.",
-      steps=[r"The first has order $1 \times 3$ and the second has order $3 \times 1$.",
-             "Equal matrices must first have the same order."],
-      answer="No. Their orders are different, even though they hold the same numbers.",
-      verify=["M([[1, 2, 3]]).shape != M([1, 2, 3]).shape"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -463,8 +378,6 @@ TOPICS = [
     qtopic(group="Example", qids=["eg4", "eg5"], summary="Finding unknowns from equal matrices."),
     qtopic(group="Exercise 3.1", qids=["ex3.1.q6", "ex3.1.q7", "ex3.1.q9"],
            summary="Solving matrix equations by comparing corresponding entries."),
-    qtopic(group="Challenge on Types and Equality", qids=["m2.mcq1", "m2.mcq2", "m2.mcq3", "m2.ar", "m2.case", "m2.hots"],
-           summary="Multiple choice, reasoning, case study and a deeper question on types and equality."),
     topic(
         name="Look Back: Types and Equality", sections=["3.3", "3.3.1"],
         objective="Summarise the types of matrices and the test for equality, and correct common mistakes.",
@@ -489,8 +402,6 @@ TOPICS = [
             ),
         ],
     ),
-    qtopic(group="Exit Check on Types and Equality", qids=["m2.exit1", "m2.exit2", "m2.exit3"],
-           summary="Three short questions to confirm types and equality."),
 ]
 
 MODULE = module(
@@ -524,18 +435,13 @@ MODULE = module(
         "Explore": ("Students sort matrices, then move a matrix between types by changing entries.", "Sorting card; tool C3-T201"),
         "Understand": ("Types built by adding one condition at a time.", "Video C3-V201; nesting diagram"),
         "Formalise": ("Definitions of the seven types and Definition 2 of equality.", "Teaching cards"),
-        "Derive and Prove": ("No theorem in these pages; students argue from the definitions why identity lies inside scalar and scalar inside diagonal.", "Remark card; assertion and reason item"),
+        "Derive and Prove": ("No theorem in these pages; students argue from the definitions why identity lies inside scalar and scalar inside diagonal.", "Remark card"),
         "Apply": ("Solving unknowns from equal matrices.", "Video C3-V202; Examples 4 and 5; partly worked examples"),
         "Practise": ("Square matrix condition and equations from equal matrices.", "Exercise 3.1 questions 6 to 9; video C3-V203"),
-        "Challenge": ("MCQs, assertion and reason, lamp panel case study, a scalar matrix with conditions.", "Challenge on Types and Equality"),
-        "Reflect": ("Summary, two mistakes with counter examples, exit check.", "Look Back and Exit Check"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": ("Summary, two mistakes with counter examples.", "Look Back card"),
     },
     misconceptions=["MC2"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m2.exit1", "The types are being treated as exclusive or as the same, or the square condition is being skipped."),
-        ("m2.exit2", "Corresponding positions are not being matched, or a linear equation is being solved with a sign error."),
-        ("m2.exit3", "Matrices are being compared by the numbers they contain and not by order and position."),
-    ],
 )

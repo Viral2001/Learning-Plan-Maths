@@ -353,7 +353,7 @@ def module(*, mid, title, short, sections, pages, summary, objectives, success, 
     """
     _need("module %s" % mid, mid=mid, title=title, short=short, sections=sections, pages=pages,
           summary=summary, objectives=objectives, success=success, minutes=minutes, recall=recall,
-          progression=progression, misconceptions=misconceptions, topics=topics, questions=questions)
+          progression=progression, misconceptions=misconceptions, topics=topics)   # a module may have no book questions
     missing = [s for s in STAGES if s not in progression]
     if missing:
         raise ValueError("module %s: progression misses %s" % (mid, missing))
@@ -371,14 +371,13 @@ def module(*, mid, title, short, sections, pages, summary, objectives, success, 
 
 def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, name, textbook_url,
             book_pages, big_idea, why_it_matters, leads_to, inventory, deleted, prerequisites,
-            misconceptions, test_blueprint, spaced_review, summary_sheet, concept_map, unsure,
+            misconceptions, spaced_review, summary_sheet, concept_map, unsure,
             book_errata=()):
     """inventory: {"sections": [(no, title, page)], "definitions": [..], "theorems": [..], "proofs": [..],
                    "other": [..], "examples": <count>, "exercises": {"4.1": 14, "misc": 14}}
     deleted: [(topic not covered, note)]
     prerequisites: [(skill, learnt in, used for)]
     misconceptions: [(id "MC1", wrong idea, counter-example, module id)]
-    test_blueprint: [(question type, number of questions, marks each, modules covered)]
     spaced_review: [("After 1 week", [qids]), ("After 3 weeks", [...]), ("After 6 weeks", [...])]
     summary_sheet: [one summary or formula line each]
     concept_map: [(from, relation, to)]
@@ -389,7 +388,7 @@ def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, nam
           subject_ref_id=subject_ref_id, grade=grade, number=number, name=name,
           textbook_url=textbook_url, book_pages=book_pages, big_idea=big_idea,
           why_it_matters=why_it_matters, leads_to=leads_to, inventory=inventory,
-          prerequisites=prerequisites, misconceptions=misconceptions, test_blueprint=test_blueprint,
+          prerequisites=prerequisites, misconceptions=misconceptions,
           spaced_review=spaced_review, summary_sheet=summary_sheet, concept_map=concept_map)
     if len(misconceptions) < 5:
         raise ValueError("chapter: at least 5 misconceptions")
@@ -399,7 +398,6 @@ def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, nam
                 why_it_matters=why_it_matters, leads_to=leads_to, inventory=dict(inventory),
                 deleted=[list(d) for d in deleted], prerequisites=[list(p) for p in prerequisites],
                 misconceptions=[list(m) for m in misconceptions],
-                test_blueprint=[list(t) for t in test_blueprint],
                 spaced_review=[list(s) for s in spaced_review], summary_sheet=list(summary_sheet),
                 concept_map=[list(c) for c in concept_map], unsure=list(unsure),
                 book_errata=[list(e) for e in book_errata])

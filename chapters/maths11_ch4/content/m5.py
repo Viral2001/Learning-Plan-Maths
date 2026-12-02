@@ -33,17 +33,6 @@ D_CONJUGATE = diagram(
     must_not_show=["mirror line on the vertical axis", "numeric coordinates"],
 )
 
-D_LATTICE = diagram(
-    title=r"Integer points at distance root 65",
-    description=r"The Argand plane with the circle of radius $\sqrt{65}$ centred at O and the sixteen points with integer coordinates on it: $\pm 1 \pm 8i$, $\pm 8 \pm i$, $\pm 4 \pm 7i$ and $\pm 7 \pm 4i$.",
-    spec=r"Equal unit axes from $-10$ to $10$ both ways with integer ticks. Draw a thin circle of radius $\sqrt{65}$ (about $8.06$ units) centred at the origin. Plot filled dots at $(1, 8)$, $(-1, 8)$, $(-1, -8)$, $(1, -8)$, $(8, 1)$, $(-8, 1)$, $(-8, -1)$, $(8, -1)$, $(4, 7)$, $(-4, 7)$, $(-4, -7)$, $(4, -7)$, $(7, 4)$, $(-7, 4)$, $(-7, -4)$, $(7, -4)$ and label each with its complex number.",
-    alt=r"Sixteen labelled points with integer coordinates on the circle of radius root sixty five about the origin.",
-    checks=[r"Exactly sixteen dots.", r"Every dot lies on the circle.", r"No dot lies on an axis.", r"Units on both axes are equal."],
-    labels=["1 + 8i", "−1 + 8i", "−1 − 8i", "1 − 8i", "8 + i", "−8 + i", "−8 − i", "8 − i", "4 + 7i", "−4 + 7i", "−4 − 7i", "4 − 7i", "7 + 4i", "−7 + 4i", "−7 − 4i", "7 − 4i"],
-    reason_codes=["ANSWER_IS_FIGURE"],
-    diagram_type="geometry_figure",
-)
-
 # ------------------------------------------------------------------ videos
 V501 = video(
     vid="C4-V501",
@@ -182,96 +171,7 @@ T501 = tool15(
 
 # ------------------------------------------------------------------ questions
 QUESTIONS = [
-    q(qid="m5.mcq1", kind="mcq", level="easy",
-      question=r"""The point representing $-3i$ in the Argand plane lies
-(A) on the real axis
-(B) on the imaginary axis
-(C) on the line $y = x$
-(D) in the second quadrant""",
-      steps=[r"$-3i = 0 + i(-3)$ is the point $(0, -3)$."],
-      answer=r"(B) on the imaginary axis",
-      verify=[r"eq(re(-3*i_), 0)"]),
-    q(qid="m5.mcq2", kind="mcq", level="medium",
-      question=r"""The mirror image, in the real axis, of the point representing $-4 + 7i$ represents
-(A) $4 + 7i$
-(B) $4 - 7i$
-(C) $-4 - 7i$
-(D) $7 - 4i$""",
-      steps=[r"Reflection in the real axis gives the conjugate.", r"$\overline{-4 + 7i} = -4 - 7i$."],
-      answer=r"(C) $-4 - 7i$",
-      verify=[r"eq(conjugate(-4 + 7*i_), -4 - 7*i_)"]),
-    q(qid="m5.mcq3", kind="mcq", level="easy",
-      question=r"""The distance of the point representing $6 - 8i$ from the origin is
-(A) $10$
-(B) $-2$
-(C) $14$
-(D) $100$""",
-      steps=[r"$|6 - 8i| = \sqrt{36 + 64} = 10$."],
-      answer=r"(A) $10$",
-      verify=[r"eq(abs(6 - 8*i_), 10)"]),
-    q(qid="m5.ar", kind="ar", level="medium", competency=True,
-      question=r"""Assertion (A): The points representing $z$ and $\overline{z}$ are at the same distance from the origin.
-Reason (R): The point representing $\overline{z}$ is the mirror image of the point representing $z$ in the imaginary axis.
-Choose the correct option.
-(A) Both A and R are true and R is the correct explanation of A.
-(B) Both A and R are true but R is not the correct explanation of A.
-(C) A is true but R is false.
-(D) A is false but R is true.""",
-      steps=[r"$|\overline{z}| = \sqrt{x^2 + (-y)^2} = |z|$, so A is true.",
-             r"The conjugate $x - iy$ is the point $(x, -y)$, the mirror image in the real axis, not the imaginary axis. So R is false."],
-      answer=r"(C)",
-      verify=[r"eq(abs(conjugate(3 + 4*i_)), abs(3 + 4*i_))", r"conjugate(3 + 4*i_) != -3 + 4*i_"]),
-    q(qid="m5.case", kind="case", level="medium", competency=True,
-      question=r"""A drone team uses the Argand plane as a map. The control station is at the origin, and the number $x + iy$ means a position $x$ metres east and $y$ metres north of the station (negative values mean west or south).
-(i) Drone 1 is at $z = 30 + 40i$. How far is it from the station?
-(ii) Drone 2 is at the position $\overline{z}$. Write this number and say how the two positions are related.
-(iii) How far apart are drone 1 and drone 2?
-(iv) Drone 3 is at $-14 + 48i$. Compare its distance from the station with that of drone 1. Does it follow that the two numbers are equal?
-(v) Drone 4 must be on the imaginary axis at the same distance from the station as drone 1. Write both possible numbers.""",
-      steps=[r"(i) $|30 + 40i| = \sqrt{900 + 1600} = 50$, so $50$ metres.",
-             r"(ii) $\overline{z} = 30 - 40i$, the mirror image of drone 1 in the real axis (the east to west line).",
-             r"(iii) Both have real part $30$; the heights are $40$ and $-40$. The distance is $80$ metres.",
-             r"(iv) $|-14 + 48i| = \sqrt{196 + 2304} = 50$. The distances are equal, but the numbers are not, because their parts differ.",
-             r"(v) A point on the imaginary axis at distance $50$ is $50i$ or $-50i$."],
-      answer=r"(i) $50$ m (ii) $30 - 40i$, reflection in the real axis (iii) $80$ m (iv) both $50$ m, numbers not equal (v) $50i$ or $-50i$",
-      verify=[r"eq(abs(30 + 40*i_), 50)", r"eq(abs((30 + 40*i_) - (30 - 40*i_)), 80)",
-              r"eq(abs(-14 + 48*i_), 50)"]),
-    q(qid="m5.hots", kind="hots", level="hard",
-      question=r"""How many complex numbers $x + iy$ with $x$ and $y$ integers satisfy $|x + iy| = \sqrt{65}$? List them and describe where their points lie.""",
-      steps=[r"$|x + iy| = \sqrt{65}$ means $x^2 + y^2 = 65$.",
-             r"Testing $x^2 = 0, 1, 4, 9, \dots, 64$, the pairs of squares adding to $65$ are $1 + 64$ and $16 + 49$. Since $65$ is not a square, no point lies on an axis.",
-             r"From $1 + 64$: $\pm 1 \pm 8i$ and $\pm 8 \pm i$, which gives $8$ numbers.",
-             r"From $16 + 49$: $\pm 4 \pm 7i$ and $\pm 7 \pm 4i$, which gives $8$ numbers.",
-             r"All points are at distance $\sqrt{65}$ from the origin, so they lie on the circle of radius $\sqrt{65}$ centred at O."],
-      answer=r"$16$ numbers: $\pm 1 \pm 8i$, $\pm 8 \pm i$, $\pm 4 \pm 7i$, $\pm 7 \pm 4i$, all on the circle of radius $\sqrt{65}$ about the origin.",
-      s_diagram=D_LATTICE,
-      verify=[r"len([1 for p_ in range(-9, 10) for s_ in range(-9, 10) if p_*p_ + s_*s_ == 65]) == 16"]),
-    q(qid="m5.hots2", kind="hots", level="hard",
-      question=r"""Let $z = x + iy$ with $x \neq 0$ and $y \neq 0$.
-(i) Show that the points representing $z$, $\overline{z}$, $-z$ and $-\overline{z}$ are the corners of a rectangle.
-(ii) Find the area of this rectangle for $z = 3 + 2i$.""",
-      steps=[r"(i) The points are $(x, y)$, $(x, -y)$, $(-x, -y)$ and $(-x, y)$.",
-             r"The sides joining $(x, y)$ to $(x, -y)$ and $(-x, -y)$ to $(-x, y)$ are vertical, each of length $2|y|$.",
-             r"The other two sides are horizontal, each of length $2|x|$. So adjacent sides are at right angles and the figure is a rectangle.",
-             r"(ii) The sides are $6$ and $4$, so the area is $24$."],
-      answer=r"(i) A rectangle with sides $2|x|$ and $2|y|$. (ii) $24$ square units.",
-      verify=[r"eq((2*3)*(2*2), 24)"]),
 
-    q(qid="m5.exit1", kind="exit", level="easy",
-      question=r"""Which complex number is represented by the point $(-5, 2)$? Which number is represented by its mirror image in the real axis?""",
-      steps=[r"The point $(-5, 2)$ stands for $-5 + 2i$.", r"Its mirror image $(-5, -2)$ stands for $-5 - 2i$."],
-      answer=r"$-5 + 2i$ and $-5 - 2i$.",
-      verify=[r"eq(conjugate(-5 + 2*i_), -5 - 2*i_)"]),
-    q(qid="m5.exit2", kind="exit", level="easy",
-      question=r"""Find the distance from the origin of the point representing $-7 - 24i$.""",
-      steps=[r"$|-7 - 24i| = \sqrt{49 + 576} = \sqrt{625} = 25$."],
-      answer=r"$25$",
-      verify=[r"eq(abs(-7 - 24*i_), 25)"]),
-    q(qid="m5.exit3", kind="exit", level="medium",
-      question=r"""A point lies on the imaginary axis, $4$ units below the origin. Which complex number does it represent, and what is the conjugate of that number?""",
-      steps=[r"The point $(0, -4)$ stands for $-4i$.", r"The conjugate of $-4i$ is $4i$."],
-      answer=r"$-4i$; its conjugate is $4i$.",
-      verify=[r"eq(conjugate(-4*i_), 4*i_)"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -403,9 +303,6 @@ Since $-1 > 0$ is false, no such order exists."""),
             ),
         ],
     ),
-    qtopic(group="Challenge on Argand Plane",
-           qids=["m5.mcq1", "m5.mcq2", "m5.mcq3", "m5.ar", "m5.case", "m5.hots", "m5.hots2"],
-           summary=r"Objective, reasoning, case based and higher order questions on points, distances and mirror images."),
     topic(
         name=r"Look Back: Argand Plane",
         sections=["4.5"],
@@ -431,8 +328,6 @@ I can explain conjugate as a reflection."""),
             ),
         ],
     ),
-    qtopic(group="Exit Check on Argand Plane", qids=["m5.exit1", "m5.exit2", "m5.exit3"],
-           summary=r"Three quick questions on points, distance and the conjugate."),
 ]
 
 MODULE = module(
@@ -468,15 +363,10 @@ MODULE = module(
         "Derive and Prove": (r"Distance formula gives the modulus; the real axis bisects PQ at right angles.", "Cards: Modulus as Distance, Conjugate as Mirror Image"),
         "Apply": (r"Partly worked examples on ordered pairs and reflected points.", "Teaching cards"),
         "Practise": (r"Plotting and reading tasks in the explorer.", "C4-T501, M11-CH04-T03, MCQs"),
-        "Challenge": (r"Drone map case study, assertion and reason, integer points and a rectangle.", "m5.case, m5.ar, m5.hots, m5.hots2"),
-        "Reflect": (r"No order on complex numbers, key ideas and exit check.", "Look Back card, m5.exit1 to m5.exit3"),
+        "Challenge": (r"This section has no textbook exercise; practice comes in the miscellaneous exercise of the last module.", "Miscellaneous Exercise in the last module"),
+        "Reflect": (r"No order on complex numbers, key ideas.", "Look Back card"),
     },
     misconceptions=["MC6"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m5.exit1", r"Swapping the parts, as in $2 - 5i$, shows that the two axes are still being confused."),
-        ("m5.exit2", r"Answering $31$ shows that the legs were added instead of using $\sqrt{x^2 + y^2}$."),
-        ("m5.exit3", r"Answering $-4$ shows that a point on the imaginary axis is being read as a real number."),
-    ],
 )

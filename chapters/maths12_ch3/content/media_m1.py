@@ -29,7 +29,7 @@ I_SKILLS = concept_image(
             "a(b + c) = ab + ac", "Linear equations", "two unknowns, two equations", "remove one unknown first",
             "Coordinates", "x", "y", "(x, y)", "Trigonometry", "sin²θ + cos²θ = 1",
             "cos(A + B) = cos A cos B − sin A sin B"],
-    context=r"Commutative, associative and distributive laws of real numbers; elimination; the coordinates of a general point; $\sin^2\theta + \cos^2\theta = 1$ and $\cos(A + B) = \cos A \cos B - \sin A \sin B$. No item of the starting check is worked in the picture.",
+    context=r"Commutative, associative and distributive laws of real numbers; elimination; the coordinates of a general point; $\sin^2\theta + \cos^2\theta = 1$ and $\cos(A + B) = \cos A \cos B - \sin A \sin B$.",
     alt="Four tiles showing the laws of numbers, linear equations, coordinates and two trigonometric formulas.",
     checks=["The formula for cos(A + B) has a minus sign between the two products",
             "The plotted point is a general point with no numbers attached",
@@ -663,20 +663,6 @@ R_V103 = video(
 )
 
 # ------------------------------------------------------------------ diagrams on questions
-D_POINT = diagram(
-    title="Plot of the point in its quadrant",
-    description=r"Coordinate axes with the point $(-4, 5)$ in the second quadrant, dashed guides showing $4$ units to the left of the $y$-axis and $5$ units above the $x$-axis.",
-    spec="White background, 16:9. Draw x and y axes with equal unit length, x from −6 to 3 and y from −2 to 7, with light unit tick marks, the origin marked 'O' and the axis names 'x' and 'y'. Plot a green (#009E73) solid dot at (−4, 5) labelled '(−4, 5)'. Draw a dashed grey (#6B7280) vertical segment from the dot down to the x axis, with the tick below labelled '−4', and a dashed grey horizontal segment from the dot across to the y axis, with the tick beside it labelled '5'. Write 'II' faintly in the upper left region, away from the dot and the guides.",
-    labels=["x", "y", "O", "(−4, 5)", "−4", "5", "II"],
-    alt=r"The point $(-4, 5)$ plotted to the left of the $y$-axis and above the $x$-axis, in the second quadrant.",
-    checks=["The dot is 4 units left of the y axis and 5 units above the x axis",
-            "The region marked II is above the x axis and left of the y axis"],
-    must_not_show=["other plotted points"],
-    reason="The solution places a point and names its quadrant; a plot makes both signs visible.",
-    reason_codes=["SPATIAL_GEOMETRY"],
-    diagram_type="geometry_figure",
-)
-
 TEXT = "TEXT_SUFFICIENT: all the information is in the words"
 ARRAY = "LATEX_TABLE: matrices and data tables are typeset as text"
 ALGEBRA = "LATEX_ARITHMETIC: algebra and counting only"
@@ -694,7 +680,6 @@ MEDIA = dict(
         "Key Ideas on Order": dict(image=I_KEY, video=V_KEY),
     },
     questions={
-        "diag.q3": dict(s_diagram=D_POINT),
         "eg1": dict(video=Q_EG1),
         "eg2": dict(video=Q_EG2),
         "eg3": dict(video=Q_EG3),
@@ -706,11 +691,6 @@ MEDIA = dict(
     },
     replace_videos={"C3-V103": R_V103},
     diagrams={
-        "diag.q1": ("none", "none", TEXT),
-        "diag.q2": ("none", "none", ALGEBRA),
-        "diag.q3": ("none", "optional", "SPATIAL_GEOMETRY: a plot of the point helps the solution; the words are enough to attempt it"),
-        "diag.q4": ("none", "none", ALGEBRA),
-        "diag.q5": ("none", "none", TEXT),
         "eg1": ("none", "none", ARRAY),
         "eg2": ("none", "none", ALGEBRA),
         "eg3": ("none", "none", ARRAY),
@@ -720,14 +700,5 @@ MEDIA = dict(
         "ex3.1.q4": ("none", "none", ARRAY),
         "ex3.1.q5": ("none", "none", ARRAY),
         "ex3.1.q10": ("none", "none", ALGEBRA),
-        "m1.mcq1": ("none", "none", ALGEBRA),
-        "m1.mcq2": ("none", "none", ALGEBRA),
-        "m1.mcq3": ("none", "none", TEXT),
-        "m1.ar": ("none", "none", TEXT),
-        "m1.case": ("none", "none", ARRAY),
-        "m1.hots": ("none", "none", ALGEBRA),
-        "m1.exit1": ("none", "none", ARRAY),
-        "m1.exit2": ("none", "none", ARRAY),
-        "m1.exit3": ("none", "none", ALGEBRA),
     },
 )

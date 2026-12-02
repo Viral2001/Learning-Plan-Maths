@@ -217,99 +217,7 @@ $\left[\left(\frac{1}{3} + i\,\frac{7}{3}\right) + \left(4 + i\,\frac{1}{3}\righ
       answer=r"$\frac{17}{3} + \frac{5}{3}i$",
       verify=[r"eq(((R(1,3) + i_*R(7,3)) + (4 + i_*R(1,3))) - (-R(4,3) + i_), R(17,3) + R(5,3)*i_)"]),
 
-    q(qid="m2.mcq1", kind="mcq", level="easy",
-      question=r"""$(2 - 3i) + (-5 + 7i)$ equals
-(A) $-3 + 4i$
-(B) $-3 - 4i$
-(C) $7 - 10i$
-(D) $-3 + 10i$""",
-      steps=[r"Real parts: $2 - 5 = -3$. Imaginary parts: $-3 + 7 = 4$."],
-      answer=r"(A) $-3 + 4i$",
-      verify=[r"eq((2 - 3*i_) + (-5 + 7*i_), -3 + 4*i_)"]),
-    q(qid="m2.mcq2", kind="mcq", level="easy",
-      question=r"""The product $(2 + 3i)(4 - i)$ is
-(A) $8 - 3i$
-(B) $11 + 10i$
-(C) $5 + 10i$
-(D) $11 - 10i$""",
-      steps=[r"$(2 + 3i)(4 - i) = 8 - 2i + 12i - 3i^2$.",
-             r"$= 8 + 10i + 3 = 11 + 10i$."],
-      answer=r"(B) $11 + 10i$",
-      verify=[r"eq((2 + 3*i_)*(4 - i_), 11 + 10*i_)"]),
-    q(qid="m2.mcq3", kind="mcq", level="medium",
-      question=r"""The multiplicative inverse of $3 + 4i$ is
-(A) $\frac{3}{25} + \frac{4}{25}i$
-(B) $\frac{1}{3} + \frac{1}{4i}$
-(C) $\frac{3}{25} - \frac{4}{25}i$
-(D) $\frac{3}{7} - \frac{4}{7}i$""",
-      steps=[r"Here $a = 3$, $b = 4$ and $a^2 + b^2 = 25$.",
-             r"The inverse is $\frac{a}{a^2 + b^2} + i\,\frac{-b}{a^2 + b^2}$."],
-      answer=r"(C) $\frac{3}{25} - \frac{4}{25}i$",
-      verify=[r"eq((3 + 4*i_)*(R(3,25) - R(4,25)*i_), 1)"]),
-    q(qid="m2.ar", kind="ar", level="medium", competency=True,
-      question=r"""Assertion (A): The complex number $0 + i0$ has no multiplicative inverse.
-Reason (R): Every non-zero complex number $a + ib$ has the multiplicative inverse $\frac{a - ib}{a^2 + b^2}$.
-Choose the correct option.
-(A) Both A and R are true and R is the correct explanation of A.
-(B) Both A and R are true but R is not the correct explanation of A.
-(C) A is true but R is false.
-(D) A is false but R is true.""",
-      steps=[r"Let $w = x + iy$. The product rule with $a = b = 0$ gives $(0 \cdot x - 0 \cdot y) + i(0 \cdot y + 0 \cdot x) = 0$, so $(0 + i0)w$ can never equal $1$. So A is true.",
-             r"R is true: multiplying $a + ib$ by $\frac{a - ib}{a^2 + b^2}$ gives $1$ whenever $a^2 + b^2 \neq 0$.",
-             r"R speaks only about non-zero numbers. It says nothing about $0 + i0$, so it does not explain A. The explanation of A is that every product with $0 + i0$ is $0$."],
-      answer=r"(B)",
-      verify=[r"eq(0*(x + i_*y), 0)", r"eq((3 + 4*i_)*(3 - 4*i_)/25, 1)"]),
-    q(qid="m2.case", kind="case", level="medium", competency=True,
-      question=r"""Computer programs draw fractal pictures by repeating the rule $z_{n+1} = z_n^2 + c$ with complex numbers. Take $c = i$ and $z_0 = 0$.
-(i) Find $z_1$.
-(ii) Find $z_2$.
-(iii) Find $z_3$.
-(iv) Find $z_4$. What happens to the values from now on?
-(v) Express $\frac{1}{z_2}$ in the form $a + ib$.""",
-      steps=[r"(i) $z_1 = 0^2 + i = i$.",
-             r"(ii) $z_2 = i^2 + i = -1 + i$.",
-             r"(iii) $(-1 + i)^2 = 1 - 2i + i^2 = -2i$, so $z_3 = -2i + i = -i$.",
-             r"(iv) $z_4 = (-i)^2 + i = -1 + i = z_2$. The rule uses only the previous value, so the values keep alternating between $-1 + i$ and $-i$.",
-             r"(v) $\frac{1}{-1 + i} = \frac{-1}{2} + i\,\frac{-1}{2}$."],
-      answer=r"(i) $i$ (ii) $-1 + i$ (iii) $-i$ (iv) $-1 + i$; the values alternate between $-1 + i$ and $-i$ (v) $-\frac{1}{2} - \frac{1}{2}i$",
-      verify=[r"eq(i_**2 + i_, -1 + i_)", r"eq((-1 + i_)**2 + i_, -i_)", r"eq((-i_)**2 + i_, -1 + i_)",
-              r"eq((-1 + i_)*(-R(1,2) - R(1,2)*i_), 1)"]),
-    q(qid="m2.hots", kind="hots", level="hard",
-      question=r"""(i) Prove that if $z_1 z_2 = 0$ for complex numbers $z_1, z_2$, then $z_1 = 0$ or $z_2 = 0$. State the laws you use.
-(ii) Hence find all complex numbers $z$ with $(z - 2 + i)(z + 3i) = 0$.""",
-      steps=[r"(i) Suppose $z_1 \neq 0$. Then $z_1$ has a multiplicative inverse $z_1^{-1}$.",
-             r"$z_2 = 1 \cdot z_2 = (z_1^{-1} z_1) z_2$, by the identity, inverse and commutative laws.",
-             r"$= z_1^{-1}(z_1 z_2)$, by the associative law.",
-             r"$= z_1^{-1} \cdot 0 = 0$, since the product rule shows that any number times $0$ is $0$. So if $z_1 \neq 0$ then $z_2 = 0$.",
-             r"(ii) One factor must be zero: $z - 2 + i = 0$ or $z + 3i = 0$."],
-      answer=r"(i) Proved. (ii) $z = 2 - i$ or $z = -3i$.",
-      verify=[r"eq(((2 - i_) - 2 + i_)*((2 - i_) + 3*i_), 0)", r"eq(((-3*i_) - 2 + i_)*((-3*i_) + 3*i_), 0)"]),
-    q(qid="m2.hots2", kind="hots", level="hard",
-      question=r"""Extension: For which non-zero complex numbers $z = x + iy$ is $z + \frac{1}{z}$ a real number?""",
-      steps=[r"$\frac{1}{z} = \frac{x}{x^2 + y^2} + i\,\frac{-y}{x^2 + y^2}$.",
-             r"The imaginary part of $z + \frac{1}{z}$ is $y - \frac{y}{x^2 + y^2} = y\left(1 - \frac{1}{x^2 + y^2}\right)$.",
-             r"The sum is real exactly when this is zero: $y = 0$ or $x^2 + y^2 = 1$."],
-      answer=r"All non-zero real $z$ (so $y = 0$), and all $z$ with $x^2 + y^2 = 1$.",
-      verify=[r"eq(im(R(3,5) + R(4,5)*i_ + 1/(R(3,5) + R(4,5)*i_)), 0)", r"eq(im(7 + R(1,7)), 0)",
-              r"im(2*i_ + 1/(2*i_)) != 0"]),
 
-    q(qid="m2.exit1", kind="exit", level="easy",
-      question=r"""Simplify $(4 - 2i) - (1 - 5i) + (-3 + i)$.""",
-      steps=[r"Real parts: $4 - 1 - 3 = 0$.", r"Imaginary parts: $-2 + 5 + 1 = 4$."],
-      answer=r"$0 + 4i$",
-      verify=[r"eq((4 - 2*i_) - (1 - 5*i_) + (-3 + i_), 4*i_)"]),
-    q(qid="m2.exit2", kind="exit", level="medium",
-      question=r"""Express $(3 - 2i)(1 + 4i)$ in the form $a + ib$.""",
-      steps=[r"$(3 - 2i)(1 + 4i) = 3 + 12i - 2i - 8i^2$.",
-             r"$= 3 + 8 + 10i = 11 + 10i$."],
-      answer=r"$11 + 10i$",
-      verify=[r"eq((3 - 2*i_)*(1 + 4*i_), 11 + 10*i_)"]),
-    q(qid="m2.exit3", kind="exit", level="medium",
-      question=r"""Express $\frac{5}{2 + i}$ in the form $a + ib$.""",
-      steps=[r"$\frac{1}{2 + i} = \frac{2}{5} + i\,\frac{-1}{5}$.",
-             r"Multiply by $5$."],
-      answer=r"$2 - i$",
-      verify=[r"eq(5/(2 + i_), 2 - i_)"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -506,9 +414,6 @@ Check: the inverse is $\frac{3 + 4i}{25}$, and the quotient is $\frac{-5 + 10i}{
             ),
         ],
     ),
-    qtopic(group="Challenge on Four Operations",
-           qids=["m2.mcq1", "m2.mcq2", "m2.mcq3", "m2.ar", "m2.case", "m2.hots", "m2.hots2"],
-           summary=r"Objective, reasoning, case based and higher order questions on the four operations."),
     topic(
         name=r"Look Back: Four Operations",
         sections=["4.3.1 to 4.3.4"],
@@ -535,8 +440,6 @@ I can find an inverse and divide, and I know when division is impossible."""),
             ),
         ],
     ),
-    qtopic(group="Exit Check on Four Operations", qids=["m2.exit1", "m2.exit2", "m2.exit3"],
-           summary=r"Three quick questions: a combined sum, a product and a quotient."),
 ]
 
 MODULE = module(
@@ -575,15 +478,10 @@ MODULE = module(
         "Derive and Prove": (r"Proofs of the addition laws, some multiplication laws and the inverse.", "Law cards, C4-V202"),
         "Apply": (r"Partly worked examples on each operation.", "Teaching cards, C4-V203"),
         "Practise": (r"Exercise 4.1 questions 4 to 7 and a step bench.", "ex4.1.q4 to ex4.1.q7, C4-T201"),
-        "Challenge": (r"Fractal iteration case study, assertion and reason, zero product proof.", "m2.case, m2.ar, m2.hots, m2.hots2"),
-        "Reflect": (r"Formulas, the inverse mistake and exit check.", "Look Back card, m2.exit1 to m2.exit3"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": (r"Formulas, the inverse mistake.", "Look Back card"),
     },
     misconceptions=["MC7"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m2.exit1", r"A wrong imaginary part usually means the minus sign was not applied to both terms of the second bracket."),
-        ("m2.exit2", r"Getting $-5 + 10i$ shows that $-8i^2$ was read as $-8$ instead of $+8$."),
-        ("m2.exit3", r"Writing $\frac{5}{2} + \frac{5}{i}$ shows the belief that the inverse splits over a sum."),
-    ],
 )

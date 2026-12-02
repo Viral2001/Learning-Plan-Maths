@@ -15,47 +15,47 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 76 to 
 | Page | Section | Concept | Important ideas | Definitions, properties, formulas, proofs | Solved examples | Exercise questions (assignment) | Learning objective | LP component | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | 76 | 4.1 | A Puzzle With No Real Answer | none | none | none | none | none | M1; videos: C4-V101; tools: none; practice: none | Covered |
-| 76 | 4.1 | Tools You Bring With You | none | none | none | none | none | M1; videos: C4-V121; tools: none; practice: diag.q1, diag.q2, diag.q3, diag.q4, diag.q5 | Covered |
+| 76 | 4.1 | Tools You Bring With You | none | none | none | none | none | M1; videos: C4-V121; tools: none; practice: none | Covered |
 | 76 | 4.1, 4.2 | An Equation Real Numbers Cannot Solve | real number system, discriminant | Introduction | none | none | Explain why the real number system must be extended to solve $x^2 + 1 = 0$. | M1; videos: C4-V122; tools: none; practice: none | Covered |
 | 76 | 4.1, 4.2 | Defining the Number i | $i$, $\sqrt{-1}$ | the number i | none | none | State the defining property of $i$ and use it to test whether a number solves an equation. | M1; videos: C4-V123; tools: none; practice: none | Covered |
 | 87 to 88 | 4.1, 4.2 | The Long Road to i | Mahavira, Bhaskara, Cardan, Euler, Hamilton | Historical Note | none | none | Describe how mathematicians gradually came to accept square roots of negative numbers. | M1; videos: C4-V124; tools: none; practice: none | Covered |
 | 76 | 4.2 | The Form a + ib | complex number | complex number | none | none | Identify complex numbers and write a given number in the form $a + ib$. | M1; videos: C4-V102; tools: none; practice: none | Covered |
 | 76 | 4.2 | Real Part and Imaginary Part | $\text{Re}\,z$, $\text{Im}\,z$ | real and imaginary parts | none | none | Read the real part and the imaginary part of any complex number, including one with a missing term. | M1; videos: C4-V125; tools: none; practice: none | Covered |
-| 76 to 77 | 4.2 | When Are Two Complex Numbers Equal? | equality, equating parts | equality of complex numbers | Ex.1 | none | Find real unknowns from an equation between complex numbers by equating parts. | M1; videos: C4-V126; tools: none; practice: m1.mcq1, m1.mcq2, m1.mcq3, m1.ar, m1.case, m1.hots | Covered |
-| 76 to 77 | 4.1, 4.2 | What Must Stay With You | none | none | none | none | none | M1; videos: C4-V127; tools: none; practice: m1.exit1, m1.exit2, m1.exit3 | Covered |
+| 76 to 77 | 4.2 | When Are Two Complex Numbers Equal? | equality, equating parts | equality of complex numbers | Ex.1 | none | Find real unknowns from an equation between complex numbers by equating parts. | M1; videos: C4-V126; tools: none; practice: none | Covered |
+| 76 to 77 | 4.1, 4.2 | What Must Stay With You | none | none | none | none | none | M1; videos: C4-V127; tools: none; practice: none | Covered |
 | 77 | 4.3.1, 4.3.2 | Adding Complex Numbers | sum | sum | none | none | Add two complex numbers by adding real parts and imaginary parts separately. | M2; videos: C4-V201; tools: none; practice: none | Covered |
 | 77 | 4.3.1, 4.3.2 | Laws of Addition | closure, commutative, associative, identity, inverse | laws of addition | none | none | Prove the laws of addition of complex numbers from the laws for real numbers. | M2; videos: C4-V221; tools: none; practice: none | Covered |
 | 77 | 4.3.1, 4.3.2 | Subtracting Complex Numbers | difference | difference | none | 4.1 Q5 (c), 4.1 Q6 (b), 4.1 Q7 (c) | Compute a difference as the sum with an additive inverse. | M2; videos: C4-V222; tools: none; practice: none | Covered |
 | 78 | 4.3.3 | The Product of Two Complex Numbers | product | product | none | none | Multiply two complex numbers and explain where each term of the product rule comes from. | M2; videos: C4-V223; tools: none; practice: none | Covered |
 | 78 | 4.3.3 | Laws of Multiplication | closure, commutative, associative, multiplicative identity, distributive law | laws of multiplication | none | 4.1 Q4 (a) | Use the laws of multiplication, including the distributive laws, to reorganise products. | M2; videos: C4-V224; tools: none; practice: none | Covered |
 | 78 | 4.3.3, 4.3.4 | The Multiplicative Inverse | multiplicative inverse, $z^{-1}$ | multiplicative inverse | none | none | Derive the multiplicative inverse of a non-zero complex number and verify it. | M2; videos: C4-V202; tools: none; practice: none | Covered |
-| 78 to 79 | 4.3.3, 4.3.4 | Dividing Complex Numbers | quotient | quotient | none | none | Divide a complex number by a non-zero complex number. | M2; videos: C4-V225; tools: C4-T201; practice: m2.mcq1, m2.mcq2, m2.mcq3, m2.ar, m2.case, m2.hots, m2.hots2 | Covered |
-| 77 to 79 | 4.3.1 to 4.3.4 | Four Operations at a Glance | none | none | none | none | none | M2; videos: C4-V226; tools: none; practice: m2.exit1, m2.exit2, m2.exit3 | Covered |
+| 78 to 79 | 4.3.3, 4.3.4 | Dividing Complex Numbers | quotient | quotient | none | none | Divide a complex number by a non-zero complex number. | M2; videos: C4-V225; tools: C4-T201; practice: none | Covered |
+| 77 to 79 | 4.3.1 to 4.3.4 | Four Operations at a Glance | none | none | none | none | none | M2; videos: C4-V226; tools: none; practice: none | Covered |
 | 79 | 4.3.5 | Looking for a Pattern | pattern | none | none | none | Investigate the pattern in successive powers of $i$. | M3; videos: C4-V321; tools: C4-T301; practice: none | Covered |
 | 79 | 4.3.5 | The Cycle of Powers | cycle, remainder | powers of i, Derivation: powers of i | none | none | Derive the values of $i^{4k}$, $i^{4k + 1}$, $i^{4k + 2}$ and $i^{4k + 3}$ for every integer $k$. | M3; videos: C4-V301; tools: none; practice: none | Covered |
 | 79 | 4.3.5 | Using the Cycle | remainder | none | Ex.2 | 4.1 Q1 (c), 4.1 Q2 (b), 4.1 Q3 (a) | Evaluate any integer power of $i$ from the remainder of its exponent. | M3; videos: C4-V322; tools: none; practice: none | Covered |
 | 79 | 4.3.6 | Two Square Roots and One Symbol | square root | square roots of a negative number | none | none | Express the square root of a negative real number in the form $\sqrt{a}\,i$. | M3; videos: C4-V323; tools: M11-CH04-T01; practice: none | Covered |
 | 79 to 80 | 4.3.6 | When the Root Rule Breaks | contradiction | Argument: product of square roots | none | none | Explain why $\sqrt{a}\sqrt{b} = \sqrt{ab}$ fails when both $a$ and $b$ are negative. | M3; videos: C4-V302; tools: none; practice: none | Covered |
 | 80 | 4.3.7 | The Square of a Sum | identity | identities, Proof: square of a sum | none | none | Prove the identity for $(z_1 + z_2)^2$, giving the law used at each step. | M3; videos: C4-V324; tools: none; practice: none | Covered |
-| 80 | 4.3.7 | More Identities | cube identity, difference of squares | identities | Ex.3, Ex.4 | 4.1 Q8 (c), 4.1 Q9 (b), 4.1 Q10 (a) | Apply the standard identities to expand squares and cubes of complex numbers. | M3; videos: C4-V325; tools: none; practice: m3.mcq1, m3.mcq2, m3.mcq3, m3.ar, m3.case, m3.hots, m3.hots2 | Covered |
-| 79 to 81 | 4.3.5 to 4.3.7 | Powers, Roots and Identities in Brief | none | none | none | none | none | M3; videos: C4-V326; tools: none; practice: m3.exit1, m3.exit2, m3.exit3 | Covered |
+| 80 | 4.3.7 | More Identities | cube identity, difference of squares | identities | Ex.3, Ex.4 | 4.1 Q8 (c), 4.1 Q9 (b), 4.1 Q10 (a) | Apply the standard identities to expand squares and cubes of complex numbers. | M3; videos: C4-V325; tools: none; practice: none | Covered |
+| 79 to 81 | 4.3.5 to 4.3.7 | Powers, Roots and Identities in Brief | none | none | none | none | none | M3; videos: C4-V326; tools: none; practice: none | Covered |
 | 81 | 4.4 | The Modulus | modulus, $\vert z\vert $ | modulus | none | none | Calculate the modulus of a complex number. | M4; videos: C4-V421; tools: none; practice: none | Covered |
 | 81 | 4.4 | The Conjugate | conjugate, $\overline{z}$ | conjugate | none | none | Write the conjugate of a complex number given in any order of terms. | M4; videos: C4-V422; tools: none; practice: none | Covered |
 | 81 | 4.4 | A Number Times Its Conjugate | $z\,\overline{z} = \vert z\vert ^2$ | inverse using the conjugate, Derivation: inverse using the conjugate | none | none | Derive $z^{-1} = \frac{\overline{z}}{\vert z\vert ^2}$ from the inverse formula. | M4; videos: C4-V401; tools: none; practice: none | Covered |
 | 81 to 82 | 4.4 | Dividing With the Conjugate | real denominator | none | Ex.5, Ex.6 | 4.1 Q11 (b), 4.1 Q12 (a), 4.1 Q13 (c), 4.1 Q14 (b) | Simplify a quotient to the form $a + ib$ by multiplying with the conjugate of the denominator. | M4; videos: C4-V423; tools: M11-CH04-T02; practice: none | Covered |
 | 81 | 4.4 | Testing Before Proving | conjecture, counter example | none | none | none | Test conjectures about modulus and conjugate and find counter examples. | M4; videos: C4-V424; tools: C4-T401; practice: none | Covered |
 | 81 | 4.4 | Results on Conjugates | conjugate of a product | modulus and conjugate results | none | none | Prove that conjugation respects sums, differences, products and quotients. | M4; videos: C4-V425; tools: none; practice: none | Covered |
-| 81 | 4.4 | Results on Moduli | modulus of a product | modulus and conjugate results | none | none | Prove the product and quotient rules for modulus and use them to shorten calculations. | M4; videos: C4-V402; tools: none; practice: m4.mcq1, m4.mcq2, m4.mcq3, m4.ar, m4.case, m4.hots, m4.hots2 | Covered |
-| 81 | 4.4 | Modulus and Conjugate in Brief | none | none | none | none | none | M4; videos: C4-V426; tools: none; practice: m4.exit1, m4.exit2, m4.exit3 | Covered |
+| 81 | 4.4 | Results on Moduli | modulus of a product | modulus and conjugate results | none | none | Prove the product and quotient rules for modulus and use them to shorten calculations. | M4; videos: C4-V402; tools: none; practice: none | Covered |
+| 81 | 4.4 | Modulus and Conjugate in Brief | none | none | none | none | none | M4; videos: C4-V426; tools: none; practice: none | Covered |
 | 83 | 4.5 | Where Does a Complex Number Live? | ordered pair | none | none | none | Investigate how the position of a point changes with the two parts of a complex number. | M5; videos: C4-V521; tools: C4-T501; practice: none | Covered |
 | 83 | 4.5 | The Argand Plane | Argand plane, complex plane | Argand plane, Fig 4.1 | none | none | Represent complex numbers as points and read numbers from points of the Argand plane. | M5; videos: C4-V501; tools: M11-CH04-T03; practice: none | Covered |
 | 84 | 4.5 | Real Axis and Imaginary Axis | real axis, imaginary axis | real axis and imaginary axis | none | none | Identify which complex numbers lie on the real axis and on the imaginary axis. | M5; videos: C4-V522; tools: none; practice: none | Covered |
 | 84 | 4.5 | Modulus as Distance | distance from the origin | Fig 4.2 | none | none | Interpret the modulus of a complex number as its distance from the origin. | M5; videos: C4-V502; tools: none; practice: none | Covered |
 | 84 | 4.5 | Conjugate as Mirror Image | reflection | Fig 4.3 | none | none | Describe the conjugate as a reflection in the real axis and justify the description. | M5; videos: C4-V523; tools: none; practice: none | Covered |
-| 84 | 4.5 | No Greater or Smaller | order | none | none | none | Explain why complex numbers are not compared by greater than and less than. | M5; videos: C4-V524; tools: none; practice: m5.mcq1, m5.mcq2, m5.mcq3, m5.ar, m5.case, m5.hots, m5.hots2 | Covered |
-| 83 to 84 | 4.5 | The Picture in Brief | none | none | none | none | none | M5; videos: C4-V525; tools: none; practice: m5.exit1, m5.exit2, m5.exit3 | Covered |
+| 84 | 4.5 | No Greater or Smaller | order | none | none | none | Explain why complex numbers are not compared by greater than and less than. | M5; videos: C4-V524; tools: none; practice: none | Covered |
+| 83 to 84 | 4.5 | The Picture in Brief | none | none | none | none | none | M5; videos: C4-V525; tools: none; practice: none | Covered |
 | 85 to 86 | 4.1, 4.2, 4.3, 4.4, 4.5 | A Map of Methods | strategy | none | none | none | Select an efficient method for a mixed problem before calculating. | M6; videos: C4-V621; tools: none; practice: none | Covered |
-| 85 to 86 | 4.1, 4.2, 4.3, 4.4, 4.5 | Act on Both Sides | modulus, conjugate | none | Ex.7, Ex.8 | Misc Q1 (b), Misc Q2 (c), Misc Q3 (b), Misc Q4 (b), Misc Q5 (c), Misc Q6 (b), Misc Q7 (c), Misc Q8 (a), Misc Q9 (c), Misc Q10 (b), Misc Q11 (a), Misc Q12 (b), Misc Q13 (c), Misc Q14 (b) | Prove relations between real and imaginary parts by taking the modulus or the conjugate of both sides. | M6; videos: C4-V622; tools: none; practice: test.q1, test.q2, test.q3, test.q4, test.q5, test.q6, test.q7, test.q8, test.q9, test.q10, test.q11, test.q12, test.q13, test.q14 | Covered |
+| 85 to 86 | 4.1, 4.2, 4.3, 4.4, 4.5 | Act on Both Sides | modulus, conjugate | none | Ex.7, Ex.8 | Misc Q1 (b), Misc Q2 (c), Misc Q3 (b), Misc Q4 (b), Misc Q5 (c), Misc Q6 (b), Misc Q7 (c), Misc Q8 (a), Misc Q9 (c), Misc Q10 (b), Misc Q11 (a), Misc Q12 (b), Misc Q13 (c), Misc Q14 (b) | Prove relations between real and imaginary parts by taking the modulus or the conjugate of both sides. | M6; videos: C4-V622; tools: none; practice: none | Covered |
 | 87 | 4.1, 4.2, 4.3, 4.4, 4.5 | Summary Sheet and Concept Map | none | Summary | none | none | none | M6; videos: none; tools: none; practice: none | Covered |
 
 **Printing slips found in the book** (the plan uses the corrected value):
@@ -66,7 +66,7 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 76 to 
 | 87 | The Summary repeats the condition $a \ne 0$, $b \ne 0$. | The condition is $a^2 + b^2 \ne 0$. |
 | 84 | The conjugate is printed as $z = x - iy$ without the bar. | $\overline{z} = x - iy$. |
 
-## 3. Prerequisites and diagnostic check
+## 3. Prerequisites
 
 | Prerequisite | Learnt in | Needed for |
 |---|---|---|
@@ -76,61 +76,7 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 76 to 
 | Surds and rationalising a denominator | Class 9 | Writing a quotient in the form $a + ib$ |
 | Points on the coordinate plane and the distance formula | Classes 9 and 10 | The Argand plane and the modulus |
 
-### Diagnostic check (5 questions)
-
-**Starting Check (diag.q1)** (easy)
-
-Which of the equations $x^2 - 9 = 0$, $x^2 = 0$ and $x^2 + 9 = 0$ has no real solution? Give a reason.
-
-Solution:
-1. $x^2 - 9 = 0$ gives $x = 3$ or $x = -3$.
-2. $x^2 = 0$ gives $x = 0$.
-3. $x^2 + 9 = 0$ gives $x^2 = -9$. The square of a real number is never negative, so no real $x$ works.
-
-Answer: $x^2 + 9 = 0$ has no real solution.
-
-**Starting Check (diag.q2)** (easy)
-
-Find the discriminant of $x^2 + 2x + 5 = 0$. What does it tell you about the real roots?
-
-Solution:
-1. Here $a = 1$, $b = 2$, $c = 5$.
-2. $D = b^2 - 4ac = 4 - 20 = -16$.
-3. Since $D < 0$, the equation has no real roots.
-
-Answer: $D = -16$, so there are no real roots.
-
-**Starting Check (diag.q3)** (easy)
-
-Using standard identities, simplify $(3 + \sqrt{2})^2$ and $(3 + \sqrt{2})(3 - \sqrt{2})$.
-
-Solution:
-1. $(3 + \sqrt{2})^2 = 9 + 6\sqrt{2} + 2 = 11 + 6\sqrt{2}$.
-2. $(3 + \sqrt{2})(3 - \sqrt{2}) = 3^2 - (\sqrt{2})^2 = 9 - 2 = 7$.
-
-Answer: $11 + 6\sqrt{2}$ and $7$.
-
-**Starting Check (diag.q4)** (easy)
-
-Rationalise the denominator of $\frac{1}{3 - \sqrt{2}}$.
-
-Solution:
-1. Multiply the numerator and the denominator by $3 + \sqrt{2}$.
-2. $\frac{1}{3 - \sqrt{2}} = \frac{3 + \sqrt{2}}{9 - 2} = \frac{3 + \sqrt{2}}{7}$.
-
-Answer: $\frac{3 + \sqrt{2}}{7}$
-
-**Starting Check (diag.q5)** (easy)
-
-In the coordinate plane, find the distance of the point $P(-3, 4)$ from the origin, and write the coordinates of the mirror image of $P$ in the $x$-axis.
-
-Diagram slot (solution side): *A point, its distance from the origin and its mirror image*. The point P(-3, 4), the right triangle that gives its distance 5 from the origin O, and its mirror image (-3, -4) in the x-axis. Drawing: White background, 16:9, coordinate plane with equal units on both axes, x from -6 to 3, y from -5 to 5, light grid, axes in ink #2B2B2B named 'x' and 'y', origin marked 'O'. Plot P at (-3, 4) as an ink dot labelled 'P(−3, 4)'. Draw segment OP in green #009E73 labelled '5' at its middle. Draw the dashed grey #6B7280 segment from P down to (-3, 0) with the label '4', and the dashed grey segment from (-3, 0) to O with the label '3', with a small right angle mark at (-3, 0). Plot the mirror image at (-3, -4) as a green dot labelled '(−3, −4)'. Draw a dashed green segment from (-3, 0) down to (-3, -4). Put one small equal length tick on the vertical segment above the x-axis and one on the segment below it.
-
-Solution:
-1. The distance from the origin is $\sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$.
-2. Reflection in the $x$-axis keeps the first coordinate and changes the sign of the second.
-
-Answer: Distance $5$; mirror image $(-3, -4)$.
+The plan holds the textbook's own questions only (solved examples, exercises and the miscellaneous exercise); it has no diagnostic, challenge, exit or chapter-test questions of its own.
 
 ## 4. Module list and learning sequence
 
@@ -207,15 +153,15 @@ Sections 4.1, 4.2, pages 76 to 77. Estimated learning time 100 minutes.
 | Stage | What happens | Delivered by |
 |---|---|---|
 | Hook | The puzzle: two numbers with sum $10$ and product $40$. | C4-V101 and the framing card |
-| Recall | Squares, discriminant, identities, rationalising and distance. | Starting Check, diag.q1 to diag.q5 |
+| Recall | Squares, discriminant, identities, rationalising and distance. | Recall block on the first card |
 | Explore | Students try $x^2 = -1$ and predict what kind of number could solve it. | Card: An Equation Real Numbers Cannot Solve |
 | Understand | Parts of a complex number and how $i$ was accepted over time. | C4-V102, history card, parts card |
 | Formalise | Definitions of $i$, complex number, real and imaginary parts and equality. | Teaching cards |
 | Derive and Prove | Reasoning that no real number can have square $-1$. | Card: An Equation Real Numbers Cannot Solve |
 | Apply | Equating parts to find real unknowns. | Partly worked example, then Example 1 |
 | Practise | Reading parts and solving equalities. | Challenge MCQs |
-| Challenge | Case study on impedance, assertion and reason, higher order question. | m1.case, m1.ar, m1.hots |
-| Reflect | Key ideas, two misconceptions and exit check. | Look Back card, m1.exit1 to m1.exit3 |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Key ideas, two misconceptions. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -260,10 +206,6 @@ This chapter leans on five skills.
 Answer the five starting questions next, one for each skill. If one is hard, revise that skill before going on.
 
 Concept image slot: *Five earlier skills and where this chapter uses them*. Five rows, each linking a skill from earlier study to its use in the chapter. Drawing: White background, 16:9. Five horizontal rows, evenly spaced, each made of a left box, an arrow and a right box. Left boxes outlined blue #0072B2, right boxes outlined orange #E69F00, arrows ink #2B2B2B. Row 1: left 'squares: x²', right 'why a new number'. Row 2: left 'discriminant: b² − 4ac', right 'quadratic equations'. Row 3: left 'identities: (a + b)², a² − b²', right 'products and quotients'. Row 4: left 'rationalising surds', right 'division'. Row 5: left 'coordinate plane and distance', right 'drawing the numbers'. All text centred inside its box. Visible text: squares: x²; why a new number; discriminant: b² − 4ac; quadratic equations; identities: (a + b)², a² − b²; products and quotients; rationalising surds; division; coordinate plane and distance; drawing the numbers
-
-#### Topic: Questions: Starting Check
-
-Items: diag.q1, diag.q2, diag.q3, diag.q4, diag.q5.
 
 #### Topic: The Number i
 
@@ -376,10 +318,6 @@ Concept image slot: *One complex equation gives two real equations*. Matching ar
 
 Items: Ex.1.
 
-#### Topic: Questions: Challenge on Complex Numbers
-
-Items: m1.mcq1, m1.mcq2, m1.mcq3, m1.ar, m1.case, m1.hots.
-
 #### Topic: Look Back: Complex Numbers
 
 **What Must Stay With You** (reflect, p 76 to 77)
@@ -399,10 +337,6 @@ I can state the real part and the imaginary part.
 I can solve for real unknowns by equating parts.
 
 Concept image slot: *From an unsolvable equation to complex numbers*. A concept map from the equation with no real root, to i, to a plus i b, its two parts and equality. Drawing: White background, 16:9. A left to right chain of three boxes joined by arrows: box 1 vermilion #D55E00 outline 'x² + 1 = 0: no real root'; box 2 focus #CC79A7 outline 'i² = −1'; box 3 blue #0072B2 outline 'z = a + ib (a, b real)'. From box 3 two arrows go down to two boxes: 'Re z = a' (blue outline) and 'Im z = b' (orange #E69F00 outline). From these two, arrows join into one green #009E73 box at the bottom: 'equal: same Re and same Im'. Visible text: x² + 1 = 0: no real root; i² = −1; z = a + ib (a, b real); Re z = a; Im z = b; equal: same Re and same Im
-
-#### Topic: Questions: Exit Check on Complex Numbers
-
-Items: m1.exit1, m1.exit2, m1.exit3.
 
 ### Video specifications
 
@@ -499,7 +433,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V122 (slot M1.S4.T4.C13.VID1) |
+| 1. Video ID | C4-V122 (slot M1.S3.T3.C3.VID1) |
 | 2. Title | Why no real number squares to minus one |
 | 3. Covered concept | The equation $x^2 = -1$ and the need to extend the real number system |
 | 4. Book pages | 76 |
@@ -542,7 +476,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V123 (slot M1.S4.T4.C14.VID1) |
+| 1. Video ID | C4-V123 (slot M1.S3.T3.C4.VID1) |
 | 2. Title | The number i and its one rule |
 | 3. Covered concept | The definition $i = \sqrt{-1}$, $i^2 = -1$ and testing solutions |
 | 4. Book pages | 76 |
@@ -584,7 +518,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V124 (slot M1.S4.T4.C15.VID1) |
+| 1. Video ID | C4-V124 (slot M1.S3.T3.C5.VID1) |
 | 2. Title | How square roots of negative numbers were accepted |
 | 3. Covered concept | The history of $\sqrt{-1}$ from Mahavira to Hamilton |
 | 4. Book pages | 87 to 88 |
@@ -629,7 +563,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V102 (slot M1.S5.T5.C16.VID1) |
+| 1. Video ID | C4-V102 (slot M1.S4.T4.C6.VID1) |
 | 2. Title | Complex numbers: their parts and when they are equal |
 | 3. Covered concept | The number $i$, the form $a + ib$, real part, imaginary part and equality |
 | 4. Book pages | 76 to 77 |
@@ -675,7 +609,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V125 (slot M1.S5.T5.C17.VID1) |
+| 1. Video ID | C4-V125 (slot M1.S4.T4.C7.VID1) |
 | 2. Title | Reading both parts when the number is not tidy |
 | 3. Covered concept | Real part and imaginary part of complex numbers written in unusual forms |
 | 4. Book pages | 76 |
@@ -716,7 +650,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V126 (slot M1.S5.T5.C18.VID1) |
+| 1. Video ID | C4-V126 (slot M1.S4.T4.C8.VID1) |
 | 2. Title | Tidy first, then compare the parts |
 | 3. Covered concept | Using equality of complex numbers when the sides are not yet in the form $a + ib$ |
 | 4. Book pages | 76 to 77 |
@@ -757,7 +691,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V127 (slot M1.S8.T8.C33.VID1) |
+| 1. Video ID | C4-V127 (slot M1.S6.T6.C11.VID1) |
 | 2. Title | Look back: two beliefs to drop |
 | 3. Covered concept | Recap of $i$, the form $a + ib$ and equality, with two common mistakes |
 | 4. Book pages | 76 to 77 |
@@ -799,7 +733,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V151 (slot M1.S6.T6.C20.VID1) |
+| 1. Video ID | C4-V151 (slot M1.S5.T5.C10.VID1) |
 | 2. Title | Example 1: two unknowns from one complex equation |
 | 3. Covered concept | Equating real and imaginary parts |
 | 4. Book pages | 77 |
@@ -858,137 +792,6 @@ Solution:
 
 Answer: $x = \frac{3}{4}$ and $y = \frac{33}{4}$.
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m1.mcq1)** (easy)
-
-If $z = -\sqrt{5} - 7i$, then $\text{Im}\,z$ is  
-(A) $-7i$  
-(B) $7$  
-(C) $-7$  
-(D) $-\sqrt{5}$
-
-Solution:
-1. Write $z = (-\sqrt{5}) + i(-7)$.
-2. The imaginary part is the real number that multiplies $i$, which is $-7$.
-
-Answer: (C) $-7$
-
-**Multiple Choice (m1.mcq2)** (easy)
-
-Which one of the following statements is true?  
-(A) $i$ is a real number whose square is $-1$.  
-(B) $i$ is a solution of $x^2 + 1 = 0$.  
-(C) $x^2 + 1 = 0$ has exactly one solution among the real numbers.  
-(D) $i^2 = 1$.
-
-Solution:
-1. By definition $i^2 = -1$, so $i^2 + 1 = 0$.
-2. No real number has a negative square, so $i$ is not real and $x^2 + 1 = 0$ has no real solution.
-
-Answer: (B)
-
-**Multiple Choice (m1.mcq3)** (medium)
-
-For real numbers $x$ and $y$, the equation $(x - 2) + i(y + 3) = 0$ holds exactly when  
-(A) $x = 2$ and $y = -3$  
-(B) $x = -2$ and $y = 3$  
-(C) $x = 2$ and $y = 3$  
-(D) $x - 2 = -(y + 3)$, with no other condition on $x$ and $y$
-
-Solution:
-1. Write the right side as $0 + i0$.
-2. Equate real parts: $x - 2 = 0$. Equate imaginary parts: $y + 3 = 0$.
-
-Answer: (A) $x = 2$ and $y = -3$
-
-**Assertion and Reason (m1.ar)** (easy, competency based)
-
-Assertion (A): The imaginary part of $3 - 4i$ is $-4$.  
-Reason (R): For $z = a + ib$, where $a$ and $b$ are real, the imaginary part of $z$ is the real number $b$.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. $3 - 4i = 3 + i(-4)$, so $b = -4$. The assertion is true.
-2. The reason is the definition of the imaginary part, so it is true.
-3. The assertion follows directly from this definition.
-
-Answer: (A)
-
-**Case Study (m1.case)** (medium, competency based)
-
-Engineers who work with alternating current describe a circuit part by its impedance, a complex number $Z = R + iX$. The real part $R$ is the resistance and the imaginary part $X$ is the reactance, both measured in ohms.  
-(i) Part P has $Z = 12 + 5i$. State its resistance and its reactance.  
-(ii) Part Q has resistance $8$ ohms and reactance $-3$ ohms. Write its impedance in the form $a + ib$.  
-(iii) A plain resistor of $20$ ohms has zero reactance. Write its impedance as a complex number.  
-(iv) Part S has $Z = (2x - 1) + i(y + 4)$ with $x, y$ real. It must match a part with $Z = 9 - 2i$. Find $x$ and $y$.  
-(v) A trainee says that the reactance of part P is $5i$ ohms. Correct the statement.
-
-Solution:
-1. (i) $\text{Re}\,Z = 12$ and $\text{Im}\,Z = 5$: resistance $12$ ohms, reactance $5$ ohms.
-2. (ii) $Z = 8 + i(-3) = 8 - 3i$.
-3. (iii) $Z = 20 + i0$.
-4. (iv) Equate real parts: $2x - 1 = 9$, so $x = 5$. Equate imaginary parts: $y + 4 = -2$, so $y = -6$.
-5. (v) The reactance is the imaginary part, which is the real number $5$. The term $5i$ is not the imaginary part.
-
-Answer: (i) $12$ ohms and $5$ ohms (ii) $8 - 3i$ (iii) $20 + 0i$ (iv) $x = 5$, $y = -6$ (v) the reactance is $5$ ohms.
-
-**Think Deeper (m1.hots)** (hard)
-
-(i) Find all complex numbers $x + iy$ ($x, y$ real) for which $(x^2 - 5x + 6) + i(y^2 - 4) = 0$.  
-(ii) A student says that $a + ib = 0$ always forces $a = 0$ and $b = 0$. Find values of $a$ and $b$ which are not both real and show that the statement then fails.
-
-Solution:
-1. (i) Since $x$ and $y$ are real, both brackets are real. So $x^2 - 5x + 6 = 0$ and $y^2 - 4 = 0$.
-2. $x^2 - 5x + 6 = (x - 2)(x - 3) = 0$ gives $x = 2$ or $3$. Also $y = 2$ or $-2$.
-3. The two conditions are independent, so there are four numbers.
-4. (ii) Take $a = i$ and $b = -1$. Then $a + ib = i + i(-1) = i - i = 0$, although neither $a$ nor $b$ is zero.
-5. So equating parts is allowed only when $a$ and $b$ are real.
-
-Answer: (i) $2 + 2i$, $2 - 2i$, $3 + 2i$, $3 - 2i$ (ii) for example $a = i$, $b = -1$.
-
-#### Exit check
-
-**Exit Check (m1.exit1)** (easy)
-
-Write $\text{Re}\,z$ and $\text{Im}\,z$ for $z = -4i$. Is $z$ equal to $-4$?
-
-Solution:
-1. $z = 0 + i(-4)$, so $\text{Re}\,z = 0$ and $\text{Im}\,z = -4$.
-2. $-4 = -4 + i0$. The real parts $0$ and $-4$ differ, so the numbers are not equal.
-
-Answer: $\text{Re}\,z = 0$, $\text{Im}\,z = -4$, and $z \neq -4$.
-
-A wrong answer shows: Giving $\text{Im}\,z = -4i$, or saying $-4i = -4$, shows that the imaginary part is still being confused with the imaginary term.
-
-**Exit Check (m1.exit2)** (medium)
-
-Find real numbers $x$ and $y$ if $(3x - 1) + i(x + y) = 5 + 4i$.
-
-Solution:
-1. Equate real parts: $3x - 1 = 5$, so $x = 2$.
-2. Equate imaginary parts: $x + y = 4$, so $y = 2$.
-
-Answer: $x = 2$, $y = 2$.
-
-A wrong answer shows: A wrong pair usually means the two parts were mixed in one equation; real and imaginary parts must be equated separately.
-
-**Exit Check (m1.exit3)** (easy)
-
-Explain why no real number satisfies $x^2 = -1$, and name a number that does.
-
-Solution:
-1. If $x$ is real then $x^2 \geq 0$, so $x^2$ cannot equal $-1$.
-2. The number $i$ is defined so that $i^2 = -1$. The number $-i$ also works, since $(-i)^2 = -1$.
-
-Answer: A real square is never negative; $i$ satisfies the equation (so does $-i$).
-
-A wrong answer shows: Saying that $-1$ or $1$ works shows that the sign of a real square is not yet secure.
-
 ### Misconceptions addressed
 
 - MC1: A number with $i$ in it is not a real thing, so it cannot be calculated with. Counter-example: $i$ is defined by $i^2 = -1$ and then obeys the usual laws: $(2 + 3i) + (1 - i) = 3 + 2i$.
@@ -1022,8 +825,8 @@ Sections 4.3.1 to 4.3.4, pages 77 to 79. Estimated learning time 130 minutes.
 | Derive and Prove | Proofs of the addition laws, some multiplication laws and the inverse. | Law cards, C4-V202 |
 | Apply | Partly worked examples on each operation. | Teaching cards, C4-V203 |
 | Practise | Exercise 4.1 questions 4 to 7 and a step bench. | ex4.1.q4 to ex4.1.q7, C4-T201 |
-| Challenge | Fractal iteration case study, assertion and reason, zero product proof. | m2.case, m2.ar, m2.hots, m2.hots2 |
-| Reflect | Formulas, the inverse mistake and exit check. | Look Back card, m2.exit1 to m2.exit3 |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Formulas, the inverse mistake. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -1194,10 +997,6 @@ Division by $0 + i0$ is not defined. Always check that the divisor is non-zero.
 
 Concept image slot: *Division is multiplication by the inverse*. A flow dividing six plus three i by two minus i, with a return arrow that checks the result. Drawing: White background, 16:9. Top left: 'z₁ = 6 + 3i' (blue #0072B2) and under it 'z₂ = 2 − i' (orange #E69F00). An arrow from z₂ to a box 'inverse of z₂: (2 + i) / 5' in orange. Arrows from z₁ and from the inverse box meet at a box outlined ink 'multiply: (6 + 3i)(2 + i) / 5'. An arrow from it to a green #009E73 box 'quotient: (9 + 12i) / 5'. A dashed arrow returns from the quotient box to the z₁ box, labelled 'times z₂ gives 6 + 3i'. Bottom right note in focus colour #CC79A7: 'z₂ must not be zero'. Visible text: z₁ = 6 + 3i; z₂ = 2 − i; inverse of z₂: (2 + i) / 5; multiply: (6 + 3i)(2 + i) / 5; quotient: (9 + 12i) / 5; times z₂ gives 6 + 3i; z₂ must not be zero
 
-#### Topic: Questions: Challenge on Four Operations
-
-Items: m2.mcq1, m2.mcq2, m2.mcq3, m2.ar, m2.case, m2.hots, m2.hots2.
-
 #### Topic: Look Back: Four Operations
 
 **Four Operations at a Glance** (reflect, p 77 to 79)
@@ -1217,17 +1016,13 @@ I can find an inverse and divide, and I know when division is impossible.
 
 Concept image slot: *The four operations and the inverse*. A recap sheet with one panel for each operation and a strip for the inverse. Drawing: White background, 16:9. Top centre in ink: 'z₁ = a + ib, z₂ = c + id'. Four equal panels in a 2 by 2 arrangement. Top left, blue #0072B2 outline: heading 'add', line '(a + c) + i(b + d)'. Top right, orange #E69F00 outline: heading 'subtract', line 'z₁ + (−z₂)'. Bottom left, focus colour #CC79A7 outline: heading 'multiply', line '(ac − bd) + i(ad + bc)'. Bottom right, green #009E73 outline: heading 'divide', line 'z₁ × (1 / z₂), z₂ ≠ 0'. A full width strip at the bottom outlined grey #6B7280: '1 / (a + ib) = a / (a² + b²) + i(−b) / (a² + b²), a + ib ≠ 0'. Visible text: z₁ = a + ib, z₂ = c + id; add; (a + c) + i(b + d); subtract; z₁ + (−z₂); multiply; (ac − bd) + i(ad + bc); divide; z₁ × (1 / z₂), z₂ ≠ 0; 1 / (a + ib) = a / (a² + b²) + i(−b) / (a² + b²), a + ib ≠ 0
 
-#### Topic: Questions: Exit Check on Four Operations
-
-Items: m2.exit1, m2.exit2, m2.exit3.
-
 ### Video specifications
 
 #### Video C4-V201: Adding, subtracting and multiplying complex numbers
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V201 (slot M2.S10.T10.C40.VID1) |
+| 1. Video ID | C4-V201 (slot M2.S7.T7.C12.VID1) |
 | 2. Title | Adding, subtracting and multiplying complex numbers |
 | 3. Covered concept | Sum, difference and product of two complex numbers |
 | 4. Book pages | 77 to 78 |
@@ -1275,7 +1070,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V221 (slot M2.S10.T10.C41.VID1) |
+| 1. Video ID | C4-V221 (slot M2.S7.T7.C13.VID1) |
 | 2. Title | Why the laws of addition still hold |
 | 3. Covered concept | Closure, commutative, associative, identity and inverse laws for addition of complex numbers |
 | 4. Book pages | 77 |
@@ -1319,7 +1114,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V222 (slot M2.S10.T10.C42.VID1) |
+| 1. Video ID | C4-V222 (slot M2.S7.T7.C14.VID1) |
 | 2. Title | Subtraction: finding what must be added |
 | 3. Covered concept | The difference as a missing addend, and why the order matters |
 | 4. Book pages | 77 |
@@ -1361,7 +1156,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V223 (slot M2.S12.T12.C49.VID1) |
+| 1. Video ID | C4-V223 (slot M2.S9.T9.C21.VID1) |
 | 2. Title | Using the product rule with signs and unknowns |
 | 3. Covered concept | Careful use of $(ac - bd) + i(ad + bc)$, special factors and a real product |
 | 4. Book pages | 78 |
@@ -1404,7 +1199,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V224 (slot M2.S12.T12.C50.VID1) |
+| 1. Video ID | C4-V224 (slot M2.S9.T9.C22.VID1) |
 | 2. Title | Laws of multiplication at work |
 | 3. Covered concept | Commutative, associative, identity and distributive laws for multiplication of complex numbers |
 | 4. Book pages | 78 |
@@ -1449,7 +1244,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V202 (slot M2.S14.T14.C53.VID1) |
+| 1. Video ID | C4-V202 (slot M2.S11.T11.C25.VID1) |
 | 2. Title | The multiplicative inverse and division |
 | 3. Covered concept | Multiplicative inverse of a non-zero complex number and the quotient of two complex numbers |
 | 4. Book pages | 78 to 79 |
@@ -1495,7 +1290,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V225 (slot M2.S14.T14.C54.VID1) |
+| 1. Video ID | C4-V225 (slot M2.S11.T11.C26.VID1) |
 | 2. Title | Division as solving for an unknown factor |
 | 3. Covered concept | Quotients of complex numbers, division by $i$ and solving $z_2 w = z_1$ |
 | 4. Book pages | 78 to 79 |
@@ -1536,7 +1331,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V226 (slot M2.S16.T16.C69.VID1) |
+| 1. Video ID | C4-V226 (slot M2.S12.T12.C27.VID1) |
 | 2. Title | Look back: four operations on one pair |
 | 3. Covered concept | Recap of sum, difference, product and quotient with one common mistake |
 | 4. Book pages | 77 to 79 |
@@ -1578,7 +1373,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V203 (slot M2.S13.T13.C52.VID1) |
+| 1. Video ID | C4-V203 (slot M2.S10.T10.C24.VID1) |
 | 2. Title | Writing a mixed expression in the form a + ib |
 | 3. Covered concept | Distributive law and $i^2 = -1$ in a sum of two products |
 | 4. Book pages | 83 |
@@ -1618,7 +1413,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V251 (slot M2.S11.T11.C44.VID1) |
+| 1. Video ID | C4-V251 (slot M2.S8.T8.C16.VID1) |
 | 2. Title | Exercise 4.1 Q5: a difference with two negative signs |
 | 3. Covered concept | Difference of two complex numbers |
 | 4. Book pages | 83 |
@@ -1657,7 +1452,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V252 (slot M2.S11.T11.C46.VID1) |
+| 1. Video ID | C4-V252 (slot M2.S8.T8.C18.VID1) |
 | 2. Title | Exercise 4.1 Q6: subtracting with fractions |
 | 3. Covered concept | Difference of two complex numbers with fractional parts |
 | 4. Book pages | 83 |
@@ -1697,7 +1492,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V253 (slot M2.S11.T11.C48.VID1) |
+| 1. Video ID | C4-V253 (slot M2.S8.T8.C20.VID1) |
 | 2. Title | Exercise 4.1 Q7: a sum in brackets, then a difference |
 | 3. Covered concept | Combined sum and difference of complex numbers |
 | 4. Book pages | 83 |
@@ -1741,7 +1536,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C4-T201 (slot M2.S14.T14.C54.2D1) |
+| 1. Tool ID | C4-T201 (slot M2.S11.T11.C26.2D1) |
 | 2. Title | Complex Operations Step Bench |
 | 3. Concept and pages | Sum, difference, product and quotient of complex numbers (pages 77 to 79) |
 | 4. Objective and purpose | Carry out each of the four operations step by step and check the result. This tool makes each term of a complex number calculation, and the place where $i^2 = -1$ acts, visible. |
@@ -1870,149 +1665,6 @@ Solution:
 
 Answer: $14 + 28i$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m2.mcq1)** (easy)
-
-$(2 - 3i) + (-5 + 7i)$ equals  
-(A) $-3 + 4i$  
-(B) $-3 - 4i$  
-(C) $7 - 10i$  
-(D) $-3 + 10i$
-
-Solution:
-1. Real parts: $2 - 5 = -3$. Imaginary parts: $-3 + 7 = 4$.
-
-Answer: (A) $-3 + 4i$
-
-**Multiple Choice (m2.mcq2)** (easy)
-
-The product $(2 + 3i)(4 - i)$ is  
-(A) $8 - 3i$  
-(B) $11 + 10i$  
-(C) $5 + 10i$  
-(D) $11 - 10i$
-
-Solution:
-1. $(2 + 3i)(4 - i) = 8 - 2i + 12i - 3i^2$.
-2. $= 8 + 10i + 3 = 11 + 10i$.
-
-Answer: (B) $11 + 10i$
-
-**Multiple Choice (m2.mcq3)** (medium)
-
-The multiplicative inverse of $3 + 4i$ is  
-(A) $\frac{3}{25} + \frac{4}{25}i$  
-(B) $\frac{1}{3} + \frac{1}{4i}$  
-(C) $\frac{3}{25} - \frac{4}{25}i$  
-(D) $\frac{3}{7} - \frac{4}{7}i$
-
-Solution:
-1. Here $a = 3$, $b = 4$ and $a^2 + b^2 = 25$.
-2. The inverse is $\frac{a}{a^2 + b^2} + i\,\frac{-b}{a^2 + b^2}$.
-
-Answer: (C) $\frac{3}{25} - \frac{4}{25}i$
-
-**Assertion and Reason (m2.ar)** (medium, competency based)
-
-Assertion (A): The complex number $0 + i0$ has no multiplicative inverse.  
-Reason (R): Every non-zero complex number $a + ib$ has the multiplicative inverse $\frac{a - ib}{a^2 + b^2}$.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. Let $w = x + iy$. The product rule with $a = b = 0$ gives $(0 \cdot x - 0 \cdot y) + i(0 \cdot y + 0 \cdot x) = 0$, so $(0 + i0)w$ can never equal $1$. So A is true.
-2. R is true: multiplying $a + ib$ by $\frac{a - ib}{a^2 + b^2}$ gives $1$ whenever $a^2 + b^2 \neq 0$.
-3. R speaks only about non-zero numbers. It says nothing about $0 + i0$, so it does not explain A. The explanation of A is that every product with $0 + i0$ is $0$.
-
-Answer: (B)
-
-**Case Study (m2.case)** (medium, competency based)
-
-Computer programs draw fractal pictures by repeating the rule $z_{n+1} = z_n^2 + c$ with complex numbers. Take $c = i$ and $z_0 = 0$.  
-(i) Find $z_1$.  
-(ii) Find $z_2$.  
-(iii) Find $z_3$.  
-(iv) Find $z_4$. What happens to the values from now on?  
-(v) Express $\frac{1}{z_2}$ in the form $a + ib$.
-
-Solution:
-1. (i) $z_1 = 0^2 + i = i$.
-2. (ii) $z_2 = i^2 + i = -1 + i$.
-3. (iii) $(-1 + i)^2 = 1 - 2i + i^2 = -2i$, so $z_3 = -2i + i = -i$.
-4. (iv) $z_4 = (-i)^2 + i = -1 + i = z_2$. The rule uses only the previous value, so the values keep alternating between $-1 + i$ and $-i$.
-5. (v) $\frac{1}{-1 + i} = \frac{-1}{2} + i\,\frac{-1}{2}$.
-
-Answer: (i) $i$ (ii) $-1 + i$ (iii) $-i$ (iv) $-1 + i$; the values alternate between $-1 + i$ and $-i$ (v) $-\frac{1}{2} - \frac{1}{2}i$
-
-**Think Deeper (m2.hots)** (hard)
-
-(i) Prove that if $z_1 z_2 = 0$ for complex numbers $z_1, z_2$, then $z_1 = 0$ or $z_2 = 0$. State the laws you use.  
-(ii) Hence find all complex numbers $z$ with $(z - 2 + i)(z + 3i) = 0$.
-
-Solution:
-1. (i) Suppose $z_1 \neq 0$. Then $z_1$ has a multiplicative inverse $z_1^{-1}$.
-2. $z_2 = 1 \cdot z_2 = (z_1^{-1} z_1) z_2$, by the identity, inverse and commutative laws.
-3. $= z_1^{-1}(z_1 z_2)$, by the associative law.
-4. $= z_1^{-1} \cdot 0 = 0$, since the product rule shows that any number times $0$ is $0$. So if $z_1 \neq 0$ then $z_2 = 0$.
-5. (ii) One factor must be zero: $z - 2 + i = 0$ or $z + 3i = 0$.
-
-Answer: (i) Proved. (ii) $z = 2 - i$ or $z = -3i$.
-
-**Think Deeper (m2.hots2)** (hard)
-
-Extension: For which non-zero complex numbers $z = x + iy$ is $z + \frac{1}{z}$ a real number?
-
-Diagram slot (solution side): *Where z plus its reciprocal is real*. The coordinate plane with the whole x-axis except the origin and the unit circle highlighted. Drawing: White background, 16:9, coordinate plane with equal units on both axes, x from -2.5 to 2.5, y from -1.5 to 1.5, thin axes in ink #2B2B2B named 'x' and 'y'. Draw the horizontal axis a second time as a thick green #009E73 line along its whole visible length, broken at the origin by a small hollow circle (white fill, vermilion #D55E00 outline) to show that the origin is excluded. Draw the circle of radius 1 centred at the origin as a thick green curve. Tick labels '1' and '−1' on both axes. Label the circle 'x² + y² = 1' above it to the right, and the highlighted axis 'y = 0' near its right end.
-
-Solution:
-1. $\frac{1}{z} = \frac{x}{x^2 + y^2} + i\,\frac{-y}{x^2 + y^2}$.
-2. The imaginary part of $z + \frac{1}{z}$ is $y - \frac{y}{x^2 + y^2} = y\left(1 - \frac{1}{x^2 + y^2}\right)$.
-3. The sum is real exactly when this is zero: $y = 0$ or $x^2 + y^2 = 1$.
-
-Answer: All non-zero real $z$ (so $y = 0$), and all $z$ with $x^2 + y^2 = 1$.
-
-#### Exit check
-
-**Exit Check (m2.exit1)** (easy)
-
-Simplify $(4 - 2i) - (1 - 5i) + (-3 + i)$.
-
-Solution:
-1. Real parts: $4 - 1 - 3 = 0$.
-2. Imaginary parts: $-2 + 5 + 1 = 4$.
-
-Answer: $0 + 4i$
-
-A wrong answer shows: A wrong imaginary part usually means the minus sign was not applied to both terms of the second bracket.
-
-**Exit Check (m2.exit2)** (medium)
-
-Express $(3 - 2i)(1 + 4i)$ in the form $a + ib$.
-
-Solution:
-1. $(3 - 2i)(1 + 4i) = 3 + 12i - 2i - 8i^2$.
-2. $= 3 + 8 + 10i = 11 + 10i$.
-
-Answer: $11 + 10i$
-
-A wrong answer shows: Getting $-5 + 10i$ shows that $-8i^2$ was read as $-8$ instead of $+8$.
-
-**Exit Check (m2.exit3)** (medium)
-
-Express $\frac{5}{2 + i}$ in the form $a + ib$.
-
-Solution:
-1. $\frac{1}{2 + i} = \frac{2}{5} + i\,\frac{-1}{5}$.
-2. Multiply by $5$.
-
-Answer: $2 - i$
-
-A wrong answer shows: Writing $\frac{5}{2} + \frac{5}{i}$ shows the belief that the inverse splits over a sum.
-
 ### Misconceptions addressed
 
 - MC7: $\frac{1}{a + ib} = \frac{1}{a} + \frac{1}{ib}$. Counter-example: For $a = b = 1$ the left side is $\frac{1 - i}{2}$ and the right side is $1 - i$.
@@ -2045,8 +1697,8 @@ Sections 4.3.5 to 4.3.7, pages 79 to 81. Estimated learning time 130 minutes.
 | Derive and Prove | Derivation of the powers, the contradiction argument (tested in a tool) and the identity proofs. | Teaching cards, M11-CH04-T01 on Two Square Roots and One Symbol (tried before the derivation) |
 | Apply | Solved examples on products, a cube and surds. | Examples 2, 3 and 4 |
 | Practise | Exercise 4.1 questions 1 to 3 and 8 to 10. | ex4.1.q1 to ex4.1.q3, ex4.1.q8 to ex4.1.q10 |
-| Challenge | Lamp case study, assertion and reason, series of powers and a faulty proof. | m3.case, m3.ar, m3.hots, m3.hots2 |
-| Reflect | Two misconceptions and exit check. | Look Back card, m3.exit1 to m3.exit3 |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Two misconceptions. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -2210,10 +1862,6 @@ Items: Ex.3, Ex.4.
 
 Items: 4.1 Q8, 4.1 Q9, 4.1 Q10.
 
-#### Topic: Questions: Challenge on Powers and Identities
-
-Items: m3.mcq1, m3.mcq2, m3.mcq3, m3.ar, m3.case, m3.hots, m3.hots2.
-
 #### Topic: Look Back: Powers and Identities
 
 **Powers, Roots and Identities in Brief** (reflect, p 79 to 81)
@@ -2234,17 +1882,13 @@ I can prove the square of a sum and use the cube identities.
 
 Concept image slot: *Powers, roots and identities on one sheet*. Three panels: the cycle of powers, the rules for negative roots and the family of identities. Drawing: White background, 16:9. Three equal panels side by side. Left panel, blue #0072B2 outline, heading 'powers of i': a small ring with '1' at the right, 'i' at the top, '−1' at the left, '−i' at the bottom and counterclockwise arrows. Middle panel, orange #E69F00 outline, heading 'negative roots': line 'a > 0: √−a = √a i' and below it, in vermilion #D55E00, 'a, b < 0: √a√b ≠ √ab'. Right panel, green #009E73 outline, heading 'identities': three stacked lines '(z₁ ± z₂)²', '(z₁ ± z₂)³', 'z₁² − z₂²'. Visible text: powers of i; 1; i; −1; −i; negative roots; a > 0: √−a = √a i; a, b < 0: √a√b ≠ √ab; identities; (z₁ ± z₂)²; (z₁ ± z₂)³; z₁² − z₂²
 
-#### Topic: Questions: Exit Check on Powers and Identities
-
-Items: m3.exit1, m3.exit2, m3.exit3.
-
 ### Video specifications
 
 #### Video C4-V321: Building the list of powers of i
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V321 (slot M3.S18.T18.C76.VID1) |
+| 1. Video ID | C4-V321 (slot M3.S13.T13.C28.VID1) |
 | 2. Title | Building the list of powers of i |
 | 3. Covered concept | How to investigate successive powers of $i$ |
 | 4. Book pages | 79 |
@@ -2285,7 +1929,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V301 (slot M3.S18.T18.C77.VID1) |
+| 1. Video ID | C4-V301 (slot M3.S13.T13.C29.VID1) |
 | 2. Title | The four values of the powers of i |
 | 3. Covered concept | Integer powers of $i$ and their cycle of period four |
 | 4. Book pages | 79 to 80 |
@@ -2328,7 +1972,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V322 (slot M3.S18.T18.C78.VID1) |
+| 1. Video ID | C4-V322 (slot M3.S13.T13.C30.VID1) |
 | 2. Title | Several powers of i in one expression |
 | 3. Covered concept | Sums and products of integer powers of $i$ |
 | 4. Book pages | 79 |
@@ -2370,7 +2014,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V323 (slot M3.S21.T21.C87.VID1) |
+| 1. Video ID | C4-V323 (slot M3.S16.T16.C39.VID1) |
 | 2. Title | Square roots of a negative number, and the symbol |
 | 3. Covered concept | The two square roots of a negative real number and the meaning of $\sqrt{-a}$ |
 | 4. Book pages | 79 |
@@ -2411,7 +2055,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V302 (slot M3.S21.T21.C88.VID1) |
+| 1. Video ID | C4-V302 (slot M3.S16.T16.C40.VID1) |
 | 2. Title | The product rule for square roots and where it breaks |
 | 3. Covered concept | The limits of $\sqrt{a}\sqrt{b} = \sqrt{ab}$ |
 | 4. Book pages | 79 to 81 |
@@ -2455,7 +2099,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V324 (slot M3.S22.T22.C89.VID1) |
+| 1. Video ID | C4-V324 (slot M3.S17.T17.C41.VID1) |
 | 2. Title | Proving the square of a sum, one law at a time |
 | 3. Covered concept | Proof of $(z_1 + z_2)^2 = z_1^2 + 2z_1 z_2 + z_2^2$ |
 | 4. Book pages | 80 |
@@ -2496,7 +2140,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V325 (slot M3.S22.T22.C90.VID1) |
+| 1. Video ID | C4-V325 (slot M3.S17.T17.C42.VID1) |
 | 2. Title | Getting the other identities and using them |
 | 3. Covered concept | Identities for differences, cubes and the difference of two squares |
 | 4. Book pages | 80 |
@@ -2541,7 +2185,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V326 (slot M3.S26.T26.C115.VID1) |
+| 1. Video ID | C4-V326 (slot M3.S20.T20.C53.VID1) |
 | 2. Title | Look back: powers, roots and identities |
 | 3. Covered concept | Recap of the cycle of powers, square roots of negative numbers and identities |
 | 4. Book pages | 79 to 81 |
@@ -2585,7 +2229,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V351 (slot M3.S19.T19.C80.VID1) |
+| 1. Video ID | C4-V351 (slot M3.S14.T14.C32.VID1) |
 | 2. Title | Example 2: products of multiples of i |
 | 3. Covered concept | Collecting real factors and powers of $i$ |
 | 4. Book pages | 80 |
@@ -2627,7 +2271,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V352 (slot M3.S23.T23.C92.VID1) |
+| 1. Video ID | C4-V352 (slot M3.S18.T18.C44.VID1) |
 | 2. Title | Example 3: cubing a difference |
 | 3. Covered concept | The identity for $(z_1 - z_2)^3$ |
 | 4. Book pages | 81 |
@@ -2668,7 +2312,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V353 (slot M3.S23.T23.C94.VID1) |
+| 1. Video ID | C4-V353 (slot M3.S18.T18.C46.VID1) |
 | 2. Title | Example 4: a product with a negative number under the root |
 | 3. Covered concept | Rewriting a negative root with $i$ before multiplying |
 | 4. Book pages | 81 |
@@ -2709,7 +2353,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V354 (slot M3.S20.T20.C82.VID1) |
+| 1. Video ID | C4-V354 (slot M3.S15.T15.C34.VID1) |
 | 2. Title | Exercise 4.1 Q1: two multiples of i |
 | 3. Covered concept | Product of two multiples of $i$ |
 | 4. Book pages | 82 |
@@ -2748,7 +2392,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V355 (slot M3.S20.T20.C84.VID1) |
+| 1. Video ID | C4-V355 (slot M3.S15.T15.C36.VID1) |
 | 2. Title | Exercise 4.1 Q2: adding two powers of i |
 | 3. Covered concept | Sum of two integer powers of $i$ |
 | 4. Book pages | 82 |
@@ -2788,7 +2432,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V303 (slot M3.S20.T20.C86.VID1) |
+| 1. Video ID | C4-V303 (slot M3.S15.T15.C38.VID1) |
 | 2. Title | A negative power of i |
 | 3. Covered concept | Reducing $i^{-39}$ with the cycle of powers |
 | 4. Book pages | 82 |
@@ -2827,7 +2471,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V356 (slot M3.S24.T24.C96.VID1) |
+| 1. Video ID | C4-V356 (slot M3.S19.T19.C48.VID1) |
 | 2. Title | Exercise 4.1 Q8: a fourth power by squaring twice |
 | 3. Covered concept | Fourth power of a complex number |
 | 4. Book pages | 83 |
@@ -2867,7 +2511,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V357 (slot M3.S24.T24.C98.VID1) |
+| 1. Video ID | C4-V357 (slot M3.S19.T19.C50.VID1) |
 | 2. Title | Exercise 4.1 Q9: a cube with a fraction |
 | 3. Covered concept | The identity for $(z_1 + z_2)^3$ with a fractional real part |
 | 4. Book pages | 83 |
@@ -2908,7 +2552,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V304 (slot M3.S24.T24.C100.VID1) |
+| 1. Video ID | C4-V304 (slot M3.S19.T19.C52.VID1) |
 | 2. Title | Cubing a complex number with two negative terms |
 | 3. Covered concept | The cube identity applied to a complex number |
 | 4. Book pages | 83 |
@@ -2950,7 +2594,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C4-T301 (slot M3.S18.T18.C76.2D1) |
+| 1. Tool ID | C4-T301 (slot M3.S13.T13.C28.2D1) |
 | 2. Title | Power Dial and Root Rule Tester |
 | 3. Concept and pages | Cycle of powers of $i$ and the product of square roots (pages 79 to 80) |
 | 4. Objective and purpose | Predict values of $i^n$ and decide when $\sqrt{a}\sqrt{b} = \sqrt{ab}$ holds. This tool makes the period four cycle of $i^n$ and the sign change in $\sqrt{a}\sqrt{b}$ visible. |
@@ -3011,7 +2655,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Specification |
 |---|---|
-| 1. Tool ID | M11-CH04-T01 (slot M3.S21.T21.C87.2D1) |
+| 1. Tool ID | M11-CH04-T01 (slot M3.S16.T16.C39.2D1) |
 | 2. Tool name | Root Rule Breaker |
 | 3. Class and subject | Class 11 Mathematics |
 | 4. Chapter | Chapter 4: Complex Numbers and Quadratic Equations |
@@ -3287,145 +2931,6 @@ Solution:
 
 Answer: $-\frac{22}{3} - \frac{107}{27}i$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m3.mcq1)** (easy)
-
-$i^{57}$ equals  
-(A) $i$  
-(B) $-1$  
-(C) $-i$  
-(D) $1$
-
-Solution:
-1. $57 = 4 \times 14 + 1$, so $i^{57} = i$.
-
-Answer: (A) $i$
-
-**Multiple Choice (m3.mcq2)** (medium)
-
-$\sqrt{-16} \times \sqrt{-25}$ equals  
-(A) $20$  
-(B) $-20$  
-(C) $20i$  
-(D) $-20i$
-
-Solution:
-1. $\sqrt{-16} = 4i$ and $\sqrt{-25} = 5i$.
-2. $(4i)(5i) = 20i^2 = -20$.
-
-Answer: (B) $-20$
-
-**Multiple Choice (m3.mcq3)** (easy)
-
-$(1 + i)^2$ equals  
-(A) $0$  
-(B) $2$  
-(C) $2i$  
-(D) $-2i$
-
-Solution:
-1. $(1 + i)^2 = 1 + 2i + i^2 = 2i$.
-
-Answer: (C) $2i$
-
-**Assertion and Reason (m3.ar)** (medium, competency based)
-
-Assertion (A): For every integer $n$, $i^n + i^{n + 1} + i^{n + 2} + i^{n + 3} = 0$.  
-Reason (R): $1 + i + i^2 + i^3 = 0$, and the given sum equals $i^n (1 + i + i^2 + i^3)$.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. $1 + i + i^2 + i^3 = 1 + i - 1 - i = 0$, and $i^n$ is a common factor. So R is true.
-2. The sum is therefore $i^n \times 0 = 0$, so A is true and R explains it.
-
-Answer: (A)
-
-**Case Study (m3.case)** (medium, competency based)
-
-The controller of a decorative lamp stores a number which starts at $1$. At every tick it multiplies the stored number by $i$. The lamp shows white for $1$, yellow for $i$, red for $-1$ and blue for $-i$.  
-(i) Which colour does the lamp show after $3$ ticks?  
-(ii) Which colour does it show after $50$ ticks?  
-(iii) After the $100$th tick, at which tick does it next show red?  
-(iv) A reverse button divides the stored number by $i$. Starting again from $1$, which colour appears after pressing it $15$ times?  
-(v) Starting again from $1$, find the sum of the numbers stored after ticks $1, 2, 3, \dots, 100$.
-
-Solution:
-1. After $n$ ticks the stored number is $i^n$.
-2. (i) $i^3 = -i$: blue.
-3. (ii) $50 = 4 \times 12 + 2$, so $i^{50} = -1$: red.
-4. (iii) Red means $n$ leaves remainder $2$ on division by $4$. The first such $n$ after $100$ is $102$.
-5. (iv) The number is $i^{-15}$. Since $-15 = 4 \times (-4) + 1$, it is $i$: yellow.
-6. (v) Each block of four consecutive powers adds to $0$. The $100$ terms form $25$ blocks, so the sum is $0$.
-
-Answer: (i) blue (ii) red (iii) tick $102$ (iv) yellow (v) $0$
-
-**Think Deeper (m3.hots)** (hard)
-
-Extension: Evaluate $\sum_{n = 1}^{13} \left(i^n + i^{n + 1}\right)$.
-
-Solution:
-1. Since $i^n + i^{n + 1} = i^n (1 + i)$, the sum is $(1 + i)(i + i^2 + \dots + i^{13})$.
-2. The first $12$ powers form three blocks of four, each with sum $0$.
-3. So $i + i^2 + \dots + i^{13} = i^{13} = i$.
-4. The required sum is $(1 + i)\,i = -1 + i$.
-
-Answer: $-1 + i$
-
-**Think Deeper (m3.hots2)** (hard)
-
-A student writes: $1 = \sqrt{1} = \sqrt{(-1)(-1)} = \sqrt{-1}\,\sqrt{-1} = i \times i = -1$.  
-Identify the faulty step and explain it.
-
-Solution:
-1. $1 = \sqrt{1}$ and $\sqrt{1} = \sqrt{(-1)(-1)}$ are correct.
-2. The step $\sqrt{(-1)(-1)} = \sqrt{-1}\,\sqrt{-1}$ uses $\sqrt{ab} = \sqrt{a}\sqrt{b}$ with $a$ and $b$ both negative.
-3. The rule does not hold in that case: the left side is $1$ and the right side is $-1$.
-
-Answer: The third equality is false, because $\sqrt{ab} \neq \sqrt{a}\sqrt{b}$ when $a, b$ are both negative.
-
-#### Exit check
-
-**Exit Check (m3.exit1)** (easy)
-
-Find $i^{99} + i^{-18}$ in the form $a + ib$.
-
-Solution:
-1. $99 = 4 \times 24 + 3$, so $i^{99} = -i$.
-2. $-18 = 4 \times (-5) + 2$, so $i^{-18} = -1$.
-
-Answer: $-1 - i$
-
-A wrong answer shows: An error here usually comes from taking a negative remainder for a negative exponent.
-
-**Exit Check (m3.exit2)** (medium)
-
-Find $\sqrt{-18} \times \sqrt{-2}$.
-
-Solution:
-1. $\sqrt{-18} = 3\sqrt{2}\,i$ and $\sqrt{-2} = \sqrt{2}\,i$.
-2. The product is $6i^2 = -6$.
-
-Answer: $-6$
-
-A wrong answer shows: Answering $6$ shows that the product rule for roots was applied to two negative numbers.
-
-**Exit Check (m3.exit3)** (medium)
-
-Express $(2 - i)^3$ in the form $a + ib$.
-
-Solution:
-1. $(2 - i)^3 = 8 - 12i + 6i^2 - i^3$.
-2. $= 8 - 12i - 6 + i = 2 - 11i$.
-
-Answer: $2 - 11i$
-
-A wrong answer shows: A wrong sign shows that $i^2$ and $i^3$ are not yet reduced correctly inside the identity.
-
 ### Misconceptions addressed
 
 - MC3: $\sqrt{a}\sqrt{b} = \sqrt{ab}$ for all real numbers. Counter-example: $\sqrt{-4}\sqrt{-9} = (2i)(3i) = -6$, but $\sqrt{36} = 6$.
@@ -3459,8 +2964,8 @@ Sections 4.4, pages 81 to 83. Estimated learning time 130 minutes.
 | Derive and Prove | The inverse formula and all five results. | Teaching cards, C4-V402, C4-V425 |
 | Apply | Solved examples on an inverse and a quotient. | Examples 5 and 6, C4-V403 |
 | Practise | Exercise 4.1 questions 11 to 14. | ex4.1.q11 to ex4.1.q14 |
-| Challenge | Audio filter case study, assertion and reason and two extension problems. | m4.case, m4.ar, m4.hots, m4.hots2 |
-| Reflect | Two misconceptions and exit check. | Look Back card, m4.exit1 to m4.exit3 |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Two misconceptions. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -3608,10 +3113,6 @@ There is no such rule for sums. $|z_1 + z_2| = |z_1| + |z_2|$ is not true in gen
 
 Concept image slot: *The product rule for modulus in four steps*. A chain proving $|z_1 z_2| = |z_1|\,|z_2|$ through the square of the modulus, with a warning that sums do not behave this way. Drawing: 16:9, white background. Upper part: four ink boxes in a row joined by three arrows: "|z₁ z₂|²", then "(z₁ z₂)(conjugate of z₁ z₂)", then "(z₁ z̄₁)(z₂ z̄₂)", then "|z₁|² |z₂|²". Above the arrows, in grey (#6B7280), from left to right: "w w̄ = |w|²", "split and regroup", "w w̄ = |w|²". A fourth arrow goes down from the last box to a green (#009E73) box "|z₁ z₂| = |z₁| |z₂|", with the grey tag "square roots of non-negative numbers" beside this arrow. Bottom left, a vermilion (#D55E00) box with two lines: "sums: no such rule" and "|1 + i| = √2 but |1| + |i| = 2". Visible text: |z₁ z₂|²; (z₁ z₂)(conjugate of z₁ z₂); (z₁ z̄₁)(z₂ z̄₂); |z₁|² |z₂|²; w w̄ = |w|²; split and regroup; |z₁ z₂| = |z₁| |z₂|; square roots of non-negative numbers; sums: no such rule; |1 + i| = √2 but |1| + |i| = 2
 
-#### Topic: Questions: Challenge on Modulus and Conjugate
-
-Items: m4.mcq1, m4.mcq2, m4.mcq3, m4.ar, m4.case, m4.hots, m4.hots2.
-
 #### Topic: Look Back: Modulus and Conjugate
 
 **Modulus and Conjugate in Brief** (reflect, p 81)
@@ -3632,17 +3133,13 @@ I know which claims about modulus are false.
 
 Concept image slot: *Modulus and conjugate on one map*. A concept map linking $z = a + ib$, its modulus and conjugate, the product $z\,\overline{z} = |z|^2$, the inverse formula, the rules that split and the one that does not. Drawing: 16:9, white background. Centre top box "z = a + ib". Arrow down left to a blue (#0072B2) box "|z| = √(a² + b²)"; arrow down right to an orange (#E69F00) box "z̄ = a − ib". Arrows from both boxes meet in a box below the centre "z z̄ = |z|²", with one arrow down from it to a green (#009E73) box "z⁻¹ = z̄ / |z|², z ≠ 0". Left column, ink box with two lines: "× and ÷: modulus splits" and "+ − × ÷: conjugate splits"; under it in grey (#6B7280) "divisor not 0". Right column, vermilion (#D55E00) box: "|z₁ + z₂| ≠ |z₁| + |z₂| in general". Visible text: z = a + ib; |z| = √(a² + b²); z̄ = a − ib; z z̄ = |z|²; z⁻¹ = z̄ / |z|², z ≠ 0; × and ÷: modulus splits; + − × ÷: conjugate splits; divisor not 0; |z₁ + z₂| ≠ |z₁| + |z₂| in general
 
-#### Topic: Questions: Exit Check on Modulus and Conjugate
-
-Items: m4.exit1, m4.exit2, m4.exit3.
-
 ### Video specifications
 
 #### Video C4-V421: How big is a complex number: the modulus
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V421 (slot M4.S28.T28.C122.VID1) |
+| 1. Video ID | C4-V421 (slot M4.S21.T21.C54.VID1) |
 | 2. Title | How big is a complex number: the modulus |
 | 3. Covered concept | Modulus of $a + ib$ |
 | 4. Book pages | 81 |
@@ -3682,7 +3179,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V422 (slot M4.S28.T28.C123.VID1) |
+| 1. Video ID | C4-V422 (slot M4.S21.T21.C55.VID1) |
 | 2. Title | The partner number: the conjugate |
 | 3. Covered concept | Conjugate of $a + ib$ |
 | 4. Book pages | 81 |
@@ -3722,7 +3219,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V401 (slot M4.S29.T29.C124.VID1) |
+| 1. Video ID | C4-V401 (slot M4.S22.T22.C56.VID1) |
 | 2. Title | A number times its conjugate, and the inverse |
 | 3. Covered concept | $z\,\overline{z} = \vert z\vert ^2$ and $z^{-1} = \frac{\overline{z}}{\vert z\vert ^2}$ |
 | 4. Book pages | 81 |
@@ -3763,7 +3260,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V423 (slot M4.S29.T29.C125.VID1) |
+| 1. Video ID | C4-V423 (slot M4.S22.T22.C57.VID1) |
 | 2. Title | Dividing by making the denominator real |
 | 3. Covered concept | $\frac{z_1}{z_2} = \frac{z_1\,\overline{z_2}}{\vert z_2\vert ^2}$ |
 | 4. Book pages | 81 to 82 |
@@ -3803,7 +3300,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V424 (slot M4.S32.T32.C138.VID1) |
+| 1. Video ID | C4-V424 (slot M4.S25.T25.C70.VID1) |
 | 2. Title | How to test a claim before trying to prove it |
 | 3. Covered concept | Testing conjectures and finding counter examples |
 | 4. Book pages | 81 |
@@ -3843,7 +3340,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V425 (slot M4.S32.T32.C139.VID1) |
+| 1. Video ID | C4-V425 (slot M4.S25.T25.C71.VID1) |
 | 2. Title | Why the conjugate passes through the operations |
 | 3. Covered concept | Conjugate of sums, differences, products and quotients |
 | 4. Book pages | 81 |
@@ -3885,7 +3382,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V402 (slot M4.S32.T32.C140.VID1) |
+| 1. Video ID | C4-V402 (slot M4.S25.T25.C72.VID1) |
 | 2. Title | Moduli of products and quotients |
 | 3. Covered concept | $\vert z_1 z_2\vert  = \vert z_1\vert \,\vert z_2\vert $ and $\left\vert \frac{z_1}{z_2}\right\vert  = \frac{\vert z_1\vert }{\vert z_2\vert }$ |
 | 4. Book pages | 81 |
@@ -3931,7 +3428,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V426 (slot M4.S34.T34.C155.VID1) |
+| 1. Video ID | C4-V426 (slot M4.S26.T26.C73.VID1) |
 | 2. Title | Look back: modulus and conjugate without slips |
 | 3. Covered concept | Review of modulus, conjugate, inverse and the five results |
 | 4. Book pages | 81 |
@@ -3973,7 +3470,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V451 (slot M4.S30.T30.C127.VID1) |
+| 1. Video ID | C4-V451 (slot M4.S23.T23.C59.VID1) |
 | 2. Title | Solving: the inverse of a complex number |
 | 3. Covered concept | Multiplicative inverse by the conjugate |
 | 4. Book pages | 82 |
@@ -4014,7 +3511,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V452 (slot M4.S30.T30.C129.VID1) |
+| 1. Video ID | C4-V452 (slot M4.S23.T23.C61.VID1) |
 | 2. Title | Solving: a quotient with surds and a negative power of i |
 | 3. Covered concept | Division by the conjugate and powers of $i$ |
 | 4. Book pages | 82 |
@@ -4056,7 +3553,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V453 (slot M4.S31.T31.C131.VID1) |
+| 1. Video ID | C4-V453 (slot M4.S24.T24.C63.VID1) |
 | 2. Title | Solving: inverse of 4 minus 3i |
 | 3. Covered concept | Multiplicative inverse by the conjugate |
 | 4. Book pages | 83 |
@@ -4096,7 +3593,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V403 (slot M4.S31.T31.C133.VID1) |
+| 1. Video ID | C4-V403 (slot M4.S24.T24.C65.VID1) |
 | 2. Title | The inverse of a number containing a surd |
 | 3. Covered concept | Multiplicative inverse by the conjugate |
 | 4. Book pages | 83 |
@@ -4135,7 +3632,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V454 (slot M4.S31.T31.C135.VID1) |
+| 1. Video ID | C4-V454 (slot M4.S24.T24.C67.VID1) |
 | 2. Title | Solving: inverse of minus i |
 | 3. Covered concept | Inverse of a purely imaginary number |
 | 4. Book pages | 83 |
@@ -4176,7 +3673,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V455 (slot M4.S31.T31.C137.VID1) |
+| 1. Video ID | C4-V455 (slot M4.S24.T24.C69.VID1) |
 | 2. Title | Solving: simplify the top and the bottom first |
 | 3. Covered concept | Product of conjugates and division by an imaginary number |
 | 4. Book pages | 83 |
@@ -4219,7 +3716,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Specification |
 |---|---|
-| 1. Tool ID | M11-CH04-T02 (slot M4.S29.T29.C125.2D1) |
+| 1. Tool ID | M11-CH04-T02 (slot M4.S22.T22.C57.2D1) |
 | 2. Tool name | Product and Conjugate Compare Lab |
 | 3. Class and subject | Class 11 Mathematics |
 | 4. Chapter | Chapter 4: Complex Numbers and Quadratic Equations |
@@ -4342,7 +3839,7 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (pulses once for
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C4-T401 (slot M4.S32.T32.C138.2D1) |
+| 1. Tool ID | C4-T401 (slot M4.S25.T25.C70.2D1) |
 | 2. Title | Conjugate and Modulus Test Bench |
 | 3. Concept and pages | Properties of modulus and conjugate (pages 81) |
 | 4. Objective and purpose | Test claimed properties on chosen numbers and separate laws from false claims. This tool makes the difference between a property that always holds and a claim that fails visible. |
@@ -4503,143 +4000,6 @@ Solution:
 
 Answer: $\frac{\sqrt{5}}{14} - \frac{3}{14}i$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m4.mcq1)** (easy)
-
-If $z = -2 - 5i$, then $\overline{z}$ is  
-(A) $2 + 5i$  
-(B) $2 - 5i$  
-(C) $-2 - 5i$  
-(D) $-2 + 5i$
-
-Solution:
-1. Keep the real part $-2$ and change the sign of the imaginary part.
-
-Answer: (D) $-2 + 5i$
-
-**Multiple Choice (m4.mcq2)** (medium)
-
-$|(3 + 4i)(5 - 12i)|$ equals  
-(A) $18$  
-(B) $65$  
-(C) $63$  
-(D) $17$
-
-Solution:
-1. $|(3 + 4i)(5 - 12i)| = |3 + 4i|\,|5 - 12i| = 5 \times 13 = 65$.
-
-Answer: (B) $65$
-
-**Multiple Choice (m4.mcq3)** (easy)
-
-For a non-zero complex number $z$, the multiplicative inverse $z^{-1}$ equals  
-(A) $\frac{z}{|z|}$  
-(B) $\frac{\overline{z}}{|z|}$  
-(C) $\frac{\overline{z}}{|z|^2}$  
-(D) $\frac{z}{|z|^2}$
-
-Solution:
-1. Since $z\,\overline{z} = |z|^2$, we get $z \cdot \frac{\overline{z}}{|z|^2} = 1$.
-
-Answer: (C) $\frac{\overline{z}}{|z|^2}$
-
-**Assertion and Reason (m4.ar)** (medium, competency based)
-
-Assertion (A): If $|z| = 1$, then $\frac{1}{z} = z$.  
-Reason (R): $z\,\overline{z} = |z|^2$ for every complex number $z$.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. R is true: $(a + ib)(a - ib) = a^2 + b^2$.
-2. If $|z| = 1$ then by R, $z\,\overline{z} = 1$, so $\frac{1}{z} = \overline{z}$, not $z$.
-3. One case is enough to show that A is false: $|i| = 1$, but $\frac{1}{i} = -i$, which is not $i$. So A is false and R is true.
-
-Answer: (D)
-
-**Case Study (m4.case)** (medium, competency based)
-
-In signal processing, the effect of an audio filter on a tone of one particular pitch is described by a complex number $H$. The modulus $|H|$ is the factor by which the filter changes the strength of the tone. For one tone, $H = \frac{3 + 4i}{1 + 2i}$.  
-(i) Find $|3 + 4i|$ and $|1 + 2i|$.  
-(ii) Without dividing, find the strength factor $|H|$.  
-(iii) Express $H$ in the form $a + ib$.  
-(iv) Check that your answer to (iii) has the modulus found in (ii).  
-(v) Two such filters are joined one after the other, so that the combined number is $H^2$. Find the combined strength factor.
-
-Solution:
-1. (i) $|3 + 4i| = \sqrt{9 + 16} = 5$ and $|1 + 2i| = \sqrt{5}$.
-2. (ii) $|H| = \frac{|3 + 4i|}{|1 + 2i|} = \frac{5}{\sqrt{5}} = \sqrt{5}$.
-3. (iii) $H = \frac{(3 + 4i)(1 - 2i)}{5} = \frac{11 - 2i}{5} = \frac{11}{5} - \frac{2}{5}i$.
-4. (iv) $|H| = \frac{\sqrt{121 + 4}}{5} = \frac{\sqrt{125}}{5} = \sqrt{5}$.
-5. (v) $|H^2| = |H|^2 = 5$.
-
-Answer: (i) $5$ and $\sqrt{5}$ (ii) $\sqrt{5}$ (iii) $\frac{11}{5} - \frac{2}{5}i$ (iv) it agrees (v) $5$
-
-**Think Deeper (m4.hots)** (hard)
-
-Extension: Let $z$ be a complex number with $|z| = 1$ and $z \neq -1$. Prove that the real part of $\frac{z - 1}{z + 1}$ is $0$.
-
-Solution:
-1. Let $z = x + iy$. Multiply above and below by $\overline{z + 1} = \overline{z} + 1$: $\frac{z - 1}{z + 1} = \frac{(z - 1)(\overline{z} + 1)}{|z + 1|^2}$.
-2. The numerator is $z\,\overline{z} + z - \overline{z} - 1 = |z|^2 - 1 + (z - \overline{z})$.
-3. Here $|z|^2 = 1$ and $z - \overline{z} = 2iy$.
-4. So $\frac{z - 1}{z + 1} = \frac{2iy}{|z + 1|^2}$. Since $|z + 1|^2$ is a positive real number, the real part is $0$.
-
-Answer: The quotient equals $0 + i\,\frac{2y}{|z + 1|^2}$, so its real part is $0$.
-
-**Think Deeper (m4.hots2)** (hard)
-
-Extension: Find the complex number $z$ for which $|z| + z = 2 + 8i$.
-
-Solution:
-1. Let $z = x + iy$. Then $\sqrt{x^2 + y^2} + x + iy = 2 + 8i$.
-2. Equate parts: $y = 8$ and $\sqrt{x^2 + 64} = 2 - x$.
-3. Square: $x^2 + 64 = 4 - 4x + x^2$, so $x = -15$.
-4. Check: $2 - x = 17 \geq 0$ and $\sqrt{225 + 64} = 17$.
-
-Answer: $z = -15 + 8i$
-
-#### Exit check
-
-**Exit Check (m4.exit1)** (easy)
-
-For $z = -6 + 8i$, write $\overline{z}$ and $|z|$.
-
-Solution:
-1. $\overline{z} = -6 - 8i$.
-2. $|z| = \sqrt{36 + 64} = 10$.
-
-Answer: $\overline{z} = -6 - 8i$, $|z| = 10$.
-
-A wrong answer shows: Writing $6 - 8i$ or $6 + 8i$ shows that the sign of the real part was changed, as well as or instead of the sign of the imaginary part.
-
-**Exit Check (m4.exit2)** (medium)
-
-Find the multiplicative inverse of $1 - 4i$.
-
-Solution:
-1. $\overline{z} = 1 + 4i$ and $|z|^2 = 17$.
-
-Answer: $\frac{1}{17} + \frac{4}{17}i$
-
-A wrong answer shows: A denominator of $-15$ shows that $|z|^2$ was computed as $1 - 16$.
-
-**Exit Check (m4.exit3)** (medium)
-
-Without multiplying out, find $|(1 + i)(2 - i)(1 + 3i)|$.
-
-Solution:
-1. The modulus of a product is the product of the moduli.
-2. $\sqrt{2} \times \sqrt{5} \times \sqrt{10} = \sqrt{100} = 10$.
-
-Answer: $10$
-
-A wrong answer shows: Adding the three moduli instead of multiplying them shows the product rule is not yet secure.
-
 ### Misconceptions addressed
 
 - MC4: $|z_1 + z_2| = |z_1| + |z_2|$ always. Counter-example: For $z_1 = 1$ and $z_2 = i$: $|1 + i| = \sqrt{2}$ while $|1| + |i| = 2$.
@@ -4673,8 +4033,8 @@ Sections 4.5, pages 83 to 84. Estimated learning time 100 minutes.
 | Derive and Prove | Distance formula gives the modulus; the real axis bisects PQ at right angles. | Cards: Modulus as Distance, Conjugate as Mirror Image |
 | Apply | Partly worked examples on ordered pairs and reflected points. | Teaching cards |
 | Practise | Plotting and reading tasks in the explorer. | C4-T501, M11-CH04-T03, MCQs |
-| Challenge | Drone map case study, assertion and reason, integer points and a rectangle. | m5.case, m5.ar, m5.hots, m5.hots2 |
-| Reflect | No order on complex numbers, key ideas and exit check. | Look Back card, m5.exit1 to m5.exit3 |
+| Challenge | This section has no textbook exercise; practice comes in the miscellaneous exercise of the last module. | Miscellaneous Exercise in the last module |
+| Reflect | No order on complex numbers, key ideas. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -4780,10 +4140,6 @@ In the Argand Plane Lab, Tab 1, place a second point at the same distance as the
 
 Concept image slot: *A line has one order; what about a plane?*. On the left two real numbers in order on a line. On the right the points for $1 + 4i$ and $3 + i$, one higher and one further right, with the question of which is greater left open. Drawing: 16:9, white background, two panels separated by a grey (#6B7280) vertical line. Left panel: a horizontal number line with a blue (#0072B2) dot labelled "−2" and, to its right, a blue dot labelled "3"; above the line write "−2 < 3". Right panel: a coordinate plane without ticks or numbers, equal units. Plot an orange (#E69F00) dot at drawing position $(1, 4)$ labelled "1 + 4i" and a blue dot at drawing position $(3, 1)$ labelled "3 + i". Beside the first write "higher up" and beside the second "further right", both in grey. At the top of the right panel, in pink (#CC79A7): "which is greater?". Visible text: −2; 3; −2 < 3; 1 + 4i; 3 + i; higher up; further right; which is greater?
 
-#### Topic: Questions: Challenge on Argand Plane
-
-Items: m5.mcq1, m5.mcq2, m5.mcq3, m5.ar, m5.case, m5.hots, m5.hots2.
-
 #### Topic: Look Back: Argand Plane
 
 **The Picture in Brief** (reflect, p 83 to 84)
@@ -4802,17 +4158,13 @@ I can explain conjugate as a reflection.
 
 Concept image slot: *The Argand plane in one picture*. The real and imaginary axes, a general number $z = x + iy$ with its distance from the origin, its conjugate as a mirror image, and general points on the axes. Drawing: 16:9, white background, plane centred, no ticks and no numbers. Name the horizontal axis "real axis" at its right end and the vertical axis "imaginary axis" at its top; mark the origin "O". Plot a blue (#0072B2) dot at drawing position $(3, 2)$ labelled "z = x + iy" and an orange (#E69F00) dot at $(3, -2)$ labelled "z̄ = x − iy". Draw a solid blue segment from O to the first dot labelled "|z|". Join the two dots with a grey (#6B7280) dashed vertical segment and mark a right angle where it meets the horizontal axis. On the horizontal axis left of O put a dot labelled "a + i0"; on the vertical axis above the level of the first dot put a dot labelled "0 + ib". Visible text: real axis; imaginary axis; O; z = x + iy; z̄ = x − iy; |z|; a + i0; 0 + ib
 
-#### Topic: Questions: Exit Check on Argand Plane
-
-Items: m5.exit1, m5.exit2, m5.exit3.
-
 ### Video specifications
 
 #### Video C4-V521: From a number line to a plane: a warm up
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V521 (slot M5.S36.T36.C162.VID1) |
+| 1. Video ID | C4-V521 (slot M5.S27.T27.C74.VID1) |
 | 2. Title | From a number line to a plane: a warm up |
 | 3. Covered concept | Why a complex number needs more room than a line |
 | 4. Book pages | 83 |
@@ -4852,7 +4204,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V501 (slot M5.S36.T36.C163.VID1) |
+| 1. Video ID | C4-V501 (slot M5.S27.T27.C75.VID1) |
 | 2. Title | The Argand plane: every complex number is a point |
 | 3. Covered concept | Representing complex numbers as points of a plane |
 | 4. Book pages | 83 |
@@ -4893,7 +4245,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V522 (slot M5.S36.T36.C164.VID1) |
+| 1. Video ID | C4-V522 (slot M5.S27.T27.C76.VID1) |
 | 2. Title | The real axis and the imaginary axis |
 | 3. Covered concept | Complex numbers on the two axes |
 | 4. Book pages | 84 |
@@ -4935,7 +4287,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V502 (slot M5.S37.T37.C165.VID1) |
+| 1. Video ID | C4-V502 (slot M5.S28.T28.C77.VID1) |
 | 2. Title | Modulus as distance from the origin |
 | 3. Covered concept | Geometrical meaning of the modulus |
 | 4. Book pages | 84 |
@@ -4976,7 +4328,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V523 (slot M5.S37.T37.C166.VID1) |
+| 1. Video ID | C4-V523 (slot M5.S28.T28.C78.VID1) |
 | 2. Title | The conjugate as a mirror image |
 | 3. Covered concept | Geometrical meaning of the conjugate |
 | 4. Book pages | 84 |
@@ -5018,7 +4370,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V524 (slot M5.S37.T37.C167.VID1) |
+| 1. Video ID | C4-V524 (slot M5.S28.T28.C79.VID1) |
 | 2. Title | Why there is no greater complex number |
 | 3. Covered concept | Complex numbers are not compared by greater than and less than |
 | 4. Book pages | 84 |
@@ -5059,7 +4411,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V525 (slot M5.S39.T39.C182.VID1) |
+| 1. Video ID | C4-V525 (slot M5.S29.T29.C80.VID1) |
 | 2. Title | Look back: reading the Argand plane |
 | 3. Covered concept | Review of points, axes, distance and mirror image |
 | 4. Book pages | 83 to 84 |
@@ -5103,7 +4455,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C4-T501 (slot M5.S36.T36.C162.2D1) |
+| 1. Tool ID | C4-T501 (slot M5.S27.T27.C74.2D1) |
 | 2. Title | Argand Plane Explorer |
 | 3. Concept and pages | Complex numbers as points; modulus as distance; conjugate as reflection (pages 83 to 84) |
 | 4. Objective and purpose | Move between a complex number, its point, its modulus and its conjugate. This tool makes a complex number, its position, its distance from the origin and its mirror image visible together. |
@@ -5165,7 +4517,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Specification |
 |---|---|
-| 1. Tool ID | M11-CH04-T03 (slot M5.S36.T36.C163.2D1) |
+| 1. Tool ID | M11-CH04-T03 (slot M5.S27.T27.C75.2D1) |
 | 2. Tool name | Argand Plane Lab |
 | 3. Class and subject | Class 11 Mathematics |
 | 4. Chapter | Chapter 4: Complex Numbers and Quadratic Equations |
@@ -5291,152 +4643,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (pulses once for
 
 ### Practice and assessment
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m5.mcq1)** (easy)
-
-The point representing $-3i$ in the Argand plane lies  
-(A) on the real axis  
-(B) on the imaginary axis  
-(C) on the line $y = x$  
-(D) in the second quadrant
-
-Solution:
-1. $-3i = 0 + i(-3)$ is the point $(0, -3)$.
-
-Answer: (B) on the imaginary axis
-
-**Multiple Choice (m5.mcq2)** (medium)
-
-The mirror image, in the real axis, of the point representing $-4 + 7i$ represents  
-(A) $4 + 7i$  
-(B) $4 - 7i$  
-(C) $-4 - 7i$  
-(D) $7 - 4i$
-
-Solution:
-1. Reflection in the real axis gives the conjugate.
-2. $\overline{-4 + 7i} = -4 - 7i$.
-
-Answer: (C) $-4 - 7i$
-
-**Multiple Choice (m5.mcq3)** (easy)
-
-The distance of the point representing $6 - 8i$ from the origin is  
-(A) $10$  
-(B) $-2$  
-(C) $14$  
-(D) $100$
-
-Solution:
-1. $|6 - 8i| = \sqrt{36 + 64} = 10$.
-
-Answer: (A) $10$
-
-**Assertion and Reason (m5.ar)** (medium, competency based)
-
-Assertion (A): The points representing $z$ and $\overline{z}$ are at the same distance from the origin.  
-Reason (R): The point representing $\overline{z}$ is the mirror image of the point representing $z$ in the imaginary axis.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. $|\overline{z}| = \sqrt{x^2 + (-y)^2} = |z|$, so A is true.
-2. The conjugate $x - iy$ is the point $(x, -y)$, the mirror image in the real axis, not the imaginary axis. So R is false.
-
-Answer: (C)
-
-**Case Study (m5.case)** (medium, competency based)
-
-A drone team uses the Argand plane as a map. The control station is at the origin, and the number $x + iy$ means a position $x$ metres east and $y$ metres north of the station (negative values mean west or south).  
-(i) Drone 1 is at $z = 30 + 40i$. How far is it from the station?  
-(ii) Drone 2 is at the position $\overline{z}$. Write this number and say how the two positions are related.  
-(iii) How far apart are drone 1 and drone 2?  
-(iv) Drone 3 is at $-14 + 48i$. Compare its distance from the station with that of drone 1. Does it follow that the two numbers are equal?  
-(v) Drone 4 must be on the imaginary axis at the same distance from the station as drone 1. Write both possible numbers.
-
-Diagram slot (solution side): *Drone positions on the plane*. The control station at the origin, drone 1 at $30 + 40i$, drone 2 at $30 - 40i$, drone 3 at $-14 + 48i$ and the two possible places $50i$ and $-50i$ of drone 4, all except the station on a circle of radius $50$. Drawing: White background, equal units on both axes, each from $-60$ to $60$, no tick numbers. Name the horizontal axis "real axis (east)" and the vertical axis "imaginary axis (north)"; mark the origin "O". Draw a thin grey (#6B7280) dashed circle of radius $50$ about the origin. Plot blue (#0072B2) dots at $(30, 40)$ labelled "drone 1: 30 + 40i", at $(30, -40)$ labelled "drone 2: 30 − 40i" and at $(-14, 48)$ labelled "drone 3: −14 + 48i" (label to the upper left). Plot green (#009E73) dots at $(0, 50)$ labelled "50i" (label to the upper right) and at $(0, -50)$ labelled "−50i". Draw a solid ink segment from O to drone 1 labelled "50 m", and a solid pink (#CC79A7) vertical segment from drone 1 to drone 2 labelled "80 m".
-
-Solution:
-1. (i) $|30 + 40i| = \sqrt{900 + 1600} = 50$, so $50$ metres.
-2. (ii) $\overline{z} = 30 - 40i$, the mirror image of drone 1 in the real axis (the east to west line).
-3. (iii) Both have real part $30$; the heights are $40$ and $-40$. The distance is $80$ metres.
-4. (iv) $|-14 + 48i| = \sqrt{196 + 2304} = 50$. The distances are equal, but the numbers are not, because their parts differ.
-5. (v) A point on the imaginary axis at distance $50$ is $50i$ or $-50i$.
-
-Answer: (i) $50$ m (ii) $30 - 40i$, reflection in the real axis (iii) $80$ m (iv) both $50$ m, numbers not equal (v) $50i$ or $-50i$
-
-**Think Deeper (m5.hots)** (hard)
-
-How many complex numbers $x + iy$ with $x$ and $y$ integers satisfy $|x + iy| = \sqrt{65}$? List them and describe where their points lie.
-
-Diagram slot (solution side): *Integer points at distance root 65*. The Argand plane with the circle of radius $\sqrt{65}$ centred at O and the sixteen points with integer coordinates on it: $\pm 1 \pm 8i$, $\pm 8 \pm i$, $\pm 4 \pm 7i$ and $\pm 7 \pm 4i$. Drawing: Equal unit axes from $-10$ to $10$ both ways with integer ticks. Draw a thin circle of radius $\sqrt{65}$ (about $8.06$ units) centred at the origin. Plot filled dots at $(1, 8)$, $(-1, 8)$, $(-1, -8)$, $(1, -8)$, $(8, 1)$, $(-8, 1)$, $(-8, -1)$, $(8, -1)$, $(4, 7)$, $(-4, 7)$, $(-4, -7)$, $(4, -7)$, $(7, 4)$, $(-7, 4)$, $(-7, -4)$, $(7, -4)$ and label each with its complex number.
-
-Solution:
-1. $|x + iy| = \sqrt{65}$ means $x^2 + y^2 = 65$.
-2. Testing $x^2 = 0, 1, 4, 9, \dots, 64$, the pairs of squares adding to $65$ are $1 + 64$ and $16 + 49$. Since $65$ is not a square, no point lies on an axis.
-3. From $1 + 64$: $\pm 1 \pm 8i$ and $\pm 8 \pm i$, which gives $8$ numbers.
-4. From $16 + 49$: $\pm 4 \pm 7i$ and $\pm 7 \pm 4i$, which gives $8$ numbers.
-5. All points are at distance $\sqrt{65}$ from the origin, so they lie on the circle of radius $\sqrt{65}$ centred at O.
-
-Answer: $16$ numbers: $\pm 1 \pm 8i$, $\pm 8 \pm i$, $\pm 4 \pm 7i$, $\pm 7 \pm 4i$, all on the circle of radius $\sqrt{65}$ about the origin.
-
-**Think Deeper (m5.hots2)** (hard)
-
-Let $z = x + iy$ with $x \neq 0$ and $y \neq 0$.  
-(i) Show that the points representing $z$, $\overline{z}$, $-z$ and $-\overline{z}$ are the corners of a rectangle.  
-(ii) Find the area of this rectangle for $z = 3 + 2i$.
-
-Diagram slot (solution side): *Rectangle from a number and its three partners*. The points for $3 + 2i$, $3 - 2i$, $-3 - 2i$ and $-3 + 2i$ joined into a rectangle of width $6$ and height $4$ with area $24$. Drawing: White background, equal units, horizontal axis from $-5$ to $5$ and vertical axis from $-4$ to $4$, no tick numbers. Name the horizontal axis "real axis" and the vertical axis "imaginary axis"; mark the origin "O". Plot blue (#0072B2) dots at $(3, 2)$ labelled "z = 3 + 2i", at $(3, -2)$ labelled "z̄ = 3 − 2i", at $(-3, -2)$ labelled "−z = −3 − 2i" and at $(-3, 2)$ labelled "−z̄ = −3 + 2i", each label outside the rectangle. Join the four points in that order and back to the first with green (#009E73) segments, shading the inside very lightly green. Write "2|x| = 6" along the top side and "2|y| = 4" along the right side. Mark a small right angle at each corner. Write "area = 24" inside the rectangle, in the lower right part, clear of the axes.
-
-Solution:
-1. (i) The points are $(x, y)$, $(x, -y)$, $(-x, -y)$ and $(-x, y)$.
-2. The sides joining $(x, y)$ to $(x, -y)$ and $(-x, -y)$ to $(-x, y)$ are vertical, each of length $2|y|$.
-3. The other two sides are horizontal, each of length $2|x|$. So adjacent sides are at right angles and the figure is a rectangle.
-4. (ii) The sides are $6$ and $4$, so the area is $24$.
-
-Answer: (i) A rectangle with sides $2|x|$ and $2|y|$. (ii) $24$ square units.
-
-#### Exit check
-
-**Exit Check (m5.exit1)** (easy)
-
-Which complex number is represented by the point $(-5, 2)$? Which number is represented by its mirror image in the real axis?
-
-Solution:
-1. The point $(-5, 2)$ stands for $-5 + 2i$.
-2. Its mirror image $(-5, -2)$ stands for $-5 - 2i$.
-
-Answer: $-5 + 2i$ and $-5 - 2i$.
-
-A wrong answer shows: Swapping the parts, as in $2 - 5i$, shows that the two axes are still being confused.
-
-**Exit Check (m5.exit2)** (easy)
-
-Find the distance from the origin of the point representing $-7 - 24i$.
-
-Solution:
-1. $|-7 - 24i| = \sqrt{49 + 576} = \sqrt{625} = 25$.
-
-Answer: $25$
-
-A wrong answer shows: Answering $31$ shows that the legs were added instead of using $\sqrt{x^2 + y^2}$.
-
-**Exit Check (m5.exit3)** (medium)
-
-A point lies on the imaginary axis, $4$ units below the origin. Which complex number does it represent, and what is the conjugate of that number?
-
-Solution:
-1. The point $(0, -4)$ stands for $-4i$.
-2. The conjugate of $-4i$ is $4i$.
-
-Answer: $-4i$; its conjugate is $4i$.
-
-A wrong answer shows: Answering $-4$ shows that a point on the imaginary axis is being read as a real number.
-
 ### Misconceptions addressed
 
 - MC6: Complex numbers can be compared with $>$ and $<$ like real numbers. Counter-example: $2 + 3i$ and $3 + 2i$ are two different points at the same distance from the origin; neither is greater.
@@ -5469,7 +4675,7 @@ Sections 4.1 to 4.5, pages 85 to 88. Estimated learning time 150 minutes.
 | Derive and Prove | Proofs in Example 8 and the miscellaneous questions. | eg8, misc.q2, misc.q4, misc.q6, misc.q10, misc.q13 |
 | Apply | Miscellaneous examples. | eg7, eg8 |
 | Practise | Miscellaneous Exercise questions 1 to 14. | misc.q1 to misc.q14, C4-V601, C4-V602 |
-| Challenge | Chapter test with case based and long questions. | test.q1 to test.q14 |
+| Challenge | The miscellaneous exercise and the mixed examples, at the difficulty of the book. | Questions: Miscellaneous Exercise |
 | Reflect | Summary sheet and concept map. | Chapter Summary |
 
 **Recall (retrieval) questions**
@@ -5521,10 +4727,6 @@ Items: Ex.7, Ex.8.
 
 Items: Misc Q1, Misc Q2, Misc Q3, Misc Q4, Misc Q5, Misc Q6, Misc Q7, Misc Q8, Misc Q9, Misc Q10, Misc Q11, Misc Q12, Misc Q13, Misc Q14.
 
-#### Topic: Questions: Chapter Test
-
-Items: test.q1, test.q2, test.q3, test.q4, test.q5, test.q6, test.q7, test.q8, test.q9, test.q10, test.q11, test.q12, test.q13, test.q14.
-
 #### Topic: Chapter Summary
 
 **Summary Sheet and Concept Map** (reflect, p 87)
@@ -5561,7 +4763,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V621 (slot M6.S41.T41.C189.VID1) |
+| 1. Video ID | C4-V621 (slot M6.S30.T30.C81.VID1) |
 | 2. Title | Choose the method before you calculate |
 | 3. Covered concept | Selecting a method for a mixed problem |
 | 4. Book pages | 85 to 86 |
@@ -5603,7 +4805,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V622 (slot M6.S41.T41.C190.VID1) |
+| 1. Video ID | C4-V622 (slot M6.S30.T30.C82.VID1) |
 | 2. Title | Do the same thing to both sides |
 | 3. Covered concept | Taking the modulus or conjugate of both sides of an equation |
 | 4. Book pages | 85 to 86 |
@@ -5645,7 +4847,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V651 (slot M6.S42.T42.C192.VID1) |
+| 1. Video ID | C4-V651 (slot M6.S31.T31.C84.VID1) |
 | 2. Title | Solving: the conjugate of a quotient |
 | 3. Covered concept | Conjugate after reducing to the standard form |
 | 4. Book pages | 85 |
@@ -5686,7 +4888,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V652 (slot M6.S42.T42.C194.VID1) |
+| 1. Video ID | C4-V652 (slot M6.S31.T31.C86.VID1) |
 | 2. Title | Solving: proving that the squares add to one |
 | 3. Covered concept | Using the conjugate to prove a relation between parts |
 | 4. Book pages | 85 |
@@ -5727,7 +4929,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V653 (slot M6.S43.T43.C196.VID1) |
+| 1. Video ID | C4-V653 (slot M6.S32.T32.C88.VID1) |
 | 2. Title | Solving: a cube built from powers of i |
 | 3. Covered concept | Powers of $i$ and the cube of a complex number |
 | 4. Book pages | 85 |
@@ -5768,7 +4970,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V654 (slot M6.S43.T43.C198.VID1) |
+| 1. Video ID | C4-V654 (slot M6.S32.T32.C90.VID1) |
 | 2. Title | Solving: the real part of a product |
 | 3. Covered concept | Real part of a product of complex numbers |
 | 4. Book pages | 85 |
@@ -5807,7 +5009,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V655 (slot M6.S43.T43.C200.VID1) |
+| 1. Video ID | C4-V655 (slot M6.S32.T32.C92.VID1) |
 | 2. Title | Solving: reducing a two bracket expression |
 | 3. Covered concept | Reducing to the standard form |
 | 4. Book pages | 86 |
@@ -5848,7 +5050,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V656 (slot M6.S43.T43.C202.VID1) |
+| 1. Video ID | C4-V656 (slot M6.S32.T32.C94.VID1) |
 | 2. Title | Solving: a proof with a square root |
 | 3. Covered concept | Modulus on both sides of an equation |
 | 4. Book pages | 86 |
@@ -5889,7 +5091,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V657 (slot M6.S43.T43.C204.VID1) |
+| 1. Video ID | C4-V657 (slot M6.S32.T32.C96.VID1) |
 | 2. Title | Solving: the modulus of a quotient of sums |
 | 3. Covered concept | Simplify sums first, then use the quotient rule |
 | 4. Book pages | 86 |
@@ -5928,7 +5130,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V658 (slot M6.S43.T43.C206.VID1) |
+| 1. Video ID | C4-V658 (slot M6.S32.T32.C98.VID1) |
 | 2. Title | Solving: a proof using the modulus of a square |
 | 3. Covered concept | Modulus on both sides of an equation |
 | 4. Book pages | 86 |
@@ -5968,7 +5170,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V659 (slot M6.S43.T43.C208.VID1) |
+| 1. Video ID | C4-V659 (slot M6.S32.T32.C100.VID1) |
 | 2. Title | Solving: a real part and an imaginary part |
 | 3. Covered concept | Conjugate, division, real and imaginary parts |
 | 4. Book pages | 86 |
@@ -6007,7 +5209,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V601 (slot M6.S43.T43.C210.VID1) |
+| 1. Video ID | C4-V601 (slot M6.S32.T32.C102.VID1) |
 | 2. Title | Finding real numbers from a conjugate condition |
 | 3. Covered concept | Conjugate and equality of complex numbers |
 | 4. Book pages | 86 |
@@ -6048,7 +5250,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V660 (slot M6.S43.T43.C212.VID1) |
+| 1. Video ID | C4-V660 (slot M6.S32.T32.C104.VID1) |
 | 2. Title | Solving: the modulus of a difference of quotients |
 | 3. Covered concept | Simplify each quotient before taking the modulus |
 | 4. Book pages | 86 |
@@ -6088,7 +5290,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V661 (slot M6.S43.T43.C214.VID1) |
+| 1. Video ID | C4-V661 (slot M6.S32.T32.C106.VID1) |
 | 2. Title | Solving: a relation from a cube |
 | 3. Covered concept | Equality of complex numbers applied to a cube |
 | 4. Book pages | 86 |
@@ -6128,7 +5330,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V602 (slot M6.S43.T43.C216.VID1) |
+| 1. Video ID | C4-V602 (slot M6.S32.T32.C108.VID1) |
 | 2. Title | Using a modulus of one |
 | 3. Covered concept | $\beta\,\overline{\beta} = 1$ and the modulus of a product |
 | 4. Book pages | 86 |
@@ -6169,7 +5371,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V662 (slot M6.S43.T43.C218.VID1) |
+| 1. Video ID | C4-V662 (slot M6.S32.T32.C110.VID1) |
 | 2. Title | Solving: counting non-zero integer solutions |
 | 3. Covered concept | Modulus and an equation in an exponent |
 | 4. Book pages | 86 |
@@ -6209,7 +5411,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V663 (slot M6.S43.T43.C220.VID1) |
+| 1. Video ID | C4-V663 (slot M6.S32.T32.C112.VID1) |
 | 2. Title | Solving: a product of four sums of squares |
 | 3. Covered concept | Product rule for modulus used repeatedly |
 | 4. Book pages | 86 |
@@ -6249,7 +5451,7 @@ Concept image slot: *Concept map of the chapter*. The chapter as a map: the equa
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C4-V664 (slot M6.S43.T43.C222.VID1) |
+| 1. Video ID | C4-V664 (slot M6.S32.T32.C114.VID1) |
 | 2. Title | Solving: the least positive power that gives one |
 | 3. Covered concept | Simplify the base, then use the cycle of powers of $i$ |
 | 4. Book pages | 86 |
@@ -6581,255 +5783,6 @@ Solution:
 
 Answer: $1$
 
-#### Chapter test
-
-**Chapter Test (test.q1)** (easy)
-
-If $(2x - 3) + i(y + 1) = 7 - 4i$, where $x, y$ are real, then $(x, y)$ is  
-(A) $(5, -5)$  
-(B) $(2, -5)$  
-(C) $(5, 3)$  
-(D) $(5, -3)$
-
-Solution:
-1. $2x - 3 = 7$ gives $x = 5$.
-2. $y + 1 = -4$ gives $y = -5$.
-
-Answer: (A) $(5, -5)$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q2)** (easy)
-
-$(1 + 2i)(3 - i)$ equals  
-(A) $3 - 2i$  
-(B) $5 + 5i$  
-(C) $1 + 5i$  
-(D) $5 - 7i$
-
-Solution:
-1. $(1 + 2i)(3 - i) = 3 - i + 6i - 2i^2 = 5 + 5i$.
-
-Answer: (B) $5 + 5i$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q3)** (easy)
-
-$i^{103}$ equals  
-(A) $1$  
-(B) $i$  
-(C) $-1$  
-(D) $-i$
-
-Solution:
-1. $103 = 4 \times 25 + 3$, so $i^{103} = i^3 = -i$.
-
-Answer: (D) $-i$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q4)** (medium)
-
-The modulus of $\frac{3 - 4i}{1 + i}$ is  
-(A) $5$  
-(B) $5\sqrt{2}$  
-(C) $\frac{5}{\sqrt{2}}$  
-(D) $\frac{1}{\sqrt{2}}$
-
-Solution:
-1. $\frac{|3 - 4i|}{|1 + i|} = \frac{5}{\sqrt{2}}$.
-
-Answer: (C) $\frac{5}{\sqrt{2}}$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q5)** (easy)
-
-In the Argand plane, the points representing $5 - 2i$ and $5 + 2i$ are mirror images of each other in  
-(A) the real axis  
-(B) the imaginary axis  
-(C) the line $y = x$  
-(D) the line $y = -x$
-
-Solution:
-1. The two numbers are conjugates of each other, and conjugation reflects in the real axis.
-
-Answer: (A) the real axis
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q6)** (medium)
-
-The additive inverse and the multiplicative inverse of $i$ are, in this order,  
-(A) $-i$ and $i$  
-(B) $-i$ and $-i$  
-(C) $i$ and $-i$  
-(D) $-1$ and $1$
-
-Solution:
-1. $i + (-i) = 0$, so the additive inverse is $-i$.
-2. $i(-i) = 1$, so the multiplicative inverse is also $-i$.
-
-Answer: (B) $-i$ and $-i$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q7)** (medium, competency based)
-
-Assertion (A): $\sqrt{-9} \times \sqrt{-16} = -12$.  
-Reason (R): $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$ holds for all real numbers $a$ and $b$.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. $\sqrt{-9}\,\sqrt{-16} = (3i)(4i) = -12$, so A is true.
-2. R fails when both numbers are negative: it would give $\sqrt{144} = 12$. So R is false.
-
-Answer: (C)
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q8)** (medium, competency based)
-
-A communications engineer describes the effect of each stage of an amplifier on a certain signal by a complex number. Stage P multiplies the signal by $p = 3 - 4i$ and stage Q by $q = 1 + i$. The strength factor of a stage is the modulus of its number, and stages joined one after another multiply their numbers.  
-(i) Find the strength factor of each stage.  
-(ii) Find the number $pq$ of the combined system in the form $a + ib$.  
-(iii) Verify that the strength factor of the combined system is the product of the two strength factors.  
-(iv) A third stage must undo stage P, that is, its number $r$ satisfies $pr = 1$. Find $r$.
-
-Solution:
-1. (i) $|p| = \sqrt{9 + 16} = 5$ and $|q| = \sqrt{2}$.
-2. (ii) $pq = (3 - 4i)(1 + i) = 3 + 3i - 4i + 4 = 7 - i$.
-3. (iii) $|7 - i| = \sqrt{50} = 5\sqrt{2} = |p|\,|q|$.
-4. (iv) $r = \frac{\overline{p}}{|p|^2} = \frac{3 + 4i}{25}$.
-
-Answer: (i) $5$ and $\sqrt{2}$ (ii) $7 - i$ (iii) both are $5\sqrt{2}$ (iv) $\frac{3}{25} + \frac{4}{25}i$
-
-Marking scheme:
-- (i) Both moduli (1)
-- (ii) Product $7 - i$ (1)
-- (iii) Modulus of the product and comparison (1)
-- (iv) Inverse of $p$ (1)
-
-**Chapter Test (test.q9)** (medium, competency based)
-
-A designer draws a logo on the Argand plane, with one unit equal to one centimetre. The corner P represents $z = 4 + 3i$. The logo is symmetric about the real axis, so there is a corner Q that is the mirror image of P in the real axis. O is the origin.  
-(i) Write the complex number represented by Q.  
-(ii) Find the distances OP and OQ.  
-(iii) Find the length PQ.  
-(iv) Find the area of triangle OPQ.
-
-Diagram slot (solution side): *Triangle of the logo corners*. The origin $O$, the corner $P$ for $4 + 3i$ and its mirror image $Q$ for $4 - 3i$, forming a triangle with base $PQ = 6$ cm and height $4$ cm. Drawing: White background, equal units, horizontal axis from $-1$ to $6$ and vertical axis from $-4$ to $4$, unnumbered ticks at every integer. Name the horizontal axis "real axis" and the vertical axis "imaginary axis"; mark the origin "O". Plot ink dots at $(4, 3)$ labelled "P: 4 + 3i" and at $(4, -3)$ labelled "Q: 4 − 3i". Draw triangle OPQ with green (#009E73) sides and a very light green fill. Write "5 cm" beside OP and again beside OQ. Write "PQ = 6 cm" to the right of the side PQ. Draw the height from O to the point $(4, 0)$ as a pink (#CC79A7) dashed segment along the axis, labelled "4 cm" above it, with a right angle mark at $(4, 0)$. Write "area = 12 cm²" inside the triangle below the axis.
-
-Solution:
-1. (i) Q represents $\overline{z} = 4 - 3i$.
-2. (ii) $OP = |4 + 3i| = 5$ cm and $OQ = |4 - 3i| = 5$ cm.
-3. (iii) P and Q have the same real part and imaginary parts $3$ and $-3$, so $PQ = 6$ cm.
-4. (iv) Take PQ as base. The height from O is $4$ cm, so the area is $\frac{1}{2} \times 6 \times 4 = 12$ square centimetres.
-
-Answer: (i) $4 - 3i$ (ii) $5$ cm each (iii) $6$ cm (iv) $12$ square centimetres
-
-Marking scheme:
-- (i) Conjugate (1)
-- (ii) Both distances (1)
-- (iii) Length of PQ (1)
-- (iv) Area (1)
-
-**Chapter Test (test.q10)** (medium, competency based)
-
-A program starts with $S = 0$ and, for $n = 1, 2, 3, \dots, 30$ in turn, adds $i^n$ to $S$. Find the final value of $S$ in the form $a + ib$.
-
-Solution:
-1. $S = i + i^2 + \dots + i^{30}$.
-2. Any four consecutive powers add to $0$. The first $28$ terms make $7$ such blocks.
-3. So $S = i^{29} + i^{30} = i - 1$.
-
-Answer: $-1 + i$
-
-Marking scheme:
-- Grouping into blocks of four with sum $0$ (1)
-- Reducing $i^{29}$ and $i^{30}$ (1)
-- Answer in the form $a + ib$ (1)
-
-**Chapter Test (test.q11)** (medium, competency based)
-
-In an alternating current circuit, the voltage $V$, current $I$ and impedance $Z$ are complex numbers with $V = IZ$. If $V = 10 + 5i$ volts and $Z = 3 + 4i$ ohms, find the current $I$ in the form $a + ib$ and find $|I|$.
-
-Solution:
-1. $I = \frac{V}{Z} = \frac{10 + 5i}{3 + 4i} \times \frac{3 - 4i}{3 - 4i}$.
-2. $= \frac{30 - 40i + 15i + 20}{25} = \frac{50 - 25i}{25} = 2 - i$ amperes.
-3. $|I| = \sqrt{4 + 1} = \sqrt{5}$ amperes.
-
-Answer: $I = 2 - i$ amperes and $|I| = \sqrt{5}$ amperes.
-
-Marking scheme:
-- $I = \frac{V}{Z}$ and multiplying by the conjugate (1)
-- $I = 2 - i$ (1)
-- $|I| = \sqrt{5}$ (1)
-
-**Chapter Test (test.q12)** (easy)
-
-Express $(7 - 2i) - (3 + 5i) + i(2 - i)$ in the form $a + ib$.
-
-Solution:
-1. $i(2 - i) = 2i - i^2 = 1 + 2i$.
-2. $(7 - 2i) - (3 + 5i) + (1 + 2i) = 5 - 5i$.
-
-Answer: $5 - 5i$
-
-Marking scheme:
-- Simplifying $i(2 - i)$ (1)
-- Collecting real and imaginary parts (1)
-
-**Chapter Test (test.q13)** (medium)
-
-Express $(1 - 2i)^3$ in the form $a + ib$.
-
-Solution:
-1. $(1 - 2i)^3 = 1 - 3(2i) + 3(2i)^2 - (2i)^3$.
-2. $= 1 - 6i - 12 + 8i = -11 + 2i$.
-
-Answer: $-11 + 2i$
-
-Marking scheme:
-- Correct expansion with the cube identity (1)
-- Reducing powers of $i$ and final answer (1)
-
-**Chapter Test (test.q14)** (hard)
-
-Let $z_1 = 2 + 3i$ and $z_2 = 1 - 2i$.  
-(i) Find $\overline{z_1}$, $|z_2|$ and $z_1 z_2$.  
-(ii) Verify that $\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}$.  
-(iii) Express $\frac{z_1}{z_2}$ in the form $a + ib$.  
-(iv) Prove that $\left|\frac{w_1}{w_2}\right| = \frac{|w_1|}{|w_2|}$ for complex numbers $w_1, w_2$ with $w_2 \neq 0$, using $|w_1 w_2| = |w_1|\,|w_2|$. Then use it to check the modulus of your answer to (iii).
-
-Solution:
-1. (i) $\overline{z_1} = 2 - 3i$, $|z_2| = \sqrt{5}$ and $z_1 z_2 = 2 - 4i + 3i + 6 = 8 - i$.
-2. (ii) $\overline{z_1 z_2} = 8 + i$ and $\overline{z_1}\,\overline{z_2} = (2 - 3i)(1 + 2i) = 8 + i$.
-3. (iii) $\frac{z_1}{z_2} = \frac{(2 + 3i)(1 + 2i)}{5} = -\frac{4}{5} + \frac{7}{5}i$.
-4. (iv) Let $w = \frac{w_1}{w_2}$. Then $w w_2 = w_1$, so $|w|\,|w_2| = |w_1|$. Since $|w_2| \neq 0$, $|w| = \frac{|w_1|}{|w_2|}$.
-5. Check: $\frac{\sqrt{16 + 49}}{5} = \frac{\sqrt{65}}{5}$ and $\frac{|z_1|}{|z_2|} = \frac{\sqrt{13}}{\sqrt{5}} = \frac{\sqrt{65}}{5}$.
-
-Answer: (i) $2 - 3i$, $\sqrt{5}$, $8 - i$ (ii) both equal $8 + i$ (iii) $-\frac{4}{5} + \frac{7}{5}i$ (iv) proved; both moduli equal $\frac{\sqrt{65}}{5}$
-
-Marking scheme:
-- (i) All three values (1)
-- (ii) Both sides computed (1)
-- (iii) Quotient using the conjugate (1)
-- (iv) Proof from the product rule (1)
-- (iv) Numerical check (1)
-
 ### Misconceptions addressed
 
 - MC3: $\sqrt{a}\sqrt{b} = \sqrt{ab}$ for all real numbers. Counter-example: $\sqrt{-4}\sqrt{-9} = (2i)(3i) = -6$, but $\sqrt{36} = 6$.
@@ -6857,26 +5810,13 @@ Marking scheme:
 | Misc Q13 | (c) independent practice | medium | M6 |
 | Misc Q14 | (b) guided practice with hints | medium | M6 |
 
-### Chapter test blueprint
-
-| Question type | Number | Marks each | Modules covered |
-|---|---|---|---|
-| Multiple choice | 6 | 1 | M1 to M5 |
-| Assertion and reason (competency) | 1 | 1 | M3 |
-| Case-based (competency) | 2 | 4 | M4 and M5 |
-| Applied short answer (competency) | 2 | 3 | M3 and M4 |
-| Short answer | 2 | 2 | M2 and M3 |
-| Long answer | 1 | 5 | M4 |
-
-Total: 30 marks. The questions, answer key and step-wise marking scheme are in the final module above.
-
 ### Spaced-review plan
 
 | When | Items that reappear in Recall |
 |---|---|
-| After 1 week | m1.exit1, m2.exit1, m3.exit1, 4.1 Q8 |
-| After 3 weeks | m4.exit1, 4.1 Q14, Misc Q3, Misc Q7 |
-| After 6 weeks | m5.exit1, Misc Q5, Misc Q11, Misc Q14 |
+| After 1 week | Ex.1, 4.1 Q5, 4.1 Q1, 4.1 Q8 |
+| After 3 weeks | 4.1 Q11, 4.1 Q14, Misc Q3, Misc Q7 |
+| After 6 weeks | Ex.8, Misc Q5, Misc Q11, Misc Q14 |
 
 ### Summary sheet
 
@@ -6973,7 +5913,7 @@ Total: 30 marks. The questions, answer key and step-wise marking scheme are in t
 
 ### Correctness and numbering
 
-- 147 machine checks (sympy) on 104 questions all pass. Proof-type items are checked on instances.
+- 43 machine checks (sympy) on 36 questions all pass. Proof-type items are checked on instances.
 - Example and exercise numbers match the chapter inventory; the build fails on a missing or unlisted number.
 
 ### Items the author is unsure about

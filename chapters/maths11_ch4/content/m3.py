@@ -283,94 +283,7 @@ $\left(-2 - \frac{1}{3}i\right)^3$""",
       answer=r"$-\frac{22}{3} - \frac{107}{27}i$",
       verify=[r"eq((-2 - R(1,3)*i_)**3, -R(22,3) - R(107,27)*i_)"]),
 
-    q(qid="m3.mcq1", kind="mcq", level="easy",
-      question=r"""$i^{57}$ equals
-(A) $i$
-(B) $-1$
-(C) $-i$
-(D) $1$""",
-      steps=[r"$57 = 4 \times 14 + 1$, so $i^{57} = i$."],
-      answer=r"(A) $i$",
-      verify=[r"eq(i_**57, i_)"]),
-    q(qid="m3.mcq2", kind="mcq", level="medium",
-      question=r"""$\sqrt{-16} \times \sqrt{-25}$ equals
-(A) $20$
-(B) $-20$
-(C) $20i$
-(D) $-20i$""",
-      steps=[r"$\sqrt{-16} = 4i$ and $\sqrt{-25} = 5i$.", r"$(4i)(5i) = 20i^2 = -20$."],
-      answer=r"(B) $-20$",
-      verify=[r"eq(sqrt(-16)*sqrt(-25), -20)"]),
-    q(qid="m3.mcq3", kind="mcq", level="easy",
-      question=r"""$(1 + i)^2$ equals
-(A) $0$
-(B) $2$
-(C) $2i$
-(D) $-2i$""",
-      steps=[r"$(1 + i)^2 = 1 + 2i + i^2 = 2i$."],
-      answer=r"(C) $2i$",
-      verify=[r"eq((1 + i_)**2, 2*i_)"]),
-    q(qid="m3.ar", kind="ar", level="medium", competency=True,
-      question=r"""Assertion (A): For every integer $n$, $i^n + i^{n + 1} + i^{n + 2} + i^{n + 3} = 0$.
-Reason (R): $1 + i + i^2 + i^3 = 0$, and the given sum equals $i^n (1 + i + i^2 + i^3)$.
-Choose the correct option.
-(A) Both A and R are true and R is the correct explanation of A.
-(B) Both A and R are true but R is not the correct explanation of A.
-(C) A is true but R is false.
-(D) A is false but R is true.""",
-      steps=[r"$1 + i + i^2 + i^3 = 1 + i - 1 - i = 0$, and $i^n$ is a common factor. So R is true.",
-             r"The sum is therefore $i^n \times 0 = 0$, so A is true and R explains it."],
-      answer=r"(A)",
-      verify=[r"all(eq(i_**k_ + i_**(k_ + 1) + i_**(k_ + 2) + i_**(k_ + 3), 0) for k_ in range(-6, 7))"]),
-    q(qid="m3.case", kind="case", level="medium", competency=True,
-      question=r"""The controller of a decorative lamp stores a number which starts at $1$. At every tick it multiplies the stored number by $i$. The lamp shows white for $1$, yellow for $i$, red for $-1$ and blue for $-i$.
-(i) Which colour does the lamp show after $3$ ticks?
-(ii) Which colour does it show after $50$ ticks?
-(iii) After the $100$th tick, at which tick does it next show red?
-(iv) A reverse button divides the stored number by $i$. Starting again from $1$, which colour appears after pressing it $15$ times?
-(v) Starting again from $1$, find the sum of the numbers stored after ticks $1, 2, 3, \dots, 100$.""",
-      steps=[r"After $n$ ticks the stored number is $i^n$.",
-             r"(i) $i^3 = -i$: blue.",
-             r"(ii) $50 = 4 \times 12 + 2$, so $i^{50} = -1$: red.",
-             r"(iii) Red means $n$ leaves remainder $2$ on division by $4$. The first such $n$ after $100$ is $102$.",
-             r"(iv) The number is $i^{-15}$. Since $-15 = 4 \times (-4) + 1$, it is $i$: yellow.",
-             r"(v) Each block of four consecutive powers adds to $0$. The $100$ terms form $25$ blocks, so the sum is $0$."],
-      answer=r"(i) blue (ii) red (iii) tick $102$ (iv) yellow (v) $0$",
-      verify=[r"eq(i_**3, -i_)", r"eq(i_**50, -1)", r"eq(i_**102, -1)", r"eq(i_**(-15), i_)",
-              r"eq(sum(i_**k_ for k_ in range(1, 101)), 0)"]),
-    q(qid="m3.hots", kind="hots", level="hard",
-      question=r"""Extension: Evaluate $\sum_{n = 1}^{13} \left(i^n + i^{n + 1}\right)$.""",
-      steps=[r"Since $i^n + i^{n + 1} = i^n (1 + i)$, the sum is $(1 + i)(i + i^2 + \dots + i^{13})$.",
-             r"The first $12$ powers form three blocks of four, each with sum $0$.",
-             r"So $i + i^2 + \dots + i^{13} = i^{13} = i$.",
-             r"The required sum is $(1 + i)\,i = -1 + i$."],
-      answer=r"$-1 + i$",
-      verify=[r"eq(sum(i_**k_ + i_**(k_ + 1) for k_ in range(1, 14)), -1 + i_)"]),
-    q(qid="m3.hots2", kind="hots", level="hard",
-      question=r"""A student writes: $1 = \sqrt{1} = \sqrt{(-1)(-1)} = \sqrt{-1}\,\sqrt{-1} = i \times i = -1$.
-Identify the faulty step and explain it.""",
-      steps=[r"$1 = \sqrt{1}$ and $\sqrt{1} = \sqrt{(-1)(-1)}$ are correct.",
-             r"The step $\sqrt{(-1)(-1)} = \sqrt{-1}\,\sqrt{-1}$ uses $\sqrt{ab} = \sqrt{a}\sqrt{b}$ with $a$ and $b$ both negative.",
-             r"The rule does not hold in that case: the left side is $1$ and the right side is $-1$."],
-      answer=r"The third equality is false, because $\sqrt{ab} \neq \sqrt{a}\sqrt{b}$ when $a, b$ are both negative.",
-      verify=[r"eq(sqrt((-1)*(-1)), 1)", r"eq(sqrt(-1)*sqrt(-1), -1)"]),
 
-    q(qid="m3.exit1", kind="exit", level="easy",
-      question=r"""Find $i^{99} + i^{-18}$ in the form $a + ib$.""",
-      steps=[r"$99 = 4 \times 24 + 3$, so $i^{99} = -i$.",
-             r"$-18 = 4 \times (-5) + 2$, so $i^{-18} = -1$."],
-      answer=r"$-1 - i$",
-      verify=[r"eq(i_**99 + i_**(-18), -1 - i_)"]),
-    q(qid="m3.exit2", kind="exit", level="medium",
-      question=r"""Find $\sqrt{-18} \times \sqrt{-2}$.""",
-      steps=[r"$\sqrt{-18} = 3\sqrt{2}\,i$ and $\sqrt{-2} = \sqrt{2}\,i$.", r"The product is $6i^2 = -6$."],
-      answer=r"$-6$",
-      verify=[r"eq(sqrt(-18)*sqrt(-2), -6)"]),
-    q(qid="m3.exit3", kind="exit", level="medium",
-      question=r"""Express $(2 - i)^3$ in the form $a + ib$.""",
-      steps=[r"$(2 - i)^3 = 8 - 12i + 6i^2 - i^3$.", r"$= 8 - 12i - 6 + i = 2 - 11i$."],
-      answer=r"$2 - 11i$",
-      verify=[r"eq((2 - i_)**3, 2 - 11*i_)"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -561,9 +474,6 @@ Check: $-4$ and $-8i$; the result is $27 - 54i - 36 + 8i = -9 - 46i$."""),
            summary=r"A cube and a product containing the square root of a negative number."),
     qtopic(group="Exercise 4.1", qids=["ex4.1.q8", "ex4.1.q9", "ex4.1.q10"],
            summary=r"Fourth power and cubes of complex numbers."),
-    qtopic(group="Challenge on Powers and Identities",
-           qids=["m3.mcq1", "m3.mcq2", "m3.mcq3", "m3.ar", "m3.case", "m3.hots", "m3.hots2"],
-           summary=r"Objective, reasoning, case based and higher order questions on powers, roots and identities."),
     topic(
         name=r"Look Back: Powers and Identities",
         sections=["4.3.5 to 4.3.7"],
@@ -590,8 +500,6 @@ I can prove the square of a sum and use the cube identities."""),
             ),
         ],
     ),
-    qtopic(group="Exit Check on Powers and Identities", qids=["m3.exit1", "m3.exit2", "m3.exit3"],
-           summary=r"Three quick questions: powers, roots and a cube."),
 ]
 
 MODULE = module(
@@ -627,15 +535,10 @@ MODULE = module(
         "Derive and Prove": (r"Derivation of the powers, the contradiction argument (tested in a tool) and the identity proofs.", "Teaching cards, M11-CH04-T01 on Two Square Roots and One Symbol (tried before the derivation)"),
         "Apply": (r"Solved examples on products, a cube and surds.", "Examples 2, 3 and 4"),
         "Practise": (r"Exercise 4.1 questions 1 to 3 and 8 to 10.", "ex4.1.q1 to ex4.1.q3, ex4.1.q8 to ex4.1.q10"),
-        "Challenge": (r"Lamp case study, assertion and reason, series of powers and a faulty proof.", "m3.case, m3.ar, m3.hots, m3.hots2"),
-        "Reflect": (r"Two misconceptions and exit check.", "Look Back card, m3.exit1 to m3.exit3"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": (r"Two misconceptions.", "Look Back card"),
     },
     misconceptions=["MC3", "MC8"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m3.exit1", r"An error here usually comes from taking a negative remainder for a negative exponent."),
-        ("m3.exit2", r"Answering $6$ shows that the product rule for roots was applied to two negative numbers."),
-        ("m3.exit3", r"A wrong sign shows that $i^2$ and $i^3$ are not yet reduced correctly inside the identity."),
-    ],
 )

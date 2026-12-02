@@ -64,18 +64,10 @@ CHAPTER = chapter(
         ("MC7", r"$\frac{1}{a + ib} = \frac{1}{a} + \frac{1}{ib}$.", r"For $a = b = 1$ the left side is $\frac{1 - i}{2}$ and the right side is $1 - i$.", "M2"),
         ("MC8", r"$i^n$ keeps giving new values as $n$ grows.", r"$i^n$ only takes the four values $i, -1, -i, 1$, repeating with period $4$.", "M3"),
     ],
-    test_blueprint=[
-        ("Multiple choice", 6, 1, "M1 to M5"),
-        ("Assertion and reason (competency)", 1, 1, "M3"),
-        ("Case-based (competency)", 2, 4, "M4 and M5"),
-        ("Applied short answer (competency)", 2, 3, "M3 and M4"),
-        ("Short answer", 2, 2, "M2 and M3"),
-        ("Long answer", 1, 5, "M4"),
-    ],
     spaced_review=[
-        ("After 1 week", ["m1.exit1", "m2.exit1", "m3.exit1", "ex4.1.q8"]),
-        ("After 3 weeks", ["m4.exit1", "ex4.1.q14", "misc.q3", "misc.q7"]),
-        ("After 6 weeks", ["m5.exit1", "misc.q5", "misc.q11", "misc.q14"]),
+        ("After 1 week", ["eg1", "ex4.1.q5", "ex4.1.q1", "ex4.1.q8"]),
+        ("After 3 weeks", ["ex4.1.q11", "ex4.1.q14", "misc.q3", "misc.q7"]),
+        ("After 6 weeks", ["eg8", "misc.q5", "misc.q11", "misc.q14"]),
     ],
     summary_sheet=[
         r"A complex number is $a + ib$ with $a, b$ real; $a = \text{Re}\,z$ and $b = \text{Im}\,z$.",

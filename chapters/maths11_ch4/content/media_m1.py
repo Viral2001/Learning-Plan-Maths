@@ -523,19 +523,6 @@ IMG_RECAP = concept_image(
 )
 
 # ------------------------------------------------------------------ diagram on a question
-DIAG_Q5_SOL = diagram(
-    title=r"A point, its distance from the origin and its mirror image",
-    description=r"The point P(-3, 4), the right triangle that gives its distance 5 from the origin O, and its mirror image (-3, -4) in the x-axis.",
-    spec=r"White background, 16:9, coordinate plane with equal units on both axes, x from -6 to 3, y from -5 to 5, light grid, axes in ink #2B2B2B named 'x' and 'y', origin marked 'O'. Plot P at (-3, 4) as an ink dot labelled 'P(−3, 4)'. Draw segment OP in green #009E73 labelled '5' at its middle. Draw the dashed grey #6B7280 segment from P down to (-3, 0) with the label '4', and the dashed grey segment from (-3, 0) to O with the label '3', with a small right angle mark at (-3, 0). Plot the mirror image at (-3, -4) as a green dot labelled '(−3, −4)'. Draw a dashed green segment from (-3, 0) down to (-3, -4). Put one small equal length tick on the vertical segment above the x-axis and one on the segment below it.",
-    alt=r"The point minus three comma four is five units from the origin and reflects in the x-axis to minus three comma minus four.",
-    checks=["P is 3 units left of and 4 units above the origin", "the image is 4 units below the x-axis directly under P", "the segment OP is labelled 5"],
-    must_not_show=["a reflection in the y-axis"],
-    labels=["x", "y", "O", "P(−3, 4)", "(−3, −4)", "3", "4", "5"],
-    reason="The solution adds a picture of the distance and the reflection; the question is complete in words.",
-    reason_codes=["SPATIAL_GEOMETRY"],
-    diagram_type="coordinate_plane",
-)
-
 MEDIA = dict(
     cards={
         r"A Puzzle With No Real Answer": dict(image=IMG_PUZZLE),
@@ -549,25 +536,10 @@ MEDIA = dict(
         r"What Must Stay With You": dict(image=IMG_RECAP, video=V127),
     },
     questions={
-        "diag.q5": dict(s_diagram=DIAG_Q5_SOL),
         "eg1": dict(video=V151),
     },
     diagrams={
-        "diag.q1": ("none", "none", "TEXT_SUFFICIENT: three equations solved by algebra"),
-        "diag.q2": ("none", "none", "LATEX_ARITHMETIC: a discriminant computation"),
-        "diag.q3": ("none", "none", "LATEX_ARITHMETIC: identities with surds"),
-        "diag.q4": ("none", "none", "LATEX_ARITHMETIC: rationalising a fraction"),
-        "diag.q5": ("none", "optional", "SPATIAL_GEOMETRY: the point is given by coordinates; the solution gains from seeing distance and reflection"),
         "eg1": ("none", "none", "LATEX_ARITHMETIC: two linear equations"),
-        "m1.mcq1": ("none", "none", "TEXT_SUFFICIENT: reading the imaginary part"),
-        "m1.mcq2": ("none", "none", "TEXT_SUFFICIENT: statements about i"),
-        "m1.mcq3": ("none", "none", "LATEX_ARITHMETIC: equating parts"),
-        "m1.ar": ("none", "none", "TEXT_SUFFICIENT: assertion about a definition"),
-        "m1.case": ("none", "none", "TEXT_SUFFICIENT: all values are stated in words"),
-        "m1.hots": ("none", "none", "LATEX_ARITHMETIC: algebraic conditions; points in a plane are not yet introduced"),
-        "m1.exit1": ("none", "none", "TEXT_SUFFICIENT: reading the two parts"),
-        "m1.exit2": ("none", "none", "LATEX_ARITHMETIC: equating parts"),
-        "m1.exit3": ("none", "none", "TEXT_SUFFICIENT: a verbal explanation"),
     },
     replace_videos={"C4-V101": V101, "C4-V102": V102},
 )

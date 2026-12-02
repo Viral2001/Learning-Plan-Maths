@@ -168,42 +168,6 @@ D_QUAD = diagram(
 
 # ------------------------------------------------------------------ questions
 QUESTIONS = [
-    # starting check
-    q(qid="diag.q1", kind="diag", level="easy",
-      question="Name the law of real numbers used in each statement.\n"
-               r"(i) $5 + 8 = 8 + 5$" "\n"
-               r"(ii) $(2 + 3) + 7 = 2 + (3 + 7)$" "\n"
-               r"(iii) $4(x + 9) = 4x + 36$",
-      steps=[r"(i) The order of the two numbers being added changes: commutative law of addition.",
-             r"(ii) The grouping changes but the order does not: associative law of addition.",
-             r"(iii) A factor is multiplied into each term of a sum: distributive law."],
-      answer="(i) Commutative law of addition. (ii) Associative law of addition. (iii) Distributive law.",
-      verify=["eq(4*(x + 9), 4*x + 36)"]),
-    q(qid="diag.q2", kind="diag", level="easy",
-      question=r"Solve the pair of equations $2x + y = 7$ and $x - y = 2$.",
-      steps=[r"Adding the two equations removes $y$: $3x = 9$, so $x = 3$.",
-             r"Put $x = 3$ in $x - y = 2$: $y = 1$."],
-      answer=r"$x = 3$, $y = 1$",
-      verify=["eq(2*3 + 1, 7)", "eq(3 - 1, 2)"]),
-    q(qid="diag.q3", kind="diag", level="easy",
-      question=r"A point lies $4$ units to the left of the $y$-axis and $5$ units above the $x$-axis. Write its coordinates and name its quadrant.",
-      steps=[r"Left of the $y$-axis means the $x$ coordinate is negative: $x = -4$.",
-             r"Above the $x$-axis means the $y$ coordinate is positive: $y = 5$."],
-      answer=r"$(-4, 5)$, in the second quadrant",
-      verify=["-4 < 0 and 5 > 0"]),
-    q(qid="diag.q4", kind="diag", level="easy",
-      question=r"(i) Find the value of $\sin^2 35^\circ + \cos^2 35^\circ$." "\n"
-               r"(ii) Write $\cos 2\theta \cos \theta - \sin 2\theta \sin \theta$ as a single trigonometric ratio.",
-      steps=[r"(i) $\sin^2 \theta + \cos^2 \theta = 1$ holds for every angle $\theta$.",
-             r"(ii) This is the addition formula $\cos(A + B) = \cos A \cos B - \sin A \sin B$ with $A = 2\theta$ and $B = \theta$."],
-      answer=r"(i) $1$. (ii) $\cos 3\theta$",
-      verify=["eq(sin(pi*35/180)**2 + cos(pi*35/180)**2, 1)", "eq(cos(2*theta)*cos(theta) - sin(2*theta)*sin(theta), cos(3*theta))"]),
-    q(qid="diag.q5", kind="diag", level="easy",
-      question=r"A statement $P(n)$ about natural numbers is true for $n = 1$. Also, whenever it is true for $n = k$, it is true for $n = k + 1$. What follows?",
-      steps=[r"$P(1)$ is true, so the second fact with $k = 1$ makes $P(2)$ true.",
-             r"The same step then gives $P(3)$, $P(4)$ and so on without end. This is the principle of mathematical induction."],
-      answer=r"$P(n)$ is true for every natural number $n$.",
-      verify=["all(sum(range(1, j + 1)) == j*(j + 1)//2 for j in range(1, 30))"]),
 
     # solved examples
     q(qid="eg1", kind="example", page=37, level="easy",
@@ -309,91 +273,7 @@ QUESTIONS = [
               (r"(C) $81$, from $9^2$", r"The number of choices is the base and the number of positions is the power: $2^9$.")],
       verify=["2**(3*3) == 512"]),
 
-    # challenge
-    q(qid="m1.mcq1", kind="mcq", level="medium",
-      question=r"The number of possible orders of a matrix having $36$ elements is" "\n"
-               r"(A) $5$" "\n" r"(B) $8$" "\n" r"(C) $9$" "\n" r"(D) $18$",
-      steps=[r"Each divisor $d$ of $36$ gives exactly one order $d \times \frac{36}{d}$.",
-             r"The divisors are $1, 2, 3, 4, 6, 9, 12, 18, 36$: nine of them."],
-      answer=r"(C) $9$",
-      verify=["len(divisors(36)) == 9"]),
-    q(qid="m1.mcq2", kind="mcq", level="easy",
-      question=r"$A = [a_{ij}]$ is a $3 \times 3$ matrix with $a_{ij} = i^2 - j$. The entry $a_{32}$ is" "\n"
-               r"(A) $1$" "\n" r"(B) $7$" "\n" r"(C) $11$" "\n" r"(D) $-1$",
-      steps=[r"$a_{32}$ is in row $3$ and column $2$, so $i = 3$ and $j = 2$.",
-             r"$a_{32} = 3^2 - 2 = 7$."],
-      answer=r"(B) $7$",
-      verify=["3**2 - 2 == 7"]),
-    q(qid="m1.mcq3", kind="mcq", level="easy",
-      question=r"The matrix $P$ has order $4 \times 3$. Which statement is true?" "\n"
-               r"(A) $P$ has $3$ rows and $4$ columns." "\n"
-               r"(B) The entry $a_{34}$ of $P$ exists." "\n"
-               r"(C) The entry $a_{43}$ of $P$ exists." "\n"
-               r"(D) $P$ has $7$ elements.",
-      steps=[r"Order $4 \times 3$ means $4$ rows and $3$ columns, so $P$ has $12$ elements.",
-             r"$a_{43}$ is in row $4$, column $3$, which exists. $a_{34}$ would need a fourth column."],
-      answer=r"(C) The entry $a_{43}$ of $P$ exists.",
-      verify=["M.zeros(4, 3).shape == (4, 3) and len(M.zeros(4, 3)) == 12"]),
-    q(qid="m1.ar", kind="ar", level="medium", competency=True,
-      question=r"Assertion (A): A matrix of order $2 \times 6$ and a matrix of order $3 \times 4$ have the same order." "\n"
-               r"Reason (R): A matrix of order $m \times n$ has $mn$ elements." "\n"
-               "Choose the correct option.\n"
-               "(A) Both A and R are true and R is the correct explanation of A.\n"
-               "(B) Both A and R are true but R is not the correct explanation of A.\n"
-               "(C) A is true but R is false.\n"
-               "(D) A is false but R is true.",
-      steps=[r"R is true: there are $m$ rows with $n$ entries in each.",
-             r"Both matrices have $12$ elements, but order records rows and columns separately. $2 \times 6$ and $3 \times 4$ are different orders, so A is false."],
-      answer="(D) A is false but R is true.",
-      verify=["2*6 == 3*4 and (2, 6) != (3, 4)"]),
-    q(qid="m1.case", kind="case", level="medium", competency=True,
-      question="A school library records the books issued from three subject shelves on four days of a week.\n"
-               r"$A = \begin{bmatrix}12 & 9 & 15 & 7\\8 & 11 & 6 & 10\\14 & 13 & 16 & 18\end{bmatrix}$" "\n"
-               "The rows are Physics, Chemistry and Mathematics in that order. The columns are Monday, Tuesday, Wednesday and Thursday.\n"
-               "(i) What is the order of $A$?\n"
-               "(ii) How many entries does $A$ have, and what does one entry stand for?\n"
-               r"(iii) Write $a_{23}$ and say what it means." "\n"
-               r"(iv) Which entry $a_{ij}$ records the Mathematics books issued on Monday? Give its value." "\n"
-               r"(v) The librarian rewrites the data with the days as rows and the subjects as columns. What is the new order, and in which position does the number of part (iii) now appear?",
-      steps=[r"(i) There are $3$ rows and $4$ columns: order $3 \times 4$.",
-             r"(ii) $3 \times 4 = 12$ entries; each is the number of books of one subject issued on one day.",
-             r"(iii) $a_{23} = 6$: six Chemistry books were issued on Wednesday.",
-             r"(iv) Mathematics is row $3$ and Monday is column $1$: $a_{31} = 14$.",
-             r"(v) Now there are $4$ rows (days) and $3$ columns (subjects): order $4 \times 3$. Wednesday is row $3$ and Chemistry is column $2$, so the number $6$ is in row $3$, column $2$."],
-      answer=r"(i) $3 \times 4$. (ii) $12$ entries, each a count for one subject on one day. (iii) $a_{23} = 6$, Chemistry on Wednesday. (iv) $a_{31} = 14$. (v) Order $4 \times 3$; the $6$ is in row $3$, column $2$.",
-      verify=["M([[12, 9, 15, 7], [8, 11, 6, 10], [14, 13, 16, 18]]).shape == (3, 4)",
-              "M([[12, 9, 15, 7], [8, 11, 6, 10], [14, 13, 16, 18]])[1, 2] == 6",
-              "M([[12, 9, 15, 7], [8, 11, 6, 10], [14, 13, 16, 18]])[2, 0] == 14",
-              "M([[12, 9, 15, 7], [8, 11, 6, 10], [14, 13, 16, 18]]).T.shape == (4, 3)",
-              "M([[12, 9, 15, 7], [8, 11, 6, 10], [14, 13, 16, 18]]).T[2, 1] == 6"]),
-    q(qid="m1.hots", kind="hots", level="hard",
-      question=r"Find every natural number $N$ less than $50$ for which exactly three different orders are possible for a matrix with $N$ elements. Explain why no other number below $50$ works.",
-      steps=[r"Each divisor $d$ of $N$ gives one order $d \times \frac{N}{d}$, so we need numbers with exactly three divisors.",
-             r"Two of the divisors are $1$ and $N$. Let the third be $d$. Its partner $\frac{N}{d}$ is also a divisor and is neither $1$ nor $N$, so $\frac{N}{d} = d$. Hence $N = d^2$.",
-             r"Any divisor of $d$ is a divisor of $N$, so $d$ can have no divisors except $1$ and $d$. Thus $d$ is prime.",
-             r"Conversely, if $p$ is prime then $p^2$ has exactly the divisors $1$, $p$, $p^2$. The squares of primes below $50$ are $4, 9, 25, 49$."],
-      answer=r"$N = 4, 9, 25, 49$, the squares of primes.",
-      verify=["[j for j in range(1, 50) if len(divisors(j)) == 3] == [4, 9, 25, 49]"]),
 
-    # exit check
-    q(qid="m1.exit1", kind="exit", level="easy",
-      question=r"For $B = \begin{bmatrix}1 & -2 & 0 & 5\\3 & 4 & -1 & 2\end{bmatrix}$, state the order of $B$ and write $b_{23}$ and $b_{14}$.",
-      steps=[r"$B$ has $2$ rows and $4$ columns.",
-             r"$b_{23}$ is in row $2$, column $3$; $b_{14}$ is in row $1$, column $4$."],
-      answer=r"Order $2 \times 4$; $b_{23} = -1$ and $b_{14} = 5$.",
-      verify=["M([[1, -2, 0, 5], [3, 4, -1, 2]]).shape == (2, 4)",
-              "M([[1, -2, 0, 5], [3, 4, -1, 2]])[1, 2] == -1 and M([[1, -2, 0, 5], [3, 4, -1, 2]])[0, 3] == 5"]),
-    q(qid="m1.exit2", kind="exit", level="medium",
-      question=r"Construct the $2 \times 3$ matrix $A = [a_{ij}]$ with $a_{ij} = |i - 2j|$.",
-      steps=[r"Row $1$: $|1 - 2|, |1 - 4|, |1 - 6|$, that is $1, 3, 5$.",
-             r"Row $2$: $|2 - 2|, |2 - 4|, |2 - 6|$, that is $0, 2, 4$."],
-      answer=r"$A = \begin{bmatrix}1 & 3 & 5\\0 & 2 & 4\end{bmatrix}$",
-      verify=["eq(M(2, 3, lambda r, s: abs((r + 1) - 2*(s + 1))), M([[1, 3, 5], [0, 2, 4]]))"]),
-    q(qid="m1.exit3", kind="exit", level="easy",
-      question=r"A matrix has $15$ elements. Write all its possible orders.",
-      steps=[r"The ordered pairs of natural numbers with product $15$ are $(1, 15)$, $(3, 5)$, $(5, 3)$, $(15, 1)$."],
-      answer=r"$1 \times 15$, $3 \times 5$, $5 \times 3$, $15 \times 1$",
-      verify=["[(j, 15//j) for j in range(1, 16) if 15 % j == 0] == [(1, 15), (3, 5), (5, 3), (15, 1)]"]),
 ]
 
 # ------------------------------------------------------------------ topics
@@ -431,7 +311,7 @@ TOPICS = [
                 name="Skills This Chapter Uses", role="recall", pages="34",
                 key_terms=["commutative law", "associative law", "distributive law", "coordinates"],
                 blocks=[
-                    ("recall", "Several ideas from earlier classes come back again and again. Read them, then try the Starting Check."),
+                    ("recall", "Several ideas from earlier classes come back again and again. Read them."),
                     ("text", "Laws of real numbers:\n"
                              r"Commutative: $a + b = b + a$ and $ab = ba$." "\n"
                              r"Associative: $(a + b) + c = a + (b + c)$." "\n"
@@ -448,8 +328,6 @@ TOPICS = [
             ),
         ],
     ),
-    qtopic(group="Starting Check", qids=["diag.q1", "diag.q2", "diag.q3", "diag.q4", "diag.q5"],
-           summary="Five quick questions on the earlier ideas this chapter depends on."),
     topic(
         name="From Tables to Matrices", sections=["3.2"],
         objective="Explain how a table of information becomes a matrix and state what a matrix is.",
@@ -591,8 +469,6 @@ TOPICS = [
     qtopic(group="Example", qids=["eg3"], summary="Constructing a matrix from a rule that uses a modulus."),
     qtopic(group="Exercise 3.1", qids=["ex3.1.q4", "ex3.1.q5", "ex3.1.q10"],
            summary="Constructing matrices from rules and counting matrices with restricted entries."),
-    qtopic(group="Challenge on Order", qids=["m1.mcq1", "m1.mcq2", "m1.mcq3", "m1.ar", "m1.case", "m1.hots"],
-           summary="Multiple choice, reasoning, case study and a deeper question on order and entries."),
     topic(
         name="Look Back: Order", sections=["3.2", "3.2.1"],
         objective="Summarise the ideas of order and position and test yourself against common mistakes.",
@@ -618,8 +494,6 @@ TOPICS = [
             ),
         ],
     ),
-    qtopic(group="Exit Check on Order", qids=["m1.exit1", "m1.exit2", "m1.exit3"],
-           summary="Three short questions to confirm order, entries and construction."),
 ]
 
 MODULE = module(
@@ -646,22 +520,17 @@ MODULE = module(
     ],
     progression={
         "Hook": ("A photo of more than two million numbers that all change at once.", "Video C3-V101"),
-        "Recall": ("Retrieval of factor pairs, modulus and counting; five question diagnostic on the prerequisites.", "Recall card and Starting Check"),
+        "Recall": ("Retrieval of factor pairs, modulus and counting; the prerequisites card.", "Recall card"),
         "Explore": ("Students arrange notebook and pen data in two ways.", "Card: One Table, Two Arrangements"),
         "Understand": ("Order and the address of an entry through pictures of rows and columns.", "Video C3-V102"),
         "Formalise": ("Definition of a matrix, order, general array and notation.", "Teaching cards"),
-        "Derive and Prove": (r"These pages have no theorem; students justify why there are $mn$ entries and why orders match factor pairs.", "Cards on order; question m1.hots"),
+        "Derive and Prove": (r"These pages have no theorem; students justify why there are $mn$ entries and why orders match factor pairs.", "Cards on order"),
         "Apply": ("Solved examples, then building matrices from rules.", "Examples 1 to 3, tool C3-T101, partly worked examples"),
         "Practise": ("Reading entries, listing orders, constructing and counting matrices.", "Exercise 3.1 questions 1 to 5 and 10; video C3-V103"),
-        "Challenge": ("MCQs, assertion and reason, library case study, a question on numbers with exactly three orders.", "Challenge on Order"),
-        "Reflect": ("Summary, the shape mistake with a counter example, exit check.", "Look Back and Exit Check"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": ("Summary, the shape mistake with a counter example.", "Look Back card"),
     },
     misconceptions=["MC1"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m1.exit1", "Rows and columns are being exchanged when giving the order or reading an address."),
-        ("m1.exit2", "The row number and column number are not substituted correctly, or the modulus is ignored."),
-        ("m1.exit3", "Order is being treated as unordered, so reversed shapes are missed."),
-    ],
 )

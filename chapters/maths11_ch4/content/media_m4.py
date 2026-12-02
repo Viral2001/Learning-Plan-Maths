@@ -681,16 +681,6 @@ MEDIA = dict(
         "ex4.1.q12": ("none", "none", NONE),
         "ex4.1.q13": ("none", "none", NONE),
         "ex4.1.q14": ("none", "none", NONE),
-        "m4.mcq1": ("none", "none", NONE),
-        "m4.mcq2": ("none", "none", NONE),
-        "m4.mcq3": ("none", "none", NONE),
-        "m4.ar": ("none", "none", NONE),
-        "m4.case": ("none", "none", r"TEXT_SUFFICIENT: the filter is described by one number, no figure is given or asked"),
-        "m4.hots": ("none", "none", r"TEXT_SUFFICIENT: algebraic proof"),
-        "m4.hots2": ("none", "none", NONE),
-        "m4.exit1": ("none", "none", NONE),
-        "m4.exit2": ("none", "none", NONE),
-        "m4.exit3": ("none", "none", NONE),
     },
     # V401 and V402 covered definitions, conjugate proofs and Examples 5 and 6, which now have their own
     # card and question videos, so each is narrowed to the content of the card it sits on.

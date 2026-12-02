@@ -820,8 +820,6 @@ V505_NEW = video(
 # =========================================================================================== diagram decisions
 NONE_VERIFY = ("none", "none", "LATEX_ARITHMETIC: matrices and their transposes are typeset as text")
 NONE_PROOF = ("none", "none", "TEXT_SUFFICIENT: an algebraic argument with transpose rules, no figure")
-NONE_MCQ = ("none", "none", "TEXT_SUFFICIENT: orders, entries and rules are all in the words and matrices")
-
 MEDIA = dict(
     cards={
         "Same Table, Turned Sideways": dict(image=I_HOOK, video=V521),
@@ -866,16 +864,6 @@ MEDIA = dict(
         "ex3.3.q10": NONE_VERIFY,
         "ex3.3.q11": NONE_PROOF,
         "ex3.3.q12": ("none", "none", "LATEX_ARITHMETIC: an equation between matrices solved for an angle, no figure"),
-        "m5.mcq1": NONE_MCQ,
-        "m5.mcq2": NONE_MCQ,
-        "m5.mcq3": NONE_MCQ,
-        "m5.ar": NONE_PROOF,
-        "m5.case": ("none", "none", "LATEX_TABLE: the lending data is a plain matrix and every answer is numbers or words"),
-        "m5.hots": NONE_PROOF,
-        "m5.hots2": NONE_PROOF,
-        "m5.exit1": NONE_VERIFY,
-        "m5.exit2": NONE_MCQ,
-        "m5.exit3": NONE_VERIFY,
     },
     # V501 and V502 are re-scoped: the definition, the sum and multiple rules and Theorem 1 now have their own
     # card videos, and Examples 21 and 22 have their own solution videos.

@@ -361,36 +361,6 @@ V525 = video(
 )
 
 # ------------------------------------------------------------------ question diagrams (solution side)
-S_CASE = diagram(
-    title=r"Drone positions on the plane",
-    description=r"The control station at the origin, drone 1 at $30 + 40i$, drone 2 at $30 - 40i$, drone 3 at $-14 + 48i$ and the two possible places $50i$ and $-50i$ of drone 4, all except the station on a circle of radius $50$.",
-    spec=r"""White background, equal units on both axes, each from $-60$ to $60$, no tick numbers. Name the horizontal axis "real axis (east)" and the vertical axis "imaginary axis (north)"; mark the origin "O". Draw a thin grey (#6B7280) dashed circle of radius $50$ about the origin. Plot blue (#0072B2) dots at $(30, 40)$ labelled "drone 1: 30 + 40i", at $(30, -40)$ labelled "drone 2: 30 − 40i" and at $(-14, 48)$ labelled "drone 3: −14 + 48i" (label to the upper left). Plot green (#009E73) dots at $(0, 50)$ labelled "50i" (label to the upper right) and at $(0, -50)$ labelled "−50i". Draw a solid ink segment from O to drone 1 labelled "50 m", and a solid pink (#CC79A7) vertical segment from drone 1 to drone 2 labelled "80 m".""",
-    alt=r"Map of the drones on the Argand plane, all at distance $50$ metres from the station.",
-    checks=[r"Drones at $(30, 40)$, $(30, -40)$ and $(-14, 48)$ and the points $(0, \pm 50)$ all lie on the circle of radius $50$.",
-            r"The segment between drone 1 and drone 2 is vertical and of length $80$.",
-            r"Units on both axes are equal."],
-    must_not_show=["any further drone", "an inequality between two complex numbers"],
-    labels=["real axis (east)", "imaginary axis (north)", "O", "drone 1: 30 + 40i", "drone 2: 30 − 40i",
-            "drone 3: −14 + 48i", "50i", "−50i", "50 m", "80 m"],
-    reason=r"The positions, the mirror image and the common distance are clearer when seen together; the written answer is already complete.",
-    reason_codes=["SPATIAL_GEOMETRY"],
-    diagram_type="geometry_figure",
-)
-
-S_RECTANGLE = diagram(
-    title=r"Rectangle from a number and its three partners",
-    description=r"The points for $3 + 2i$, $3 - 2i$, $-3 - 2i$ and $-3 + 2i$ joined into a rectangle of width $6$ and height $4$ with area $24$.",
-    spec=r"""White background, equal units, horizontal axis from $-5$ to $5$ and vertical axis from $-4$ to $4$, no tick numbers. Name the horizontal axis "real axis" and the vertical axis "imaginary axis"; mark the origin "O". Plot blue (#0072B2) dots at $(3, 2)$ labelled "z = 3 + 2i", at $(3, -2)$ labelled "z̄ = 3 − 2i", at $(-3, -2)$ labelled "−z = −3 − 2i" and at $(-3, 2)$ labelled "−z̄ = −3 + 2i", each label outside the rectangle. Join the four points in that order and back to the first with green (#009E73) segments, shading the inside very lightly green. Write "2|x| = 6" along the top side and "2|y| = 4" along the right side. Mark a small right angle at each corner. Write "area = 24" inside the rectangle, in the lower right part, clear of the axes.""",
-    alt=r"Rectangle with corners at the points for a complex number, its conjugate, its negative and the negative of its conjugate.",
-    checks=[r"The corners are $(3, 2)$, $(3, -2)$, $(-3, -2)$ and $(-3, 2)$.", r"The width is $6$, the height $4$ and the area $24$.",
-            r"The sides are parallel to the axes."],
-    labels=["real axis", "imaginary axis", "O", "z = 3 + 2i", "z̄ = 3 − 2i", "−z = −3 − 2i", "−z̄ = −3 + 2i",
-            "2|x| = 6", "2|y| = 4", "area = 24"],
-    reason=r"The claim is that four points are the corners of a rectangle, a geometric relation that should be seen.",
-    reason_codes=["SPATIAL_GEOMETRY"],
-    diagram_type="geometry_figure",
-)
-
 MEDIA = dict(
     cards={
         "Where Does a Complex Number Live?": dict(image=I_WHERE, video=V521),
@@ -402,20 +372,8 @@ MEDIA = dict(
         "The Picture in Brief": dict(image=I_BRIEF, video=V525),
     },
     questions={
-        "m5.case": dict(s_diagram=S_CASE),
-        "m5.hots2": dict(s_diagram=S_RECTANGLE),
     },
     diagrams={
-        "m5.mcq1": ("none", "none", r"TEXT_SUFFICIENT: a question figure would give the position away"),
-        "m5.mcq2": ("none", "none", r"TEXT_SUFFICIENT: one reflection stated in words"),
-        "m5.mcq3": ("none", "none", r"TEXT_SUFFICIENT: one modulus calculation"),
-        "m5.ar": ("none", "none", r"TEXT_SUFFICIENT: the reason is settled by the coordinates of the conjugate"),
-        "m5.case": ("none", "optional", r"SPATIAL_GEOMETRY: all data are in the text; a solution map shows the positions and the common distance"),
-        "m5.hots": ("none", "required", r"ANSWER_IS_FIGURE: the answer describes sixteen points on a circle (figure already written in the module)"),
-        "m5.hots2": ("none", "required", r"SPATIAL_GEOMETRY: the solution shows that four points form a rectangle"),
-        "m5.exit1": ("none", "none", r"TEXT_SUFFICIENT: reading one ordered pair"),
-        "m5.exit2": ("none", "none", r"TEXT_SUFFICIENT: one modulus calculation"),
-        "m5.exit3": ("none", "none", r"TEXT_SUFFICIENT: the position is described fully in words"),
     },
     # V501 and V502 also covered the axis names, the conjugate as a reflection and the question of order, which
     # now have their own card videos, so each is narrowed to the content of the card it sits on.

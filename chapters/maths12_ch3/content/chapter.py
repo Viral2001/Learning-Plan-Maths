@@ -66,18 +66,10 @@ CHAPTER = chapter(
         ("MC7", r"$(AB)' = A'B'$.", r"The order reverses: $(AB)' = B'A'$. For a $3 \times 1$ matrix $A$ and a $1 \times 3$ matrix $B$, $A'B'$ is only $1 \times 1$.", "M5"),
         ("MC8", "Every square matrix has an inverse.", r"$\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}$ has no inverse: any product with it has a zero row.", "M6"),
     ],
-    test_blueprint=[
-        ("Multiple choice", 6, 1, "M1 to M6"),
-        ("Assertion and reason (competency)", 1, 1, "M5"),
-        ("Case-based (competency)", 2, 4, "M3 and M4"),
-        ("Applied short answer (competency)", 2, 3, "M4"),
-        ("Short answer", 2, 2, "M2 and M6"),
-        ("Long answer", 1, 5, "M5"),
-    ],
     spaced_review=[
-        ("After 1 week", ["m1.exit1", "m2.exit1", "m3.exit1", "ex3.2.q7"]),
-        ("After 3 weeks", ["m4.exit1", "m5.exit1", "ex3.2.q17", "ex3.3.q10"]),
-        ("After 6 weeks", ["m6.exit1", "misc.q1", "misc.q4", "misc.q8"]),
+        ("After 1 week", ["ex3.1.q1", "ex3.1.q6", "eg6", "ex3.2.q7"]),
+        ("After 3 weeks", ["eg13", "ex3.3.q1", "ex3.2.q17", "ex3.3.q10"]),
+        ("After 6 weeks", ["ex3.4.q1", "misc.q1", "misc.q4", "misc.q8"]),
     ],
     summary_sheet=[
         r"A matrix is an ordered rectangular array of numbers or functions; with $m$ rows and $n$ columns its order is $m \times n$.",

@@ -708,20 +708,6 @@ V602 = video(
 )
 
 # ------------------------------------------------------------------ question diagrams
-S_LOGO = diagram(
-    title=r"Triangle of the logo corners",
-    description=r"The origin $O$, the corner $P$ for $4 + 3i$ and its mirror image $Q$ for $4 - 3i$, forming a triangle with base $PQ = 6$ cm and height $4$ cm.",
-    spec=r"""White background, equal units, horizontal axis from $-1$ to $6$ and vertical axis from $-4$ to $4$, unnumbered ticks at every integer. Name the horizontal axis "real axis" and the vertical axis "imaginary axis"; mark the origin "O". Plot ink dots at $(4, 3)$ labelled "P: 4 + 3i" and at $(4, -3)$ labelled "Q: 4 − 3i". Draw triangle OPQ with green (#009E73) sides and a very light green fill. Write "5 cm" beside OP and again beside OQ. Write "PQ = 6 cm" to the right of the side PQ. Draw the height from O to the point $(4, 0)$ as a pink (#CC79A7) dashed segment along the axis, labelled "4 cm" above it, with a right angle mark at $(4, 0)$. Write "area = 12 cm²" inside the triangle below the axis.""",
-    alt=r"Triangle on the plane with corners at the origin, the point for $4 + 3i$ and its mirror image.",
-    checks=[r"P is at $(4, 3)$ and Q at $(4, -3)$.", r"PQ is vertical with length $6$ and the height from O is $4$.",
-            r"The area is $\frac{1}{2} \times 6 \times 4 = 12$.", r"OP and OQ both have length $5$."],
-    labels=["real axis", "imaginary axis", "O", "P: 4 + 3i", "Q: 4 − 3i", "5 cm", "PQ = 6 cm", "4 cm",
-            "area = 12 cm²"],
-    reason=r"The solution takes PQ as base and a height from the origin, which is seen at once in a figure; a figure on the question side would reveal Q.",
-    reason_codes=["SPATIAL_GEOMETRY"],
-    diagram_type="geometry_figure",
-)
-
 NONE = r"TEXT_SUFFICIENT: algebra on complex numbers, no figure is needed"
 PROOF = r"TEXT_SUFFICIENT: algebraic proof"
 
@@ -746,7 +732,6 @@ MEDIA = dict(
         "misc.q12": dict(video=V662),
         "misc.q13": dict(video=V663),
         "misc.q14": dict(video=V664),
-        "test.q9": dict(s_diagram=S_LOGO),
     },
     replace_videos={"C4-V601": V601, "C4-V602": V602},
     diagrams={
@@ -766,19 +751,5 @@ MEDIA = dict(
         "misc.q12": ("none", "none", NONE),
         "misc.q13": ("none", "none", PROOF),
         "misc.q14": ("none", "none", NONE),
-        "test.q1": ("none", "none", NONE),
-        "test.q2": ("none", "none", NONE),
-        "test.q3": ("none", "none", NONE),
-        "test.q4": ("none", "none", NONE),
-        "test.q5": ("none", "none", r"TEXT_SUFFICIENT: the two numbers are given and a figure would give away the mirror line"),
-        "test.q6": ("none", "none", NONE),
-        "test.q7": ("none", "none", NONE),
-        "test.q8": ("none", "none", NONE),
-        "test.q9": ("none", "required", r"SPATIAL_GEOMETRY: the solution uses the base and height of triangle OPQ"),
-        "test.q10": ("none", "none", NONE),
-        "test.q11": ("none", "none", NONE),
-        "test.q12": ("none", "none", NONE),
-        "test.q13": ("none", "none", NONE),
-        "test.q14": ("none", "none", NONE),
     },
 )

@@ -92,38 +92,6 @@ V102 = video(
 
 # ------------------------------------------------------------------ questions
 QUESTIONS = [
-    q(qid="diag.q1", kind="diag", level="easy",
-      question=r"""Which of the equations $x^2 - 9 = 0$, $x^2 = 0$ and $x^2 + 9 = 0$ has no real solution? Give a reason.""",
-      steps=[r"$x^2 - 9 = 0$ gives $x = 3$ or $x = -3$.",
-             r"$x^2 = 0$ gives $x = 0$.",
-             r"$x^2 + 9 = 0$ gives $x^2 = -9$. The square of a real number is never negative, so no real $x$ works."],
-      answer=r"$x^2 + 9 = 0$ has no real solution.",
-      verify=[r"eq(3**2 - 9, 0)", r"solveset(x**2 + 9, x, S.Reals) == S.EmptySet"]),
-    q(qid="diag.q2", kind="diag", level="easy",
-      question=r"""Find the discriminant of $x^2 + 2x + 5 = 0$. What does it tell you about the real roots?""",
-      steps=[r"Here $a = 1$, $b = 2$, $c = 5$.",
-             r"$D = b^2 - 4ac = 4 - 20 = -16$.",
-             r"Since $D < 0$, the equation has no real roots."],
-      answer=r"$D = -16$, so there are no real roots.",
-      verify=[r"eq(2**2 - 4*1*5, -16)", r"discriminant(x**2 + 2*x + 5, x) == -16"]),
-    q(qid="diag.q3", kind="diag", level="easy",
-      question=r"""Using standard identities, simplify $(3 + \sqrt{2})^2$ and $(3 + \sqrt{2})(3 - \sqrt{2})$.""",
-      steps=[r"$(3 + \sqrt{2})^2 = 9 + 6\sqrt{2} + 2 = 11 + 6\sqrt{2}$.",
-             r"$(3 + \sqrt{2})(3 - \sqrt{2}) = 3^2 - (\sqrt{2})^2 = 9 - 2 = 7$."],
-      answer=r"$11 + 6\sqrt{2}$ and $7$.",
-      verify=[r"eq((3 + sqrt(2))**2, 11 + 6*sqrt(2))", r"eq((3 + sqrt(2))*(3 - sqrt(2)), 7)"]),
-    q(qid="diag.q4", kind="diag", level="easy",
-      question=r"""Rationalise the denominator of $\frac{1}{3 - \sqrt{2}}$.""",
-      steps=[r"Multiply the numerator and the denominator by $3 + \sqrt{2}$.",
-             r"$\frac{1}{3 - \sqrt{2}} = \frac{3 + \sqrt{2}}{9 - 2} = \frac{3 + \sqrt{2}}{7}$."],
-      answer=r"$\frac{3 + \sqrt{2}}{7}$",
-      verify=[r"eq(1/(3 - sqrt(2)), (3 + sqrt(2))/7)"]),
-    q(qid="diag.q5", kind="diag", level="easy",
-      question=r"""In the coordinate plane, find the distance of the point $P(-3, 4)$ from the origin, and write the coordinates of the mirror image of $P$ in the $x$-axis.""",
-      steps=[r"The distance from the origin is $\sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$.",
-             r"Reflection in the $x$-axis keeps the first coordinate and changes the sign of the second."],
-      answer=r"Distance $5$; mirror image $(-3, -4)$.",
-      verify=[r"eq(sqrt((-3)**2 + 4**2), 5)"]),
 
     q(qid="eg1", kind="example", level="easy", page=77,
       question=r"""If $4x + i(3x - y) = 3 + i(-6)$, where $x$ and $y$ are real numbers, then find the values of $x$ and $y$.""",
@@ -135,93 +103,7 @@ QUESTIONS = [
       answer=r"$x = \frac{3}{4}$ and $y = \frac{33}{4}$.",
       verify=[r"eq(4*R(3,4) + i_*(3*R(3,4) - R(33,4)), 3 + i_*(-6))"]),
 
-    q(qid="m1.mcq1", kind="mcq", level="easy",
-      question=r"""If $z = -\sqrt{5} - 7i$, then $\text{Im}\,z$ is
-(A) $-7i$
-(B) $7$
-(C) $-7$
-(D) $-\sqrt{5}$""",
-      steps=[r"Write $z = (-\sqrt{5}) + i(-7)$.",
-             r"The imaginary part is the real number that multiplies $i$, which is $-7$."],
-      answer=r"(C) $-7$",
-      verify=[r"eq(im(-sqrt(5) - 7*i_), -7)"]),
-    q(qid="m1.mcq2", kind="mcq", level="easy",
-      question=r"""Which one of the following statements is true?
-(A) $i$ is a real number whose square is $-1$.
-(B) $i$ is a solution of $x^2 + 1 = 0$.
-(C) $x^2 + 1 = 0$ has exactly one solution among the real numbers.
-(D) $i^2 = 1$.""",
-      steps=[r"By definition $i^2 = -1$, so $i^2 + 1 = 0$.",
-             r"No real number has a negative square, so $i$ is not real and $x^2 + 1 = 0$ has no real solution."],
-      answer=r"(B)",
-      verify=[r"eq(i_**2 + 1, 0)"]),
-    q(qid="m1.mcq3", kind="mcq", level="medium",
-      question=r"""For real numbers $x$ and $y$, the equation $(x - 2) + i(y + 3) = 0$ holds exactly when
-(A) $x = 2$ and $y = -3$
-(B) $x = -2$ and $y = 3$
-(C) $x = 2$ and $y = 3$
-(D) $x - 2 = -(y + 3)$, with no other condition on $x$ and $y$""",
-      steps=[r"Write the right side as $0 + i0$.",
-             r"Equate real parts: $x - 2 = 0$. Equate imaginary parts: $y + 3 = 0$."],
-      answer=r"(A) $x = 2$ and $y = -3$",
-      verify=[r"eq((2 - 2) + i_*(-3 + 3), 0)"]),
-    q(qid="m1.ar", kind="ar", level="easy", competency=True,
-      question=r"""Assertion (A): The imaginary part of $3 - 4i$ is $-4$.
-Reason (R): For $z = a + ib$, where $a$ and $b$ are real, the imaginary part of $z$ is the real number $b$.
-Choose the correct option.
-(A) Both A and R are true and R is the correct explanation of A.
-(B) Both A and R are true but R is not the correct explanation of A.
-(C) A is true but R is false.
-(D) A is false but R is true.""",
-      steps=[r"$3 - 4i = 3 + i(-4)$, so $b = -4$. The assertion is true.",
-             r"The reason is the definition of the imaginary part, so it is true.",
-             r"The assertion follows directly from this definition."],
-      answer=r"(A)",
-      verify=[r"eq(im(3 - 4*i_), -4)"]),
-    q(qid="m1.case", kind="case", level="medium", competency=True,
-      question=r"""Engineers who work with alternating current describe a circuit part by its impedance, a complex number $Z = R + iX$. The real part $R$ is the resistance and the imaginary part $X$ is the reactance, both measured in ohms.
-(i) Part P has $Z = 12 + 5i$. State its resistance and its reactance.
-(ii) Part Q has resistance $8$ ohms and reactance $-3$ ohms. Write its impedance in the form $a + ib$.
-(iii) A plain resistor of $20$ ohms has zero reactance. Write its impedance as a complex number.
-(iv) Part S has $Z = (2x - 1) + i(y + 4)$ with $x, y$ real. It must match a part with $Z = 9 - 2i$. Find $x$ and $y$.
-(v) A trainee says that the reactance of part P is $5i$ ohms. Correct the statement.""",
-      steps=[r"(i) $\text{Re}\,Z = 12$ and $\text{Im}\,Z = 5$: resistance $12$ ohms, reactance $5$ ohms.",
-             r"(ii) $Z = 8 + i(-3) = 8 - 3i$.",
-             r"(iii) $Z = 20 + i0$.",
-             r"(iv) Equate real parts: $2x - 1 = 9$, so $x = 5$. Equate imaginary parts: $y + 4 = -2$, so $y = -6$.",
-             r"(v) The reactance is the imaginary part, which is the real number $5$. The term $5i$ is not the imaginary part."],
-      answer=r"(i) $12$ ohms and $5$ ohms (ii) $8 - 3i$ (iii) $20 + 0i$ (iv) $x = 5$, $y = -6$ (v) the reactance is $5$ ohms.",
-      verify=[r"eq(im(12 + 5*i_), 5)", r"eq((2*5 - 1) + i_*(-6 + 4), 9 - 2*i_)"]),
-    q(qid="m1.hots", kind="hots", level="hard",
-      question=r"""(i) Find all complex numbers $x + iy$ ($x, y$ real) for which $(x^2 - 5x + 6) + i(y^2 - 4) = 0$.
-(ii) A student says that $a + ib = 0$ always forces $a = 0$ and $b = 0$. Find values of $a$ and $b$ which are not both real and show that the statement then fails.""",
-      steps=[r"(i) Since $x$ and $y$ are real, both brackets are real. So $x^2 - 5x + 6 = 0$ and $y^2 - 4 = 0$.",
-             r"$x^2 - 5x + 6 = (x - 2)(x - 3) = 0$ gives $x = 2$ or $3$. Also $y = 2$ or $-2$.",
-             r"The two conditions are independent, so there are four numbers.",
-             r"(ii) Take $a = i$ and $b = -1$. Then $a + ib = i + i(-1) = i - i = 0$, although neither $a$ nor $b$ is zero.",
-             r"So equating parts is allowed only when $a$ and $b$ are real."],
-      answer=r"(i) $2 + 2i$, $2 - 2i$, $3 + 2i$, $3 - 2i$ (ii) for example $a = i$, $b = -1$.",
-      verify=[r"all(eq((p_**2 - 5*p_ + 6) + i_*(s_**2 - 4), 0) for p_ in (2, 3) for s_ in (2, -2))",
-              r"eq(i_ + i_*(-1), 0)"]),
 
-    q(qid="m1.exit1", kind="exit", level="easy",
-      question=r"""Write $\text{Re}\,z$ and $\text{Im}\,z$ for $z = -4i$. Is $z$ equal to $-4$?""",
-      steps=[r"$z = 0 + i(-4)$, so $\text{Re}\,z = 0$ and $\text{Im}\,z = -4$.",
-             r"$-4 = -4 + i0$. The real parts $0$ and $-4$ differ, so the numbers are not equal."],
-      answer=r"$\text{Re}\,z = 0$, $\text{Im}\,z = -4$, and $z \neq -4$.",
-      verify=[r"eq(re(-4*i_), 0)", r"eq(im(-4*i_), -4)"]),
-    q(qid="m1.exit2", kind="exit", level="medium",
-      question=r"""Find real numbers $x$ and $y$ if $(3x - 1) + i(x + y) = 5 + 4i$.""",
-      steps=[r"Equate real parts: $3x - 1 = 5$, so $x = 2$.",
-             r"Equate imaginary parts: $x + y = 4$, so $y = 2$."],
-      answer=r"$x = 2$, $y = 2$.",
-      verify=[r"eq((3*2 - 1) + i_*(2 + 2), 5 + 4*i_)"]),
-    q(qid="m1.exit3", kind="exit", level="easy",
-      question=r"""Explain why no real number satisfies $x^2 = -1$, and name a number that does.""",
-      steps=[r"If $x$ is real then $x^2 \geq 0$, so $x^2$ cannot equal $-1$.",
-             r"The number $i$ is defined so that $i^2 = -1$. The number $-i$ also works, since $(-i)^2 = -1$."],
-      answer=r"A real square is never negative; $i$ satisfies the equation (so does $-i$).",
-      verify=[r"eq(i_**2, -1)"]),
 ]
 # ------------------------------------------------------------------ topics
 TOPICS = [
@@ -271,8 +153,6 @@ A square of a real number is never negative. So the product is at most $25$.""")
             ),
         ],
     ),
-    qtopic(group="Starting Check", qids=["diag.q1", "diag.q2", "diag.q3", "diag.q4", "diag.q5"],
-           summary=r"Five short questions on the facts this chapter uses."),
     topic(
         name=r"The Number i",
         sections=["4.1", "4.2"],
@@ -415,9 +295,6 @@ Check: $2x - y = 5$; $x = 3$ and $y = 1$. Substituting, $(3 + 2) + i(6 - 1) = 5 
     ),
     qtopic(group="Example", qids=["eg1"],
            summary=r"Finding two real unknowns from one equation between complex numbers."),
-    qtopic(group="Challenge on Complex Numbers",
-           qids=["m1.mcq1", "m1.mcq2", "m1.mcq3", "m1.ar", "m1.case", "m1.hots"],
-           summary=r"Objective, reasoning, case based and higher order questions on the form $a + ib$ and equality."),
     topic(
         name=r"Look Back: Complex Numbers",
         sections=["4.1", "4.2"],
@@ -444,8 +321,6 @@ I can solve for real unknowns by equating parts."""),
             ),
         ],
     ),
-    qtopic(group="Exit Check on Complex Numbers", qids=["m1.exit1", "m1.exit2", "m1.exit3"],
-           summary=r"Three quick questions on parts, equality and the number $i$."),
 ]
 
 MODULE = module(
@@ -476,22 +351,17 @@ MODULE = module(
     ],
     progression={
         "Hook": (r"The puzzle: two numbers with sum $10$ and product $40$.", "C4-V101 and the framing card"),
-        "Recall": (r"Squares, discriminant, identities, rationalising and distance.", "Starting Check, diag.q1 to diag.q5"),
+        "Recall": (r"Squares, discriminant, identities, rationalising and distance.", "Recall block on the first card"),
         "Explore": (r"Students try $x^2 = -1$ and predict what kind of number could solve it.", "Card: An Equation Real Numbers Cannot Solve"),
         "Understand": (r"Parts of a complex number and how $i$ was accepted over time.", "C4-V102, history card, parts card"),
         "Formalise": (r"Definitions of $i$, complex number, real and imaginary parts and equality.", "Teaching cards"),
         "Derive and Prove": (r"Reasoning that no real number can have square $-1$.", "Card: An Equation Real Numbers Cannot Solve"),
         "Apply": (r"Equating parts to find real unknowns.", "Partly worked example, then Example 1"),
         "Practise": (r"Reading parts and solving equalities.", "Challenge MCQs"),
-        "Challenge": (r"Case study on impedance, assertion and reason, higher order question.", "m1.case, m1.ar, m1.hots"),
-        "Reflect": (r"Key ideas, two misconceptions and exit check.", "Look Back card, m1.exit1 to m1.exit3"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": (r"Key ideas, two misconceptions.", "Look Back card"),
     },
     misconceptions=["MC1", "MC2"],
     topics=TOPICS,
     questions=QUESTIONS,
-    exit_reveals=[
-        ("m1.exit1", r"Giving $\text{Im}\,z = -4i$, or saying $-4i = -4$, shows that the imaginary part is still being confused with the imaginary term."),
-        ("m1.exit2", r"A wrong pair usually means the two parts were mixed in one equation; real and imaginary parts must be equated separately."),
-        ("m1.exit3", r"Saying that $-1$ or $1$ works shows that the sign of a real square is not yet secure."),
-    ],
 )

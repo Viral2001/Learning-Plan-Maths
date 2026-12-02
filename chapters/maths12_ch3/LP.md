@@ -15,21 +15,21 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 34 to 
 | Page | Section | Concept | Important ideas | Definitions, properties, formulas, proofs | Solved examples | Exercise questions (assignment) | Learning objective | LP component | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | 34 | 3.1 | Why Matrices? | matrix, system of linear equations, spreadsheet, transformation | Introduction | none | none | none | M1; videos: C3-V101; tools: none; practice: none | Covered |
-| 34 | 3.2 | Skills This Chapter Uses | commutative law, associative law, distributive law, coordinates | none | none | none | none | M1; videos: C3-V121; tools: none; practice: diag.q1, diag.q2, diag.q3, diag.q4, diag.q5 | Covered |
+| 34 | 3.2 | Skills This Chapter Uses | commutative law, associative law, distributive law, coordinates | none | none | none | none | M1; videos: C3-V121; tools: none; practice: none | Covered |
 | 34 to 36 | 3.2 | One Table, Two Arrangements | array, row, column | none | none | none | Arrange given information as a rectangular array and read what each row and column stands for. | M1; videos: C3-V122; tools: none; practice: none | Covered |
 | 36 | 3.2 | What a Matrix Is | matrix, element, entry, row, column | Definition 1 | none | none | State the definition of a matrix and identify its rows, columns and entries. | M1; videos: C3-V123; tools: none; practice: none | Covered |
 | 36 | 3.2.1 | Order: Rows by Columns | order, number of elements | order of a matrix | none | none | State the order of a matrix and find the number of its elements. | M1; videos: C3-V102; tools: none; practice: none | Covered |
 | 36 to 37 | 3.2.1 | The Address of an Entry | subscript notation, general element, $(i, j)$th element | Note: notation (p37) | Ex.1, Ex.2 | 3.1 Q1 (c), 3.1 Q2 (b), 3.1 Q3 (c) | Locate and name the entry in a chosen row and column using subscript notation. | M1; videos: C3-V124; tools: none; practice: none | Covered |
 | 36 to 38 | 3.2.1 | A Rule for Every Position | general element, construction | none | none | none | Construct a matrix of a given order from a formula for its general element. | M1; videos: C3-V125; tools: C3-T101; practice: none | Covered |
-| 37 | 3.2.1 | Points and Figures as Matrices | vertex matrix | Points and figures as matrices | Ex.3 | 3.1 Q4 (b), 3.1 Q5 (a), 3.1 Q10 (b) | Represent a point and the vertices of a closed figure in a plane as matrices. | M1; videos: C3-V126; tools: none; practice: m1.mcq1, m1.mcq2, m1.mcq3, m1.ar, m1.case, m1.hots | Covered |
-| 34 to 38 | 3.2, 3.2.1 | Key Ideas on Order | matrix, order, element | none | none | none | none | M1; videos: C3-V127; tools: none; practice: m1.exit1, m1.exit2, m1.exit3 | Covered |
+| 37 | 3.2.1 | Points and Figures as Matrices | vertex matrix | Points and figures as matrices | Ex.3 | 3.1 Q4 (b), 3.1 Q5 (a), 3.1 Q10 (b) | Represent a point and the vertices of a closed figure in a plane as matrices. | M1; videos: C3-V126; tools: none; practice: none | Covered |
+| 34 to 38 | 3.2, 3.2.1 | Key Ideas on Order | matrix, order, element | none | none | none | none | M1; videos: C3-V127; tools: none; practice: none | Covered |
 | 39 | 3.3 | Sorting Matrices by Shape | order, shape | none | none | none | Compare matrices by their orders and group those that share a shape. | M2; videos: C3-V221; tools: none; practice: none | Covered |
 | 39 | 3.3 | Row, Column and Square Matrices | column matrix, row matrix, square matrix, diagonal | column, row and square matrix, Note: diagonal elements | none | 3.1 Q8 (c) | Define column, row and square matrices and name the diagonal elements of a square matrix. | M2; videos: C3-V222; tools: none; practice: none | Covered |
 | 40 | 3.3 | Diagonal and Scalar Matrices | diagonal matrix, scalar matrix | diagonal, scalar, identity and zero matrix | none | none | Define diagonal and scalar matrices and test a given matrix against each definition. | M2; videos: C3-V201; tools: none; practice: none | Covered |
 | 40 to 41 | 3.3 | Identity and Zero Matrices | identity matrix, zero matrix, null matrix | diagonal, scalar, identity and zero matrix | none | none | Define identity and zero matrices and relate the identity matrix to scalar matrices. | M2; videos: C3-V223; tools: C3-T201; practice: none | Covered |
 | 41 | 3.3.1 | Two Conditions for Equality | equal matrices, corresponding elements | Definition 2 | none | none | State the two conditions under which two matrices are equal. | M2; videos: C3-V224; tools: none; practice: none | Covered |
-| 41 to 43 | 3.3.1 | One Matrix Equation, Many Equations | simultaneous equations, consistency | none | Ex.4, Ex.5 | 3.1 Q6 (a), 3.1 Q7 (b), 3.1 Q9 (b) | Solve for unknowns by writing one equation for each position of two equal matrices. | M2; videos: C3-V202; tools: none; practice: m2.mcq1, m2.mcq2, m2.mcq3, m2.ar, m2.case, m2.hots | Covered |
-| 39 to 43 | 3.3, 3.3.1 | Key Ideas on Types and Equality | diagonal, scalar, identity, zero, equality | none | none | none | none | M2; videos: C3-V225; tools: none; practice: m2.exit1, m2.exit2, m2.exit3 | Covered |
+| 41 to 43 | 3.3.1 | One Matrix Equation, Many Equations | simultaneous equations, consistency | none | Ex.4, Ex.5 | 3.1 Q6 (a), 3.1 Q7 (b), 3.1 Q9 (b) | Solve for unknowns by writing one equation for each position of two equal matrices. | M2; videos: C3-V202; tools: none; practice: none | Covered |
+| 39 to 43 | 3.3, 3.3.1 | Key Ideas on Types and Equality | diagonal, scalar, identity, zero, equality | none | none | none | none | M2; videos: C3-V225; tools: none; practice: none | Covered |
 | 43 | 3.4, 3.4.1 | Two Factories, One Total | corresponding elements | none | none | none | Combine two data matrices by adding the entries that describe the same item. | M3; videos: C3-V321; tools: none; practice: none | Covered |
 | 43 to 44 | 3.4, 3.4.1 | The Sum of Two Matrices | sum of matrices, binary operation | sum of matrices, Note: addition needs the same order | Ex.6 | 3.2 Q2 (b) | Define the sum of two matrices and decide whether a given sum exists. | M3; videos: C3-V301; tools: none; practice: none | Covered |
 | 44 to 45 | 3.4.2 | Multiplying a Matrix by a Scalar | scalar, scalar multiple | scalar multiple | none | none | Define the scalar multiple $kA$ and compute it for a given matrix. | M3; videos: C3-V322; tools: none; practice: none | Covered |
@@ -37,8 +37,8 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 34 to 
 | 46 | 3.4.3 | Commutative and Associative Laws | commutative law, associative law | addition laws, Proof: commutative law of addition, Proof: associative law of addition | none | none | Prove that matrix addition is commutative and associative. | M3; videos: C3-V302; tools: none; practice: none | Covered |
 | 47 | 3.4.3 | Additive Identity and Additive Inverse | additive identity, additive inverse | addition laws | none | 3.2 Q4 (b) | Prove that the zero matrix is the additive identity and that every matrix has an additive inverse. | M3; videos: C3-V324; tools: none; practice: none | Covered |
 | 47 | 3.4.4 | Scaling a Sum and Adding Scalars | distributive laws | scalar multiplication laws, Proof: scalar multiple of a sum, Proof: sum of scalars | none | none | Prove the two distributive laws that connect scalar multiplication with addition. | M3; videos: C3-V325; tools: none; practice: none | Covered |
-| 47 to 50 | 3.4.4 | Using the Laws to Solve | matrix equation | none | Ex.8, Ex.9, Ex.10, Ex.11 | 3.2 Q7 (a), 3.2 Q8 (c), 3.2 Q9 (c), 3.2 Q10 (b), 3.2 Q11 (c), 3.2 Q12 (a) | Solve a matrix equation for an unknown matrix and justify each step with a law. | M3; videos: C3-V326; tools: none; practice: m3.mcq1, m3.mcq2, m3.mcq3, m3.ar, m3.case, m3.hots, m3.hots2 | Covered |
-| 43 to 50 | 3.4.1, 3.4.2, 3.4.3, 3.4.4 | Key Ideas on Addition and Scalars | sum, scalar multiple, difference, laws | none | none | none | none | M3; videos: C3-V327; tools: none; practice: m3.exit1, m3.exit2, m3.exit3 | Covered |
+| 47 to 50 | 3.4.4 | Using the Laws to Solve | matrix equation | none | Ex.8, Ex.9, Ex.10, Ex.11 | 3.2 Q7 (a), 3.2 Q8 (c), 3.2 Q9 (c), 3.2 Q10 (b), 3.2 Q11 (c), 3.2 Q12 (a) | Solve a matrix equation for an unknown matrix and justify each step with a law. | M3; videos: C3-V326; tools: none; practice: none | Covered |
+| 43 to 50 | 3.4.1, 3.4.2, 3.4.3, 3.4.4 | Key Ideas on Addition and Scalars | sum, scalar multiple, difference, laws | none | none | none | none | M3; videos: C3-V327; tools: none; practice: none | Covered |
 | 50 to 51 | 3.4.5 | A Shopping Bill Becomes a Product | requirement matrix, price matrix, product of matrices | none | none | none | Explain how a table of bills arises from rows of quantities and columns of prices. | M4; videos: C3-V421; tools: none; practice: none | Covered |
 | 51 | 3.4.5 | Which Products Exist: Matching the Orders | order of a product, columns of the first, rows of the second | none | none | none | Decide whether a product of two matrices is defined and state its order. | M4; videos: C3-V422; tools: none; practice: none | Covered |
 | 51 to 52 | 3.4.5 | The Definition of the Product AB | product of matrices, general entry, summation | product of matrices | none | none | State the definition of the product of two matrices and write the formula for its general entry. | M4; videos: C3-V401; tools: none; practice: none | Covered |
@@ -49,8 +49,8 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 34 to 
 | 54 to 55 | 3.4.6 | The Associative Law | associative law | multiplication laws | none | none | Regroup a product of three matrices using the associative law and check the orders on both sides. | M4; videos: C3-V403; tools: none; practice: none | Covered |
 | 54, 56 | 3.4.6 | The Two Distributive Laws | distributive law | multiplication laws | none | none | Expand products of sums with the distributive laws while keeping each factor on its own side. | M4; videos: C3-V426; tools: none; practice: none | Covered |
 | 54, 56 to 57 | 3.4.6 | The Identity Matrix and Powers of a Square Matrix | multiplicative identity, powers of a matrix, matrix polynomial | multiplication laws | Ex.16, Ex.17, Ex.18 | 3.2 Q13 (b), 3.2 Q15 (b), 3.2 Q16 (c), 3.2 Q17 (b), 3.2 Q18 (a) | Evaluate powers of a square matrix and expressions that involve the identity matrix. | M4; videos: C3-V427; tools: none; practice: none | Covered |
-| 50 to 51, 57 | 3.4.5 | Setting Up a Product from Real Data | modelling, rate matrix, units | none | Ex.19 | 3.2 Q19 (a), 3.2 Q20 (b) | Model a real situation with a matrix product and interpret each entry with its unit. | M4; videos: C3-V428; tools: none; practice: m4.mcq1, m4.mcq2, m4.mcq3, m4.ar, m4.case, m4.hots, m4.hots2 | Covered |
-| 50 to 61 | 3.4.5, 3.4.6 | What to Carry Forward from Multiplication | row by column rule, non-commutativity, identity matrix | none | none | none | none | M4; videos: C3-V429; tools: none; practice: m4.exit1, m4.exit2, m4.exit3 | Covered |
+| 50 to 51, 57 | 3.4.5 | Setting Up a Product from Real Data | modelling, rate matrix, units | none | Ex.19 | 3.2 Q19 (a), 3.2 Q20 (b) | Model a real situation with a matrix product and interpret each entry with its unit. | M4; videos: C3-V428; tools: none; practice: none | Covered |
+| 50 to 61 | 3.4.5, 3.4.6 | What to Carry Forward from Multiplication | row by column rule, non-commutativity, identity matrix | none | none | none | none | M4; videos: C3-V429; tools: none; practice: none | Covered |
 | 61 | 3.5, 3.5.1 | Same Table, Turned Sideways | rows, columns | none | none | none | none | M5; videos: C3-V521; tools: none; practice: none | Covered |
 | 61 | 3.5, 3.5.1 | Explore: Where Does Each Entry Go? | order, position of an entry | none | none | none | Predict the order of the new matrix and the new position of each entry when rows and columns are interchanged. | M5; videos: C3-V522; tools: C3-T501; practice: none | Covered |
 | 61 | 3.5, 3.5.1 | The Transpose of a Matrix | transpose | Definition 3 | none | none | State the definition of the transpose of a matrix and write down $A'$ with its order. | M5; videos: C3-V523; tools: none; practice: none | Covered |
@@ -60,19 +60,19 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 34 to 
 | 63 to 64 | 3.6 | Testing an Expression with Its Transpose | test for symmetry | none | none | 3.3 Q7 (c), 3.3 Q11 (b) | Decide whether a matrix expression is symmetric or skew symmetric by finding its transpose. | M5; videos: C3-V526; tools: none; practice: none | Covered |
 | 63 to 64 | 3.6 | Explore: Two Parts of One Matrix | symmetric part, skew symmetric part | none | none | none | Find by experiment a symmetric and a skew symmetric matrix that add up to a given square matrix. | M5; videos: C3-V527; tools: C3-T502; practice: none | Covered |
 | 64 | 3.6 | Theorem 1: Adding and Subtracting the Transpose | Theorem 1 | Theorem 1, Proof: Theorem 1 | none | none | Prove that $A + A'$ is symmetric and $A - A'$ is skew symmetric for a square matrix $A$. | M5; videos: C3-V528; tools: none; practice: none | Covered |
-| 64 to 66 | 3.6 | Theorem 2: Splitting Any Square Matrix | Theorem 2, decomposition | Theorem 2, Proof: Theorem 2 | Ex.22 | 3.3 Q8 (b), 3.3 Q9 (c), 3.3 Q10 (a) | Express a square matrix as the sum of a symmetric and a skew symmetric matrix and justify the formula. | M5; videos: C3-V502; tools: none; practice: m5.mcq1, m5.mcq2, m5.mcq3, m5.ar, m5.case, m5.hots, m5.hots2 | Covered |
-| 61 to 68 | 3.5, 3.6 | Look Back: Transpose and Symmetry | transpose, symmetric, skew symmetric | none | none | none | none | M5; videos: C3-V529; tools: none; practice: m5.exit1, m5.exit2, m5.exit3 | Covered |
+| 64 to 66 | 3.6 | Theorem 2: Splitting Any Square Matrix | Theorem 2, decomposition | Theorem 2, Proof: Theorem 2 | Ex.22 | 3.3 Q8 (b), 3.3 Q9 (c), 3.3 Q10 (a) | Express a square matrix as the sum of a symmetric and a skew symmetric matrix and justify the formula. | M5; videos: C3-V502; tools: none; practice: none | Covered |
+| 61 to 68 | 3.5, 3.6 | Look Back: Transpose and Symmetry | transpose, symmetric, skew symmetric | none | none | none | none | M5; videos: C3-V529; tools: none; practice: none | Covered |
 | 68 | 3.7 | Can a Matrix Be Undone? | undoing a multiplication | none | none | none | none | M6; videos: C3-V621; tools: none; practice: none | Covered |
 | 68 | 3.7 | Explore: Hunting for a Partner Matrix | identity matrix | none | none | none | Search for a matrix whose product with a given $2 \times 2$ matrix is $I$ and record when the search fails. | M6; videos: C3-V622; tools: C3-T601; practice: none | Covered |
 | 68 | 3.7 | Invertible Matrices and the Inverse | inverse, invertible matrix | Definition 6 | none | none | State the definition of the inverse of a square matrix and verify whether one given matrix is the inverse of another. | M6; videos: C3-V601; tools: M12-CH03-T03; practice: none | Covered |
 | 69 | 3.7 | Which Matrices Can Have an Inverse? | square matrix, non-invertible matrix | Note: only square matrices have inverses | none | 3.4 Q1 (b) | Explain why only a square matrix can have an inverse and give a square matrix that has none. | M6; videos: C3-V623; tools: none; practice: none | Covered |
 | 69 | 3.7 | Theorem 3: The Inverse Is Unique | uniqueness of inverse | Theorem 3, Proof: Theorem 3 | none | none | Prove that the inverse of a square matrix, when it exists, is unique. | M6; videos: C3-V624; tools: none; practice: none | Covered |
 | 69 | 3.7 | Theorem 4: The Inverse of a Product | inverse of a product | Theorem 4, Proof: Theorem 4 | none | none | Prove and use the result $(AB)^{-1} = B^{-1}A^{-1}$. | M6; videos: C3-V602; tools: none; practice: none | Covered |
-| 68 to 69 | 3.7 | Putting the Inverse to Work | pre-multiplication, post-multiplication | none | none | none | Use the definition of the inverse to find unknown entries and to solve a matrix equation when the inverse is known. | M6; videos: C3-V625; tools: none; practice: m6.mcq1, m6.mcq2, m6.mcq3, m6.ar, m6.case, m6.hots, m6.hots2 | Covered |
-| 68 to 69 | 3.7 | Look Back: Inverse | inverse, uniqueness, reversal law | none | none | none | none | M6; videos: C3-V626; tools: none; practice: m6.exit1, m6.exit2, m6.exit3 | Covered |
+| 68 to 69 | 3.7 | Putting the Inverse to Work | pre-multiplication, post-multiplication | none | none | none | Use the definition of the inverse to find unknown entries and to solve a matrix equation when the inverse is known. | M6; videos: C3-V625; tools: none; practice: none | Covered |
+| 68 to 69 | 3.7 | Look Back: Inverse | inverse, uniqueness, reversal law | none | none | none | none | M6; videos: C3-V626; tools: none; practice: none | Covered |
 | 70 to 74 | 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 | Reading a Mixed Question | order, equality of matrices, transpose test | none | none | none | Choose a suitable method for a mixed question on matrices from its orders and wording. | M7; videos: C3-V701; tools: none; practice: none | Covered |
 | 70 | 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 | Proving a Pattern for Powers | mathematical induction, powers of a matrix | none | none | none | Prove a formula for the powers of a square matrix by mathematical induction. | M7; videos: C3-V721; tools: none; practice: none | Covered |
-| 71 | 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 | Matrix Equations and Hidden Linear Equations | unknown matrix, linear equations | none | Ex.23, Ex.24, Ex.25 | Misc Q1 (b), Misc Q2 (b), Misc Q3 (a), Misc Q4 (b), Misc Q5 (c), Misc Q6 (b), Misc Q7 (b), Misc Q8 (a), Misc Q9 (c), Misc Q10 (c), Misc Q11 (c) | Set up and solve a matrix equation by first fixing the order of the unknown matrix. | M7; videos: C3-V722; tools: none; practice: test.q1, test.q2, test.q3, test.q4, test.q5, test.q6, test.q7, test.q8, test.q9, test.q10, test.q11, test.q12, test.q13, test.q14 | Covered |
+| 71 | 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 | Matrix Equations and Hidden Linear Equations | unknown matrix, linear equations | none | Ex.23, Ex.24, Ex.25 | Misc Q1 (b), Misc Q2 (b), Misc Q3 (a), Misc Q4 (b), Misc Q5 (c), Misc Q6 (b), Misc Q7 (b), Misc Q8 (a), Misc Q9 (c), Misc Q10 (c), Misc Q11 (c) | Set up and solve a matrix equation by first fixing the order of the unknown matrix. | M7; videos: C3-V722; tools: none; practice: none | Covered |
 | 73 to 74 | 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 | Chapter Summary Sheet | summary, formulae | Summary | none | none | none | M7; videos: none; tools: none; practice: none | Covered |
 | 34 to 74 | 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 | Concept Map of the Chapter | concept map | none | none | none | none | M7; videos: none; tools: none; practice: none | Covered |
 
@@ -85,7 +85,7 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 34 to 
 | 69 | The proof of Theorem 4 begins $(AB)(AB)^{-1} = 1$. | $(AB)(AB)^{-1} = I$. |
 | 70 | In Example 23 the entry in row 2, column 1 of the product is printed as $-\sin\theta\cos k\theta + \cos\theta\sin k\theta$. | It is $-\sin\theta\cos k\theta - \cos\theta\sin k\theta$. |
 
-## 3. Prerequisites and diagnostic check
+## 3. Prerequisites
 
 | Prerequisite | Learnt in | Needed for |
 |---|---|---|
@@ -95,64 +95,7 @@ Learning plan, academic session 2026-27. Language: English. Printed pages 34 to 
 | Trigonometric identities such as $\sin^2\theta + \cos^2\theta = 1$ and the addition formulae | Classes 10 and 11 | Products of rotation type matrices |
 | Principle of mathematical induction | Taught inside the solved example that uses it | Proving a formula for $A^n$ |
 
-### Diagnostic check (5 questions)
-
-**Starting Check (diag.q1)** (easy)
-
-Name the law of real numbers used in each statement.  
-(i) $5 + 8 = 8 + 5$  
-(ii) $(2 + 3) + 7 = 2 + (3 + 7)$  
-(iii) $4(x + 9) = 4x + 36$
-
-Solution:
-1. (i) The order of the two numbers being added changes: commutative law of addition.
-2. (ii) The grouping changes but the order does not: associative law of addition.
-3. (iii) A factor is multiplied into each term of a sum: distributive law.
-
-Answer: (i) Commutative law of addition. (ii) Associative law of addition. (iii) Distributive law.
-
-**Starting Check (diag.q2)** (easy)
-
-Solve the pair of equations $2x + y = 7$ and $x - y = 2$.
-
-Solution:
-1. Adding the two equations removes $y$: $3x = 9$, so $x = 3$.
-2. Put $x = 3$ in $x - y = 2$: $y = 1$.
-
-Answer: $x = 3$, $y = 1$
-
-**Starting Check (diag.q3)** (easy)
-
-A point lies $4$ units to the left of the $y$-axis and $5$ units above the $x$-axis. Write its coordinates and name its quadrant.
-
-Diagram slot (solution side): *Plot of the point in its quadrant*. Coordinate axes with the point $(-4, 5)$ in the second quadrant, dashed guides showing $4$ units to the left of the $y$-axis and $5$ units above the $x$-axis. Drawing: White background, 16:9. Draw x and y axes with equal unit length, x from −6 to 3 and y from −2 to 7, with light unit tick marks, the origin marked 'O' and the axis names 'x' and 'y'. Plot a green (#009E73) solid dot at (−4, 5) labelled '(−4, 5)'. Draw a dashed grey (#6B7280) vertical segment from the dot down to the x axis, with the tick below labelled '−4', and a dashed grey horizontal segment from the dot across to the y axis, with the tick beside it labelled '5'. Write 'II' faintly in the upper left region, away from the dot and the guides.
-
-Solution:
-1. Left of the $y$-axis means the $x$ coordinate is negative: $x = -4$.
-2. Above the $x$-axis means the $y$ coordinate is positive: $y = 5$.
-
-Answer: $(-4, 5)$, in the second quadrant
-
-**Starting Check (diag.q4)** (easy)
-
-(i) Find the value of $\sin^2 35^\circ + \cos^2 35^\circ$.  
-(ii) Write $\cos 2\theta \cos \theta - \sin 2\theta \sin \theta$ as a single trigonometric ratio.
-
-Solution:
-1. (i) $\sin^2 \theta + \cos^2 \theta = 1$ holds for every angle $\theta$.
-2. (ii) This is the addition formula $\cos(A + B) = \cos A \cos B - \sin A \sin B$ with $A = 2\theta$ and $B = \theta$.
-
-Answer: (i) $1$. (ii) $\cos 3\theta$
-
-**Starting Check (diag.q5)** (easy)
-
-A statement $P(n)$ about natural numbers is true for $n = 1$. Also, whenever it is true for $n = k$, it is true for $n = k + 1$. What follows?
-
-Solution:
-1. $P(1)$ is true, so the second fact with $k = 1$ makes $P(2)$ true.
-2. The same step then gives $P(3)$, $P(4)$ and so on without end. This is the principle of mathematical induction.
-
-Answer: $P(n)$ is true for every natural number $n$.
+The plan holds the textbook's own questions only (solved examples, exercises and the miscellaneous exercise); it has no diagnostic, challenge, exit or chapter-test questions of its own.
 
 ## 4. Module list and learning sequence
 
@@ -233,15 +176,15 @@ Sections 3.1, 3.2, 3.2.1, pages 34 to 38. Estimated learning time 150 minutes.
 | Stage | What happens | Delivered by |
 |---|---|---|
 | Hook | A photo of more than two million numbers that all change at once. | Video C3-V101 |
-| Recall | Retrieval of factor pairs, modulus and counting; five question diagnostic on the prerequisites. | Recall card and Starting Check |
+| Recall | Retrieval of factor pairs, modulus and counting; the prerequisites card. | Recall card |
 | Explore | Students arrange notebook and pen data in two ways. | Card: One Table, Two Arrangements |
 | Understand | Order and the address of an entry through pictures of rows and columns. | Video C3-V102 |
 | Formalise | Definition of a matrix, order, general array and notation. | Teaching cards |
-| Derive and Prove | These pages have no theorem; students justify why there are $mn$ entries and why orders match factor pairs. | Cards on order; question m1.hots |
+| Derive and Prove | These pages have no theorem; students justify why there are $mn$ entries and why orders match factor pairs. | Cards on order |
 | Apply | Solved examples, then building matrices from rules. | Examples 1 to 3, tool C3-T101, partly worked examples |
 | Practise | Reading entries, listing orders, constructing and counting matrices. | Exercise 3.1 questions 1 to 5 and 10; video C3-V103 |
-| Challenge | MCQs, assertion and reason, library case study, a question on numbers with exactly three orders. | Challenge on Order |
-| Reflect | Summary, the shape mistake with a counter example, exit check. | Look Back and Exit Check |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Summary, the shape mistake with a counter example. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -280,7 +223,7 @@ Concept image slot: *One instruction can change a whole table*. Two panels. The 
 
 **Skills This Chapter Uses** (recall, p 34)
 
-Several ideas from earlier classes come back again and again. Read them, then try the Starting Check.
+Several ideas from earlier classes come back again and again. Read them.
 
 Laws of real numbers:  
 Commutative: $a + b = b + a$ and $ab = ba$.  
@@ -300,10 +243,6 @@ $\sin(A + B) = \sin A \cos B + \cos A \sin B$
 Mathematical induction is also used once later in the chapter. It is revised at the place where it is needed.
 
 Concept image slot: *Four earlier ideas feed this chapter*. Four tiles around a central tag: the three laws of numbers, solving a pair of linear equations by elimination, a general point $(x, y)$ on axes, and the identity $\sin^2 \theta + \cos^2 \theta = 1$ with the formula for $\cos(A + B)$. Drawing: White background, 16:9. A rounded box in the centre with the text 'Used in this chapter'. Four rounded tiles at the four corners, each joined to the centre by a straight grey (#6B7280) line. Top left tile, heading 'Laws of numbers', three lines: 'a + b = b + a', '(a + b) + c = a + (b + c)', 'a(b + c) = ab + ac'. Top right tile, heading 'Linear equations', two lines: 'two unknowns, two equations' and 'remove one unknown first'. Bottom left tile, heading 'Coordinates': small first quadrant axes labelled 'x' and 'y' with one dot, a dashed horizontal and a dashed vertical guide to the axes, and the dot labelled '(x, y)'. Bottom right tile, heading 'Trigonometry', two lines: 'sin²θ + cos²θ = 1' and 'cos(A + B) = cos A cos B − sin A sin B'. Tile outlines: blue #0072B2, orange #E69F00, pink #CC79A7, grey #6B7280. All text in ink #2B2B2B. Visible text: Used in this chapter; Laws of numbers; a + b = b + a; (a + b) + c = a + (b + c); a(b + c) = ab + ac; Linear equations; two unknowns, two equations; remove one unknown first; Coordinates; x; y; (x, y); Trigonometry; sin²θ + cos²θ = 1; cos(A + B) = cos A cos B − sin A sin B
-
-#### Topic: Questions: Starting Check
-
-Items: diag.q1, diag.q2, diag.q3, diag.q4, diag.q5.
 
 #### Topic: From Tables to Matrices
 
@@ -449,10 +388,6 @@ Items: Ex.3.
 
 Items: 3.1 Q4, 3.1 Q5, 3.1 Q10.
 
-#### Topic: Questions: Challenge on Order
-
-Items: m1.mcq1, m1.mcq2, m1.mcq3, m1.ar, m1.case, m1.hots.
-
 #### Topic: Look Back: Order
 
 **Key Ideas on Order** (reflect, p 34 to 38)
@@ -473,10 +408,6 @@ I can build a matrix from a rule.
 I can write the vertices of a figure as a matrix.
 
 Concept image slot: *The ideas of order and address on one sheet*. A concept map with a matrix at the centre, linked to its order $m \times n$, its $mn$ entries, the address $a_{ij}$, the possible orders for a given number of entries and the storing of figures, with a $2 \times 3$ and a $3 \times 2$ shape shown to be different. Drawing: White background, 16:9. Central rounded box 'Matrix: ordered rectangular array'. Five rounded boxes around it, each joined by a grey (#6B7280) line: 'order m × n', 'mn entries', 'aᵢⱼ: row i, column j', 'N entries: pairs with product N', 'points and figures'. Along the bottom, two small empty grids drawn as square cells: one with 2 rows and 3 columns tagged '2 × 3' (blue #0072B2) and one with 3 rows and 2 columns tagged '3 × 2' (orange #E69F00), with a large '≠' between them in red orange #D55E00. Visible text: Matrix: ordered rectangular array; order m × n; mn entries; aᵢⱼ: row i, column j; N entries: pairs with product N; points and figures; 2 × 3; 3 × 2; ≠
-
-#### Topic: Questions: Exit Check on Order
-
-Items: m1.exit1, m1.exit2, m1.exit3.
 
 ### Video specifications
 
@@ -568,7 +499,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V122 (slot M1.S4.T4.C13.VID1) |
+| 1. Video ID | C3-V122 (slot M1.S3.T3.C3.VID1) |
 | 2. Title | Position Carries the Meaning |
 | 3. Covered concept | Reading rectangular arrangements of the same data |
 | 4. Book pages | 34 to 36 |
@@ -609,7 +540,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V123 (slot M1.S4.T4.C14.VID1) |
+| 1. Video ID | C3-V123 (slot M1.S3.T3.C4.VID1) |
 | 2. Title | What Makes an Arrangement a Matrix |
 | 3. Covered concept | Definition of a matrix, its entries, rows and columns |
 | 4. Book pages | 36 |
@@ -650,7 +581,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V102 (slot M1.S5.T5.C15.VID1) |
+| 1. Video ID | C3-V102 (slot M1.S4.T4.C5.VID1) |
 | 2. Title | Order and the Address of an Entry |
 | 3. Covered concept | Order of a matrix and the notation of entries |
 | 4. Book pages | 36 to 38 |
@@ -692,7 +623,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V124 (slot M1.S5.T5.C16.VID1) |
+| 1. Video ID | C3-V124 (slot M1.S4.T4.C6.VID1) |
 | 2. Title | Whole Rows and Columns in the General Array |
 | 3. Covered concept | The general m by n array with its ith row and jth column |
 | 4. Book pages | 36 to 37 |
@@ -733,7 +664,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V125 (slot M1.S8.T8.C27.VID1) |
+| 1. Video ID | C3-V125 (slot M1.S7.T7.C17.VID1) |
 | 2. Title | Two Suffixes, Two Jobs, and Counting Matrices |
 | 3. Covered concept | What changes if the suffixes swap roles, and counting matrices with two choices in each place |
 | 4. Book pages | 36 to 38 |
@@ -773,7 +704,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V126 (slot M1.S8.T8.C28.VID1) |
+| 1. Video ID | C3-V126 (slot M1.S7.T7.C18.VID1) |
 | 2. Title | Storing a Figure in a Matrix |
 | 3. Covered concept | Points and vertices of figures written as matrices |
 | 4. Book pages | 37 |
@@ -814,7 +745,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V127 (slot M1.S12.T12.C49.VID1) |
+| 1. Video ID | C3-V127 (slot M1.S10.T10.C27.VID1) |
 | 2. Title | Order and Address: The Mix Up to Avoid |
 | 3. Covered concept | Recap of order and position, and why m by n differs from n by m |
 | 4. Book pages | 34 to 38 |
@@ -854,7 +785,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V151 (slot M1.S6.T6.C18.VID1) |
+| 1. Video ID | C3-V151 (slot M1.S5.T5.C8.VID1) |
 | 2. Title | Solved: Factory Workers as a Matrix |
 | 3. Covered concept | Writing a table of data as a 3 by 2 matrix and reading one entry |
 | 4. Book pages | 37 to 38 |
@@ -893,7 +824,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V152 (slot M1.S6.T6.C20.VID1) |
+| 1. Video ID | C3-V152 (slot M1.S5.T5.C10.VID1) |
 | 2. Title | Solved: All Orders for Eight Elements |
 | 3. Covered concept | Possible orders of a matrix from its number of elements |
 | 4. Book pages | 38 |
@@ -933,7 +864,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V153 (slot M1.S9.T9.C30.VID1) |
+| 1. Video ID | C3-V153 (slot M1.S8.T8.C20.VID1) |
 | 2. Title | Solved: A 3 by 2 Matrix from a Modulus Rule |
 | 3. Covered concept | Constructing a matrix whose general element involves a modulus |
 | 4. Book pages | 38 |
@@ -975,7 +906,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V154 (slot M1.S7.T7.C22.VID1) |
+| 1. Video ID | C3-V154 (slot M1.S6.T6.C12.VID1) |
 | 2. Title | Solved: Reading Order and Entries |
 | 3. Covered concept | Order, number of elements and entries of a given matrix |
 | 4. Book pages | 42 |
@@ -1015,7 +946,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V155 (slot M1.S7.T7.C24.VID1) |
+| 1. Video ID | C3-V155 (slot M1.S6.T6.C14.VID1) |
 | 2. Title | Solved: Orders for 24 and for 13 Elements |
 | 3. Covered concept | Possible orders for a composite and a prime number of elements |
 | 4. Book pages | 42 |
@@ -1057,7 +988,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V156 (slot M1.S7.T7.C26.VID1) |
+| 1. Video ID | C3-V156 (slot M1.S6.T6.C16.VID1) |
 | 2. Title | Solved: Orders for 18 and for 5 Elements |
 | 3. Covered concept | Possible orders from pairs of divisors |
 | 4. Book pages | 42 |
@@ -1097,7 +1028,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V157 (slot M1.S10.T10.C32.VID1) |
+| 1. Video ID | C3-V157 (slot M1.S9.T9.C22.VID1) |
 | 2. Title | Solved: Three Rules, Three 2 by 2 Matrices |
 | 3. Covered concept | Constructing 2 by 2 matrices from rules with squares and quotients |
 | 4. Book pages | 42 |
@@ -1142,7 +1073,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V103 (slot M1.S10.T10.C34.VID1) |
+| 1. Video ID | C3-V103 (slot M1.S9.T9.C24.VID1) |
 | 2. Title | Solved: Two 3 by 4 Matrices from Rules |
 | 3. Covered concept | Constructing a matrix from a formula for its general element |
 | 4. Book pages | 42 |
@@ -1185,7 +1116,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V158 (slot M1.S10.T10.C36.VID1) |
+| 1. Video ID | C3-V158 (slot M1.S9.T9.C26.VID1) |
 | 2. Title | Solved: Counting Matrices of Zeros and Ones |
 | 3. Covered concept | Number of 3 by 3 matrices with each entry 0 or 1 |
 | 4. Book pages | 43 |
@@ -1227,7 +1158,7 @@ Items: m1.exit1, m1.exit2, m1.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T101 (slot M1.S8.T8.C27.2D1) |
+| 1. Tool ID | C3-T101 (slot M1.S7.T7.C17.2D1) |
 | 2. Title | Matrix Builder |
 | 3. Concept and pages | Order, position and the general element of a matrix (pages 36 to 38) |
 | 4. Objective and purpose | Construct a matrix of a chosen order from a rule for $a_{ij}$ and locate entries by row and column. This tool makes the link between the pair $(i, j)$, its position in the array and the value stored there visible. |
@@ -1453,135 +1384,6 @@ Solution:
 
 Answer: (i) $\begin{bmatrix}1 & \frac{1}{2} & 0 & \frac{1}{2}\\\frac{5}{2} & 2 & \frac{3}{2} & 1\\4 & \frac{7}{2} & 3 & \frac{5}{2}\end{bmatrix}$ (ii) $\begin{bmatrix}1 & 0 & -1 & -2\\3 & 2 & 1 & 0\\5 & 4 & 3 & 2\end{bmatrix}$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m1.mcq1)** (medium)
-
-The number of possible orders of a matrix having $36$ elements is  
-(A) $5$  
-(B) $8$  
-(C) $9$  
-(D) $18$
-
-Solution:
-1. Each divisor $d$ of $36$ gives exactly one order $d \times \frac{36}{d}$.
-2. The divisors are $1, 2, 3, 4, 6, 9, 12, 18, 36$: nine of them.
-
-Answer: (C) $9$
-
-**Multiple Choice (m1.mcq2)** (easy)
-
-$A = [a_{ij}]$ is a $3 \times 3$ matrix with $a_{ij} = i^2 - j$. The entry $a_{32}$ is  
-(A) $1$  
-(B) $7$  
-(C) $11$  
-(D) $-1$
-
-Solution:
-1. $a_{32}$ is in row $3$ and column $2$, so $i = 3$ and $j = 2$.
-2. $a_{32} = 3^2 - 2 = 7$.
-
-Answer: (B) $7$
-
-**Multiple Choice (m1.mcq3)** (easy)
-
-The matrix $P$ has order $4 \times 3$. Which statement is true?  
-(A) $P$ has $3$ rows and $4$ columns.  
-(B) The entry $a_{34}$ of $P$ exists.  
-(C) The entry $a_{43}$ of $P$ exists.  
-(D) $P$ has $7$ elements.
-
-Solution:
-1. Order $4 \times 3$ means $4$ rows and $3$ columns, so $P$ has $12$ elements.
-2. $a_{43}$ is in row $4$, column $3$, which exists. $a_{34}$ would need a fourth column.
-
-Answer: (C) The entry $a_{43}$ of $P$ exists.
-
-**Assertion and Reason (m1.ar)** (medium, competency based)
-
-Assertion (A): A matrix of order $2 \times 6$ and a matrix of order $3 \times 4$ have the same order.  
-Reason (R): A matrix of order $m \times n$ has $mn$ elements.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. R is true: there are $m$ rows with $n$ entries in each.
-2. Both matrices have $12$ elements, but order records rows and columns separately. $2 \times 6$ and $3 \times 4$ are different orders, so A is false.
-
-Answer: (D) A is false but R is true.
-
-**Case Study (m1.case)** (medium, competency based)
-
-A school library records the books issued from three subject shelves on four days of a week.  
-$A = \begin{bmatrix}12 & 9 & 15 & 7\\8 & 11 & 6 & 10\\14 & 13 & 16 & 18\end{bmatrix}$  
-The rows are Physics, Chemistry and Mathematics in that order. The columns are Monday, Tuesday, Wednesday and Thursday.  
-(i) What is the order of $A$?  
-(ii) How many entries does $A$ have, and what does one entry stand for?  
-(iii) Write $a_{23}$ and say what it means.  
-(iv) Which entry $a_{ij}$ records the Mathematics books issued on Monday? Give its value.  
-(v) The librarian rewrites the data with the days as rows and the subjects as columns. What is the new order, and in which position does the number of part (iii) now appear?
-
-Solution:
-1. (i) There are $3$ rows and $4$ columns: order $3 \times 4$.
-2. (ii) $3 \times 4 = 12$ entries; each is the number of books of one subject issued on one day.
-3. (iii) $a_{23} = 6$: six Chemistry books were issued on Wednesday.
-4. (iv) Mathematics is row $3$ and Monday is column $1$: $a_{31} = 14$.
-5. (v) Now there are $4$ rows (days) and $3$ columns (subjects): order $4 \times 3$. Wednesday is row $3$ and Chemistry is column $2$, so the number $6$ is in row $3$, column $2$.
-
-Answer: (i) $3 \times 4$. (ii) $12$ entries, each a count for one subject on one day. (iii) $a_{23} = 6$, Chemistry on Wednesday. (iv) $a_{31} = 14$. (v) Order $4 \times 3$; the $6$ is in row $3$, column $2$.
-
-**Think Deeper (m1.hots)** (hard)
-
-Find every natural number $N$ less than $50$ for which exactly three different orders are possible for a matrix with $N$ elements. Explain why no other number below $50$ works.
-
-Solution:
-1. Each divisor $d$ of $N$ gives one order $d \times \frac{N}{d}$, so we need numbers with exactly three divisors.
-2. Two of the divisors are $1$ and $N$. Let the third be $d$. Its partner $\frac{N}{d}$ is also a divisor and is neither $1$ nor $N$, so $\frac{N}{d} = d$. Hence $N = d^2$.
-3. Any divisor of $d$ is a divisor of $N$, so $d$ can have no divisors except $1$ and $d$. Thus $d$ is prime.
-4. Conversely, if $p$ is prime then $p^2$ has exactly the divisors $1$, $p$, $p^2$. The squares of primes below $50$ are $4, 9, 25, 49$.
-
-Answer: $N = 4, 9, 25, 49$, the squares of primes.
-
-#### Exit check
-
-**Exit Check (m1.exit1)** (easy)
-
-For $B = \begin{bmatrix}1 & -2 & 0 & 5\\3 & 4 & -1 & 2\end{bmatrix}$, state the order of $B$ and write $b_{23}$ and $b_{14}$.
-
-Solution:
-1. $B$ has $2$ rows and $4$ columns.
-2. $b_{23}$ is in row $2$, column $3$; $b_{14}$ is in row $1$, column $4$.
-
-Answer: Order $2 \times 4$; $b_{23} = -1$ and $b_{14} = 5$.
-
-A wrong answer shows: Rows and columns are being exchanged when giving the order or reading an address.
-
-**Exit Check (m1.exit2)** (medium)
-
-Construct the $2 \times 3$ matrix $A = [a_{ij}]$ with $a_{ij} = |i - 2j|$.
-
-Solution:
-1. Row $1$: $|1 - 2|, |1 - 4|, |1 - 6|$, that is $1, 3, 5$.
-2. Row $2$: $|2 - 2|, |2 - 4|, |2 - 6|$, that is $0, 2, 4$.
-
-Answer: $A = \begin{bmatrix}1 & 3 & 5\\0 & 2 & 4\end{bmatrix}$
-
-A wrong answer shows: The row number and column number are not substituted correctly, or the modulus is ignored.
-
-**Exit Check (m1.exit3)** (easy)
-
-A matrix has $15$ elements. Write all its possible orders.
-
-Solution:
-1. The ordered pairs of natural numbers with product $15$ are $(1, 15)$, $(3, 5)$, $(5, 3)$, $(15, 1)$.
-
-Answer: $1 \times 15$, $3 \times 5$, $5 \times 3$, $15 \times 1$
-
-A wrong answer shows: Order is being treated as unordered, so reversed shapes are missed.
-
 ### Misconceptions addressed
 
 - MC1: An $m \times n$ matrix and an $n \times m$ matrix are the same thing. Counter-example: A $2 \times 3$ matrix has $2$ rows and $3$ columns; a $3 \times 2$ matrix has $3$ rows and $2$ columns. They can never be equal.
@@ -1613,11 +1415,11 @@ Sections 3.3, 3.3.1, pages 39 to 43. Estimated learning time 130 minutes.
 | Explore | Students sort matrices, then move a matrix between types by changing entries. | Sorting card; tool C3-T201 |
 | Understand | Types built by adding one condition at a time. | Video C3-V201; nesting diagram |
 | Formalise | Definitions of the seven types and Definition 2 of equality. | Teaching cards |
-| Derive and Prove | No theorem in these pages; students argue from the definitions why identity lies inside scalar and scalar inside diagonal. | Remark card; assertion and reason item |
+| Derive and Prove | No theorem in these pages; students argue from the definitions why identity lies inside scalar and scalar inside diagonal. | Remark card |
 | Apply | Solving unknowns from equal matrices. | Video C3-V202; Examples 4 and 5; partly worked examples |
 | Practise | Square matrix condition and equations from equal matrices. | Exercise 3.1 questions 6 to 9; video C3-V203 |
-| Challenge | MCQs, assertion and reason, lamp panel case study, a scalar matrix with conditions. | Challenge on Types and Equality |
-| Reflect | Summary, two mistakes with counter examples, exit check. | Look Back and Exit Check |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Summary, two mistakes with counter examples. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -1758,10 +1560,6 @@ Items: Ex.4, Ex.5.
 
 Items: 3.1 Q6, 3.1 Q7, 3.1 Q9.
 
-#### Topic: Questions: Challenge on Types and Equality
-
-Items: m2.mcq1, m2.mcq2, m2.mcq3, m2.ar, m2.case, m2.hots.
-
 #### Topic: Look Back: Types and Equality
 
 **Key Ideas on Types and Equality** (reflect, p 39 to 43)
@@ -1783,17 +1581,13 @@ I can solve for unknowns in a matrix equation and check every position.
 
 Concept image slot: *Types of matrices and the equality test on one sheet*. A map with shape types (column, row, square), the chain square, diagonal, scalar, identity, the zero matrix of any order, and the two conditions for equality. Drawing: White background, 16:9, three horizontal bands. Top band, heading 'By shape': three boxes 'column: m × 1', 'row: 1 × n', 'square: m = n'. Middle band, heading 'Inside square': four boxes in a line 'square', 'diagonal', 'scalar', 'identity', with grey (#6B7280) arrows between neighbours; above the arrows the added conditions 'off diagonal 0', 'diagonal equal', 'diagonal 1'. A separate box at the right end of the middle band: 'zero: every entry 0, any order'. Bottom band, heading 'Equality': two boxes 'same order' and 'equal partner entries' joined by a '+', then an arrow to a green (#009E73) box 'A = B'. Visible text: By shape; column: m × 1; row: 1 × n; square: m = n; Inside square; square; diagonal; scalar; identity; off diagonal 0; diagonal equal; diagonal 1; zero: every entry 0, any order; Equality; same order; equal partner entries; +; A = B
 
-#### Topic: Questions: Exit Check on Types and Equality
-
-Items: m2.exit1, m2.exit2, m2.exit3.
-
 ### Video specifications
 
 #### Video C3-V221: Sorting Matrices by Their Shape
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V221 (slot M2.S14.T14.C56.VID1) |
+| 1. Video ID | C3-V221 (slot M2.S11.T11.C28.VID1) |
 | 2. Title | Sorting Matrices by Their Shape |
 | 3. Covered concept | Grouping matrices by their orders |
 | 4. Book pages | 39 |
@@ -1833,7 +1627,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V222 (slot M2.S14.T14.C57.VID1) |
+| 1. Video ID | C3-V222 (slot M2.S11.T11.C29.VID1) |
 | 2. Title | What the Suffixes Say about Shape |
 | 3. Covered concept | General forms of column, row and square matrices and the diagonal |
 | 4. Book pages | 39 |
@@ -1874,7 +1668,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V201 (slot M2.S16.T16.C60.VID1) |
+| 1. Video ID | C3-V201 (slot M2.S13.T13.C32.VID1) |
 | 2. Title | The Family of Special Matrices |
 | 3. Covered concept | Row, column, square, diagonal, scalar, identity and zero matrices |
 | 4. Book pages | 39 to 41 |
@@ -1918,7 +1712,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V223 (slot M2.S16.T16.C61.VID1) |
+| 1. Video ID | C3-V223 (slot M2.S13.T13.C33.VID1) |
 | 2. Title | Testing for Identity and Zero Matrices |
 | 3. Covered concept | The rule for the identity matrix, counting its entries, and zero matrices of any order |
 | 4. Book pages | 40 to 41 |
@@ -1958,7 +1752,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V224 (slot M2.S17.T17.C62.VID1) |
+| 1. Video ID | C3-V224 (slot M2.S14.T14.C34.VID1) |
 | 2. Title | Equal or Not? Testing Tricky Pairs |
 | 3. Covered concept | Applying the two conditions to decide whether two matrices are equal |
 | 4. Book pages | 41 |
@@ -1998,7 +1792,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V202 (slot M2.S17.T17.C63.VID1) |
+| 1. Video ID | C3-V202 (slot M2.S14.T14.C35.VID1) |
 | 2. Title | When Are Two Matrices Equal? |
 | 3. Covered concept | Equality of matrices and solving for unknown entries |
 | 4. Book pages | 41 to 42 |
@@ -2038,7 +1832,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V225 (slot M2.S21.T21.C86.VID1) |
+| 1. Video ID | C3-V225 (slot M2.S17.T17.C46.VID1) |
 | 2. Title | Types and Equality: Clearing the Mix Ups |
 | 3. Covered concept | Recap of the types of matrices and equality with common mistakes |
 | 4. Book pages | 39 to 43 |
@@ -2078,7 +1872,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V251 (slot M2.S18.T18.C65.VID1) |
+| 1. Video ID | C3-V251 (slot M2.S15.T15.C37.VID1) |
 | 2. Title | Solved: Six Unknowns from Equal Matrices |
 | 3. Covered concept | Finding unknowns by comparing the nine positions of two equal matrices |
 | 4. Book pages | 41 |
@@ -2120,7 +1914,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V252 (slot M2.S18.T18.C67.VID1) |
+| 1. Video ID | C3-V252 (slot M2.S15.T15.C39.VID1) |
 | 2. Title | Solved: Two Pairs of Simultaneous Equations |
 | 3. Covered concept | Unknowns that share positions in a matrix equation |
 | 4. Book pages | 41 to 42 |
@@ -2162,7 +1956,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V203 (slot M2.S19.T19.C69.VID1) |
+| 1. Video ID | C3-V203 (slot M2.S16.T16.C41.VID1) |
 | 2. Title | Solved: Unknowns from Equal Matrices |
 | 3. Covered concept | Solving three kinds of equality problems |
 | 4. Book pages | 42 |
@@ -2204,7 +1998,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V253 (slot M2.S19.T19.C71.VID1) |
+| 1. Video ID | C3-V253 (slot M2.S16.T16.C43.VID1) |
 | 2. Title | Solved: Choosing Which Equation to Use First |
 | 3. Covered concept | Four unknowns from four positions of equal matrices |
 | 4. Book pages | 42 |
@@ -2246,7 +2040,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V254 (slot M2.S15.T15.C59.VID1) |
+| 1. Video ID | C3-V254 (slot M2.S12.T12.C31.VID1) |
 | 2. Title | Solved: When Is a Matrix Square? |
 | 3. Covered concept | The condition for a matrix of order m by n to be square |
 | 4. Book pages | 43 |
@@ -2285,7 +2079,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V255 (slot M2.S19.T19.C73.VID1) |
+| 1. Video ID | C3-V255 (slot M2.S16.T16.C45.VID1) |
 | 2. Title | Solved: When No Value Works |
 | 3. Covered concept | Deciding whether two matrices can be made equal |
 | 4. Book pages | 43 |
@@ -2328,7 +2122,7 @@ Items: m2.exit1, m2.exit2, m2.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T201 (slot M2.S16.T16.C61.2D1) |
+| 1. Tool ID | C3-T201 (slot M2.S13.T13.C33.2D1) |
 | 2. Title | Type Detective |
 | 3. Concept and pages | Types of matrices (pages 39 to 41) |
 | 4. Objective and purpose | Classify a matrix and change its entries so that it moves into or out of a chosen type. This tool makes the nesting of square, diagonal, scalar and identity matrices visible. |
@@ -2507,137 +2301,6 @@ Solution:
 
 Answer: (i) $x = 1$, $y = 4$, $z = 3$. (ii) $x = 4$, $y = 2$, $z = 0$ or $x = 2$, $y = 4$, $z = 0$. (iii) $x = 2$, $y = 4$, $z = 3$.
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m2.mcq1)** (easy)
-
-Which of the following is a scalar matrix but not an identity matrix?  
-(A) $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$  
-(B) $\begin{bmatrix}5 & 0\\0 & 5\end{bmatrix}$  
-(C) $\begin{bmatrix}5 & 0\\0 & -5\end{bmatrix}$  
-(D) $\begin{bmatrix}5 & 5\\5 & 5\end{bmatrix}$
-
-Solution:
-1. A scalar matrix has zeros off the diagonal and equal entries on it.
-2. (B) does, with $k = 5 \neq 1$. (A) is the identity, (C) has unequal diagonal entries and (D) is not diagonal.
-
-Answer: (B) $\begin{bmatrix}5 & 0\\0 & 5\end{bmatrix}$
-
-**Multiple Choice (m2.mcq2)** (easy)
-
-If $\begin{bmatrix}x+y & 3\\4 & x-y\end{bmatrix} = \begin{bmatrix}7 & 3\\4 & 1\end{bmatrix}$, then $(x, y)$ equals  
-(A) $(3, 4)$  
-(B) $(7, 1)$  
-(C) $(5, 2)$  
-(D) $(4, 3)$
-
-Solution:
-1. $x + y = 7$ and $x - y = 1$.
-2. Adding gives $2x = 8$, so $x = 4$ and $y = 3$.
-
-Answer: (D) $(4, 3)$
-
-**Multiple Choice (m2.mcq3)** (medium)
-
-The matrix $\begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$ is  
-(A) a zero matrix that is not square  
-(B) a scalar matrix  
-(C) a diagonal matrix  
-(D) a row matrix
-
-Solution:
-1. All entries are zero, so it is a zero matrix. Its order is $2 \times 3$, so it is not square.
-2. Diagonal and scalar matrices must be square, and a row matrix has only one row.
-
-Answer: (A) a zero matrix that is not square
-
-**Assertion and Reason (m2.ar)** (medium, competency based)
-
-Assertion (A): Every scalar matrix is a diagonal matrix.  
-Reason (R): Every identity matrix is a scalar matrix.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. A is true: a scalar matrix is by definition a diagonal matrix with equal diagonal entries.
-2. R is true: an identity matrix is a scalar matrix with $k = 1$.
-3. R speaks about identity matrices. It gives no reason why scalar matrices are diagonal.
-
-Answer: (B) Both A and R are true but R is not the correct explanation of A.
-
-**Case Study (m2.case)** (medium, competency based)
-
-A display panel has $9$ lamps arranged in $3$ rows and $3$ columns. Its pattern is recorded as a $3 \times 3$ matrix in which $1$ means a lamp is on and $0$ means it is off.  
-(i) Only the three lamps on the diagonal from top left to bottom right are on. Write the matrix and name every special type it belongs to.  
-(ii) All lamps are off. Name this matrix.  
-(iii) The pattern $\begin{bmatrix}x & 0 & 0\\0 & y & 0\\0 & 0 & 1\end{bmatrix}$ is the same as the pattern of part (i). Find $x$ and $y$.  
-(iv) How many different patterns have every lamp off the diagonal switched off?  
-(v) How many of the patterns in part (iv) are scalar matrices?
-
-Solution:
-1. (i) The matrix is $\begin{bmatrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{bmatrix} = I_3$: square, diagonal, scalar and identity.
-2. (ii) It is the zero matrix $O$ of order $3 \times 3$. By the definitions it is also square, diagonal and scalar with $k = 0$.
-3. (iii) Equal matrices have equal corresponding entries, so $x = 1$ and $y = 1$.
-4. (iv) Each of the $3$ diagonal lamps is on or off independently: $2^3 = 8$ patterns.
-5. (v) A scalar matrix needs the three diagonal entries equal: all $0$ or all $1$, so $2$ patterns.
-
-Answer: (i) $I_3$: square, diagonal, scalar, identity. (ii) The zero matrix $O$. (iii) $x = 1$, $y = 1$. (iv) $8$. (v) $2$.
-
-**Think Deeper (m2.hots)** (hard)
-
-Find all values of $x$ and $y$ for which $\begin{bmatrix}x^2-1 & y^2-3y+2\\x+y-3 & 3\end{bmatrix}$ is a scalar matrix.
-
-Solution:
-1. Both off diagonal entries must be $0$ and the two diagonal entries must be equal.
-2. $y^2 - 3y + 2 = 0$ gives $y = 1$ or $y = 2$.
-3. $x + y - 3 = 0$ gives $x = 3 - y$, so the candidates are $(x, y) = (2, 1)$ and $(1, 2)$.
-4. $x^2 - 1 = 3$ needs $x^2 = 4$. Only $(2, 1)$ satisfies this.
-
-Answer: $x = 2$, $y = 1$, which gives $\begin{bmatrix}3 & 0\\0 & 3\end{bmatrix}$.
-
-#### Exit check
-
-**Exit Check (m2.exit1)** (medium)
-
-Name every type among row, column, square, diagonal, scalar, identity and zero that applies to each matrix.  
-(i) $\begin{bmatrix}4 & 0\\0 & 4\end{bmatrix}$  
-(ii) $\begin{bmatrix}0 & 0 & 0\end{bmatrix}$
-
-Solution:
-1. (i) It is $2 \times 2$, so square. Off diagonal entries are $0$, so diagonal. Diagonal entries are both $4$, so scalar. $4 \neq 1$, so not identity.
-2. (ii) It has one row and all its entries are $0$. It is not square, since its order is $1 \times 3$.
-
-Answer: (i) Square, diagonal, scalar. (ii) Row, zero.
-
-A wrong answer shows: The types are being treated as exclusive or as the same, or the square condition is being skipped.
-
-**Exit Check (m2.exit2)** (easy)
-
-Find $x$ and $y$ if $\begin{bmatrix}2x-1 & 4\\0 & y+3\end{bmatrix} = \begin{bmatrix}5 & 4\\0 & -2\end{bmatrix}$.
-
-Solution:
-1. $2x - 1 = 5$ gives $x = 3$.
-2. $y + 3 = -2$ gives $y = -5$.
-
-Answer: $x = 3$, $y = -5$
-
-A wrong answer shows: Corresponding positions are not being matched, or a linear equation is being solved with a sign error.
-
-**Exit Check (m2.exit3)** (easy)
-
-Are $\begin{bmatrix}1 & 2 & 3\end{bmatrix}$ and $\begin{bmatrix}1\\2\\3\end{bmatrix}$ equal matrices? Give a reason.
-
-Solution:
-1. The first has order $1 \times 3$ and the second has order $3 \times 1$.
-2. Equal matrices must first have the same order.
-
-Answer: No. Their orders are different, even though they hold the same numbers.
-
-A wrong answer shows: Matrices are being compared by the numbers they contain and not by order and position.
-
 ### Misconceptions addressed
 
 - MC2: Every identity matrix and every diagonal matrix are the same, or a scalar matrix need not be diagonal. Counter-example: $\begin{bmatrix}2 & 0\\0 & 3\end{bmatrix}$ is diagonal but not scalar; $\begin{bmatrix}2 & 2\\2 & 2\end{bmatrix}$ is not scalar at all.
@@ -2673,8 +2336,8 @@ Sections 3.4.1 to 3.4.4, pages 43 to 50. Estimated learning time 220 minutes.
 | Derive and Prove | Four addition laws and two scalar laws proved through a general entry. | Cards on laws; video C3-V302 |
 | Apply | Combinations, a sales problem and matrix equations. | Examples 6 to 11; tool C3-T301; partly worked examples |
 | Practise | Computation, verification and solving for unknowns. | Exercise 3.2 questions 2 and 4 to 12; videos C3-V303 and C3-V304 |
-| Challenge | MCQs, assertion and reason, milk collection case study, a cancellation law and a two condition equation. | Challenge on Addition and Scalars |
-| Reflect | Formula summary, two mistakes with counter examples, exit check. | Look Back and Exit Check |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Formula summary, two mistakes with counter examples. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -2903,10 +2566,6 @@ Items: Ex.8, Ex.9, Ex.10, Ex.11.
 
 Items: 3.2 Q7, 3.2 Q8, 3.2 Q9, 3.2 Q10, 3.2 Q11, 3.2 Q12.
 
-#### Topic: Questions: Challenge on Addition and Scalars
-
-Items: m3.mcq1, m3.mcq2, m3.mcq3, m3.ar, m3.case, m3.hots, m3.hots2.
-
 #### Topic: Look Back: Addition and Scalars
 
 **Key Ideas on Addition and Scalars** (reflect, p 43 to 50)
@@ -2930,17 +2589,13 @@ I can solve for unknown matrices and unknown entries.
 
 Concept image slot: *Operations and laws of addition and scalars*. A summary sheet of the three operations, the condition of equal order, the four addition laws and the two scalar laws. Drawing: White background, 16:9, three columns of boxes. Column one, heading 'Operations' (blue #0072B2): 'A + B: add partners', 'kA: scale every entry', 'A − B = A + (−1)B', and below them a pink (#CC79A7) note 'sum needs the same order'. Column two, heading 'Addition laws' (orange #E69F00): 'A + B = B + A', '(A + B) + C = A + (B + C)', 'A + O = A', 'A + (−A) = O'. Column three, heading 'Scalar laws' (green #009E73): 'k(A + B) = kA + kB', '(k + l)A = kA + lA'. Visible text: Operations; A + B: add partners; kA: scale every entry; A − B = A + (−1)B; sum needs the same order; Addition laws; A + B = B + A; (A + B) + C = A + (B + C); A + O = A; A + (−A) = O; Scalar laws; k(A + B) = kA + kB; (k + l)A = kA + lA
 
-#### Topic: Questions: Exit Check on Addition and Scalars
-
-Items: m3.exit1, m3.exit2, m3.exit3.
-
 ### Video specifications
 
 #### Video C3-V321: Which Numbers Belong Together?
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V321 (slot M3.S23.T23.C93.VID1) |
+| 1. Video ID | C3-V321 (slot M3.S18.T18.C47.VID1) |
 | 2. Title | Which Numbers Belong Together? |
 | 3. Covered concept | Matching entries that describe the same item before adding data |
 | 4. Book pages | 43 |
@@ -2979,7 +2634,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V301 (slot M3.S23.T23.C94.VID1) |
+| 1. Video ID | C3-V301 (slot M3.S18.T18.C48.VID1) |
 | 2. Title | Adding, Scaling and Subtracting Matrices |
 | 3. Covered concept | Sum, scalar multiple, negative and difference of matrices |
 | 4. Book pages | 43 to 46 |
@@ -3024,7 +2679,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V322 (slot M3.S26.T26.C99.VID1) |
+| 1. Video ID | C3-V322 (slot M3.S21.T21.C53.VID1) |
 | 2. Title | What Scaling Keeps and What It Changes |
 | 3. Covered concept | Scalar multiples with fractions, negative numbers and zero, and common factors |
 | 4. Book pages | 44 to 45 |
@@ -3064,7 +2719,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V323 (slot M3.S26.T26.C100.VID1) |
+| 1. Video ID | C3-V323 (slot M3.S21.T21.C54.VID1) |
 | 2. Title | Subtracting in Either Order |
 | 3. Covered concept | Signs in a difference and the link between the two orders of subtraction |
 | 4. Book pages | 45 to 46 |
@@ -3104,7 +2759,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V302 (slot M3.S29.T29.C107.VID1) |
+| 1. Video ID | C3-V302 (slot M3.S24.T24.C61.VID1) |
 | 2. Title | Why the Laws of Matrix Algebra Hold |
 | 3. Covered concept | Proofs of the addition laws and the scalar multiplication laws |
 | 4. Book pages | 46 to 47 |
@@ -3148,7 +2803,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V324 (slot M3.S29.T29.C108.VID1) |
+| 1. Video ID | C3-V324 (slot M3.S24.T24.C62.VID1) |
 | 2. Title | Which Zero, and Which Negative? |
 | 3. Covered concept | Choosing the zero matrix of the right order and building the additive inverse |
 | 4. Book pages | 47 |
@@ -3189,7 +2844,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V325 (slot M3.S31.T31.C111.VID1) |
+| 1. Video ID | C3-V325 (slot M3.S26.T26.C65.VID1) |
 | 2. Title | Two Plus Signs, Two Short Cuts |
 | 3. Covered concept | Using the two scalar laws to shorten computations |
 | 4. Book pages | 47 |
@@ -3229,7 +2884,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V326 (slot M3.S32.T32.C112.VID1) |
+| 1. Video ID | C3-V326 (slot M3.S27.T27.C66.VID1) |
 | 2. Title | Solving for a Matrix, One Law at a Time |
 | 3. Covered concept | Isolating an unknown matrix and why we never divide by a matrix |
 | 4. Book pages | 47 to 50 |
@@ -3269,7 +2924,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V327 (slot M3.S36.T36.C147.VID1) |
+| 1. Video ID | C3-V327 (slot M3.S30.T30.C87.VID1) |
 | 2. Title | Addition and Scalars: Two Traps |
 | 3. Covered concept | Recap of the operations and laws with two common mistakes |
 | 4. Book pages | 43 to 50 |
@@ -3308,7 +2963,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V351 (slot M3.S24.T24.C96.VID1) |
+| 1. Video ID | C3-V351 (slot M3.S19.T19.C50.VID1) |
 | 2. Title | Solved: Adding Matrices with Surds |
 | 3. Covered concept | Sum of two 2 by 3 matrices with surd and fraction entries |
 | 4. Book pages | 44 |
@@ -3348,7 +3003,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V352 (slot M3.S27.T27.C102.VID1) |
+| 1. Video ID | C3-V352 (slot M3.S22.T22.C56.VID1) |
 | 2. Title | Solved: Computing 2A Minus B |
 | 3. Covered concept | A scalar multiple combined with a difference |
 | 4. Book pages | 46 |
@@ -3389,7 +3044,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V353 (slot M3.S33.T33.C114.VID1) |
+| 1. Video ID | C3-V353 (slot M3.S28.T28.C68.VID1) |
 | 2. Title | Solved: Finding X when 2A + 3X = 5B |
 | 3. Covered concept | Solving for an unknown matrix with the laws of addition |
 | 4. Book pages | 47 to 48 |
@@ -3431,7 +3086,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V354 (slot M3.S33.T33.C116.VID1) |
+| 1. Video ID | C3-V354 (slot M3.S28.T28.C70.VID1) |
 | 2. Title | Solved: X and Y from Their Sum and Difference |
 | 3. Covered concept | Two unknown matrices from two equations |
 | 4. Book pages | 48 |
@@ -3472,7 +3127,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V355 (slot M3.S33.T33.C118.VID1) |
+| 1. Video ID | C3-V355 (slot M3.S28.T28.C72.VID1) |
 | 2. Title | Solved: Unknowns after Scaling and Adding |
 | 3. Covered concept | Unknown entries from a matrix equation with a scalar multiple |
 | 4. Book pages | 48 to 49 |
@@ -3513,7 +3168,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V356 (slot M3.S33.T33.C120.VID1) |
+| 1. Video ID | C3-V356 (slot M3.S28.T28.C74.VID1) |
 | 2. Title | Solved: Rice Sales of Two Farmers |
 | 3. Covered concept | Sum, difference and scalar multiple of sales data |
 | 4. Book pages | 49 to 50 |
@@ -3556,7 +3211,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V357 (slot M3.S25.T25.C98.VID1) |
+| 1. Video ID | C3-V357 (slot M3.S20.T20.C52.VID1) |
 | 2. Title | Solved: Four Sums with Letters and Identities |
 | 3. Covered concept | Adding matrices with algebraic, numerical and trigonometric entries |
 | 4. Book pages | 58 |
@@ -3598,7 +3253,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V358 (slot M3.S30.T30.C110.VID1) |
+| 1. Video ID | C3-V358 (slot M3.S25.T25.C64.VID1) |
 | 2. Title | Solved: Verifying a Regrouping |
 | 3. Covered concept | Computing a sum and a difference and verifying an identity for three matrices |
 | 4. Book pages | 59 |
@@ -3640,7 +3295,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V359 (slot M3.S28.T28.C104.VID1) |
+| 1. Video ID | C3-V359 (slot M3.S23.T23.C58.VID1) |
 | 2. Title | Solved: A Combination that Vanishes |
 | 3. Covered concept | Scalar multiples of matrices with fractional entries |
 | 4. Book pages | 59 |
@@ -3679,7 +3334,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V360 (slot M3.S28.T28.C106.VID1) |
+| 1. Video ID | C3-V360 (slot M3.S23.T23.C60.VID1) |
 | 2. Title | Solved: Trigonometric Scalars |
 | 3. Covered concept | Simplifying a combination of matrices with cosine and sine as scalars |
 | 4. Book pages | 59 |
@@ -3720,7 +3375,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V303 (slot M3.S34.T34.C122.VID1) |
+| 1. Video ID | C3-V303 (slot M3.S29.T29.C76.VID1) |
 | 2. Title | Solved: Finding Two Unknown Matrices |
 | 3. Covered concept | Simultaneous matrix equations |
 | 4. Book pages | 59 |
@@ -3763,7 +3418,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V361 (slot M3.S34.T34.C124.VID1) |
+| 1. Video ID | C3-V361 (slot M3.S29.T29.C78.VID1) |
 | 2. Title | Solved: Finding X when 2X + Y Is Given |
 | 3. Covered concept | Solving for one unknown matrix |
 | 4. Book pages | 59 |
@@ -3802,7 +3457,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V362 (slot M3.S34.T34.C126.VID1) |
+| 1. Video ID | C3-V362 (slot M3.S29.T29.C80.VID1) |
 | 2. Title | Solved: Two Unknown Entries |
 | 3. Covered concept | Finding x and y after a scalar multiple and a sum |
 | 4. Book pages | 59 |
@@ -3842,7 +3497,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V363 (slot M3.S34.T34.C128.VID1) |
+| 1. Video ID | C3-V363 (slot M3.S29.T29.C82.VID1) |
 | 2. Title | Solved: Four Unknowns with Scalars |
 | 3. Covered concept | Solving a matrix equation for four unknown entries |
 | 4. Book pages | 59 |
@@ -3883,7 +3538,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V364 (slot M3.S34.T34.C130.VID1) |
+| 1. Video ID | C3-V364 (slot M3.S29.T29.C84.VID1) |
 | 2. Title | Solved: Scalars Hidden in Column Matrices |
 | 3. Covered concept | Two unknown scalars multiplying column matrices |
 | 4. Book pages | 59 |
@@ -3925,7 +3580,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V304 (slot M3.S34.T34.C132.VID1) |
+| 1. Video ID | C3-V304 (slot M3.S29.T29.C86.VID1) |
 | 2. Title | Solved: Unknown Entries on Both Sides |
 | 3. Covered concept | Unknown entries from a matrix equation |
 | 4. Book pages | 59 |
@@ -3968,7 +3623,7 @@ Items: m3.exit1, m3.exit2, m3.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T301 (slot M3.S26.T26.C100.2D1) |
+| 1. Tool ID | C3-T301 (slot M3.S21.T21.C54.2D1) |
 | 2. Title | Matrix Mixer |
 | 3. Concept and pages | Addition, scalar multiplication, their laws and matrix equations (pages 43 to 49) |
 | 4. Objective and purpose | Predict and compute $kA + lB$ entry by entry and use the laws to solve for an unknown matrix. This tool makes the position by position action of addition and scalar multiplication visible. |
@@ -4298,147 +3953,6 @@ Solution:
 
 Answer: $x = 2$, $y = 4$, $z = 1$, $w = 3$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m3.mcq1)** (easy)
-
-$A$ has order $2 \times 3$ and $B$ has order $3 \times 2$. Which statement is true?  
-(A) $A + B$ has order $2 \times 2$.  
-(B) $A + B$ has order $3 \times 3$.  
-(C) $A + B$ is not defined.  
-(D) $A + B$ has order $2 \times 3$.
-
-Solution:
-1. A sum is defined only for matrices of the same order.
-2. $2 \times 3$ and $3 \times 2$ are different orders.
-
-Answer: (C) $A + B$ is not defined.
-
-**Multiple Choice (m3.mcq2)** (medium)
-
-If $A = \begin{bmatrix}2 & -1\\0 & 3\end{bmatrix}$ and $I$ is the identity matrix of order $2$, then $3A - 2I$ equals  
-(A) $\begin{bmatrix}4 & -3\\0 & 7\end{bmatrix}$  
-(B) $\begin{bmatrix}4 & -5\\-2 & 7\end{bmatrix}$  
-(C) $\begin{bmatrix}4 & -3\\0 & 9\end{bmatrix}$  
-(D) $\begin{bmatrix}0 & -3\\0 & 3\end{bmatrix}$
-
-Solution:
-1. $3A = \begin{bmatrix}6 & -3\\0 & 9\end{bmatrix}$ and $2I = \begin{bmatrix}2 & 0\\0 & 2\end{bmatrix}$.
-2. Subtract: only the diagonal entries change.
-
-Answer: (A) $\begin{bmatrix}4 & -3\\0 & 7\end{bmatrix}$
-
-**Multiple Choice (m3.mcq3)** (medium)
-
-If $k\begin{bmatrix}1 & 2\\3 & 4\end{bmatrix} = \begin{bmatrix}-3 & x\\y & -12\end{bmatrix}$, then $x + y$ equals  
-(A) $-9$  
-(B) $-15$  
-(C) $15$  
-(D) $-5$
-
-Solution:
-1. Position $(1, 1)$ gives $k = -3$, and position $(2, 2)$ agrees: $4k = -12$.
-2. $x = 2k = -6$ and $y = 3k = -9$.
-
-Answer: (B) $-15$
-
-**Assertion and Reason (m3.ar)** (medium, competency based)
-
-Assertion (A): For matrices $A$ and $B$ of the same order, $A - B = B - A$ holds only when $A = B$.  
-Reason (R): Subtraction of matrices is commutative.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. If $A - B = B - A$, add $A + B$ to both sides to get $2A = 2B$, so $A = B$. Also $A = B$ makes both sides $O$. So A is true.
-2. R is false: for $A = [1]$ and $B = [0]$, $A - B = [1]$ but $B - A = [-1]$.
-
-Answer: (C) A is true but R is false.
-
-**Case Study (m3.case)** (medium, competency based)
-
-Two milk collection centres, $P$ and $Q$, record the litres collected on one day. In each matrix the rows are cow milk and buffalo milk, and the columns are morning and evening.  
-$P = \begin{bmatrix}120 & 90\\80 & 70\end{bmatrix}$, $Q = \begin{bmatrix}100 & 110\\60 & 50\end{bmatrix}$  
-(i) Write the matrix of the total collection of the two centres.  
-(ii) Find $P - Q$ and explain the entry in row $1$, column $2$.  
-(iii) On the next day every quantity at centre $P$ is $10\%$ more. Write the new matrix as a scalar multiple of $P$ and compute it.  
-(iv) A bonus of ₹$2$ per litre is paid on the total collection of part (i). Find the bonus matrix.  
-(v) The combined target is $T = \begin{bmatrix}250 & 200\\150 & 150\end{bmatrix}$. Find $X$ such that $P + Q + X = T$.
-
-Solution:
-1. (i) $P + Q = \begin{bmatrix}220 & 200\\140 & 120\end{bmatrix}$
-2. (ii) $P - Q = \begin{bmatrix}20 & -20\\20 & 20\end{bmatrix}$. The entry $-20$ means that in the evening centre $P$ collected $20$ litres less cow milk than centre $Q$.
-3. (iii) $1.1P = \begin{bmatrix}132 & 99\\88 & 77\end{bmatrix}$
-4. (iv) $2(P + Q) = \begin{bmatrix}440 & 400\\280 & 240\end{bmatrix}$, in rupees.
-5. (v) $X = T - (P + Q) = \begin{bmatrix}30 & 0\\10 & 30\end{bmatrix}$, in litres still needed.
-
-Answer: (i) $\begin{bmatrix}220 & 200\\140 & 120\end{bmatrix}$ (ii) $\begin{bmatrix}20 & -20\\20 & 20\end{bmatrix}$; in the evening centre $P$ had $20$ litres less cow milk than centre $Q$. (iii) $1.1P = \begin{bmatrix}132 & 99\\88 & 77\end{bmatrix}$ (iv) $\begin{bmatrix}440 & 400\\280 & 240\end{bmatrix}$ rupees (v) $\begin{bmatrix}30 & 0\\10 & 30\end{bmatrix}$
-
-**Think Deeper (m3.hots)** (hard)
-
-$A$, $B$ and $C$ are matrices of the same order with $A + C = B + C$. Using only the laws of matrix addition, prove that $A = B$, naming the law used at each step.
-
-Solution:
-1. Add $-C$ to both sides (it exists by the additive inverse law): $(A + C) + (-C) = (B + C) + (-C)$.
-2. By the associative law: $A + (C + (-C)) = B + (C + (-C))$.
-3. By the additive inverse law: $A + O = B + O$.
-4. By the additive identity law: $A = B$.
-
-Answer: $A = B$: matrix addition obeys a cancellation law.
-
-**Think Deeper (m3.hots2)** (hard)
-
-Find all real values of $x$ for which $x^2\begin{bmatrix}1\\1\end{bmatrix} + x\begin{bmatrix}-5\\-2\end{bmatrix} = \begin{bmatrix}-6\\3\end{bmatrix}$.
-
-Solution:
-1. The left side is $\begin{bmatrix}x^2 - 5x\\x^2 - 2x\end{bmatrix}$.
-2. Position $1$: $x^2 - 5x + 6 = 0$ gives $x = 2$ or $x = 3$.
-3. Position $2$: $x^2 - 2x - 3 = 0$ gives $x = 3$ or $x = -1$.
-4. Both positions must hold for the same $x$, so only $x = 3$ works.
-
-Answer: $x = 3$
-
-#### Exit check
-
-**Exit Check (m3.exit1)** (easy)
-
-If $A = \begin{bmatrix}2 & -1\\3 & 0\end{bmatrix}$ and $B = \begin{bmatrix}1 & 4\\-2 & 5\end{bmatrix}$, find $3A - 2B$.
-
-Solution:
-1. $3A = \begin{bmatrix}6 & -3\\9 & 0\end{bmatrix}$ and $2B = \begin{bmatrix}2 & 8\\-4 & 10\end{bmatrix}$.
-2. Subtract position by position.
-
-Answer: $\begin{bmatrix}4 & -11\\13 & -10\end{bmatrix}$
-
-A wrong answer shows: A scalar is not applied to every entry, or signs are lost while subtracting.
-
-**Exit Check (m3.exit2)** (easy)
-
-$A$ is a $2 \times 3$ matrix and $B$ is a $3 \times 2$ matrix. Is $A + B$ defined? Is $2A + 3A$ defined? Give reasons.
-
-Solution:
-1. $A$ and $B$ have different orders, so $A + B$ is not defined.
-2. $2A$ and $3A$ both have order $2 \times 3$, so their sum is defined, and $2A + 3A = (2 + 3)A = 5A$.
-
-Answer: $A + B$ is not defined. $2A + 3A$ is defined and equals $5A$.
-
-A wrong answer shows: The condition of equal order for a sum is not understood, or the scalar law is not used.
-
-**Exit Check (m3.exit3)** (medium)
-
-Find $X$ if $2X + \begin{bmatrix}1 & -3\\5 & 0\end{bmatrix} = \begin{bmatrix}7 & 1\\-1 & 4\end{bmatrix}$.
-
-Solution:
-1. $2X = \begin{bmatrix}7 & 1\\-1 & 4\end{bmatrix} - \begin{bmatrix}1 & -3\\5 & 0\end{bmatrix} = \begin{bmatrix}6 & 4\\-6 & 4\end{bmatrix}$
-2. Multiply by $\frac{1}{2}$.
-
-Answer: $X = \begin{bmatrix}3 & 2\\-3 & 2\end{bmatrix}$
-
-A wrong answer shows: The steps for isolating an unknown matrix are not applied in the right order.
-
 ### Misconceptions addressed
 
 - MC3: Any two matrices can be added. Counter-example: A $2 \times 2$ matrix and a $2 \times 3$ matrix have no sum, because some entries have no partner.
@@ -4475,8 +3989,8 @@ Sections 3.4.5, 3.4.6, pages 50 to 61. Estimated learning time 240 minutes.
 | Derive and Prove | Condition for AB and BA, commuting diagonal matrices, identity property, expansion of a squared sum | Proof and derivation blocks |
 | Apply | Solved examples 12 to 19, with a partly worked example before practice | Questions: Example and Exercise topics, one solution video per book question |
 | Practise | Exercise 3.2 questions 1, 3 and 13 to 22, guided and independent | Questions: Exercise 3.2 topics |
-| Challenge | MCQ, assertion and reason, a shopping case study and two higher order problems | Questions: Challenge on Multiplication |
-| Reflect | Key rules, three wrong ideas with counter-examples, checklist and exit check | Look Back card, Exit Check |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Key rules, three wrong ideas with counter-examples, checklist | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -4759,10 +4273,6 @@ Items: Ex.19.
 
 Items: 3.2 Q19, 3.2 Q20.
 
-#### Topic: Questions: Challenge on Multiplication
-
-Items: m4.mcq1, m4.mcq2, m4.mcq3, m4.ar, m4.case, m4.hots, m4.hots2.
-
 #### Topic: Look Back: Multiplication
 
 **What to Carry Forward from Multiplication** (reflect, p 50 to 61)
@@ -4785,17 +4295,13 @@ I can write a real situation as a matrix product and read the result with units.
 
 Concept image slot: *The map of matrix multiplication*. A concept map linking the product to when it exists, its entries, the laws that hold and the number rules that fail. Drawing: 16:9, white background. Every box text is written exactly as in the label list. A central rounded box 'product AB' in #0072B2. Boxes round it joined to it by lines. Top left: the label saying when the product is defined (columns of A equal rows of B). Top centre: the label giving the order $m \times p$. Top right: 'row i with column k'. Bottom left, in #009E73 with a drawn tick: 'associative and distributive laws'. Bottom centre, in #009E73 with a tick: the identity law label. Bottom right: two stacked boxes in #D55E00, each with a drawn warning mark: the label that $AB \ne BA$ in general, and the label that $AB = O$ is possible with non-zero factors. Visible text: product AB; columns of A = rows of B; order m × p; row i with column k; associative and distributive laws; IA = AI = A; AB ≠ BA in general; AB = O with non-zero factors is possible
 
-#### Topic: Questions: Exit Check on Multiplication
-
-Items: m4.exit1, m4.exit2, m4.exit3.
-
 ### Video specifications
 
 #### Video C3-V421: Two shopping bills become one product
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V421 (slot M4.S38.T38.C154.VID1) |
+| 1. Video ID | C3-V421 (slot M4.S31.T31.C88.VID1) |
 | 2. Title | Two shopping bills become one product |
 | 3. Covered concept | Arranging bills as a product of a table of quantities and a table of prices |
 | 4. Book pages | 50 to 51 |
@@ -4834,7 +4340,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V422 (slot M4.S38.T38.C155.VID1) |
+| 1. Video ID | C3-V422 (slot M4.S31.T31.C89.VID1) |
 | 2. Title | Does this product exist? |
 | 3. Covered concept | Compatibility of orders and the order of a product |
 | 4. Book pages | 51 |
@@ -4874,7 +4380,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V401 (slot M4.S38.T38.C156.VID1) |
+| 1. Video ID | C3-V401 (slot M4.S31.T31.C90.VID1) |
 | 2. Title | Every entry has an address: row i with column k |
 | 3. Covered concept | Definition of the product and the formula for its general entry |
 | 4. Book pages | 51 to 52 |
@@ -4915,7 +4421,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V423 (slot M4.S38.T38.C157.VID1) |
+| 1. Video ID | C3-V423 (slot M4.S31.T31.C91.VID1) |
 | 2. Title | Row times column, not entry by entry |
 | 3. Covered concept | Computing every entry of a product from a row and a column |
 | 4. Book pages | 51 to 52 |
@@ -4954,7 +4460,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V424 (slot M4.S41.T41.C168.VID1) |
+| 1. Video ID | C3-V424 (slot M4.S34.T34.C102.VID1) |
 | 2. Title | When do both products exist? |
 | 3. Covered concept | Conditions for both AB and BA to be defined |
 | 4. Book pages | 53 |
@@ -4993,7 +4499,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V402 (slot M4.S41.T41.C169.VID1) |
+| 1. Video ID | C3-V402 (slot M4.S34.T34.C103.VID1) |
 | 2. Title | Does the order of the factors matter? |
 | 3. Covered concept | Non-commutativity of matrix multiplication and the special case of diagonal matrices |
 | 4. Book pages | 53 to 54 |
@@ -5034,7 +4540,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V425 (slot M4.S41.T41.C170.VID1) |
+| 1. Video ID | C3-V425 (slot M4.S34.T34.C104.VID1) |
 | 2. Title | A zero product, and why we cannot cancel |
 | 3. Covered concept | Zero product of non-zero matrices and the failure of cancellation |
 | 4. Book pages | 54 |
@@ -5074,7 +4580,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V403 (slot M4.S44.T44.C179.VID1) |
+| 1. Video ID | C3-V403 (slot M4.S37.T37.C113.VID1) |
 | 2. Title | Moving the brackets: the associative law |
 | 3. Covered concept | Associative law of matrix multiplication |
 | 4. Book pages | 54 to 55 |
@@ -5114,7 +4620,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V426 (slot M4.S44.T44.C180.VID1) |
+| 1. Video ID | C3-V426 (slot M4.S37.T37.C114.VID1) |
 | 2. Title | Sharing a factor from the correct side |
 | 3. Covered concept | The two distributive laws and the square of a sum |
 | 4. Book pages | 54, 56 |
@@ -5156,7 +4662,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V427 (slot M4.S44.T44.C181.VID1) |
+| 1. Video ID | C3-V427 (slot M4.S37.T37.C115.VID1) |
 | 2. Title | The identity matrix and powers |
 | 3. Covered concept | Identity property, powers of a square matrix and expressions with the identity |
 | 4. Book pages | 54, 56 to 57 |
@@ -5198,7 +4704,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V428 (slot M4.S47.T47.C198.VID1) |
+| 1. Video ID | C3-V428 (slot M4.S40.T40.C132.VID1) |
 | 2. Title | From a data sheet to a matrix product |
 | 3. Covered concept | Modelling totals of quantity times rate with a matrix product |
 | 4. Book pages | 50 to 51, 57 |
@@ -5237,7 +4743,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V429 (slot M4.S51.T51.C219.VID1) |
+| 1. Video ID | C3-V429 (slot M4.S43.T43.C139.VID1) |
 | 2. Title | Multiplication: three ideas to correct before you move on |
 | 3. Covered concept | Recap of matrix multiplication and its common misconceptions |
 | 4. Book pages | 50 to 61 |
@@ -5255,7 +4761,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 | 0:50-1:50 | First wrong idea: $AB = BA$, as for numbers. You have met this pair before. The two products are not just different, one is the negative of the other. | $A = \begin{bmatrix}1 & 0\\0 & -1\end{bmatrix}$, $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$; after the pause $AB = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$, $BA = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$ |
 | 1:50-2:35 | Second wrong idea: a zero product needs a zero factor. Here neither factor is zero, and the product is. | $\begin{bmatrix}0 & -1\\0 & 2\end{bmatrix}\begin{bmatrix}3 & 5\\0 & 0\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$ |
 | 2:35-3:30 | Third wrong idea: multiply entry by entry. A matrix made of four ones is enough to test it. Pause, multiply it by itself, and compare. | The matrix of four ones written twice; after the pause $\begin{bmatrix}1 & 1\\1 & 1\end{bmatrix}\begin{bmatrix}1 & 1\\1 & 1\end{bmatrix} = \begin{bmatrix}2 & 2\\2 & 2\end{bmatrix}$ |
-| 3:30-4:00 | Before the exit check, ask yourself: orders first, order of factors kept, constants carried by $I$, and units stated. | Four item checklist: orders, order of factors, identity, units |
+| 3:30-4:00 | Before you move on, ask yourself: orders first, order of factors kept, constants carried by $I$, and units stated. | Four item checklist: orders, order of factors, identity, units |
 
 **8. Equations and diagrams**
 
@@ -5279,7 +4785,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V451 (slot M4.S39.T39.C159.VID1) |
+| 1. Video ID | C3-V451 (slot M4.S32.T32.C93.VID1) |
 | 2. Title | Example 12: building a two by three product |
 | 3. Covered concept | Product of a two by two and a two by three matrix |
 | 4. Book pages | 52 |
@@ -5317,7 +4823,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V452 (slot M4.S42.T42.C172.VID1) |
+| 1. Video ID | C3-V452 (slot M4.S35.T35.C106.VID1) |
 | 2. Title | Example 13: two products, two different orders |
 | 3. Covered concept | Computing both products of a two by three and a three by two matrix |
 | 4. Book pages | 53 |
@@ -5358,7 +4864,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V453 (slot M4.S42.T42.C174.VID1) |
+| 1. Video ID | C3-V453 (slot M4.S35.T35.C108.VID1) |
 | 2. Title | Example 14: same order, still unequal |
 | 3. Covered concept | Non-commutativity for two square matrices of order two |
 | 4. Book pages | 53 |
@@ -5397,7 +4903,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V454 (slot M4.S42.T42.C176.VID1) |
+| 1. Video ID | C3-V454 (slot M4.S35.T35.C110.VID1) |
 | 2. Title | Example 15: a product that vanishes |
 | 3. Covered concept | A zero product of two non-zero matrices |
 | 4. Book pages | 54 |
@@ -5434,7 +4940,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V459 (slot M4.S45.T45.C183.VID1) |
+| 1. Video ID | C3-V459 (slot M4.S38.T38.C117.VID1) |
 | 2. Title | Example 16: two bracketings, one answer |
 | 3. Covered concept | Verifying the associative law on three matrices |
 | 4. Book pages | 54 |
@@ -5474,7 +4980,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V460 (slot M4.S45.T45.C185.VID1) |
+| 1. Video ID | C3-V460 (slot M4.S38.T38.C119.VID1) |
 | 2. Title | Example 17: checking a distributive law |
 | 3. Covered concept | Verifying that multiplication on the right distributes over a sum |
 | 4. Book pages | 56 |
@@ -5514,7 +5020,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V461 (slot M4.S45.T45.C187.VID1) |
+| 1. Video ID | C3-V461 (slot M4.S38.T38.C121.VID1) |
 | 2. Title | Example 18: a matrix that satisfies a cubic equation |
 | 3. Covered concept | Powers of a matrix and a matrix polynomial |
 | 4. Book pages | 56 |
@@ -5555,7 +5061,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V466 (slot M4.S48.T48.C200.VID1) |
+| 1. Video ID | C3-V466 (slot M4.S41.T41.C134.VID1) |
 | 2. Title | Example 19: campaign costs in two cities |
 | 3. Covered concept | Modelling total cost as a product of contacts and cost per contact |
 | 4. Book pages | 57 |
@@ -5593,7 +5099,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V455 (slot M4.S40.T40.C161.VID1) |
+| 1. Video ID | C3-V455 (slot M4.S33.T33.C95.VID1) |
 | 2. Title | Exercise 3.2 Question 1: sum, difference and both products |
 | 3. Covered concept | Sum, difference, scalar multiple and products of two by two matrices |
 | 4. Book pages | 58 |
@@ -5635,7 +5141,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V456 (slot M4.S40.T40.C163.VID1) |
+| 1. Video ID | C3-V456 (slot M4.S33.T33.C97.VID1) |
 | 2. Title | Exercise 3.2 Question 3: six products |
 | 3. Covered concept | Products of matrices of several orders |
 | 4. Book pages | 58 |
@@ -5675,7 +5181,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V462 (slot M4.S46.T46.C189.VID1) |
+| 1. Video ID | C3-V462 (slot M4.S39.T39.C123.VID1) |
 | 2. Title | Exercise 3.2 Question 13: multiplying rotation type matrices |
 | 3. Covered concept | A product identity proved with compound angle formulae |
 | 4. Book pages | 60 |
@@ -5715,7 +5221,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V458 (slot M4.S43.T43.C178.VID1) |
+| 1. Video ID | C3-V458 (slot M4.S36.T36.C112.VID1) |
 | 2. Title | Exercise 3.2 Question 14: showing two products are unequal |
 | 3. Covered concept | Non-commutativity shown by direct calculation |
 | 4. Book pages | 60 |
@@ -5756,7 +5262,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V463 (slot M4.S46.T46.C191.VID1) |
+| 1. Video ID | C3-V463 (slot M4.S39.T39.C125.VID1) |
 | 2. Title | Exercise 3.2 Question 15: evaluating a matrix quadratic |
 | 3. Covered concept | Evaluating a matrix polynomial |
 | 4. Book pages | 60 |
@@ -5795,7 +5301,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V464 (slot M4.S46.T46.C193.VID1) |
+| 1. Video ID | C3-V464 (slot M4.S39.T39.C127.VID1) |
 | 2. Title | Exercise 3.2 Question 16: proving a cubic matrix equation |
 | 3. Covered concept | Proving that a matrix polynomial is the zero matrix |
 | 4. Book pages | 60 |
@@ -5836,7 +5342,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V465 (slot M4.S46.T46.C195.VID1) |
+| 1. Video ID | C3-V465 (slot M4.S39.T39.C129.VID1) |
 | 2. Title | Exercise 3.2 Question 17: finding the number k |
 | 3. Covered concept | Using equality of matrices to find an unknown scalar |
 | 4. Book pages | 60 |
@@ -5877,7 +5383,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V404 (slot M4.S46.T46.C197.VID1) |
+| 1. Video ID | C3-V404 (slot M4.S39.T39.C131.VID1) |
 | 2. Title | The half angle matrix identity |
 | 3. Covered concept | Proving a matrix identity with half angle formulae |
 | 4. Book pages | 60 |
@@ -5918,7 +5424,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V405 (slot M4.S49.T49.C202.VID1) |
+| 1. Video ID | C3-V405 (slot M4.S42.T42.C136.VID1) |
 | 2. Title | Splitting an investment with a matrix product |
 | 3. Covered concept | Modelling a two bond investment as a row matrix times a column matrix |
 | 4. Book pages | 60 |
@@ -5959,7 +5465,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V467 (slot M4.S49.T49.C204.VID1) |
+| 1. Video ID | C3-V467 (slot M4.S42.T42.C138.VID1) |
 | 2. Title | Exercise 3.2 Question 20: the school bookshop |
 | 3. Covered concept | A total value as a row matrix times a column matrix |
 | 4. Book pages | 61 |
@@ -5997,7 +5503,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V406 (slot M4.S40.T40.C165.VID1) |
+| 1. Video ID | C3-V406 (slot M4.S33.T33.C99.VID1) |
 | 2. Title | Reading orders: when is PY + WY defined |
 | 3. Covered concept | Conditions on the orders of matrices in an expression with products and a sum |
 | 4. Book pages | 61 |
@@ -6039,7 +5545,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V457 (slot M4.S40.T40.C167.VID1) |
+| 1. Video ID | C3-V457 (slot M4.S33.T33.C101.VID1) |
 | 2. Title | Exercise 3.2 Question 22: the order of a combination |
 | 3. Covered concept | Order of a difference of scalar multiples |
 | 4. Book pages | 61 |
@@ -6079,7 +5585,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T401 (slot M4.S38.T38.C157.2D1) |
+| 1. Tool ID | C3-T401 (slot M4.S31.T31.C91.2D1) |
 | 2. Title | Row meets column: build the product |
 | 3. Concept and pages | Definition of the product of two matrices (pages 50 to 52) |
 | 4. Objective and purpose | Compute each entry of a product by choosing the correct row and column and adding the pairwise products. This tool makes the pairing of one row with one column behind every entry of a product visible. |
@@ -6142,7 +5648,7 @@ Items: m4.exit1, m4.exit2, m4.exit3.
 
 | Field | Specification |
 |---|---|
-| 1. Tool ID | M12-CH03-T01 (slot M4.S41.T41.C168.2D1) |
+| 1. Tool ID | M12-CH03-T01 (slot M4.S34.T34.C102.2D1) |
 | 2. Tool name | Matrix Multiplication Comparison Lab |
 | 3. Class and subject | Class 12 Mathematics |
 | 4. Chapter | Chapter 3: Matrices |
@@ -6266,7 +5772,7 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T402 (slot M4.S41.T41.C169.2D1) |
+| 1. Tool ID | C3-T402 (slot M4.S34.T34.C103.2D1) |
 | 2. Title | AB or BA: commute and zero product lab |
 | 3. Concept and pages | Non-commutativity of matrix multiplication and zero products (pages 53 to 54) |
 | 4. Objective and purpose | Construct pairs of matrices that do or do not commute, and non-zero pairs whose product is zero. This tool makes the effect of changing the order of two factors visible. |
@@ -6696,157 +6202,6 @@ Solution:
 
 Answer: (A) $k = 3$, $p = n$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m4.mcq1)** (easy)
-
-$A$ is a $2 \times 3$ matrix. $B$ is a matrix such that both $AB$ and $BA$ are defined. The order of $B$ is:  
-(A) $2 \times 3$  
-(B) $3 \times 2$  
-(C) $2 \times 2$  
-(D) $3 \times 3$
-
-Solution:
-1. $AB$ is defined, so $B$ has $3$ rows.
-2. $BA$ is defined, so $B$ has as many columns as $A$ has rows, which is $2$.
-3. Hence $B$ is $3 \times 2$.
-
-Answer: (B) $3 \times 2$
-
-**Multiple Choice (m4.mcq2)** (easy)
-
-If $A = \begin{bmatrix}0 & 1\\0 & 0\end{bmatrix}$, then $A^2$ is equal to:  
-(A) $\begin{bmatrix}0 & 1\\0 & 0\end{bmatrix}$  
-(B) $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$  
-(C) $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$  
-(D) $\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}$
-
-Solution:
-1. $A^2 = \begin{bmatrix}0(0) + 1(0) & 0(1) + 1(0)\\0(0) + 0(0) & 0(1) + 0(0)\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-2. Option (A) is what squaring each entry would give. Note that $A \neq O$ although $A^2 = O$.
-
-Answer: (B) $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-
-**Multiple Choice (m4.mcq3)** (medium)
-
-If $A$ is a square matrix such that $A^2 = A$, then $(I + A)^2 - 3A$ is equal to:  
-(A) $I$  
-(B) $A$  
-(C) $3A$  
-(D) $I - A$
-
-Solution:
-1. $(I + A)^2 = (I + A)(I + A) = I + IA + AI + A^2$. Since $IA = AI = A$, this is $I + 2A + A^2$.
-2. With $A^2 = A$ this becomes $I + 3A$.
-3. So $(I + A)^2 - 3A = I$.
-
-Answer: (A) $I$
-
-**Assertion and Reason (m4.ar)** (medium, competency based)
-
-Assertion (A): For square matrices $A$ and $B$ of the same order, $(A + B)(A - B) = A^2 - B^2$ need not be true.  
-Reason (R): For square matrices $A$ and $B$ of the same order, $AB$ need not be equal to $BA$.  
-Choose the correct option.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. By the distributive laws, $(A + B)(A - B) = A^2 - AB + BA - B^2$.
-2. This equals $A^2 - B^2$ exactly when $-AB + BA = O$, that is, when $AB = BA$.
-3. Matrix multiplication is not commutative, so R is true, and it is exactly why A holds.
-
-Answer: (A) Both A and R are true and R is the correct explanation of A.
-
-**Case Study (m4.case)** (medium, competency based)
-
-A school buys sports kit for two houses. Red house needs $6$ bats, $4$ footballs and $10$ boxes of shuttlecocks. Blue house needs $5$ bats, $8$ footballs and $6$ boxes of shuttlecocks. Shop P charges ₹$400$ for a bat, ₹$300$ for a football and ₹$100$ for a box. Shop Q charges ₹$450$, ₹$250$ and ₹$110$ for the same items.  
-(i) Write the requirement matrix $R$ with houses as rows, and the price matrix $S$ with items as rows and shops as columns. State their orders.  
-(ii) Compute $RS$.  
-(iii) What does the entry in row $2$, column $1$ of $RS$ stand for?  
-(iv) Each house buys all its items from one shop. Which shop should each house choose, and how much does the school then spend in all?  
-(v) Is $SR$ defined? Does it have a useful meaning here?
-
-Solution:
-1. (i) $R = \begin{bmatrix}6 & 4 & 10\\5 & 8 & 6\end{bmatrix}$ of order $2 \times 3$, $S = \begin{bmatrix}400 & 450\\300 & 250\\100 & 110\end{bmatrix}$ of order $3 \times 2$.
-2. (ii) $RS = \begin{bmatrix}2400 + 1200 + 1000 & 2700 + 1000 + 1100\\2000 + 2400 + 600 & 2250 + 2000 + 660\end{bmatrix} = \begin{bmatrix}4600 & 4800\\5000 & 4910\end{bmatrix}$
-3. (iii) It is the bill of Blue house at shop P: ₹$5000$.
-4. (iv) Red house: shop P (₹$4600$ is less than ₹$4800$). Blue house: shop Q (₹$4910$ is less than ₹$5000$). Total ₹$9510$.
-5. (v) $SR$ is defined, since $S$ has $2$ columns and $R$ has $2$ rows, and it is $3 \times 3$. But each of its entries adds a shop P price times a Red house quantity to a shop Q price times a Blue house quantity. This pairing matches shops with houses and has no useful meaning.
-
-Answer: (i) $R$ is $2 \times 3$, $S$ is $3 \times 2$ (ii) $\begin{bmatrix}4600 & 4800\\5000 & 4910\end{bmatrix}$ (iii) Blue house's bill at shop P (iv) Red from P, Blue from Q, total ₹$9510$ (v) Defined, of order $3 \times 3$, but not meaningful here
-
-**Think Deeper (m4.hots)** (hard)
-
-Find all matrices $X$ of order $2$ which commute with $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$, that is, for which $AX = XA$.
-
-Solution:
-1. Let $X = \begin{bmatrix}p & q\\r & s\end{bmatrix}$.
-2. $AX = \begin{bmatrix}p + r & q + s\\r & s\end{bmatrix}$ and $XA = \begin{bmatrix}p & p + q\\r & r + s\end{bmatrix}$.
-3. Entry $(1, 1)$: $p + r = p$, so $r = 0$.
-4. Entry $(1, 2)$: $q + s = p + q$, so $s = p$.
-5. With $r = 0$ and $s = p$ the other two entries also agree.
-
-Answer: $X = \begin{bmatrix}p & q\\0 & p\end{bmatrix}$ for any numbers $p$ and $q$
-
-**Think Deeper (m4.hots2)** (hard)
-
-Extension: $A$ is a square matrix with $A^2 = I$. Simplify $(A - I)^3 + (A + I)^3 - 7A$.
-
-Solution:
-1. $A$ and $I$ commute, so the usual cube expansions are valid here.
-2. $(A - I)^3 = A^3 - 3A^2 + 3A - I$ and $(A + I)^3 = A^3 + 3A^2 + 3A + I$.
-3. Their sum is $2A^3 + 6A$.
-4. Since $A^2 = I$, we have $A^3 = A^2 A = IA = A$. So the sum is $2A + 6A = 8A$.
-5. Therefore the expression is $8A - 7A = A$.
-
-Answer: $A$
-
-#### Exit check
-
-**Exit Check (m4.exit1)** (easy)
-
-Let $A = \begin{bmatrix}1 & 0 & -2\\3 & 1 & 4\end{bmatrix}$ and $B = \begin{bmatrix}2 & 1\\-1 & 3\\0 & 2\end{bmatrix}$. Find $AB$, and state the order of $BA$.
-
-Solution:
-1. $A$ is $2 \times 3$ and $B$ is $3 \times 2$, so $AB$ is $2 \times 2$.
-2. $AB = \begin{bmatrix}2 + 0 + 0 & 1 + 0 - 4\\6 - 1 + 0 & 3 + 3 + 8\end{bmatrix} = \begin{bmatrix}2 & -3\\5 & 14\end{bmatrix}$
-3. $BA$ is $(3 \times 2)(2 \times 3)$, of order $3 \times 3$.
-
-Answer: $AB = \begin{bmatrix}2 & -3\\5 & 14\end{bmatrix}$; $BA$ is of order $3 \times 3$
-
-A wrong answer shows: Wrong entries show that the row by column rule is not secure, often entry by entry multiplication or a sign slip. A wrong order for $BA$ shows confusion between inner and outer numbers.
-
-**Exit Check (m4.exit2)** (medium)
-
-Matrices $P$, $Q$ and $R$ have orders $3 \times 2$, $2 \times 4$ and $3 \times 4$. Which of $PQ$, $QP$, $PQ + R$ and $P(Q + R)$ are defined? Give the order of each one that is defined.
-
-Solution:
-1. $PQ$: inner numbers $2$ and $2$, defined, order $3 \times 4$.
-2. $QP$: inner numbers $4$ and $3$, not defined.
-3. $PQ + R$: both are $3 \times 4$, defined, order $3 \times 4$.
-4. $P(Q + R)$: $Q$ is $2 \times 4$ and $R$ is $3 \times 4$, so $Q + R$ is not defined, and neither is $P(Q + R)$.
-
-Answer: $PQ$ and $PQ + R$ are defined, each of order $3 \times 4$; $QP$ and $P(Q + R)$ are not defined
-
-A wrong answer shows: Calling $QP$ defined shows that the matching condition is applied without regard to order. Calling $P(Q + R)$ defined shows that the distributive law is used before checking that the sum exists.
-
-**Exit Check (m4.exit3)** (medium)
-
-Let $A = \begin{bmatrix}2 & 0\\0 & 0\end{bmatrix}$. Write a non-zero $2 \times 2$ matrix $B$ with $AB = O$. Then find $BA$ for your $B$. What do your two results show?
-
-Solution:
-1. The first row of $A$ picks twice the first row of $B$, and the second row of $A$ is zero. So $AB = O$ exactly when the first row of $B$ is zero.
-2. Sample choice: $B = \begin{bmatrix}0 & 0\\1 & 1\end{bmatrix}$. Then $AB = O$.
-3. $BA = \begin{bmatrix}0 & 0\\1 & 1\end{bmatrix}\begin{bmatrix}2 & 0\\0 & 0\end{bmatrix} = \begin{bmatrix}0 & 0\\2 & 0\end{bmatrix}$
-4. So a product of non-zero matrices can be zero, and here $AB \neq BA$.
-5. Any $B$ with a zero first row and a non-zero second row is correct. If its first entry in row $2$ is $0$, then $BA = O$ as well, which still shows a zero product of non-zero matrices.
-
-Answer: Sample answer: $B = \begin{bmatrix}0 & 0\\1 & 1\end{bmatrix}$ gives $AB = O$ and $BA = \begin{bmatrix}0 & 0\\2 & 0\end{bmatrix} \neq O$
-
-A wrong answer shows: Saying no such $B$ exists shows the number rule for a zero product being carried over to matrices. Assuming $BA$ equals $AB$ without computing shows the belief that multiplication is commutative.
-
 ### Misconceptions addressed
 
 - MC4: $AB = BA$, as for numbers. Counter-example: For $A = \begin{bmatrix}1 & 0\\0 & -1\end{bmatrix}$ and $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$, $AB = -BA \ne BA$.
@@ -6883,8 +6238,8 @@ Sections 3.5, 3.6, pages 61 to 68. Estimated learning time 170 minutes.
 | Derive and Prove | Reasons for the transpose properties, the diagonal of a skew symmetric matrix, Theorems 1 and 2 with proofs. | Theorem cards, videos C3-V502, C3-V525 and C3-V528 |
 | Apply | Examples 20, 21 and 22 and the transpose test for expressions. | Question cards and videos C3-V503 to C3-V505 |
 | Practise | All questions of Exercise 3.3, with hints on the guided ones. | Exercise 3.3 question topics |
-| Challenge | MCQs, assertion and reason, a lending case study, uniqueness of the split and an extension. | Challenge on Transpose and Symmetry |
-| Reflect | Key results, three wrong ideas with counter-examples, a checklist and an exit check. | Look Back card and Exit Check |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Key results, three wrong ideas with counter-examples, a checklist. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -7094,10 +6449,6 @@ Items: Ex.22.
 
 Items: 3.3 Q8, 3.3 Q9, 3.3 Q10.
 
-#### Topic: Questions: Challenge on Transpose and Symmetry
-
-Items: m5.mcq1, m5.mcq2, m5.mcq3, m5.ar, m5.case, m5.hots, m5.hots2.
-
 #### Topic: Look Back: Transpose and Symmetry
 
 **Look Back: Transpose and Symmetry** (reflect, p 61 to 68)
@@ -7118,17 +6469,13 @@ I can prove Theorems 1 and 2 and split a square matrix into its two parts.
 
 Concept image slot: *Transpose and symmetry on one map*. A concept map joining the transpose, its four properties, the two special types of square matrix and the splitting formula. Drawing: Centre top: a blue $\#0072B2$ box: Transpose $A'$: rows become columns. A line to the left leads to a box listing four lines: $(A')' = A$, $(kA)' = kA'$, $(A + B)' = A' + B'$, $(AB)' = B'A'$. Two lines downward from the centre box lead to an orange $\#E69F00$ box: symmetric: $A' = A$, and a focus $\#CC79A7$ box: skew symmetric: $A' = -A$, with the small line zero diagonal under it. Lines from both of these boxes meet in a green $\#009E73$ box at the bottom: for square A: $A = \frac{1}{2}(A + A') + \frac{1}{2}(A - A')$. White background, 16:9, ink $\#2B2B2B$ for all numbers, brackets and text unless a colour is named. Visible text: Transpose A′: rows become columns; (A′)′ = A; (kA)′ = kA′; (A + B)′ = A′ + B′; (AB)′ = B′A′; symmetric: A′ = A; skew symmetric: A′ = −A; zero diagonal; for square A: A = ½(A + A′) + ½(A − A′)
 
-#### Topic: Questions: Exit Check on Transpose and Symmetry
-
-Items: m5.exit1, m5.exit2, m5.exit3.
-
 ### Video specifications
 
 #### Video C3-V521: One set of marks, two layouts
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V521 (slot M5.S53.T53.C226.VID1) |
+| 1. Video ID | C3-V521 (slot M5.S44.T44.C140.VID1) |
 | 2. Title | One set of marks, two layouts |
 | 3. Covered concept | Two layouts of one table of data |
 | 4. Book pages | 61 |
@@ -7166,7 +6513,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V522 (slot M5.S53.T53.C227.VID1) |
+| 1. Video ID | C3-V522 (slot M5.S44.T44.C141.VID1) |
 | 2. Title | Addresses of entries and the row to column task |
 | 3. Covered concept | Position of an entry before an exploration |
 | 4. Book pages | 61 |
@@ -7203,7 +6550,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V523 (slot M5.S53.T53.C228.VID1) |
+| 1. Video ID | C3-V523 (slot M5.S44.T44.C142.VID1) |
 | 2. Title | What the transpose of a matrix is |
 | 3. Covered concept | Definition and notation of the transpose |
 | 4. Book pages | 61 |
@@ -7241,7 +6588,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V524 (slot M5.S53.T53.C229.VID1) |
+| 1. Video ID | C3-V524 (slot M5.S44.T44.C143.VID1) |
 | 2. Title | Why three transpose rules always hold |
 | 3. Covered concept | Properties of the transpose for a matrix, a multiple and a sum |
 | 4. Book pages | 61 to 62 |
@@ -7282,7 +6629,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V501 (slot M5.S56.T56.C240.VID1) |
+| 1. Video ID | C3-V501 (slot M5.S47.T47.C154.VID1) |
 | 2. Title | Why the transpose of a product reverses the order |
 | 3. Covered concept | The reversal law for the transpose of a product |
 | 4. Book pages | 61 to 63 |
@@ -7325,7 +6672,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V525 (slot M5.S59.T59.C249.VID1) |
+| 1. Video ID | C3-V525 (slot M5.S50.T50.C163.VID1) |
 | 2. Title | Matrices that mirror themselves |
 | 3. Covered concept | Symmetric and skew symmetric matrices and their diagonals |
 | 4. Book pages | 63 to 64 |
@@ -7368,7 +6715,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V526 (slot M5.S59.T59.C250.VID1) |
+| 1. Video ID | C3-V526 (slot M5.S50.T50.C164.VID1) |
 | 2. Title | Classifying an expression without its entries |
 | 3. Covered concept | Testing a matrix expression by finding its transpose |
 | 4. Book pages | 63 to 64 |
@@ -7409,7 +6756,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V527 (slot M5.S61.T61.C255.VID1) |
+| 1. Video ID | C3-V527 (slot M5.S52.T52.C169.VID1) |
 | 2. Title | A puzzle: split one matrix into two special pieces |
 | 3. Covered concept | Setting up the search for a symmetric and a skew symmetric piece |
 | 4. Book pages | 63 to 64 |
@@ -7447,7 +6794,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V528 (slot M5.S61.T61.C256.VID1) |
+| 1. Video ID | C3-V528 (slot M5.S52.T52.C170.VID1) |
 | 2. Title | Proof of Theorem 1: adding and subtracting the transpose |
 | 3. Covered concept | Theorem 1 on a square matrix and its transpose |
 | 4. Book pages | 64 |
@@ -7488,7 +6835,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V502 (slot M5.S61.T61.C257.VID1) |
+| 1. Video ID | C3-V502 (slot M5.S52.T52.C171.VID1) |
 | 2. Title | Every square matrix splits into a symmetric and a skew symmetric part |
 | 3. Covered concept | Theorem 2 and the splitting of a square matrix |
 | 4. Book pages | 64 to 66 |
@@ -7529,7 +6876,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V529 (slot M5.S65.T65.C280.VID1) |
+| 1. Video ID | C3-V529 (slot M5.S55.T55.C180.VID1) |
 | 2. Title | Three wrong ideas about transpose and symmetry |
 | 3. Covered concept | Recap of the transpose and of symmetric matrices |
 | 4. Book pages | 61 to 68 |
@@ -7570,7 +6917,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V551 (slot M5.S54.T54.C231.VID1) |
+| 1. Video ID | C3-V551 (slot M5.S45.T45.C145.VID1) |
 | 2. Title | Checking three transpose rules on given matrices |
 | 3. Covered concept | Example 20 |
 | 4. Book pages | 61 to 62 |
@@ -7612,7 +6959,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V552 (slot M5.S57.T57.C242.VID1) |
+| 1. Video ID | C3-V552 (slot M5.S48.T48.C156.VID1) |
 | 2. Title | Verifying the reversal law for a column times a row |
 | 3. Covered concept | Example 21 |
 | 4. Book pages | 63 |
@@ -7651,7 +6998,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V553 (slot M5.S62.T62.C259.VID1) |
+| 1. Video ID | C3-V553 (slot M5.S53.T53.C173.VID1) |
 | 2. Title | Splitting a given matrix into its two parts |
 | 3. Covered concept | Example 22 |
 | 4. Book pages | 65 to 66 |
@@ -7693,7 +7040,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V554 (slot M5.S55.T55.C233.VID1) |
+| 1. Video ID | C3-V554 (slot M5.S46.T46.C147.VID1) |
 | 2. Title | Writing the transposes of three matrices |
 | 3. Covered concept | Exercise 3.3, question 1 |
 | 4. Book pages | 66 |
@@ -7731,7 +7078,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V555 (slot M5.S55.T55.C235.VID1) |
+| 1. Video ID | C3-V555 (slot M5.S46.T46.C149.VID1) |
 | 2. Title | Transpose of a sum and of a difference |
 | 3. Covered concept | Exercise 3.3, question 2 |
 | 4. Book pages | 66 |
@@ -7772,7 +7119,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V503 (slot M5.S55.T55.C237.VID1) |
+| 1. Video ID | C3-V503 (slot M5.S46.T46.C151.VID1) |
 | 2. Title | Starting from the transpose: checking the sum and difference rules |
 | 3. Covered concept | Exercise 3.3, question 3 |
 | 4. Book pages | 66 |
@@ -7813,7 +7160,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V556 (slot M5.S55.T55.C239.VID1) |
+| 1. Video ID | C3-V556 (slot M5.S46.T46.C153.VID1) |
 | 2. Title | Using transpose rules when A' is given |
 | 3. Covered concept | Exercise 3.3, question 4 |
 | 4. Book pages | 67 |
@@ -7852,7 +7199,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V557 (slot M5.S58.T58.C244.VID1) |
+| 1. Video ID | C3-V557 (slot M5.S49.T49.C158.VID1) |
 | 2. Title | Reversal law checked on two column and row pairs |
 | 3. Covered concept | Exercise 3.3, question 5 |
 | 4. Book pages | 67 |
@@ -7891,7 +7238,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V504 (slot M5.S58.T58.C246.VID1) |
+| 1. Video ID | C3-V504 (slot M5.S49.T49.C160.VID1) |
 | 2. Title | When the transpose times the matrix gives the identity |
 | 3. Covered concept | Exercise 3.3, question 6 |
 | 4. Book pages | 67 |
@@ -7931,7 +7278,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V558 (slot M5.S60.T60.C252.VID1) |
+| 1. Video ID | C3-V558 (slot M5.S51.T51.C166.VID1) |
 | 2. Title | Showing that a matrix is symmetric or skew symmetric |
 | 3. Covered concept | Exercise 3.3, question 7 |
 | 4. Book pages | 67 |
@@ -7970,7 +7317,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V559 (slot M5.S63.T63.C261.VID1) |
+| 1. Video ID | C3-V559 (slot M5.S54.T54.C175.VID1) |
 | 2. Title | Verifying the type of A plus A' and A minus A' |
 | 3. Covered concept | Exercise 3.3, question 8 |
 | 4. Book pages | 67 |
@@ -8010,7 +7357,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V560 (slot M5.S63.T63.C263.VID1) |
+| 1. Video ID | C3-V560 (slot M5.S54.T54.C177.VID1) |
 | 2. Title | The two parts of a skew symmetric matrix |
 | 3. Covered concept | Exercise 3.3, question 9 |
 | 4. Book pages | 67 |
@@ -8051,7 +7398,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V505 (slot M5.S63.T63.C265.VID1) |
+| 1. Video ID | C3-V505 (slot M5.S54.T54.C179.VID1) |
 | 2. Title | Four matrices split into symmetric plus skew symmetric |
 | 3. Covered concept | Exercise 3.3, question 10 |
 | 4. Book pages | 67 to 68 |
@@ -8095,7 +7442,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V561 (slot M5.S60.T60.C254.VID1) |
+| 1. Video ID | C3-V561 (slot M5.S51.T51.C168.VID1) |
 | 2. Title | What kind of matrix is AB minus BA |
 | 3. Covered concept | Exercise 3.3, question 11 |
 | 4. Book pages | 68 |
@@ -8134,7 +7481,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V562 (slot M5.S58.T58.C248.VID1) |
+| 1. Video ID | C3-V562 (slot M5.S49.T49.C162.VID1) |
 | 2. Title | Finding the angle from A plus A' equals I |
 | 3. Covered concept | Exercise 3.3, question 12 |
 | 4. Book pages | 68 |
@@ -8176,7 +7523,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T501 (slot M5.S53.T53.C227.2D1) |
+| 1. Tool ID | C3-T501 (slot M5.S44.T44.C141.2D1) |
 | 2. Title | Transpose Builder |
 | 3. Concept and pages | Interchanging rows and columns; the transpose of a product (pages 61 to 63) |
 | 4. Objective and purpose | Construct the transpose of a matrix entry by entry and test which product of transposes equals (AB)'. This tool makes the movement of every entry under transposition, and the reversal of order for a product, visible. |
@@ -8233,7 +7580,7 @@ Items: m5.exit1, m5.exit2, m5.exit3.
 
 | Field | Specification |
 |---|---|
-| 1. Tool ID | M12-CH03-T02 (slot M5.S56.T56.C240.2D1) |
+| 1. Tool ID | M12-CH03-T02 (slot M5.S47.T47.C154.2D1) |
 | 2. Tool name | Transpose, Reversal and Symmetric Split |
 | 3. Class and subject | Class 12 Mathematics |
 | 4. Chapter | Chapter 3: Matrices |
@@ -8361,7 +7708,7 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T502 (slot M5.S61.T61.C255.2D1) |
+| 1. Tool ID | C3-T502 (slot M5.S52.T52.C169.2D1) |
 | 2. Title | Symmetric and Skew Splitter |
 | 3. Concept and pages | Writing a square matrix as a symmetric plus a skew symmetric matrix (pages 63 to 66) |
 | 4. Objective and purpose | Build the symmetric and skew symmetric parts of a square matrix pair by pair and find the formula for each. This tool makes the unique sharing of each mirror pair of entries between the symmetric and the skew symmetric part visible. |
@@ -8719,154 +8066,6 @@ Answer: (i) $\begin{bmatrix}3 & 3\\3 & -1\end{bmatrix} + \begin{bmatrix}0 & 2\\-
 (iii) $\begin{bmatrix}3 & \frac{1}{2} & -\frac{5}{2}\\\frac{1}{2} & -2 & -2\\-\frac{5}{2} & -2 & 2\end{bmatrix} + \begin{bmatrix}0 & \frac{5}{2} & \frac{3}{2}\\-\frac{5}{2} & 0 & 3\\-\frac{3}{2} & -3 & 0\end{bmatrix}$
 (iv) $\begin{bmatrix}1 & 2\\2 & 2\end{bmatrix} + \begin{bmatrix}0 & 3\\-3 & 0\end{bmatrix}$
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m5.mcq1)** (medium)
-
-If $A$ is a $3 \times 4$ matrix and $B$ is a matrix such that both $A'B$ and $BA'$ are defined, then the order of $B$ is  
-(A) $4 \times 3$  
-(B) $3 \times 4$  
-(C) $3 \times 3$  
-(D) $4 \times 4$
-
-Solution:
-1. $A'$ has order $4 \times 3$.
-2. For $A'B$ to be defined, $B$ must have $3$ rows.
-3. For $BA'$ to be defined, $B$ must have $4$ columns.
-
-Answer: (B) $3 \times 4$
-
-**Multiple Choice (m5.mcq2)** (medium)
-
-The matrix $\begin{bmatrix}0 & a & 3\\2 & b & -1\\c & 1 & 0\end{bmatrix}$ is skew symmetric. The value of $a + b + c$ is  
-(A) $1$  
-(B) $-5$  
-(C) $5$  
-(D) $-1$
-
-Solution:
-1. In a skew symmetric matrix the diagonal is zero, so $b = 0$.
-2. Mirror entries are opposite: $2 = -a$ gives $a = -2$, and $c = -3$.
-3. $a + b + c = -2 + 0 - 3 = -5$.
-
-Answer: (B) $-5$
-
-**Multiple Choice (m5.mcq3)** (medium)
-
-$A$ and $B$ are square matrices of order $3$ with $A' = A$ and $B' = -B$. Then $(AB)'$ equals  
-(A) $AB$  
-(B) $-BA$  
-(C) $BA$  
-(D) $-AB$
-
-Solution:
-1. By the reversal law $(AB)' = B'A'$.
-2. Substituting, $B'A' = (-B)(A) = -BA$.
-
-Answer: (B) $-BA$
-
-**Assertion and Reason (m5.ar)** (medium, competency based)
-
-Assertion (A): For every square matrix $A$ with real entries, all the diagonal entries of $A - A'$ are zero.  
-Reason (R): $A - A'$ is a skew symmetric matrix, and every skew symmetric matrix has zero diagonal entries.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. By Theorem 1, $A - A'$ is skew symmetric.
-2. For a skew symmetric matrix, $a_{ii} = -a_{ii}$, so each diagonal entry is $0$.
-3. So both statements are true, and R is exactly the reason for A.
-
-Answer: (A) Both A and R are true and R is the correct explanation of A.
-
-**Case Study (m5.case)** (medium, competency based)
-
-Three hostel students, Asha (student $1$), Bilal (student $2$) and Charu (student $3$), record the money, in rupees, that they lend one another in a month. In the matrix $P$ the entry $p_{ij}$ is the amount lent by student $i$ to student $j$:  
-$P = \begin{bmatrix}0 & 300 & 120\\100 & 0 & 250\\200 & 50 & 0\end{bmatrix}$  
-(i) What does the entry in row $1$, column $2$ of $P'$ tell us?  
-(ii) Compute $N = P - P'$.  
-(iii) Show that $N$ is skew symmetric, and explain the meaning of its entry $n_{13}$.  
-(iv) Add the entries in each row of $N$. Who has lent more than they borrowed, and by how much?  
-(v) Write $P$ as the sum of a symmetric and a skew symmetric matrix.
-
-Solution:
-1. (i) $P' = \begin{bmatrix}0 & 100 & 200\\300 & 0 & 50\\120 & 250 & 0\end{bmatrix}$. Its entry in row $1$, column $2$ is $p_{21} = 100$: the amount Bilal lent to Asha.
-2. (ii) $N = P - P' = \begin{bmatrix}0 & 200 & -80\\-200 & 0 & 200\\80 & -200 & 0\end{bmatrix}$.
-3. (iii) $N' = (P - P')' = P' - P = -N$, so $N$ is skew symmetric. $n_{13} = p_{13} - p_{31} = 120 - 200 = -80$: Asha lent Charu ₹$80$ less than Charu lent Asha, so on balance Asha owes Charu ₹$80$.
-4. (iv) The row sums are $200 - 80 = 120$, $-200 + 200 = 0$ and $80 - 200 = -120$. Asha lent ₹$120$ more than she borrowed, Bilal is even, and Charu borrowed ₹$120$ more than Charu lent.
-5. (v) $S = \frac{1}{2}(P + P') = \begin{bmatrix}0 & 200 & 160\\200 & 0 & 150\\160 & 150 & 0\end{bmatrix}$ and $K = \frac{1}{2}N = \begin{bmatrix}0 & 100 & -40\\-100 & 0 & 100\\40 & -100 & 0\end{bmatrix}$, with $P = S + K$.
-
-Answer: (i) Bilal lent Asha ₹$100$. (ii) $N = \begin{bmatrix}0 & 200 & -80\\-200 & 0 & 200\\80 & -200 & 0\end{bmatrix}$ (iii) $N' = -N$; on balance Asha owes Charu ₹$80$. (iv) Asha $+120$, Bilal $0$, Charu $-120$. (v) $P = \begin{bmatrix}0 & 200 & 160\\200 & 0 & 150\\160 & 150 & 0\end{bmatrix} + \begin{bmatrix}0 & 100 & -40\\-100 & 0 & 100\\40 & -100 & 0\end{bmatrix}$.
-
-**Think Deeper (m5.hots)** (hard)
-
-Prove that a square matrix $A$ can be written as the sum of a symmetric and a skew symmetric matrix in only one way.
-
-Solution:
-1. Suppose $A = S + K$ with $S' = S$ and $K' = -K$.
-2. Transpose both sides: $A' = S' + K' = S - K$.
-3. Adding the two equations gives $A + A' = 2S$, so $S = \frac{1}{2}(A+A')$.
-4. Subtracting gives $A - A' = 2K$, so $K = \frac{1}{2}(A-A')$.
-5. So $S$ and $K$ are forced by $A$. Theorem 2 shows that this choice works, and now we know that no other choice can.
-
-Answer: The only possibility is $S = \frac{1}{2}(A+A')$ and $K = \frac{1}{2}(A-A')$.
-
-**Think Deeper (m5.hots2)** (hard)
-
-Extension: $A$ is a skew symmetric matrix of order $3$ and $X$ is any $3 \times 1$ column matrix. Prove that $X'AX$ is the $1 \times 1$ zero matrix.
-
-Solution:
-1. $X'$ is $1 \times 3$, $A$ is $3 \times 3$ and $X$ is $3 \times 1$, so $X'AX$ is $1 \times 1$.
-2. A $1 \times 1$ matrix equals its own transpose, so $(X'AX)' = X'AX$.
-3. By the reversal law, $(X'AX)' = X'A'(X')' = X'A'X$.
-4. Since $A' = -A$, this is $-X'AX$.
-5. So $X'AX = -X'AX$, which gives $2X'AX = O$ and hence $X'AX = O$.
-
-Answer: $X'AX = [0]$ for every column matrix $X$.
-
-#### Exit check
-
-**Exit Check (m5.exit1)** (easy)
-
-For $A = \begin{bmatrix}1 & 2 & 3\\4 & 5 & 6\end{bmatrix}$, write $A'$, state its order, and state what $(A')'$ is.
-
-Solution:
-1. Write each row of $A$ as a column: $A' = \begin{bmatrix}1 & 4\\2 & 5\\3 & 6\end{bmatrix}$.
-2. $A$ is $2 \times 3$, so $A'$ is $3 \times 2$.
-3. Transposing twice returns the matrix: $(A')' = A$.
-
-Answer: $A' = \begin{bmatrix}1 & 4\\2 & 5\\3 & 6\end{bmatrix}$ of order $3 \times 2$, and $(A')' = A$.
-
-A wrong answer shows: A wrong order shows that rows and columns were not interchanged; revisit the definition of the transpose.
-
-**Exit Check (m5.exit2)** (medium)
-
-$A$ has order $2 \times 3$ and $B$ has order $3 \times 4$. Write $(AB)'$ in terms of $A'$ and $B'$, and state its order.
-
-Solution:
-1. By the reversal law, $(AB)' = B'A'$.
-2. $AB$ is $2 \times 4$, so $(AB)'$ is $4 \times 2$.
-3. Check: $B'$ is $4 \times 3$ and $A'$ is $3 \times 2$, so $B'A'$ is $4 \times 2$.
-
-Answer: $(AB)' = B'A'$, of order $4 \times 2$.
-
-A wrong answer shows: Writing $A'B'$ shows the reversal law is not yet secure; check the orders of the factors.
-
-**Exit Check (m5.exit3)** (medium)
-
-Express $\begin{bmatrix}4 & 7\\1 & 2\end{bmatrix}$ as the sum of a symmetric and a skew symmetric matrix.
-
-Solution:
-1. Call the matrix $A$. $\frac{1}{2}(A+A') = \frac{1}{2}\begin{bmatrix}8 & 8\\8 & 4\end{bmatrix} = \begin{bmatrix}4 & 4\\4 & 2\end{bmatrix}$.
-2. $\frac{1}{2}(A-A') = \frac{1}{2}\begin{bmatrix}0 & 6\\-6 & 0\end{bmatrix} = \begin{bmatrix}0 & 3\\-3 & 0\end{bmatrix}$.
-3. The two parts add to $\begin{bmatrix}4 & 7\\1 & 2\end{bmatrix}$.
-
-Answer: $\begin{bmatrix}4 & 4\\4 & 2\end{bmatrix} + \begin{bmatrix}0 & 3\\-3 & 0\end{bmatrix}$
-
-A wrong answer shows: A missing factor $\frac{1}{2}$ or a wrong sign in the second matrix shows that the two formulas are mixed up.
-
 ### Misconceptions addressed
 
 - MC7: $(AB)' = A'B'$. Counter-example: The order reverses: $(AB)' = B'A'$. For a $3 \times 1$ matrix $A$ and a $1 \times 3$ matrix $B$, $A'B'$ is only $1 \times 1$.
@@ -8901,8 +8100,8 @@ Sections 3.7, pages 68 to 69. Estimated learning time 90 minutes.
 | Derive and Prove | Theorem 3 on uniqueness and Theorem 4 on the inverse of a product. | Theorem cards, videos C3-V624 and C3-V602 |
 | Apply | Recovering the hidden pair, finding unknown entries and solving a matrix equation. | Card 'Putting the Inverse to Work' |
 | Practise | The question of Exercise 3.4 with hints. | Exercise 3.4 question topic |
-| Challenge | MCQs, assertion and reason, a coding case study and two proofs. | Challenge on Inverse |
-| Reflect | Key results, wrong ideas with counter-examples, a checklist and an exit check. | Look Back card and Exit Check |
+| Challenge | The harder textbook examples and exercises of this module. | Questions topics of this module |
+| Reflect | Key results, wrong ideas with counter-examples, a checklist. | Look Back card |
 
 **Recall (retrieval) questions**
 
@@ -9035,10 +8234,6 @@ Check yourself: $a = -5$ and $b = -1$.
 
 Concept image slot: *Multiply by the inverse on the side where A stands*. Two matrix equations solved side by side, one by multiplying on the left and one on the right. Drawing: 16:9, white background, two columns. Every text is written exactly as in the label list. Left column: equation 'AX = C' with the letter A in #CC79A7; an arrow down tagged as multiplying by $A^{-1}$ on the left; the result $X = A^{-1}C$ in #009E73; a small pointer to the left side. Right column: equation 'XA = C' with A in #CC79A7; arrow tagged as multiplying by $A^{-1}$ on the right; result $X = CA^{-1}$ in #009E73; pointer to the right side. A line across the bottom reads 'A must be invertible'. Visible text: AX = C; multiply by A⁻¹ on the left; X = A⁻¹C; XA = C; multiply by A⁻¹ on the right; X = CA⁻¹; A must be invertible
 
-#### Topic: Questions: Challenge on Inverse
-
-Items: m6.mcq1, m6.mcq2, m6.mcq3, m6.ar, m6.case, m6.hots, m6.hots2.
-
 #### Topic: Look Back: Inverse
 
 **Look Back: Inverse** (reflect, p 68 to 69)
@@ -9058,17 +8253,13 @@ I can prove and use $(AB)^{-1} = B^{-1}A^{-1}$.
 
 Concept image slot: *The map of the inverse*. A concept map of the definition, conditions and results about the inverse of a matrix. Drawing: 16:9, white background. Every box text is written exactly as in the label list. Central rounded box 'inverse of A' in #0072B2 joined to six boxes: 'AB = BA = I'; 'only square matrices'; 'unique if it exists'; the box stating $(A^{-1})^{-1} = A$; the box stating $(AB)^{-1} = B^{-1}A^{-1}$ in #009E73; and a box in #D55E00 with a drawn warning mark 'not every square matrix has one'. Visible text: inverse of A; AB = BA = I; only square matrices; unique if it exists; (A⁻¹)⁻¹ = A; (AB)⁻¹ = B⁻¹A⁻¹; not every square matrix has one
 
-#### Topic: Questions: Exit Check on Inverse
-
-Items: m6.exit1, m6.exit2, m6.exit3.
-
 ### Video specifications
 
 #### Video C3-V621: Can a matrix multiplication be undone?
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V621 (slot M6.S67.T67.C287.VID1) |
+| 1. Video ID | C3-V621 (slot M6.S56.T56.C181.VID1) |
 | 2. Title | Can a matrix multiplication be undone? |
 | 3. Covered concept | Motivating the inverse of a matrix |
 | 4. Book pages | 68 |
@@ -9107,7 +8298,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V622 (slot M6.S67.T67.C288.VID1) |
+| 1. Video ID | C3-V622 (slot M6.S56.T56.C182.VID1) |
 | 2. Title | How to hunt for a partner matrix |
 | 3. Covered concept | Searching for B with AB = I one column at a time |
 | 4. Book pages | 68 |
@@ -9146,7 +8337,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V601 (slot M6.S67.T67.C289.VID1) |
+| 1. Video ID | C3-V601 (slot M6.S56.T56.C183.VID1) |
 | 2. Title | The inverse of a matrix: definition and check |
 | 3. Covered concept | Definition of the inverse of a square matrix and verification of a given inverse |
 | 4. Book pages | 68 |
@@ -9187,7 +8378,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V623 (slot M6.S67.T67.C290.VID1) |
+| 1. Video ID | C3-V623 (slot M6.S56.T56.C184.VID1) |
 | 2. Title | Which matrices can have an inverse? |
 | 3. Covered concept | Only square matrices can be invertible and not every square matrix is |
 | 4. Book pages | 69 |
@@ -9229,7 +8420,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V624 (slot M6.S69.T69.C293.VID1) |
+| 1. Video ID | C3-V624 (slot M6.S58.T58.C187.VID1) |
 | 2. Title | Why there is only one inverse |
 | 3. Covered concept | Theorem 3: uniqueness of the inverse |
 | 4. Book pages | 69 |
@@ -9268,7 +8459,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V602 (slot M6.S69.T69.C294.VID1) |
+| 1. Video ID | C3-V602 (slot M6.S58.T58.C188.VID1) |
 | 2. Title | The inverse of a product reverses the order |
 | 3. Covered concept | Theorem 4: the inverse of a product of invertible matrices |
 | 4. Book pages | 69 |
@@ -9307,7 +8498,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V625 (slot M6.S69.T69.C295.VID1) |
+| 1. Video ID | C3-V625 (slot M6.S58.T58.C189.VID1) |
 | 2. Title | Putting the inverse to work |
 | 3. Covered concept | Solving matrix equations with a known inverse and cancelling an invertible factor |
 | 4. Book pages | 68 to 69 |
@@ -9347,11 +8538,11 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V626 (slot M6.S71.T71.C310.VID1) |
+| 1. Video ID | C3-V626 (slot M6.S59.T59.C190.VID1) |
 | 2. Title | Inverses: recap and three wrong turns |
 | 3. Covered concept | Recap of invertible matrices and common misconceptions |
 | 4. Book pages | 68 to 69 |
-| 5. Learning objective | Review the results on invertible matrices before the exit check. |
+| 5. Learning objective | Review the results on invertible matrices. |
 | 6. Category | Concept recap and misconception correction |
 | 9. Examples demonstrated | none: concept only |
 | 11. Key takeaway | Test any claim about an inverse by multiplying and looking for the identity from both sides. |
@@ -9387,7 +8578,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V651 (slot M6.S68.T68.C292.VID1) |
+| 1. Video ID | C3-V651 (slot M6.S57.T57.C186.VID1) |
 | 2. Title | Exercise 3.4 Question 1: when are two matrices inverses? |
 | 3. Covered concept | The condition for two matrices to be inverses of each other |
 | 4. Book pages | 69 |
@@ -9428,7 +8619,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Detail |
 |---|---|
-| 1. Tool ID | C3-T601 (slot M6.S67.T67.C288.2D1) |
+| 1. Tool ID | C3-T601 (slot M6.S56.T56.C182.2D1) |
 | 2. Title | Inverse Hunter |
 | 3. Concept and pages | Searching for a matrix B with AB = BA = I (pages 68 to 69) |
 | 4. Objective and purpose | Search for the inverse of a 2 by 2 matrix, decide when none exists and test the order of inverses of a product. This tool makes the two conditions AB = I and BA = I, and the existence of matrices with no inverse, visible. |
@@ -9486,7 +8677,7 @@ Items: m6.exit1, m6.exit2, m6.exit3.
 
 | Field | Specification |
 |---|---|
-| 1. Tool ID | M12-CH03-T03 (slot M6.S67.T67.C289.2D1) |
+| 1. Tool ID | M12-CH03-T03 (slot M6.S56.T56.C183.2D1) |
 | 2. Tool name | Invertible Matrices on the Unit Square |
 | 3. Class and subject | Class 12 Mathematics |
 | 4. Chapter | Chapter 3: Matrices |
@@ -9630,149 +8821,6 @@ Common wrong responses:
 - Choosing $AB = BA$. Commuting is not enough: $A = B = 2I$ gives $AB = BA = 4I$, which is not $I$.
 - Choosing $AB = 0$, $BA = I$. Both products must be $I$. These two conditions cannot even hold together: $BA = I$ gives $B = (BA)B = B(AB)$, which would be $O$ if $AB = O$.
 
-#### Case-based, assertion-reason, MCQ and HOTS
-
-**Multiple Choice (m6.mcq1)** (easy)
-
-Which of the following matrices is invertible?  
-(A) $\begin{bmatrix}1 & 2 & 3\\4 & 5 & 6\end{bmatrix}$  
-(B) $\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}$  
-(C) $\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$  
-(D) $\begin{bmatrix}1 & 2\\2 & 4\end{bmatrix}$
-
-Solution:
-1. (A) is not square, so it has no inverse.
-2. (B) has a zero row, and (D) has its second row equal to twice the first; neither product with them can be $I$.
-3. For (C), $\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix} = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$, so it is its own inverse.
-
-Answer: (C) $\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$
-
-**Multiple Choice (m6.mcq2)** (medium)
-
-$A$ and $B$ are invertible matrices of the same order and $C = AB$. Then $C^{-1}A$ equals  
-(A) $B$  
-(B) $B^{-1}$  
-(C) $A^{-1}B$  
-(D) $AB^{-1}$
-
-Solution:
-1. $C^{-1} = (AB)^{-1} = B^{-1}A^{-1}$.
-2. So $C^{-1}A = B^{-1}(A^{-1}A) = B^{-1}I = B^{-1}$.
-
-Answer: (B) $B^{-1}$
-
-**Multiple Choice (m6.mcq3)** (easy)
-
-$A$ is a square matrix with $A^2 = I$. Then $A^{-1}$ is  
-(A) $I$  
-(B) $-A$  
-(C) $A$  
-(D) the zero matrix
-
-Solution:
-1. $A^2 = I$ means $AA = I$.
-2. So the matrix that gives $I$ with $A$, on both sides, is $A$ itself.
-
-Answer: (C) $A$
-
-**Assertion and Reason (m6.ar)** (medium, competency based)
-
-Assertion (A): A matrix of order $2 \times 3$ has no inverse.  
-Reason (R): For $AB$ and $BA$ to be defined and equal, $A$ and $B$ must be square matrices of the same order.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. An inverse $B$ of $A$ must satisfy $AB = BA = I$.
-2. If $A$ is $2 \times 3$, then $B$ would have to be $3 \times 2$, giving $AB$ of order $2 \times 2$ and $BA$ of order $3 \times 3$. These cannot be equal.
-3. So A is true, R is true, and R is the reason for A.
-
-Answer: (A) Both A and R are true and R is the correct explanation of A.
-
-**Case Study (m6.case)** (medium, competency based)
-
-A school coding club hides pairs of numbers. A message is written as a $2 \times 1$ column $X$, and the coded column sent to a friend is $Y = KX$, where $K = \begin{bmatrix}3 & 5\\1 & 2\end{bmatrix}$. The club claims that $D = \begin{bmatrix}2 & -5\\-1 & 3\end{bmatrix}$ decodes the message.  
-(i) Compute $KD$ and $DK$.  
-(ii) What do the results of (i) say about $D$?  
-(iii) Show that $DY = X$, giving a reason at each step.  
-(iv) The friend receives $Y = \begin{bmatrix}31\\12\end{bmatrix}$. Find the message $X$.  
-(v) A member suggests the key $K_1 = \begin{bmatrix}1 & 2\\2 & 4\end{bmatrix}$. Code both $\begin{bmatrix}1\\1\end{bmatrix}$ and $\begin{bmatrix}3\\0\end{bmatrix}$ with it, and explain why $K_1$ is a bad key.
-
-Solution:
-1. (i) $KD = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$ and $DK = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$.
-2. (ii) $KD = DK = I$, so $D = K^{-1}$.
-3. (iii) $DY = D(KX)$, by the coding rule; $= (DK)X$, by the associative law; $= IX$, by (i); $= X$.
-4. (iv) $X = DY = \begin{bmatrix}2 & -5\\-1 & 3\end{bmatrix}\begin{bmatrix}31\\12\end{bmatrix} = \begin{bmatrix}2\\5\end{bmatrix}$.
-5. (v) $K_1\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}3\\6\end{bmatrix}$ and $K_1\begin{bmatrix}3\\0\end{bmatrix} = \begin{bmatrix}3\\6\end{bmatrix}$. Two messages give the same code, so the receiver cannot know which was sent. In particular $K_1$ has no inverse: an inverse would have to turn the one common code back into two different messages.
-
-Answer: (i) Both are $I$. (ii) $D = K^{-1}$. (iii) $DY = (DK)X = X$. (iv) $X = \begin{bmatrix}2\\5\end{bmatrix}$. (v) Both columns code to $\begin{bmatrix}3\\6\end{bmatrix}$, so $K_1$ cannot be decoded and has no inverse.
-
-**Think Deeper (m6.hots)** (hard)
-
-Prove that if a square matrix $A$ is invertible, then $A'$ is invertible and $(A')^{-1} = (A^{-1})'$.
-
-Solution:
-1. Since $A$ is invertible, $AA^{-1} = A^{-1}A = I$.
-2. Transpose $AA^{-1} = I$: by the reversal law, $(A^{-1})'A' = I' = I$.
-3. Transpose $A^{-1}A = I$: this gives $A'(A^{-1})' = I$.
-4. So $(A^{-1})'$ gives $I$ with $A'$ on both sides. Hence $A'$ is invertible, and by Theorem 3 its only inverse is $(A^{-1})'$.
-
-Answer: $(A')^{-1} = (A^{-1})'$.
-
-**Think Deeper (m6.hots2)** (hard)
-
-Extension: A square matrix $A$ satisfies $A^2 - 5A + 7I = O$. Prove that $A$ is invertible and express $A^{-1}$ in terms of $A$ and $I$.
-
-Solution:
-1. Rewrite the equation as $5A - A^2 = 7I$.
-2. Take $A$ out as a factor on the left: $A(5I - A) = 7I$. Taking it out on the right gives $(5I - A)A = 7I$.
-3. Hence $A \cdot \frac{1}{7}(5I - A) = I$ and $\frac{1}{7}(5I - A) \cdot A = I$.
-4. By Definition 6, $A$ is invertible and $A^{-1} = \frac{1}{7}(5I - A)$.
-
-Answer: $A^{-1} = \frac{1}{7}(5I - A)$
-
-#### Exit check
-
-**Exit Check (m6.exit1)** (easy)
-
-When is a matrix $B$ called the inverse of a square matrix $A$? Hence decide whether $B = \begin{bmatrix}3 & -2\\-4 & 3\end{bmatrix}$ is the inverse of $A = \begin{bmatrix}3 & 2\\4 & 3\end{bmatrix}$.
-
-Solution:
-1. $B$ is the inverse of $A$ when $B$ has the same order and $AB = BA = I$.
-2. $AB = \begin{bmatrix}9-8 & -6+6\\12-12 & -8+9\end{bmatrix} = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$.
-3. $BA = \begin{bmatrix}9-8 & 6-6\\-12+12 & -8+9\end{bmatrix} = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$.
-
-Answer: Yes. $AB = BA = I$, so $B = A^{-1}$.
-
-A wrong answer shows: Checking only one product shows that the definition, with both $AB$ and $BA$, is not yet secure.
-
-**Exit Check (m6.exit2)** (medium)
-
-$A$ and $B$ are invertible with $A^{-1} = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$ and $B^{-1} = \begin{bmatrix}1 & 0\\2 & 1\end{bmatrix}$. Find $(AB)^{-1}$.
-
-Solution:
-1. By Theorem 4, $(AB)^{-1} = B^{-1}A^{-1}$.
-2. $\begin{bmatrix}1 & 0\\2 & 1\end{bmatrix}\begin{bmatrix}1 & 1\\0 & 1\end{bmatrix} = \begin{bmatrix}1 & 1\\2 & 3\end{bmatrix}$.
-
-Answer: $(AB)^{-1} = \begin{bmatrix}1 & 1\\2 & 3\end{bmatrix}$
-
-A wrong answer shows: The answer $\begin{bmatrix}3 & 1\\2 & 1\end{bmatrix}$ shows the two inverses were multiplied in the original order.
-
-**Exit Check (m6.exit3)** (medium)
-
-Explain why the square matrix $\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}$ has no inverse.
-
-Solution:
-1. Let $B = \begin{bmatrix}a & b\\c & d\end{bmatrix}$ be any matrix of order $2$.
-2. Then $\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}B = \begin{bmatrix}a & b\\0 & 0\end{bmatrix}$.
-3. The second row is zero for every choice of $B$, but the second row of $I$ is not zero.
-
-Answer: No matrix $B$ can make the product equal to $I$, so there is no inverse.
-
-A wrong answer shows: Saying only that it contains zeros shows the reason is missing: many matrices with zeros are invertible, but a zero row in every product rules out $I$.
-
 ### Misconceptions addressed
 
 - MC8: Every square matrix has an inverse. Counter-example: $\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}$ has no inverse: any product with it has a zero row.
@@ -9807,7 +8855,7 @@ Sections 3.2 to 3.7, pages 70 to 74. Estimated learning time 180 minutes.
 | Derive and Prove | Induction for powers and proofs about symmetry. | Examples 23 and 24, Miscellaneous Exercise questions 1 and 2 |
 | Apply | Miscellaneous examples and partly worked matrix equations. | Examples 23 to 25 |
 | Practise | All questions of the Miscellaneous Exercise, with hints and videos where assigned. | Miscellaneous Exercise question topic |
-| Challenge | A chapter test with competency, short and long questions. | Chapter Test question topic |
+| Challenge | The miscellaneous exercise and the mixed examples, at the difficulty of the book. | Questions: Miscellaneous Exercise |
 | Reflect | Summary sheet, concept map and checklist for the whole chapter. | Chapter Summary topic |
 
 **Recall (retrieval) questions**
@@ -9877,10 +8925,6 @@ Items: Ex.23, Ex.24, Ex.25.
 
 Items: Misc Q1, Misc Q2, Misc Q3, Misc Q4, Misc Q5, Misc Q6, Misc Q7, Misc Q8, Misc Q9, Misc Q10, Misc Q11.
 
-#### Topic: Questions: Chapter Test
-
-Items: test.q1, test.q2, test.q3, test.q4, test.q5, test.q6, test.q7, test.q8, test.q9, test.q10, test.q11, test.q12, test.q13, test.q14.
-
 #### Topic: Chapter Summary
 
 **Chapter Summary Sheet** (reflect, p 73 to 74)
@@ -9936,7 +8980,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V701 (slot M7.S73.T73.C317.VID1) |
+| 1. Video ID | C3-V701 (slot M7.S60.T60.C191.VID1) |
 | 2. Title | Choosing your move in a mixed matrix question |
 | 3. Covered concept | Selecting a method: equality of matrices, the transpose test, induction and unknown matrices |
 | 4. Book pages | 70 to 74 |
@@ -9977,7 +9021,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V721 (slot M7.S73.T73.C318.VID1) |
+| 1. Video ID | C3-V721 (slot M7.S60.T60.C192.VID1) |
 | 2. Title | From a pattern in powers to a proof |
 | 3. Covered concept | Mathematical induction for powers of a matrix |
 | 4. Book pages | 70 |
@@ -10020,7 +9064,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V722 (slot M7.S73.T73.C319.VID1) |
+| 1. Video ID | C3-V722 (slot M7.S60.T60.C193.VID1) |
 | 2. Title | One matrix equation, several ordinary equations |
 | 3. Covered concept | Solving for an unknown matrix that stands on the right |
 | 4. Book pages | 71 |
@@ -10061,7 +9105,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V751 (slot M7.S74.T74.C321.VID1) |
+| 1. Video ID | C3-V751 (slot M7.S61.T61.C195.VID1) |
 | 2. Title | Powers of a rotation type matrix by induction |
 | 3. Covered concept | Example 23 |
 | 4. Book pages | 70 |
@@ -10103,7 +9147,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V752 (slot M7.S74.T74.C323.VID1) |
+| 1. Video ID | C3-V752 (slot M7.S61.T61.C197.VID1) |
 | 2. Title | When is a product of symmetric matrices symmetric |
 | 3. Covered concept | Example 24 |
 | 4. Book pages | 70 to 71 |
@@ -10142,7 +9186,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V753 (slot M7.S74.T74.C325.VID1) |
+| 1. Video ID | C3-V753 (slot M7.S61.T61.C199.VID1) |
 | 2. Title | Solving CD minus AB equals zero for D |
 | 3. Covered concept | Example 25 |
 | 4. Book pages | 71 to 72 |
@@ -10184,7 +9228,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V754 (slot M7.S75.T75.C327.VID1) |
+| 1. Video ID | C3-V754 (slot M7.S62.T62.C201.VID1) |
 | 2. Title | Proving that AB minus BA is skew symmetric |
 | 3. Covered concept | Miscellaneous Exercise, question 1 |
 | 4. Book pages | 72 |
@@ -10224,7 +9268,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V755 (slot M7.S75.T75.C329.VID1) |
+| 1. Video ID | C3-V755 (slot M7.S62.T62.C203.VID1) |
 | 2. Title | The type of B' A B follows the type of A |
 | 3. Covered concept | Miscellaneous Exercise, question 2 |
 | 4. Book pages | 72 |
@@ -10263,7 +9307,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V702 (slot M7.S75.T75.C331.VID1) |
+| 1. Video ID | C3-V702 (slot M7.S62.T62.C205.VID1) |
 | 2. Title | Finding unknowns from a transpose times matrix equation |
 | 3. Covered concept | Miscellaneous Exercise, question 3 |
 | 4. Book pages | 72 |
@@ -10303,7 +9347,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V756 (slot M7.S75.T75.C333.VID1) |
+| 1. Video ID | C3-V756 (slot M7.S62.T62.C207.VID1) |
 | 2. Title | A row, a matrix and a column that give zero |
 | 3. Covered concept | Miscellaneous Exercise, question 4 |
 | 4. Book pages | 72 |
@@ -10342,7 +9386,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V757 (slot M7.S75.T75.C335.VID1) |
+| 1. Video ID | C3-V757 (slot M7.S62.T62.C209.VID1) |
 | 2. Title | A matrix that satisfies a quadratic relation |
 | 3. Covered concept | Miscellaneous Exercise, question 5 |
 | 4. Book pages | 72 |
@@ -10381,7 +9425,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V758 (slot M7.S75.T75.C337.VID1) |
+| 1. Video ID | C3-V758 (slot M7.S62.T62.C211.VID1) |
 | 2. Title | A triple product that leads to a quadratic |
 | 3. Covered concept | Miscellaneous Exercise, question 6 |
 | 4. Book pages | 72 |
@@ -10420,7 +9464,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V759 (slot M7.S75.T75.C339.VID1) |
+| 1. Video ID | C3-V759 (slot M7.S62.T62.C213.VID1) |
 | 2. Title | Revenue and gross profit with matrices |
 | 3. Covered concept | Miscellaneous Exercise, question 7 |
 | 4. Book pages | 72 to 73 |
@@ -10461,7 +9505,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V703 (slot M7.S75.T75.C341.VID1) |
+| 1. Video ID | C3-V703 (slot M7.S62.T62.C215.VID1) |
 | 2. Title | Finding an unknown matrix in a product |
 | 3. Covered concept | Miscellaneous Exercise, question 8 |
 | 4. Book pages | 73 |
@@ -10501,7 +9545,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V760 (slot M7.S75.T75.C343.VID1) |
+| 1. Video ID | C3-V760 (slot M7.S62.T62.C217.VID1) |
 | 2. Title | The condition for A squared to be the identity |
 | 3. Covered concept | Miscellaneous Exercise, question 9 |
 | 4. Book pages | 73 |
@@ -10541,7 +9585,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V761 (slot M7.S75.T75.C345.VID1) |
+| 1. Video ID | C3-V761 (slot M7.S62.T62.C219.VID1) |
 | 2. Title | A matrix that is symmetric and skew symmetric |
 | 3. Covered concept | Miscellaneous Exercise, question 10 |
 | 4. Book pages | 73 |
@@ -10579,7 +9623,7 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 
 | Field | Detail |
 |---|---|
-| 1. Video ID | C3-V762 (slot M7.S75.T75.C347.VID1) |
+| 1. Video ID | C3-V762 (slot M7.S62.T62.C221.VID1) |
 | 2. Title | Expanding with a matrix whose square is itself |
 | 3. Covered concept | Miscellaneous Exercise, question 11 |
 | 4. Book pages | 73 |
@@ -10891,254 +9935,6 @@ Solution:
 
 Answer: $X = \begin{bmatrix}1 & -2\\2 & 0\end{bmatrix}$
 
-#### Chapter test
-
-**Chapter Test (test.q1)** (easy)
-
-[$1$ mark] A matrix has $28$ elements. The number of different orders it can have is  
-(A) $3$  
-(B) $4$  
-(C) $6$  
-(D) $14$
-
-Solution:
-1. The order $m \times n$ needs $mn = 28$ with natural numbers $m$, $n$.
-2. The orders are $1 \times 28$, $2 \times 14$, $4 \times 7$, $7 \times 4$, $14 \times 2$ and $28 \times 1$.
-
-Answer: (C) $6$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q2)** (easy)
-
-[$1$ mark] The matrix $\begin{bmatrix}k-2 & 0\\0 & 5\end{bmatrix}$ is a scalar matrix. Then $k$ equals  
-(A) $2$  
-(B) $3$  
-(C) $5$  
-(D) $7$
-
-Solution:
-1. A scalar matrix is diagonal with equal diagonal entries.
-2. So $k - 2 = 5$, giving $k = 7$.
-
-Answer: (D) $7$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q3)** (easy)
-
-[$1$ mark] If $A = \begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$ and $2A + X = \begin{bmatrix}5 & 5\\5 & 5\end{bmatrix}$, then $X$ is  
-(A) $\begin{bmatrix}3 & 1\\-1 & -3\end{bmatrix}$  
-(B) $\begin{bmatrix}4 & 3\\2 & 1\end{bmatrix}$  
-(C) $\begin{bmatrix}-3 & -1\\1 & 3\end{bmatrix}$  
-(D) $\begin{bmatrix}7 & 9\\11 & 13\end{bmatrix}$
-
-Solution:
-1. $X = \begin{bmatrix}5 & 5\\5 & 5\end{bmatrix} - \begin{bmatrix}2 & 4\\6 & 8\end{bmatrix} = \begin{bmatrix}3 & 1\\-1 & -3\end{bmatrix}$.
-
-Answer: (A) $\begin{bmatrix}3 & 1\\-1 & -3\end{bmatrix}$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q4)** (easy)
-
-[$1$ mark] $A$ is a $3 \times 4$ matrix and $B$ is a $4 \times 2$ matrix. Which statement is correct?  
-(A) $AB$ is $3 \times 2$ and $BA$ is not defined.  
-(B) $AB$ is $4 \times 4$ and $BA$ is $2 \times 3$.  
-(C) $AB$ is $2 \times 3$ and $BA$ is not defined.  
-(D) $AB$ is $3 \times 2$ and $BA$ is $2 \times 3$.
-
-Solution:
-1. $AB$: the inner numbers are $4$ and $4$, so it is defined with order $3 \times 2$.
-2. $BA$: the inner numbers are $2$ and $3$, so it is not defined.
-
-Answer: (A) $AB$ is $3 \times 2$ and $BA$ is not defined.
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q5)** (easy)
-
-[$1$ mark] The matrix $\begin{bmatrix}0 & 5 & x\\-5 & 0 & 2\\7 & -2 & 0\end{bmatrix}$ is skew symmetric. Then $x$ equals  
-(A) $7$  
-(B) $-7$  
-(C) $0$  
-(D) $5$
-
-Solution:
-1. In a skew symmetric matrix $a_{31} = -a_{13}$, so $7 = -x$.
-
-Answer: (B) $-7$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q6)** (medium)
-
-[$1$ mark] $A$ is an invertible matrix with $A^2 = A$. Then $A$ equals  
-(A) $O$  
-(B) $I$  
-(C) $-I$  
-(D) $2I$
-
-Solution:
-1. Pre-multiply $A^2 = A$ by $A^{-1}$: $(A^{-1}A)A = A^{-1}A$.
-2. So $IA = I$, that is $A = I$.
-
-Answer: (B) $I$
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q7)** (medium, competency based)
-
-[$1$ mark] Assertion (A): If $A$ and $B$ are symmetric matrices of the same order, then $AB$ is always symmetric.  
-Reason (R): For symmetric matrices $A$ and $B$ of the same order, $(AB)' = BA$.  
-(A) Both A and R are true and R is the correct explanation of A.  
-(B) Both A and R are true but R is not the correct explanation of A.  
-(C) A is true but R is false.  
-(D) A is false but R is true.
-
-Solution:
-1. R is true: $(AB)' = B'A' = BA$.
-2. So $AB$ is symmetric only when $BA = AB$, which need not happen.
-3. For example $\begin{bmatrix}1 & 0\\0 & 2\end{bmatrix}\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix} = \begin{bmatrix}0 & 1\\2 & 0\end{bmatrix}$ is not symmetric, so A is false.
-
-Answer: (D) A is false but R is true.
-
-Marking scheme:
-- Correct option (1)
-
-**Chapter Test (test.q8)** (medium, competency based)
-
-[$4$ marks] A bakery has two branches, P and Q. The numbers of packets of bread, buns and rusk sold are given by  
-$J = \begin{bmatrix}120 & 80 & 60\\100 & 90 & 40\end{bmatrix}$ in January and $F = \begin{bmatrix}140 & 70 & 50\\110 & 100 & 60\end{bmatrix}$ in February,  
-with rows for branches P, Q and columns for bread, buns, rusk. A packet sells for ₹$40$, ₹$30$ and ₹$50$ respectively.  
-(i) Find $J + F$ and say what it represents.  
-(ii) The March target is $10\%$ more than the February sales of every item in every branch. Find the target matrix.  
-(iii) Using matrix multiplication, find the total revenue of each branch for January and February together.
-
-Solution:
-1. (i) $J + F = \begin{bmatrix}260 & 150 & 110\\210 & 190 & 100\end{bmatrix}$: the total packets of each item sold by each branch in the two months.
-2. (ii) Target $= 1.1F = \begin{bmatrix}154 & 77 & 55\\121 & 110 & 66\end{bmatrix}$.
-3. (iii) With the price column $\begin{bmatrix}40\\30\\50\end{bmatrix}$, revenue $= (J+F)\begin{bmatrix}40\\30\\50\end{bmatrix} = \begin{bmatrix}20400\\19100\end{bmatrix}$.
-
-Answer: (i) $\begin{bmatrix}260 & 150 & 110\\210 & 190 & 100\end{bmatrix}$ (ii) $\begin{bmatrix}154 & 77 & 55\\121 & 110 & 66\end{bmatrix}$ (iii) Branch P ₹$20{,}400$, branch Q ₹$19{,}100$.
-
-Marking scheme:
-- (i) Correct sum with its meaning (1)
-- (ii) Scalar multiple by $1.1$ (1)
-- (iii) Price column and a defined product set up (1)
-- (iii) Both revenues correct (1)
-
-**Chapter Test (test.q9)** (medium, competency based)
-
-[$4$ marks] A workshop makes chairs and tables. The requirement per item is $N = \begin{bmatrix}4 & 3 & 1\\10 & 6 & 2\end{bmatrix}$ (rows: chair, table; columns: wood in units, labour in hours, paint in litres).  
-The numbers of items ordered by customers are $Q = \begin{bmatrix}20 & 5\\12 & 8\end{bmatrix}$ (rows: week 1, week 2; columns: chairs, tables). The costs of one unit of wood, one hour of labour and one litre of paint are ₹$150$, ₹$200$ and ₹$100$, written as a column $C$.  
-(i) Which of $QN$ and $NQ$ is defined? Give its order and meaning.  
-(ii) Compute that product.  
-(iii) Find the total cost of materials and labour for each week, and check it by computing it in a second way.
-
-Solution:
-1. (i) $Q$ is $2 \times 2$ and $N$ is $2 \times 3$. $QN$ is defined with order $2 \times 3$; $NQ$ is not. $QN$ gives the wood, labour and paint needed in each week.
-2. (ii) $QN = \begin{bmatrix}130 & 90 & 30\\128 & 84 & 28\end{bmatrix}$.
-3. (iii) $(QN)C = \begin{bmatrix}130 & 90 & 30\\128 & 84 & 28\end{bmatrix}\begin{bmatrix}150\\200\\100\end{bmatrix} = \begin{bmatrix}40500\\38800\end{bmatrix}$.
-4. Second way: $NC = \begin{bmatrix}1300\\2900\end{bmatrix}$ is the cost of one chair and one table, and $Q(NC) = \begin{bmatrix}40500\\38800\end{bmatrix}$. The two agree, as $(QN)C = Q(NC)$.
-
-Answer: (i) $QN$, order $2 \times 3$. (ii) $\begin{bmatrix}130 & 90 & 30\\128 & 84 & 28\end{bmatrix}$ (iii) Week 1 ₹$40{,}500$, week 2 ₹$38{,}800$.
-
-Marking scheme:
-- (i) The defined product with order and meaning (1)
-- (ii) Correct product (1)
-- (iii) Weekly costs correct (1)
-- (iii) Second method gives the same result (1)
-
-**Chapter Test (test.q10)** (medium, competency based)
-
-[$3$ marks] A canteen needs $30$ kg of rice, $12$ kg of dal and $8$ litres of oil. Supplier P charges ₹$50$ per kg of rice, ₹$120$ per kg of dal and ₹$140$ per litre of oil. Supplier Q charges ₹$55$, ₹$110$ and ₹$135$ for the same. Using matrix multiplication, find the bill from each supplier and say which is cheaper and by how much.
-
-Solution:
-1. Requirement row $\begin{bmatrix}30 & 12 & 8\end{bmatrix}$; price matrix $\begin{bmatrix}50 & 55\\120 & 110\\140 & 135\end{bmatrix}$ with columns for P and Q.
-2. Product: $\begin{bmatrix}30 & 12 & 8\end{bmatrix}\begin{bmatrix}50 & 55\\120 & 110\\140 & 135\end{bmatrix} = \begin{bmatrix}4060 & 4050\end{bmatrix}$.
-3. So Q is cheaper, by $4060 - 4050 = 10$ rupees.
-
-Answer: P: ₹$4060$, Q: ₹$4050$. Supplier Q is cheaper by ₹$10$.
-
-Marking scheme:
-- Both matrices set up with compatible orders (1)
-- Correct product (1)
-- Correct comparison (1)
-
-**Chapter Test (test.q11)** (medium, competency based)
-
-[$3$ marks] A theatre sold $400$ tickets. An adult ticket costs ₹$150$ and a child ticket ₹$90$, and the total collection was ₹$51{,}000$. Using matrix multiplication, find how many tickets of each kind were sold.
-
-Solution:
-1. Let $x$ adult tickets be sold, so $400 - x$ child tickets were sold.
-2. $\begin{bmatrix}x & 400-x\end{bmatrix}\begin{bmatrix}150\\90\end{bmatrix} = \begin{bmatrix}51000\end{bmatrix}$.
-3. So $150x + 90(400 - x) = 51000$, that is $60x = 15000$.
-4. Hence $x = 250$ and $400 - x = 150$.
-
-Answer: $250$ adult tickets and $150$ child tickets.
-
-Marking scheme:
-- Matrix equation with compatible orders (1)
-- Linear equation from equality of matrices (1)
-- Both numbers correct (1)
-
-**Chapter Test (test.q12)** (easy)
-
-[$2$ marks] The matrix $\begin{bmatrix}x+2y & z-1\\0 & 3x-y\end{bmatrix}$ is a scalar matrix whose diagonal entries are $7$. Find $x$, $y$ and $z$.
-
-Solution:
-1. A scalar matrix has zeros off the diagonal, so $z - 1 = 0$, giving $z = 1$.
-2. The diagonal entries give $x + 2y = 7$ and $3x - y = 7$.
-3. Solving, $x = 3$ and $y = 2$.
-
-Answer: $x = 3$, $y = 2$, $z = 1$
-
-Marking scheme:
-- Equations from the definition of a scalar matrix (1)
-- All three values correct (1)
-
-**Chapter Test (test.q13)** (medium)
-
-[$2$ marks] Show that $B = \begin{bmatrix}4 & -7\\-1 & 2\end{bmatrix}$ is the inverse of $A = \begin{bmatrix}2 & 7\\1 & 4\end{bmatrix}$. Hence find the $2 \times 1$ matrix $X$ with $AX = \begin{bmatrix}3\\1\end{bmatrix}$.
-
-Solution:
-1. $AB = \begin{bmatrix}8-7 & -14+14\\4-4 & -7+8\end{bmatrix} = I$ and $BA = \begin{bmatrix}8-7 & 28-28\\-2+2 & -7+8\end{bmatrix} = I$. So $B = A^{-1}$.
-2. Pre-multiplying $AX = \begin{bmatrix}3\\1\end{bmatrix}$ by $B$ gives $X = B\begin{bmatrix}3\\1\end{bmatrix} = \begin{bmatrix}5\\-1\end{bmatrix}$.
-
-Answer: $B = A^{-1}$ and $X = \begin{bmatrix}5\\-1\end{bmatrix}$
-
-Marking scheme:
-- Both products shown to equal the identity (1)
-- Pre-multiplication and correct column (1)
-
-**Chapter Test (test.q14)** (hard)
-
-[$5$ marks] (i) Prove that for any square matrix $A$ with real entries, $A + A'$ is symmetric and $A - A'$ is skew symmetric.  
-(ii) Express $\begin{bmatrix}4 & 2 & -1\\3 & 5 & 7\\1 & -2 & 1\end{bmatrix}$ as the sum of a symmetric and a skew symmetric matrix, and verify your answer.
-
-Solution:
-1. (i) $(A + A')' = A' + (A')' = A' + A = A + A'$, so $A + A'$ is symmetric.
-2. $(A - A')' = A' - (A')' = A' - A = -(A - A')$, so $A - A'$ is skew symmetric.
-3. (ii) Call the matrix $A$. $P = \frac{1}{2}(A+A') = \begin{bmatrix}4 & \frac{5}{2} & 0\\\frac{5}{2} & 5 & \frac{5}{2}\\0 & \frac{5}{2} & 1\end{bmatrix}$.
-4. $Q = \frac{1}{2}(A-A') = \begin{bmatrix}0 & -\frac{1}{2} & -1\\\frac{1}{2} & 0 & \frac{9}{2}\\1 & -\frac{9}{2} & 0\end{bmatrix}$.
-5. $P' = P$, $Q' = -Q$ and $P + Q = \begin{bmatrix}4 & 2 & -1\\3 & 5 & 7\\1 & -2 & 1\end{bmatrix}$, as required.
-
-Answer: $\begin{bmatrix}4 & \frac{5}{2} & 0\\\frac{5}{2} & 5 & \frac{5}{2}\\0 & \frac{5}{2} & 1\end{bmatrix} + \begin{bmatrix}0 & -\frac{1}{2} & -1\\\frac{1}{2} & 0 & \frac{9}{2}\\1 & -\frac{9}{2} & 0\end{bmatrix}$
-
-Marking scheme:
-- (i) Proof that the sum is symmetric (1)
-- (i) Proof that the difference is skew symmetric (1)
-- (ii) Correct symmetric part (1)
-- (ii) Correct skew symmetric part (1)
-- (ii) Verification of symmetry, skew symmetry and the sum (1)
-
 ### Misconceptions addressed
 
 - MC4: $AB = BA$, as for numbers. Counter-example: For $A = \begin{bmatrix}1 & 0\\0 & -1\end{bmatrix}$ and $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$, $AB = -BA \ne BA$.
@@ -11163,26 +9959,13 @@ Marking scheme:
 | Misc Q10 | (c) independent practice | easy | M7 |
 | Misc Q11 | (c) independent practice | medium | M7 |
 
-### Chapter test blueprint
-
-| Question type | Number | Marks each | Modules covered |
-|---|---|---|---|
-| Multiple choice | 6 | 1 | M1 to M6 |
-| Assertion and reason (competency) | 1 | 1 | M5 |
-| Case-based (competency) | 2 | 4 | M3 and M4 |
-| Applied short answer (competency) | 2 | 3 | M4 |
-| Short answer | 2 | 2 | M2 and M6 |
-| Long answer | 1 | 5 | M5 |
-
-Total: 30 marks. The questions, answer key and step-wise marking scheme are in the final module above.
-
 ### Spaced-review plan
 
 | When | Items that reappear in Recall |
 |---|---|
-| After 1 week | m1.exit1, m2.exit1, m3.exit1, 3.2 Q7 |
-| After 3 weeks | m4.exit1, m5.exit1, 3.2 Q17, 3.3 Q10 |
-| After 6 weeks | m6.exit1, Misc Q1, Misc Q4, Misc Q8 |
+| After 1 week | 3.1 Q1, 3.1 Q6, Ex.6, 3.2 Q7 |
+| After 3 weeks | Ex.13, 3.3 Q1, 3.2 Q17, 3.3 Q10 |
+| After 6 weeks | 3.4 Q1, Misc Q1, Misc Q4, Misc Q8 |
 
 ### Summary sheet
 
@@ -11317,7 +10100,7 @@ Total: 30 marks. The questions, answer key and step-wise marking scheme are in t
 
 ### Correctness and numbering
 
-- 308 machine checks (sympy) on 158 questions all pass. Proof-type items are checked on instances.
+- 185 machine checks (sympy) on 81 questions all pass. Proof-type items are checked on instances.
 - Example and exercise numbers match the chapter inventory; the build fails on a missing or unlisted number.
 
 ### Items the author is unsure about

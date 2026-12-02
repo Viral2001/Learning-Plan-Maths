@@ -1109,168 +1109,6 @@ Q22 = q(
     verify=["(7*zeros(2,4) - 5*zeros(2,4)).shape == (2,4)"])
 
 
-# ---------------------------------------------------------------------------------------- challenge items
-MCQ1 = q(
-    qid="m4.mcq1", kind="mcq", level="easy",
-    question=L(
-        r"$A$ is a $2 \times 3$ matrix. $B$ is a matrix such that both $AB$ and $BA$ are defined. The order of $B$ is:",
-        r"(A) $2 \times 3$",
-        r"(B) $3 \times 2$",
-        r"(C) $2 \times 2$",
-        r"(D) $3 \times 3$"),
-    steps=[
-        r"$AB$ is defined, so $B$ has $3$ rows.",
-        r"$BA$ is defined, so $B$ has as many columns as $A$ has rows, which is $2$.",
-        r"Hence $B$ is $3 \times 2$.",
-    ],
-    answer=r"(B) $3 \times 2$",
-    verify=["(zeros(2,3)*zeros(3,2)).shape == (2,2)", "(zeros(3,2)*zeros(2,3)).shape == (3,3)"])
-
-MCQ2 = q(
-    qid="m4.mcq2", kind="mcq", level="easy",
-    question=L(
-        r"If $A = \begin{bmatrix}0 & 1\\0 & 0\end{bmatrix}$, then $A^2$ is equal to:",
-        r"(A) $\begin{bmatrix}0 & 1\\0 & 0\end{bmatrix}$",
-        r"(B) $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$",
-        r"(C) $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$",
-        r"(D) $\begin{bmatrix}1 & 0\\0 & 0\end{bmatrix}$"),
-    steps=[
-        r"$A^2 = \begin{bmatrix}0(0) + 1(0) & 0(1) + 1(0)\\0(0) + 0(0) & 0(1) + 0(0)\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$",
-        r"Option (A) is what squaring each entry would give. Note that $A \neq O$ although $A^2 = O$.",
-    ],
-    answer=r"(B) $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$",
-    verify=["eq(M([[0,1],[0,0]])**2, zeros(2,2))"])
-
-MCQ3 = q(
-    qid="m4.mcq3", kind="mcq", level="medium",
-    question=L(
-        r"If $A$ is a square matrix such that $A^2 = A$, then $(I + A)^2 - 3A$ is equal to:",
-        r"(A) $I$",
-        r"(B) $A$",
-        r"(C) $3A$",
-        r"(D) $I - A$"),
-    steps=[
-        r"$(I + A)^2 = (I + A)(I + A) = I + IA + AI + A^2$. Since $IA = AI = A$, this is $I + 2A + A^2$.",
-        r"With $A^2 = A$ this becomes $I + 3A$.",
-        r"So $(I + A)^2 - 3A = I$.",
-    ],
-    answer=r"(A) $I$",
-    verify=["(lambda W: eq((eye(2) + W)**2 - 3*W, eye(2)))(M([[1,0],[0,0]]))",
-            "(lambda W: eq(W**2, W) and eq((eye(2) + W)**2 - 3*W, eye(2)))(M([[2,-2],[1,-1]]))"])
-
-AR = q(
-    qid="m4.ar", kind="ar", level="medium", competency=True,
-    question=L(
-        r"Assertion (A): For square matrices $A$ and $B$ of the same order, $(A + B)(A - B) = A^2 - B^2$ need not be true.",
-        r"Reason (R): For square matrices $A$ and $B$ of the same order, $AB$ need not be equal to $BA$.",
-        r"Choose the correct option.",
-        r"(A) Both A and R are true and R is the correct explanation of A.",
-        r"(B) Both A and R are true but R is not the correct explanation of A.",
-        r"(C) A is true but R is false.",
-        r"(D) A is false but R is true."),
-    steps=[
-        r"By the distributive laws, $(A + B)(A - B) = A^2 - AB + BA - B^2$.",
-        r"This equals $A^2 - B^2$ exactly when $-AB + BA = O$, that is, when $AB = BA$.",
-        r"Matrix multiplication is not commutative, so R is true, and it is exactly why A holds.",
-    ],
-    answer=r"(A) Both A and R are true and R is the correct explanation of A.",
-    verify=["(lambda W, V: (W + V)*(W - V) != W**2 - V**2 and W*V != V*W)(M([[1,1],[0,1]]), M([[1,0],[1,1]]))",
-            "(lambda W, V: eq((W + V)*(W - V), W**2 - W*V + V*W - V**2))(M([[a,b],[c,d]]), M([[p,q],[r,s]]))"])
-
-CASE = q(
-    qid="m4.case", kind="case", level="medium", competency=True,
-    question=L(
-        r"A school buys sports kit for two houses. Red house needs $6$ bats, $4$ footballs and $10$ boxes of shuttlecocks. Blue house needs $5$ bats, $8$ footballs and $6$ boxes of shuttlecocks. Shop P charges ₹$400$ for a bat, ₹$300$ for a football and ₹$100$ for a box. Shop Q charges ₹$450$, ₹$250$ and ₹$110$ for the same items.",
-        r"(i) Write the requirement matrix $R$ with houses as rows, and the price matrix $S$ with items as rows and shops as columns. State their orders.",
-        r"(ii) Compute $RS$.",
-        r"(iii) What does the entry in row $2$, column $1$ of $RS$ stand for?",
-        r"(iv) Each house buys all its items from one shop. Which shop should each house choose, and how much does the school then spend in all?",
-        r"(v) Is $SR$ defined? Does it have a useful meaning here?"),
-    steps=[
-        r"(i) $R = \begin{bmatrix}6 & 4 & 10\\5 & 8 & 6\end{bmatrix}$ of order $2 \times 3$, $S = \begin{bmatrix}400 & 450\\300 & 250\\100 & 110\end{bmatrix}$ of order $3 \times 2$.",
-        r"(ii) $RS = \begin{bmatrix}2400 + 1200 + 1000 & 2700 + 1000 + 1100\\2000 + 2400 + 600 & 2250 + 2000 + 660\end{bmatrix} = \begin{bmatrix}4600 & 4800\\5000 & 4910\end{bmatrix}$",
-        r"(iii) It is the bill of Blue house at shop P: ₹$5000$.",
-        r"(iv) Red house: shop P (₹$4600$ is less than ₹$4800$). Blue house: shop Q (₹$4910$ is less than ₹$5000$). Total ₹$9510$.",
-        r"(v) $SR$ is defined, since $S$ has $2$ columns and $R$ has $2$ rows, and it is $3 \times 3$. But each of its entries adds a shop P price times a Red house quantity to a shop Q price times a Blue house quantity. This pairing matches shops with houses and has no useful meaning.",
-    ],
-    answer=r"(i) $R$ is $2 \times 3$, $S$ is $3 \times 2$ (ii) $\begin{bmatrix}4600 & 4800\\5000 & 4910\end{bmatrix}$ (iii) Blue house's bill at shop P (iv) Red from P, Blue from Q, total ₹$9510$ (v) Defined, of order $3 \times 3$, but not meaningful here",
-    verify=["eq(M([[6,4,10],[5,8,6]])*M([[400,450],[300,250],[100,110]]), M([[4600,4800],[5000,4910]]))",
-            "eq(4600 + 4910, 9510)",
-            "(M([[400,450],[300,250],[100,110]])*M([[6,4,10],[5,8,6]])).shape == (3,3)"])
-
-HOTS1 = q(
-    qid="m4.hots", kind="hots", level="hard",
-    question=r"Find all matrices $X$ of order $2$ which commute with $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$, that is, for which $AX = XA$.",
-    steps=[
-        r"Let $X = \begin{bmatrix}p & q\\r & s\end{bmatrix}$.",
-        r"$AX = \begin{bmatrix}p + r & q + s\\r & s\end{bmatrix}$ and $XA = \begin{bmatrix}p & p + q\\r & r + s\end{bmatrix}$.",
-        r"Entry $(1, 1)$: $p + r = p$, so $r = 0$.",
-        r"Entry $(1, 2)$: $q + s = p + q$, so $s = p$.",
-        r"With $r = 0$ and $s = p$ the other two entries also agree.",
-    ],
-    answer=r"$X = \begin{bmatrix}p & q\\0 & p\end{bmatrix}$ for any numbers $p$ and $q$",
-    verify=["(lambda W, V: eq(W*V, V*W))(M([[1,1],[0,1]]), M([[p,q],[0,p]]))",
-            "solve(list(M([[1,1],[0,1]])*M([[p,q],[r,s]]) - M([[p,q],[r,s]])*M([[1,1],[0,1]])), [r, s], dict=True) == [{r: 0, s: p}]"])
-
-HOTS2 = q(
-    qid="m4.hots2", kind="hots", level="hard",
-    question=r"Extension: $A$ is a square matrix with $A^2 = I$. Simplify $(A - I)^3 + (A + I)^3 - 7A$.",
-    steps=[
-        r"$A$ and $I$ commute, so the usual cube expansions are valid here.",
-        r"$(A - I)^3 = A^3 - 3A^2 + 3A - I$ and $(A + I)^3 = A^3 + 3A^2 + 3A + I$.",
-        r"Their sum is $2A^3 + 6A$.",
-        r"Since $A^2 = I$, we have $A^3 = A^2 A = IA = A$. So the sum is $2A + 6A = 8A$.",
-        r"Therefore the expression is $8A - 7A = A$.",
-    ],
-    answer=r"$A$",
-    verify=["(lambda W: eq(W**2, eye(2)) and eq((W - eye(2))**3 + (W + eye(2))**3 - 7*W, W))(M([[0,1],[1,0]]))",
-            "(lambda W: eq(W**2, eye(2)) and eq((W - eye(2))**3 + (W + eye(2))**3 - 7*W, W))(M([[3,-4],[2,-3]]))"])
-
-
-# ---------------------------------------------------------------------------------------- exit check
-EXIT1 = q(
-    qid="m4.exit1", kind="exit", level="easy",
-    question=r"Let $A = \begin{bmatrix}1 & 0 & -2\\3 & 1 & 4\end{bmatrix}$ and $B = \begin{bmatrix}2 & 1\\-1 & 3\\0 & 2\end{bmatrix}$. Find $AB$, and state the order of $BA$.",
-    steps=[
-        r"$A$ is $2 \times 3$ and $B$ is $3 \times 2$, so $AB$ is $2 \times 2$.",
-        r"$AB = \begin{bmatrix}2 + 0 + 0 & 1 + 0 - 4\\6 - 1 + 0 & 3 + 3 + 8\end{bmatrix} = \begin{bmatrix}2 & -3\\5 & 14\end{bmatrix}$",
-        r"$BA$ is $(3 \times 2)(2 \times 3)$, of order $3 \times 3$.",
-    ],
-    answer=r"$AB = \begin{bmatrix}2 & -3\\5 & 14\end{bmatrix}$; $BA$ is of order $3 \times 3$",
-    verify=["eq(M([[1,0,-2],[3,1,4]])*M([[2,1],[-1,3],[0,2]]), M([[2,-3],[5,14]]))",
-            "(M([[2,1],[-1,3],[0,2]])*M([[1,0,-2],[3,1,4]])).shape == (3,3)"])
-
-EXIT2 = q(
-    qid="m4.exit2", kind="exit", level="medium",
-    question=r"Matrices $P$, $Q$ and $R$ have orders $3 \times 2$, $2 \times 4$ and $3 \times 4$. Which of $PQ$, $QP$, $PQ + R$ and $P(Q + R)$ are defined? Give the order of each one that is defined.",
-    steps=[
-        r"$PQ$: inner numbers $2$ and $2$, defined, order $3 \times 4$.",
-        r"$QP$: inner numbers $4$ and $3$, not defined.",
-        r"$PQ + R$: both are $3 \times 4$, defined, order $3 \times 4$.",
-        r"$P(Q + R)$: $Q$ is $2 \times 4$ and $R$ is $3 \times 4$, so $Q + R$ is not defined, and neither is $P(Q + R)$.",
-    ],
-    answer=r"$PQ$ and $PQ + R$ are defined, each of order $3 \times 4$; $QP$ and $P(Q + R)$ are not defined",
-    verify=["(zeros(3,2)*zeros(2,4) + zeros(3,4)).shape == (3,4)",
-            "zeros(2,4).shape[1] != zeros(3,2).shape[0]",
-            "zeros(2,4).shape != zeros(3,4).shape"])
-
-EXIT3 = q(
-    qid="m4.exit3", kind="exit", level="medium",
-    question=r"Let $A = \begin{bmatrix}2 & 0\\0 & 0\end{bmatrix}$. Write a non-zero $2 \times 2$ matrix $B$ with $AB = O$. Then find $BA$ for your $B$. What do your two results show?",
-    steps=[
-        r"The first row of $A$ picks twice the first row of $B$, and the second row of $A$ is zero. So $AB = O$ exactly when the first row of $B$ is zero.",
-        r"Sample choice: $B = \begin{bmatrix}0 & 0\\1 & 1\end{bmatrix}$. Then $AB = O$.",
-        r"$BA = \begin{bmatrix}0 & 0\\1 & 1\end{bmatrix}\begin{bmatrix}2 & 0\\0 & 0\end{bmatrix} = \begin{bmatrix}0 & 0\\2 & 0\end{bmatrix}$",
-        r"So a product of non-zero matrices can be zero, and here $AB \neq BA$.",
-        r"Any $B$ with a zero first row and a non-zero second row is correct. If its first entry in row $2$ is $0$, then $BA = O$ as well, which still shows a zero product of non-zero matrices.",
-    ],
-    answer=r"Sample answer: $B = \begin{bmatrix}0 & 0\\1 & 1\end{bmatrix}$ gives $AB = O$ and $BA = \begin{bmatrix}0 & 0\\2 & 0\end{bmatrix} \neq O$",
-    verify=["eq(M([[2,0],[0,0]])*M([[0,0],[1,1]]), zeros(2,2))",
-            "eq(M([[0,0],[1,1]])*M([[2,0],[0,0]]), M([[0,0],[2,0]]))",
-            "eq(M([[2,0],[0,0]])*M([[0,0],[p,q]]), zeros(2,2))",
-            "eq(M([[0,0],[p,q]])*M([[2,0],[0,0]]), M([[0,0],[2*p,0]]))"])
-
-
 # ---------------------------------------------------------------------------------------- module
 MODULE = module(
     mid="M4",
@@ -1316,8 +1154,8 @@ MODULE = module(
         "Derive and Prove": ("Condition for AB and BA, commuting diagonal matrices, identity property, expansion of a squared sum", "Proof and derivation blocks"),
         "Apply": ("Solved examples 12 to 19, with a partly worked example before practice", "Questions: Example and Exercise topics, one solution video per book question"),
         "Practise": ("Exercise 3.2 questions 1, 3 and 13 to 22, guided and independent", "Questions: Exercise 3.2 topics"),
-        "Challenge": ("MCQ, assertion and reason, a shopping case study and two higher order problems", "Questions: Challenge on Multiplication"),
-        "Reflect": ("Key rules, three wrong ideas with counter-examples, checklist and exit check", "Look Back card, Exit Check"),
+        "Challenge": (r"The harder textbook examples and exercises of this module.", "Questions topics of this module"),
+        "Reflect": ("Key rules, three wrong ideas with counter-examples, checklist", "Look Back card"),
     },
     misconceptions=["MC4", "MC5", "MC6"],
     topics=[
@@ -1357,23 +1195,12 @@ MODULE = module(
                summary="A solved cost problem on campaign contacts in two cities."),
         qtopic(group="Exercise 3.2", qids=["ex3.2.q19", "ex3.2.q20"],
                summary="Practice on investment and sales problems using matrix products."),
-        qtopic(group="Challenge on Multiplication",
-               qids=["m4.mcq1", "m4.mcq2", "m4.mcq3", "m4.ar", "m4.case", "m4.hots", "m4.hots2"],
-               summary="Mixed reasoning questions on matrix multiplication, including a case study."),
         topic(name="Look Back: Multiplication", sections=["3.4.5", "3.4.6"],
               objective="Review the rules of matrix multiplication and correct the common wrong ideas about it.",
               summary="Key rules, common misconceptions with counter-examples, and a self checklist.",
               concepts=[C_LOOK_BACK]),
-        qtopic(group="Exit Check on Multiplication", qids=["m4.exit1", "m4.exit2", "m4.exit3"],
-               summary="Three short questions to check the main ideas of this module."),
     ],
     questions=[EG12, EG13, EG14, EG15, EG16, EG17, EG18, EG19,
                Q1, Q3, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22,
-               MCQ1, MCQ2, MCQ3, AR, CASE, HOTS1, HOTS2,
-               EXIT1, EXIT2, EXIT3],
-    exit_reveals=[
-        ("m4.exit1", r"Wrong entries show that the row by column rule is not secure, often entry by entry multiplication or a sign slip. A wrong order for $BA$ shows confusion between inner and outer numbers."),
-        ("m4.exit2", r"Calling $QP$ defined shows that the matching condition is applied without regard to order. Calling $P(Q + R)$ defined shows that the distributive law is used before checking that the sum exists."),
-        ("m4.exit3", r"Saying no such $B$ exists shows the number rule for a zero product being carried over to matrices. Assuming $BA$ equals $AB$ without computing shows the belief that multiplication is commutative."),
-    ],
+],
 )

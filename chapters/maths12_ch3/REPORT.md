@@ -7,21 +7,20 @@ Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md`, with media count
 
 | Item | Count |
 |---|---|
-| Modules / topics / cards | 7 / 77 / 377 |
+| Modules / topics / cards | 7 / 63 / 223 |
 | Solved examples | 25 of 25 |
 | Exercise 3.1 to 3.4 and Miscellaneous questions | 56 of 56 (video 12, guided 25, independent 19) |
-| Own practice items (diagnostic, MCQ, assertion-reason, case, higher order, exit, 30-mark test) | 77 |
 | Concept image slots (every teaching card) | 61 |
 | Video slots: teaching cards / book question solutions | 59 / 81 |
-| Tool specs / question diagram slots | 11 / 1 |
+| Tool specs / question diagram slots | 11 / 0 |
 
 Files: `LP.md` (full design document), `cbse_eng_maths12_ch3.json` (uploaded plan), `content/` (source).
 
 ## Media added in version 2
 
 - Every teaching card has a concept image and a video; the closing summary has an image only.
-- Every solved example, exercise and Miscellaneous question has a solution video. Practice, challenge, exit and test items have none.
-- Diagram slots follow the Class 5-8 identification rules: only where a figure is needed; every question item has a recorded decision (`content/media_m*.py`).
+- Every solved example, exercise and Miscellaneous question has a solution video. The plan holds textbook questions only, so there are no other question items.
+- Diagram slots follow the Class 5-8 identification rules: only where a figure is needed; every textbook question has a recorded decision (`content/media_m*.py`).
 - Videos use the master prompt's 13 fields, not the Class 6-8 Keeko scripts, so the Class 6-8 video pipeline cannot render them as they are.
 - The new media were reviewed separately: no maths errors; answers revealed before pauses and incomplete older solution videos were fixed.
 - Version 2 also fixes a case study in module 3 that showed a literal backslash-n, and the concept map, which wrongly said scalar multiples need matrices of the same order.
@@ -73,3 +72,7 @@ The 8 earlier tools are exactly as they were (same ids and specs). Each new tool
 - The sample matrix B on pages 36 to 37 has the entry 2 + i although the note limits entries to real values.
 - Exercise 3.1 Q6(ii) has two solutions; both are given.
 - Miscellaneous Q10: options (A) and (C) are also literally true for a square zero matrix; the key (B) is the intended one.
+
+## Textbook questions only (2 December)
+
+On the owner's instruction the plan holds **textbook questions only**: every solved example, every exercise question and every miscellaneous exercise question, each with its question card and answer card. The questions this plan had written itself are removed (diagnostic check, MCQ, assertion-reason, case-based, higher order, exit check and chapter test items), with their topics, diagram decisions and the chapter test blueprint. The teaching cards, videos, tools and concept images are unchanged. Still in the plan, as teaching scaffolding rather than question cards: the recall questions at the start of each module, the partly worked examples and predict prompts inside teaching cards, the pause and post-video questions inside video specs, and each tool's challenge tiers.

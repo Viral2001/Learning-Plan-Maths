@@ -7,24 +7,22 @@ Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md`, with media count
 
 | Item | Count |
 |---|---|
-| Modules / topics / cards | 6 / 45 / 251 |
+| Modules / topics / cards | 6 / 33 / 115 |
 | Solved examples | 8 of 8 |
 | Exercise 4.1 and Miscellaneous questions | 28 of 28 (video 6, guided 12, independent 10) |
-| Own practice items (diagnostic, MCQ, assertion-reason, case, higher order, exit, 30-mark test) | 68 |
 | Concept image slots (every teaching card) | 43 |
 | Video slots: teaching cards / book question solutions | 42 / 36 |
-| Tool specs / question diagram slots | 7 / 6 |
+| Tool specs / question diagram slots | 7 / 0 |
 
 Files: `LP.md` (full design document), `cbse_eng_maths11_ch4.json` (uploaded plan), `content/` (source).
 
 ## Media added in version 2
 
 - Every teaching card has a concept image and a video; the closing summary has an image only.
-- Every solved example, exercise and Miscellaneous question has a solution video. Practice, challenge, exit and test items have none.
-- Diagram slots follow the Class 5-8 identification rules: only where a figure is needed; every question item has a recorded decision (`content/media_m*.py`).
+- Every solved example, exercise and Miscellaneous question has a solution video. The plan holds textbook questions only, so there are no other question items.
+- Diagram slots follow the Class 5-8 identification rules: only where a figure is needed; every textbook question has a recorded decision (`content/media_m*.py`).
 - Videos use the master prompt's 13 fields, not the Class 6-8 Keeko scripts, so the Class 6-8 video pipeline cannot render them as they are.
 - The new media were reviewed separately: no maths errors; answers revealed before pauses and incomplete older solution videos were fixed.
-- Post-video questions that gave away chapter test or exercise answers were replaced.
 - About 274 minutes of video are specified. The plan's estimated learning time was not recalculated for it.
 
 ## Tools: 7 in all = 4 earlier tools kept + 3 new tools from the Interactive Math Tool Design Framework (2 December)
@@ -59,7 +57,6 @@ The 4 earlier tools are exactly as they were (same ids and specs). Each new tool
 
 - The chapter title says "Quadratic Equations" and the section 4.5 heading says "Polar Representation", but these pages contain neither, so neither is taught.
 - Added beyond the chapter text: proofs of the addition laws and some multiplication laws, an argument that complex numbers cannot be ordered, and some questions marked "Extension".
-- Replaced during review: assertion-reason items of modules 2 and 4 (the correct option was (A) four times running), one exit question in module 3 and one higher order question in module 5.
 - Estimated learning time is 12.3 hours; the per-module minutes are a judgement, not a measured figure.
 
 ## Slips in the book (the plan uses the corrected value)
@@ -71,3 +68,7 @@ The 4 earlier tools are exactly as they were (same ids and specs). Each new tool
 
 - Miscellaneous Q4 uses the square root of a complex number, which these pages never define. It is read as the squared form and proved with moduli.
 - Miscellaneous Q4, Q6, Q10, Q13 and Example 8 leave conditions unstated (letters real, non-zero); the solutions state them.
+
+## Textbook questions only (2 December)
+
+On the owner's instruction the plan holds **textbook questions only**: every solved example, every exercise question and every miscellaneous exercise question, each with its question card and answer card. The questions this plan had written itself are removed (diagnostic check, MCQ, assertion-reason, case-based, higher order, exit check and chapter test items), with their topics, diagram decisions and the chapter test blueprint. The teaching cards, videos, tools and concept images are unchanged. Still in the plan, as teaching scaffolding rather than question cards: the recall questions at the start of each module, the partly worked examples and predict prompts inside teaching cards, the pause and post-video questions inside video specs, and each tool's challenge tiers.

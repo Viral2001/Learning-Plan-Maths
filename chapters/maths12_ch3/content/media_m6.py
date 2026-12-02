@@ -384,7 +384,7 @@ V626 = video(
     title="Inverses: recap and three wrong turns",
     concept="Recap of invertible matrices and common misconceptions",
     pages="68 to 69",
-    objective="Review the results on invertible matrices before the exit check.",
+    objective="Review the results on invertible matrices.",
     category="Concept recap and misconception correction",
     scenes=[
         ("0:00-0:50",
@@ -472,9 +472,6 @@ MEDIA = dict(
     questions={"ex3.4.q1": dict(video=Q_Q1)},
     diagrams={
         "ex3.4.q1": _WORDS,
-        "m6.mcq1": _ALGEBRA, "m6.mcq2": _ALGEBRA, "m6.mcq3": _ALGEBRA, "m6.ar": _WORDS, "m6.case": _ALGEBRA,
-        "m6.hots": _ALGEBRA, "m6.hots2": _ALGEBRA,
-        "m6.exit1": _ALGEBRA, "m6.exit2": _ALGEBRA, "m6.exit3": _ALGEBRA,
     },
     replace_videos={"C3-V601": V601R, "C3-V602": V602R},
 )
