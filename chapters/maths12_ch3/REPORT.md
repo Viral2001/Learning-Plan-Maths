@@ -1,0 +1,75 @@
+# Class 12, Chapter 3: Matrices
+
+On **staging** as `cbse_eng_maths12_ch3_v2`, chapter id 1442, active since 30 November 2026 (version 1 is archived).
+Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md`, with media counts matched to the latest Class 6-8 chapters.
+
+## What is in the plan
+
+| Item | Count |
+|---|---|
+| Modules / topics / cards | 7 / 77 / 377 |
+| Solved examples | 25 of 25 |
+| Exercise 3.1 to 3.4 and Miscellaneous questions | 56 of 56 (video 12, guided 25, independent 19) |
+| Own practice items (diagnostic, MCQ, assertion-reason, case, higher order, exit, 30-mark test) | 77 |
+| Concept image slots (every teaching card) | 61 |
+| Video slots: teaching cards / book question solutions | 59 / 81 |
+| Tool specs / question diagram slots | 11 / 1 |
+
+Files: `LP.md` (full design document), `cbse_eng_maths12_ch3.json` (uploaded plan), `content/` (source).
+
+## Media added in version 2
+
+- Every teaching card has a concept image and a video; the closing summary has an image only.
+- Every solved example, exercise and Miscellaneous question has a solution video. Practice, challenge, exit and test items have none.
+- Diagram slots follow the Class 5-8 identification rules: only where a figure is needed; every question item has a recorded decision (`content/media_m*.py`).
+- Videos use the master prompt's 13 fields, not the Class 6-8 Keeko scripts, so the Class 6-8 video pipeline cannot render them as they are.
+- The new media were reviewed separately: no maths errors; answers revealed before pauses and incomplete older solution videos were fixed.
+- Version 2 also fixes a case study in module 3 that showed a literal backslash-n, and the concept map, which wrongly said scalar multiples need matrices of the same order.
+- About 472 minutes of video are specified. The plan's estimated learning time was not recalculated for it.
+
+## Tools: 11 in all = 8 earlier tools kept + 3 new tools from the Interactive Math Tool Design Framework (2 December)
+
+The framework allocates **3 tools to Matrices** in its own worked example. Each is written to its 21-field template, with a different category and action; order, types, equality, addition and scalar multiples have no tool (low difficulty: videos, worked examples, practice).
+
+| Tool | Category | Card | Why a tool |
+|---|---|---|---|
+| M12-CH03-T01 Matrix Multiplication Comparison Lab | Cat. 11 Comparison and Analysis | When Are Both AB and BA Defined? | Highest misconception density: row-by-column, compatibility, AB against BA, zero products |
+| M12-CH03-T02 Transpose, Reversal and Symmetric Split | Cat. 10 Proof Exploration | Why the Order Reverses in a Product (also used on Theorem 2) | Flip, the reversal law, and the unique symmetric plus skew split |
+| M12-CH03-T03 Invertible Matrices on the Unit Square | Cat. 5 Geometric Manipulation | Invertible Matrices and the Inverse | Undoing a matrix; why a flat one cannot be undone (area readout is a labelled preview, not assessed) |
+
+Left out on purpose: the framework's unit-square composition panel inside Tool 1, because these pages give no geometric reading of products and Tool 3 already carries the unit square. The triage table for every section is in `LP.md`.
+
+
+The 8 earlier tools are exactly as they were (same ids and specs). Each new tool sits on a card that has no other tool, because no live plan carries two tools on one card. Where an earlier tool and a new one cover similar ground (for example the earlier Transpose Builder and the new Transpose, Reversal and Symmetric Split lab) they are on different, neighbouring cards.
+
+## Not done yet
+
+- No video, tool or diagram has been made. All are written specs with empty slots. Tool urls are reserved paths that do not exist yet.
+- The plan has not been looked at inside the app. Maths was only checked to parse with KaTeX; wide 3 x 4 matrices and long matrix chains should be checked on a phone.
+- The repo validator was skipped, with approval, for this one upload. It cannot pass: video slots have no Class 6-8 style scripts, and its other failing rules are written for Classes 6 to 10.
+
+## How it was checked
+
+- 308 sympy checks on the answers, all passing; structure, upload preflight and LaTeX checks clean (the only warnings are the option label "(B)" beside a matrix named B).
+- Two independent reviews compared the book questions with the page images and re-solved them: no wrong numbers and no wrong final answers. They fixed slips in tool specs, one overstated claim about inverses, a diagram that gave away an exercise answer, and video pause times.
+- There is no printed answer key in the supplied PDF, so answers were not compared with one.
+- Server read-back: identical to the file except `grade`. The upload stores 85 (the internal grade id); it was changed to 12 in the database on 30 November (`_db_fixes/2026-11-30_grade_maths12_ch3_before.json` has the undo). A later upload will store 85 again.
+
+## Please confirm
+
+- Elementary row operations are not in these pages, so they are not taught.
+- Added beyond the chapter text: reasons for the transpose properties, for IA = AI = A and for diagonal matrices commuting, a two sided check in Theorem 4, the induction principle used by Example 23, and some items marked "Extension".
+- Estimated learning time is 19.7 hours; the per-module minutes are a judgement, not a measured figure.
+
+## Slips in the book (the plan uses the corrected value)
+
+- Page 47: part labels and a stray plus sign in the scalar multiplication proof.
+- Page 66: Q' shows 5/3; it is 5/2.
+- Page 69: the proof of Theorem 4 starts "(AB)(AB)^-1 = 1"; it is I.
+- Page 70, Example 23: row 2, column 1 of the product has a plus sign where it must be minus.
+
+## Open points from the writers
+
+- The sample matrix B on pages 36 to 37 has the entry 2 + i although the note limits entries to real values.
+- Exercise 3.1 Q6(ii) has two solutions; both are given.
+- Miscellaneous Q10: options (A) and (C) are also literally true for a square zero matrix; the key (B) is the intended one.
