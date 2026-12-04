@@ -344,7 +344,7 @@ def q(*, qid, kind, question, steps, answer, level, page=None, assign=None, hint
 
 
 def module(*, mid, title, short, sections, pages, summary, objectives, success, minutes, recall,
-           progression, misconceptions, topics, questions, exit_reveals=(), revision=False):
+           progression, misconceptions, topics, questions, exit_reveals=(), revision=False, diagram_decisions=None):
     """recall: [(question, answer, source: "previous module" | an earlier chapter or class), ...] 2 to 4
     progression: {stage: (what happens, which video/tool/practice delivers it)} for all of STAGES
     misconceptions: ids from CHAPTER["misconceptions"] addressed here
@@ -366,13 +366,14 @@ def module(*, mid, title, short, sections, pages, summary, objectives, success, 
                 objectives=list(objectives), success=list(success), minutes=minutes,
                 recall=[list(r) for r in recall], progression=dict(progression),
                 misconceptions=list(misconceptions), topics=list(topics), questions=list(questions),
-                exit_reveals=[list(e) for e in exit_reveals], revision=revision)
+                exit_reveals=[list(e) for e in exit_reveals], revision=revision,
+                diagram_decisions=dict(diagram_decisions or {}))
 
 
 def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, name, textbook_url,
             book_pages, big_idea, why_it_matters, leads_to, inventory, deleted, prerequisites,
             misconceptions, spaced_review, summary_sheet, concept_map, unsure,
-            book_errata=()):
+            book_errata=(), tool_rule="framework"):
     """inventory: {"sections": [(no, title, page)], "definitions": [..], "theorems": [..], "proofs": [..],
                    "other": [..], "examples": <count>, "exercises": {"4.1": 14, "misc": 14}}
     deleted: [(topic not covered, note)]
@@ -384,15 +385,17 @@ def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, nam
     unsure: [items the author is unsure of]
     book_errata: [(page, what the book prints, what is correct)]
     """
+    if tool_rule not in ("framework", "per_module", "two_per_module"):
+        raise ValueError("chapter: tool_rule is 'two_per_module' (master prompt v3), 'per_module' or 'framework'")
     _need("chapter", chapter_id=chapter_id, chapter_master_id=chapter_master_id,
           subject_ref_id=subject_ref_id, grade=grade, number=number, name=name,
-          textbook_url=textbook_url, book_pages=book_pages, big_idea=big_idea,
+          book_pages=book_pages, big_idea=big_idea,
           why_it_matters=why_it_matters, leads_to=leads_to, inventory=inventory,
           prerequisites=prerequisites, misconceptions=misconceptions,
           spaced_review=spaced_review, summary_sheet=summary_sheet, concept_map=concept_map)
     if len(misconceptions) < 5:
         raise ValueError("chapter: at least 5 misconceptions")
-    return dict(chapter_id=chapter_id, chapter_master_id=chapter_master_id,
+    return dict(tool_rule=tool_rule, chapter_id=chapter_id, chapter_master_id=chapter_master_id,
                 subject_ref_id=subject_ref_id, grade=grade, number=number, name=name,
                 textbook_url=textbook_url, book_pages=book_pages, big_idea=big_idea,
                 why_it_matters=why_it_matters, leads_to=leads_to, inventory=dict(inventory),

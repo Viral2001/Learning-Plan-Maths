@@ -84,7 +84,7 @@ def load(folder, only=None):
     # content/media_mN.py adds the media of module mN (concept images and videos, question videos, diagrams)
     for f, mod in zip(files, modules):
         overlay = os.path.join(content, "media_%s" % f)
-        mod["diagram_decisions"] = {}
+        mod.setdefault("diagram_decisions", {})
         if os.path.exists(overlay):
             apply_overlay(mod, load_py(overlay, "media_%s" % f[:-3]).MEDIA)
     apply_tools(ch, modules, folder, strict=not only)
@@ -135,7 +135,7 @@ def apply_overlay(mod, media):
                 x["video"], hits = new, hits + 1
         if hits != 1:
             raise SystemExit("%s media: replace_videos %s matched %d videos" % (mod["mid"], vid, hits))
-    mod["diagram_decisions"] = media.get("diagrams", {})
+    mod["diagram_decisions"] = dict(mod.get("diagram_decisions") or {}, **media.get("diagrams", {}))
 
 
 def apply_tools(ch, modules, folder, strict=True):
@@ -162,13 +162,13 @@ def apply_tools(ch, modules, folder, strict=True):
 
 
 # ---------------------------------------------------------------------------- text helpers
-_MATRIX_RE = re.compile(r"\\begin\{(bmatrix|vmatrix|pmatrix|matrix)\}(.*?)\\end\{\1\}", re.S)
+_MATRIX_RE = re.compile(r"\\begin\{(bmatrix|vmatrix|pmatrix|matrix|cases|aligned)\}(.*?)\\end\{\1\}", re.S)
 
 
 def _flat_matrix(m):
     rows = [r.strip() for r in re.split(r"\\\\(?:\[[^\]]*\])?", m.group(2)) if r.strip()]
-    body = "; ".join(", ".join(c.strip() for c in r.split("&")) for r in rows)
-    return ("|%s|" if m.group(1) == "vmatrix" else "[%s]") % body
+    body = "; ".join(", ".join(c.strip().rstrip(",") for c in r.split("&") if c.strip()) for r in rows)
+    return {"vmatrix": "|%s|", "cases": "{%s}", "aligned": "%s"}.get(m.group(1), "[%s]") % body
 
 
 _PLAIN_WORDS = {"ne": "\u2260", "neq": "\u2260", "le": "\u2264", "leq": "\u2264", "ge": "\u2265", "geq": "\u2265",
@@ -966,13 +966,30 @@ def tool_problems(ch, modules, partial):
              if c["tool"] and "class_subject" in c["tool"]]
     if partial:
         return problems
-    if not 1 <= len(tools) <= 5:
+    per_module = ch.get("tool_rule") == "per_module"      # master prompt v2: 1 to 2 per module, only where it earns it
+    two = ch.get("tool_rule") == "two_per_module"         # master prompt v3 (3 December 2026): see two_per_module_problems
+    if two:
+        problems += two_per_module_problems(ch, modules, tools)
+    elif per_module:
+        if not tools:
+            problems.append("tools: the chapter has no tool")
+        for m in modules:
+            n = sum(1 for e in m["topics"] for c in e.get("concepts") or [] if c["tool"])
+            if n > 2:
+                problems.append("tools: module %s has %d tools, the master prompt allows at most 2" % (m["mid"], n))
+        names = [t["name"].lower() for t in tools]
+        if len(set(names)) != len(names):
+            problems.append("tools: two tools share a name")
+    elif not 1 <= len(tools) <= 5:
         problems.append("tools: %d tools in the chapter, the framework allows 1 to 5" % len(tools))
     want = ["M%s-CH%02d-T%02d" % (ch["grade"], ch["number"], i) for i in range(1, len(tools) + 1)]
-    if [t["tid"] for t in tools] != want:
+    if two:   # ids already published are kept, so new tools take the next numbers wherever they sit
+        if sorted(t["tid"] for t in tools) != want:
+            problems.append("tools: ids must be %s, each once, got %s" % (want, sorted(t["tid"] for t in tools)))
+    elif [t["tid"] for t in tools] != want:
         problems.append("tools: ids must run %s in order of appearance, got %s" % (want, [t["tid"] for t in tools]))
     cats = [t["category"] for t in tools]
-    if len(set(cats)) != len(cats):
+    if not per_module and not two and len(set(cats)) != len(cats):
         problems.append("tools: two tools share a category (%s); the framework wants distinct categories in a chapter" % cats)
     for t in tools:
         if t["class_subject"] != "Class %s Mathematics" % ch["grade"]:
@@ -986,9 +1003,49 @@ def tool_problems(ch, modules, partial):
         if len(r) != 6:
             problems.append("tools: a triage row needs 6 columns, got %d: %r" % (len(r), r[0] if r else r))
     yes = " ".join(r[4] for r in triage if len(r) == 6)
-    for i, t in enumerate(tools, 1):
-        if "Tool %d" % i not in yes:
+    for t in tools:
+        i = int(t["tid"].rsplit("T", 1)[1])
+        if not re.search(r"Tool %d(?!\d)" % i, yes):
             problems.append("%s: no triage row says 'Yes (Tool %d)'" % (t["tid"], i))
+    return problems
+
+
+FEEDBACK_EVENTS = (("parameter change", r"parameter|change"), ("correct move", r"(?<!in)correct"),
+                   ("incorrect move", r"incorrect"), ("invalid build", r"invalid"),
+                   ("relationship reached", r"relationship"), ("pattern discovered", r"pattern"),
+                   ("stuck", r"stuck"), ("challenge completed", r"complet"))
+
+
+def two_per_module_problems(ch, modules, tools):
+    """Section 5 of the master prompt v3: two tools in every teaching module, none in revision, distinct
+    categories within a module, none more than three times in the chapter, and every feedback event written."""
+    problems = []
+    for m in modules:
+        here = [c["tool"] for e in m["topics"] for c in e.get("concepts") or [] if c["tool"]]
+        want = 0 if m.get("revision") else 2
+        if len(here) != want:
+            problems.append("tools: module %s has %d tools, the master prompt wants %d" % (m["mid"], len(here), want))
+        if len(here) == 2 and here[0].get("category") == here[1].get("category"):
+            problems.append("tools: the two tools of module %s share a category" % m["mid"])
+    cats = [t["category"] for t in tools]
+    for cat in sorted(set(cats)):
+        if cats.count(cat) > 3:
+            problems.append("tools: category %r is used %d times, at most 3 in a chapter" % (cat, cats.count(cat)))
+    names = [t["name"].lower() for t in tools]
+    if len(set(names)) != len(names):
+        problems.append("tools: two tools share a name")
+    for t in tools:
+        events = " | ".join(e for e, _ in t["feedback"]).lower()
+        for label, pattern in FEEDBACK_EVENTS:
+            if not re.search(pattern, events):
+                problems.append("%s: feedback has no '%s' event" % (t["tid"], label))
+        done = t["completion"].lower()
+        for word in ("takeaway", "sandbox", "next practice"):
+            if word not in done:
+                problems.append("%s: completion state does not mention '%s'" % (t["tid"], word))
+        for obj in t["objects"]:
+            if "slider" in (obj[0] + " " + obj[1]).lower() and not re.search(r"typ|numeric|box|tap to edit|click", obj[2].lower()):
+                problems.append("%s: slider %r has no typed value entry" % (t["tid"], obj[0]))
     return problems
 
 
@@ -1185,7 +1242,24 @@ def design_document(ch, modules, builder, verify_count, verify_items, warnings):
     if ch.get("tool_triage"):
         fw = [t for t in builder.tool_summary.values() if t["kind"] == "framework"]
         early = [(k, t) for k, t in builder.tool_summary.items() if t["kind"] == "earlier"]
-        out += ["### Tool allocation (concept-to-tool triage)", "",
+        if ch.get("tool_rule") == "two_per_module":
+            out += ["### Tool allocation (concept-to-tool triage)", "",
+                    "Tool count follows the master prompt (Section 5): two tools in every teaching module and none in the "
+                    "revision module. Every section was triaged against the three gates of the Interactive Math Tool Design "
+                    "Framework, and each tool is described with its 21-field template. Result: %d tools."
+                    % len(builder.tool_summary), "",
+                    table(["Concept", "Difficulty", "Student need", "Interaction and tool category", "Separate tool?", "Reason"],
+                          ch["tool_triage"]), ""]
+        elif ch.get("tool_rule") == "per_module":
+            out += ["### Tool allocation (concept-to-tool triage)", "",
+                    "Tool count follows the master prompt (Section 5): usually 1 to 2 tools per module, only where the student's "
+                    "own action shows something a video or a static figure cannot. Every concept was triaged; each tool is "
+                    "described with the 21-field template of the Interactive Math Tool Design Framework. Result: %d tools."
+                    % len(builder.tool_summary), "",
+                    table(["Concept", "Difficulty", "Student need", "Interaction and tool category", "Separate tool?", "Reason"],
+                          ch["tool_triage"]), ""]
+        else:
+            out += ["### Tool allocation (concept-to-tool triage)", "",
                 "The Interactive Math Tool Design Framework sends every concept through three gates (conceptual necessity, "
                 "action necessity, architectural efficiency); definitions, notation and routine procedures go to videos, worked "
                 "examples and practice. The framework's own result for this chapter is %d tools, listed in the table below as "
