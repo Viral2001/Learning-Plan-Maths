@@ -27,7 +27,8 @@ chapter 6 -> 147.
    answer card per question), in textbook order.
 3. **Every teaching card gets one concept image and one video.** The closing chapter-summary card gets an
    image only.
-4. **Every textbook question gets a solution video** and a recorded diagram decision.
+4. **No video on any textbook question or its solution** (owner, 7 December 2026). Every textbook question still
+   gets a recorded diagram decision.
 5. English. Videos, images, diagrams and tools are **specifications only**; nothing is rendered.
 6. Teach only what is in these pages (rationalised or deleted content is not taught; list it).
 7. Tools: **two in every teaching module, none in revision** (master prompt Section 5, 3 December 2026), each
@@ -115,7 +116,7 @@ never shows its answer; never put the answer in the prompt itself.
   number); `i_` imaginary unit; `diff`, `integrate`, `limit`, `solve`, trig and `log` (natural) come from
   sympy; `M` = Matrix, `R` = Rational, `eq(left, right)`. Every computational item needs one; for a proof check
   an instance.
-* **Every** question gets `video=video(...)`.
+* Questions get **no** video: never pass `video=` to `q(...)`.
 * Every question gets a row in `module(diagram_decisions={qid: (question side, solution side, "REASON: why")})`
   with `required` / `optional` / `none`, following `docs/karan-MD/diagram_identification_prompt (1).md`
   sections 3 to 5, and the matching `q_diagram=` / `s_diagram=` `diagram(...)` when not `none`. A question that
@@ -124,13 +125,8 @@ never shows its answer; never put the answer in the prompt itself.
 
 ### Videos (13 fields; `video(...)`)
 
-* Ids `C<ch>-V<module><nn>`: card videos nn 01 to 49, question videos 51 to 99.
+* Videos belong to teaching cards only. Ids `C<ch>-V<module><nn>`, nn 01 to 49.
 * Card videos 2 to 5 minutes, one idea, only that card's content; never re-teach another card or video.
-* Question videos 2 to 4 minutes, category "Solved examples and problem-solving methods",
-  `examples=["Example 3"]` / `["Exercise 5.2 Q4"]` / `["Miscellaneous Exercise Q3"]`. **Open by posing the
-  question and pausing so the student tries it.** Solve exactly the written solution, with the full data on the
-  board. **Never say or show a result before the pause that asks for it; the final answer comes after the last
-  pause.** The pause asks for something not yet on screen.
 * Scenes with timestamps from 0:00 to the stated length (said, shown; tablet-ink board, no paragraphs on
   screen); at least one pause, about one every 2 to 3 minutes, with time, prompt, expected answer.
 * 2 or 3 auto-gradable post-video questions: new small variations, solved correctly, **not answered inside the

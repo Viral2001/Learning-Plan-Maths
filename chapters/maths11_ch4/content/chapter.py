@@ -3,6 +3,7 @@
 from dsl import chapter
 
 CHAPTER = chapter(
+    question_videos=True,   # solution videos on textbook questions (owner's rule of 7 December 2026)
     chapter_id="cbse_eng_maths11_ch4",
     chapter_master_id=1441,
     subject_ref_id=183,

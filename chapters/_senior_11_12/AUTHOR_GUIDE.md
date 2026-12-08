@@ -1,5 +1,9 @@
 # Authoring guide: Class 11 and 12 learning plans
 
+> **7 December 2026, supersedes anything below about solution videos:** textbook questions and their solutions carry
+> **no video** (`question_videos=False`, the default). Videos belong to teaching cards only. Plans built before this
+> that still carry solution videos set `question_videos=True` in `chapter.py` (only Class 11 Chapter 4).
+
 You write Python content files. A shared builder turns them into the upload JSON and the design
 document. Read these first, in this order:
 

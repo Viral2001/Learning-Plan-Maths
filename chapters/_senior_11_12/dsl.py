@@ -305,10 +305,10 @@ def q(*, qid, kind, question, steps, answer, level, page=None, assign=None, hint
     steps: [one working step per entry]; answer: the final result
     level: "easy" | "medium" | "hard"
     page: printed book page (book questions only)
-    assign: "a" solved in a video, "b" guided with hints, "c" independent (exercise and misc only)
+    assign: "a" fully worked solution, "b" guided with hints, "c" independent (exercise and misc only)
     hints: [2 to 4 hints] required for assign "b"
     errors: [(common wrong response, feedback)] required for assign "b"
-    video: a video(...) required for assign "a"
+    video: leave out. Questions carry no solution video unless chapter(question_videos=True)
     verify: [python/sympy boolean expressions that prove the answer, see AUTHOR_GUIDE.md]
     marking: [(what earns the mark, marks)] required for kind "test"
     competency: True for case-based, source-based and applied items
@@ -325,8 +325,6 @@ def q(*, qid, kind, question, steps, answer, level, page=None, assign=None, hint
             raise ValueError("question %s: assign must be a, b or c" % qid)
     elif assign is not None:
         raise ValueError("question %s: only exercise and misc questions are assigned a/b/c" % qid)
-    if assign == "a" and not video:
-        raise ValueError("question %s: assign a needs a video" % qid)
     if assign == "b" and (len(hints) < 2 or not errors):
         raise ValueError("question %s: assign b needs 2+ hints and common errors" % qid)
     if kind == "test" and not marking:
@@ -373,7 +371,7 @@ def module(*, mid, title, short, sections, pages, summary, objectives, success, 
 def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, name, textbook_url,
             book_pages, big_idea, why_it_matters, leads_to, inventory, deleted, prerequisites,
             misconceptions, spaced_review, summary_sheet, concept_map, unsure,
-            book_errata=(), tool_rule="framework"):
+            book_errata=(), tool_rule="framework", question_videos=False):
     """inventory: {"sections": [(no, title, page)], "definitions": [..], "theorems": [..], "proofs": [..],
                    "other": [..], "examples": <count>, "exercises": {"4.1": 14, "misc": 14}}
     deleted: [(topic not covered, note)]
@@ -395,7 +393,7 @@ def chapter(*, chapter_id, chapter_master_id, subject_ref_id, grade, number, nam
           spaced_review=spaced_review, summary_sheet=summary_sheet, concept_map=concept_map)
     if len(misconceptions) < 5:
         raise ValueError("chapter: at least 5 misconceptions")
-    return dict(tool_rule=tool_rule, chapter_id=chapter_id, chapter_master_id=chapter_master_id,
+    return dict(question_videos=bool(question_videos), tool_rule=tool_rule, chapter_id=chapter_id, chapter_master_id=chapter_master_id,
                 subject_ref_id=subject_ref_id, grade=grade, number=number, name=name,
                 textbook_url=textbook_url, book_pages=book_pages, big_idea=big_idea,
                 why_it_matters=why_it_matters, leads_to=leads_to, inventory=dict(inventory),

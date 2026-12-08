@@ -828,411 +828,6 @@ Concept image slot: *From ordered pairs to equivalence relations*. A concept map
 2. Which pair is missing for $\{(4, 4), (8, 8), (4, 8)\}$ to be reflexive in $\{4, 8, 12\}$? Answer: $(12, 12)$
 3. Is $\{(10, 4), (10, 6)\}$ transitive in $\{4, 6, 10\}$? Answer: Yes, no pair starts at $4$ or at $6$.
 
-#### Video C1-V151: Solved: An Empty and a Universal Relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V151 (slot M1.S5.T5.C7.VID1) |
-| 2. Title | Solved: An Empty and a Universal Relation |
-| 3. Covered concept | Showing that one relation is empty and another is universal |
-| 4. Book pages | 2 |
-| 5. Learning objective | Show that a relation described in words is empty or universal. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 1 |
-| 11. Key takeaway | Empty means no pair can pass; universal means every pair must pass. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A is the set of all students of a boys school. R relates a to b when a is sister of b. R dash relates them when their heights differ by less than three meters. Show that R is empty and R dash is universal. Pause and try. | $R = \{(a, b) : a \text{ is sister of } b\}$ and $R' = \{(a, b) : \text{the difference between heights of } a \text{ and } b \text{ is less than } 3 \text{ meters}\}$. |
-| 0:35-1:25 | Start from what we know about the set. Every student in it is a boy. A boy cannot be anyone's sister. So not a single pair passes. | Every $a \in A$ is a boy, so no $(a, b)$ satisfies the condition: $R = \phi$. |
-| 1:25-1:55 | For the second relation, take any two students of this school. Pause and decide whether their heights can differ by three meters or more. | Two arbitrary members $a, b \in A$. |
-| 1:55-2:30 | They cannot. So every pair satisfies the condition, including a student paired with himself. R dash is the whole of A cross A. | $R' = A \times A$. $R$: empty relation. $R'$: universal relation. |
-
-**8. Equations and diagrams**
-
-- $R = \phi$
-- $R' = A \times A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which fact about every member of the set will you use for the first relation? | Every student of the school is a boy. |
-| 1:40 | Take any two students of the school. Can their heights differ by $3$ meters or more? | No. |
-
-**13. Post-video check**
-
-1. In a school with only girls, is $\{(a, b) : a \text{ is brother of } b\}$ empty or universal? Answer: Empty.
-2. In a class of students, is $\{(a, b) : \text{the ages of } a \text{ and } b \text{ differ by less than } 100 \text{ years}\}$ empty or universal? Answer: Universal.
-
-#### Video C1-V152: Solved: Congruence of Triangles
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V152 (slot M1.S7.T7.C13.VID1) |
-| 2. Title | Solved: Congruence of Triangles |
-| 3. Covered concept | Proving that congruence is an equivalence relation |
-| 4. Book pages | 3 |
-| 5. Learning objective | Prove that congruence of triangles is reflexive, symmetric and transitive. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 2 |
-| 11. Key takeaway | Each property of the relation is a familiar fact about congruence, argued for arbitrary triangles. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | T is the set of all triangles in a plane, and R relates T one to T two when T one is congruent to T two. Show that R is an equivalence relation. Pause and plan your proof. | $R = \{(T_1, T_2) : T_1 \text{ is congruent to } T_2\}$ |
-| 0:40-1:20 | Reflexive first. Any triangle can be placed exactly on itself, so every triangle is congruent to itself. | $(T_1, T_1) \in R$ for every $T_1 \in T$. |
-| 1:20-2:00 | Symmetric: suppose T one is congruent to T two. Then the same matching, read backwards, shows T two is congruent to T one. | $(T_1, T_2) \in R \Rightarrow T_2 \cong T_1 \Rightarrow (T_2, T_1) \in R$ |
-| 2:00-2:30 | Transitive: now T one is congruent to T two, and T two is congruent to T three. Pause and finish the chain. | $T_1 \cong T_2$ and $T_2 \cong T_3$. |
-| 2:30-3:00 | T one is congruent to T three, so the shortcut pair is in R. All three properties hold, so R is an equivalence relation. | $(T_1, T_3) \in R$; $R$ is an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- $T_1 \cong T_2$, $T_2 \cong T_3 \Rightarrow T_1 \cong T_3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which three statements about congruence will your proof need? | Every triangle is congruent to itself; congruence can be reversed; two triangles congruent to a common one in a chain are congruent. |
-| 2:15 | If $T_1 \cong T_2$ and $T_2 \cong T_3$, which pair must now be shown to lie in $R$? | $(T_1, T_3)$ |
-
-**13. Post-video check**
-
-1. In the set of all circles in a plane, is the relation 'has the same radius as' symmetric? Answer: Yes.
-2. In the set of all squares, is the relation 'has the same area as' an equivalence relation? Answer: Yes.
-
-#### Video C1-V153: Solved: Perpendicular Lines
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V153 (slot M1.S7.T7.C15.VID1) |
-| 2. Title | Solved: Perpendicular Lines |
-| 3. Covered concept | A relation that is symmetric but neither reflexive nor transitive |
-| 4. Book pages | 3 |
-| 5. Learning objective | Show that perpendicularity of lines is symmetric but neither reflexive nor transitive. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 3 |
-| 11. Key takeaway | Perpendicularity turns around, but a line is never perpendicular to itself and two steps lead to a parallel line. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | L is the set of all lines in a plane, and R relates L one to L two when L one is perpendicular to L two. Show that R is symmetric but neither reflexive nor transitive. Pause and try. | $R = \{(L_1, L_2) : L_1 \text{ is perpendicular to } L_2\}$ |
-| 0:35-1:05 | Reflexive asks whether a line is perpendicular to itself. It makes a zero angle with itself, never a right angle. | $(L_1, L_1) \notin R$ |
-| 1:05-1:35 | Symmetry needs a general argument. If L one meets L two at a right angle, then L two meets L one at that same right angle. | $(L_1, L_2) \in R \Rightarrow L_2 \perp L_1 \Rightarrow (L_2, L_1) \in R$ |
-| 1:35-2:05 | For transitivity, draw L one, then L two perpendicular to it, then L three perpendicular to L two. Pause: how do L one and L three lie? | A horizontal line $L_1$ and a segment $L_2$ rising from it at a right angle; $L_3$ still to be drawn. |
-| 2:05-3:00 | L three is parallel to L one, so it is certainly not perpendicular to it. The two linked pairs are in R and the shortcut is not. So R is symmetric, but neither reflexive nor transitive. | $L_3 \parallel L_1$; $(L_1, L_2), (L_2, L_3) \in R$ but $(L_1, L_3) \notin R$. |
-
-**8. Equations and diagrams**
-
-- $L_1 \perp L_2$, $L_2 \perp L_3 \Rightarrow L_1 \parallel L_3$ for distinct $L_1$ and $L_3$
-- Two parallel lines joined by a perpendicular segment
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which of the three properties needs a general argument, and which two need only a counter-example? | Symmetry needs a general argument; the failures of reflexivity and transitivity need counter-examples. |
-| 1:55 | $L_2$ is perpendicular to $L_1$ and $L_3$ is a different line from $L_1$ perpendicular to $L_2$. How do $L_1$ and $L_3$ lie in the plane? | They are parallel. |
-
-**13. Post-video check**
-
-1. Both lines $x = 1$ and $x = 4$ are perpendicular to $y = 0$. Is $x = 1$ perpendicular to $x = 4$? Answer: No, they are parallel.
-2. The pair (line $y = 2$, line $x = -3$) lies in the perpendicularity relation. Which other pair must lie in it? Answer: (line $x = -3$, line $y = 2$)
-
-#### Video C1-V154: Solved: Reflexive Only on Three Elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V154 (slot M1.S7.T7.C17.VID1) |
-| 2. Title | Solved: Reflexive Only on Three Elements |
-| 3. Covered concept | A listed relation that is reflexive but neither symmetric nor transitive |
-| 4. Book pages | 3 |
-| 5. Learning objective | Test a relation given as a list of pairs for all three properties. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 4 |
-| 11. Key takeaway | For a listed relation, check self pairs, then reverses, then chains. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the set one, two, three we have five pairs. Show that this relation is reflexive but neither symmetric nor transitive. Pause and try. | $R = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)\}$ on $\{1, 2, 3\}$. |
-| 0:35-1:15 | Reflexive needs the three self pairs. All of them are in the list. | $(1, 1), (2, 2), (3, 3) \in R$ |
-| 1:15-1:55 | For symmetry, turn each remaining pair around. One, two is present. Is two, one? It is not, and that is enough. | $(1, 2) \in R$, $(2, 1) \notin R$ |
-| 1:55-2:20 | For transitivity look for two pairs that chain together. Pause and find the chain whose shortcut is missing. | The list of five pairs again. |
-| 2:20-3:00 | One, two followed by two, three asks for one, three. It is absent. So R is reflexive, but neither symmetric nor transitive. | $(1, 2), (2, 3) \in R$, $(1, 3) \notin R$ |
-
-**8. Equations and diagrams**
-
-- $R = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which pairs must you look for to decide whether $R$ is reflexive? | $(1, 1)$, $(2, 2)$ and $(3, 3)$ |
-| 2:10 | Find two pairs of $R$ that form a chain whose shortcut is missing. | $(1, 2)$ and $(2, 3)$; $(1, 3)$ is missing. |
-
-**13. Post-video check**
-
-1. Which single pair added to $\{(4, 4), (5, 5), (6, 6), (4, 5), (5, 6)\}$ makes it transitive in $\{4, 5, 6\}$? Answer: $(4, 6)$
-2. Is $\{(7, 7), (8, 8), (7, 8), (8, 7)\}$ symmetric in $\{7, 8\}$? Answer: Yes.
-
-#### Video C1-V155: Solved: Testing Nine Relations
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V155 (slot M1.S8.T8.C19.VID1) |
-| 2. Title | Solved: Testing Nine Relations |
-| 3. Covered concept | Deciding reflexivity, symmetry and transitivity of nine relations |
-| 4. Book pages | 5 |
-| 5. Learning objective | Decide the three properties for relations given by rules, lists or descriptions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q1 |
-| 11. Key takeaway | Write the pairs when you can, argue with arbitrary elements when you cannot, and watch for relations with no chain. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Nine relations, three questions each: reflexive, symmetric, transitive? Draw a table with three columns. Pause and start with part one. | (i) $\{(x, y) : 3x - y = 0\}$ in $\{1, 2, 3, \ldots, 13, 14\}$. (ii) $\{(x, y) : y = x + 5 \text{ and } x < 4\}$ in $\mathbb{N}$. (iii) $\{(x, y) : y \text{ is divisible by } x\}$ in $\{1, 2, 3, 4, 5, 6\}$. (iv) $\{(x, y) : x - y \text{ is an integer}\}$ in $\mathbb{Z}$. (v) Human beings in a town at a particular time: (a) work at the same place, (b) live in the same locality, (c) $x$ is exactly $7$ cm taller than $y$, (d) $x$ is wife of $y$, (e) $x$ is father of $y$. |
-| 0:35-1:30 | Part one is four pairs. No self pair, one three cannot be turned, and one three followed by three nine asks for one nine, which is missing. So it has none of the three. Part two is three pairs. It has no self pair and no reverse. Pause before judging chains. | (i) $\{(1, 3), (2, 6), (3, 9), (4, 12)\}$: no, no, no. (ii) $\{(1, 6), (2, 7), (3, 8)\}$: no, no, ? |
-| 1:30-2:30 | No second entry ever appears as a first entry, so there is no chain and the condition is never broken. Part three: every number divides itself, four is divisible by two but not the other way, and divisibility passes along a chain. Pause and think about part four. | (ii) transitive: yes. (iii) $x \mid x$; $(2, 4)$ in, $(4, 2)$ out; $y = mx$, $z = ny \Rightarrow z = (mn)x$: yes, no, yes. |
-| 2:30-3:20 | Every difference of integers is an integer, so part four is universal and has all three. In part five take everyday meanings: one place of work and one locality for each person. Then same place and same locality have all three. | (iv) yes, yes, yes. (v)(a) yes, yes, yes. (v)(b) yes, yes, yes. |
-| 3:20-4:00 | Seven centimetres taller has none: two steps give fourteen. Wife is only transitive, because no chain can occur. Father has none, since a father of a father is a grandfather. For height and father we suppose the town has such a chain. | (v)(c) no, no, no. (d) no, no, yes. (e) no, no, no. |
-
-**8. Equations and diagrams**
-
-- $x - z = (x - y) + (y - z)$
-- A verdict table with columns reflexive, symmetric, transitive
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Write the relation of part (i) as a list of pairs. | $\{(1, 3), (2, 6), (3, 9), (4, 12)\}$ |
-| 1:22 | Part (ii) is $\{(1, 6), (2, 7), (3, 8)\}$. Can you find two pairs that form a chain $(x, y)$, $(y, z)$? | No: $6$, $7$ and $8$ are never first entries. |
-| 2:22 | In part (iv), which pairs of integers fail the condition that $x - y$ is an integer? | None; every pair satisfies it. |
-
-**13. Post-video check**
-
-1. List $\{(x, y) : 4x - y = 0\}$ in the set $\{1, 2, 3, \ldots, 10\}$. Answer: $\{(1, 4), (2, 8)\}$
-2. Is $\{(x, y) : y = x + 7 \text{ and } x < 3\}$ transitive in $\mathbb{N}$? Answer: Yes, it has no chain.
-3. Is $\{(x, y) : x + y \text{ is an integer}\}$ in $\mathbb{Z}$ the universal relation? Answer: Yes.
-
-#### Video C1-V156: Solved: The Relation a at Most b Squared
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V156 (slot M1.S8.T8.C21.VID1) |
-| 2. Title | Solved: The Relation a at Most b Squared |
-| 3. Covered concept | Disproving all three properties with counter-examples |
-| 4. Book pages | 5 |
-| 5. Learning objective | Construct counter-examples to reflexivity, symmetry and transitivity for an inequality relation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q2 |
-| 11. Key takeaway | A single well chosen set of numbers disproves each property. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the real numbers, a is related to b when a is at most b squared. Show that this relation is neither reflexive nor symmetric nor transitive. Pause and hunt for counter-examples. | $R = \{(a, b) : a \le b^2\}$ in $\mathbb{R}$. |
-| 0:35-1:15 | Reflexive would need a to be at most a squared for every real a. Squaring makes a number between zero and one smaller. Take one half. | $\frac{1}{2} \le \frac{1}{4}$ is false, so $\left(\frac{1}{2}, \frac{1}{2}\right) \notin R$. |
-| 1:15-1:50 | For symmetry we want a pair that works one way only. Pause and choose one with a small first number and a large second number. | Wanted: $a \le b^2$ true, $b \le a^2$ false. |
-| 1:50-2:30 | One and four work: one is at most sixteen, but four is not at most one. For transitivity take three and two, then two and three halves. Pause and test the shortcut. | $1 \le 16$, $4 \le 1$ false; $3 \le 4$ and $2 \le \frac{9}{4}$. |
-| 2:30-3:00 | Three is not at most nine quarters. The shortcut fails. So the relation is neither reflexive, nor symmetric, nor transitive. | $3 \le \frac{9}{4}$ is false, so $\left(3, \frac{3}{2}\right) \notin R$. |
-
-**8. Equations and diagrams**
-
-- $a \le b^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which real numbers are larger than their own squares? | Those strictly between $0$ and $1$. |
-| 1:30 | Find $a$ and $b$ with $a \le b^2$ true and $b \le a^2$ false. | For example $a = 1$, $b = 4$. |
-| 2:15 | $(3, 2)$ and $\left(2, \frac{3}{2}\right)$ are in $R$. Is $\left(3, \frac{3}{2}\right)$ in $R$? | No, since $3 > \frac{9}{4}$. |
-
-**13. Post-video check**
-
-1. Does $(-3, -2)$ belong to $\{(a, b) : a \le b^2\}$? Answer: Yes, since $-3 \le 4$.
-2. Does $\left(\frac{1}{3}, \frac{1}{3}\right)$ belong to $\{(a, b) : a \le b^2\}$? Answer: No, since $\frac{1}{3} > \frac{1}{9}$.
-
-#### Video C1-V157: Solved: The Next Number Relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V157 (slot M1.S8.T8.C23.VID1) |
-| 2. Title | Solved: The Next Number Relation |
-| 3. Covered concept | Testing the relation b equals a plus one on six numbers |
-| 4. Book pages | 5 |
-| 5. Learning objective | Check the relation $b = a + 1$ on a finite set for all three properties. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q3 |
-| 11. Key takeaway | A step of exactly one cannot be repeated and still be a step of one. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the numbers one to six, a is related to b when b equals a plus one. Check whether it is reflexive, symmetric or transitive. Pause and try. | $R = \{(a, b) : b = a + 1\}$ in $\{1, 2, 3, 4, 5, 6\}$. |
-| 0:35-1:10 | List the pairs. Each number is joined to the next one, and six has no next number in the set. | $R = \{(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\}$ |
-| 1:10-1:45 | No number is one more than itself, so there is no self pair. And one, two is present while two, one is not. | $(1, 1) \notin R$; $(1, 2) \in R$, $(2, 1) \notin R$. |
-| 1:45-2:00 | Take the chain one, two and two, three. Pause and say which pair is demanded, and whether it is there. | $(1, 2), (2, 3) \in R$ |
-| 2:00-2:30 | It is one, three, and it is missing, since three is two more than one. So the relation has none of the three properties. | $(1, 3) \notin R$: not reflexive, not symmetric, not transitive. |
-
-**8. Equations and diagrams**
-
-- $R = \{(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Write $R$ as a list of ordered pairs. | $(1, 2)$, $(2, 3)$, $(3, 4)$, $(4, 5)$, $(5, 6)$ |
-| 1:55 | $(1, 2)$ and $(2, 3)$ are in $R$. Which pair does transitivity demand, and is it there? | $(1, 3)$; it is not. |
-
-**13. Post-video check**
-
-1. How many pairs does $\{(a, b) : b = a + 2\}$ have in $\{1, 2, 3, 4, 5, 6\}$? Answer: $4$
-2. In $\{(a, b) : b = a + 2\}$ the pairs $(1, 3)$ and $(3, 5)$ chain. Which pair is demanded and missing? Answer: $(1, 5)$
-
-#### Video C1-V158: Solved: The Relation Less Than or Equal
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V158 (slot M1.S8.T8.C25.VID1) |
-| 2. Title | Solved: The Relation Less Than or Equal |
-| 3. Covered concept | A relation that is reflexive and transitive but not symmetric |
-| 4. Book pages | 5 |
-| 5. Learning objective | Prove that $a \le b$ gives a reflexive and transitive relation that is not symmetric. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q4 |
-| 11. Key takeaway | General arguments prove the two properties; one pair disproves the third. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | On the real numbers relate a to b when a is less than or equal to b. Show that the relation is reflexive and transitive but not symmetric. Pause and try. | $R = \{(a, b) : a \le b\}$ in $\mathbb{R}$. |
-| 0:30-1:00 | Every real number is equal to itself, so a is less than or equal to a. That covers all a at once. | $a \le a$, so $(a, a) \in R$ for every $a \in \mathbb{R}$. |
-| 1:00-1:40 | Take arbitrary a, b, c with a at most b and b at most c. The order of real numbers carries through the chain. | $a \le b$ and $b \le c \Rightarrow a \le c$, so $(a, c) \in R$. |
-| 1:40-1:55 | Symmetry fails, and one pair shows it. Pause and name such a pair. | Wanted: a pair in $R$ whose reverse is not in $R$. |
-| 1:55-2:30 | One is at most two, but two is not at most one. So the relation is reflexive and transitive but not symmetric. | $(1, 2) \in R$, $(2, 1) \notin R$ |
-
-**8. Equations and diagrams**
-
-- $a \le b$, $b \le c \Rightarrow a \le c$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Why is $(a, a)$ in $R$ for every real number $a$? | Because $a \le a$ always holds. |
-| 1:50 | Name a pair in $R$ whose reverse is not in $R$. | For example $(1, 2)$. |
-
-**13. Post-video check**
-
-1. If $a \ge b$ and $b \ge c$ for real numbers, how are $a$ and $c$ related? Answer: $a \ge c$
-2. Is $(-4, -9)$ in $\{(a, b) : a \le b\}$? Answer: No, since $-4 > -9$.
-
-#### Video C1-V159: Solved: The Relation a at Most b Cubed
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V159 (slot M1.S8.T8.C27.VID1) |
-| 2. Title | Solved: The Relation a at Most b Cubed |
-| 3. Covered concept | Checking an inequality relation with a cube for all three properties |
-| 4. Book pages | 5 |
-| 5. Learning objective | Check the relation $a \le b^3$ on the real numbers for the three properties. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q5 |
-| 11. Key takeaway | Choose numbers where the power changes the size only gently, and the chain breaks. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the real numbers, a is related to b when a is at most b cubed. Check whether it is reflexive, symmetric or transitive. Pause and test some numbers. | $R = \{(a, b) : a \le b^3\}$ in $\mathbb{R}$. |
-| 0:35-1:10 | A number between zero and one is larger than its cube. One half is larger than one eighth, so one half is not related to itself. | $\left(\frac{1}{2}, \frac{1}{2}\right) \notin R$ |
-| 1:10-1:40 | One is at most eight, so one is related to two. Two is not at most one. So symmetry fails. | $(1, 2) \in R$, $(2, 1) \notin R$ |
-| 1:40-2:20 | For a chain, begin with three and three halves: three is at most twenty seven eighths. Pause and find a third number just small enough. | $3 \le \frac{27}{8}$, so $\left(3, \frac{3}{2}\right) \in R$. |
-| 2:20-3:00 | Take six fifths. Three halves is at most two hundred and sixteen over one hundred and twenty five, but three is not. So the relation is not reflexive, not symmetric and not transitive. | $\frac{3}{2} \le \frac{216}{125}$ and $3 > \frac{216}{125}$: $\left(3, \frac{6}{5}\right) \notin R$. |
-
-**8. Equations and diagrams**
-
-- $a \le b^3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Find a real number that is larger than its own cube. | For example $\frac{1}{2}$. |
-| 2:00 | $\left(3, \frac{3}{2}\right)$ is in $R$. Find $c$ with $\left(\frac{3}{2}, c\right)$ in $R$ but $(3, c)$ not in $R$. | For example $c = \frac{6}{5}$. |
-
-**13. Post-video check**
-
-1. Does $(-8, -2)$ belong to $\{(a, b) : a \le b^3\}$? Answer: Yes, since $-8 \le -8$.
-2. Does $(2, -2)$ belong to $\{(a, b) : a \le b^3\}$? Answer: No, since $2 > -8$.
-
-#### Video C1-V160: Solved: Symmetric and Nothing Else
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V160 (slot M1.S8.T8.C29.VID1) |
-| 2. Title | Solved: Symmetric and Nothing Else |
-| 3. Covered concept | A two pair relation that is symmetric only |
-| 4. Book pages | 6 |
-| 5. Learning objective | Show that a two pair relation is symmetric but neither reflexive nor transitive. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q6 |
-| 11. Key takeaway | A pair and its reverse form a chain that demands a self pair. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the set one, two, three take just two pairs, one two and two one. Show that the relation is symmetric but neither reflexive nor transitive. Pause and try. | $R = \{(1, 2), (2, 1)\}$ in $\{1, 2, 3\}$. |
-| 0:35-1:10 | Symmetry: turn each pair. Each one turns into the other, which is present. | $(1, 2) \leftarrow$ reverse $\rightarrow (2, 1)$ |
-| 1:10-1:35 | Reflexive needs one one, two two and three three. None is present. | $(1, 1) \notin R$ |
-| 1:35-1:50 | Now follow one two with two one. Pause: which pair does transitivity demand? | $(1, 2), (2, 1) \in R$ |
-| 1:50-2:30 | It is one one, with the same element at both ends. It is absent. So the relation is symmetric only. | $(1, 1) \notin R$: symmetric, not reflexive, not transitive. |
-
-**8. Equations and diagrams**
-
-- $R = \{(1, 2), (2, 1)\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which pairs would $R$ need in order to be reflexive in $\{1, 2, 3\}$? | $(1, 1)$, $(2, 2)$, $(3, 3)$ |
-| 1:45 | Follow $(1, 2)$ with $(2, 1)$. Which pair does transitivity demand? | $(1, 1)$ |
-
-**13. Post-video check**
-
-1. Is $\{(5, 8), (8, 5), (5, 5), (8, 8)\}$ transitive in $\{5, 8\}$? Answer: Yes.
-2. Is $\{(3, 4), (4, 3), (5, 5)\}$ symmetric in $\{3, 4, 5\}$? Answer: Yes.
-
 ### Tool specifications
 
 #### Tool M12-CH01-T01: Relation Property Test Bench
@@ -1476,8 +1071,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 Let $A$ be the set of all students of a boys school. Show that the relation $R$ in $A$ given by $R = \{(a, b) : a \text{ is sister of } b\}$ is the empty relation and $R' = \{(a, b) : \text{the difference between heights of } a \text{ and } b \text{ is less than } 3 \text{ meters}\}$ is the universal relation.
 
-Solution video: C1-V151 (specification under Video specifications).
-
 Solution:
 1. The school is a boys school, so every element of $A$ is a boy.
 2. No boy can be the sister of any student. So no pair $(a, b) \in A \times A$ satisfies the condition of $R$. Hence $R = \phi$, which shows that $R$ is the empty relation.
@@ -1489,8 +1082,6 @@ Answer: $R = \phi$, so $R$ is the empty relation; $R' = A \times A$, so $R'$ is 
 **Example 2** (easy, p3)
 
 Let $T$ be the set of all triangles in a plane with $R$ a relation in $T$ given by $R = \{(T_1, T_2) : T_1 \text{ is congruent to } T_2\}$. Show that $R$ is an equivalence relation.
-
-Solution video: C1-V152 (specification under Video specifications).
 
 Solution:
 1. Reflexive: every triangle is congruent to itself. So $(T_1, T_1) \in R$ for every $T_1 \in T$.
@@ -1506,8 +1097,6 @@ Let $L$ be the set of all lines in a plane and $R$ be the relation in $L$ define
 
 Diagram slot (solution side): *Two lines perpendicular to the same line*. Lines $L_1$ and $L_3$ are horizontal and parallel; the line $L_2$ between them is vertical and meets both at right angles. Drawing: White background. Draw a horizontal straight line near the bottom, in ink #2B2B2B, and label its right end 'L₁'. Draw a second horizontal line of the same length near the top and label its right end 'L₃'. Draw a vertical segment in blue #0072B2 joining the midpoints of the two lines, ending on them, labelled 'L₂' to its left halfway up. Mark a small square right angle in grey #6B7280 where the vertical segment meets the bottom line and another where it meets the top line.
 
-Solution video: C1-V153 (specification under Video specifications).
-
 Solution:
 1. Not reflexive: a line $L_1$ cannot be perpendicular to itself, that is, $(L_1, L_1) \notin R$.
 2. Symmetric: $(L_1, L_2) \in R \Rightarrow L_1$ is perpendicular to $L_2 \Rightarrow L_2$ is perpendicular to $L_1 \Rightarrow (L_2, L_1) \in R$.
@@ -1519,8 +1108,6 @@ Answer: $R$ is symmetric, but it is neither reflexive nor transitive.
 **Example 4** (easy, p3)
 
 Show that the relation $R$ in the set $\{1, 2, 3\}$ given by $R = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)\}$ is reflexive but neither symmetric nor transitive.
-
-Solution video: C1-V154 (specification under Video specifications).
 
 Solution:
 1. Reflexive: $(1, 1)$, $(2, 2)$ and $(3, 3)$ lie in $R$.
@@ -1534,8 +1121,6 @@ Answer: $R$ is reflexive, but neither symmetric nor transitive.
 **Exercise 1.1, Q2** (medium, p5, (b) guided practice with hints)
 
 Show that the relation $R$ in the set $\mathbb{R}$ of real numbers, defined as $R = \{(a, b) : a \le b^2\}$ is neither reflexive nor symmetric nor transitive.
-
-Solution video: C1-V156 (specification under Video specifications).
 
 Hints:
 1. To disprove a property, one counter-example is enough. The set is all of $\mathbb{R}$, so do not stop at integers.
@@ -1558,8 +1143,6 @@ Common wrong responses:
 
 Show that the relation $R$ in $\mathbb{R}$ defined as $R = \{(a, b) : a \le b\}$, is reflexive and transitive but not symmetric.
 
-Solution video: C1-V158 (specification under Video specifications).
-
 Hints:
 1. For the two properties to be proved, start with arbitrary real numbers, not particular ones.
 2. Which fact about the order of real numbers joins $a \le b$ and $b \le c$?
@@ -1579,8 +1162,6 @@ Common wrong responses:
 **Exercise 1.1, Q6** (easy, p6, (b) guided practice with hints)
 
 Show that the relation $R$ in the set $\{1, 2, 3\}$ given by $R = \{(1, 2), (2, 1)\}$ is symmetric but neither reflexive nor transitive.
-
-Solution video: C1-V160 (specification under Video specifications).
 
 Hints:
 1. Write the reverse of each pair beside it.
@@ -1604,8 +1185,6 @@ Common wrong responses:
 
 Check whether the relation $R$ defined in the set $\{1, 2, 3, 4, 5, 6\}$ as $R = \{(a, b) : b = a + 1\}$ is reflexive, symmetric or transitive.
 
-Solution video: C1-V157 (specification under Video specifications).
-
 Solution:
 1. In roster form, $R = \{(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\}$.
 2. Not reflexive: $(1, 1) \notin R$, because $1 \ne 1 + 1$.
@@ -1618,8 +1197,6 @@ Answer: $R$ is neither reflexive, nor symmetric, nor transitive.
 
 Check whether the relation $R$ in $\mathbb{R}$ defined by $R = \{(a, b) : a \le b^3\}$ is reflexive, symmetric or transitive.
 
-Solution video: C1-V159 (specification under Video specifications).
-
 Solution:
 1. Not reflexive: take $a = \frac{1}{2}$. Then $\frac{1}{2} \le \frac{1}{8}$ is false, so $\left(\frac{1}{2}, \frac{1}{2}\right) \notin R$.
 2. Not symmetric: $1 \le 2^3 = 8$, so $(1, 2) \in R$. But $2 \le 1^3 = 1$ is false, so $(2, 1) \notin R$.
@@ -1628,9 +1205,9 @@ Solution:
 
 Answer: $R$ is neither reflexive, nor symmetric, nor transitive.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 1.1, Q1** (medium, p5, (a) solved in a video)
+**Exercise 1.1, Q1** (medium, p5, (a) fully worked solution)
 
 Determine whether each of the following relations are reflexive, symmetric and transitive:  
 (i) Relation $R$ in the set $A = \{1, 2, 3, \ldots, 13, 14\}$ defined as $R = \{(x, y) : 3x - y = 0\}$  
@@ -1643,8 +1220,6 @@ Determine whether each of the following relations are reflexive, symmetric and t
 (c) $R = \{(x, y) : x \text{ is exactly } 7 \text{ cm taller than } y\}$  
 (d) $R = \{(x, y) : x \text{ is wife of } y\}$  
 (e) $R = \{(x, y) : x \text{ is father of } y\}$
-
-Solution video: C1-V155 (specification under Video specifications).
 
 Solution:
 1. (i) $y = 3x$ with $x, y \in A$ gives $R = \{(1, 3), (2, 6), (3, 9), (4, 12)\}$. Not reflexive, since $(1, 1) \notin R$. Not symmetric, since $(1, 3) \in R$ but $(3, 1) \notin R$. Not transitive, since $(1, 3), (3, 9) \in R$ but $(1, 9) \notin R$.
@@ -2198,487 +1773,6 @@ Concept image slot: *Equivalence relations and partitions are two views*. A two 
 2. For the relation $5$ divides $a - b$ in $\mathbb{Z}$, is $[11] = [1]$? Answer: Yes.
 3. How many different classes does the relation $5$ divides $a - b$ have in $\mathbb{Z}$? Answer: $5$
 
-#### Video C1-V251: Solved: Divisibility of the Difference by Two
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V251 (slot M2.S11.T11.C33.VID1) |
-| 2. Title | Solved: Divisibility of the Difference by Two |
-| 3. Covered concept | Proving that 2 divides a minus b is an equivalence relation |
-| 4. Book pages | 3 |
-| 5. Learning objective | Prove that the relation $2$ divides $a - b$ is an equivalence relation on the integers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 5 |
-| 11. Key takeaway | Zero is even, negatives of even numbers are even and sums of even numbers are even. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the integers, a is related to b when two divides a minus b. Show that this is an equivalence relation. Pause and write your three arguments. | $R = \{(a, b) : 2 \text{ divides } a - b\}$ in $\mathbb{Z}$. |
-| 0:35-1:10 | Reflexive: a minus a is zero, and two divides zero. This holds for every integer a. | $2$ divides $a - a = 0$, so $(a, a) \in R$. |
-| 1:10-1:35 | Symmetric: b minus a is the negative of a minus b, so two divides it too. | $2 \mid (a - b) \Rightarrow 2 \mid (b - a)$, so $(b, a) \in R$. |
-| 1:35-2:20 | Transitive: two divides a minus b and b minus c. Pause and express a minus c through these two. | $a - b = 2m$, $b - c = 2n$; $a - c = ?$ |
-| 2:20-3:00 | A minus c is their sum, which is two times m plus n, so it is even. A sum of two even integers is even. Hence R is an equivalence relation. | $a - c = (a - b) + (b - c) = 2(m + n)$, so $(a, c) \in R$. $R$ is an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- $a - c = (a - b) + (b - c)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. What does the condition say for the pair $(a, a)$? | $2$ divides $a - a = 0$. |
-| 2:00 | Write $a - c$ using $a - b$ and $b - c$. | $a - c = (a - b) + (b - c)$ |
-
-**13. Post-video check**
-
-1. Is $\{(a, b) : 10 \text{ divides } a - b\}$ symmetric in $\mathbb{Z}$? Answer: Yes.
-2. Is $(23, 3)$ in $\{(a, b) : 10 \text{ divides } a - b\}$? Answer: Yes, since $23 - 3 = 20$.
-
-#### Video C1-V252: Solved: Odd with Odd, Even with Even
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V252 (slot M2.S14.T14.C40.VID1) |
-| 2. Title | Solved: Odd with Odd, Even with Even |
-| 3. Covered concept | An equivalence relation on seven numbers and its two classes |
-| 4. Book pages | 4 to 5 |
-| 5. Learning objective | Prove that having the same parity is an equivalence relation and describe its two groups. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 6 |
-| 11. Key takeaway | Related means same parity, so the odd numbers and the even numbers form two separate groups. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | On the numbers one to seven, a is related to b when both are odd or both are even. Show it is an equivalence relation, that the odd ones are all related, the even ones are all related, and no odd one is related to an even one. Pause and try. | $A = \{1, 2, 3, 4, 5, 6, 7\}$, $R = \{(a, b) : \text{both } a \text{ and } b \text{ are either odd or even}\}$; subsets $\{1, 3, 5, 7\}$ and $\{2, 4, 6\}$. |
-| 0:40-1:30 | Reflexive: a and a have the same parity. Symmetric: if a and b are alike, so are b and a. Transitive: if a is like b and b is like c, all three share one parity, because b cannot be both odd and even. | $(a, a) \in R$; $(a, b) \in R \Rightarrow (b, a) \in R$; $(a, b), (b, c) \in R \Rightarrow (a, c) \in R$ |
-| 1:30-2:10 | So R is an equivalence relation. All of one, three, five, seven are odd, so any two are related. All of two, four, six are even, so the same holds. | Within $\{1, 3, 5, 7\}$ and within $\{2, 4, 6\}$: every pair is in $R$. |
-| 2:10-2:40 | Last, no odd one may be related to an even one. Take one number from each subset. Pause: why can this pair not be in R? | $a \in \{1, 3, 5, 7\}$, $b \in \{2, 4, 6\}$ |
-| 2:40-3:30 | One of them is odd and the other even, so they are not both odd or both even. No element of the first subset is related to any element of the second. | $(a, b) \notin R$ across the two subsets. |
-
-**8. Equations and diagrams**
-
-- $\{1, 3, 5, 7\}$ and $\{2, 4, 6\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Why is $(a, a)$ in $R$ for every $a \in A$? | The two entries are the same number, so both are odd or both are even. |
-| 2:25 | Why can an element of $\{1, 3, 5, 7\}$ never be related to an element of $\{2, 4, 6\}$? | One is odd and the other is even, so they are not both odd or both even. |
-
-**13. Post-video check**
-
-1. Under 'both odd or both even' on $\{1, 2, \ldots, 9\}$, how many elements are related to $4$? Answer: $4$
-2. Under 'both odd or both even' on $\{1, 2, \ldots, 9\}$, how many elements are related to $5$? Answer: $5$
-
-#### Video C1-V253: Solved: Books with Equal Page Counts
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V253 (slot M2.S15.T15.C42.VID1) |
-| 2. Title | Solved: Books with Equal Page Counts |
-| 3. Covered concept | An equivalence relation defined by equal numbers of pages |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove that having the same number of pages is an equivalence relation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q7 |
-| 11. Key takeaway | A relation defined by an equal measurement inherits the three properties of equality. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A is the set of all books in a college library, and two books are related when they have the same number of pages. Show that this is an equivalence relation. Pause and try. | $R = \{(x, y) : x \text{ and } y \text{ have same number of pages}\}$ |
-| 0:30-1:05 | Reflexive: a book has the same number of pages as itself. Symmetric: if x matches y, then y matches x. | $(x, x) \in R$; $(x, y) \in R \Rightarrow (y, x) \in R$ |
-| 1:05-1:50 | Transitive: suppose x and y have equally many pages, and so do y and z. Pause: what about x and z? | $(x, y), (y, z) \in R$ |
-| 1:50-2:30 | Both x and z have as many pages as y, so they have as many as each other. So R is an equivalence relation. | $(x, z) \in R$; $R$ is an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- Equality of the two page counts
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Which property of equality of numbers will you use for the third condition? | Two numbers equal to a third are equal to each other. |
-| 1:30 | $x$ and $y$ have equally many pages, and so do $y$ and $z$. What about $x$ and $z$? | They have equally many pages. |
-
-**13. Post-video check**
-
-1. In a set of boxes, is $\{(x, y) : x \text{ and } y \text{ hold the same number of balls}\}$ symmetric? Answer: Yes.
-2. In a set of books, is $\{(x, y) : x \text{ has more pages than } y\}$ reflexive? Answer: No.
-
-#### Video C1-V254: Solved: Even Differences on Five Numbers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V254 (slot M2.S15.T15.C44.VID1) |
-| 2. Title | Solved: Even Differences on Five Numbers |
-| 3. Covered concept | The relation that the modulus of a difference is even, and its two groups |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove that $\vert a - b\vert $ even is an equivalence relation on $\{1, 2, 3, 4, 5\}$ and find its two groups. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q8 |
-| 11. Key takeaway | Drop the modulus to add differences; parity then decides both the proof and the groups. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the numbers one to five, relate a to b when the modulus of a minus b is even. Show it is an equivalence relation, that one, three, five are related to each other, so are two and four, and nothing crosses over. Pause and try. | $A = \{1, 2, 3, 4, 5\}$, $R = \{(a, b) : \vert a - b\vert  \text{ is even}\}$; groups $\{1, 3, 5\}$ and $\{2, 4\}$. |
-| 0:35-1:20 | Reflexive: the modulus of a minus a is zero, which is even. Symmetric: swapping a and b does not change the modulus. | $\vert a - a\vert  = 0$; $\vert b - a\vert  = \vert a - b\vert $ |
-| 1:20-2:05 | Transitive: both moduli are even, so both differences themselves are even. Pause and write a minus c from them. | $a - b$ even and $b - c$ even; $a - c = ?$ |
-| 2:05-2:45 | A minus c is their sum, again even, so its modulus is even. R is an equivalence relation. | $a - c = (a - b) + (b - c)$ is even, so $(a, c) \in R$. |
-| 2:45-3:30 | Inside one, three, five the differences are two or four. Inside two, four the difference is two. Between an odd and an even number the difference is odd. So the groups are related inside and never across. | $\vert 1 - 3\vert  = 2$, $\vert 1 - 5\vert  = 4$, $\vert 3 - 5\vert  = 2$, $\vert 2 - 4\vert  = 2$; odd minus even is odd. |
-
-**8. Equations and diagrams**
-
-- $a - c = (a - b) + (b - c)$
-- $|b - a| = |a - b|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. If $\vert a - b\vert $ is even, what can you say about $a - b$? | $a - b$ is even. |
-| 1:45 | Write $a - c$ using $a - b$ and $b - c$. | $a - c = (a - b) + (b - c)$ |
-
-**13. Post-video check**
-
-1. In $\{6, 7, 8, 9\}$ with $|a - b|$ even, which elements are related to $7$? Answer: $7$ and $9$.
-2. Is $(10, 4)$ in $\{(a, b) : |a - b| \text{ is even}\}$? Answer: Yes, since $|10 - 4| = 6$.
-
-#### Video C1-V255: Solved: Multiples of Four and Equality
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V255 (slot M2.S15.T15.C46.VID1) |
-| 2. Title | Solved: Multiples of Four and Equality |
-| 3. Covered concept | Two equivalence relations on the integers from 0 to 12 and the elements related to 1 |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove two relations are equivalence relations and find the elements related to a given element. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q9 |
-| 11. Key takeaway | The set of elements related to a given one is its equivalence class, found inside the given set only. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | A is the set of integers from zero to twelve. Relation one: the modulus of a minus b is a multiple of four. Relation two: a equals b. Show each is an equivalence relation and find everything related to one. Pause and try. | $A = \{x \in \mathbb{Z} : 0 \le x \le 12\}$; (i) $\{(a, b) : \vert a - b\vert  \text{ is a multiple of } 4\}$; (ii) $\{(a, b) : a = b\}$. |
-| 0:40-1:40 | For the first, the modulus of a minus a is zero, a multiple of four, and swapping keeps the modulus. For a chain, a minus b is four m and b minus c is four n, so a minus c is four times m plus n. | $\vert a - a\vert  = 0 = 4 \cdot 0$; $\vert b - a\vert  = \vert a - b\vert $; $a - c = 4(m + n)$ |
-| 1:40-2:25 | Now who is related to one? Pause and search from zero to twelve. | $\{x \in A : \vert x - 1\vert  \text{ is a multiple of } 4\} = ?$ |
-| 2:25-3:10 | The modulus can be zero, four or eight, giving one, five and nine. The other two solutions, minus three and minus seven, lie outside the set. | $\vert x - 1\vert  \in \{0, 4, 8\} \Rightarrow \{1, 5, 9\}$ |
-| 3:10-4:00 | For equality: a equals a, a equals b gives b equals a, and two equalities in a chain give a equals c. Only one itself is related to one. | (ii) equivalence relation; elements related to $1$: $\{1\}$. |
-
-**8. Equations and diagrams**
-
-- $a - c = (a - b) + (b - c) = 4(m + n)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. For relation (i), why is $(a, a)$ in $R$? | $\vert a - a\vert  = 0$ is a multiple of $4$. |
-| 2:00 | Which integers from $0$ to $12$ differ from $1$ by a multiple of $4$? | $1$, $5$, $9$ |
-
-**13. Post-video check**
-
-1. In $\{0, 1, 2, \ldots, 12\}$ with $|a - b|$ a multiple of $4$, which elements are related to $2$? Answer: $2$, $6$, $10$
-2. In $\{0, 1, 2, \ldots, 12\}$ with $|a - b|$ a multiple of $6$, which elements are related to $0$? Answer: $0$, $6$, $12$
-
-#### Video C1-V256: Solved: Five Relations Built to Order
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V256 (slot M2.S15.T15.C48.VID1) |
-| 2. Title | Solved: Five Relations Built to Order |
-| 3. Covered concept | Constructing relations with chosen properties |
-| 4. Book pages | 6 |
-| 5. Learning objective | Construct examples of relations that have some of the three properties and lack others. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q10 |
-| 11. Key takeaway | Force the failure first, then add only the pairs that the wanted properties demand. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Give examples: symmetric only; transitive only; reflexive and symmetric, not transitive; reflexive and transitive, not symmetric; symmetric and transitive, not reflexive. Pause and try part one. Many answers are possible. | (i) to (v) listed with their wanted and unwanted properties. |
-| 0:40-1:35 | One answer for part one: integers with a negative product. The product does not care about order. No number times itself is negative. And one, minus one followed by minus one, two asks for one, two. For part two, strictly less than on the real numbers passes along a chain but never turns back. | (i) $\{(a, b) : ab < 0\}$ in $\mathbb{Z}$: $(1, -1), (-1, 2)$ in, $(1, 2)$ out. (ii) $\{(a, b) : a < b\}$ in $\mathbb{R}$. |
-| 1:35-2:20 | Part three: on one, two, three take all self pairs and join one with two and two with three, both ways. Pause: which pair must you leave out so that transitivity fails? | (iii) $\{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)\}$ |
-| 2:20-3:10 | Leave out one, three. Part four: all self pairs together with one, three only. Nothing new is demanded by a chain, and three, one is missing. Pause for part five: which element can be left unrelated? | $(1, 3)$ absent. (iv) $\{(1, 1), (2, 2), (3, 3), (1, 3)\}$. |
-| 3:10-4:00 | Take four, five, six. Tie four and five completely together and leave six alone. It is symmetric and transitive, but six, six is missing. | (v) $\{(4, 4), (5, 5), (4, 5), (5, 4)\}$ in $\{4, 5, 6\}$. |
-
-**8. Equations and diagrams**
-
-- Five relations written as rules or lists of pairs
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try part (i). Think of a condition that treats both numbers alike but fails when they are equal. | Sample answer: $ab < 0$. |
-| 1:55 | With all self pairs and $(1, 2), (2, 1), (2, 3), (3, 2)$ in $\{1, 2, 3\}$, which missing pair breaks transitivity? | $(1, 3)$, and also $(3, 1)$. |
-| 2:55 | For part (v) on $\{4, 5, 6\}$, how can one self pair be left out without breaking symmetry or transitivity? | Sample answer: relate one element to nothing at all. |
-
-**13. Post-video check**
-
-1. Is $\{(a, b) : a > b + 1\}$ transitive in $\mathbb{R}$? Answer: Yes: $a > b + 1 > c + 2 > c + 1$.
-2. Is $\{(p, p)\}$ reflexive in $\{p, q\}$? Answer: No, $(q, q)$ is missing.
-
-#### Video C1-V257: Solved: Points at Equal Distance from Origin
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V257 (slot M2.S15.T15.C50.VID1) |
-| 2. Title | Solved: Points at Equal Distance from Origin |
-| 3. Covered concept | An equivalence relation on points whose classes are circles |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove that equal distance from the origin is an equivalence relation and describe the set related to a point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q11 |
-| 11. Key takeaway | Each class of this relation is a circle about the origin. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | A is the set of points of a plane. P is related to Q when both are at the same distance from the origin. Show that this is an equivalence relation, and that the points related to a point P other than the origin form the circle through P centred at the origin. Pause and try. | $R = \{(P, Q) : \text{distance of } P \text{ from the origin equals that of } Q\}$ |
-| 0:40-1:35 | Write O for the origin. The condition is O P equals O Q. Equality gives all three properties: O P equals O P, it can be read backwards, and it passes along a chain. | $OP = OP$; $OP = OQ \Rightarrow OQ = OP$; $OP = OQ$, $OQ = OS \Rightarrow OP = OS$ |
-| 1:35-2:30 | Now fix P away from the origin and call its distance k, a positive number. A point Q is related to P exactly when O Q equals k. Pause: why do these points make up a circle, and why is P on it? | A point $P$ with segment $OP$ of length $k > 0$. |
-| 2:30-3:20 | They form the circle with centre O and radius k. Every related point is on that circle, and every point of the circle is related to P. | $\{Q \in A : OQ = OP\}$ drawn as a circle with a second point $Q$ and radius $OQ$. |
-| 3:20-4:00 | The circle passes through P itself, because O P is k. So the set of all points related to P is the circle through P with the origin as centre. | Circle through $P$, centre $O$, radius $OP$. |
-
-**8. Equations and diagrams**
-
-- $OP = OQ$
-- A circle with centre the origin passing through P
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Write the condition $(P, Q) \in R$ using the distances from the origin $O$. | $OP = OQ$ |
-| 2:10 | Why do the points $Q$ with $OQ = OP$ make up a circle, and why does $P$ lie on it? | A circle with centre $O$ is the set of points at one fixed distance from $O$; here the distance is $OP$, so $P$ is one of these points. |
-
-**13. Post-video check**
-
-1. Are the points $(5, 12)$ and $(-13, 0)$ related under 'same distance from the origin'? Answer: Yes, both distances are $13$.
-2. Write the equation of the set of points related to $(6, 8)$ under 'same distance from the origin'. Answer: $x^2 + y^2 = 100$
-
-#### Video C1-V258: Solved: Similar Triangles
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V258 (slot M2.S15.T15.C52.VID1) |
-| 2. Title | Solved: Similar Triangles |
-| 3. Covered concept | Similarity of triangles as an equivalence relation, tested on three right triangles |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove similarity is an equivalence relation and decide which of three right triangles are related. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q12 |
-| 11. Key takeaway | Similar triangles form one class; compare sides in order to see who belongs. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Triangles are related when they are similar. Show this is an equivalence relation. Then take right triangles with sides three, four, five; five, twelve, thirteen; and six, eight, ten. Which are related? Pause and try. | $R = \{(T_1, T_2) : T_1 \text{ is similar to } T_2\}$; $T_1$: $3, 4, 5$; $T_2$: $5, 12, 13$; $T_3$: $6, 8, 10$. |
-| 0:40-1:30 | Every triangle is similar to itself. Similarity can be read both ways. And triangles with equal angles to a common triangle have equal angles to each other, so similarity passes along a chain. | Reflexive, symmetric, transitive: equivalence relation. |
-| 1:30-2:15 | To compare two triangles, put the sides in increasing order and form the ratios of matching sides. | $T_1$: $3, 4, 5$ under $T_3$: $6, 8, 10$. |
-| 2:15-2:45 | Pause and compute the three ratios for T one and T three. | The matching sides of the two triangles joined in pairs, with three blank ratios. |
-| 2:45-3:30 | All are one half, so T one and T three are similar. Against T two the ratios three fifths, one third and five thirteenths disagree, and so do five sixths, three halves and thirteen tenths. Only T one and T three are related to each other. | $\frac{1}{2} = \frac{1}{2} = \frac{1}{2}$; $\frac{3}{5}, \frac{1}{3}, \frac{5}{13}$; $\frac{5}{6}, \frac{3}{2}, \frac{13}{10}$. $T_1$ and $T_3$ are related. |
-
-**8. Equations and diagrams**
-
-- $\frac{3}{6} = \frac{4}{8} = \frac{5}{10}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. For two triangles to be similar, what must be true of their corresponding sides? | They must be in one common ratio. |
-| 2:30 | What are the ratios of matching sides of $T_1$ and $T_3$? | All three are $\frac{1}{2}$. |
-
-**13. Post-video check**
-
-1. Are triangles with sides $8, 15, 17$ and $16, 30, 34$ similar? Answer: Yes, all ratios are $\frac{1}{2}$.
-2. Are triangles with sides $3, 4, 5$ and $7, 24, 25$ similar? Answer: No, the ratios of matching sides differ.
-
-#### Video C1-V259: Solved: Polygons with Equal Sides Count
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V259 (slot M2.S15.T15.C54.VID1) |
-| 2. Title | Solved: Polygons with Equal Sides Count |
-| 3. Covered concept | Polygons related by number of sides and the class of a triangle |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove the same number of sides relation is an equivalence relation and describe the class of a triangle. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q13 |
-| 11. Key takeaway | The class of one polygon holds all polygons with its number of sides, whatever their shape. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Two polygons are related when they have the same number of sides. Show this is an equivalence relation, and find everything related to the right triangle with sides three, four and five. Pause and try. | $R = \{(P_1, P_2) : P_1 \text{ and } P_2 \text{ have same number of sides}\}$; $T$: sides $3, 4, 5$. |
-| 0:30-1:20 | Equality of the side counts gives everything. A polygon has as many sides as itself, the statement reads both ways, and two polygons with as many sides as a third match each other. | Reflexive, symmetric, transitive: equivalence relation. |
-| 1:20-1:55 | Now the triangle T. Pause: which polygons are related to it? | $T$ drawn beside a square, a pentagon and a slim triangle. |
-| 1:55-2:30 | T has three sides, so exactly the polygons with three sides are related to it: all triangles, whatever their lengths or angles. | The class of T is the set of all triangles in A. |
-
-**8. Equations and diagrams**
-
-- Number of sides of T is 3
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. How many sides does $T$ have? | $3$ |
-| 1:35 | Which polygons have exactly as many sides as the triangle with sides 3, 4 and 5? | All triangles. |
-
-**13. Post-video check**
-
-1. Under 'same number of sides', which polygons are related to a square? Answer: All quadrilaterals.
-2. Under 'same number of sides', is a regular hexagon related to an irregular hexagon? Answer: Yes.
-
-#### Video C1-V260: Solved: Parallel Lines
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V260 (slot M2.S15.T15.C56.VID1) |
-| 2. Title | Solved: Parallel Lines |
-| 3. Covered concept | Parallelism as an equivalence relation and the class of one line |
-| 4. Book pages | 6 |
-| 5. Learning objective | Prove parallelism is an equivalence relation and find all lines related to a given line. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q14 |
-| 11. Key takeaway | A class of parallel lines is the family of all lines with one slope. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | L is the set of all lines in the X Y plane, and two lines are related when they are parallel. Show this is an equivalence relation, and find all lines related to y equals two x plus four. Pause and try. | $R = \{(L_1, L_2) : L_1 \text{ is parallel to } L_2\}$; the line $y = 2x + 4$. |
-| 0:35-1:25 | We agree that a line is parallel to itself. Parallelism reads both ways. And if L one is parallel to L two, and L two to L three, then L one is parallel to L three, even when L three is L one itself, thanks to our agreement. So R is an equivalence relation. | $L_1 \parallel L_1$; $L_1 \parallel L_2 \Rightarrow L_2 \parallel L_1$; $L_1 \parallel L_2$, $L_2 \parallel L_3 \Rightarrow L_1 \parallel L_3$ |
-| 1:25-2:15 | For the class of our line, ask what parallel lines share. Pause and read off the slope of y equals two x plus four. | $y = 2x + 4$ drawn on axes. |
-| 2:15-2:45 | Its slope is two. Pause and write the equation of every line parallel to it. | Slope $2$; $y = ?$ |
-| 2:45-3:30 | Every such line is y equals two x plus c, with c any real number, and c equal to four gives the line itself. | Lines related to $y = 2x + 4$: $y = 2x + c$, $c \in \mathbb{R}$, shown with $y = 2x$ and $y = 2x - 3$. |
-
-**8. Equations and diagrams**
-
-- $y = 2x + c$, $c \in \mathbb{R}$
-- A family of parallel lines of slope 2
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. To prove that this relation is reflexive, what must we agree about a single line? | That every line is parallel to itself. |
-| 1:45 | What is the slope of the line $y = 2x + 4$? | $2$ |
-| 2:30 | Write the equation of every line parallel to $y = 2x + 4$. | $y = 2x + c$, $c \in \mathbb{R}$ |
-
-**13. Post-video check**
-
-1. Which of $y = 2x - 9$ and $y = -2x + 4$ is related to $y = 2x + 4$ under parallelism? Answer: $y = 2x - 9$
-2. Describe all lines related to $y = -3x + 1$ under parallelism. Answer: $y = -3x + c$, $c \in \mathbb{R}$
-
-#### Video C1-V261: Solved: Choosing the Properties
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V261 (slot M2.S15.T15.C58.VID1) |
-| 2. Title | Solved: Choosing the Properties |
-| 3. Covered concept | Testing a seven pair relation on four numbers |
-| 4. Book pages | 7 |
-| 5. Learning objective | Decide which properties a listed relation has and select the matching statement. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q15 |
-| 11. Key takeaway | Check self pairs, then reverses, then only the chains made of pairs with different entries. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | On one to four we have seven pairs. Which statement is right: reflexive and symmetric, not transitive; reflexive and transitive, not symmetric; symmetric and transitive, not reflexive; or an equivalence relation? Pause and test. | $R = \{(1, 2), (2, 2), (1, 1), (4, 4), (1, 3), (3, 3), (3, 2)\}$ with options (A) to (D). |
-| 0:40-1:15 | Reflexive first. One one, two two, three three and four four are all present. | $(1, 1), (2, 2), (3, 3), (4, 4) \in R$ |
-| 1:15-2:05 | For symmetry look at the pairs with different entries. Pause and find one whose reverse is missing. | $(1, 2)$, $(1, 3)$, $(3, 2)$ |
-| 2:05-3:00 | One, two is there and two, one is not, so it is not symmetric. For transitivity the chain one, three then three, two asks for one, two, which is present. Chains with self pairs bring back a pair already there. So the answer is B. | $(2, 1) \notin R$; $(1, 3), (3, 2) \Rightarrow (1, 2) \in R$. Answer: (B). |
-
-**8. Equations and diagrams**
-
-- $(1, 3), (3, 2) \Rightarrow (1, 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Which four pairs must you find to decide reflexivity? | $(1, 1)$, $(2, 2)$, $(3, 3)$, $(4, 4)$ |
-| 1:40 | Among $(1, 2)$, $(1, 3)$, $(3, 2)$, find a pair whose reverse is not in $R$. | For example $(1, 2)$, since $(2, 1)$ is missing. |
-
-**13. Post-video check**
-
-1. Is $\{(1, 1), (2, 2), (3, 3), (2, 1), (3, 1)\}$ symmetric in $\{1, 2, 3\}$? Answer: No.
-2. Is $\{(1, 1), (2, 2), (3, 3), (2, 1), (3, 1)\}$ transitive in $\{1, 2, 3\}$? Answer: Yes.
-
-#### Video C1-V262: Solved: Which Pair Belongs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V262 (slot M2.S15.T15.C60.VID1) |
-| 2. Title | Solved: Which Pair Belongs |
-| 3. Covered concept | Membership in a relation given by two conditions |
-| 4. Book pages | 7 |
-| 5. Learning objective | Decide whether an ordered pair belongs to a relation defined by two conditions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.1 Q16 |
-| 11. Key takeaway | A pair belongs only when every condition of the set builder form holds. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | On the natural numbers, a is related to b when a equals b minus two and b is greater than six. Which pair is in R: two four, three eight, six eight, or eight seven? Pause and try. | $R = \{(a, b) : a = b - 2, b > 6\}$ in $\mathbb{N}$; (A) $(2, 4)$ (B) $(3, 8)$ (C) $(6, 8)$ (D) $(8, 7)$ |
-| 0:35-1:15 | A pair must pass both conditions. Two, four satisfies the equation, but four is not greater than six. | (A) $2 = 4 - 2$ but $4 > 6$ is false. |
-| 1:15-1:45 | Three, eight has b greater than six, but three is not eight minus two. Pause and test six, eight. | (B) $3 \ne 8 - 2$. (C) $(6, 8)$: ? |
-| 1:45-2:30 | Six is eight minus two and eight is greater than six, so C is correct. For eight, seven, eight is not seven minus two. | (C) $6 = 8 - 2$ and $8 > 6$. (D) $8 \ne 7 - 2$. Answer: (C). |
-
-**8. Equations and diagrams**
-
-- $a = b - 2$, $b > 6$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which of the four pairs satisfy the equation $a = b - 2$? | $(2, 4)$ and $(6, 8)$. |
-| 1:30 | Does $(6, 8)$ meet both conditions? | Yes. |
-
-**13. Post-video check**
-
-1. Does $(10, 12)$ belong to $\{(a, b) : a = b - 2, b > 6\}$? Answer: Yes.
-2. Does $(4, 6)$ belong to $\{(a, b) : a = b - 2, b > 6\}$? Answer: No, since $6 > 6$ is false.
-
 ### Tool specifications
 
 #### Tool M12-CH01-T02: Equivalence Class Sorter
@@ -2926,8 +2020,6 @@ Show that the relation $R$ in the set $\mathbb{Z}$ of integers given by
 $R = \{(a, b) : 2 \text{ divides } a - b\}$  
 is an equivalence relation.
 
-Solution video: C1-V251 (specification under Video specifications).
-
 Solution:
 1. Reflexive: $2$ divides $a - a = 0$ for all $a \in \mathbb{Z}$. So $(a, a) \in R$.
 2. Symmetric: if $(a, b) \in R$, then $2$ divides $a - b$. Therefore $2$ divides $b - a = -(a - b)$. Hence $(b, a) \in R$.
@@ -2939,8 +2031,6 @@ Answer: $R$ is reflexive, symmetric and transitive, so it is an equivalence rela
 **Example 6** (easy, p4)
 
 Let $R$ be the relation defined in the set $A = \{1, 2, 3, 4, 5, 6, 7\}$ by $R = \{(a, b) : \text{both } a \text{ and } b \text{ are either odd or even}\}$. Show that $R$ is an equivalence relation. Further, show that all the elements of the subset $\{1, 3, 5, 7\}$ are related to each other and all the elements of the subset $\{2, 4, 6\}$ are related to each other, but no element of the subset $\{1, 3, 5, 7\}$ is related to any element of the subset $\{2, 4, 6\}$.
-
-Solution video: C1-V252 (specification under Video specifications).
 
 Solution:
 1. Reflexive: for any $a \in A$, both $a$ and $a$ are either odd or even. So $(a, a) \in R$.
@@ -2956,8 +2046,6 @@ Answer: $R$ is an equivalence relation; the odd elements are all related, the ev
 **Exercise 1.1, Q8** (medium, p6, (b) guided practice with hints)
 
 Show that the relation $R$ in the set $A = \{1, 2, 3, 4, 5\}$ given by $R = \{(a, b) : |a - b| \text{ is even}\}$, is an equivalence relation. Show that all the elements of $\{1, 3, 5\}$ are related to each other and all the elements of $\{2, 4\}$ are related to each other. But no element of $\{1, 3, 5\}$ is related to any element of $\{2, 4\}$.
-
-Solution video: C1-V254 (specification under Video specifications).
 
 Hints:
 1. What can you say about $a - b$ itself when $|a - b|$ is even?
@@ -2986,8 +2074,6 @@ Give an example of a relation. Which is
 (iii) Reflexive and symmetric but not transitive.  
 (iv) Reflexive and transitive but not symmetric.  
 (v) Symmetric and transitive but not reflexive.
-
-Solution video: C1-V256 (specification under Video specifications).
 
 Hints:
 1. A set of three numbers is large enough for a list of pairs; simple conditions on numbers work as well.
@@ -3018,8 +2104,6 @@ Common wrong responses:
 
 Show that the relation $R$ defined in the set $A$ of all triangles as $R = \{(T_1, T_2) : T_1 \text{ is similar to } T_2\}$, is equivalence relation. Consider three right angle triangles $T_1$ with sides $3, 4, 5$, $T_2$ with sides $5, 12, 13$ and $T_3$ with sides $6, 8, 10$. Which triangles among $T_1$, $T_2$ and $T_3$ are related?
 
-Solution video: C1-V258 (specification under Video specifications).
-
 Hints:
 1. For the three properties, think about the equal angles of similar triangles.
 2. Arrange the sides of each triangle from the shortest to the longest.
@@ -3043,8 +2127,6 @@ Common wrong responses:
 Let $L$ be the set of all lines in $XY$ plane and $R$ be the relation in $L$ defined as $R = \{(L_1, L_2) : L_1 \text{ is parallel to } L_2\}$. Show that $R$ is an equivalence relation. Find the set of all lines related to the line $y = 2x + 4$.
 
 Diagram slot (solution side): *Lines parallel to a given line*. Coordinate axes with the line $y = 2x + 4$ and two other lines of the same slope, $y = 2x$ and $y = 2x - 3$. Drawing: White background. Draw x and y axes in ink #2B2B2B with equal units, x from −4 to 4 and y from −6 to 8, labelled 'x' and 'y', origin 'O'. Draw the line y = 2x + 4 in blue #0072B2 from (−4, −4) to (2, 8), with dots at (0, 4) and (−2, 0) and the tick labels '4' on the y axis and '−2' on the x axis. Draw the lines y = 2x, from (−3, −6) to (4, 8), and y = 2x − 3, from (−1.5, −6) to (4, 5), in green #009E73. Label each line near its upper end with its equation.
-
-Solution video: C1-V260 (specification under Video specifications).
 
 Hints:
 1. Agree first on whether a line is parallel to itself. Which property needs this?
@@ -3070,8 +2152,6 @@ Common wrong responses:
 
 Show that the relation $R$ in the set $A$ of all the books in a library of a college, given by $R = \{(x, y) : x \text{ and } y \text{ have same number of pages}\}$ is an equivalence relation.
 
-Solution video: C1-V253 (specification under Video specifications).
-
 Solution:
 1. Reflexive: every book $x$ has the same number of pages as itself, so $(x, x) \in R$.
 2. Symmetric: if $(x, y) \in R$, then $x$ and $y$ have the same number of pages, so $y$ and $x$ do too. Hence $(y, x) \in R$.
@@ -3082,8 +2162,6 @@ Answer: $R$ is reflexive, symmetric and transitive, so it is an equivalence rela
 **Exercise 1.1, Q13** (easy, p6, (c) independent practice)
 
 Show that the relation $R$ defined in the set $A$ of all polygons as $R = \{(P_1, P_2) : P_1 \text{ and } P_2 \text{ have same number of sides}\}$, is an equivalence relation. What is the set of all elements in $A$ related to the right angle triangle $T$ with sides $3, 4$ and $5$?
-
-Solution video: C1-V259 (specification under Video specifications).
 
 Solution:
 1. Reflexive: a polygon $P_1$ has the same number of sides as itself, so $(P_1, P_1) \in R$.
@@ -3101,8 +2179,6 @@ Let $R$ be the relation in the set $\{1, 2, 3, 4\}$ given by $R = \{(1, 2), (2, 
 (C) $R$ is symmetric and transitive but not reflexive.  
 (D) $R$ is an equivalence relation.
 
-Solution video: C1-V261 (specification under Video specifications).
-
 Solution:
 1. Reflexive: $(1, 1)$, $(2, 2)$, $(3, 3)$, $(4, 4)$ are in $R$.
 2. Not symmetric: $(1, 2) \in R$ but $(2, 1) \notin R$.
@@ -3118,8 +2194,6 @@ Let $R$ be the relation in the set $\mathbb{N}$ given by $R = \{(a, b) : a = b -
 (C) $(6, 8) \in R$  
 (D) $(8, 7) \in R$
 
-Solution video: C1-V262 (specification under Video specifications).
-
 Solution:
 1. A pair $(a, b)$ lies in $R$ only if $a = b - 2$ and $b > 6$.
 2. (A) $b = 4$ is not greater than $6$. (B) $8 - 2 = 6 \ne 3$. (D) $7 - 2 = 5 \ne 8$.
@@ -3127,16 +2201,14 @@ Solution:
 
 Answer: (C) $(6, 8) \in R$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 1.1, Q9** (medium, p6, (a) solved in a video)
+**Exercise 1.1, Q9** (medium, p6, (a) fully worked solution)
 
 Show that each of the relation $R$ in the set $A = \{x \in \mathbb{Z} : 0 \le x \le 12\}$, given by  
 (i) $R = \{(a, b) : |a - b| \text{ is a multiple of } 4\}$  
 (ii) $R = \{(a, b) : a = b\}$  
 is an equivalence relation. Find the set of all elements related to $1$ in each case.
-
-Solution video: C1-V255 (specification under Video specifications).
 
 Solution:
 1. (i) Reflexive: $|a - a| = 0$ is a multiple of $4$. Symmetric: $|b - a| = |a - b|$.
@@ -3149,13 +2221,11 @@ Answer: Both relations are equivalence relations. The set of elements related to
 (i) $\{1, 5, 9\}$
 (ii) $\{1\}$
 
-**Exercise 1.1, Q11** (medium, p6, (a) solved in a video)
+**Exercise 1.1, Q11** (medium, p6, (a) fully worked solution)
 
 Show that the relation $R$ in the set $A$ of points in a plane given by $R = \{(P, Q) : \text{distance of the point } P \text{ from the origin is same as the distance of the point } Q \text{ from the origin}\}$, is an equivalence relation. Further, show that the set of all points related to a point $P \ne (0, 0)$ is the circle passing through $P$ with origin as centre.
 
 Diagram slot (solution side): *Points related to P lie on one circle*. Coordinate axes with origin $O$, the circle with centre $O$ through a point $P$, another point $Q$ on the circle, and the equal radii $OP$ and $OQ$. Drawing: White background. Draw x and y axes in ink #2B2B2B with equal units and no numbers, labelled 'x' and 'y', the origin marked with a dot and the letter 'O'. Draw a circle of radius 5 units centred at the origin in green #009E73. Mark a solid dot P on it in the first quadrant at the position (3, 4) and a solid dot Q on it in the third quadrant at the position (−4, −3). Join O to P with a blue #0072B2 segment and O to Q with an orange #E69F00 segment. Put one small equal length tick on each of the two segments.
-
-Solution video: C1-V257 (specification under Video specifications).
 
 Solution:
 1. Let $O$ be the origin. Then $(P, Q) \in R$ exactly when $OP = OQ$.
@@ -3923,795 +2993,6 @@ Concept image slot: *Where bijective functions live*. A Venn diagram of function
 1. $f : \{1, 2, 3, 4\} \to \{7, 8\}$ has $f(1) = f(2) = 7$ and $f(3) = f(4) = 8$. Is $f$ onto? Answer: Yes
 2. Which of $3$ and $9$ is not a value of $x \to x + 6$ on $\mathbb{N}$? Answer: $3$
 
-#### Video C1-V351: Roll numbers as a function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V351 (slot M3.S19.T19.C69.VID1) |
-| 2. Title | Roll numbers as a function |
-| 3. Covered concept | Example 7 |
-| 4. Book pages | 8 |
-| 5. Learning objective | Show that the roll number function is one-one but not onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 7 |
-| 11. Key takeaway | Distinct students have distinct roll numbers, yet most natural numbers are nobody's roll number. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Let A be the set of all fifty students of Class X in a school, and let f send each student to his or her roll number, a natural number. We must show that f is one-one but not onto. Pause and try it. | $f : A \to \mathbb{N}$, $f(x)$ = roll number of the student $x$; $A$ has $50$ students. |
-| 0:30-1:00 | No two different students of the class can have the same roll number. So different inputs have different images, and f is one-one. | $x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)$. |
-| 1:00-1:30 | For onto we compare the images with the whole of the natural numbers. We may assume, without any loss of generality, that the roll numbers run from one to fifty. | Images: $1, 2, \ldots, 50$. Co-domain: $\mathbb{N}$. |
-| 1:30-2:00 | Fifty one is a natural number, but it is not the roll number of any student, so it is not an image. Hence f is not onto. | $51 \in \mathbb{N}$ has no pre-image in $A$. $f$ is one-one but not onto. |
-
-**8. Equations and diagrams**
-
-- $f(x)$ = roll number of $x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What fact about roll numbers will show that f is one-one? | No two different students of the class have the same roll number. |
-| 1:30 | Name a natural number that is not the roll number of any of these students, and say what it proves. | For example $51$; it has no pre-image, so $f$ is not onto. |
-
-**13. Post-video check**
-
-1. $30$ students are given different seat numbers from $\{1, 2, \ldots, 40\}$. Is the function from students to this set onto? Answer: No
-2. In that seating, how many seat numbers are not used? Answer: $10$
-
-#### Video C1-V352: Doubling on the natural numbers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V352 (slot M3.S19.T19.C71.VID1) |
-| 2. Title | Doubling on the natural numbers |
-| 3. Covered concept | Example 8 |
-| 4. Book pages | 8 |
-| 5. Learning objective | Show that doubling on the natural numbers is one-one but not onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 8 |
-| 11. Key takeaway | Doubling never repeats a value but never produces an odd number. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | The function f from the natural numbers to the natural numbers is given by f of x equals two x. Show that it is one-one but not onto. Pause and try it. | $f : \mathbb{N} \to \mathbb{N}$, $f(x) = 2x$. |
-| 0:30-1:00 | Suppose two inputs have the same image. Then twice x one equals twice x two. Dividing by two, the inputs are equal. So f is one-one. | $f(x_1) = f(x_2) \Rightarrow 2x_1 = 2x_2 \Rightarrow x_1 = x_2$. |
-| 1:00-1:20 | For onto we would need, for every natural number y in the co-domain, a natural number x with two x equal to y. | Need $x \in \mathbb{N}$ with $2x = y$. |
-| 1:20-2:00 | Take y equal to one. The equation two x equals one has no solution in the natural numbers. So one is not an image and f is not onto. | $2x = 1 \Rightarrow x = \frac{1}{2} \notin \mathbb{N}$. One-one, not onto. |
-
-**8. Equations and diagrams**
-
-- $2x_1 = 2x_2 \Rightarrow x_1 = x_2$
-- $2x = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which equation do you start from to test one-one, and what does it give? | $2x_1 = 2x_2$, which gives $x_1 = x_2$. |
-| 1:20 | Name an element of the co-domain with no pre-image. | $1$, since $2x = 1$ has no natural solution. |
-
-**13. Post-video check**
-
-1. Is $f : \mathbb{N} \to \mathbb{N}$, $f(x) = 5x$, onto? Answer: No
-2. For $f : \mathbb{N} \to \mathbb{N}$, $f(x) = 2x$, which $x$ has $f(x) = 18$? Answer: $9$
-
-#### Video C1-V353: Doubling on the real numbers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V353 (slot M3.S19.T19.C73.VID1) |
-| 2. Title | Doubling on the real numbers |
-| 3. Covered concept | Example 9 |
-| 4. Book pages | 9 |
-| 5. Learning objective | Prove that doubling on the real numbers is one-one and onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 9 |
-| 11. Key takeaway | Halving is always possible in the reals, so doubling reaches every real number. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Now f goes from the real numbers to the real numbers, again with f of x equal to two x. Prove that it is one-one and onto. Pause and try it. | $f : \mathbb{R} \to \mathbb{R}$, $f(x) = 2x$. |
-| 0:30-1:00 | Equal images mean twice x one equals twice x two, so x one equals x two. The function is one-one. | $f(x_1) = f(x_2) \Rightarrow 2x_1 = 2x_2 \Rightarrow x_1 = x_2$. |
-| 1:00-1:30 | For onto, let y be any real number. We need a real number whose double is y. | Given $y \in \mathbb{R}$, need $2x = y$. |
-| 1:30-2:30 | Half of y is a real number, and f of y by two is two times y by two, which is y. So f is onto. On the graph, the line y equals two x is met once at every height. | $f\left(\frac{y}{2}\right) = 2 \cdot \frac{y}{2} = y$. Graph of the line $y = 2x$. |
-
-**8. Equations and diagrams**
-
-- $f\left(\frac{y}{2}\right) = y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What is the first line of the one-one proof, and what do you want to reach? | Start with $f(x_1) = f(x_2)$ and reach $x_1 = x_2$. |
-| 1:30 | Which real number $x$ gives $f(x) = y$? | $x = \frac{y}{2}$ |
-
-**13. Post-video check**
-
-1. For $f(x) = 7x$ on $\mathbb{R}$, find $x$ with $f(x) = 3$. Answer: $\frac{3}{7}$
-2. Is $f(x) = -4x$ on $\mathbb{R}$ one-one? Answer: Yes
-
-#### Video C1-V354: Onto but not one-one on N
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V354 (slot M3.S21.T21.C78.VID1) |
-| 2. Title | Onto but not one-one on N |
-| 3. Covered concept | Example 10 |
-| 4. Book pages | 9 |
-| 5. Learning objective | Show that a rule given in two parts on the natural numbers is onto but not one-one. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 10 |
-| 11. Key takeaway | A single repeated value breaks one-one, while a pre-image for each y, case by case, gives onto. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from the natural numbers to the natural numbers. Both one and two are sent to one, and every x greater than two is sent to x minus one. Show that f is onto but not one-one. Pause and try it. | $f(1) = f(2) = 1$, and $f(x) = x - 1$ for every $x > 2$. |
-| 0:35-1:15 | The inputs one and two are different but both have image one. So f is not one-one. | $f(1) = f(2) = 1$, $1 \neq 2$. |
-| 1:15-2:00 | For onto take any natural number y. Suppose first that y is not one. We look for an input larger than two, where the rule is x minus one. | Case $y \neq 1$: need $x - 1 = y$ with $x > 2$. |
-| 2:00-2:40 | Choose x equal to y plus one. Since y is at least two, y plus one is greater than two, and f of y plus one is y. | $f(y+1) = y + 1 - 1 = y$. |
-| 2:40-3:00 | The remaining value y equals one is reached because f of one is one. Every natural number is an image, so f is onto. | $f(1) = 1$. Onto, not one-one. |
-
-**8. Equations and diagrams**
-
-- $f(y + 1) = y$ for $y \neq 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Look at the first two values. What do they tell you about one-one? | $f(1) = f(2) = 1$ with $1 \neq 2$, so $f$ is not one-one. |
-| 2:00 | For $y \neq 1$, which $x > 2$ satisfies $x - 1 = y$? | $x = y + 1$ |
-
-**13. Post-video check**
-
-1. $g : \mathbb{N} \to \mathbb{N}$ has $g(1) = g(2) = g(3) = 1$ and $g(x) = x - 2$ for $x > 3$. Find $x > 3$ with $g(x) = 10$. Answer: $12$
-2. In that function $g$, how many natural numbers have the image $1$? Answer: $3$
-
-#### Video C1-V355: The squaring function on R
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V355 (slot M3.S21.T21.C80.VID1) |
-| 2. Title | The squaring function on R |
-| 3. Covered concept | Example 11 |
-| 4. Book pages | 9 |
-| 5. Learning objective | Show that squaring on the real numbers is neither one-one nor onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 11 |
-| 11. Key takeaway | Opposite numbers share a square, and negative numbers are squares of no real number. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | f goes from the real numbers to the real numbers with f of x equal to x squared. Show that it is neither one-one nor onto. Pause and try it. | $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$. |
-| 0:30-1:10 | Minus one and one are different, but both have square one. So f is not one-one. On the parabola the horizontal segment at height one joins the two points. | $f(-1) = 1 = f(1)$; parabola with the points at $x = -1$ and $x = 1$. |
-| 1:10-1:40 | The element minus two of the co-domain is not the image of any real number. Why? Because the square of a real number is never negative. | $x^2 \geq 0$ for every $x \in \mathbb{R}$, so $x^2 = -2$ has no real solution. |
-| 1:40-2:30 | So minus two has no pre-image and f is not onto. The whole lower half plane lies below the graph. | Line $y = -2$ below the parabola. Neither one-one nor onto. |
-
-**8. Equations and diagrams**
-
-- $f(-1) = f(1) = 1$
-- $x^2 = -2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Find two different real numbers with the same square. | For example $-1$ and $1$. |
-| 1:10 | Name a real number in the co-domain that is never a square, and say why. | For example $-2$, because $x^2 \geq 0$ for every real $x$. |
-
-**13. Post-video check**
-
-1. For $f(x) = x^2$ on $\mathbb{R}$, which other input has the same image as $-6$? Answer: $6$
-2. Is $-16$ a value of $x^2$ for some real $x$? Answer: No
-
-#### Video C1-V356: Swapping odd and even numbers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V356 (slot M3.S21.T21.C82.VID1) |
-| 2. Title | Swapping odd and even numbers |
-| 3. Covered concept | Example 12 |
-| 4. Book pages | 9 to 10 |
-| 5. Learning objective | Prove by cases that a function swapping odd and even natural numbers is one-one and onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 12 |
-| 11. Key takeaway | Split into parity cases: mixed cases are impossible, equal parity forces equal inputs, and each y has a pre-image of the opposite parity. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from the natural numbers to the natural numbers: it adds one to an odd number and subtracts one from an even number. Show that it is one-one and onto. Pause and try it. | $f(x) = \begin{cases} x + 1, & x \text{ odd} \\ x - 1, & x \text{ even} \end{cases}$ |
-| 0:35-1:30 | Suppose two inputs have equal images. If the first is odd and the second even, then x one plus one equals x two minus one, so x two minus x one is two. An even number minus an odd number is odd, so this is impossible. The reverse mixture fails for the same reason. | $x_1 + 1 = x_2 - 1 \Rightarrow x_2 - x_1 = 2$, impossible. |
-| 1:30-2:20 | So both inputs are odd, or both are even. If odd, x one plus one equals x two plus one. If even, x one minus one equals x two minus one. Either way the inputs are equal: f is one-one. | Both odd or both even $\Rightarrow x_1 = x_2$. |
-| 2:20-3:20 | For onto, take an odd number two r plus one in the co-domain. It is the image of the even number two r plus two. An even number two r is the image of the odd number two r minus one. | $f(2r+2) = 2r+1$, $f(2r-1) = 2r$. |
-| 3:20-4:00 | Every natural number is an image, so f is onto. With one-one already proved, f is both one-one and onto. | $f$ is one-one and onto. |
-
-**8. Equations and diagrams**
-
-- $f(2r+2) = 2r + 1$
-- $f(2r - 1) = 2r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Work out $f(1)$, $f(2)$, $f(3)$ and $f(4)$. What does the rule do? | $2, 1, 4, 3$: each odd number changes places with the next even number. |
-| 2:20 | Which input is sent to the odd number $2r + 1$? | $2r + 2$ |
-
-**13. Post-video check**
-
-1. For this function, what is $f(41)$? Answer: $42$
-2. For this function, which $x$ has $f(x) = 57$? Answer: $58$
-
-#### Video C1-V357: Onto forces one-one on three elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V357 (slot M3.S21.T21.C84.VID1) |
-| 2. Title | Onto forces one-one on three elements |
-| 3. Covered concept | Example 13 |
-| 4. Book pages | 10 |
-| 5. Learning objective | Prove by contradiction that an onto function on a three element set is one-one. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 13 |
-| 11. Key takeaway | A repeated image leaves too few images to fill three places. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that an onto function from the set one, two, three to itself is always one-one. Pause and plan a proof. | $f : \{1, 2, 3\} \to \{1, 2, 3\}$, $f$ onto. |
-| 0:35-1:30 | Suppose f is not one-one. Then two elements of the domain, say one and two, have the same image. The element three has only one image. | Assume $f(1) = f(2)$; $f(3)$ is a single element. |
-| 1:30-2:20 | So the range can have at most two elements of the co-domain. Then at least one of one, two, three is not an image, and f is not onto. | Range $\subset \{f(1), f(3)\}$: at most $2$ elements. |
-| 2:20-3:00 | That contradicts what was given. Hence f must be one-one. The same words work whichever two elements share an image. | Contradiction. $f$ is one-one. |
-
-**8. Equations and diagrams**
-
-- range of $f$ has at most $2$ elements
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | A direct check of all functions is long. What could you assume instead, in order to reach a contradiction? | Assume that f is not one-one. |
-| 1:30 | If two inputs share an image, at most how many elements can the range have? | $2$ |
-
-**13. Post-video check**
-
-1. $g : \{1, 2, 3, 4\} \to \{1, 2, 3, 4\}$ has $g(1) = g(2) = g(3)$. At most how many elements are in its range? Answer: $2$
-2. Is $h : \{1, 2, 3\} \to \{1, 2, 3\}$ with $h(1) = 3$, $h(2) = 3$, $h(3) = 1$ onto? Answer: No
-
-#### Video C1-V358: One-one forces onto on three elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V358 (slot M3.S21.T21.C86.VID1) |
-| 2. Title | One-one forces onto on three elements |
-| 3. Covered concept | Example 14 |
-| 4. Book pages | 10 |
-| 5. Learning objective | Show that a one-one function on a three element set is onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 14 |
-| 11. Key takeaway | Three different images fill a three element co-domain. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that a one-one function from the set one, two, three to itself must be onto. Pause and try it. | $f : \{1, 2, 3\} \to \{1, 2, 3\}$, $f$ one-one. |
-| 0:30-1:20 | Since f is one-one, the three elements of the domain must be taken to three different elements of the co-domain. | $f(1)$, $f(2)$, $f(3)$ are different. |
-| 1:20-2:00 | The co-domain has exactly three elements, so these three images are all of them. Every element is an image. Hence f has to be onto. | $\{f(1), f(2), f(3)\} = \{1, 2, 3\}$. $f$ is onto. |
-
-**8. Equations and diagrams**
-
-- $\{f(1), f(2), f(3)\} = \{1, 2, 3\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How many different images do the three inputs of a one-one function have? | $3$ |
-| 1:20 | The co-domain has exactly three elements. What does that force? | All three elements of the co-domain are images, so the function is onto. |
-
-**13. Post-video check**
-
-1. $h : \{1, 2, 3\} \to \{1, 2, 3\}$ is one-one with $h(1) = 2$ and $h(2) = 3$. What is $h(3)$? Answer: $1$
-2. Is there a one-one function from $\{1, 2, 3\}$ to $\{1, 2\}$? Answer: No
-
-#### Video C1-V359: The reciprocal function and its domain
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V359 (slot M3.S23.T23.C90.VID1) |
-| 2. Title | The reciprocal function and its domain |
-| 3. Covered concept | Exercise 1.2, question 1 |
-| 4. Book pages | 10 |
-| 5. Learning objective | Prove that the reciprocal function on non-zero reals is bijective and test it on the natural numbers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q1 |
-| 11. Key takeaway | The same reciprocal rule is bijective on the non-zero reals but misses most of them when only natural inputs are allowed. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from the non-zero real numbers to the non-zero real numbers with f of x equal to one by x. Show that it is one-one and onto. Then replace the domain by the natural numbers, keeping the co-domain, and ask whether the result is still true. Pause and try it. | $f : \mathbb{R}_* \to \mathbb{R}_*$, $f(x) = \frac{1}{x}$. Then $f : \mathbb{N} \to \mathbb{R}_*$. |
-| 0:35-1:25 | If one by x one equals one by x two, taking reciprocals gives x one equals x two. So f is one-one. | $\frac{1}{x_1} = \frac{1}{x_2} \Rightarrow x_1 = x_2$. |
-| 1:25-2:05 | Let y be any non-zero real number. Then one by y is also a non-zero real number, and its image is y. So f is onto. | $x = \frac{1}{y} \in \mathbb{R}_*$, $f(x) = y$. |
-| 2:05-2:55 | Now the domain is the natural numbers. Equal images still force equal inputs, so one-one survives. But take y equal to two: one by n equals two needs n equal to one half, which is not a natural number. | $\frac{1}{n} = 2 \Rightarrow n = \frac{1}{2} \notin \mathbb{N}$. |
-| 2:55-3:30 | So the new function is not onto. The result is not true with domain N: that function is one-one but not onto. | $f : \mathbb{N} \to \mathbb{R}_*$ is one-one, not onto. |
-
-**8. Equations and diagrams**
-
-- $f\left(\frac{1}{y}\right) = y$
-- $\frac{1}{n} = 2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write the equation you need for one-one and the equation you need for onto. | $\frac{1}{x_1} = \frac{1}{x_2}$ and $\frac{1}{x} = y$. |
-| 2:05 | With domain $\mathbb{N}$, find a non-zero real $y$ for which $\frac{1}{n} = y$ has no solution. | For example $y = 2$. |
-
-**13. Post-video check**
-
-1. For $g : \mathbb{R}_* \to \mathbb{R}_*$, $g(x) = \frac{5}{x}$, which $x$ has $g(x) = 2$? Answer: $\frac{5}{2}$
-2. Is $g : \mathbb{R}_* \to \mathbb{R}_*$, $g(x) = \frac{5}{x}$, one-one? Answer: Yes
-
-#### Video C1-V360: Squares and cubes on three number sets
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V360 (slot M3.S23.T23.C92.VID1) |
-| 2. Title | Squares and cubes on three number sets |
-| 3. Covered concept | Exercise 1.2, question 2 |
-| 4. Book pages | 10 |
-| 5. Learning objective | Check injectivity and surjectivity of squaring and cubing on different number sets. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q2 |
-| 11. Key takeaway | Squares repeat once negative inputs are allowed; cubes never repeat; none of these integer or natural rules fills its co-domain. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Check the injectivity and surjectivity of five functions: x squared on the naturals, on the integers and on the reals, and x cubed on the naturals and on the integers, each with co-domain equal to its domain. Pause and try them. | (i) $\mathbb{N}$, $x^2$; (ii) $\mathbb{Z}$, $x^2$; (iii) $\mathbb{R}$, $x^2$; (iv) $\mathbb{N}$, $x^3$; (v) $\mathbb{Z}$, $x^3$. |
-| 0:35-1:30 | Part one. Two natural numbers with equal squares are equal, since both are positive. But two is not the square of a natural number. Injective, not surjective. | $x_1^2 = x_2^2 \Rightarrow x_1 = x_2$ in $\mathbb{N}$; $x^2 = 2$ has no solution. |
-| 1:30-2:15 | Parts two and three. Minus one and one have the same square, so neither is injective. A negative number such as minus two is never a square, so neither is surjective. | $f(-1) = f(1) = 1$; $x^2 = -2$ has no integer and no real solution. |
-| 2:15-3:20 | Parts four and five. Cubing keeps order, so equal cubes force equal inputs: both are injective. Two is not a cube, because one cubed is one and two cubed is already eight. Neither is surjective. | $x_1^3 = x_2^3 \Rightarrow x_1 = x_2$; $1^3 = 1 < 2 < 8 = 2^3$. |
-| 3:20-4:00 | Put the verdicts in a table. Parts one, four and five are injective but not surjective. Parts two and three have neither property. | Table of five rows with columns injective and surjective. |
-
-**8. Equations and diagrams**
-
-- $(-1)^2 = 1^2$
-- $x^3 = 2$ has no integer solution
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | In which of the five can two different inputs have the same value? | In (ii) and (iii), since $x$ and $-x$ have the same square. |
-| 2:15 | On $\mathbb{N}$ and on $\mathbb{Z}$, can two different numbers have the same cube? | No, a larger number has a larger cube. |
-
-**13. Post-video check**
-
-1. Is $3$ a value of $f : \mathbb{N} \to \mathbb{N}$, $f(x) = x^5$? Answer: No
-2. For $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = x^6$, which two inputs have the value $64$? Answer: $2$ and $-2$
-
-#### Video C1-V361: The greatest integer function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V361 (slot M3.S23.T23.C94.VID1) |
-| 2. Title | The greatest integer function |
-| 3. Covered concept | Exercise 1.2, question 3 |
-| 4. Book pages | 10 |
-| 5. Learning objective | Prove that the greatest integer function is neither one-one nor onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q3 |
-| 11. Key takeaway | The function is constant on intervals and takes integer values only. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f from the reals to the reals sends x to the greatest integer less than or equal to x. Prove that it is neither one-one nor onto. Pause and try it. | $f : \mathbb{R} \to \mathbb{R}$, $f(x) = [x]$. |
-| 0:35-1:20 | One point two and one point seven both have greatest integer one. They are different inputs with the same image, so f is not one-one. | $[1.2] = 1 = [1.7]$. |
-| 1:20-2:10 | Every value of f is an integer. So a number such as zero point five in the co-domain is never a value, and f is not onto. | $[x] \in \mathbb{Z}$; $[x] = 0.5$ is impossible. |
-| 2:10-3:00 | The graph shows both failures at once: each flat step repeats a value over a whole interval, and the gaps between the steps are the heights that are never reached. | Step graph of $y = [x]$. Neither one-one nor onto. |
-
-**8. Equations and diagrams**
-
-- $[1.2] = [1.7] = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Evaluate $[1.2]$ and $[1.7]$. What follows? | Both equal $1$, so $f$ is not one-one. |
-| 1:20 | What kind of number is $[x]$ always? Name a real number that is therefore never a value. | An integer; for example $0.5$ is never a value. |
-
-**13. Post-video check**
-
-1. Evaluate $[-2.5]$. Answer: $-3$
-2. For which real $x$ is $[x] = 4$? Answer: $4 \leq x < 5$
-
-#### Video C1-V362: The modulus function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V362 (slot M3.S23.T23.C96.VID1) |
-| 2. Title | The modulus function |
-| 3. Covered concept | Exercise 1.2, question 4 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Show that the modulus function on the reals is neither one-one nor onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q4 |
-| 11. Key takeaway | The modulus folds the negative half of the line onto the positive half. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f from the reals to the reals is the modulus of x: it is x when x is positive or zero, and minus x when x is negative. Show that it is neither one-one nor onto. Pause and try it. | $f(x) = \vert x\vert  = \begin{cases} x, & x \geq 0 \\ -x, & x < 0 \end{cases}$ |
-| 0:35-1:20 | Minus one and one both have modulus one. So f is not one-one. | $f(-1) = 1 = f(1)$. |
-| 1:20-2:00 | The modulus is never negative. So minus one in the co-domain has no pre-image, and f is not onto. | $\vert x\vert  \geq 0$; $\vert x\vert  = -1$ is impossible. |
-| 2:00-2:30 | On the V shaped graph, the line at height one meets both arms and the line at height minus one meets neither. | Graph of $y = \vert x\vert $ with $y = 1$ and $y = -1$. |
-
-**8. Equations and diagrams**
-
-- $|-1| = |1|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Find two different inputs with the same modulus. | For example $-1$ and $1$. |
-| 1:20 | Name a real number that is never a value of the modulus. | Any negative number, such as $-1$. |
-
-**13. Post-video check**
-
-1. For $g(x) = |x - 2|$, which other input has the same value as $x = 5$? Answer: $-1$
-2. Is there a real $x$ with $|x| + 3 = 1$? Answer: No
-
-#### Video C1-V363: The signum function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V363 (slot M3.S23.T23.C98.VID1) |
-| 2. Title | The signum function |
-| 3. Covered concept | Exercise 1.2, question 5 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Show that the signum function is neither one-one nor onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q5 |
-| 11. Key takeaway | A function with only three values cannot be one-one on the reals or fill the reals. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The signum function from the reals to the reals gives one for a positive x, zero at zero and minus one for a negative x. Show that it is neither one-one nor onto. Pause and try it. | $f(x) = \begin{cases} 1, & x > 0 \\ 0, & x = 0 \\ -1, & x < 0 \end{cases}$ |
-| 0:35-1:15 | The inputs one and two are both positive, so both have image one. f is not one-one. | $f(1) = f(2) = 1$. |
-| 1:15-2:00 | The function has only three values. So any other real number, for instance two, is never a value. f is not onto. | Range $\{-1, 0, 1\} \neq \mathbb{R}$. |
-| 2:00-2:30 | The graph is two horizontal rays and a single point at the origin; most horizontal lines miss it altogether. | Graph of the signum function with the line $y = 2$. |
-
-**8. Equations and diagrams**
-
-- range $= \{-1, 0, 1\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Name two different inputs with the same image. | For example $1$ and $2$. |
-| 1:15 | List all the values the function can take. What follows about onto? | Only $-1$, $0$, $1$, so the function is not onto. |
-
-**13. Post-video check**
-
-1. $g(x) = 3$ for $x > 0$, $g(0) = 0$ and $g(x) = -3$ for $x < 0$. What is $g(-20)$? Answer: $-3$
-2. How many elements are in the range of that function $g$? Answer: $3$
-
-#### Video C1-V364: A function given as pairs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V364 (slot M3.S23.T23.C100.VID1) |
-| 2. Title | A function given as pairs |
-| 3. Covered concept | Exercise 1.2, question 6 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Show that a function listed as ordered pairs is one-one. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q6 |
-| 11. Key takeaway | For a finite function, one-one means no image appears twice in the list. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A is one, two, three and B is four, five, six, seven. The function f from A to B is the set of pairs one four, two five and three six. Show that f is one-one. Pause and try it. | $A = \{1, 2, 3\}$, $B = \{4, 5, 6, 7\}$, $f = \{(1, 4), (2, 5), (3, 6)\}$. |
-| 0:30-1:10 | Read the images from the pairs: one goes to four, two goes to five and three goes to six. | $f(1) = 4$, $f(2) = 5$, $f(3) = 6$. |
-| 1:10-2:00 | No two different elements of A share an image. Hence f is one-one. Notice that seven is not used, so f is not onto, although that was not asked. | Mapping diagram with $7$ left over. $f$ is one-one. |
-
-**8. Equations and diagrams**
-
-- $f(1) = 4$, $f(2) = 5$, $f(3) = 6$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the image of each element of A. | $f(1) = 4$, $f(2) = 5$, $f(3) = 6$ |
-| 1:10 | What must be true of these three images for f to be one-one? Is it? | They must all be different, and they are. |
-
-**13. Post-video check**
-
-1. Is $\{(1, 7), (2, 7), (3, 5)\}$, from $\{1, 2, 3\}$ to $\{4, 5, 6, 7\}$, one-one? Answer: No
-2. $g = \{(1, 6), (2, 4), (3, 7)\}$ goes from $\{1, 2, 3\}$ to $\{4, 5, 6, 7\}$. Which element of the co-domain is missed? Answer: $5$
-
-#### Video C1-V365: A linear and a quadratic function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V365 (slot M3.S23.T23.C102.VID1) |
-| 2. Title | A linear and a quadratic function |
-| 3. Covered concept | Exercise 1.2, question 7 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Decide with proof whether two real functions are one-one, onto or bijective. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q7 |
-| 11. Key takeaway | A linear rule with non-zero slope on the reals is bijective; a rule built on a square repeats and has a least value. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | State whether each function from the reals to the reals is one-one, onto or bijective, and justify. Part one: three minus four x. Part two: one plus x squared. Pause and try them. | (i) $f(x) = 3 - 4x$; (ii) $f(x) = 1 + x^2$. |
-| 0:35-1:20 | Part one. Equal images give three minus four x one equals three minus four x two, so x one equals x two. One-one. | $3 - 4x_1 = 3 - 4x_2 \Rightarrow x_1 = x_2$. |
-| 1:20-2:10 | For any real y, take x equal to three minus y, divided by four. Its image is y. So the function is onto, and therefore bijective. | $x = \frac{3-y}{4}$, $f(x) = 3 - (3 - y) = y$. Bijective. |
-| 2:10-3:00 | Part two. Minus one and one both give two, so the function is not one-one. Since x squared is never negative, the values are at least one, so zero is never reached. Not onto. | $f(-1) = f(1) = 2$; $1 + x^2 \geq 1$, so $1 + x^2 \neq 0$. |
-| 3:00-3:30 | So the first function is bijective, and the second is neither one-one nor onto. | Verdict table for (i) and (ii). |
-
-**8. Equations and diagrams**
-
-- $f\left(\frac{3-y}{4}\right) = y$
-- $1 + x^2 \geq 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | In (i), what does $3 - 4x_1 = 3 - 4x_2$ give? | $x_1 = x_2$ |
-| 1:20 | Solve $3 - 4x = y$ for $x$. | $x = \frac{3 - y}{4}$ |
-| 2:10 | In (ii), find two inputs with the same value and one real number that is never a value. | $-1$ and $1$ both give $2$; for example $0$ is never a value. |
-
-**13. Post-video check**
-
-1. For $f(x) = 8 - 5x$ on $\mathbb{R}$, find $x$ with $f(x) = 3$. Answer: $1$
-2. Is $6$ a value of $x^2 + 7$ for some real $x$? Answer: No
-
-#### Video C1-V366: Swapping the entries of a pair
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V366 (slot M3.S23.T23.C104.VID1) |
-| 2. Title | Swapping the entries of a pair |
-| 3. Covered concept | Exercise 1.2, question 8 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Prove that the swap map between two Cartesian products is bijective. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q8 |
-| 11. Key takeaway | Swapping can always be traced back, so it neither repeats nor misses a pair. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A and B are sets, and f goes from A cross B to B cross A, sending the pair a b to the pair b a. Show that f is bijective. Pause and try it. | $f : A \times B \to B \times A$, $f(a, b) = (b, a)$. |
-| 0:35-1:30 | Suppose two pairs have the same image. Then the pair b one a one equals the pair b two a two. Equal ordered pairs have equal entries in each place, so b one is b two and a one is a two. The original pairs are equal: f is one-one. | $(b_1, a_1) = (b_2, a_2) \Rightarrow (a_1, b_1) = (a_2, b_2)$. |
-| 1:30-2:20 | Now take any element b a of B cross A. The pair a b lies in A cross B and is sent to b a. So f is onto. | $(a, b) \in A \times B$, $f(a, b) = (b, a)$. |
-| 2:20-3:00 | f is both one-one and onto, so it is bijective. Nothing was assumed about the size of A or of B. | $f$ is bijective. |
-
-**8. Equations and diagrams**
-
-- $f(a, b) = (b, a)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | What does $f(a_1, b_1) = f(a_2, b_2)$ say about the entries? | $(b_1, a_1) = (b_2, a_2)$, so $b_1 = b_2$ and $a_1 = a_2$. |
-| 1:30 | Given $(b, a)$ in $B \times A$, which element of $A \times B$ is sent to it? | $(a, b)$ |
-
-**13. Post-video check**
-
-1. With $A = \{1, 2\}$ and $B = \{3\}$, what is $f(2, 3)$? Answer: $(3, 2)$
-2. If $A$ has $4$ elements and $B$ has $3$, how many elements does $B \times A$ have? Answer: $12$
-
-#### Video C1-V367: Halving natural numbers in pairs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V367 (slot M3.S23.T23.C106.VID1) |
-| 2. Title | Halving natural numbers in pairs |
-| 3. Covered concept | Exercise 1.2, question 9 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Decide whether a piecewise halving function on the natural numbers is bijective. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q9 |
-| 11. Key takeaway | Every natural number is reached, but each is reached twice, so the function is onto and not bijective. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from the naturals to the naturals. For odd n it gives n plus one, divided by two. For even n it gives n by two. State whether f is bijective, with reasons. Pause and try it. | $f(n) = \begin{cases} \frac{n+1}{2}, & n \text{ odd} \\ \frac{n}{2}, & n \text{ even} \end{cases}$ |
-| 0:35-1:20 | One is odd and gives one. Two is even and also gives one. So two different inputs share an image: f is not one-one. | $f(1) = \frac{1+1}{2} = 1$, $f(2) = \frac{2}{2} = 1$. |
-| 1:20-2:10 | Is it at least onto? Take any natural number m. The even number two m is in the domain, and half of it is m. So f is onto. | $f(2m) = \frac{2m}{2} = m$. |
-| 2:10-3:30 | A bijective function must have both properties. f is onto but not one-one, so it is not bijective. In fact every value is taken twice, once by an odd and once by an even input. | $f(2m-1) = f(2m) = m$. Not bijective. |
-
-**8. Equations and diagrams**
-
-- $f(2m - 1) = f(2m) = m$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Compute $f(1)$ to $f(6)$. What do you notice? | $1, 1, 2, 2, 3, 3$: inputs share values in pairs. |
-| 1:20 | For a given $m \in \mathbb{N}$, name an even $n$ with $f(n) = m$. | $n = 2m$ |
-
-**13. Post-video check**
-
-1. For this function, what is $f(15)$? Answer: $8$
-2. Which two natural numbers $n$ have $f(n) = 6$? Answer: $11$ and $12$
-
-#### Video C1-V368: A rational function between punctured lines
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V368 (slot M3.S23.T23.C108.VID1) |
-| 2. Title | A rational function between punctured lines |
-| 3. Covered concept | Exercise 1.2, question 10 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Prove that a rational function between two sets of reals with one point removed is one-one and onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q10 |
-| 11. Key takeaway | After solving for x, check both that the formula is defined and that the answer lies in the domain. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A is the set of reals other than three, B is the set of reals other than one, and f from A to B sends x to x minus two, divided by x minus three. Is f one-one and onto? Justify. Pause and try it. | $A = \mathbb{R} - \{3\}$, $B = \mathbb{R} - \{1\}$, $f(x) = \frac{x-2}{x-3}$. |
-| 0:35-1:40 | Suppose f of x one equals f of x two. Cross multiply. The products x one x two and the constants cancel, and what is left says that x one equals x two. So f is one-one. | $(x_1 - 2)(x_2 - 3) = (x_2 - 2)(x_1 - 3) \Rightarrow -3x_1 - 2x_2 = -3x_2 - 2x_1 \Rightarrow x_1 = x_2$. |
-| 1:40-2:10 | For onto take any y in B, so y is not one. Set f of x equal to y and clear the denominator. | $x - 2 = y(x - 3)$. |
-| 2:10-3:20 | Collecting x gives x equal to three y minus two, divided by y minus one. This is defined because y is not one. It is never three, for that would need minus two to equal minus three. And putting it back gives y. | $x = \frac{3y-2}{y-1}$; $x - 2 = \frac{y}{y-1}$, $x - 3 = \frac{1}{y-1}$, so $f(x) = y$. |
-| 3:20-4:00 | So every element of B has a pre-image in A, and f is onto. f is one-one and onto. | $f$ is one-one and onto. |
-
-**8. Equations and diagrams**
-
-- $x = \frac{3y - 2}{y - 1}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Why is 3 left out of the domain, and with what equation does the one-one test begin? | The denominator vanishes at $3$; begin with $f(x_1) = f(x_2)$. |
-| 2:10 | Solve $x - 2 = y(x - 3)$ for $x$. | $x = \frac{3y - 2}{y - 1}$ |
-
-**13. Post-video check**
-
-1. For $f(x) = \frac{x-2}{x-3}$, find $x$ with $f(x) = 2$. Answer: $4$
-2. Which real number is never a value of $g(x) = \frac{x+1}{x-5}$? Answer: $1$
-
-#### Video C1-V369: Classifying the fourth power function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V369 (slot M3.S23.T23.C110.VID1) |
-| 2. Title | Classifying the fourth power function |
-| 3. Covered concept | Exercise 1.2, question 11 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Choose the correct description of the fourth power function on the reals. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q11 |
-| 11. Key takeaway | Even powers repeat on opposite inputs and miss the negative numbers. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | f from the reals to the reals is x to the fourth. Choose: A, one-one onto; B, many-one onto; C, one-one but not onto; D, neither one-one nor onto. Pause and decide. | $f(x) = x^4$ with options (A) to (D). |
-| 0:30-1:10 | Minus one and one both give one. So f is not one-one, and options A and C are out. | $f(-1) = f(1) = 1$. |
-| 1:10-2:00 | A fourth power is the square of a square, so it is never negative. A negative number such as minus one has no pre-image. So f is not onto either. The answer is D. | $x^4 \geq 0$; answer (D). |
-
-**8. Equations and diagrams**
-
-- $x^4 = (x^2)^2 \geq 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Test a pair of opposite inputs. Which options are ruled out? | $f(-1) = f(1)$, so (A) and (C) are ruled out. |
-| 1:10 | Can a fourth power be negative? What follows? | No, so the function is not onto. |
-
-**13. Post-video check**
-
-1. Is $f(x) = x^6$ on $\mathbb{R}$ one-one? Answer: No
-2. What is the range of $g(x) = x^4 + 2$ on $\mathbb{R}$? Answer: $\{y \in \mathbb{R} : y \geq 2\}$
-
-#### Video C1-V370: Classifying a multiple of x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V370 (slot M3.S23.T23.C112.VID1) |
-| 2. Title | Classifying a multiple of x |
-| 3. Covered concept | Exercise 1.2, question 12 |
-| 4. Book pages | 11 |
-| 5. Learning objective | Choose the correct description of the function that triples a real number. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 1.2 Q12 |
-| 11. Key takeaway | Tripling can be undone by dividing by three, so it is bijective on the reals. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | f from the reals to the reals is three x. Choose: A, one-one onto; B, many-one onto; C, one-one but not onto; D, neither one-one nor onto. Pause and decide. | $f(x) = 3x$ with options (A) to (D). |
-| 0:30-1:10 | If three x one equals three x two, then x one equals x two. So f is one-one. | $3x_1 = 3x_2 \Rightarrow x_1 = x_2$. |
-| 1:10-2:00 | Given any real y, the number y by three is real and is sent to y. So f is onto. The answer is A. | $f\left(\frac{y}{3}\right) = y$; answer (A). |
-
-**8. Equations and diagrams**
-
-- $f\left(\frac{y}{3}\right) = y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What does $3x_1 = 3x_2$ give? | $x_1 = x_2$ |
-| 1:10 | For a real number $y$, which $x$ has $3x = y$? | $x = \frac{y}{3}$ |
-
-**13. Post-video check**
-
-1. For $f(x) = -7x$ on $\mathbb{R}$, find $x$ with $f(x) = 14$. Answer: $-2$
-2. Is $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = 3x$, onto? Answer: No
-
 ### Tool specifications
 
 #### Tool M12-CH01-T03: Domain, Co-domain and Horizontal Line
@@ -4959,8 +3240,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 Let $A$ be the set of all $50$ students of Class X in a school. Let $f : A \to \mathbb{N}$ be function defined by $f(x)$ = roll number of the student $x$. Show that $f$ is one-one but not onto.
 
-Solution video: C1-V351 (specification under Video specifications).
-
 Solution:
 1. No two different students of the class can have the same roll number. So different elements of $A$ have different images, and $f$ is one-one.
 2. We can assume without any loss of generality that the roll numbers of the students are from $1$ to $50$.
@@ -4973,8 +3252,6 @@ Answer: $f$ is one-one but not onto.
 
 Show that the function $f : \mathbb{N} \to \mathbb{N}$, given by $f(x) = 2x$, is one-one but not onto.
 
-Solution video: C1-V352 (specification under Video specifications).
-
 Solution:
 1. One-one: $f(x_1) = f(x_2) \Rightarrow 2x_1 = 2x_2 \Rightarrow x_1 = x_2$.
 2. Not onto: for $1 \in \mathbb{N}$ there does not exist any $x \in \mathbb{N}$ such that $f(x) = 2x = 1$.
@@ -4986,8 +3263,6 @@ Answer: $f$ is one-one but not onto.
 Prove that the function $f : \mathbb{R} \to \mathbb{R}$, given by $f(x) = 2x$, is one-one and onto.
 
 Diagram slot (solution side): *Every height is met by y = 2x*. The line $y = 2x$ through the origin, with a dashed path from a height $y$ on the vertical axis across to the line and down to $\frac{y}{2}$ on the horizontal axis. Drawing: Draw axes with arrowheads at all four ends, labelled X′, X, Y′, Y, with origin O and equal units on both axes. Draw the straight line through the origin with slope $2$ in blue #0072B2, with arrowheads at both ends, labelled y = f(x) = 2x. Mark a general positive height y on the vertical axis. From it draw a dashed green #009E73 horizontal segment to the line and then a dashed segment straight down to the horizontal axis, labelling the foot y/2. No numeric ticks.
-
-Solution video: C1-V353 (specification under Video specifications).
 
 Solution:
 1. One-one: $f(x_1) = f(x_2) \Rightarrow 2x_1 = 2x_2 \Rightarrow x_1 = x_2$.
@@ -5002,8 +3277,6 @@ Show that the function $f : \mathbb{N} \to \mathbb{N}$, given by $f(1) = f(2) = 
 
 Diagram slot (solution side): *Arrows for the first few natural numbers*. Arrows from the inputs $1$ to $5$ to their images, with $1$ and $2$ both ending at $1$. Drawing: Two vertical columns of numbers with blue #0072B2 arrows from the left column to the right column. Both columns are headed N. Left column 1, 2, 3, 4, 5 and three dots; right column 1, 2, 3, 4 and three dots. Arrows 1 to 1, 2 to 1, 3 to 2, 4 to 3, 5 to 4. The two arrows ending at 1 are pink #CC79A7. Label the arrows once with f.
 
-Solution video: C1-V354 (specification under Video specifications).
-
 Solution:
 1. Not one-one: $f(1) = f(2) = 1$, while $1 \neq 2$.
 2. Onto: let $y \in \mathbb{N}$ with $y \neq 1$. Choose $x = y + 1$. Since $y \geq 2$, we have $x > 2$, and $f(y + 1) = y + 1 - 1 = y$.
@@ -5017,8 +3290,6 @@ Answer: $f$ is onto but not one-one.
 Show that the function $f : \mathbb{R} \to \mathbb{R}$, defined as $f(x) = x^2$, is neither one-one nor onto.
 
 Diagram slot (solution side): *Equal heights on the parabola*. The parabola $f(x) = x^2$ with the points above $x = -1$ and $x = 1$ joined at height $1$, and a line at height $-2$ that does not meet the curve. Drawing: Draw axes with arrowheads labelled X′, X, Y′, Y, origin O, equal units. Draw the parabola in blue #0072B2 for $x$ from $-2$ to $2$, labelled f(x) = x². Draw vertical segments from $x = -1$ and from $x = 1$ on the horizontal axis up to the curve, labelled x = −1 and x = 1 below the axis. Join the two points of the curve by a horizontal pink #CC79A7 segment at height 1. Write f(−1) = 1 to the left of the left point and f(1) = 1 to the right of the right point. Draw a dashed vermilion #D55E00 horizontal line at height −2, labelled y = −2.
-
-Solution video: C1-V355 (specification under Video specifications).
 
 Solution:
 1. Since $f(-1) = 1 = f(1)$ and $-1 \neq 1$, $f$ is not one-one.
@@ -5035,8 +3306,6 @@ is both one-one and onto.
 
 Diagram slot (solution side): *Neighbouring numbers change places*. Arrows from $1$ to $6$ to their images, showing the pairs $1, 2$ then $3, 4$ then $5, 6$ exchanging places. Drawing: Two vertical columns of numbers with blue #0072B2 arrows from the left column to the right column. Both columns are headed N and list 1, 2, 3, 4, 5, 6 and three dots. Arrows 1 to 2, 2 to 1, 3 to 4, 4 to 3, 5 to 6, 6 to 5. Arrows from odd numbers blue, arrows from even numbers orange #E69F00. Label the arrows once with f.
 
-Solution video: C1-V356 (specification under Video specifications).
-
 Solution:
 1. Suppose $f(x_1) = f(x_2)$. If $x_1$ is odd and $x_2$ is even, then $x_1 + 1 = x_2 - 1$, that is $x_2 - x_1 = 2$, which is impossible, because the difference of an even and an odd number is odd.
 2. In the same way, $x_1$ even and $x_2$ odd is ruled out. Therefore $x_1$ and $x_2$ are both odd or both even.
@@ -5050,8 +3319,6 @@ Answer: $f$ is both one-one and onto.
 
 Show that an onto function $f : \{1, 2, 3\} \to \{1, 2, 3\}$ is always one-one.
 
-Solution video: C1-V357 (specification under Video specifications).
-
 Solution:
 1. Suppose $f$ is not one-one. Then there exist two elements in the domain, say $1$ and $2$, whose image in the co-domain is the same.
 2. Also, the image of $3$ under $f$ can be only one element.
@@ -5063,8 +3330,6 @@ Answer: Every onto function from $\{1, 2, 3\}$ to $\{1, 2, 3\}$ is one-one.
 **Example 14** (easy, p10)
 
 Show that a one-one function $f : \{1, 2, 3\} \to \{1, 2, 3\}$ must be onto.
-
-Solution video: C1-V358 (specification under Video specifications).
 
 Solution:
 1. Since $f$ is one-one, the three elements of $\{1, 2, 3\}$ must be taken to $3$ different elements of the co-domain $\{1, 2, 3\}$ under $f$.
@@ -5078,8 +3343,6 @@ Answer: Every one-one function from $\{1, 2, 3\}$ to $\{1, 2, 3\}$ is onto.
 **Exercise 1.2, Q1** (medium, p10, (b) guided practice with hints)
 
 Show that the function $f : \mathbb{R}_* \to \mathbb{R}_*$ defined by $f(x) = \frac{1}{x}$ is one-one and onto, where $\mathbb{R}_*$ is the set of all non-zero real numbers. Is the result true, if the domain $\mathbb{R}_*$ is replaced by $\mathbb{N}$ with co-domain being same as $\mathbb{R}_*$?
-
-Solution video: C1-V359 (specification under Video specifications).
 
 Hints:
 1. For one-one, start from $f(x_1) = f(x_2)$ and clear the fractions.
@@ -5105,8 +3368,6 @@ Prove that the Greatest Integer Function $f : \mathbb{R} \to \mathbb{R}$, given 
 
 Diagram slot (solution side): *Steps of the greatest integer function*. The step graph of $y = [x]$ from $-3$ to $3$, with the inputs $1.2$ and $1.7$ on the same step and a dashed line at height $0.5$ in a gap. Drawing: Draw axes with arrowheads labelled X′, X, Y′, Y, origin O, integer ticks from −3 to 3 on both axes. For each integer n from −3 to 2 draw a horizontal blue #0072B2 segment at height n from x = n to x = n + 1, with a filled dot at the left end and an open dot at the right end. Label the graph y = [x]. On the step at height 1 mark two pink #CC79A7 points at x = 1.2 and x = 1.7, labelled 1.2 and 1.7. Draw a dashed vermilion #D55E00 line at height 0.5, labelled y = 0.5.
 
-Solution video: C1-V361 (specification under Video specifications).
-
 Hints:
 1. Work out $[x]$ for a few decimals lying between the same two consecutive integers.
 2. What kind of number is $[x]$, whatever $x$ is?
@@ -5129,8 +3390,6 @@ In each of the following cases, state whether the function is one-one, onto or b
 (i) $f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = 3 - 4x$  
 (ii) $f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = 1 + x^2$
 
-Solution video: C1-V365 (specification under Video specifications).
-
 Hints:
 1. Treat the two parts separately and test one-one first, from $f(x_1) = f(x_2)$.
 2. For onto, take a general $y \in \mathbb{R}$ and try to solve $f(x) = y$.
@@ -5151,8 +3410,6 @@ Common wrong responses:
 **Exercise 1.2, Q8** (medium, p11, (b) guided practice with hints)
 
 Let $A$ and $B$ be sets. Show that $f : A \times B \to B \times A$ such that $f(a, b) = (b, a)$ is bijective function.
-
-Solution video: C1-V366 (specification under Video specifications).
 
 Hints:
 1. The inputs are ordered pairs. Begin with $f(a_1, b_1) = f(a_2, b_2)$.
@@ -5176,8 +3433,6 @@ Let $f : \mathbb{N} \to \mathbb{N}$ be defined by $f(n) = \begin{cases} \frac{n+
 State whether the function $f$ is bijective. Justify your answer.
 
 Diagram slot (solution side): *Two inputs for every image*. Arrows from $1$ to $6$ into $1, 2, 3$, each image receiving two arrows. Drawing: Two vertical columns of numbers with blue #0072B2 arrows from the left column to the right column. Both columns are headed N. Left column 1, 2, 3, 4, 5, 6 and three dots; right column 1, 2, 3 and three dots. Arrows 1 to 1, 2 to 1, 3 to 2, 4 to 2, 5 to 3, 6 to 3. Arrows from odd numbers blue, arrows from even numbers orange #E69F00. Label the arrows once with f.
-
-Solution video: C1-V367 (specification under Video specifications).
 
 Hints:
 1. Make a short table of $f(n)$ for the first few $n$.
@@ -5203,8 +3458,6 @@ Let $f : \mathbb{R} \to \mathbb{R}$ be defined as $f(x) = x^4$. Choose the corre
 (C) $f$ is one-one but not onto  
 (D) $f$ is neither one-one nor onto.
 
-Solution video: C1-V369 (specification under Video specifications).
-
 Hints:
 1. Compare $f(x)$ with $f(-x)$.
 2. Can $x^4$ be a negative number?
@@ -5229,8 +3482,6 @@ Show that the Modulus Function $f : \mathbb{R} \to \mathbb{R}$, given by $f(x) =
 
 Diagram slot (solution side): *The modulus graph and two lines*. The V shaped graph of $y = |x|$ with the equal heights at $x = -1$ and $x = 1$ and a line at height $-1$ below it. Drawing: Draw axes with arrowheads labelled X′, X, Y′, Y, origin O, equal units. Draw y = |x| in blue #0072B2 as two rays from the origin, one to the upper right with slope 1 and one to the upper left with slope −1, labelled y = |x|. Mark pink #CC79A7 points labelled (−1, 1) and (1, 1) and join them by a horizontal segment. Draw a dashed vermilion #D55E00 line at height −1 labelled y = −1.
 
-Solution video: C1-V362 (specification under Video specifications).
-
 Solution:
 1. Not one-one: $f(-1) = |-1| = 1$ and $f(1) = 1$, while $-1 \neq 1$.
 2. Not onto: $|x| \geq 0$ for every real $x$, so no $x \in \mathbb{R}$ has $f(x) = -1$.
@@ -5246,8 +3497,6 @@ is neither one-one nor onto.
 
 Diagram slot (solution side): *The graph of the signum function*. Two horizontal rays at heights $1$ and $-1$ with open ends on the vertical axis, a single point at the origin, and a dashed line at height $2$. Drawing: Draw axes with arrowheads labelled X′, X, Y′, Y, origin O. Mark the heights 1, −1 and 2 on the vertical axis. Draw in blue #0072B2 a ray at height 1 to the right, starting with an open dot on the vertical axis, a ray at height −1 to the left, starting with an open dot on the vertical axis, and a filled dot at the origin. Draw a dashed vermilion #D55E00 line at height 2 labelled y = 2.
 
-Solution video: C1-V363 (specification under Video specifications).
-
 Solution:
 1. Not one-one: $f(1) = 1$ and $f(2) = 1$, while $1 \neq 2$.
 2. Not onto: the only values of $f$ are $-1$, $0$ and $1$. So $2 \in \mathbb{R}$ is not the image of any $x$.
@@ -5258,8 +3507,6 @@ Answer: The signum function is neither one-one nor onto; its range is $\{-1, 0, 
 **Exercise 1.2, Q6** (easy, p11, (c) independent practice)
 
 Let $A = \{1, 2, 3\}$, $B = \{4, 5, 6, 7\}$ and let $f = \{(1, 4), (2, 5), (3, 6)\}$ be a function from $A$ to $B$. Show that $f$ is one-one.
-
-Solution video: C1-V364 (specification under Video specifications).
 
 Solution:
 1. From the pairs, $f(1) = 4$, $f(2) = 5$ and $f(3) = 6$.
@@ -5276,8 +3523,6 @@ Let $f : \mathbb{R} \to \mathbb{R}$ be defined as $f(x) = 3x$. Choose the correc
 (C) $f$ is one-one but not onto  
 (D) $f$ is neither one-one nor onto.
 
-Solution video: C1-V370 (specification under Video specifications).
-
 Solution:
 1. One-one: $3x_1 = 3x_2 \Rightarrow x_1 = x_2$.
 2. Onto: for $y \in \mathbb{R}$, $x = \frac{y}{3} \in \mathbb{R}$ and $f(x) = y$.
@@ -5285,9 +3530,9 @@ Solution:
 
 Answer: (A) $f$ is one-one onto.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 1.2, Q2** (medium, p10, (a) solved in a video)
+**Exercise 1.2, Q2** (medium, p10, (a) fully worked solution)
 
 Check the injectivity and surjectivity of the following functions:  
 (i) $f : \mathbb{N} \to \mathbb{N}$ given by $f(x) = x^2$  
@@ -5295,8 +3540,6 @@ Check the injectivity and surjectivity of the following functions:
 (iii) $f : \mathbb{R} \to \mathbb{R}$ given by $f(x) = x^2$  
 (iv) $f : \mathbb{N} \to \mathbb{N}$ given by $f(x) = x^3$  
 (v) $f : \mathbb{Z} \to \mathbb{Z}$ given by $f(x) = x^3$
-
-Solution video: C1-V360 (specification under Video specifications).
 
 Solution:
 1. (i) $x_1^2 = x_2^2$ with $x_1, x_2 \in \mathbb{N}$ gives $x_1 = x_2$, as both are positive: injective. No $x \in \mathbb{N}$ has $x^2 = 2$: not surjective.
@@ -5307,11 +3550,9 @@ Solution:
 
 Answer: (i) injective, not surjective; (ii) neither; (iii) neither; (iv) injective, not surjective; (v) injective, not surjective.
 
-**Exercise 1.2, Q10** (hard, p11, (a) solved in a video)
+**Exercise 1.2, Q10** (hard, p11, (a) fully worked solution)
 
 Let $A = \mathbb{R} - \{3\}$ and $B = \mathbb{R} - \{1\}$. Consider the function $f : A \to B$ defined by $f(x) = \left(\frac{x-2}{x-3}\right)$. Is $f$ one-one and onto? Justify your answer.
-
-Solution video: C1-V368 (specification under Video specifications).
 
 Solution:
 1. One-one: $f(x_1) = f(x_2) \Rightarrow \frac{x_1 - 2}{x_1 - 3} = \frac{x_2 - 2}{x_2 - 3} \Rightarrow (x_1 - 2)(x_2 - 3) = (x_2 - 2)(x_1 - 3)$.
@@ -5847,128 +4088,6 @@ Concept image slot: *Composition and inverse at a glance*. Three panels holding 
 1. For $f(x) = x - 4$ and $g(x) = 5x$, find $g \circ f(6)$. Answer: $10$
 2. For $f(x) = 4x$ on $\mathbb{R}$, find $f^{-1}(2)$. Answer: $\frac{1}{2}$
 
-#### Video C1-V451: Composing two functions on finite sets
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V451 (slot M4.S26.T26.C118.VID1) |
-| 2. Title | Composing two functions on finite sets |
-| 3. Covered concept | Example 15 |
-| 4. Book pages | 12 |
-| 5. Learning objective | Find the composite of two functions given by lists of values. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 15 |
-| 11. Key takeaway | Feed each input to f, then feed the result to g. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from two, three, four, five to three, four, five, nine, and g goes from three, four, five, nine to seven, eleven, fifteen. f of two is three, f of three is four, and f of four and f of five are five. g of three and g of four are seven, while g of five and g of nine are eleven. Find g circle f. Pause and try it. | $f : \{2,3,4,5\} \to \{3,4,5,9\}$, $g : \{3,4,5,9\} \to \{7,11,15\}$; $f(2)=3$, $f(3)=4$, $f(4)=f(5)=5$; $g(3)=g(4)=7$, $g(5)=g(9)=11$. |
-| 0:35-1:10 | f acts first. Two goes to three, and g sends three to seven. Three goes to four, and g sends four to seven. | $g \circ f(2) = g(3) = 7$, $g \circ f(3) = g(4) = 7$. |
-| 1:10-2:00 | Four and five both go to five under f, and g sends five to eleven. | $g \circ f(4) = g(5) = 11$, $g \circ f(5) = g(5) = 11$. |
-| 2:00-2:30 | So g circle f is a function from the first set to seven, eleven, fifteen, with two and three going to seven, and four and five going to eleven. | $g \circ f = \{(2,7), (3,7), (4,11), (5,11)\}$. |
-
-**8. Equations and diagrams**
-
-- $g \circ f(x) = g(f(x))$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | For $g \circ f(2)$, which function acts first, and what is the result? | $f$ first: $g(f(2)) = g(3) = 7$ |
-| 1:10 | Now find $g \circ f(4)$ and $g \circ f(5)$. | $11$ and $11$ |
-
-**13. Post-video check**
-
-1. If $f(2)$ were $9$, with the same $g$, what would $g \circ f(2)$ be? Answer: $11$
-2. Is the function $g \circ f$ found here one-one? Answer: No
-
-#### Video C1-V452: Cosine and a square in both orders
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V452 (slot M4.S26.T26.C120.VID1) |
-| 2. Title | Cosine and a square in both orders |
-| 3. Covered concept | Example 16 |
-| 4. Book pages | 12 |
-| 5. Learning objective | Find both composites of cosine and a quadratic and show that they differ. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 16 |
-| 11. Key takeaway | The inner function goes in whole, and one input with different values settles inequality. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f and g go from the reals to the reals, with f of x equal to cos x and g of x equal to three x squared. Find g circle f and f circle g, and show that they are not equal. Pause and try it. | $f(x) = \cos x$, $g(x) = 3x^2$. |
-| 0:35-1:30 | For g circle f, cosine acts first. Then g squares that value and multiplies by three. | $g \circ f(x) = g(\cos x) = 3(\cos x)^2 = 3\cos^2 x$. |
-| 1:30-2:20 | For f circle g, the squaring comes first and the cosine is taken of the whole result. | $f \circ g(x) = f(3x^2) = \cos(3x^2)$. |
-| 2:20-3:00 | To prove two functions different, find one input where the values differ. Try x equal to zero. | Compare at $x = 0$. |
-| 3:00-3:30 | The first gives three times one, which is three. The second gives cos of zero, which is one. So g circle f is not equal to f circle g. | $3\cos^2 0 = 3$, $\cos 0 = 1$, $3 \neq 1$; $g \circ f \neq f \circ g$. |
-
-**8. Equations and diagrams**
-
-- $g \circ f(x) = 3\cos^2 x$
-- $f \circ g(x) = \cos(3x^2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write $g \circ f(x)$ as $g$ of something and simplify. | $g(\cos x) = 3\cos^2 x$ |
-| 1:30 | Now find $f \circ g(x)$. | $\cos(3x^2)$ |
-| 3:00 | Evaluate both composites at $x = 0$. | $3$ and $1$ |
-
-**13. Post-video check**
-
-1. For $f(x) = \sin x$ and $g(x) = 5x^2$, find $g \circ f(x)$. Answer: $5\sin^2 x$
-2. For $f(x) = \sin x$ and $g(x) = 5x^2$, find $f \circ g(0)$. Answer: $0$
-
-#### Video C1-V453: An inverse on a chosen co-domain
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V453 (slot M4.S28.T28.C126.VID1) |
-| 2. Title | An inverse on a chosen co-domain |
-| 3. Covered concept | Example 17 |
-| 4. Book pages | 12 to 13 |
-| 5. Learning objective | Show that a linear function onto its range is invertible and find the inverse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 17 |
-| 11. Key takeaway | Choosing the co-domain as the set of values makes the rule invertible. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from the natural numbers to Y, with f of x equal to four x plus three. Y is the set of natural numbers y that equal four x plus three for some natural number x. Show that f is invertible and find the inverse. Pause and try it. | $f : \mathbb{N} \to Y$, $f(x) = 4x + 3$, $Y = \{y \in \mathbb{N} : y = 4x + 3 \text{ for some } x \in \mathbb{N}\}$. |
-| 0:35-1:30 | Take an arbitrary element y of Y. By the definition of Y, y equals four x plus three for some natural x. So x equals y minus three, divided by four. Use this to define g from Y to the naturals. | $x = \frac{y-3}{4}$; $g : Y \to \mathbb{N}$, $g(y) = \frac{y-3}{4}$. |
-| 1:30-2:30 | Compose first one way. g of f of x is g of four x plus three. Subtract three and divide by four, and x comes back. | $g \circ f(x) = g(4x+3) = \frac{4x + 3 - 3}{4} = x$. |
-| 2:30-3:20 | Now the other way. f of g of y is four times y minus three over four, plus three. That is y. | $f \circ g(y) = f\left(\frac{y-3}{4}\right) = \frac{4(y-3)}{4} + 3 = y$. |
-| 3:20-4:00 | So g circle f is the identity on the naturals and f circle g is the identity on Y. Hence f is invertible and g is its inverse. | $g \circ f = I_{\mathbb{N}}$, $f \circ g = I_Y$, $f^{-1}(y) = \frac{y-3}{4}$. |
-
-**8. Equations and diagrams**
-
-- $g(y) = \frac{y - 3}{4}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | What must you produce to show that f is invertible, and which two equations must it satisfy? | A function $g : Y \to \mathbb{N}$ with $g \circ f = I_{\mathbb{N}}$ and $f \circ g = I_Y$. |
-| 1:30 | Compute $g(f(x))$. | $x$ |
-| 2:30 | Compute $f(g(y))$. | $y$ |
-
-**13. Post-video check**
-
-1. $f : \mathbb{N} \to Y$ with $f(x) = 6x + 1$, where $Y$ is the range of this rule. Give $f^{-1}(y)$. Answer: $\frac{y - 1}{6}$
-2. For $f(x) = 4x + 3$ from $\mathbb{N}$ onto its range, find $f^{-1}(31)$. Answer: $7$
-
 ### Tool specifications
 
 #### Tool M12-CH01-T08: Composite Function Target Builder
@@ -6211,8 +4330,6 @@ Let $f : \{2, 3, 4, 5\} \to \{3, 4, 5, 9\}$ and $g : \{3, 4, 5, 9\} \to \{7, 11,
 
 Diagram slot (solution side): *Following the arrows through two functions*. Three ovals with the arrows of $f$ and of $g$, showing that $2$ and $3$ end at $7$ while $4$ and $5$ end at $11$. Drawing: Three tall ovals in a row. Left oval lists 2, 3, 4, 5; middle oval lists 3, 4, 5, 9; right oval lists 7, 11, 15. Blue #0072B2 arrows labelled f: 2 to 3, 3 to 4, 4 to 5, 5 to 5. Orange #E69F00 arrows labelled g: 3 to 7, 4 to 7, 5 to 11, 9 to 11. The element 15 receives no arrow.
 
-Solution video: C1-V451 (specification under Video specifications).
-
 Solution:
 1. $g \circ f(2) = g(f(2)) = g(3) = 7$.
 2. $g \circ f(3) = g(f(3)) = g(4) = 7$.
@@ -6225,8 +4342,6 @@ Answer: $g \circ f : \{2, 3, 4, 5\} \to \{7, 11, 15\}$ with $g \circ f(2) = g \c
 
 Find $g \circ f$ and $f \circ g$, if $f : \mathbb{R} \to \mathbb{R}$ and $g : \mathbb{R} \to \mathbb{R}$ are given by $f(x) = \cos x$ and $g(x) = 3x^2$. Show that $g \circ f \neq f \circ g$.
 
-Solution video: C1-V452 (specification under Video specifications).
-
 Solution:
 1. $g \circ f(x) = g(f(x)) = g(\cos x) = 3(\cos x)^2 = 3\cos^2 x$.
 2. $f \circ g(x) = f(g(x)) = f(3x^2) = \cos(3x^2)$.
@@ -6238,8 +4353,6 @@ Answer: $g \circ f(x) = 3\cos^2 x$ and $f \circ g(x) = \cos(3x^2)$, so $g \circ 
 **Example 17** (medium, p12)
 
 Let $f : \mathbb{N} \to Y$ be a function defined as $f(x) = 4x + 3$, where, $Y = \{y \in \mathbb{N} : y = 4x + 3 \text{ for some } x \in \mathbb{N}\}$. Show that $f$ is invertible. Find the inverse.
-
-Solution video: C1-V453 (specification under Video specifications).
 
 Solution:
 1. Consider an arbitrary element $y$ of $Y$. By the definition of $Y$, $y = 4x + 3$ for some $x$ in the domain $\mathbb{N}$. This shows that $x = \frac{(y - 3)}{4}$.
@@ -6747,638 +4860,6 @@ Concept image slot: *How the ideas of the chapter connect*. A concept map runnin
 1. For $f(n) = 2n$ and $g(n) = n + 5$, find $(f+g)(3)$. Answer: $14$
 2. Is $(f+g)(n) = 3n + 5$, from $\mathbb{N}$ to $\mathbb{N}$, onto? Answer: No
 
-#### Video C1-V551: The intersection of two equivalence relations
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V551 (slot M5.S31.T31.C136.VID1) |
-| 2. Title | The intersection of two equivalence relations |
-| 3. Covered concept | Example 18 |
-| 4. Book pages | 13 |
-| 5. Learning objective | Prove that the intersection of two equivalence relations is an equivalence relation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 18 |
-| 11. Key takeaway | Move from the intersection into each relation, use its property there, and come back. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | R one and R two are equivalence relations in a set A. Show that their intersection is also an equivalence relation. Pause and try it. | $R_1$, $R_2$ equivalence relations in $A$; to show: $R_1 \cap R_2$ is one. |
-| 0:35-1:20 | Reflexive first. For every a in A, the pair a a lies in R one and in R two, so it lies in the intersection. | $(a,a) \in R_1$, $(a,a) \in R_2 \Rightarrow (a,a) \in R_1 \cap R_2$. |
-| 1:20-2:15 | Symmetric. A pair in the intersection lies in both relations. Each is symmetric, so the reversed pair lies in both, hence in the intersection. | $(a,b) \in R_1 \cap R_2 \Rightarrow (b,a) \in R_1$ and $(b,a) \in R_2$. |
-| 2:15-3:05 | Transitive. If a b and b c are in the intersection, then each relation, being transitive, contains a c. | $(a,b), (b,c) \in R_1 \cap R_2 \Rightarrow (a,c) \in R_1$ and $(a,c) \in R_2$. |
-| 3:05-3:30 | All three properties hold, so the intersection is an equivalence relation. | $R_1 \cap R_2$ is an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- $(a,b) \in R_1 \cap R_2 \iff (a,b) \in R_1 \text{ and } (a,b) \in R_2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Which properties must you show for $R_1 \cap R_2$? | Reflexive, symmetric and transitive. |
-| 1:20 | If $(a,b) \in R_1 \cap R_2$, why is $(b,a)$ there too? | $(a,b)$ is in both relations, and each is symmetric, so $(b,a)$ is in both. |
-
-**13. Post-video check**
-
-1. On $\{1,2\}$ let $R_1 = \{(1,1), (2,2), (1,2), (2,1)\}$ and $R_2 = \{(1,1), (2,2)\}$. How many pairs are in $R_1 \cap R_2$? Answer: $2$
-2. If $(1,2) \in R_1$ but $(1,2) \notin R_2$, is $(1,2) \in R_1 \cap R_2$? Answer: No
-
-#### Video C1-V552: Cross products of ordered pairs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V552 (slot M5.S31.T31.C138.VID1) |
-| 2. Title | Cross products of ordered pairs |
-| 3. Covered concept | Example 19 |
-| 4. Book pages | 13 |
-| 5. Learning objective | Prove that a relation on ordered pairs of positive integers is an equivalence relation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 19 |
-| 11. Key takeaway | Translate each property into an equation of products; for transitivity eliminate the middle pair. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A is the set of ordered pairs of positive integers, and x y is related to u v if and only if x v equals y u. Show that R is an equivalence relation. Pause and try it. | $(x,y)\,R\,(u,v) \iff xv = yu$. |
-| 0:35-1:10 | Reflexive. We need x y equal to y x, which is true because multiplication of integers commutes. | $xy = yx$, so $(x,y)\,R\,(x,y)$. |
-| 1:10-2:00 | Symmetric. From x v equal to y u we get u y equal to v x, which says exactly that u v is related to x y. | $xv = yu \Rightarrow uy = vx$, so $(u,v)\,R\,(x,y)$. |
-| 2:00-2:50 | Transitive. Suppose also u v is related to a b, so u b equals v a. Multiply x v equals y u by a over u. Positive integers let us divide. | $xv = yu$, $ub = va$; $xv\,\frac{a}{u} = yu\,\frac{a}{u}$. |
-| 2:50-3:30 | Because u b equals v a, the fraction a over u equals b over v. Use it on the left. Cancelling gives x b equals y a. | $xv\,\frac{b}{v} = ya \Rightarrow xb = ya$. |
-| 3:30-4:00 | So x y is related to a b. R is reflexive, symmetric and transitive, hence an equivalence relation. | $(x,y)\,R\,(a,b)$. $R$ is an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- $\frac{a}{u} = \frac{b}{v}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | What does $(x,y)\,R\,(x,y)$ say, and why is it true? | $xy = yx$, true by commutativity. |
-| 2:00 | For transitivity you have $xv = yu$ and $ub = va$. Which equation must you reach? | $xb = ya$ |
-
-**13. Post-video check**
-
-1. With this relation, is $(2,3)\,R\,(4,6)$? Answer: Yes
-2. With this relation, is $(1,2)\,R\,(2,1)$? Answer: No
-
-#### Video C1-V553: Two descriptions of one relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V553 (slot M5.S31.T31.C140.VID1) |
-| 2. Title | Two descriptions of one relation |
-| 3. Covered concept | Example 20 |
-| 4. Book pages | 13 to 14 |
-| 5. Learning objective | Show that two differently described relations on a nine element set are equal. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 20 |
-| 11. Key takeaway | Recognise the three sets as remainder classes, then prove the two inclusions. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | X is the set one to nine. In R one, a pair x y is chosen when x minus y is divisible by three. In R two, it is chosen when x and y both lie in one, four, seven, or both in two, five, eight, or both in three, six, nine. Show that R one equals R two. Pause and try it. | $X = \{1, \ldots, 9\}$; $R_1$: $3$ divides $x - y$; $R_2$: $\{x,y\} \subset \{1,4,7\}$ or $\{2,5,8\}$ or $\{3,6,9\}$. |
-| 0:35-1:15 | Look at the three sets. The difference of any two elements of one set is a multiple of three, and each set collects the numbers with one particular remainder. | $\{1,4,7\}$, $\{2,5,8\}$, $\{3,6,9\}$: remainders $1$, $2$, $0$. |
-| 1:15-2:00 | Take a pair in R one. Its difference is a multiple of three, so x and y leave the same remainder and lie in the same set. So the pair is in R two. | $(x,y) \in R_1 \Rightarrow \{x,y\}$ lies in one of the sets $\Rightarrow (x,y) \in R_2$. |
-| 2:00-2:40 | Now take a pair in R two. Both entries lie in one of the sets, so their difference is divisible by three. The pair is in R one. | $(x,y) \in R_2 \Rightarrow 3$ divides $x - y \Rightarrow (x,y) \in R_1$. |
-| 2:40-3:00 | Each relation is contained in the other, so the two relations are equal. | $R_1 \subset R_2$, $R_2 \subset R_1$, so $R_1 = R_2$. |
-
-**8. Equations and diagrams**
-
-- $R_1 = R_2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | What do the differences of two elements of $\{1, 4, 7\}$ have in common? | They are multiples of $3$. |
-| 2:00 | For $(x,y) \in R_2$, what can you say about $x - y$? | It is divisible by $3$. |
-
-**13. Post-video check**
-
-1. For these relations, is $(2, 9) \in R_1$? Answer: No
-2. Which of the three listed sets contains $8$? Answer: $\{2, 5, 8\}$
-
-#### Video C1-V554: Relating elements with equal images
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V554 (slot M5.S31.T31.C142.VID1) |
-| 2. Title | Relating elements with equal images |
-| 3. Covered concept | Example 21 |
-| 4. Book pages | 14 |
-| 5. Learning objective | Examine whether the relation of having equal images is an equivalence relation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 21 |
-| 11. Key takeaway | A relation defined by equality of images inherits all three properties from equality. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f is any function from X to Y. In X, a is related to b when f of a equals f of b. Examine whether R is an equivalence relation. Pause and try it. | $R = \{(a,b) : f(a) = f(b)\}$. |
-| 0:35-1:10 | For every a, f of a equals f of a. So R is reflexive. | $(a,a) \in R$. |
-| 1:10-1:50 | If f of a equals f of b, then f of b equals f of a. So R is symmetric. | $(a,b) \in R \Rightarrow (b,a) \in R$. |
-| 1:50-2:30 | Now suppose a is related to b and b to c. Then f of a equals f of b and f of b equals f of c, so f of a equals f of c. R is transitive. | $f(a) = f(b) = f(c) \Rightarrow (a,c) \in R$. |
-| 2:30-3:00 | So R is an equivalence relation, whatever the function f is. | $R$ is an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- $f(a) = f(b)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | What does $a\,R\,b$ say about images, and which facts about equality will you need? | $f(a) = f(b)$; equality is reflexive, symmetric and transitive. |
-| 1:50 | From $f(a) = f(b)$ and $f(b) = f(c)$, what follows? | $f(a) = f(c)$, so $(a,c) \in R$. |
-
-**13. Post-video check**
-
-1. $f$ gives each integer its parity, and $a\,R\,b$ means $f(a) = f(b)$. Is $3\,R\,11$? Answer: Yes
-2. If $f$ is one-one, which pairs belong to this $R$? Answer: Only the pairs $(a,a)$
-
-#### Video C1-V555: Counting one-one functions on three elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V555 (slot M5.S31.T31.C144.VID1) |
-| 2. Title | Counting one-one functions on three elements |
-| 3. Covered concept | Example 22 |
-| 4. Book pages | 14 |
-| 5. Learning objective | Count the one-one functions from a three element set to itself. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 22 |
-| 11. Key takeaway | One-one functions from a finite set to itself are its permutations. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the number of all one-one functions from the set one, two, three to itself. Pause and try it. | $A = \{1, 2, 3\}$, $f : A \to A$ one-one. |
-| 0:30-1:10 | A one-one function sends the three symbols to three different symbols. Writing the images of one, two, three in order gives an arrangement of one, two, three. So such a function is simply a permutation. | $(f(1), f(2), f(3))$ is a rearrangement of $(1, 2, 3)$. |
-| 1:10-2:00 | The number of permutations of three symbols is three factorial. So there are six one-one functions. | $3! = 3 \times 2 \times 1 = 6$. |
-
-**8. Equations and diagrams**
-
-- $3! = 6$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | If you list $f(1)$, $f(2)$, $f(3)$ for a one-one $f$, what kind of list do you get? | A permutation of 1, 2, 3. |
-| 1:10 | How many permutations do three symbols have? | $6$ |
-
-**13. Post-video check**
-
-1. How many one-one functions are there from $\{a, b\}$ to $\{1, 2, 3\}$? Answer: $6$
-2. How many one-one functions are there from $\{1, 2, 3, 4, 5\}$ to itself? Answer: $120$
-
-#### Video C1-V556: Three relations that are not symmetric
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V556 (slot M5.S31.T31.C146.VID1) |
-| 2. Title | Three relations that are not symmetric |
-| 3. Covered concept | Example 23 |
-| 4. Book pages | 14 |
-| 5. Learning objective | Count reflexive and transitive relations containing two given pairs that are not symmetric. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 23 |
-| 11. Key takeaway | Start from the smallest relation and test every way of adding the remaining pairs. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | A is one, two, three. Show that exactly three relations contain one two and two three and are reflexive and transitive but not symmetric. Pause and try it. | $A = \{1,2,3\}$; contains $(1,2)$, $(2,3)$; reflexive, transitive, not symmetric. |
-| 0:40-1:30 | Build the smallest one. Reflexivity forces the three diagonal pairs, and transitivity forces one three. Call this R one. It is not symmetric. | $R_1 = \{(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)\}$. |
-| 1:30-2:20 | Only two one, three two and three one are left. Adding two one alone gives R two, and adding three two alone gives R three. Both remain transitive and not symmetric. | $R_2 = R_1 \cup \{(2,1)\}$, $R_3 = R_1 \cup \{(3,2)\}$. |
-| 2:20-3:20 | Add three one to R one. Transitivity then forces three two and two one, so we get all nine pairs. Add two one and three two together: they force three one, with the same result. The universal relation is symmetric. | $(3,1),(1,2) \Rightarrow (3,2)$; $(2,3),(3,1) \Rightarrow (2,1)$; $(3,2),(2,1) \Rightarrow (3,1)$. |
-| 3:20-4:00 | So the relations we want are R one, R two and R three: exactly three. | Number of required relations: $3$. |
-
-**8. Equations and diagrams**
-
-- $R_1$, $R_1 \cup \{(2,1)\}$, $R_1 \cup \{(3,2)\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Which pairs must every such relation contain? | $(1,1)$, $(2,2)$, $(3,3)$, $(1,2)$, $(2,3)$ and $(1,3)$ |
-| 2:20 | If $(3,1)$ is added to $R_1$, which pairs does transitivity force? | $(3,2)$ and $(2,1)$ |
-
-**13. Post-video check**
-
-1. Is $\{(1,1), (2,2), (3,3), (1,2)\}$ transitive? Answer: Yes
-2. Is $\{(1,1), (2,2), (3,3), (1,2), (3,1)\}$ transitive? Answer: No
-
-#### Video C1-V557: Equivalence relations containing two pairs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V557 (slot M5.S31.T31.C148.VID1) |
-| 2. Title | Equivalence relations containing two pairs |
-| 3. Covered concept | Example 24 |
-| 4. Book pages | 14 |
-| 5. Learning objective | Count the equivalence relations on three elements that contain two given pairs. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 24 |
-| 11. Key takeaway | Beyond the smallest equivalence relation, adding any one pair forces everything. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the number of equivalence relations in the set one, two, three containing one two and two one is two. Pause and try it. | Set $\{1,2,3\}$; contains $(1,2)$, $(2,1)$. |
-| 0:35-1:15 | The smallest such relation has the three diagonal pairs with one two and two one. It is already an equivalence relation. Call it R one. | $R_1 = \{(1,1),(2,2),(3,3),(1,2),(2,1)\}$. |
-| 1:15-2:00 | Four pairs are left: two three, three two, one three and three one. A bigger relation must contain at least one of them. Suppose it contains two three. | Remaining: $(2,3)$, $(3,2)$, $(1,3)$, $(3,1)$. |
-| 2:00-3:00 | Symmetry forces three two. Then transitivity forces one three, and symmetry or transitivity gives three one. All nine pairs are in. Starting from any other of the four pairs ends the same way. | $(2,3) \Rightarrow (3,2)$; $(1,2),(2,3) \Rightarrow (1,3)$; $(3,2),(2,1) \Rightarrow (3,1)$. |
-| 3:00-3:30 | So the only equivalence relation bigger than R one is the universal relation. There are two in all. | $R_1$ and $\{1,2,3\} \times \{1,2,3\}$: $2$. |
-
-**8. Equations and diagrams**
-
-- $R_1 \subset \{1,2,3\} \times \{1,2,3\}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Which pairs must every such equivalence relation contain? | $(1,1)$, $(2,2)$, $(3,3)$, $(1,2)$, $(2,1)$ |
-| 2:00 | If $(2,3)$ is added, which pair does symmetry force at once? | $(3,2)$ |
-
-**13. Post-video check**
-
-1. A symmetric relation contains $(1,3)$. Which other pair must it contain? Answer: $(3,1)$
-2. How many pairs are in the smallest equivalence relation on $\{1,2,3,4\}$ that contains $(1,2)$? Answer: $6$
-
-#### Video C1-V558: The sum of the identity with itself
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V558 (slot M5.S31.T31.C150.VID1) |
-| 2. Title | The sum of the identity with itself |
-| 3. Covered concept | Example 25 |
-| 4. Book pages | 14 to 15 |
-| 5. Learning objective | Show that the sum of the identity function on the natural numbers with itself is not onto. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 25 |
-| 11. Key takeaway | The sum is a new function whose values must be examined afresh. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | I N is the identity function on the natural numbers. Show that although I N is onto, I N plus I N is not onto. Pause and try it. | $I_{\mathbb{N}}(x) = x$; $(I_{\mathbb{N}} + I_{\mathbb{N}})(x) = I_{\mathbb{N}}(x) + I_{\mathbb{N}}(x)$. |
-| 0:30-1:10 | The identity is clearly onto: each natural number is its own pre-image. Now add. The new function sends x to x plus x, which is two x. | $(I_{\mathbb{N}} + I_{\mathbb{N}})(x) = x + x = 2x$. |
-| 1:10-2:00 | Take the element three of the co-domain. No natural number x has two x equal to three. So the sum is not onto. | $2x = 3 \Rightarrow x = \frac{3}{2} \notin \mathbb{N}$. |
-
-**8. Equations and diagrams**
-
-- $2x = 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write $(I_{\mathbb{N}} + I_{\mathbb{N}})(x)$ as a single expression. | $2x$ |
-| 1:10 | Find a natural number that is never a value of this sum. | For example $3$. |
-
-**13. Post-video check**
-
-1. Is $I_{\mathbb{N}} + I_{\mathbb{N}} + I_{\mathbb{N}}$ onto $\mathbb{N}$? Answer: No
-2. Which $x \in \mathbb{N}$ has $(I_{\mathbb{N}} + I_{\mathbb{N}})(x) = 14$? Answer: $7$
-
-#### Video C1-V559: Sine plus cosine repeats a value
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V559 (slot M5.S31.T31.C152.VID1) |
-| 2. Title | Sine plus cosine repeats a value |
-| 3. Covered concept | Example 26 |
-| 4. Book pages | 15 |
-| 5. Learning objective | Show that sine and cosine are one-one on a quarter turn while their sum is not. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 26 |
-| 11. Key takeaway | One pair of inputs with equal sums is enough to show that the sum is not one-one. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f and g go from the closed interval zero to pi by two into the reals, with f sine and g cosine. Show that f and g are one-one but f plus g is not. Pause and try it. | $f(x) = \sin x$, $g(x) = \cos x$ on $\left[0, \frac{\pi}{2}\right]$. |
-| 0:35-1:20 | On this interval sine keeps increasing and cosine keeps decreasing. So two different inputs have different sines and different cosines. Both functions are one-one. | $x_1 \neq x_2 \Rightarrow \sin x_1 \neq \sin x_2$ and $\cos x_1 \neq \cos x_2$. |
-| 1:20-2:20 | Now look at the two ends of the interval for the sum. At zero we get sine zero plus cosine zero. At pi by two we get sine pi by two plus cosine pi by two. | $(f+g)(0) = 0 + 1 = 1$, $(f+g)\left(\frac{\pi}{2}\right) = 1 + 0 = 1$. |
-| 2:20-3:00 | Two different inputs give the same value, one. So f plus g is not one-one. | $0 \neq \frac{\pi}{2}$; $f + g$ is not one-one. |
-
-**8. Equations and diagrams**
-
-- $(f+g)(0) = (f+g)\left(\frac{\pi}{2}\right) = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | How do $\sin x$ and $\cos x$ change as $x$ goes from $0$ to $\frac{\pi}{2}$? | Sine increases and cosine decreases, so neither repeats a value. |
-| 1:20 | Compute $(f+g)(0)$ and $(f+g)\left(\frac{\pi}{2}\right)$. | $1$ and $1$ |
-
-**13. Post-video check**
-
-1. What is $(f+g)\left(\frac{\pi}{4}\right)$ for these functions? Answer: $\sqrt{2}$
-2. Is $\sin x$ one-one on $[0, \pi]$? Answer: No
-
-#### Video C1-V560: Squeezing the real line into an interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V560 (slot M5.S32.T32.C154.VID1) |
-| 2. Title | Squeezing the real line into an interval |
-| 3. Covered concept | Miscellaneous Exercise, question 1 |
-| 4. Book pages | 15 |
-| 5. Learning objective | Prove that a modulus based rational function is a bijection from the reals onto an open interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q1 |
-| 11. Key takeaway | Use the preserved sign to remove the modulus, then work with one sign at a time. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | f goes from the reals to the reals strictly between minus one and one, with f of x equal to x over one plus the modulus of x. Show that f is one-one and onto. Pause and try it. | $f : \mathbb{R} \to \{x \in \mathbb{R} : -1 < x < 1\}$, $f(x) = \frac{x}{1+\vert x\vert }$. |
-| 0:35-1:35 | The denominator is positive, so f of x has the sign of x. Equal images therefore come from inputs of the same sign. If both are at least zero, cross multiply and the product terms cancel. If both are negative the same happens. So f is one-one. | $\frac{x_1}{1+x_1} = \frac{x_2}{1+x_2} \Rightarrow x_1 = x_2$; $\frac{x_1}{1-x_1} = \frac{x_2}{1-x_2} \Rightarrow x_1 = x_2$. |
-| 1:35-2:20 | The values do lie in the interval, since the size of x is less than one plus the size of x. For onto take any y in the interval, and first suppose y is zero or positive. We need x at least zero. | $\vert f(x)\vert  = \frac{\vert x\vert }{1+\vert x\vert } < 1$; case $0 \leq y < 1$: $\frac{x}{1+x} = y$. |
-| 2:20-3:20 | Solving gives y over one minus y, which is at least zero. For negative y we need a negative x, and solving x over one minus x gives y over one plus y, which is negative. In each case the image is y. | $x = \frac{y}{1-y}$ for $0 \leq y < 1$; $x = \frac{y}{1+y}$ for $-1 < y < 0$. |
-| 3:20-4:00 | Every y in the interval has a pre-image, so f is onto. Hence f is one-one and onto. | $f$ is one-one and onto. |
-
-**8. Equations and diagrams**
-
-- $f\left(\frac{y}{1-y}\right) = y$
-- $f\left(\frac{y}{1+y}\right) = y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | How does the sign of $f(x)$ compare with the sign of $x$, and why? | They are the same, because $1 + \vert x\vert $ is positive. |
-| 2:20 | For $0 \leq y < 1$, solve $\frac{x}{1+x} = y$. | $x = \frac{y}{1-y}$ |
-
-**13. Post-video check**
-
-1. For $f(x) = \frac{x}{1+|x|}$, find $f(-3)$. Answer: $-\frac{3}{4}$
-2. For $f(x) = \frac{x}{1+|x|}$, solve $f(x) = \frac{1}{2}$. Answer: $x = 1$
-
-#### Video C1-V561: Why cubing never repeats
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V561 (slot M5.S32.T32.C156.VID1) |
-| 2. Title | Why cubing never repeats |
-| 3. Covered concept | Miscellaneous Exercise, question 2 |
-| 4. Book pages | 15 |
-| 5. Learning objective | Prove that cubing on the real numbers is injective. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q2 |
-| 11. Key takeaway | Factorise the difference and show that the quadratic factor cannot vanish for unequal inputs. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the function from the reals to the reals given by f of x equals x cubed is injective. Pause and try it. | $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^3$. |
-| 0:35-1:30 | Suppose two inputs have equal cubes. Bring everything to one side and factorise the difference of cubes. | $x_1^3 - x_2^3 = (x_1 - x_2)(x_1^2 + x_1x_2 + x_2^2) = 0$. |
-| 1:30-2:30 | Look at the second factor. Completing the square writes it as a sum of two squares, which is zero only when both inputs are zero. | $x_1^2 + x_1x_2 + x_2^2 = \left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4}$. |
-| 2:30-3:00 | So either the first factor is zero, or both inputs are zero. In every case x one equals x two, and f is injective. | $x_1 = x_2$. $f$ is injective. |
-
-**8. Equations and diagrams**
-
-- $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Factorise $x_1^3 - x_2^3$. | $(x_1 - x_2)(x_1^2 + x_1x_2 + x_2^2)$ |
-| 1:30 | Write $x_1^2 + x_1x_2 + x_2^2$ as a sum of squares. When can it vanish? | $\left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4}$; only when $x_1 = x_2 = 0$. |
-
-**13. Post-video check**
-
-1. Factorise $x^3 - 8$. Answer: $(x - 2)(x^2 + 2x + 4)$
-2. Is $f(x) = x^3 - 4x$ one-one on $\mathbb{R}$? Answer: No
-
-#### Video C1-V562: Is the subset relation an equivalence
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V562 (slot M5.S32.T32.C158.VID1) |
-| 2. Title | Is the subset relation an equivalence |
-| 3. Covered concept | Miscellaneous Exercise, question 3 |
-| 4. Book pages | 15 |
-| 5. Learning objective | Decide with justification whether the subset relation on a power set is an equivalence relation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q3 |
-| 11. Key takeaway | One failing property is enough: the subset relation is not symmetric. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | X is a non empty set and P of X is the set of all its subsets. For subsets A and B, A is related to B if and only if A is a subset of B. Is R an equivalence relation on P of X? Pause and decide. | $A\,R\,B \iff A \subset B$ on $P(X)$. |
-| 0:35-1:40 | Every set is a subset of itself, so R is reflexive. If A is a subset of B and B of C, then A is a subset of C, so R is transitive. | $A \subset A$; $A \subset B$, $B \subset C \Rightarrow A \subset C$. |
-| 1:40-2:30 | Symmetry is the doubtful one. The empty set and X are both members of P of X. The empty set is a subset of X, but X is not a subset of the empty set, because X is not empty. | $\phi\,R\,X$, but $X$ is not related to $\phi$. |
-| 2:30-3:00 | So R is not symmetric, and therefore it is not an equivalence relation. | $R$ is not an equivalence relation. |
-
-**8. Equations and diagrams**
-
-- $\phi \subset X$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Are reflexivity and transitivity true for the subset relation? | Yes, both are. |
-| 1:40 | Name two members $A$, $B$ of $P(X)$, available for every non empty $X$, with $A \subset B$ but not $B \subset A$. | $A = \phi$ and $B = X$ |
-
-**13. Post-video check**
-
-1. With $X = \{1, 2\}$ and $R$ the subset relation, is $\{1\}\,R\,\{2\}$? Answer: No
-2. With $X = \{1, 2\}$, how many members $A$ of $P(X)$ satisfy $A \subset \{1\}$? Answer: $2$
-
-#### Video C1-V563: Counting onto functions on n elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V563 (slot M5.S32.T32.C160.VID1) |
-| 2. Title | Counting onto functions on n elements |
-| 3. Covered concept | Miscellaneous Exercise, question 4 |
-| 4. Book pages | 15 |
-| 5. Learning objective | Count the onto functions from a set of n elements to itself. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q4 |
-| 11. Key takeaway | Replace onto by one-one on a finite set, then count permutations. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the number of all onto functions from the set one to n to itself. Pause and try it. | $f : \{1, 2, \ldots, n\} \to \{1, 2, \ldots, n\}$, $f$ onto. |
-| 0:35-1:30 | The set is finite and the function maps it to itself. For such a function onto and one-one go together. So the onto functions are exactly the one-one functions. | finite set: onto $\iff$ one-one. |
-| 1:30-2:20 | A one-one function is a permutation. There are n choices for the image of one, then n minus one for the image of two, and so on down to one. | $n(n-1)(n-2) \cdots 2 \cdot 1$. |
-| 2:20-3:00 | So the number of onto functions is n factorial. | $n!$ |
-
-**8. Equations and diagrams**
-
-- $n! = n(n-1) \cdots 2 \cdot 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | On a finite set mapped to itself, what other property must an onto function have? | It is one-one. |
-| 1:30 | Count the one-one functions: how many choices are there for the images of $1$, of $2$, and so on? | $n$, then $n - 1$, down to $1$, giving $n!$ |
-
-**13. Post-video check**
-
-1. How many onto functions are there from $\{1, 2, 3, 4, 5, 6\}$ to itself? Answer: $720$
-2. $f : \{1,2,3,4\} \to \{1,2,3,4\}$ is onto with $f(1) = 2$. Can $f(3) = 2$? Answer: No
-
-#### Video C1-V564: Two formulas, one function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V564 (slot M5.S32.T32.C162.VID1) |
-| 2. Title | Two formulas, one function |
-| 3. Covered concept | Miscellaneous Exercise, question 5 |
-| 4. Book pages | 15 |
-| 5. Learning objective | Decide whether two functions given by different formulas are equal on a finite set. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q5 |
-| 11. Key takeaway | On a finite domain, equality of functions is a finite check. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A is minus one, zero, one, two and B is minus four, minus two, zero, two. f of x is x squared minus x, and g of x is twice the modulus of x minus a half, minus one. Are f and g equal? Recall that two functions from A to B are equal when they agree at every element of A. Pause and try it. | $f(x) = x^2 - x$, $g(x) = 2\left\vert x - \frac{1}{2}\right\vert  - 1$, $A = \{-1,0,1,2\}$, $B = \{-4,-2,0,2\}$. |
-| 0:30-1:30 | Check the elements one at a time. At minus one, f is two, and g is twice three halves minus one, also two. At zero both are zero. | $f(-1) = g(-1) = 2$; $f(0) = g(0) = 0$. |
-| 1:30-2:10 | At one both are zero, and at two both are two. | $f(1) = g(1) = 0$; $f(2) = g(2) = 2$. |
-| 2:10-2:30 | The two functions agree at all four elements of A, with values in B. So f and g are equal. | $f = g$. |
-
-**8. Equations and diagrams**
-
-- $f(a) = g(a)$ for all $a \in A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Work out $f(-1)$ and $g(-1)$. | Both are $2$. |
-| 1:30 | Compute $f(2)$ and $g(2)$. | Both are $2$. |
-
-**13. Post-video check**
-
-1. On $\{1, 2\}$, are $f(x) = 3x - 2$ and $g(x) = x^2$ equal? Answer: Yes
-2. On $\{1, 3\}$, are $f(x) = 3x - 2$ and $g(x) = x^2$ equal? Answer: No
-
-#### Video C1-V565: Reflexive and symmetric but not transitive
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V565 (slot M5.S32.T32.C164.VID1) |
-| 2. Title | Reflexive and symmetric but not transitive |
-| 3. Covered concept | Miscellaneous Exercise, question 6 |
-| 4. Book pages | 16 |
-| 5. Learning objective | Count reflexive and symmetric relations containing two given pairs that are not transitive. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q6 |
-| 11. Key takeaway | Build the forced relation, test the property that must fail, then try the remaining pairs in their groups. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | A is one, two, three. How many relations contain one two and one three, are reflexive and symmetric, but are not transitive? The options are one, two, three and four. Pause and try it. | Options: (A) $1$ (B) $2$ (C) $3$ (D) $4$. |
-| 0:40-1:40 | Collect what is forced. Reflexivity gives the three diagonal pairs. We are given one two and one three, and symmetry adds two one and three one. | $R_1 = \{(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)\}$. |
-| 1:40-2:30 | Is this transitive? Two one and one three are in it, but two three is not. So R one is one of the relations we want. | $(2,1), (1,3) \in R_1$, $(2,3) \notin R_1$. |
-| 2:30-3:20 | Only two three and three two remain, and symmetry makes them enter together. Adding them gives all nine pairs, which is transitive, so it does not count. | $R_1 \cup \{(2,3),(3,2)\} = A \times A$. |
-| 3:20-4:00 | There is exactly one relation of the required kind. The answer is option A. | Answer: (A) $1$. |
-
-**8. Equations and diagrams**
-
-- $R_1$ has $7$ pairs; $A \times A$ has $9$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Which pairs do reflexivity and symmetry force, given $(1,2)$ and $(1,3)$? | $(1,1)$, $(2,2)$, $(3,3)$, $(2,1)$ and $(3,1)$ |
-| 1:40 | Is the relation built so far transitive? Look at $(2,1)$ and $(1,3)$. | No: $(2,3)$ is missing. |
-
-**13. Post-video check**
-
-1. A reflexive and symmetric relation on $\{1,2,3\}$ contains $(2,3)$. Which other pair joining different elements must it contain? Answer: $(3,2)$
-2. How many reflexive and symmetric relations are there on $\{1,2,3\}$ in all? Answer: $8$
-
-#### Video C1-V566: Equivalence relations containing one pair
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C1-V566 (slot M5.S32.T32.C166.VID1) |
-| 2. Title | Equivalence relations containing one pair |
-| 3. Covered concept | Miscellaneous Exercise, question 7 |
-| 4. Book pages | 16 |
-| 5. Learning objective | Count the equivalence relations on three elements that contain a given pair. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q7 |
-| 11. Key takeaway | There is no equivalence relation strictly between the smallest one containing the pair and the universal relation. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A is one, two, three. How many equivalence relations contain one two? The options are one, two, three and four. Pause and try it. | Options: (A) $1$ (B) $2$ (C) $3$ (D) $4$. |
-| 0:35-1:30 | Forced pairs first: the diagonal, one two, and by symmetry two one. This relation is already transitive, so it is an equivalence relation. | $R_1 = \{(1,1),(2,2),(3,3),(1,2),(2,1)\}$. |
-| 1:30-2:30 | Now add any one of one three, three one, two three or three two. Symmetry adds its reverse, and transitivity through one two then forces the other two pairs. We reach all of A cross A. | For example $(1,3) \Rightarrow (3,1)$, $(2,3)$, $(3,2)$. |
-| 2:30-3:00 | So there are exactly two such relations: the smallest one and the universal one. The answer is option B. | Answer: (B) $2$. |
-
-**8. Equations and diagrams**
-
-- $R_1$ and $A \times A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Which pairs must every equivalence relation containing $(1,2)$ have? | $(1,1)$, $(2,2)$, $(3,3)$, $(1,2)$, $(2,1)$ |
-| 1:30 | What happens if one of $(1,3)$, $(3,1)$, $(2,3)$, $(3,2)$ is added? | All the others are forced, giving the universal relation. |
-
-**13. Post-video check**
-
-1. How many equivalence relations are there on $\{1,2,3\}$ in all? Answer: $5$
-2. How many equivalence relations are there on $\{1,2\}$? Answer: $2$
-
 ### Tool specifications
 
 None in this module.
@@ -7391,8 +4872,6 @@ None in this module.
 
 If $R_1$ and $R_2$ are equivalence relations in a set $A$, show that $R_1 \cap R_2$ is also an equivalence relation.
 
-Solution video: C1-V551 (specification under Video specifications).
-
 Solution:
 1. Since $R_1$ and $R_2$ are equivalence relations, $(a, a) \in R_1$ and $(a, a) \in R_2$ for all $a \in A$. So $(a, a) \in R_1 \cap R_2$ for all $a$: $R_1 \cap R_2$ is reflexive.
 2. $(a, b) \in R_1 \cap R_2 \Rightarrow (a, b) \in R_1$ and $(a, b) \in R_2 \Rightarrow (b, a) \in R_1$ and $(b, a) \in R_2 \Rightarrow (b, a) \in R_1 \cap R_2$. So $R_1 \cap R_2$ is symmetric.
@@ -7404,8 +4883,6 @@ Answer: $R_1 \cap R_2$ is reflexive, symmetric and transitive, hence an equivale
 **Example 19** (hard, p13)
 
 Let $R$ be a relation on the set $A$ of ordered pairs of positive integers defined by $(x, y)\,R\,(u, v)$ if and only if $xv = yu$. Show that $R$ is an equivalence relation.
-
-Solution video: C1-V552 (specification under Video specifications).
 
 Solution:
 1. Clearly $(x, y)\,R\,(x, y)$ for all $(x, y) \in A$, since $xy = yx$. So $R$ is reflexive.
@@ -7423,8 +4900,6 @@ Let $X = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}$. Let $R_1$ be a relation in $X$ given by
 
 Diagram slot (solution side): *Three classes by remainder*. The numbers $1$ to $9$ gathered into the three sets $\{1, 4, 7\}$, $\{2, 5, 8\}$ and $\{3, 6, 9\}$. Drawing: Three separate rounded boxes side by side. First box, outline blue #0072B2, holding 1, 4, 7. Second box, outline orange #E69F00, holding 2, 5, 8. Third box, outline pink #CC79A7, holding 3, 6, 9. In each box the three numbers are placed at the corners of a triangle joined by thin grey #6B7280 segments. Under the three boxes: differences: 3, 6.
 
-Solution video: C1-V553 (specification under Video specifications).
-
 Solution:
 1. The characteristic of the sets $\{1, 4, 7\}$, $\{2, 5, 8\}$ and $\{3, 6, 9\}$ is that the difference between any two elements of one of these sets is a multiple of $3$. They collect the elements of $X$ with remainders $1$, $2$ and $0$ on division by $3$.
 2. $(x, y) \in R_1 \Rightarrow x - y$ is a multiple of $3 \Rightarrow \{x, y\} \subset \{1, 4, 7\}$ or $\{x, y\} \subset \{2, 5, 8\}$ or $\{x, y\} \subset \{3, 6, 9\} \Rightarrow (x, y) \in R_2$. Hence $R_1 \subset R_2$.
@@ -7436,8 +4911,6 @@ Answer: $R_1 \subset R_2$ and $R_2 \subset R_1$, so $R_1 = R_2$.
 **Example 21** (medium, p14)
 
 Let $f : X \to Y$ be a function. Define a relation $R$ in $X$ given by $R = \{(a, b) : f(a) = f(b)\}$. Examine whether $R$ is an equivalence relation or not.
-
-Solution video: C1-V554 (specification under Video specifications).
 
 Solution:
 1. For every $a \in X$, $(a, a) \in R$, since $f(a) = f(a)$. So $R$ is reflexive.
@@ -7451,8 +4924,6 @@ Answer: $R$ is an equivalence relation.
 
 Find the number of all one-one functions from set $A = \{1, 2, 3\}$ to itself.
 
-Solution video: C1-V555 (specification under Video specifications).
-
 Solution:
 1. A one-one function from $\{1, 2, 3\}$ to itself is simply a permutation on the three symbols $1$, $2$, $3$.
 2. Therefore the total number of one-one maps from $\{1, 2, 3\}$ to itself is the same as the total number of permutations on three symbols $1$, $2$, $3$.
@@ -7463,8 +4934,6 @@ Answer: $6$
 **Example 23** (hard, p14)
 
 Let $A = \{1, 2, 3\}$. Then show that the number of relations containing $(1, 2)$ and $(2, 3)$ which are reflexive and transitive but not symmetric is three.
-
-Solution video: C1-V556 (specification under Video specifications).
 
 Solution:
 1. The smallest relation $R_1$ containing $(1, 2)$ and $(2, 3)$ which is reflexive and transitive but not symmetric is $\{(1, 1), (2, 2), (3, 3), (1, 2), (2, 3), (1, 3)\}$.
@@ -7478,8 +4947,6 @@ Answer: There are exactly three such relations: $R_1$, $R_1 \cup \{(2, 1)\}$ and
 **Example 24** (medium, p14)
 
 Show that the number of equivalence relation in the set $\{1, 2, 3\}$ containing $(1, 2)$ and $(2, 1)$ is two.
-
-Solution video: C1-V557 (specification under Video specifications).
 
 Solution:
 1. The smallest equivalence relation $R_1$ containing $(1, 2)$ and $(2, 1)$ is $\{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)\}$.
@@ -7495,8 +4962,6 @@ Answer: There are two: $R_1$ and the universal relation.
 Consider the identity function $I_{\mathbb{N}} : \mathbb{N} \to \mathbb{N}$ defined as $I_{\mathbb{N}}(x) = x$ $\forall x \in \mathbb{N}$. Show that although $I_{\mathbb{N}}$ is onto but $I_{\mathbb{N}} + I_{\mathbb{N}} : \mathbb{N} \to \mathbb{N}$ defined as  
 $(I_{\mathbb{N}} + I_{\mathbb{N}})(x) = I_{\mathbb{N}}(x) + I_{\mathbb{N}}(x) = x + x = 2x$ is not onto.
 
-Solution video: C1-V558 (specification under Video specifications).
-
 Solution:
 1. Clearly $I_{\mathbb{N}}$ is onto, since every $x \in \mathbb{N}$ is the image of $x$.
 2. But $I_{\mathbb{N}} + I_{\mathbb{N}}$ is not onto: we can find an element $3$ in the co-domain $\mathbb{N}$ such that there does not exist any $x$ in the domain $\mathbb{N}$ with $(I_{\mathbb{N}} + I_{\mathbb{N}})(x) = 2x = 3$.
@@ -7508,8 +4973,6 @@ Answer: $I_{\mathbb{N}}$ is onto, but $I_{\mathbb{N}} + I_{\mathbb{N}}$ is not o
 Consider a function $f : \left[0, \frac{\pi}{2}\right] \to \mathbb{R}$ given by $f(x) = \sin x$ and $g : \left[0, \frac{\pi}{2}\right] \to \mathbb{R}$ given by $g(x) = \cos x$. Show that $f$ and $g$ are one-one, but $f + g$ is not one-one.
 
 Diagram slot (solution side): *Sine, cosine and their sum on a quarter turn*. Graphs of $\sin x$, $\cos x$ and $\sin x + \cos x$ for $0 \leq x \leq \frac{\pi}{2}$, with the two end points of the sum marked at height $1$. Drawing: Axes x and y with arrowheads, horizontal range from 0 to π/2, vertical range from 0 to 1.6, ticks at 0 and π/2 on the horizontal axis and at 1 on the vertical axis. Draw y = sin x in blue #0072B2 rising from (0, 0) to (π/2, 1), y = cos x in orange #E69F00 falling from (0, 1) to (π/2, 0), and y = sin x + cos x in green #009E73 starting at height 1, rising to about 1.41 at the middle and returning to height 1. Mark pink #CC79A7 dots at the two ends of the green curve and join them with a dashed horizontal line at height 1. Label each curve.
-
-Solution video: C1-V559 (specification under Video specifications).
 
 Solution:
 1. For any two distinct elements $x_1$ and $x_2$ in $\left[0, \frac{\pi}{2}\right]$, $\sin x_1 \neq \sin x_2$ and $\cos x_1 \neq \cos x_2$, since sine increases and cosine decreases on this interval. So both $f$ and $g$ are one-one.
@@ -7525,8 +4988,6 @@ Answer: $f$ and $g$ are one-one, but $f + g$ is not, as $(f+g)(0) = (f+g)\left(\
 
 Given a non empty set $X$, consider $P(X)$ which is the set of all subsets of $X$. Define the relation $R$ in $P(X)$ as follows:  
 For subsets $A$, $B$ in $P(X)$, $ARB$ if and only if $A \subset B$. Is $R$ an equivalence relation on $P(X)$? Justify your answer.
-
-Solution video: C1-V562 (specification under Video specifications).
 
 Hints:
 1. Test the three properties one at a time, with $A$, $B$, $C$ as general subsets of $X$.
@@ -7548,8 +5009,6 @@ Common wrong responses:
 **Miscellaneous Exercise, Q4** (medium, p15, (b) guided practice with hints)
 
 Find the number of all onto functions from the set $\{1, 2, 3, \ldots, n\}$ to itself.
-
-Solution video: C1-V563 (specification under Video specifications).
 
 Hints:
 1. The domain and the co-domain are the same finite set.
@@ -7575,8 +5034,6 @@ Let $A = \{1, 2, 3\}$. Then number of equivalence relations containing $(1, 2)$ 
 (C) $3$  
 (D) $4$
 
-Solution video: C1-V566 (specification under Video specifications).
-
 Hints:
 1. Which pairs do reflexivity and symmetry force once $(1, 2)$ is present?
 2. Is the relation made of the forced pairs already transitive?
@@ -7599,8 +5056,6 @@ Common wrong responses:
 
 Show that the function $f : \mathbb{R} \to \mathbb{R}$ given by $f(x) = x^3$ is injective.
 
-Solution video: C1-V561 (specification under Video specifications).
-
 Solution:
 1. Let $f(x_1) = f(x_2)$, that is $x_1^3 = x_2^3$. Then $(x_1 - x_2)(x_1^2 + x_1x_2 + x_2^2) = 0$.
 2. Now $x_1^2 + x_1x_2 + x_2^2 = \left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4}$, which is zero only if $x_2 = 0$ and $x_1 = 0$.
@@ -7613,8 +5068,6 @@ Answer: $x_1^3 = x_2^3 \Rightarrow x_1 = x_2$, so $f$ is injective.
 
 Let $A = \{-1, 0, 1, 2\}$, $B = \{-4, -2, 0, 2\}$ and $f, g : A \to B$ be functions defined by $f(x) = x^2 - x$, $x \in A$ and $g(x) = 2\left|x - \frac{1}{2}\right| - 1$, $x \in A$. Are $f$ and $g$ equal? Justify your answer. (Hint: One may note that two functions $f : A \to B$ and $g : A \to B$ such that $f(a) = g(a)$ $\forall a \in A$, are called equal functions).
 
-Solution video: C1-V564 (specification under Video specifications).
-
 Solution:
 1. At $x = -1$: $f(-1) = 1 + 1 = 2$ and $g(-1) = 2 \cdot \frac{3}{2} - 1 = 2$.
 2. At $x = 0$: $f(0) = 0$ and $g(0) = 2 \cdot \frac{1}{2} - 1 = 0$.
@@ -7624,15 +5077,13 @@ Solution:
 
 Answer: Yes, $f = g$, because $f(a) = g(a)$ for every $a \in A$.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Miscellaneous Exercise, Q1** (hard, p15, (a) solved in a video)
+**Miscellaneous Exercise, Q1** (hard, p15, (a) fully worked solution)
 
 Show that the function $f : \mathbb{R} \to \{x \in \mathbb{R} : -1 < x < 1\}$ defined by $f(x) = \frac{x}{1 + |x|}$, $x \in \mathbb{R}$ is one one and onto function.
 
 Diagram slot (solution side): *The graph stays between two horizontal lines*. The graph of $y = \frac{x}{1+|x|}$, rising through the origin and approaching the dashed lines $y = 1$ and $y = -1$ without meeting them. Drawing: Axes with arrowheads labelled X′, X, Y′, Y, origin O, horizontal range −6 to 6, vertical range −1.5 to 1.5. Draw the curve y = x/(1 + |x|) in blue #0072B2 through the points (−4, −0.8), (−1, −0.5), (0, 0), (1, 0.5), (4, 0.8). Draw dashed grey #6B7280 horizontal lines at heights 1 and −1, labelled y = 1 and y = −1. Label the curve y = x/(1 + |x|). No other numbers.
-
-Solution video: C1-V560 (specification under Video specifications).
 
 Solution:
 1. Since $1 + |x| > 0$, $f(x)$ has the same sign as $x$, and $f(x) = 0$ only for $x = 0$. Also $|f(x)| = \frac{|x|}{1 + |x|} < 1$, so the values lie in the co-domain.
@@ -7644,15 +5095,13 @@ Solution:
 
 Answer: $f$ is one-one and onto.
 
-**Miscellaneous Exercise, Q6** (medium, p16, (a) solved in a video)
+**Miscellaneous Exercise, Q6** (medium, p16, (a) fully worked solution)
 
 Let $A = \{1, 2, 3\}$. Then number of relations containing $(1, 2)$ and $(1, 3)$ which are reflexive and symmetric but not transitive is  
 (A) $1$  
 (B) $2$  
 (C) $3$  
 (D) $4$
-
-Solution video: C1-V565 (specification under Video specifications).
 
 Solution:
 1. A reflexive and symmetric relation containing $(1, 2)$ and $(1, 3)$ must contain $R_1 = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (1, 3), (3, 1)\}$.
@@ -7674,12 +5123,12 @@ Answer: (A) $1$
 
 | Miscellaneous Exercise question | Assignment | Level | Module |
 |---|---|---|---|
-| Misc Q1 | (a) solved in a video | hard | M5 |
+| Misc Q1 | (a) fully worked solution | hard | M5 |
 | Misc Q2 | (c) independent practice | medium | M5 |
 | Misc Q3 | (b) guided practice with hints | medium | M5 |
 | Misc Q4 | (b) guided practice with hints | medium | M5 |
 | Misc Q5 | (c) independent practice | easy | M5 |
-| Misc Q6 | (a) solved in a video | medium | M5 |
+| Misc Q6 | (a) fully worked solution | medium | M5 |
 | Misc Q7 | (b) guided practice with hints | medium | M5 |
 
 ### Spaced-review plan
@@ -7745,7 +5194,7 @@ Answer: (A) $1$
 
 | Question | Assignment | Module |
 |---|---|---|
-| 1.1 Q1 | (a) solved in a video | M1 |
+| 1.1 Q1 | (a) fully worked solution | M1 |
 | 1.1 Q2 | (b) guided practice with hints | M1 |
 | 1.1 Q3 | (c) independent practice | M1 |
 | 1.1 Q4 | (b) guided practice with hints | M1 |
@@ -7753,16 +5202,16 @@ Answer: (A) $1$
 | 1.1 Q6 | (b) guided practice with hints | M1 |
 | 1.1 Q7 | (c) independent practice | M2 |
 | 1.1 Q8 | (b) guided practice with hints | M2 |
-| 1.1 Q9 | (a) solved in a video | M2 |
+| 1.1 Q9 | (a) fully worked solution | M2 |
 | 1.1 Q10 | (b) guided practice with hints | M2 |
-| 1.1 Q11 | (a) solved in a video | M2 |
+| 1.1 Q11 | (a) fully worked solution | M2 |
 | 1.1 Q12 | (b) guided practice with hints | M2 |
 | 1.1 Q13 | (c) independent practice | M2 |
 | 1.1 Q14 | (b) guided practice with hints | M2 |
 | 1.1 Q15 | (c) independent practice | M2 |
 | 1.1 Q16 | (c) independent practice | M2 |
 | 1.2 Q1 | (b) guided practice with hints | M3 |
-| 1.2 Q2 | (a) solved in a video | M3 |
+| 1.2 Q2 | (a) fully worked solution | M3 |
 | 1.2 Q3 | (b) guided practice with hints | M3 |
 | 1.2 Q4 | (c) independent practice | M3 |
 | 1.2 Q5 | (c) independent practice | M3 |
@@ -7770,15 +5219,15 @@ Answer: (A) $1$
 | 1.2 Q7 | (b) guided practice with hints | M3 |
 | 1.2 Q8 | (b) guided practice with hints | M3 |
 | 1.2 Q9 | (b) guided practice with hints | M3 |
-| 1.2 Q10 | (a) solved in a video | M3 |
+| 1.2 Q10 | (a) fully worked solution | M3 |
 | 1.2 Q11 | (b) guided practice with hints | M3 |
 | 1.2 Q12 | (c) independent practice | M3 |
-| Misc Q1 | (a) solved in a video | M5 |
+| Misc Q1 | (a) fully worked solution | M5 |
 | Misc Q2 | (c) independent practice | M5 |
 | Misc Q3 | (b) guided practice with hints | M5 |
 | Misc Q4 | (b) guided practice with hints | M5 |
 | Misc Q5 | (c) independent practice | M5 |
-| Misc Q6 | (a) solved in a video | M5 |
+| Misc Q6 | (a) fully worked solution | M5 |
 | Misc Q7 | (b) guided practice with hints | M5 |
 
 ### Deleted or absent: not covered

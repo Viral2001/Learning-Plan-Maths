@@ -1,5 +1,9 @@
 # Adding the pipeline media to a Class 11 or 12 plan
 
+> **7 December 2026, supersedes anything below about solution videos:** textbook questions and their solutions carry
+> **no video** (`question_videos=False`, the default). Videos belong to teaching cards only. Plans built before this
+> that still carry solution videos set `question_videos=True` in `chapter.py` (only Class 11 Chapter 4).
+
 The lesson text, questions and solutions of these two chapters are written and independently
 reviewed, and version 1 is live. The user pointed out that the media do not follow the pipeline used
 in the latest Class 6-8 maths plans. Your job is to add the missing media **specifications** (empty

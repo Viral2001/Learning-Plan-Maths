@@ -781,377 +781,6 @@ Concept image slot: *The ideas of order and address on one sheet*. A concept map
 1. Does a $3 \times 7$ matrix have an entry $a_{73}$? Answer: No. It has only $3$ rows.
 2. How many orders are possible for a matrix with $4$ elements? Answer: $3$: $1 \times 4$, $2 \times 2$, $4 \times 1$.
 
-#### Video C3-V151: Solved: Factory Workers as a Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V151 (slot M1.S5.T5.C8.VID1) |
-| 2. Title | Solved: Factory Workers as a Matrix |
-| 3. Covered concept | Writing a table of data as a 3 by 2 matrix and reading one entry |
-| 4. Book pages | 37 to 38 |
-| 5. Learning objective | Represent the data of three factories as a $3 \times 2$ matrix and interpret one entry. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 1 |
-| 11. Key takeaway | Let the required order decide what rows and columns stand for, then read an entry row first. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Three factories and two kinds of worker. We want a three by two matrix, and the meaning of the entry in the third row and second column. Pause and try it first. | Table of men and women: factory I $30$, $25$; factory II $25$, $31$; factory III $27$, $26$. |
-| 0:40-1:15 | The order decides the layout. Three rows and two columns, so the factories must be the rows and the kinds of worker the columns. | An empty $3 \times 2$ grid with rows I, II, III and columns men, women. |
-| 1:15-2:00 | Copy each number into its own place, one factory at a time. Then pause and say what the entry in row three, column two counts. | $A = \begin{bmatrix}30 & 25\\25 & 31\\27 & 26\end{bmatrix}$ filled row by row. |
-| 2:00-2:30 | The third row belongs to factory three and the second column to women workers. So twenty six is the number of women workers in factory three. | $a_{32} = 26$ circled: women workers in factory III. |
-
-**8. Equations and diagrams**
-
-- $A = \begin{bmatrix}30 & 25\\25 & 31\\27 & 26\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try the question. For a $3 \times 2$ matrix of this data, what must the rows stand for? | The three factories. |
-| 1:50 | What does the entry in the third row and second column count? | The number of women workers in factory III. |
-
-**13. Post-video check**
-
-1. In $\begin{bmatrix}30 & 25\\25 & 31\\27 & 26\end{bmatrix}$ the rows are factories I, II, III and the columns are men and women. What does the entry in row $2$, column $1$ count? Answer: The men workers in factory II, which is $25$.
-2. If the two kinds of worker were the rows and the three factories the columns, what would the order be? Answer: $2 \times 3$
-
-#### Video C3-V152: Solved: All Orders for Eight Elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V152 (slot M1.S5.T5.C10.VID1) |
-| 2. Title | Solved: All Orders for Eight Elements |
-| 3. Covered concept | Possible orders of a matrix from its number of elements |
-| 4. Book pages | 38 |
-| 5. Learning objective | Find every possible order of a matrix with a given number of elements. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 2 |
-| 11. Key takeaway | Possible orders come from all ordered pairs $(m, n)$ with $mn$ equal to the number of elements. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A matrix has eight elements. What orders can it have? Pause and try before watching. | Eight loose tiles waiting to be arranged. |
-| 0:30-1:00 | A matrix of order m by n has m rows with n entries each, so it has m n entries. We need natural numbers whose product is eight. | $mn = 8$ with $m, n \in \mathbb{N}$. |
-| 1:00-1:30 | Take the possible numbers of rows in turn. Only a divisor of eight will leave a whole number of columns. Pause and write every ordered pair. | $n = \frac{8}{m}$ |
-| 1:30-2:00 | The pairs are one and eight, eight and one, four and two, two and four. Each gives one order. A turned rectangle counts again, because its shape differs. | $1 \times 8$, $8 \times 1$, $4 \times 2$, $2 \times 4$ |
-
-**8. Equations and diagrams**
-
-- $mn = 8$
-- $(1, 8)$, $(8, 1)$, $(4, 2)$, $(2, 4)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try it. For order $m \times n$, how is the number of elements related to $m$ and $n$? | The number of elements is $mn$. |
-| 1:20 | Write every ordered pair $(m, n)$ of natural numbers with $mn = 8$. | $(1, 8)$, $(8, 1)$, $(4, 2)$, $(2, 4)$ |
-
-**13. Post-video check**
-
-1. How many orders are possible for a matrix with $7$ elements? Answer: $2$: $1 \times 7$ and $7 \times 1$.
-2. How many orders are possible for a matrix with $16$ elements? Answer: $5$: $1 \times 16$, $2 \times 8$, $4 \times 4$, $8 \times 2$, $16 \times 1$.
-
-#### Video C3-V153: Solved: A 3 by 2 Matrix from a Modulus Rule
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V153 (slot M1.S8.T8.C20.VID1) |
-| 2. Title | Solved: A 3 by 2 Matrix from a Modulus Rule |
-| 3. Covered concept | Constructing a matrix whose general element involves a modulus |
-| 4. Book pages | 38 |
-| 5. Learning objective | Construct the $3 \times 2$ matrix with $a_{ij} = \frac{1}{2}\vert i - 3j\vert $. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 3 |
-| 11. Key takeaway | Draw the shape, substitute the row and column numbers, and deal with the modulus before halving. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Construct a three by two matrix whose general element is half the modulus of i minus three j. Pause and have a go. | $a_{ij} = \frac{1}{2}\vert i - 3j\vert $, order $3 \times 2$. |
-| 0:35-1:10 | Write the empty shape first. Three rows, so i takes the values one, two, three. Two columns, so j takes one and two. | $\begin{bmatrix}a_{11} & a_{12}\\a_{21} & a_{22}\\a_{31} & a_{32}\end{bmatrix}$ |
-| 1:10-2:00 | Row one: put i equal to one. Work inside the modulus, take its size, then halve. The modulus turns a negative result into a positive one. | $a_{11} = \frac{1}{2}\vert 1 - 3 \times 1\vert  = 1$, $a_{12} = \frac{1}{2}\vert 1 - 3 \times 2\vert  = \frac{5}{2}$ |
-| 2:00-2:45 | Row two, with i equal to two. Pause and find both entries. | $a_{21} = \frac{1}{2}\vert 2 - 3 \times 1\vert  = \frac{1}{2}$, $a_{22} = \frac{1}{2}\vert 2 - 3 \times 2\vert  = 2$ |
-| 2:45-3:30 | Row three. Pause and find both entries before they appear. Then place the six values. | $a_{31} = 0$, $a_{32} = \frac{3}{2}$; $A = \begin{bmatrix}1 & \frac{5}{2}\\\frac{1}{2} & 2\\0 & \frac{3}{2}\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $a_{ij} = \frac{1}{2}|i - 3j|$
-- $A = \begin{bmatrix}1 & \frac{5}{2}\\\frac{1}{2} & 2\\0 & \frac{3}{2}\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the construction. How many entries must you calculate? | $6$ |
-| 2:08 | Find $a_{21}$ and $a_{22}$. | $a_{21} = \frac{1}{2}$ and $a_{22} = 2$ |
-| 2:50 | Find $a_{31}$ and $a_{32}$. | $a_{31} = 0$ and $a_{32} = \frac{3}{2}$ |
-
-**13. Post-video check**
-
-1. With $a_{ij} = \frac{1}{2}|i - 3j|$, what would $a_{13}$ be in a matrix with three columns? Answer: $4$
-2. For $a_{ij} = |2i - j|$, what is $a_{13}$? Answer: $1$
-
-#### Video C3-V154: Solved: Reading Order and Entries
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V154 (slot M1.S6.T6.C12.VID1) |
-| 2. Title | Solved: Reading Order and Entries |
-| 3. Covered concept | Order, number of elements and entries of a given matrix |
-| 4. Book pages | 42 |
-| 5. Learning objective | State the order and number of elements of a matrix and read named entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q1 |
-| 11. Key takeaway | The first suffix picks the row and the second picks the column. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Here is a matrix A. We want its order, its number of elements, and five named entries. Pause and try all three parts first. | $A = \begin{bmatrix}2 & 5 & 19 & -7\\35 & -2 & \frac{5}{2} & 12\\\sqrt{3} & 1 & -5 & 17\end{bmatrix}$; ask $a_{13}, a_{21}, a_{33}, a_{24}, a_{23}$. |
-| 0:35-1:05 | Count the lines across: three rows. Count the lines down: four columns. Rows are always said first. | Order $3 \times 4$. |
-| 1:05-1:25 | Each of the three rows holds four entries, so we multiply. | $3 \times 4 = 12$ |
-| 1:25-2:00 | For each address, go down to the row first, then across to the column. For row one, column three, we land on nineteen. Pause and read the other four. | $a_{13} = 19$ circled. |
-| 2:00-2:30 | Row two, column one is thirty five. Row three, column three is minus five. Row two, column four is twelve. Row two, column three is five halves. | $a_{21} = 35$, $a_{33} = -5$, $a_{24} = 12$, $a_{23} = \frac{5}{2}$ |
-
-**8. Equations and diagrams**
-
-- Order $3 \times 4$, number of elements $12$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try the three parts. How many rows does the matrix have? | $3$ |
-| 1:45 | Read $a_{21}$, $a_{33}$, $a_{24}$ and $a_{23}$. | $35$, $-5$, $12$, $\frac{5}{2}$ |
-
-**13. Post-video check**
-
-1. In $\begin{bmatrix}2 & 5 & 19 & -7\\35 & -2 & \frac{5}{2} & 12\\\sqrt{3} & 1 & -5 & 17\end{bmatrix}$, what is $a_{34}$? Answer: $17$
-2. In the same matrix, what is $a_{14}$? Answer: $-7$
-
-#### Video C3-V155: Solved: Orders for 24 and for 13 Elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V155 (slot M1.S6.T6.C14.VID1) |
-| 2. Title | Solved: Orders for 24 and for 13 Elements |
-| 3. Covered concept | Possible orders for a composite and a prime number of elements |
-| 4. Book pages | 42 |
-| 5. Learning objective | List all possible orders for a given number of elements without missing any. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q2 |
-| 11. Key takeaway | List the divisors in order, pair each with its partner, and count both ways round. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A matrix has twenty four elements. Which orders are possible? And if it has thirteen? Pause and try both. | Two questions: $24$ elements, $13$ elements. |
-| 0:35-1:05 | An order m by n holds m n entries. So we hunt for all ordered pairs of natural numbers with the required product. | $mn = 24$ |
-| 1:05-1:50 | Take m from small to large and keep only divisors of twenty four. The list opens with one and twenty four, then two and twelve. Pause and complete it. | $(1, 24)$, $(2, 12)$, then $(3, 8)$, $(4, 6)$, $(6, 4)$, $(8, 3)$, $(12, 2)$, $(24, 1)$. |
-| 1:50-2:25 | Now thirteen. It is a prime number, so think about what can divide it. Pause before the pairs appear. | $mn = 13$ |
-| 2:25-3:00 | Only one and thirteen divide it, in either order. Write every pair as an order and remember that reversed pairs are different shapes. | For $24$: $1 \times 24$, $2 \times 12$, $3 \times 8$, $4 \times 6$, $6 \times 4$, $8 \times 3$, $12 \times 2$, $24 \times 1$. For $13$: $1 \times 13$, $13 \times 1$. |
-
-**8. Equations and diagrams**
-
-- $mn = 24$
-- $mn = 13$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try it. In the first part, what must the product of the numbers of rows and columns be? | $24$ |
-| 1:25 | Complete the list of ordered pairs with product $24$. | $(3, 8)$, $(4, 6)$, $(6, 4)$, $(8, 3)$, $(12, 2)$, $(24, 1)$ |
-| 2:12 | Which ordered pairs of natural numbers have product $13$? | $(1, 13)$ and $(13, 1)$ |
-
-**13. Post-video check**
-
-1. How many orders are possible for a matrix with $20$ elements? Answer: $6$
-2. How many orders are possible for a matrix with $11$ elements? Answer: $2$
-
-#### Video C3-V156: Solved: Orders for 18 and for 5 Elements
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V156 (slot M1.S6.T6.C16.VID1) |
-| 2. Title | Solved: Orders for 18 and for 5 Elements |
-| 3. Covered concept | Possible orders from pairs of divisors |
-| 4. Book pages | 42 |
-| 5. Learning objective | Find all possible orders for 18 elements and for 5 elements. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q3 |
-| 11. Key takeaway | Divisors come in pairs, and each unequal pair gives two different orders. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | What orders can a matrix with eighteen elements have? What about five elements? Pause and write your lists. | $18$ elements, $5$ elements. |
-| 0:35-1:20 | We need m n equal to eighteen. A neat way is to take each small divisor with its partner, and then turn each pair round. | $1$ with $18$, $2$ with $9$, $3$ with $6$, each pair then reversed. |
-| 1:20-1:50 | That gives six ordered pairs. Now five. Pause and decide which orders it allows. | $(1, 18)$, $(2, 9)$, $(3, 6)$, $(6, 3)$, $(9, 2)$, $(18, 1)$ |
-| 1:50-2:30 | Five is prime, so only a single row or a single column is possible. Write the pairs as orders. | For $18$: $1 \times 18$, $2 \times 9$, $3 \times 6$, $6 \times 3$, $9 \times 2$, $18 \times 1$. For $5$: $1 \times 5$, $5 \times 1$. |
-
-**8. Equations and diagrams**
-
-- $mn = 18$
-- $mn = 5$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try it. For $18$ elements, what equation must $m$ and $n$ satisfy? | $mn = 18$ |
-| 1:35 | Which orders are possible for $5$ elements? | $1 \times 5$ and $5 \times 1$ |
-
-**13. Post-video check**
-
-1. How many orders are possible for a matrix with $28$ elements? Answer: $6$
-2. A matrix has $23$ elements. Write its possible orders. Answer: $1 \times 23$ and $23 \times 1$
-
-#### Video C3-V157: Solved: Three Rules, Three 2 by 2 Matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V157 (slot M1.S9.T9.C22.VID1) |
-| 2. Title | Solved: Three Rules, Three 2 by 2 Matrices |
-| 3. Covered concept | Constructing 2 by 2 matrices from rules with squares and quotients |
-| 4. Book pages | 42 |
-| 5. Learning objective | Construct $2 \times 2$ matrices from three different formulas for $a_{ij}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q4 |
-| 11. Key takeaway | Work inside the bracket first, keep the row and column numbers in their own places, then square and divide. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Construct a two by two matrix for each of three rules. Pause and try all three. | (i) $a_{ij} = \frac{(i + j)^2}{2}$ (ii) $a_{ij} = \frac{i}{j}$ (iii) $a_{ij} = \frac{(i + 2j)^2}{2}$ |
-| 0:30-0:50 | Draw the shape once. Four places and four addresses serve all three rules. | $\begin{bmatrix}a_{11} & a_{12}\\a_{21} & a_{22}\end{bmatrix}$ |
-| 0:50-1:45 | Rule one: add the suffixes, square, then halve. Swapping the suffixes does not change their sum, so two of the entries agree. | $a_{11} = \frac{2^2}{2} = 2$, $a_{12} = a_{21} = \frac{3^2}{2} = \frac{9}{2}$, $a_{22} = \frac{4^2}{2} = 8$ |
-| 1:45-2:35 | Rule two: row number divided by column number. Pause first. Swapping the suffixes turns the fraction upside down. | $a_{11} = 1$, $a_{12} = \frac{1}{2}$, $a_{21} = 2$, $a_{22} = 1$ |
-| 2:35-3:30 | Rule three doubles only the column number. Pause and work out the four brackets before squaring. | $a_{11} = \frac{3^2}{2} = \frac{9}{2}$, $a_{12} = \frac{5^2}{2} = \frac{25}{2}$, $a_{21} = \frac{4^2}{2} = 8$, $a_{22} = \frac{6^2}{2} = 18$ |
-| 3:30-4:00 | Place each set of four values into the shape. | (i) $\begin{bmatrix}2 & \frac{9}{2}\\\frac{9}{2} & 8\end{bmatrix}$ (ii) $\begin{bmatrix}1 & \frac{1}{2}\\2 & 1\end{bmatrix}$ (iii) $\begin{bmatrix}\frac{9}{2} & \frac{25}{2}\\8 & 18\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $a_{ij} = \frac{(i + j)^2}{2}$
-- $a_{ij} = \frac{i}{j}$
-- $a_{ij} = \frac{(i + 2j)^2}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try all three. In rule (i), what is the value of the bracket $(i + j)$ for $a_{12}$? | $3$ |
-| 1:55 | For rule (ii), find $a_{12}$ and $a_{21}$. | $a_{12} = \frac{1}{2}$ and $a_{21} = 2$ |
-| 2:48 | For rule (iii), find $i + 2j$ for $a_{11}$, $a_{12}$, $a_{21}$ and $a_{22}$. | $3$, $5$, $4$, $6$ |
-
-**13. Post-video check**
-
-1. For $a_{ij} = \frac{(i + j)^2}{2}$, what is $a_{23}$ in a larger matrix? Answer: $\frac{25}{2}$
-2. For $a_{ij} = \frac{i}{j}$, what is $a_{32}$? Answer: $\frac{3}{2}$
-3. For $a_{ij} = \frac{(i + 2j)^2}{2}$, what is $a_{13}$? Answer: $\frac{49}{2}$
-
-#### Video C3-V103: Solved: Two 3 by 4 Matrices from Rules
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V103 (slot M1.S9.T9.C24.VID1) |
-| 2. Title | Solved: Two 3 by 4 Matrices from Rules |
-| 3. Covered concept | Constructing a matrix from a formula for its general element |
-| 4. Book pages | 42 |
-| 5. Learning objective | Construct a $3 \times 4$ matrix from a formula for $a_{ij}$, including a formula with a modulus. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q5 |
-| 11. Key takeaway | Fix the grid first, then substitute the row number for i and the column number for j in every position. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Construct a three by four matrix for each of two rules. Pause and try both first. | (i) $a_{ij} = \frac{1}{2}\vert -3i + j\vert $ (ii) $a_{ij} = 2i - j$, each of order $3 \times 4$. |
-| 0:30-0:50 | Draw the empty grid first. Three rows, so i runs from one to three. Four columns, so j runs from one to four. | An empty $3 \times 4$ grid with rows labelled $i = 1, 2, 3$ and columns $j = 1, 2, 3, 4$. |
-| 0:50-1:40 | For the first rule, work row by row. In row one the inside is minus three plus j. Take its size, then halve it. Row one gives one, a half, zero, a half. Now pause and fill row two. | Row $1$: $\frac{1}{2}\vert -3 + j\vert $ gives $1, \frac{1}{2}, 0, \frac{1}{2}$. Row $2$: $\frac{1}{2}\vert -6 + j\vert $ gives $\frac{5}{2}, 2, \frac{3}{2}, 1$. |
-| 1:40-2:10 | In row three the inside is minus nine plus j. Its size, halved, gives four, seven halves, three and five halves. | Row $3$: $\frac{1}{2}\vert -9 + j\vert $; (i) $\begin{bmatrix}1 & \frac{1}{2} & 0 & \frac{1}{2}\\\frac{5}{2} & 2 & \frac{3}{2} & 1\\4 & \frac{7}{2} & 3 & \frac{5}{2}\end{bmatrix}$ |
-| 2:10-3:10 | For the second rule, each row has its own short form: two minus j, then four minus j, then six minus j. Pause and write all three rows. Notice that one step right takes away one, and one step down adds two. | Rows $2 - j$, $4 - j$, $6 - j$; (ii) $\begin{bmatrix}1 & 0 & -1 & -2\\3 & 2 & 1 & 0\\5 & 4 & 3 & 2\end{bmatrix}$ |
-| 3:10-3:30 | Here are the two answers side by side. The first rule can never give a negative entry, because of the modulus. | (i) $\begin{bmatrix}1 & \frac{1}{2} & 0 & \frac{1}{2}\\\frac{5}{2} & 2 & \frac{3}{2} & 1\\4 & \frac{7}{2} & 3 & \frac{5}{2}\end{bmatrix}$ (ii) $\begin{bmatrix}1 & 0 & -1 & -2\\3 & 2 & 1 & 0\\5 & 4 & 3 & 2\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $a_{ij} = \frac{1}{2}|-3i + j|$
-- $a_{ij} = 2i - j$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try both constructions. How many entries does each matrix have? | $12$ |
-| 1:20 | Fill the second row of part (i) before it appears. | $\frac{5}{2}, 2, \frac{3}{2}, 1$ |
-| 2:25 | Write the three rows of part (ii). | $1, 0, -1, -2$; $3, 2, 1, 0$; $5, 4, 3, 2$ |
-
-**13. Post-video check**
-
-1. With $a_{ij} = \frac{1}{2}|-3i + j|$, what would $a_{15}$ be in a matrix with five columns? Answer: $1$
-2. With $a_{ij} = 2i - j$, what would $a_{42}$ be in a matrix with four rows? Answer: $6$
-
-#### Video C3-V158: Solved: Counting Matrices of Zeros and Ones
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V158 (slot M1.S9.T9.C26.VID1) |
-| 2. Title | Solved: Counting Matrices of Zeros and Ones |
-| 3. Covered concept | Number of 3 by 3 matrices with each entry 0 or 1 |
-| 4. Book pages | 43 |
-| 5. Learning objective | Count matrices of a given order when each entry has two choices. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q10 |
-| 11. Key takeaway | The number of choices is the base and the number of places is the power. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | How many three by three matrices have every entry zero or one? The choices are twenty seven, eighteen, eighty one and five hundred and twelve. Pause and decide. | (A) $27$ (B) $18$ (C) $81$ (D) $512$ |
-| 0:40-1:10 | First count the places that need filling: three rows of three. | An empty $3 \times 3$ grid with places numbered $1$ to $9$. |
-| 1:10-2:00 | Try a smaller case, one row with two places. Every choice for the first place can go with every choice for the second, so there are two times two matrices. | A choice tree for a $1 \times 2$ matrix with four ends. |
-| 2:00-2:35 | With nine places, each place again chooses on its own. Do the choices add or multiply? Pause and write the count as a power. | The nine places of the $3 \times 3$ grid, each marked $0$ or $1$. |
-| 2:35-3:00 | The choices multiply, they do not add. So the count is two to the power nine, which is five hundred and twelve. The answer is option D. | $2 \times 2 \times \cdots \times 2$ with nine factors; $2^9 = 512$, option (D). |
-
-**8. Equations and diagrams**
-
-- $2^{3 \times 3} = 2^9 = 512$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. How many separate places does a $3 \times 3$ matrix have? | $9$ |
-| 2:15 | Nine places, two independent choices in each. Write the number of matrices as a power. | $2^9$ |
-
-**13. Post-video check**
-
-1. How many matrices of order $2 \times 3$ have every entry $0$ or $1$? Answer: $64$
-2. How many matrices of order $2 \times 2$ have every entry equal to $1$, $2$ or $3$? Answer: $81$
-
 ### Tool specifications
 
 #### Tool C3-T101: Matrix Builder
@@ -1223,8 +852,6 @@ Factory II: men workers $25$, women workers $31$
 Factory III: men workers $27$, women workers $26$  
 Represent the above information in the form of a $3 \times 2$ matrix. What does the entry in the third row and second column represent?
 
-Solution video: C3-V151 (specification under Video specifications).
-
 Solution:
 1. A $3 \times 2$ matrix has $3$ rows and $2$ columns, so the three factories become the rows and the two kinds of worker become the columns.
 2. $A = \begin{bmatrix}30 & 25\\25 & 31\\27 & 26\end{bmatrix}$
@@ -1236,8 +863,6 @@ Answer: $A = \begin{bmatrix}30 & 25\\25 & 31\\27 & 26\end{bmatrix}$; the entry $
 
 If a matrix has $8$ elements, what are the possible orders it can have?
 
-Solution video: C3-V152 (specification under Video specifications).
-
 Solution:
 1. A matrix of order $m \times n$ has $mn$ elements, so we need all ordered pairs $(m, n)$ of natural numbers with $mn = 8$.
 2. These pairs are $(1, 8)$, $(8, 1)$, $(4, 2)$ and $(2, 4)$.
@@ -1247,8 +872,6 @@ Answer: $1 \times 8$, $8 \times 1$, $4 \times 2$, $2 \times 4$
 **Example 3** (medium, p38)
 
 Construct a $3 \times 2$ matrix whose elements are given by $a_{ij} = \frac{1}{2}|i - 3j|$.
-
-Solution video: C3-V153 (specification under Video specifications).
 
 Solution:
 1. A general $3 \times 2$ matrix is $A = \begin{bmatrix}a_{11} & a_{12}\\a_{21} & a_{22}\\a_{31} & a_{32}\end{bmatrix}$, with $i = 1, 2, 3$ and $j = 1, 2$.
@@ -1263,8 +886,6 @@ Answer: $A = \begin{bmatrix}1 & \frac{5}{2}\\\frac{1}{2} & 2\\0 & \frac{3}{2}\en
 **Exercise 3.1, Q2** (easy, p42, (b) guided practice with hints)
 
 If a matrix has $24$ elements, what are the possible orders it can have? What, if it has $13$ elements?
-
-Solution video: C3-V155 (specification under Video specifications).
 
 Hints:
 1. What equation links the order $m \times n$ with the number of elements?
@@ -1288,8 +909,6 @@ Construct a $2 \times 2$ matrix, $A = [a_{ij}]$, whose elements are given by:
 (i) $a_{ij} = \frac{(i + j)^2}{2}$  
 (ii) $a_{ij} = \frac{i}{j}$  
 (iii) $a_{ij} = \frac{(i + 2j)^2}{2}$
-
-Solution video: C3-V157 (specification under Video specifications).
 
 Hints:
 1. Write the empty shape first, with the four positions $(1, 1)$, $(1, 2)$, $(2, 1)$, $(2, 2)$.
@@ -1316,8 +935,6 @@ The number of all possible matrices of order $3 \times 3$ with each entry $0$ or
 (C) $81$  
 (D) $512$
 
-Solution video: C3-V158 (specification under Video specifications).
-
 Hints:
 1. How many separate positions does a $3 \times 3$ matrix have?
 2. How many choices does each position have, and does one choice restrict another?
@@ -1343,8 +960,6 @@ In the matrix $A = \begin{bmatrix}2 & 5 & 19 & -7\\35 & -2 & \frac{5}{2} & 12\\\
 (ii) The number of elements,  
 (iii) Write the elements $a_{13}$, $a_{21}$, $a_{33}$, $a_{24}$, $a_{23}$.
 
-Solution video: C3-V154 (specification under Video specifications).
-
 Solution:
 1. (i) There are $3$ rows and $4$ columns, so the order is $3 \times 4$.
 2. (ii) The number of elements is $3 \times 4 = 12$.
@@ -1356,8 +971,6 @@ Answer: (i) $3 \times 4$. (ii) $12$. (iii) $a_{13} = 19$, $a_{21} = 35$, $a_{33}
 
 If a matrix has $18$ elements, what are the possible orders it can have? What, if it has $5$ elements?
 
-Solution video: C3-V156 (specification under Video specifications).
-
 Solution:
 1. We need all ordered pairs $(m, n)$ of natural numbers with $mn$ equal to the number of elements.
 2. For $18$: $(1, 18)$, $(2, 9)$, $(3, 6)$, $(6, 3)$, $(9, 2)$, $(18, 1)$.
@@ -1365,15 +978,13 @@ Solution:
 
 Answer: For $18$ elements: $1 \times 18$, $2 \times 9$, $3 \times 6$, $6 \times 3$, $9 \times 2$, $18 \times 1$. For $5$ elements: $1 \times 5$, $5 \times 1$.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 3.1, Q5** (medium, p42, (a) solved in a video)
+**Exercise 3.1, Q5** (medium, p42, (a) fully worked solution)
 
 Construct a $3 \times 4$ matrix, whose elements are given by:  
 (i) $a_{ij} = \frac{1}{2}|-3i + j|$  
 (ii) $a_{ij} = 2i - j$
-
-Solution video: C3-V103 (specification under Video specifications).
 
 Solution:
 1. Here $i = 1, 2, 3$ gives the rows and $j = 1, 2, 3, 4$ gives the columns.
@@ -1868,254 +1479,6 @@ Concept image slot: *Types of matrices and the equality test on one sheet*. A ma
 1. To which of these types does $\begin{bmatrix}-2 & 0\\0 & -2\end{bmatrix}$ not belong: square, scalar, identity? Answer: Identity.
 2. Find $t$ if $\begin{bmatrix}t & 4\end{bmatrix} = \begin{bmatrix}9 & 4\end{bmatrix}$. Answer: $t = 9$
 
-#### Video C3-V251: Solved: Six Unknowns from Equal Matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V251 (slot M2.S15.T15.C37.VID1) |
-| 2. Title | Solved: Six Unknowns from Equal Matrices |
-| 3. Covered concept | Finding unknowns by comparing the nine positions of two equal matrices |
-| 4. Book pages | 41 |
-| 5. Learning objective | Find the unknowns in a pair of equal matrices by equating corresponding elements. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 4 |
-| 11. Key takeaway | Equate corresponding elements, solve the equations one by one, and check the places with no unknowns. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Two three by three matrices are equal. Find a, b, c, x, y and z. Pause and try it first. | $\begin{bmatrix}x+3 & z+4 & 2y-7\\-6 & a-1 & 0\\b-3 & -21 & 0\end{bmatrix} = \begin{bmatrix}0 & 6 & 3y-2\\-6 & -3 & 2c+2\\2b+4 & -21 & 0\end{bmatrix}$ |
-| 0:35-1:10 | Equal matrices agree position by position. So each of the nine places gives a statement. | Position (1, 1) lit in both matrices, then the others in turn. |
-| 1:10-2:15 | Take the top row. Pause and write its three equations. Then solve them one at a time, keeping y terms together in the third. | $x + 3 = 0$, so $x = -3$; $z + 4 = 6$, so $z = 2$; $2y - 7 = 3y - 2$, so $y = -5$. |
-| 2:15-3:20 | The rest of the unknowns come from three more positions. Be careful with b, which appears on both sides. Pause and solve its equation. | $a - 1 = -3$, so $a = -2$; $0 = 2c + 2$, so $c = -1$; $b - 3 = 2b + 4$, so $b = -7$. |
-| 3:20-4:00 | The three places not used hold minus six, minus twenty one and zero on both sides, so they are already true. Here are all six values. | $-6 = -6$, $-21 = -21$, $0 = 0$; $a = -2$, $b = -7$, $c = -1$, $x = -3$, $y = -5$, $z = 2$. |
-
-**8. Equations and diagrams**
-
-- $x + 3 = 0$, $z + 4 = 6$, $2y - 7 = 3y - 2$
-- $a - 1 = -3$, $0 = 2c + 2$, $b - 3 = 2b + 4$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try it first. How many positions can be compared? | $9$ |
-| 1:18 | Write the three equations given by the top row. | $x + 3 = 0$, $z + 4 = 6$, $2y - 7 = 3y - 2$ |
-| 2:35 | Solve $b - 3 = 2b + 4$. | $b = -7$ |
-
-**13. Post-video check**
-
-1. Find $x$ if $\begin{bmatrix}x - 4\\7\end{bmatrix} = \begin{bmatrix}1\\7\end{bmatrix}$. Answer: $x = 5$
-2. Find $y$ and $z$ if $\begin{bmatrix}3y\\z + 1\end{bmatrix} = \begin{bmatrix}y + 8\\0\end{bmatrix}$. Answer: $y = 4$, $z = -1$
-
-#### Video C3-V252: Solved: Two Pairs of Simultaneous Equations
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V252 (slot M2.S15.T15.C39.VID1) |
-| 2. Title | Solved: Two Pairs of Simultaneous Equations |
-| 3. Covered concept | Unknowns that share positions in a matrix equation |
-| 4. Book pages | 41 to 42 |
-| 5. Learning objective | Solve a matrix equation whose positions give two pairs of simultaneous equations. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 5 |
-| 11. Key takeaway | Group the equations by the unknowns they share, solve each pair, and check every position. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find a, b, c and d from this matrix equation. Pause and try it first. | $\begin{bmatrix}2a+b & a-2b\\5c-d & 4c+3d\end{bmatrix} = \begin{bmatrix}4 & -3\\11 & 24\end{bmatrix}$ |
-| 0:30-1:10 | Equate corresponding elements. The four equations fall into two pairs: one pair holds a and b, the other holds c and d. | $2a + b = 4$, $a - 2b = -3$; $5c - d = 11$, $4c + 3d = 24$. |
-| 1:10-2:20 | Solve the first pair by substitution. Pause and make b the subject. Putting it into the second equation leaves only a. | $b = 4 - 2a$; $a - 2(4 - 2a) = -3$; $5a = 5$; $a = 1$, $b = 2$. |
-| 2:20-3:30 | The same idea works for the second pair, this time by making d the subject. Pause and finish it yourself. | $d = 5c - 11$; $4c + 3(5c - 11) = 24$; $19c = 57$; $c = 3$, $d = 4$. |
-| 3:30-4:00 | Check by putting all four values back. Every position matches the right hand side. | $\begin{bmatrix}4 & -3\\11 & 24\end{bmatrix}$; $a = 1$, $b = 2$, $c = 3$, $d = 4$. |
-
-**8. Equations and diagrams**
-
-- $2a + b = 4$, $a - 2b = -3$
-- $5c - d = 11$, $4c + 3d = 24$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try it first. How many ordinary equations does this matrix equation give? | $4$ |
-| 1:22 | Make $b$ the subject of $2a + b = 4$. | $b = 4 - 2a$ |
-| 2:30 | Solve $5c - d = 11$ together with $4c + 3d = 24$. | $c = 3$, $d = 4$ |
-
-**13. Post-video check**
-
-1. Solve $\begin{bmatrix}a + b & a - b\end{bmatrix} = \begin{bmatrix}9 & 1\end{bmatrix}$. Answer: $a = 5$, $b = 4$
-2. Solve $\begin{bmatrix}2c + d & c - d\end{bmatrix} = \begin{bmatrix}8 & 1\end{bmatrix}$. Answer: $c = 3$, $d = 2$
-
-#### Video C3-V203: Solved: Unknowns from Equal Matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V203 (slot M2.S16.T16.C41.VID1) |
-| 2. Title | Solved: Unknowns from Equal Matrices |
-| 3. Covered concept | Solving three kinds of equality problems |
-| 4. Book pages | 42 |
-| 5. Learning objective | Find unknown entries when matching positions give direct, product and simultaneous equations. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q6 |
-| 11. Key takeaway | Write one equation for each position, and keep every solution the equations allow. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Three matrix equations, and in each we want x, y and z. Pause and try them first. | (i) $\begin{bmatrix}4 & 3\\x & 5\end{bmatrix} = \begin{bmatrix}y & z\\1 & 5\end{bmatrix}$ (ii) $\begin{bmatrix}x+y & 2\\5+z & xy\end{bmatrix} = \begin{bmatrix}6 & 2\\5 & 8\end{bmatrix}$ (iii) $\begin{bmatrix}x+y+z\\x+z\\y+z\end{bmatrix} = \begin{bmatrix}9\\5\\7\end{bmatrix}$ |
-| 0:35-1:10 | Both sides of each equation have the same order, so match position with position. In part one every unknown faces a number, so read the values directly. | (i) $y = 4$, $z = 3$, $x = 1$. |
-| 1:10-2:20 | In part two the sum of x and y is six, their product is eight, and five plus z is five. Pause and find every ordered pair x, y. The two numbers are the roots of a quadratic, and either one can be x. | $x + y = 6$, $xy = 8$, $5 + z = 5$; $t^2 - 6t + 8 = 0$; $(x, y) = (4, 2)$ or $(2, 4)$, with $z = 0$. |
-| 2:20-3:30 | Part three is a column matrix, so it gives three equations. Subtracting one equation from another removes two unknowns at a time. Pause and find y. | $x + y + z = 9$, $x + z = 5$, $y + z = 7$; $y = 9 - 5 = 4$; $x = 9 - 7 = 2$; $z = 5 - 2 = 3$. |
-| 3:30-4:00 | Here are all the answers. In part two, keep both solutions. | (i) $x = 1$, $y = 4$, $z = 3$ (ii) $x = 4$, $y = 2$, $z = 0$ or $x = 2$, $y = 4$, $z = 0$ (iii) $x = 2$, $y = 4$, $z = 3$ |
-
-**8. Equations and diagrams**
-
-- $x + y = 6$, $xy = 8$
-- $x + y + z = 9$, $x + z = 5$, $y + z = 7$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try all three. In part (i), which position holds $x$? | Row $2$, column $1$. |
-| 1:30 | Two numbers add to $6$ and multiply to $8$. Write every ordered pair $(x, y)$. | $(4, 2)$ and $(2, 4)$. |
-| 2:40 | Use $x + y + z = 9$ and $x + z = 5$ to find $y$. | $y = 4$ |
-
-**13. Post-video check**
-
-1. A matrix equality gives $x + y = 5$ and $xy = 6$. Write every ordered pair $(x, y)$. Answer: $(2, 3)$ and $(3, 2)$
-2. Find $p$, $q$ and $r$ if $\begin{bmatrix}p+q+r\\p+r\\q+r\end{bmatrix} = \begin{bmatrix}6\\4\\5\end{bmatrix}$. Answer: $p = 1$, $q = 2$, $r = 3$
-
-#### Video C3-V253: Solved: Choosing Which Equation to Use First
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V253 (slot M2.S16.T16.C43.VID1) |
-| 2. Title | Solved: Choosing Which Equation to Use First |
-| 3. Covered concept | Four unknowns from four positions of equal matrices |
-| 4. Book pages | 42 |
-| 5. Learning objective | Solve for four unknowns from a matrix equation in a sensible order. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q7 |
-| 11. Key takeaway | Start with the equations that share the fewest unknowns and carry each value forward. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find a, b, c and d from this equation. Pause and try it first. | $\begin{bmatrix}a-b & 2a+c\\2a-b & 3c+d\end{bmatrix} = \begin{bmatrix}-1 & 5\\0 & 13\end{bmatrix}$ |
-| 0:30-1:00 | One equation for each position. Notice which letters each one contains. | $a - b = -1$, $2a + c = 5$, $2a - b = 0$, $3c + d = 13$. |
-| 1:00-1:55 | Two equations contain only a and b, and both have minus b. So subtracting one from the other removes b. Pause and subtract. Then b follows from a minus b. | $(2a - b) - (a - b) = 0 - (-1)$, so $a = 1$; then $b = 2$. |
-| 1:55-2:25 | With a known, the equation two a plus c now has a single unknown. | $2(1) + c = 5$, so $c = 3$. |
-| 2:25-3:00 | And with c known, the last equation gives d. Pause and find it. | $3(3) + d = 13$, so $d = 4$. |
-| 3:00-3:30 | Put the four values back into the left hand matrix to check every position. | $\begin{bmatrix}-1 & 5\\0 & 13\end{bmatrix}$; $a = 1$, $b = 2$, $c = 3$, $d = 4$. |
-
-**8. Equations and diagrams**
-
-- $a - b = -1$, $2a + c = 5$, $2a - b = 0$, $3c + d = 13$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try it first. Which two positions involve only $a$ and $b$? | The top left and bottom left positions: $a - b = -1$ and $2a - b = 0$. |
-| 1:20 | Subtract $a - b = -1$ from $2a - b = 0$. What do you get? | $a = 1$ |
-| 2:35 | With $c = 3$, find $d$ from $3c + d = 13$. | $d = 4$ |
-
-**13. Post-video check**
-
-1. Solve $\begin{bmatrix}p - q & 2p - q\end{bmatrix} = \begin{bmatrix}2 & 7\end{bmatrix}$. Answer: $p = 5$, $q = 3$
-2. If $3c + d = 10$ and $c = 4$, what is $d$? Answer: $-2$
-
-#### Video C3-V254: Solved: When Is a Matrix Square?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V254 (slot M2.S12.T12.C31.VID1) |
-| 2. Title | Solved: When Is a Matrix Square? |
-| 3. Covered concept | The condition for a matrix of order m by n to be square |
-| 4. Book pages | 43 |
-| 5. Learning objective | Identify the condition on the order for a matrix to be square. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q8 |
-| 11. Key takeaway | A matrix of order $m \times n$ is square exactly when $m = n$. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A matrix of order m by n is square under which condition? Pause and choose an option first. | $A = [a_{ij}]_{m \times n}$. (A) $m < n$ (B) $m > n$ (C) $m = n$ (D) None of these |
-| 0:30-1:05 | Read the small order beside the bracket. The first letter counts the rows and the second counts the columns. Before reading on, recall what the word square asks of these two counts. | $m$ rows, $n$ columns. |
-| 1:05-1:35 | Test the first two options with shapes. Two rows and five columns gives a long, low rectangle. Five rows and two columns gives a tall one. Neither is square. | A $2 \times 5$ shape and a $5 \times 2$ shape, both crossed. |
-| 1:35-2:00 | A square matrix has as many rows as columns, so m must equal n. The answer is option C. | (C) $m = n$ |
-
-**8. Equations and diagrams**
-
-- Square matrix: number of rows $=$ number of columns
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try it first. In $[a_{ij}]_{m \times n}$, what do $m$ and $n$ count? | $m$ counts the rows and $n$ counts the columns. |
-| 1:28 | Which option describes a square matrix? | (C) $m = n$ |
-
-**13. Post-video check**
-
-1. A square matrix has $49$ elements. What is its order? Answer: $7 \times 7$
-2. For which value of $n$ is a $6 \times n$ matrix square? Answer: $n = 6$
-
-#### Video C3-V255: Solved: When No Value Works
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V255 (slot M2.S16.T16.C45.VID1) |
-| 2. Title | Solved: When No Value Works |
-| 3. Covered concept | Deciding whether two matrices can be made equal |
-| 4. Book pages | 43 |
-| 5. Learning objective | Check that one value of each unknown satisfies every position of a matrix equation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.1 Q9 |
-| 11. Key takeaway | A value must satisfy every position that contains it; if two positions disagree, the matrices cannot be equal. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Which values of x and y make these two matrices equal? One option says it is not possible. Pause and try it first. | $\begin{bmatrix}3x+7 & 5\\y+1 & 2-3x\end{bmatrix}$ and $\begin{bmatrix}0 & y-2\\8 & 4\end{bmatrix}$. (A) $x = \frac{-1}{3}$, $y = 7$ (B) Not possible to find (C) $y = 7$, $x = \frac{-2}{3}$ (D) $x = \frac{-1}{3}$, $y = \frac{-2}{3}$ |
-| 0:35-1:10 | Equal matrices must agree in all four places. Write all four equations before choosing anything. | $3x + 7 = 0$, $5 = y - 2$, $y + 1 = 8$, $2 - 3x = 4$. |
-| 1:10-1:45 | Take the two equations with y. Pause and solve. Both give the same value, so y causes no trouble. | $y = 7$ from both. |
-| 1:45-2:50 | Now the two equations with x. Solve each one on its own. Pause before the values appear. | $3x + 7 = 0$ gives $x = -\frac{7}{3}$; $2 - 3x = 4$ gives $x = -\frac{2}{3}$. |
-| 2:50-3:30 | One letter cannot take two values, so no choice of x works. Option C satisfies the fourth position but not the first. The answer is B, not possible to find. | With $x = -\frac{2}{3}$: $3x + 7 = 5 \neq 0$. Answer (B). |
-
-**8. Equations and diagrams**
-
-- $3x + 7 = 0$, $5 = y - 2$, $y + 1 = 8$, $2 - 3x = 4$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try it first. How many equations must hold for the two matrices to be equal? | $4$ |
-| 1:15 | Solve $5 = y - 2$ and $y + 1 = 8$. Do they agree? | Yes, both give $y = 7$. |
-| 2:00 | Solve $3x + 7 = 0$ and $2 - 3x = 4$ separately. | $x = -\frac{7}{3}$ and $x = -\frac{2}{3}$ |
-
-**13. Post-video check**
-
-1. Is there a value of $x$ with $\begin{bmatrix}2x & x + 1\end{bmatrix} = \begin{bmatrix}6 & 4\end{bmatrix}$? Answer: Yes, $x = 3$.
-2. Is there a value of $x$ with $\begin{bmatrix}x + 5 & 2x\end{bmatrix} = \begin{bmatrix}7 & 6\end{bmatrix}$? Answer: No. One position needs $x = 2$ and the other needs $x = 3$.
-
 ### Tool specifications
 
 #### Tool C3-T201: Type Detective
@@ -2184,8 +1547,6 @@ Concept image slot: *Types of matrices and the equality test on one sheet*. A ma
 If $\begin{bmatrix}x+3 & z+4 & 2y-7\\-6 & a-1 & 0\\b-3 & -21 & 0\end{bmatrix} = \begin{bmatrix}0 & 6 & 3y-2\\-6 & -3 & 2c+2\\2b+4 & -21 & 0\end{bmatrix}$  
 Find the values of $a$, $b$, $c$, $x$, $y$ and $z$.
 
-Solution video: C3-V251 (specification under Video specifications).
-
 Solution:
 1. The matrices are equal, so their corresponding elements are equal.
 2. $x + 3 = 0$, $z + 4 = 6$, $2y - 7 = 3y - 2$.
@@ -2200,8 +1561,6 @@ Answer: $a = -2$, $b = -7$, $c = -1$, $x = -3$, $y = -5$, $z = 2$
 Find the values of $a$, $b$, $c$, and $d$ from the following equation:  
 $\begin{bmatrix}2a+b & a-2b\\5c-d & 4c+3d\end{bmatrix} = \begin{bmatrix}4 & -3\\11 & 24\end{bmatrix}$
 
-Solution video: C3-V252 (specification under Video specifications).
-
 Solution:
 1. By equality of matrices, equate corresponding elements: $2a + b = 4$, $a - 2b = -3$, $5c - d = 11$, $4c + 3d = 24$.
 2. From the first, $b = 4 - 2a$. Then $a - 2(4 - 2a) = -3$ gives $5a = 5$, so $a = 1$ and $b = 2$.
@@ -2215,8 +1574,6 @@ Answer: $a = 1$, $b = 2$, $c = 3$, $d = 4$
 
 Find the value of $a$, $b$, $c$ and $d$ from the equation:  
 $\begin{bmatrix}a-b & 2a+c\\2a-b & 3c+d\end{bmatrix} = \begin{bmatrix}-1 & 5\\0 & 13\end{bmatrix}$
-
-Solution video: C3-V253 (specification under Video specifications).
 
 Hints:
 1. Write one equation for each of the four positions.
@@ -2243,8 +1600,6 @@ $\begin{bmatrix}3x+7 & 5\\y+1 & 2-3x\end{bmatrix}$, $\begin{bmatrix}0 & y-2\\8 &
 (B) Not possible to find  
 (C) $y = 7$, $x = \frac{-2}{3}$  
 (D) $x = \frac{-1}{3}$, $y = \frac{-2}{3}$
-
-Solution video: C3-V255 (specification under Video specifications).
 
 Hints:
 1. Write all four equations, one for each position.
@@ -2273,24 +1628,20 @@ $A = [a_{ij}]_{m \times n}$ is a square matrix, if
 (C) $m = n$  
 (D) None of these
 
-Solution video: C3-V254 (specification under Video specifications).
-
 Solution:
 1. A square matrix has as many rows as columns.
 2. Here there are $m$ rows and $n$ columns, so the condition is $m = n$.
 
 Answer: (C) $m = n$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 3.1, Q6** (medium, p42, (a) solved in a video)
+**Exercise 3.1, Q6** (medium, p42, (a) fully worked solution)
 
 Find the values of $x$, $y$ and $z$ from the following equations:  
 (i) $\begin{bmatrix}4 & 3\\x & 5\end{bmatrix} = \begin{bmatrix}y & z\\1 & 5\end{bmatrix}$  
 (ii) $\begin{bmatrix}x+y & 2\\5+z & xy\end{bmatrix} = \begin{bmatrix}6 & 2\\5 & 8\end{bmatrix}$  
 (iii) $\begin{bmatrix}x+y+z\\x+z\\y+z\end{bmatrix} = \begin{bmatrix}9\\5\\7\end{bmatrix}$
-
-Solution video: C3-V203 (specification under Video specifications).
 
 Solution:
 1. (i) Matching positions: $y = 4$, $z = 3$, $x = 1$.
@@ -2959,664 +2310,6 @@ Concept image slot: *Operations and laws of addition and scalars*. A summary she
 1. Is $A + B$ defined when $A$ and $B$ both have order $4 \times 2$? State the order of the sum. Answer: Yes, $4 \times 2$.
 2. Compute $2\begin{bmatrix}3 & 0\end{bmatrix} - \begin{bmatrix}1 & 5\end{bmatrix}$. Answer: $\begin{bmatrix}5 & -5\end{bmatrix}$
 
-#### Video C3-V351: Solved: Adding Matrices with Surds
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V351 (slot M3.S19.T19.C50.VID1) |
-| 2. Title | Solved: Adding Matrices with Surds |
-| 3. Covered concept | Sum of two 2 by 3 matrices with surd and fraction entries |
-| 4. Book pages | 44 |
-| 5. Learning objective | Check that a sum is defined and add corresponding entries, keeping surds exact. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 6 |
-| 11. Key takeaway | Check the orders, add partners, and leave surds in exact form. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find A plus B for these two matrices. Pause and try it first. | $A = \begin{bmatrix}\sqrt{3} & 1 & -1\\2 & 3 & 0\end{bmatrix}$, $B = \begin{bmatrix}2 & \sqrt{5} & 1\\-2 & 3 & \frac{1}{2}\end{bmatrix}$ |
-| 0:35-1:00 | Before adding, compare the orders. Both are two by three, so every entry has a partner. | Orders $2 \times 3$ and $2 \times 3$. |
-| 1:00-1:40 | Add the first rows place by place. Unlike terms, such as a surd and a whole number, stay as a sum. | Row $1$: $2 + \sqrt{3}$, $1 + \sqrt{5}$, $1 - 1 = 0$. |
-| 1:40-2:10 | Now the second row. Pause and add it yourself. | Row $2$: $2 - 2 = 0$, $3 + 3 = 6$, $0 + \frac{1}{2} = \frac{1}{2}$. |
-| 2:10-2:30 | Place both rows in a two by three matrix. | $A + B = \begin{bmatrix}2 + \sqrt{3} & 1 + \sqrt{5} & 0\\0 & 6 & \frac{1}{2}\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A + B = [a_{ij} + b_{ij}]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Is $A + B$ defined? Why? | Yes. Both matrices have order $2 \times 3$. |
-| 1:45 | Find the second row of the sum. | $0$, $6$, $\frac{1}{2}$ |
-
-**13. Post-video check**
-
-1. Compute $\begin{bmatrix}\sqrt{2} & 4\end{bmatrix} + \begin{bmatrix}1 & -4\end{bmatrix}$. Answer: $\begin{bmatrix}1 + \sqrt{2} & 0\end{bmatrix}$
-2. Compute $\begin{bmatrix}\frac{1}{3}\\-5\end{bmatrix} + \begin{bmatrix}\frac{2}{3}\\\sqrt{7}\end{bmatrix}$. Answer: $\begin{bmatrix}1\\-5 + \sqrt{7}\end{bmatrix}$
-
-#### Video C3-V352: Solved: Computing 2A Minus B
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V352 (slot M3.S22.T22.C56.VID1) |
-| 2. Title | Solved: Computing 2A Minus B |
-| 3. Covered concept | A scalar multiple combined with a difference |
-| 4. Book pages | 46 |
-| 5. Learning objective | Compute $2A - B$ by writing it as $2A + (-1)B$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 7 |
-| 11. Key takeaway | Turn the difference into a sum, scale first, then add. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find two A minus B. Pause and try it first. | $A = \begin{bmatrix}1 & 2 & 3\\2 & 3 & 1\end{bmatrix}$, $B = \begin{bmatrix}3 & -1 & 3\\-1 & 0 & 2\end{bmatrix}$ |
-| 0:35-1:05 | A difference is a sum in disguise. Write two A minus B as two A plus minus one times B. This way every sign is handled before we add. | $2A - B = 2A + (-1)B$ |
-| 1:05-1:40 | Double every entry of A. | $2A = \begin{bmatrix}2 & 4 & 6\\4 & 6 & 2\end{bmatrix}$ |
-| 1:40-2:10 | Next change the sign of every entry of B. Pause and write it. Negative entries become positive. | $(-1)B = \begin{bmatrix}-3 & 1 & -3\\1 & 0 & -2\end{bmatrix}$ |
-| 2:10-3:00 | Finally add the two matrices position by position. Pause before the result appears. | $\begin{bmatrix}2 - 3 & 4 + 1 & 6 - 3\\4 + 1 & 6 + 0 & 2 - 2\end{bmatrix} = \begin{bmatrix}-1 & 5 & 3\\5 & 6 & 0\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $2A - B = 2A + (-1)B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Rewrite $2A - B$ as a sum. | $2A + (-1)B$ |
-| 1:48 | Write $(-1)B$ for $B = \begin{bmatrix}3 & -1 & 3\\-1 & 0 & 2\end{bmatrix}$. | $\begin{bmatrix}-3 & 1 & -3\\1 & 0 & -2\end{bmatrix}$ |
-| 2:18 | Add $2A$ and $(-1)B$. | $\begin{bmatrix}-1 & 5 & 3\\5 & 6 & 0\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. With $A = \begin{bmatrix}1 & 2 & 3\\2 & 3 & 1\end{bmatrix}$ and $B = \begin{bmatrix}3 & -1 & 3\\-1 & 0 & 2\end{bmatrix}$, what is the entry in row $1$, column $1$ of $A - 2B$? Answer: $-5$
-2. Compute $2\begin{bmatrix}4 & 0\end{bmatrix} - \begin{bmatrix}-1 & 7\end{bmatrix}$. Answer: $\begin{bmatrix}9 & -7\end{bmatrix}$
-
-#### Video C3-V353: Solved: Finding X when 2A + 3X = 5B
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V353 (slot M3.S28.T28.C68.VID1) |
-| 2. Title | Solved: Finding X when 2A + 3X = 5B |
-| 3. Covered concept | Solving for an unknown matrix with the laws of addition |
-| 4. Book pages | 47 to 48 |
-| 5. Learning objective | Solve a linear matrix equation for the unknown matrix and compute it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 8 |
-| 11. Key takeaway | Isolate the unknown matrix with the laws first, then substitute and compute. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the matrix X such that two A plus three X equals five B. Pause and try it first. | $A = \begin{bmatrix}8 & 0\\4 & -2\\3 & 6\end{bmatrix}$, $B = \begin{bmatrix}2 & -2\\4 & 2\\-5 & 1\end{bmatrix}$, $2A + 3X = 5B$ |
-| 0:30-1:20 | Add minus two A to both sides. The commutative law lets us bring two A next to minus two A. | $2A + 3X - 2A = 5B - 2A$; $2A - 2A + 3X = 5B - 2A$ |
-| 1:20-1:55 | Minus two A is the additive inverse of two A, so we get O. And O is the additive identity, so three X stands alone. Pause and write X. | $O + 3X = 5B - 2A$; $3X = 5B - 2A$; $X = \frac{1}{3}(5B - 2A)$ |
-| 1:55-2:55 | Now compute inside the bracket. Scale B by five and A by minus two, then add. Pause before the sum appears. | $\begin{bmatrix}10 & -10\\20 & 10\\-25 & 5\end{bmatrix} + \begin{bmatrix}-16 & 0\\-8 & 4\\-6 & -12\end{bmatrix} = \begin{bmatrix}-6 & -10\\12 & 14\\-31 & -7\end{bmatrix}$ |
-| 2:55-4:00 | Last, multiply every entry by one third. Entries that do not divide exactly stay as fractions. X has three rows and two columns, like A and B. | $X = \begin{bmatrix}-2 & -\frac{10}{3}\\4 & \frac{14}{3}\\-\frac{31}{3} & -\frac{7}{3}\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $3X = 5B - 2A$
-- $X = \frac{1}{3}(5B - 2A)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What must be the order of $X$? | $3 \times 2$ |
-| 1:40 | From $3X = 5B - 2A$, write $X$. | $X = \frac{1}{3}(5B - 2A)$ |
-| 2:20 | Find $5B - 2A$. | $\begin{bmatrix}-6 & -10\\12 & 14\\-31 & -7\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Solve $2X = \begin{bmatrix}4 & -6\end{bmatrix} - \begin{bmatrix}2 & 4\end{bmatrix}$. Answer: $X = \begin{bmatrix}1 & -5\end{bmatrix}$
-2. If $4X = 3A$, write $X$ in terms of $A$. Answer: $X = \frac{3}{4}A$
-
-#### Video C3-V354: Solved: X and Y from Their Sum and Difference
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V354 (slot M3.S28.T28.C70.VID1) |
-| 2. Title | Solved: X and Y from Their Sum and Difference |
-| 3. Covered concept | Two unknown matrices from two equations |
-| 4. Book pages | 48 |
-| 5. Learning objective | Find two unknown matrices from their sum and their difference. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 9 |
-| 11. Key takeaway | Add to remove one unknown matrix, subtract to remove the other, then halve. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We know X plus Y and X minus Y. Find X and Y. Pause and try it first. | $X + Y = \begin{bmatrix}5 & 2\\0 & 9\end{bmatrix}$, $X - Y = \begin{bmatrix}3 & 6\\0 & -1\end{bmatrix}$ |
-| 0:35-1:10 | Add the two equations. Y and minus Y cancel, leaving two X. | $(X + X) + (Y - Y) = \begin{bmatrix}8 & 8\\0 & 8\end{bmatrix}$, so $2X = \begin{bmatrix}8 & 8\\0 & 8\end{bmatrix}$ |
-| 1:10-1:40 | Halve every entry to get X. | $X = \begin{bmatrix}4 & 4\\0 & 4\end{bmatrix}$ |
-| 1:40-2:40 | To remove X, subtract the second equation from the first. Pause and find two Y. Watch the lower right entry: nine minus minus one. | $(X - X) + (Y + Y) = \begin{bmatrix}2 & -4\\0 & 10\end{bmatrix}$, so $2Y = \begin{bmatrix}2 & -4\\0 & 10\end{bmatrix}$ |
-| 2:40-3:30 | Halve again, then check that X plus Y gives the first matrix we were told. | $Y = \begin{bmatrix}1 & -2\\0 & 5\end{bmatrix}$; $X + Y = \begin{bmatrix}5 & 2\\0 & 9\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $2X = (X + Y) + (X - Y)$
-- $2Y = (X + Y) - (X - Y)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What happens to $Y$ if the two equations are added? | It cancels, leaving $2X$. |
-| 1:55 | Subtract the second equation from the first. What is $2Y$? | $\begin{bmatrix}2 & -4\\0 & 10\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. If $X + Y = [10]$ and $X - Y = [4]$, find $X$ and $Y$. Answer: $X = [7]$, $Y = [3]$
-2. If $X + Y = \begin{bmatrix}1 & 6\end{bmatrix}$ and $X - Y = \begin{bmatrix}3 & -2\end{bmatrix}$, find $X$. Answer: $X = \begin{bmatrix}2 & 2\end{bmatrix}$
-
-#### Video C3-V355: Solved: Unknowns after Scaling and Adding
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V355 (slot M3.S28.T28.C72.VID1) |
-| 2. Title | Solved: Unknowns after Scaling and Adding |
-| 3. Covered concept | Unknown entries from a matrix equation with a scalar multiple |
-| 4. Book pages | 48 to 49 |
-| 5. Learning objective | Reduce the left side to one matrix and use equality to find unknown entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 10 |
-| 11. Key takeaway | Scale, add, and only then compare position by position. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find x and y from this equation. Pause and try it first. | $2\begin{bmatrix}x & 5\\7 & y-3\end{bmatrix} + \begin{bmatrix}3 & -4\\1 & 2\end{bmatrix} = \begin{bmatrix}7 & 6\\15 & 14\end{bmatrix}$ |
-| 0:35-1:10 | We cannot compare yet, because the left side is not a single matrix. First let the scalar reach every entry, including both parts of y minus three. | $\begin{bmatrix}2x & 10\\14 & 2y - 6\end{bmatrix} + \begin{bmatrix}3 & -4\\1 & 2\end{bmatrix} = \begin{bmatrix}7 & 6\\15 & 14\end{bmatrix}$ |
-| 1:10-1:45 | Now add on the left. | $\begin{bmatrix}2x + 3 & 6\\15 & 2y - 4\end{bmatrix} = \begin{bmatrix}7 & 6\\15 & 14\end{bmatrix}$ |
-| 1:45-2:30 | Equal matrices have equal corresponding entries. Pause and pick the two equations that hold the unknowns. The other two places already agree. | $2x + 3 = 7$, $2y - 4 = 14$ |
-| 2:30-3:00 | Solve each one. | $2x = 4$, $2y = 18$; $x = 2$, $y = 9$. |
-
-**8. Equations and diagrams**
-
-- $2x + 3 = 7$
-- $2y - 4 = 14$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What must be done to the first matrix before anything can be added? | Every entry is multiplied by $2$. |
-| 1:55 | Which two equations contain $x$ and $y$? | $2x + 3 = 7$ and $2y - 4 = 14$ |
-
-**13. Post-video check**
-
-1. If $3[x] + [2] = [14]$, find $x$. Answer: $x = 4$
-2. If $2\begin{bmatrix}1 & y\end{bmatrix} + \begin{bmatrix}0 & 3\end{bmatrix} = \begin{bmatrix}2 & 11\end{bmatrix}$, find $y$. Answer: $y = 4$
-
-#### Video C3-V356: Solved: Rice Sales of Two Farmers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V356 (slot M3.S28.T28.C74.VID1) |
-| 2. Title | Solved: Rice Sales of Two Farmers |
-| 3. Covered concept | Sum, difference and scalar multiple of sales data |
-| 4. Book pages | 49 to 50 |
-| 5. Learning objective | Use matrix operations to combine, compare and take a percentage of sales data. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 11 |
-| 11. Key takeaway | When tables share the same layout, sums, differences and percentages are single matrix operations. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Two farmers sell three kinds of rice. We have their sales in September and October. We want the combined sales, the decrease, and a two per cent profit on October. Pause and try it first. | Rows Ramkishan, Gurcharan Singh; columns Basmati, Permal, Naura. September $A = \begin{bmatrix}10{,}000 & 20{,}000 & 30{,}000\\50{,}000 & 30{,}000 & 10{,}000\end{bmatrix}$, October $B = \begin{bmatrix}5000 & 10{,}000 & 6000\\20{,}000 & 10{,}000 & 10{,}000\end{bmatrix}$. |
-| 0:40-1:35 | Both tables list the same farmers and varieties in the same places, so adding partners gives the combined sales. | $A + B = \begin{bmatrix}15{,}000 & 30{,}000 & 36{,}000\\70{,}000 & 40{,}000 & 20{,}000\end{bmatrix}$ |
-| 1:35-2:35 | Now the decrease from September to October. Pause and choose the order of subtraction. A decrease is the earlier amount minus the later one. | $A - B = \begin{bmatrix}5000 & 10{,}000 & 24{,}000\\30{,}000 & 20{,}000 & 0\end{bmatrix}$ |
-| 2:35-3:20 | Two per cent of every October sale is one scalar multiplying the whole matrix. Pause and write it. | $\frac{2}{100} \times B = 0.02B$ |
-| 3:20-4:00 | Multiply every entry. Each row now gives one farmer's profit on the three varieties, in rupees. | $0.02B = \begin{bmatrix}100 & 200 & 120\\400 & 200 & 200\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A + B$
-- $A - B$
-- $0.02B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which operation gives the combined sales of the two months? | The sum $A + B$. |
-| 1:50 | Which difference gives the decrease from September to October? | $A - B$, September minus October. |
-| 2:55 | Write $2\%$ of $B$ as a scalar multiple of $B$. | $0.02B$ |
-
-**13. Post-video check**
-
-1. Find the profit at $2\%$ on gross sales of ₹$45{,}000$. Answer: ₹$900$
-2. In $\begin{bmatrix}15{,}000 & 30{,}000 & 36{,}000\\70{,}000 & 40{,}000 & 20{,}000\end{bmatrix}$ the third column is Naura. What are the two farmers' total Naura sales together? Answer: ₹$56{,}000$
-
-#### Video C3-V357: Solved: Four Sums with Letters and Identities
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V357 (slot M3.S20.T20.C52.VID1) |
-| 2. Title | Solved: Four Sums with Letters and Identities |
-| 3. Covered concept | Adding matrices with algebraic, numerical and trigonometric entries |
-| 4. Book pages | 58 |
-| 5. Learning objective | Add matrices of the same order and simplify each entry with identities. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q2 |
-| 11. Key takeaway | Add partners first, then simplify every entry; every place may need its own identity. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Four sums to compute. Pause and try them first. | (i) $\begin{bmatrix}a & b\\-b & a\end{bmatrix} + \begin{bmatrix}a & b\\b & a\end{bmatrix}$ (ii) $\begin{bmatrix}a^2+b^2 & b^2+c^2\\a^2+c^2 & a^2+b^2\end{bmatrix} + \begin{bmatrix}2ab & 2bc\\-2ac & -2ab\end{bmatrix}$ (iii) $\begin{bmatrix}-1 & 4 & -6\\8 & 5 & 16\\2 & 8 & 5\end{bmatrix} + \begin{bmatrix}12 & 7 & 6\\8 & 0 & 5\\3 & 2 & 4\end{bmatrix}$ (iv) $\begin{bmatrix}\cos^2 x & \sin^2 x\\\sin^2 x & \cos^2 x\end{bmatrix} + \begin{bmatrix}\sin^2 x & \cos^2 x\\\cos^2 x & \sin^2 x\end{bmatrix}$ |
-| 0:30-1:10 | In every part the orders match, so we add partners. In part one the lower left place holds minus b and b, which cancel. | (i) $\begin{bmatrix}2a & 2b\\0 & 2a\end{bmatrix}$ |
-| 1:10-2:10 | In part two, do not stop at the sums. Each one has the shape of a square of a sum or of a difference. Pause and name the first. | (ii) $\begin{bmatrix}(a+b)^2 & (b+c)^2\\(a-c)^2 & (a-b)^2\end{bmatrix}$ |
-| 2:10-3:00 | Part three is plain arithmetic on nine places. Go row by row and watch the signs in the first row. | (iii) $\begin{bmatrix}11 & 11 & 0\\16 & 5 & 21\\5 & 10 & 9\end{bmatrix}$ |
-| 3:00-4:00 | In part four, each place adds a sine squared and a cosine squared of the same angle. Pause before the matrix appears. | (iv) $\begin{bmatrix}1 & 1\\1 & 1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $a^2 + b^2 \pm 2ab = (a \pm b)^2$
-- $\sin^2 x + \cos^2 x = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try all four. What do you check before adding any pair? | That the two matrices have the same order. |
-| 1:30 | Which square is $a^2 + b^2 + 2ab$? | $(a + b)^2$ |
-| 3:15 | What is each entry of the sum in part (iv)? | $\sin^2 x + \cos^2 x = 1$ |
-
-**13. Post-video check**
-
-1. Compute $\begin{bmatrix}p & q\end{bmatrix} + \begin{bmatrix}p & -q\end{bmatrix}$. Answer: $\begin{bmatrix}2p & 0\end{bmatrix}$
-2. Compute $\begin{bmatrix}-3 & 8\end{bmatrix} + \begin{bmatrix}5 & -8\end{bmatrix}$. Answer: $\begin{bmatrix}2 & 0\end{bmatrix}$
-
-#### Video C3-V358: Solved: Verifying a Regrouping
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V358 (slot M3.S25.T25.C64.VID1) |
-| 2. Title | Solved: Verifying a Regrouping |
-| 3. Covered concept | Computing a sum and a difference and verifying an identity for three matrices |
-| 4. Book pages | 59 |
-| 5. Learning objective | Verify a matrix statement by computing its two sides separately. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q4 |
-| 11. Key takeaway | To verify a statement, compute each side on its own and then compare entry by entry. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Compute A plus B and B minus C, and then verify that A plus the second equals the first minus C. Pause and try it first. | $A = \begin{bmatrix}1 & 2 & -3\\5 & 0 & 2\\1 & -1 & 1\end{bmatrix}$, $B = \begin{bmatrix}3 & -1 & 2\\4 & 2 & 5\\2 & 0 & 3\end{bmatrix}$, $C = \begin{bmatrix}4 & 1 & 2\\0 & 3 & 2\\1 & -2 & 3\end{bmatrix}$; verify $A + (B - C) = (A + B) - C$. |
-| 0:30-1:10 | All three are three by three. Add A and B place by place and keep the result for later. | $A + B = \begin{bmatrix}4 & 1 & -1\\9 & 2 & 7\\3 & -1 & 4\end{bmatrix}$ |
-| 1:10-1:55 | Now B minus C. Where C has a negative entry, subtracting it adds. Pause and check the middle place of the last row. | $B - C = \begin{bmatrix}-1 & -2 & 0\\4 & -1 & 3\\1 & 2 & 0\end{bmatrix}$ |
-| 1:55-2:40 | Left side: add A to B minus C. Pause and find its first row before it appears. | $A + (B - C) = \begin{bmatrix}0 & 0 & -3\\9 & -1 & 5\\2 & 1 & 1\end{bmatrix}$ |
-| 2:40-3:30 | Right side: compute it on its own, taking C away from A plus B. Do not copy the left side. | $(A + B) - C = \begin{bmatrix}0 & 0 & -3\\9 & -1 & 5\\2 & 1 & 1\end{bmatrix}$ |
-| 3:30-4:00 | The two sides have the same order and the same entry in every place, so the statement is verified. | $A + (B - C) = (A + B) - C$ |
-
-**8. Equations and diagrams**
-
-- $A + (B - C) = (A + B) - C$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try it first. Which two expressions must you compare at the end, each worked out separately? | $A + (B - C)$ and $(A + B) - C$ |
-| 1:25 | What is the entry in row $3$, column $2$ of $B - C$? | $0 - (-2) = 2$ |
-| 2:05 | Find the first row of $A + (B - C)$. | $0$, $0$, $-3$ |
-
-**13. Post-video check**
-
-1. With $A = \begin{bmatrix}1 & 2 & -3\\5 & 0 & 2\\1 & -1 & 1\end{bmatrix}$ and $C = \begin{bmatrix}4 & 1 & 2\\0 & 3 & 2\\1 & -2 & 3\end{bmatrix}$, what is the entry in row $1$, column $1$ of $A - C$? Answer: $-3$
-2. If $P = [5]$, $Q = [2]$ and $R = [-4]$, find $P + (Q - R)$. Answer: $[11]$
-
-#### Video C3-V359: Solved: A Combination that Vanishes
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V359 (slot M3.S23.T23.C58.VID1) |
-| 2. Title | Solved: A Combination that Vanishes |
-| 3. Covered concept | Scalar multiples of matrices with fractional entries |
-| 4. Book pages | 59 |
-| 5. Learning objective | Compute $3A - 5B$ for matrices with fractional entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q5 |
-| 11. Key takeaway | Scale before subtracting, and give a zero result as a zero matrix. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Compute three A minus five B. Every entry is a fraction or a whole number. Pause and try it first. | $A = \begin{bmatrix}\frac{2}{3} & 1 & \frac{5}{3}\\\frac{1}{3} & \frac{2}{3} & \frac{4}{3}\\\frac{7}{3} & 2 & \frac{2}{3}\end{bmatrix}$, $B = \begin{bmatrix}\frac{2}{5} & \frac{3}{5} & 1\\\frac{1}{5} & \frac{2}{5} & \frac{4}{5}\\\frac{7}{5} & \frac{6}{5} & \frac{2}{5}\end{bmatrix}$ |
-| 0:35-1:20 | Do not subtract yet. Scale each matrix first. Three times A cancels every denominator of three, and whole entries are tripled. | $3A = \begin{bmatrix}2 & 3 & 5\\1 & 2 & 4\\7 & 6 & 2\end{bmatrix}$ |
-| 1:20-1:55 | Now five times B. Pause and compute it, and compare with what you just found. | $5B = \begin{bmatrix}2 & 3 & 5\\1 & 2 & 4\\7 & 6 & 2\end{bmatrix}$ |
-| 1:55-2:30 | The two scaled matrices are equal, so every difference is zero. The answer is the three by three zero matrix, not the single number zero. | $3A - 5B = \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix} = O$ |
-
-**8. Equations and diagrams**
-
-- $3A - 5B = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What happens to the denominators in $A$ when you form $3A$? | They cancel. |
-| 1:30 | Compute $5B$. | $\begin{bmatrix}2 & 3 & 5\\1 & 2 & 4\\7 & 6 & 2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Compute $4\begin{bmatrix}\frac{3}{4} & \frac{1}{2}\end{bmatrix}$. Answer: $\begin{bmatrix}3 & 2\end{bmatrix}$
-2. Compute $6\begin{bmatrix}\frac{1}{2} & \frac{1}{3}\end{bmatrix} - \begin{bmatrix}3 & 2\end{bmatrix}$. Answer: $\begin{bmatrix}0 & 0\end{bmatrix}$
-
-#### Video C3-V360: Solved: Trigonometric Scalars
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V360 (slot M3.S23.T23.C60.VID1) |
-| 2. Title | Solved: Trigonometric Scalars |
-| 3. Covered concept | Simplifying a combination of matrices with cosine and sine as scalars |
-| 4. Book pages | 59 |
-| 5. Learning objective | Multiply matrices by trigonometric scalars, add them and simplify. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q6 |
-| 11. Key takeaway | A trigonometric value can act as a scalar; scale first, add, then use identities. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Simplify this expression with cosine theta and sine theta. Pause and try it first. | $\cos\theta \begin{bmatrix}\cos\theta & \sin\theta\\-\sin\theta & \cos\theta\end{bmatrix} + \sin\theta \begin{bmatrix}\sin\theta & -\cos\theta\\\cos\theta & \sin\theta\end{bmatrix}$ |
-| 0:35-1:20 | For a given angle, cosine theta and sine theta are just numbers, so each is a scalar and reaches every entry of its matrix. Start with the first term. | $\begin{bmatrix}\cos^2\theta & \cos\theta\sin\theta\\-\cos\theta\sin\theta & \cos^2\theta\end{bmatrix}$ |
-| 1:20-2:00 | Now the second term. Pause and write it, keeping the minus sign in its place. | $\begin{bmatrix}\sin^2\theta & -\sin\theta\cos\theta\\\sin\theta\cos\theta & \sin^2\theta\end{bmatrix}$ |
-| 2:00-2:35 | Add position by position. Look at the places off the diagonal and on it. Pause before simplifying. | Diagonal: $\cos^2\theta + \sin^2\theta$. Off diagonal: two terms of opposite sign. |
-| 2:35-3:00 | The off diagonal terms cancel and each diagonal entry is one. The expression is the identity matrix. | $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix} = I$ |
-
-**8. Equations and diagrams**
-
-- $\cos^2\theta + \sin^2\theta = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. In this expression, are $\cos\theta$ and $\sin\theta$ scalars or matrices? | Scalars. |
-| 1:28 | Write the second term as a single matrix. | $\begin{bmatrix}\sin^2\theta & -\sin\theta\cos\theta\\\sin\theta\cos\theta & \sin^2\theta\end{bmatrix}$ |
-| 2:15 | What does each diagonal entry equal, and each off diagonal entry? | Diagonal entries $1$, off diagonal entries $0$. |
-
-**13. Post-video check**
-
-1. Simplify $\cos^2\theta\,[1] + \sin^2\theta\,[1]$. Answer: $[1]$
-2. Simplify $\sin\theta\begin{bmatrix}\sin\theta & -\cos\theta\end{bmatrix} + \cos\theta\begin{bmatrix}\cos\theta & \sin\theta\end{bmatrix}$. Answer: $\begin{bmatrix}1 & 0\end{bmatrix}$
-
-#### Video C3-V303: Solved: Finding Two Unknown Matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V303 (slot M3.S29.T29.C76.VID1) |
-| 2. Title | Solved: Finding Two Unknown Matrices |
-| 3. Covered concept | Simultaneous matrix equations |
-| 4. Book pages | 59 |
-| 5. Learning objective | Solve a pair of linear matrix equations in $X$ and $Y$ by elimination. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q7 |
-| 11. Key takeaway | Eliminate one unknown matrix with scalar multiples, exactly as with numbers, then check. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Two pairs of equations, and in each pair we want the matrices X and Y. Pause and try them first. | (i) $X + Y = \begin{bmatrix}7 & 0\\2 & 5\end{bmatrix}$, $X - Y = \begin{bmatrix}3 & 0\\0 & 3\end{bmatrix}$ (ii) $2X + 3Y = \begin{bmatrix}2 & 3\\4 & 0\end{bmatrix}$, $3X + 2Y = \begin{bmatrix}2 & -2\\-1 & 5\end{bmatrix}$ |
-| 0:30-1:20 | Treat X and Y like unknowns in a pair of linear equations. In part one, adding removes Y, and halving gives X. Subtracting removes X, and halving gives Y. | $2X = \begin{bmatrix}10 & 0\\2 & 8\end{bmatrix}$, $X = \begin{bmatrix}5 & 0\\1 & 4\end{bmatrix}$; $2Y = \begin{bmatrix}4 & 0\\2 & 2\end{bmatrix}$, $Y = \begin{bmatrix}2 & 0\\1 & 1\end{bmatrix}$ |
-| 1:20-2:05 | In part two, call the right sides P and Q. Adding or subtracting once removes nothing, because the coefficients differ. Pause and choose multiples that remove Y. Three Q minus two P leaves five X, and three P minus two Q leaves five Y. | $P = 2X + 3Y$, $Q = 3X + 2Y$; $5X = 3Q - 2P$, $5Y = 3P - 2Q$. |
-| 2:05-2:55 | Work out three Q minus two P, then divide every entry by five. Pause before the matrix appears. | $3Q - 2P = \begin{bmatrix}2 & -12\\-11 & 15\end{bmatrix}$, $X = \begin{bmatrix}\frac{2}{5} & -\frac{12}{5}\\-\frac{11}{5} & 3\end{bmatrix}$ |
-| 2:55-3:35 | Do the same with three P minus two Q. | $3P - 2Q = \begin{bmatrix}2 & 13\\14 & -10\end{bmatrix}$, $Y = \begin{bmatrix}\frac{2}{5} & \frac{13}{5}\\\frac{14}{5} & -2\end{bmatrix}$ |
-| 3:35-4:00 | Always put the answers back into a given equation. In row two, column one, two X plus three Y gives four, as it should. | $2 \times \left(-\frac{11}{5}\right) + 3 \times \frac{14}{5} = 4$ |
-
-**8. Equations and diagrams**
-
-- $X + Y$ and $X - Y$ given
-- $5X = 3Q - 2P$, $5Y = 3P - 2Q$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try both parts. In part (i), which unknown disappears when the two equations are added? | $Y$ |
-| 1:35 | With $P = 2X + 3Y$ and $Q = 3X + 2Y$, which combination of $P$ and $Q$ removes $Y$? | $3Q - 2P = 5X$ |
-| 2:20 | Find $3Q - 2P$ for $P = \begin{bmatrix}2 & 3\\4 & 0\end{bmatrix}$ and $Q = \begin{bmatrix}2 & -2\\-1 & 5\end{bmatrix}$. | $\begin{bmatrix}2 & -12\\-11 & 15\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. If $X + Y = \begin{bmatrix}8 & 3\end{bmatrix}$ and $X - Y = \begin{bmatrix}2 & -1\end{bmatrix}$, find $Y$. Answer: $Y = \begin{bmatrix}3 & 2\end{bmatrix}$
-2. If $2X + 3Y = P$ and $3X + 2Y = Q$, write $X + Y$ in terms of $P$ and $Q$. Answer: $X + Y = \frac{1}{5}(P + Q)$
-
-#### Video C3-V361: Solved: Finding X when 2X + Y Is Given
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V361 (slot M3.S29.T29.C78.VID1) |
-| 2. Title | Solved: Finding X when 2X + Y Is Given |
-| 3. Covered concept | Solving for one unknown matrix |
-| 4. Book pages | 59 |
-| 5. Learning objective | Isolate an unknown matrix and compute it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q8 |
-| 11. Key takeaway | Subtract the known matrix, then multiply by the reciprocal of the scalar. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We know Y, and we know two X plus Y. Find X. Pause and try it first. | $Y = \begin{bmatrix}3 & 2\\1 & 4\end{bmatrix}$, $2X + Y = \begin{bmatrix}1 & 0\\-3 & 2\end{bmatrix}$ |
-| 0:35-1:15 | To free two X, remove Y from the left. That means subtracting Y from both sides. | $2X = \begin{bmatrix}1 & 0\\-3 & 2\end{bmatrix} - Y$ |
-| 1:15-1:55 | Subtract place by place. Pause and find two X. The lower left entry is minus three minus one. | $2X = \begin{bmatrix}-2 & -2\\-4 & -2\end{bmatrix}$ |
-| 1:55-2:30 | Multiply every entry by one half to finish. | $X = \begin{bmatrix}-1 & -1\\-2 & -1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $2X = (2X + Y) - Y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What should be subtracted from both sides to leave $2X$? | $Y$ |
-| 1:30 | Find $2X$. | $\begin{bmatrix}-2 & -2\\-4 & -2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $X$ if $3X + [2] = [11]$. Answer: $X = [3]$
-2. Find $X$ if $2X - \begin{bmatrix}4 & 2\end{bmatrix} = \begin{bmatrix}0 & 6\end{bmatrix}$. Answer: $X = \begin{bmatrix}2 & 4\end{bmatrix}$
-
-#### Video C3-V362: Solved: Two Unknown Entries
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V362 (slot M3.S29.T29.C80.VID1) |
-| 2. Title | Solved: Two Unknown Entries |
-| 3. Covered concept | Finding x and y after a scalar multiple and a sum |
-| 4. Book pages | 59 |
-| 5. Learning objective | Reduce a matrix equation to ordinary equations in two unknowns. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q9 |
-| 11. Key takeaway | Make each side one matrix, compare positions and check the places with no unknowns. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find x and y from this equation. Pause and try it first. | $2\begin{bmatrix}1 & 3\\0 & x\end{bmatrix} + \begin{bmatrix}y & 0\\1 & 2\end{bmatrix} = \begin{bmatrix}5 & 6\\1 & 8\end{bmatrix}$ |
-| 0:35-1:25 | Scale the first matrix, then add the second, so that the left side becomes one matrix. | $\begin{bmatrix}2 + y & 6\\1 & 2x + 2\end{bmatrix} = \begin{bmatrix}5 & 6\\1 & 8\end{bmatrix}$ |
-| 1:25-2:00 | Now compare matching places. Two places hold unknowns. Pause and solve them. | $2 + y = 5$ and $2x + 2 = 8$ |
-| 2:00-2:30 | So y is three and x is three. The other two places, six and one, agree on both sides. | $x = 3$, $y = 3$ |
-
-**8. Equations and diagrams**
-
-- $2 + y = 5$
-- $2x + 2 = 8$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $2\begin{bmatrix}1 & 3\\0 & x\end{bmatrix}$? | $\begin{bmatrix}2 & 6\\0 & 2x\end{bmatrix}$ |
-| 1:40 | Solve $2 + y = 5$ and $2x + 2 = 8$. | $y = 3$, $x = 3$ |
-
-**13. Post-video check**
-
-1. If $2\begin{bmatrix}x & 1\end{bmatrix} + \begin{bmatrix}1 & y\end{bmatrix} = \begin{bmatrix}9 & 5\end{bmatrix}$, find $x$ and $y$. Answer: $x = 4$, $y = 3$
-2. If $3\begin{bmatrix}x\\2\end{bmatrix} = \begin{bmatrix}12\\y\end{bmatrix}$, find $x$ and $y$. Answer: $x = 4$, $y = 6$
-
-#### Video C3-V363: Solved: Four Unknowns with Scalars
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V363 (slot M3.S29.T29.C82.VID1) |
-| 2. Title | Solved: Four Unknowns with Scalars |
-| 3. Covered concept | Solving a matrix equation for four unknown entries |
-| 4. Book pages | 59 |
-| 5. Learning objective | Apply scalars on both sides and match each unknown to its own position. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q10 |
-| 11. Key takeaway | Scale both sides, then read each unknown from its own position. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve this equation for x, y, z and t. Pause and try it first. | $2\begin{bmatrix}x & z\\y & t\end{bmatrix} + 3\begin{bmatrix}1 & -1\\0 & 2\end{bmatrix} = 3\begin{bmatrix}3 & 5\\4 & 6\end{bmatrix}$ |
-| 0:35-1:15 | Let every scalar reach every entry of its matrix and add on the left. Notice where z and y sit: z is in the top row and y is below. | Left side: $\begin{bmatrix}2x + 3 & 2z - 3\\2y & 2t + 6\end{bmatrix}$ |
-| 1:15-1:55 | The right side also has a scalar. Pause and multiply it out. | Right side: $\begin{bmatrix}9 & 15\\12 & 18\end{bmatrix}$ |
-| 1:55-2:30 | Compare matching places to get four equations, one for each unknown. Pause and write them. | $2x + 3 = 9$, $2z - 3 = 15$, $2y = 12$, $2t + 6 = 18$ |
-| 2:30-3:00 | Each solves on its own. | $x = 3$, $z = 9$, $y = 6$, $t = 6$ |
-
-**8. Equations and diagrams**
-
-- $2x + 3 = 9$, $2z - 3 = 15$, $2y = 12$, $2t + 6 = 18$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. In which row and column of the first matrix does $z$ sit? | Row $1$, column $2$. |
-| 1:28 | Find the matrix on the right side. | $\begin{bmatrix}9 & 15\\12 & 18\end{bmatrix}$ |
-| 2:08 | Write the four equations. | $2x + 3 = 9$, $2z - 3 = 15$, $2y = 12$, $2t + 6 = 18$ |
-
-**13. Post-video check**
-
-1. If $2\begin{bmatrix}x\\y\end{bmatrix} + 3\begin{bmatrix}1\\2\end{bmatrix} = \begin{bmatrix}11\\16\end{bmatrix}$, find $x$ and $y$. Answer: $x = 4$, $y = 5$
-2. Compute $3\begin{bmatrix}2 & -4\end{bmatrix}$. Answer: $\begin{bmatrix}6 & -12\end{bmatrix}$
-
-#### Video C3-V364: Solved: Scalars Hidden in Column Matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V364 (slot M3.S29.T29.C84.VID1) |
-| 2. Title | Solved: Scalars Hidden in Column Matrices |
-| 3. Covered concept | Two unknown scalars multiplying column matrices |
-| 4. Book pages | 59 |
-| 5. Learning objective | Turn a combination of column matrices into a pair of linear equations and solve it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q11 |
-| 11. Key takeaway | A combination of column matrices is a system of linear equations written compactly. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find x and y if x times one column plus y times another gives a third column. Pause and try it first. | $x\begin{bmatrix}2\\3\end{bmatrix} + y\begin{bmatrix}-1\\1\end{bmatrix} = \begin{bmatrix}10\\5\end{bmatrix}$ |
-| 0:35-1:20 | Here x and y are scalars. Each multiplies its whole column, and then the two columns are added. | $\begin{bmatrix}2x - y\\3x + y\end{bmatrix} = \begin{bmatrix}10\\5\end{bmatrix}$ |
-| 1:20-2:00 | Equal column matrices agree place by place. Pause and write the two equations. | $2x - y = 10$, $3x + y = 5$ |
-| 2:00-2:30 | The y terms have opposite signs, so adding removes y. Pause and solve. | $5x = 15$ |
-| 2:30-3:00 | That gives x equal to three, and then y equal to minus four. | $x = 3$, $y = -4$ |
-
-**8. Equations and diagrams**
-
-- $2x - y = 10$
-- $3x + y = 5$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. In this equation, what do $x$ and $y$ multiply? | Each multiplies a whole column matrix, as a scalar. |
-| 1:30 | Write the two equations given by the two rows. | $2x - y = 10$, $3x + y = 5$ |
-| 2:10 | Solve $2x - y = 10$ and $3x + y = 5$. | $x = 3$, $y = -4$ |
-
-**13. Post-video check**
-
-1. If $x\begin{bmatrix}1\\1\end{bmatrix} + y\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}8\\2\end{bmatrix}$, find $x$ and $y$. Answer: $x = 5$, $y = 3$
-2. Find $x$ if $x\begin{bmatrix}4\\-2\end{bmatrix} = \begin{bmatrix}12\\-6\end{bmatrix}$. Answer: $x = 3$
-
-#### Video C3-V304: Solved: Unknown Entries on Both Sides
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V304 (slot M3.S29.T29.C86.VID1) |
-| 2. Title | Solved: Unknown Entries on Both Sides |
-| 3. Covered concept | Unknown entries from a matrix equation |
-| 4. Book pages | 59 |
-| 5. Learning objective | Find unknown entries that appear on both sides of a matrix equation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q12 |
-| 11. Key takeaway | Reduce each side to one matrix, then use equality and solve the simplest equations first. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find x, y, z and w from this equation, where the unknowns sit on both sides. Pause and try it first. | $3\begin{bmatrix}x & y\\z & w\end{bmatrix} = \begin{bmatrix}x & 6\\-1 & 2w\end{bmatrix} + \begin{bmatrix}4 & x + y\\z + w & 3\end{bmatrix}$ |
-| 0:30-1:10 | Do not compare yet. First make each side a single matrix: multiply by three on the left and add on the right. | $\begin{bmatrix}3x & 3y\\3z & 3w\end{bmatrix} = \begin{bmatrix}x + 4 & 6 + x + y\\-1 + z + w & 2w + 3\end{bmatrix}$ |
-| 1:10-2:00 | Compare position by position to get four equations. Pause. Two of them hold a single unknown each, so solve those first. | $3x = x + 4$ gives $x = 2$; $3w = 2w + 3$ gives $w = 3$. |
-| 2:00-3:00 | Now use these two values in the other two equations. Pause and find y and z. | $3y = 6 + x + y$, so $2y = 8$, $y = 4$; $3z = -1 + z + w$, so $2z = 2$, $z = 1$. |
-| 3:00-3:30 | Check in the original equation. Both sides give the same matrix. | $\begin{bmatrix}6 & 12\\3 & 9\end{bmatrix} = \begin{bmatrix}6 & 12\\3 & 9\end{bmatrix}$; $x = 2$, $y = 4$, $z = 1$, $w = 3$. |
-
-**8. Equations and diagrams**
-
-- $3\begin{bmatrix}x & y\\z & w\end{bmatrix} = \begin{bmatrix}x & 6\\-1 & 2w\end{bmatrix} + \begin{bmatrix}4 & x + y\\z + w & 3\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:22 | Try it first. What must be done to each side before the entries can be compared? | Write each side as a single matrix. |
-| 1:25 | Which two of the four equations contain only one unknown? | $3x = x + 4$ and $3w = 2w + 3$. |
-| 2:15 | With $x = 2$ and $w = 3$, find $y$ and $z$. | $y = 4$, $z = 1$ |
-
-**13. Post-video check**
-
-1. If $2[x] = [x] + [7]$, find $x$. Answer: $x = 7$
-2. If $3\begin{bmatrix}p & q\end{bmatrix} = \begin{bmatrix}p & 5\end{bmatrix} + \begin{bmatrix}6 & p + q\end{bmatrix}$, find $p$ and $q$. Answer: $p = 3$, $q = 4$
-
 ### Tool specifications
 
 #### Tool C3-T301: Matrix Mixer
@@ -3685,8 +2378,6 @@ Concept image slot: *Operations and laws of addition and scalars*. A summary she
 
 Given $A = \begin{bmatrix}\sqrt{3} & 1 & -1\\2 & 3 & 0\end{bmatrix}$ and $B = \begin{bmatrix}2 & \sqrt{5} & 1\\-2 & 3 & \frac{1}{2}\end{bmatrix}$, find $A + B$.
 
-Solution video: C3-V351 (specification under Video specifications).
-
 Solution:
 1. $A$ and $B$ are both of order $2 \times 3$, so $A + B$ is defined.
 2. Add corresponding elements: $A + B = \begin{bmatrix}2 + \sqrt{3} & 1 + \sqrt{5} & 1 - 1\\2 - 2 & 3 + 3 & 0 + \frac{1}{2}\end{bmatrix}$.
@@ -3696,8 +2387,6 @@ Answer: $A + B = \begin{bmatrix}2 + \sqrt{3} & 1 + \sqrt{5} & 0\\0 & 6 & \frac{1
 **Example 7** (easy, p46)
 
 If $A = \begin{bmatrix}1 & 2 & 3\\2 & 3 & 1\end{bmatrix}$ and $B = \begin{bmatrix}3 & -1 & 3\\-1 & 0 & 2\end{bmatrix}$, then find $2A - B$.
-
-Solution video: C3-V352 (specification under Video specifications).
 
 Solution:
 1. $2A - B = 2A + (-1)B$.
@@ -3709,8 +2398,6 @@ Answer: $2A - B = \begin{bmatrix}-1 & 5 & 3\\5 & 6 & 0\end{bmatrix}$
 **Example 8** (medium, p47)
 
 If $A = \begin{bmatrix}8 & 0\\4 & -2\\3 & 6\end{bmatrix}$ and $B = \begin{bmatrix}2 & -2\\4 & 2\\-5 & 1\end{bmatrix}$, then find the matrix $X$, such that $2A + 3X = 5B$.
-
-Solution video: C3-V353 (specification under Video specifications).
 
 Solution:
 1. Add $-2A$ to both sides: $2A + 3X - 2A = 5B - 2A$.
@@ -3726,8 +2413,6 @@ Answer: $X = \begin{bmatrix}-2 & -\frac{10}{3}\\4 & \frac{14}{3}\\-\frac{31}{3} 
 
 Find $X$ and $Y$, if $X + Y = \begin{bmatrix}5 & 2\\0 & 9\end{bmatrix}$ and $X - Y = \begin{bmatrix}3 & 6\\0 & -1\end{bmatrix}$.
 
-Solution video: C3-V354 (specification under Video specifications).
-
 Solution:
 1. Adding the two equations: $(X + X) + (Y - Y) = \begin{bmatrix}8 & 8\\0 & 8\end{bmatrix}$, so $2X = \begin{bmatrix}8 & 8\\0 & 8\end{bmatrix}$.
 2. $X = \frac{1}{2}\begin{bmatrix}8 & 8\\0 & 8\end{bmatrix} = \begin{bmatrix}4 & 4\\0 & 4\end{bmatrix}$
@@ -3740,8 +2425,6 @@ Answer: $X = \begin{bmatrix}4 & 4\\0 & 4\end{bmatrix}$, $Y = \begin{bmatrix}1 & 
 
 Find the values of $x$ and $y$ from the following equation:  
 $2\begin{bmatrix}x & 5\\7 & y-3\end{bmatrix} + \begin{bmatrix}3 & -4\\1 & 2\end{bmatrix} = \begin{bmatrix}7 & 6\\15 & 14\end{bmatrix}$
-
-Solution video: C3-V355 (specification under Video specifications).
 
 Solution:
 1. Multiply by the scalar: $\begin{bmatrix}2x & 10\\14 & 2y - 6\end{bmatrix} + \begin{bmatrix}3 & -4\\1 & 2\end{bmatrix} = \begin{bmatrix}7 & 6\\15 & 14\end{bmatrix}$
@@ -3760,8 +2443,6 @@ October sales (in Rupees): $B = \begin{bmatrix}5000 & 10{,}000 & 6000\\20{,}000 
 (ii) Find the decrease in sales from September to October.  
 (iii) If both farmers receive $2\%$ profit on gross sales, compute the profit for each farmer and for each variety sold in October.
 
-Solution video: C3-V356 (specification under Video specifications).
-
 Solution:
 1. (i) Combined sales are $A + B = \begin{bmatrix}15{,}000 & 30{,}000 & 36{,}000\\70{,}000 & 40{,}000 & 20{,}000\end{bmatrix}$
 2. (ii) The decrease from September to October is $A - B = \begin{bmatrix}5000 & 10{,}000 & 24{,}000\\30{,}000 & 20{,}000 & 0\end{bmatrix}$
@@ -3779,8 +2460,6 @@ Compute the following:
 (ii) $\begin{bmatrix}a^2+b^2 & b^2+c^2\\a^2+c^2 & a^2+b^2\end{bmatrix} + \begin{bmatrix}2ab & 2bc\\-2ac & -2ab\end{bmatrix}$  
 (iii) $\begin{bmatrix}-1 & 4 & -6\\8 & 5 & 16\\2 & 8 & 5\end{bmatrix} + \begin{bmatrix}12 & 7 & 6\\8 & 0 & 5\\3 & 2 & 4\end{bmatrix}$  
 (iv) $\begin{bmatrix}\cos^2 x & \sin^2 x\\\sin^2 x & \cos^2 x\end{bmatrix} + \begin{bmatrix}\sin^2 x & \cos^2 x\\\cos^2 x & \sin^2 x\end{bmatrix}$
-
-Solution video: C3-V357 (specification under Video specifications).
 
 Hints:
 1. Check the orders first, then add the entries that sit in the same position.
@@ -3804,8 +2483,6 @@ Common wrong responses:
 
 If $A = \begin{bmatrix}1 & 2 & -3\\5 & 0 & 2\\1 & -1 & 1\end{bmatrix}$, $B = \begin{bmatrix}3 & -1 & 2\\4 & 2 & 5\\2 & 0 & 3\end{bmatrix}$ and $C = \begin{bmatrix}4 & 1 & 2\\0 & 3 & 2\\1 & -2 & 3\end{bmatrix}$, then compute $(A + B)$ and $(B - C)$. Also, verify that $A + (B - C) = (A + B) - C$.
 
-Solution video: C3-V358 (specification under Video specifications).
-
 Hints:
 1. Find $A + B$ and $B - C$ first and keep them for the second part.
 2. To verify a statement, work out the two sides separately and then compare.
@@ -3828,8 +2505,6 @@ Common wrong responses:
 
 Simplify $\cos\theta \begin{bmatrix}\cos\theta & \sin\theta\\-\sin\theta & \cos\theta\end{bmatrix} + \sin\theta \begin{bmatrix}\sin\theta & -\cos\theta\\\cos\theta & \sin\theta\end{bmatrix}$
 
-Solution video: C3-V360 (specification under Video specifications).
-
 Hints:
 1. Here $\cos\theta$ and $\sin\theta$ are scalars. What does a scalar do to a matrix?
 2. Multiply into both matrices first, then add position by position.
@@ -3849,8 +2524,6 @@ Common wrong responses:
 **Exercise 3.2, Q10** (medium, p59, (b) guided practice with hints)
 
 Solve the equation for $x$, $y$, $z$ and $t$, if $2\begin{bmatrix}x & z\\y & t\end{bmatrix} + 3\begin{bmatrix}1 & -1\\0 & 2\end{bmatrix} = 3\begin{bmatrix}3 & 5\\4 & 6\end{bmatrix}$
-
-Solution video: C3-V363 (specification under Video specifications).
 
 Hints:
 1. Apply each scalar to every entry of its matrix.
@@ -3874,8 +2547,6 @@ Common wrong responses:
 
 If $A = \begin{bmatrix}\frac{2}{3} & 1 & \frac{5}{3}\\\frac{1}{3} & \frac{2}{3} & \frac{4}{3}\\\frac{7}{3} & 2 & \frac{2}{3}\end{bmatrix}$ and $B = \begin{bmatrix}\frac{2}{5} & \frac{3}{5} & 1\\\frac{1}{5} & \frac{2}{5} & \frac{4}{5}\\\frac{7}{5} & \frac{6}{5} & \frac{2}{5}\end{bmatrix}$, then compute $3A - 5B$.
 
-Solution video: C3-V359 (specification under Video specifications).
-
 Solution:
 1. $3A = \begin{bmatrix}2 & 3 & 5\\1 & 2 & 4\\7 & 6 & 2\end{bmatrix}$
 2. $5B = \begin{bmatrix}2 & 3 & 5\\1 & 2 & 4\\7 & 6 & 2\end{bmatrix}$
@@ -3887,8 +2558,6 @@ Answer: $3A - 5B = \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix} =
 
 Find $X$, if $Y = \begin{bmatrix}3 & 2\\1 & 4\end{bmatrix}$ and $2X + Y = \begin{bmatrix}1 & 0\\-3 & 2\end{bmatrix}$
 
-Solution video: C3-V361 (specification under Video specifications).
-
 Solution:
 1. $2X = \begin{bmatrix}1 & 0\\-3 & 2\end{bmatrix} - Y = \begin{bmatrix}-2 & -2\\-4 & -2\end{bmatrix}$
 2. Multiply by $\frac{1}{2}$.
@@ -3898,8 +2567,6 @@ Answer: $X = \begin{bmatrix}-1 & -1\\-2 & -1\end{bmatrix}$
 **Exercise 3.2, Q9** (easy, p59, (c) independent practice)
 
 Find $x$ and $y$, if $2\begin{bmatrix}1 & 3\\0 & x\end{bmatrix} + \begin{bmatrix}y & 0\\1 & 2\end{bmatrix} = \begin{bmatrix}5 & 6\\1 & 8\end{bmatrix}$
-
-Solution video: C3-V362 (specification under Video specifications).
 
 Solution:
 1. The left side is $\begin{bmatrix}2 + y & 6\\1 & 2x + 2\end{bmatrix}$.
@@ -3911,8 +2578,6 @@ Answer: $x = 3$, $y = 3$
 
 If $x\begin{bmatrix}2\\3\end{bmatrix} + y\begin{bmatrix}-1\\1\end{bmatrix} = \begin{bmatrix}10\\5\end{bmatrix}$, find the values of $x$ and $y$.
 
-Solution video: C3-V364 (specification under Video specifications).
-
 Solution:
 1. The left side is $\begin{bmatrix}2x - y\\3x + y\end{bmatrix}$.
 2. So $2x - y = 10$ and $3x + y = 5$.
@@ -3920,15 +2585,13 @@ Solution:
 
 Answer: $x = 3$, $y = -4$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 3.2, Q7** (hard, p59, (a) solved in a video)
+**Exercise 3.2, Q7** (hard, p59, (a) fully worked solution)
 
 Find $X$ and $Y$, if  
 (i) $X + Y = \begin{bmatrix}7 & 0\\2 & 5\end{bmatrix}$ and $X - Y = \begin{bmatrix}3 & 0\\0 & 3\end{bmatrix}$  
 (ii) $2X + 3Y = \begin{bmatrix}2 & 3\\4 & 0\end{bmatrix}$ and $3X + 2Y = \begin{bmatrix}2 & -2\\-1 & 5\end{bmatrix}$
-
-Solution video: C3-V303 (specification under Video specifications).
 
 Solution:
 1. (i) Adding: $2X = \begin{bmatrix}10 & 0\\2 & 8\end{bmatrix}$, so $X = \begin{bmatrix}5 & 0\\1 & 4\end{bmatrix}$.
@@ -3939,11 +2602,9 @@ Solution:
 
 Answer: (i) $X = \begin{bmatrix}5 & 0\\1 & 4\end{bmatrix}$, $Y = \begin{bmatrix}2 & 0\\1 & 1\end{bmatrix}$ (ii) $X = \begin{bmatrix}\frac{2}{5} & -\frac{12}{5}\\-\frac{11}{5} & 3\end{bmatrix}$, $Y = \begin{bmatrix}\frac{2}{5} & \frac{13}{5}\\\frac{14}{5} & -2\end{bmatrix}$
 
-**Exercise 3.2, Q12** (medium, p59, (a) solved in a video)
+**Exercise 3.2, Q12** (medium, p59, (a) fully worked solution)
 
 Given $3\begin{bmatrix}x & y\\z & w\end{bmatrix} = \begin{bmatrix}x & 6\\-1 & 2w\end{bmatrix} + \begin{bmatrix}4 & x+y\\z+w & 3\end{bmatrix}$, find the values of $x$, $y$, $z$ and $w$.
-
-Solution video: C3-V304 (specification under Video specifications).
 
 Solution:
 1. $\begin{bmatrix}3x & 3y\\3z & 3w\end{bmatrix} = \begin{bmatrix}x + 4 & 6 + x + y\\-1 + z + w & 2w + 3\end{bmatrix}$
@@ -4781,804 +3442,6 @@ Concept image slot: *The map of matrix multiplication*. A concept map linking th
 2. $A$ is $3 \times 4$ and $B$ is $4 \times 2$. Is $BA$ defined? Answer: No
 3. Simplify $A(B + I) - AB$ for square matrices of the same order. Answer: $A$
 
-#### Video C3-V451: Example 12: building a two by three product
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V451 (slot M4.S32.T32.C93.VID1) |
-| 2. Title | Example 12: building a two by three product |
-| 3. Covered concept | Product of a two by two and a two by three matrix |
-| 4. Book pages | 52 |
-| 5. Learning objective | Compute a product of two matrices after checking that it is defined. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 12 |
-| 11. Key takeaway | Check the orders, then fill one row of the answer at a time by holding one row of the first matrix. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Here are $A$ and $B$. Find $AB$. Pause and try it in your notebook first. | Find $AB$: $A = \begin{bmatrix}6 & 9\\2 & 3\end{bmatrix}$, $B = \begin{bmatrix}2 & 6 & 0\\7 & 9 & 8\end{bmatrix}$ |
-| 0:30-0:55 | First check the orders. $A$ has two columns and $B$ has two rows, so every entry has a partner. The answer is two by three. | $(2 \times 2)(2 \times 3) \to 2 \times 3$, six empty places |
-| 0:55-1:45 | Hold row one of $A$ and walk it across the three columns of $B$. | $6(2) + 9(7) = 75$; $6(6) + 9(9) = 117$; $6(0) + 9(8) = 72$ |
-| 1:45-2:30 | Now row two of $A$ meets the same three columns. That fills the second row of the answer. | $2(2) + 3(7) = 25$; $2(6) + 3(9) = 39$; $2(0) + 3(8) = 24$; $AB = \begin{bmatrix}75 & 117 & 72\\25 & 39 & 24\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $AB = \begin{bmatrix}75 & 117 & 72\\25 & 39 & 24\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Decide whether $AB$ is defined, give its order and find it. | Order $2 \times 3$: $\begin{bmatrix}75 & 117 & 72\\25 & 39 & 24\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $\begin{bmatrix}2 & 1\\0 & 3\end{bmatrix}\begin{bmatrix}1 & 4 & 0\\5 & 2 & 6\end{bmatrix}$. Answer: $\begin{bmatrix}7 & 10 & 6\\15 & 6 & 18\end{bmatrix}$
-2. For $A$ of order $2 \times 2$ and $B$ of order $2 \times 3$, is $BA$ defined? Answer: No
-
-#### Video C3-V452: Example 13: two products, two different orders
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V452 (slot M4.S35.T35.C106.VID1) |
-| 2. Title | Example 13: two products, two different orders |
-| 3. Covered concept | Computing both products of a two by three and a three by two matrix |
-| 4. Book pages | 53 |
-| 5. Learning objective | Compute AB and BA and show that they are not equal. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 13 |
-| 11. Key takeaway | Products in opposite orders can even have different orders, and then they cannot be equal. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find $AB$ and $BA$ for these two matrices, and show that they are not equal. Pause and try first. | $A = \begin{bmatrix}1 & -2 & 3\\-4 & 2 & 5\end{bmatrix}$, $B = \begin{bmatrix}2 & 3\\4 & 5\\2 & 1\end{bmatrix}$ |
-| 0:30-0:55 | $A$ is two by three and $B$ is three by two. The inner numbers match in both orders, so both products exist. The outer numbers give two different orders. | $AB: 2 \times 2$; $BA: 3 \times 3$ |
-| 0:55-1:45 | For $AB$, take each row of $A$ against each column of $B$. Each place has three products, and the signs need care. | $AB = \begin{bmatrix}2 - 8 + 6 & 3 - 10 + 3\\-8 + 8 + 10 & -12 + 10 + 5\end{bmatrix} = \begin{bmatrix}0 & -4\\10 & 3\end{bmatrix}$ |
-| 1:45-3:00 | For $BA$ the rows now come from $B$. Each row has two entries, and so does each column of $A$, so each place has two products. | After the pause: $BA = \begin{bmatrix}2 - 12 & -4 + 6 & 6 + 15\\4 - 20 & -8 + 10 & 12 + 25\\2 - 4 & -4 + 2 & 6 + 5\end{bmatrix} = \begin{bmatrix}-10 & 2 & 21\\-16 & 2 & 37\\-2 & -2 & 11\end{bmatrix}$ |
-| 3:00-3:30 | Equal matrices must have the same order. These two do not, so they cannot be equal. | $AB$ is $2 \times 2$, $BA$ is $3 \times 3$, so $AB \neq BA$ |
-
-**8. Equations and diagrams**
-
-- $AB = \begin{bmatrix}0 & -4\\10 & 3\end{bmatrix}$
-- $BA = \begin{bmatrix}-10 & 2 & 21\\-16 & 2 & 37\\-2 & -2 & 11\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Write the orders of $AB$ and $BA$, then try to compute both. | $AB = \begin{bmatrix}0 & -4\\10 & 3\end{bmatrix}$, $BA = \begin{bmatrix}-10 & 2 & 21\\-16 & 2 & 37\\-2 & -2 & 11\end{bmatrix}$ |
-| 1:50 | $AB$ is done. Find the first row of $BA$ before it appears. | $-10$, $2$, $21$ |
-
-**13. Post-video check**
-
-1. $P$ is $2 \times 4$ and $Q$ is $4 \times 2$. State the orders of $PQ$ and $QP$. Answer: $2 \times 2$ and $4 \times 4$
-2. For $A = \begin{bmatrix}1 & 2\end{bmatrix}$ and $B = \begin{bmatrix}3\\4\end{bmatrix}$ find $BA$. Answer: $\begin{bmatrix}3 & 6\\4 & 8\end{bmatrix}$
-
-#### Video C3-V453: Example 14: same order, still unequal
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V453 (slot M4.S35.T35.C108.VID1) |
-| 2. Title | Example 14: same order, still unequal |
-| 3. Covered concept | Non-commutativity for two square matrices of order two |
-| 4. Book pages | 53 |
-| 5. Learning objective | Compute AB and BA for square matrices and decide whether they are equal. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 14 |
-| 11. Key takeaway | Even square matrices of the same order need not commute. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find $AB$ and $BA$ for these two square matrices. Is $AB = BA$? Pause and decide for yourself. | $A = \begin{bmatrix}1 & 0\\0 & -1\end{bmatrix}$, $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$ |
-| 0:30-1:20 | Both are square of order two, so both products exist and have order two. For $AB$, rows come from $A$. | $AB = \begin{bmatrix}1(0) + 0(1) & 1(1) + 0(0)\\0(0) + (-1)(1) & 0(1) + (-1)(0)\end{bmatrix} = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$ |
-| 1:20-2:05 | For $BA$, rows come from $B$ and columns from $A$. | $BA = \begin{bmatrix}0(1) + 1(0) & 0(0) + 1(-1)\\1(1) + 0(0) & 1(0) + 0(-1)\end{bmatrix} = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$ |
-| 2:05-2:30 | The orders agree, but the two entries off the diagonal have opposite signs. So $AB$ is not $BA$. | $AB \neq BA$ |
-
-**8. Equations and diagrams**
-
-- $AB = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$
-- $BA = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Compute $AB$ and $BA$ and say whether they are equal. | $AB = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$, $BA = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$, so they are unequal |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$ and $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$ find $AB$. Answer: $\begin{bmatrix}0 & 2\\1 & 0\end{bmatrix}$
-2. For the same two matrices find $BA$. Answer: $\begin{bmatrix}0 & 1\\2 & 0\end{bmatrix}$
-
-#### Video C3-V454: Example 15: a product that vanishes
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V454 (slot M4.S35.T35.C110.VID1) |
-| 2. Title | Example 15: a product that vanishes |
-| 3. Covered concept | A zero product of two non-zero matrices |
-| 4. Book pages | 54 |
-| 5. Learning objective | Compute a product that turns out to be the zero matrix and interpret it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 15 |
-| 11. Key takeaway | Two non-zero matrices can have the zero matrix as their product. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Find $AB$ for these two matrices. Pause and work it out. | $A = \begin{bmatrix}0 & -1\\0 & 2\end{bmatrix}$, $B = \begin{bmatrix}3 & 5\\0 & 0\end{bmatrix}$ |
-| 0:25-1:25 | Row into column, four times. In every pair one factor is zero: the first column of $A$ is zero, and the second row of $B$ is zero. | $AB = \begin{bmatrix}0(3) + (-1)(0) & 0(5) + (-1)(0)\\0(3) + 2(0) & 0(5) + 2(0)\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$ |
-| 1:25-2:00 | Look back at the factors. Neither one is a zero matrix. So a zero product does not tell us that a factor is zero. | $A \neq O$, $B \neq O$, $AB = O$ |
-
-**8. Equations and diagrams**
-
-- $AB = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix} = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Compute all four entries of $AB$. | All four are $0$, so $AB = O$ |
-
-**13. Post-video check**
-
-1. Find $\begin{bmatrix}0 & 4\\0 & 7\end{bmatrix}\begin{bmatrix}2 & 9\\0 & 0\end{bmatrix}$. Answer: $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-2. Find the entry in row $1$, column $2$ of $\begin{bmatrix}2 & 9\\0 & 0\end{bmatrix}\begin{bmatrix}0 & 4\\0 & 7\end{bmatrix}$. Answer: $71$
-
-#### Video C3-V459: Example 16: two bracketings, one answer
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V459 (slot M4.S38.T38.C117.VID1) |
-| 2. Title | Example 16: two bracketings, one answer |
-| 3. Covered concept | Verifying the associative law on three matrices |
-| 4. Book pages | 54 |
-| 5. Learning objective | Compute both bracketings of a product of three matrices and compare them. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 16 |
-| 11. Key takeaway | Both bracketings give the same matrix, so we may choose the grouping that makes the arithmetic easier. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find $A(BC)$ and $(AB)C$ for these three matrices and show that they are equal. Pause, write the orders and try. | $A = \begin{bmatrix}1 & 1 & -1\\2 & 0 & 3\\3 & -1 & 2\end{bmatrix}$, $B = \begin{bmatrix}1 & 3\\0 & 2\\-1 & 4\end{bmatrix}$, $C = \begin{bmatrix}1 & 2 & 3 & -4\\2 & 0 & -2 & 1\end{bmatrix}$ |
-| 0:30-1:20 | Plan with orders first. $AB$ is three by two, and both final answers must be three by four. Now $AB$, row into column. | $AB = \begin{bmatrix}1 + 0 + 1 & 3 + 2 - 4\\2 + 0 - 3 & 6 + 0 + 12\\3 + 0 - 2 & 9 - 2 + 8\end{bmatrix} = \begin{bmatrix}2 & 1\\-1 & 18\\1 & 15\end{bmatrix}$ |
-| 1:20-2:20 | Next multiply that result by $C$. Each place has two terms. | $(AB)C = \begin{bmatrix}2 + 2 & 4 + 0 & 6 - 2 & -8 + 1\\-1 + 36 & -2 + 0 & -3 - 36 & 4 + 18\\1 + 30 & 2 + 0 & 3 - 30 & -4 + 15\end{bmatrix} = \begin{bmatrix}4 & 4 & 4 & -7\\35 & -2 & -39 & 22\\31 & 2 & -27 & 11\end{bmatrix}$ |
-| 2:20-3:05 | Now the other bracketing. This time $BC$ comes first, a three by four matrix. | $BC = \begin{bmatrix}1 + 6 & 2 + 0 & 3 - 6 & -4 + 3\\0 + 4 & 0 + 0 & 0 - 4 & 0 + 2\\-1 + 8 & -2 + 0 & -3 - 8 & 4 + 4\end{bmatrix} = \begin{bmatrix}7 & 2 & -3 & -1\\4 & 0 & -4 & 2\\7 & -2 & -11 & 8\end{bmatrix}$ |
-| 3:05-4:00 | Multiply $A$ on the left of $BC$. We get the same twelve entries, so the two bracketings agree, as the associative law says. | $A(BC) = \begin{bmatrix}7 + 4 - 7 & 2 + 0 + 2 & -3 - 4 + 11 & -1 + 2 - 8\\14 + 0 + 21 & 4 + 0 - 6 & -6 + 0 - 33 & -2 + 0 + 24\\21 - 4 + 14 & 6 + 0 - 4 & -9 + 4 - 22 & -3 - 2 + 16\end{bmatrix} = \begin{bmatrix}4 & 4 & 4 & -7\\35 & -2 & -39 & 22\\31 & 2 & -27 & 11\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $(AB)C = A(BC) = \begin{bmatrix}4 & 4 & 4 & -7\\35 & -2 & -39 & 22\\31 & 2 & -27 & 11\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Write the orders of $AB$, $BC$ and of the two final products, then compute. | $3 \times 2$, $3 \times 4$, and both final products $3 \times 4$ |
-| 2:20 | $(AB)C$ is done. Find the first row of $BC$ before it appears. | $7$, $2$, $-3$, $-1$ |
-
-**13. Post-video check**
-
-1. $P$ is $2 \times 2$, $Q$ is $2 \times 3$ and $R$ is $3 \times 1$. What is the order of $(PQ)R$? Answer: $2 \times 1$
-2. For $P = \begin{bmatrix}1 & 1\end{bmatrix}$, $Q = \begin{bmatrix}2 & 0\\1 & 3\end{bmatrix}$ and $R = \begin{bmatrix}1\\2\end{bmatrix}$, find $P(QR)$. Answer: $\begin{bmatrix}9\end{bmatrix}$
-
-#### Video C3-V460: Example 17: checking a distributive law
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V460 (slot M4.S38.T38.C119.VID1) |
-| 2. Title | Example 17: checking a distributive law |
-| 3. Covered concept | Verifying that multiplication on the right distributes over a sum |
-| 4. Book pages | 56 |
-| 5. Learning objective | Compute both sides of a distributive law and compare them. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 17 |
-| 11. Key takeaway | A common right factor can be shared over a sum, and computing both sides checks the arithmetic. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Calculate $AC$, $BC$ and $(A + B)C$, and verify that the third is the sum of the first two. Pause and try. | $A = \begin{bmatrix}0 & 6 & 7\\-6 & 0 & 8\\7 & -8 & 0\end{bmatrix}$, $B = \begin{bmatrix}0 & 1 & 1\\1 & 0 & 2\\1 & 2 & 0\end{bmatrix}$, $C = \begin{bmatrix}2\\-2\\3\end{bmatrix}$ |
-| 0:30-1:40 | For the left side add first, then multiply by $C$. Each answer is a column with three entries. | $A + B = \begin{bmatrix}0 & 7 & 8\\-5 & 0 & 10\\8 & -6 & 0\end{bmatrix}$; $(A + B)C = \begin{bmatrix}0 - 14 + 24\\-10 + 0 + 30\\16 + 12 + 0\end{bmatrix} = \begin{bmatrix}10\\20\\28\end{bmatrix}$ |
-| 1:40-2:30 | Now the separate products. First $AC$. | $AC = \begin{bmatrix}0 - 12 + 21\\-12 + 0 + 24\\14 + 16 + 0\end{bmatrix} = \begin{bmatrix}9\\12\\30\end{bmatrix}$ |
-| 2:30-3:00 | Then $BC$, with the same column $C$ kept on the right. | $BC = \begin{bmatrix}0 - 2 + 3\\2 + 0 + 6\\2 - 4 + 0\end{bmatrix} = \begin{bmatrix}1\\8\\-2\end{bmatrix}$ |
-| 3:00-3:30 | Add the two columns. They give exactly the left side, which verifies the law for these matrices. | $\begin{bmatrix}9\\12\\30\end{bmatrix} + \begin{bmatrix}1\\8\\-2\end{bmatrix} = \begin{bmatrix}10\\20\\28\end{bmatrix} = (A + B)C$ |
-
-**8. Equations and diagrams**
-
-- $(A + B)C = AC + BC = \begin{bmatrix}10\\20\\28\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Find $(A + B)C$, $AC$ and $BC$. | $\begin{bmatrix}10\\20\\28\end{bmatrix}$, $\begin{bmatrix}9\\12\\30\end{bmatrix}$, $\begin{bmatrix}1\\8\\-2\end{bmatrix}$ |
-| 2:30 | Find $BC$ yourself, then add it to $AC$. | $BC = \begin{bmatrix}1\\8\\-2\end{bmatrix}$ and $AC + BC = \begin{bmatrix}10\\20\\28\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $\begin{bmatrix}1 & 0 & 2\\0 & 3 & 1\end{bmatrix}\begin{bmatrix}1\\1\\2\end{bmatrix}$. Answer: $\begin{bmatrix}5\\5\end{bmatrix}$
-2. If $PR = \begin{bmatrix}4\\1\end{bmatrix}$ and $QR = \begin{bmatrix}-1\\6\end{bmatrix}$, find $(P + Q)R$. Answer: $\begin{bmatrix}3\\7\end{bmatrix}$
-
-#### Video C3-V461: Example 18: a matrix that satisfies a cubic equation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V461 (slot M4.S38.T38.C121.VID1) |
-| 2. Title | Example 18: a matrix that satisfies a cubic equation |
-| 3. Covered concept | Powers of a matrix and a matrix polynomial |
-| 4. Book pages | 56 |
-| 5. Learning objective | Compute the powers of a matrix and show that a cubic expression in it is the zero matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 18 |
-| 11. Key takeaway | Build powers one at a time, give the constant term the identity matrix, and combine place by place. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that $A^3 - 23A - 40I$ is the zero matrix for this $A$. Pause and plan your steps. | $A = \begin{bmatrix}1 & 2 & 3\\3 & -2 & 1\\4 & 2 & 1\end{bmatrix}$; show $A^3 - 23A - 40I = O$ |
-| 0:30-1:20 | Start with the lowest power we need to build, $A^2$, which is $A$ times $A$. | $A^2 = \begin{bmatrix}19 & 4 & 8\\1 & 12 & 8\\14 & 6 & 15\end{bmatrix}$, first entry $1(1) + 2(3) + 3(4) = 19$ |
-| 1:20-2:20 | Then $A^3$ is $A$ times $A^2$. We reuse the square instead of starting again. | $A^3 = A A^2 = \begin{bmatrix}63 & 46 & 69\\69 & -6 & 23\\92 & 46 & 63\end{bmatrix}$ |
-| 2:20-3:05 | The other two terms are quick: scale $A$ by $-23$, and put $-40$ along the diagonal. | $-23A = \begin{bmatrix}-23 & -46 & -69\\-69 & 46 & -23\\-92 & -46 & -23\end{bmatrix}$, $-40I = \begin{bmatrix}-40 & 0 & 0\\0 & -40 & 0\\0 & 0 & -40\end{bmatrix}$ |
-| 3:05-4:00 | Add the three matrices place by place. Every place gives zero, which is what we had to show. | $A^3 - 23A - 40I = \begin{bmatrix}63 - 23 - 40 & 46 - 46 + 0 & 69 - 69 + 0\\69 - 69 + 0 & -6 + 46 - 40 & 23 - 23 + 0\\92 - 92 + 0 & 46 - 46 + 0 & 63 - 23 - 40\end{bmatrix} = \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^2 = \begin{bmatrix}19 & 4 & 8\\1 & 12 & 8\\14 & 6 & 15\end{bmatrix}$
-- $A^3 - 23A - 40I = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which matrices do you need, and in what order will you find them? | $A^2$, then $A^3 = A A^2$, then $-23A$ and $-40I$, then their sum |
-| 2:20 | $A^3$ is ready. Write $-23A$ and $-40I$ and add all three. | Every entry of the sum is $0$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}1 & 1\\1 & 0\end{bmatrix}$ find $A^2 - A - I$. Answer: $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-2. For $A = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$ find $A^3$. Answer: $\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$
-
-#### Video C3-V466: Example 19: campaign costs in two cities
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V466 (slot M4.S41.T41.C134.VID1) |
-| 2. Title | Example 19: campaign costs in two cities |
-| 3. Covered concept | Modelling total cost as a product of contacts and cost per contact |
-| 4. Book pages | 57 |
-| 5. Learning objective | Model total costs with a matrix product and convert the result to rupees. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 19 |
-| 11. Key takeaway | Put the shared label next to itself in the two factors, and convert the units before you answer. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A political group pays for telephone calls, house calls and letters. The costs in paise are in $A$, and the contacts in cities $X$ and $Y$ are in $B$. Find the total spent in each city. Pause and try. | $A = \begin{bmatrix}40\\100\\50\end{bmatrix}$ (Telephone, Housecall, Letter), $B = \begin{bmatrix}1000 & 500 & 5000\\3000 & 1000 & 10000\end{bmatrix}$ (rows $X$, $Y$) |
-| 0:35-1:15 | Which order of factors? $B$ is cities by type of contact, and $A$ is type of contact by cost. The shared label is the type, so we form $BA$. | $(2 \times 3)(3 \times 1) \to 2 \times 1$: cities by total cost |
-| 1:15-2:15 | Each row of $B$ meets the cost column: number of contacts times cost, added over the three types. | $BA = \begin{bmatrix}40000 + 50000 + 250000\\120000 + 100000 + 500000\end{bmatrix} = \begin{bmatrix}340000\\720000\end{bmatrix}$ |
-| 2:15-3:00 | Look at the unit. These totals are in paise, and a hundred paise make a rupee. So city $X$ costs ₹$3400$ and city $Y$ costs ₹$7200$. | $340000 \div 100 = 3400$, $720000 \div 100 = 7200$ rupees |
-
-**8. Equations and diagrams**
-
-- $BA = \begin{bmatrix}340000\\720000\end{bmatrix}$ paise
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Decide the order of the factors, compute, and give the answer in rupees. | ₹$3400$ in city $X$ and ₹$7200$ in city $Y$ |
-
-**13. Post-video check**
-
-1. A telephone call costs $60$ paise. How many rupees do $2000$ calls cost? Answer: ₹$1200$
-2. Contacts form a $4 \times 3$ matrix (cities by type) and costs a $3 \times 1$ matrix. What is the order of the matrix of total costs? Answer: $4 \times 1$
-
-#### Video C3-V455: Exercise 3.2 Question 1: sum, difference and both products
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V455 (slot M4.S33.T33.C95.VID1) |
-| 2. Title | Exercise 3.2 Question 1: sum, difference and both products |
-| 3. Covered concept | Sum, difference, scalar multiple and products of two by two matrices |
-| 4. Book pages | 58 |
-| 5. Learning objective | Carry out the basic operations on given matrices and keep the rules for each apart. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q1 |
-| 11. Key takeaway | Add, subtract and scale place by place, but multiply row by column. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | With these three matrices, find $A + B$, $A - B$, $3A - C$, $AB$ and $BA$. Pause and try all five. | $A = \begin{bmatrix}2 & 4\\3 & 2\end{bmatrix}$, $B = \begin{bmatrix}1 & 3\\-2 & 5\end{bmatrix}$, $C = \begin{bmatrix}-2 & 5\\3 & 4\end{bmatrix}$ |
-| 0:30-1:15 | Sum and difference work place by place, because the orders agree. Watch the double minus in the lower left. | $A + B = \begin{bmatrix}3 & 7\\1 & 7\end{bmatrix}$; $A - B = \begin{bmatrix}2 - 1 & 4 - 3\\3 - (-2) & 2 - 5\end{bmatrix} = \begin{bmatrix}1 & 1\\5 & -3\end{bmatrix}$ |
-| 1:15-1:55 | For $3A - C$, multiply every entry of $A$ by three, then subtract $C$ place by place. | $3A - C = \begin{bmatrix}6 - (-2) & 12 - 5\\9 - 3 & 6 - 4\end{bmatrix} = \begin{bmatrix}8 & 7\\6 & 2\end{bmatrix}$ |
-| 1:55-2:50 | A product is different: now each place takes a row of $A$ and a column of $B$. | $AB = \begin{bmatrix}2(1) + 4(-2) & 2(3) + 4(5)\\3(1) + 2(-2) & 3(3) + 2(5)\end{bmatrix} = \begin{bmatrix}-6 & 26\\-1 & 19\end{bmatrix}$ |
-| 2:50-3:40 | For $BA$ the rows come from $B$. | After the pause: $BA = \begin{bmatrix}1(2) + 3(3) & 1(4) + 3(2)\\-2(2) + 5(3) & -2(4) + 5(2)\end{bmatrix} = \begin{bmatrix}11 & 10\\11 & 2\end{bmatrix}$ |
-| 3:40-4:00 | Notice that $AB$ and $BA$ are not the same, while $A + B$ would equal $B + A$. | $AB \neq BA$, $A + B = B + A$ |
-
-**8. Equations and diagrams**
-
-- $AB = \begin{bmatrix}-6 & 26\\-1 & 19\end{bmatrix}$
-- $BA = \begin{bmatrix}11 & 10\\11 & 2\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Find all five results in your notebook. | $\begin{bmatrix}3 & 7\\1 & 7\end{bmatrix}$, $\begin{bmatrix}1 & 1\\5 & -3\end{bmatrix}$, $\begin{bmatrix}8 & 7\\6 & 2\end{bmatrix}$, $\begin{bmatrix}-6 & 26\\-1 & 19\end{bmatrix}$, $\begin{bmatrix}11 & 10\\11 & 2\end{bmatrix}$ |
-| 2:55 | Four parts are done. Find $BA$ before it appears. | $\begin{bmatrix}11 & 10\\11 & 2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. For $P = \begin{bmatrix}1 & 2\\0 & 3\end{bmatrix}$ and $R = \begin{bmatrix}1 & 1\\1 & 1\end{bmatrix}$, find $2P - R$. Answer: $\begin{bmatrix}1 & 3\\-1 & 5\end{bmatrix}$
-2. For $P = \begin{bmatrix}1 & 2\\0 & 3\end{bmatrix}$ and $R = \begin{bmatrix}1 & 1\\1 & 1\end{bmatrix}$, find $PR$. Answer: $\begin{bmatrix}3 & 3\\3 & 3\end{bmatrix}$
-
-#### Video C3-V456: Exercise 3.2 Question 3: six products
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V456 (slot M4.S33.T33.C97.VID1) |
-| 2. Title | Exercise 3.2 Question 3: six products |
-| 3. Covered concept | Products of matrices of several orders |
-| 4. Book pages | 58 |
-| 5. Learning objective | Predict the order of each product and compute it row by column. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q3 |
-| 11. Key takeaway | Decide the order first; it tells you how many entries to fill and which rows and columns to use. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Compute these six products. First write the order of each answer, then try them. | (i) $\begin{bmatrix}a & b\\-b & a\end{bmatrix}\begin{bmatrix}a & -b\\b & a\end{bmatrix}$ (ii) $\begin{bmatrix}1\\2\\3\end{bmatrix}\begin{bmatrix}2 & 3 & 4\end{bmatrix}$ (iii) $\begin{bmatrix}1 & -2\\2 & 3\end{bmatrix}\begin{bmatrix}1 & 2 & 3\\2 & 3 & 1\end{bmatrix}$ (iv) $\begin{bmatrix}2 & 3 & 4\\3 & 4 & 5\\4 & 5 & 6\end{bmatrix}\begin{bmatrix}1 & -3 & 5\\0 & 2 & 4\\3 & 0 & 5\end{bmatrix}$ (v) $\begin{bmatrix}2 & 1\\3 & 2\\-1 & 1\end{bmatrix}\begin{bmatrix}1 & 0 & 1\\-1 & 2 & 1\end{bmatrix}$ (vi) $\begin{bmatrix}3 & -1 & 3\\-1 & 0 & 2\end{bmatrix}\begin{bmatrix}2 & -3\\1 & 0\\3 & 1\end{bmatrix}$ |
-| 0:30-0:55 | The outer numbers give each order before any arithmetic. This tells us how many places to fill. | Orders: $2 \times 2$, $3 \times 3$, $2 \times 3$, $3 \times 3$, $3 \times 3$, $2 \times 2$ |
-| 0:55-1:40 | In part one the off diagonal places give $-ab + ab$, which cancels. In part two each row has just one entry, so each place is a single product. | (i) $\begin{bmatrix}a^2 + b^2 & 0\\0 & a^2 + b^2\end{bmatrix}$ (ii) $\begin{bmatrix}2 & 3 & 4\\4 & 6 & 8\\6 & 9 & 12\end{bmatrix}$ |
-| 1:40-2:55 | Parts three and four: hold one row and move across the columns. Keep the signs with their numbers. | (iii) $\begin{bmatrix}1 - 4 & 2 - 6 & 3 - 2\\2 + 6 & 4 + 9 & 6 + 3\end{bmatrix} = \begin{bmatrix}-3 & -4 & 1\\8 & 13 & 9\end{bmatrix}$ (iv) $\begin{bmatrix}2 + 0 + 12 & -6 + 6 + 0 & 10 + 12 + 20\\3 + 0 + 15 & -9 + 8 + 0 & 15 + 16 + 25\\4 + 0 + 18 & -12 + 10 + 0 & 20 + 20 + 30\end{bmatrix} = \begin{bmatrix}14 & 0 & 42\\18 & -1 & 56\\22 & -2 & 70\end{bmatrix}$ |
-| 2:55-4:00 | Part five grows into a three by three, because three rows meet three columns. Part six shrinks to a two by two, though each place now has three terms. | (v) $\begin{bmatrix}2 - 1 & 0 + 2 & 2 + 1\\3 - 2 & 0 + 4 & 3 + 2\\-1 - 1 & 0 + 2 & -1 + 1\end{bmatrix} = \begin{bmatrix}1 & 2 & 3\\1 & 4 & 5\\-2 & 2 & 0\end{bmatrix}$ (vi) $\begin{bmatrix}6 - 1 + 9 & -9 + 0 + 3\\-2 + 0 + 6 & 3 + 0 + 2\end{bmatrix} = \begin{bmatrix}14 & -6\\4 & 5\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $(m \times n)(n \times p) \to m \times p$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Write the order of each of the six answers, then try the products. | $2 \times 2$, $3 \times 3$, $2 \times 3$, $3 \times 3$, $3 \times 3$, $2 \times 2$ |
-| 2:55 | Do parts (v) and (vi) yourself before they appear. | (v) $\begin{bmatrix}1 & 2 & 3\\1 & 4 & 5\\-2 & 2 & 0\end{bmatrix}$ (vi) $\begin{bmatrix}14 & -6\\4 & 5\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $\begin{bmatrix}2\\1\end{bmatrix}\begin{bmatrix}3 & 5\end{bmatrix}$. Answer: $\begin{bmatrix}6 & 10\\3 & 5\end{bmatrix}$
-2. Find the entry in row $2$, column $2$ of $\begin{bmatrix}1 & 0 & 2\\3 & 1 & -1\end{bmatrix}\begin{bmatrix}4 & 1\\0 & 2\\5 & 3\end{bmatrix}$. Answer: $2$
-
-#### Video C3-V462: Exercise 3.2 Question 13: multiplying rotation type matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V462 (slot M4.S39.T39.C123.VID1) |
-| 2. Title | Exercise 3.2 Question 13: multiplying rotation type matrices |
-| 3. Covered concept | A product identity proved with compound angle formulae |
-| 4. Book pages | 60 |
-| 5. Learning objective | Prove a matrix identity by computing the product and simplifying each entry. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q13 |
-| 11. Key takeaway | Compute the product fully first, then recognise the compound angle formulae in its entries. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Here is $F(x)$. Show that $F(x)$ times $F(y)$ equals $F(x + y)$. Pause and try. | $F(x) = \begin{bmatrix}\cos x & -\sin x & 0\\\sin x & \cos x & 0\\0 & 0 & 1\end{bmatrix}$; show $F(x)F(y) = F(x + y)$ |
-| 0:30-1:00 | Write $F(y)$ by putting $y$ in place of $x$, and keep $F(x)$ on the left. | $\begin{bmatrix}\cos x & -\sin x & 0\\\sin x & \cos x & 0\\0 & 0 & 1\end{bmatrix}\begin{bmatrix}\cos y & -\sin y & 0\\\sin y & \cos y & 0\\0 & 0 & 1\end{bmatrix}$ |
-| 1:00-2:30 | Multiply row by column. The four upper left places each have two surviving terms. The third row and third column contribute only zeros, except for a one in the corner. | $= \begin{bmatrix}\cos x\cos y - \sin x\sin y & -\cos x\sin y - \sin x\cos y & 0\\\sin x\cos y + \cos x\sin y & -\sin x\sin y + \cos x\cos y & 0\\0 & 0 & 1\end{bmatrix}$ |
-| 2:30-3:10 | These are exactly the compound angle formulae. In the upper middle place a common minus sign comes out first. | $\cos(x + y) = \cos x\cos y - \sin x\sin y$, $\sin(x + y) = \sin x\cos y + \cos x\sin y$ |
-| 3:10-3:30 | The product has the same form as $F$, with the angle $x + y$. That proves the identity. | $F(x)F(y) = \begin{bmatrix}\cos(x + y) & -\sin(x + y) & 0\\\sin(x + y) & \cos(x + y) & 0\\0 & 0 & 1\end{bmatrix} = F(x + y)$ |
-
-**8. Equations and diagrams**
-
-- $F(x)F(y) = F(x + y)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Write $F(y)$ and try to compute $F(x)F(y)$. | A matrix of the same form as $F$, with angle $x + y$ |
-| 2:30 | Which two formulae turn these entries into a single angle? | The formulae for $\cos(x + y)$ and $\sin(x + y)$ |
-
-**13. Post-video check**
-
-1. Using $F(x)F(y) = F(x + y)$, write $F(x)F(x)$ as a single value of $F$. Answer: $F(2x)$
-2. Which matrix is $F(0)$? Answer: The identity matrix of order $3$
-
-#### Video C3-V458: Exercise 3.2 Question 14: showing two products are unequal
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V458 (slot M4.S36.T36.C112.VID1) |
-| 2. Title | Exercise 3.2 Question 14: showing two products are unequal |
-| 3. Covered concept | Non-commutativity shown by direct calculation |
-| 4. Book pages | 60 |
-| 5. Learning objective | Show that two products taken in opposite orders are different. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q14 |
-| 11. Key takeaway | To show that two products differ, compute both and point to one pair of unequal entries. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that in each part the two products in opposite orders are not equal. Pause and compute both sides yourself. | (i) $\begin{bmatrix}5 & -1\\6 & 7\end{bmatrix}\begin{bmatrix}2 & 1\\3 & 4\end{bmatrix} \neq \begin{bmatrix}2 & 1\\3 & 4\end{bmatrix}\begin{bmatrix}5 & -1\\6 & 7\end{bmatrix}$ (ii) $\begin{bmatrix}1 & 2 & 3\\0 & 1 & 0\\1 & 1 & 0\end{bmatrix}\begin{bmatrix}-1 & 1 & 0\\0 & -1 & 1\\2 & 3 & 4\end{bmatrix} \neq \begin{bmatrix}-1 & 1 & 0\\0 & -1 & 1\\2 & 3 & 4\end{bmatrix}\begin{bmatrix}1 & 2 & 3\\0 & 1 & 0\\1 & 1 & 0\end{bmatrix}$ |
-| 0:30-1:35 | The orders on the two sides agree, so only the entries can settle it. We compute each side and compare. Part one first. | Left: $\begin{bmatrix}10 - 3 & 5 - 4\\12 + 21 & 6 + 28\end{bmatrix} = \begin{bmatrix}7 & 1\\33 & 34\end{bmatrix}$; right: $\begin{bmatrix}10 + 6 & -2 + 7\\15 + 24 & -3 + 28\end{bmatrix} = \begin{bmatrix}16 & 5\\39 & 25\end{bmatrix}$ |
-| 1:35-2:40 | The top left entries already differ, and one unequal pair is enough. In part two compute the left side, row by column. | $7 \neq 16$; (ii) left side $= \begin{bmatrix}5 & 8 & 14\\0 & -1 & 1\\-1 & 0 & 1\end{bmatrix}$ |
-| 2:40-3:35 | Now the right side, with the rows taken from the other matrix. | (ii) right side $= \begin{bmatrix}-1 & -1 & -3\\1 & 0 & 0\\6 & 11 & 6\end{bmatrix}$ |
-| 3:35-4:00 | The two sides differ in part two as well. So in both parts changing the order changed the product. | (i) and (ii): the two sides are unequal |
-
-**8. Equations and diagrams**
-
-- $\begin{bmatrix}7 & 1\\33 & 34\end{bmatrix} \neq \begin{bmatrix}16 & 5\\39 & 25\end{bmatrix}$
-- $\begin{bmatrix}5 & 8 & 14\\0 & -1 & 1\\-1 & 0 & 1\end{bmatrix} \neq \begin{bmatrix}-1 & -1 & -3\\1 & 0 & 0\\6 & 11 & 6\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Compute both sides of part (i) and of part (ii). | (i) $\begin{bmatrix}7 & 1\\33 & 34\end{bmatrix}$ and $\begin{bmatrix}16 & 5\\39 & 25\end{bmatrix}$ (ii) $\begin{bmatrix}5 & 8 & 14\\0 & -1 & 1\\-1 & 0 & 1\end{bmatrix}$ and $\begin{bmatrix}-1 & -1 & -3\\1 & 0 & 0\\6 & 11 & 6\end{bmatrix}$ |
-| 2:40 | Before the right side of part (ii) appears, find its first entry. | $-1$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$ and $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$, find the entry in row $1$, column $1$ of $AB$ and of $BA$. Answer: $2$ and $3$
-2. How many unequal pairs of corresponding entries are enough to show that two matrices are unequal? Answer: $1$
-
-#### Video C3-V463: Exercise 3.2 Question 15: evaluating a matrix quadratic
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V463 (slot M4.S39.T39.C125.VID1) |
-| 2. Title | Exercise 3.2 Question 15: evaluating a matrix quadratic |
-| 3. Covered concept | Evaluating a matrix polynomial |
-| 4. Book pages | 60 |
-| 5. Learning objective | Evaluate a quadratic expression in a three by three matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q15 |
-| 11. Key takeaway | Find the square as a true product, put the constant on the diagonal and watch the signs while combining. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find $A^2 - 5A + 6I$ for this matrix. Pause and work it out. | $A = \begin{bmatrix}2 & 0 & 1\\2 & 1 & 3\\1 & -1 & 0\end{bmatrix}$; find $A^2 - 5A + 6I$ |
-| 0:30-1:40 | The square is a product, so each place takes a row of $A$ and a column of $A$. | $A^2 = \begin{bmatrix}4 + 0 + 1 & 0 + 0 - 1 & 2 + 0 + 0\\4 + 2 + 3 & 0 + 1 - 3 & 2 + 3 + 0\\2 - 2 + 0 & 0 - 1 + 0 & 1 - 3 + 0\end{bmatrix} = \begin{bmatrix}5 & -1 & 2\\9 & -2 & 5\\0 & -1 & -2\end{bmatrix}$ |
-| 1:40-2:15 | Next the other two terms. The six goes with the identity, so it appears only on the diagonal. | $5A = \begin{bmatrix}10 & 0 & 5\\10 & 5 & 15\\5 & -5 & 0\end{bmatrix}$, $6I = \begin{bmatrix}6 & 0 & 0\\0 & 6 & 0\\0 & 0 & 6\end{bmatrix}$ |
-| 2:15-3:30 | Now combine place by place: from $A^2$ subtract $5A$, then add $6I$. | $\begin{bmatrix}5 - 10 + 6 & -1 - 0 + 0 & 2 - 5 + 0\\9 - 10 + 0 & -2 - 5 + 6 & 5 - 15 + 0\\0 - 5 + 0 & -1 + 5 + 0 & -2 - 0 + 6\end{bmatrix} = \begin{bmatrix}1 & -1 & -3\\-1 & -1 & -10\\-5 & 4 & 4\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^2 - 5A + 6I = \begin{bmatrix}1 & -1 & -3\\-1 & -1 & -10\\-5 & 4 & 4\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Find $A^2$, $5A$ and $6I$, then combine them. | $\begin{bmatrix}1 & -1 & -3\\-1 & -1 & -10\\-5 & 4 & 4\end{bmatrix}$ |
-| 2:15 | You have $A^2$, $5A$ and $6I$. Combine them yourself. | $\begin{bmatrix}1 & -1 & -3\\-1 & -1 & -10\\-5 & 4 & 4\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}1 & 0\\0 & 2\end{bmatrix}$ find $A^2 - 3A + 2I$. Answer: $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-2. For $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$ find $A^2 - 2A$. Answer: $\begin{bmatrix}-1 & 0\\0 & -1\end{bmatrix}$
-
-#### Video C3-V464: Exercise 3.2 Question 16: proving a cubic matrix equation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V464 (slot M4.S39.T39.C127.VID1) |
-| 2. Title | Exercise 3.2 Question 16: proving a cubic matrix equation |
-| 3. Covered concept | Proving that a matrix polynomial is the zero matrix |
-| 4. Book pages | 60 |
-| 5. Learning objective | Prove a cubic matrix equation by computing powers and combining the terms. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q16 |
-| 11. Key takeaway | Compute the powers once, then group the terms so that the cancellation is easy to see. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that $A^3 - 6A^2 + 7A + 2I = 0$. The zero here means the zero matrix of order three. Pause and try. | $A = \begin{bmatrix}1 & 0 & 2\\0 & 2 & 1\\2 & 0 & 3\end{bmatrix}$; prove $A^3 - 6A^2 + 7A + 2I = O$ |
-| 0:30-1:15 | First the square. The zeros in $A$ save some work. | $A^2 = \begin{bmatrix}5 & 0 & 8\\2 & 4 & 5\\8 & 0 & 13\end{bmatrix}$ |
-| 1:15-2:05 | Then the cube, as $A^2$ times $A$. | $A^3 = A^2 A = \begin{bmatrix}21 & 0 & 34\\12 & 8 & 23\\34 & 0 & 55\end{bmatrix}$ |
-| 2:05-2:45 | Group the four terms in two pairs. This keeps the arithmetic small. First the pair with the two powers. | $6A^2 = \begin{bmatrix}30 & 0 & 48\\12 & 24 & 30\\48 & 0 & 78\end{bmatrix}$, $A^3 - 6A^2 = \begin{bmatrix}-9 & 0 & -14\\0 & -16 & -7\\-14 & 0 & -23\end{bmatrix}$ |
-| 2:45-3:25 | Now the second pair. | $7A + 2I = \begin{bmatrix}9 & 0 & 14\\0 & 16 & 7\\14 & 0 & 23\end{bmatrix}$ |
-| 3:25-4:00 | The two pairs are negatives of each other, entry for entry. So their sum is the zero matrix, and the equation is proved. | $\begin{bmatrix}-9 & 0 & -14\\0 & -16 & -7\\-14 & 0 & -23\end{bmatrix} + \begin{bmatrix}9 & 0 & 14\\0 & 16 & 7\\14 & 0 & 23\end{bmatrix} = \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^3 - 6A^2 + 7A + 2I = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Find $A^2$ and $A^3$, then combine the four terms. | The result is the zero matrix |
-| 2:45 | You have $A^3 - 6A^2$. Find $7A + 2I$ and compare the two. | $7A + 2I = \begin{bmatrix}9 & 0 & 14\\0 & 16 & 7\\14 & 0 & 23\end{bmatrix}$, the negative of $A^3 - 6A^2$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$ find $A^3$. Answer: $\begin{bmatrix}8 & 0\\0 & 1\end{bmatrix}$
-2. What does the $0$ on the right of $A^3 - 6A^2 + 7A + 2I = 0$ stand for, when $A$ has order $3$? Answer: The zero matrix of order $3$
-
-#### Video C3-V465: Exercise 3.2 Question 17: finding the number k
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V465 (slot M4.S39.T39.C129.VID1) |
-| 2. Title | Exercise 3.2 Question 17: finding the number k |
-| 3. Covered concept | Using equality of matrices to find an unknown scalar |
-| 4. Book pages | 60 |
-| 5. Learning objective | Find an unknown scalar in a matrix equation by comparing corresponding entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q17 |
-| 11. Key takeaway | Compute both sides as single matrices, then compare every pair of entries. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For this $A$ and the identity $I$, find $k$ so that $A^2 = kA - 2I$. Pause and try. | $A = \begin{bmatrix}3 & -2\\4 & -2\end{bmatrix}$, $I = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$; $A^2 = kA - 2I$ |
-| 0:30-1:15 | Work out the two sides separately. The left side is a product. | $A^2 = \begin{bmatrix}9 - 8 & -6 + 4\\12 - 8 & -8 + 4\end{bmatrix} = \begin{bmatrix}1 & -2\\4 & -4\end{bmatrix}$ |
-| 1:15-1:55 | The right side scales every entry of $A$ by $k$, but $2I$ changes only the diagonal. | $kA - 2I = \begin{bmatrix}3k - 2 & -2k\\4k & -2k - 2\end{bmatrix}$ |
-| 1:55-2:35 | Equal matrices have equal corresponding entries. That gives four equations, and the same $k$ must satisfy all of them. | $3k - 2 = 1$, $-2k = -2$, $4k = 4$, $-2k - 2 = -4$ |
-| 2:35-3:00 | Each equation gives $k = 1$. Checking all four matters, because one disagreement would mean that no such number exists. | $k = 1$ |
-
-**8. Equations and diagrams**
-
-- $A^2 = \begin{bmatrix}1 & -2\\4 & -4\end{bmatrix}$
-- $k = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Find $k$ in your notebook. | $k = 1$ |
-| 1:55 | Write the four equations from equal entries and solve them. | Each gives $k = 1$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$ find $k$ with $A^2 = kA - I$. Answer: $k = 2$
-2. Find $k$ if $\begin{bmatrix}2k & 4\\0 & k + 3\end{bmatrix} = \begin{bmatrix}10 & 4\\0 & 8\end{bmatrix}$. Answer: $k = 5$
-
-#### Video C3-V404: The half angle matrix identity
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V404 (slot M4.S39.T39.C131.VID1) |
-| 2. Title | The half angle matrix identity |
-| 3. Covered concept | Proving a matrix identity with half angle formulae |
-| 4. Book pages | 60 |
-| 5. Learning objective | Prove a matrix identity by simplifying one side entry by entry with trigonometric formulae. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q18 |
-| 11. Key takeaway | Write $\tan\left(\frac{\alpha}{2}\right)$ as one letter, then simplify the product one entry at a time. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Here is a matrix $A$ built from $\tan\left(\frac{\alpha}{2}\right)$, and $I$ is the identity of order two. Show that $I + A$ equals $I - A$ times the matrix of $\cos \alpha$ and $\sin \alpha$. Pause and try it first. | $A = \begin{bmatrix}0 & -\tan\left(\frac{\alpha}{2}\right)\\\tan\left(\frac{\alpha}{2}\right) & 0\end{bmatrix}$; show $I + A = (I - A)\begin{bmatrix}\cos \alpha & -\sin \alpha\\\sin \alpha & \cos \alpha\end{bmatrix}$ |
-| 0:35-1:25 | Call $\tan\left(\frac{\alpha}{2}\right)$ simply $t$, so that the entries are easy to handle. Then write $I + A$ and $I - A$. The half angle formulae express $\cos \alpha$ and $\sin \alpha$ through the same $t$. | $t = \tan\left(\frac{\alpha}{2}\right)$, $I + A = \begin{bmatrix}1 & -t\\t & 1\end{bmatrix}$; after the pause $I - A = \begin{bmatrix}1 & t\\-t & 1\end{bmatrix}$, $\cos \alpha = \frac{1 - t^2}{1 + t^2}$, $\sin \alpha = \frac{2t}{1 + t^2}$ |
-| 1:25-2:10 | The right side is the longer one, so we simplify it. Multiply row by column, keeping $\cos \alpha$ and $\sin \alpha$ for the moment. | $(I - A)\begin{bmatrix}\cos \alpha & -\sin \alpha\\\sin \alpha & \cos \alpha\end{bmatrix} = \begin{bmatrix}\cos \alpha + t \sin \alpha & -\sin \alpha + t \cos \alpha\\\sin \alpha - t \cos \alpha & t \sin \alpha + \cos \alpha\end{bmatrix}$ |
-| 2:10-3:30 | Now substitute, one entry at a time, over the common denominator $1 + t^2$. In the two entries off the diagonal, a factor $1 + t^2$ appears on top and cancels. | After the pause: $(1,1)$: $\frac{1 - t^2 + 2t^2}{1 + t^2} = 1$, and $(2,2)$ is the same; $(1,2)$: $\frac{-2t + t - t^3}{1 + t^2} = -t$; $(2,1)$: $\frac{2t - t + t^3}{1 + t^2} = t$ |
-| 3:30-4:00 | The product we started with on the right is exactly $I + A$. So the identity is proved wherever $\tan\left(\frac{\alpha}{2}\right)$ is defined. | $(I - A)\begin{bmatrix}\cos \alpha & -\sin \alpha\\\sin \alpha & \cos \alpha\end{bmatrix} = \begin{bmatrix}1 & -t\\t & 1\end{bmatrix} = I + A$ |
-
-**8. Equations and diagrams**
-
-- $\cos \alpha = \frac{1 - t^2}{1 + t^2}$ with $t = \tan\left(\frac{\alpha}{2}\right)$
-- $\sin \alpha = \frac{2t}{1 + t^2}$ with $t = \tan\left(\frac{\alpha}{2}\right)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write $I + A$ and $I - A$ and plan which side you will simplify. | With $t = \tan\left(\frac{\alpha}{2}\right)$: $I + A = \begin{bmatrix}1 & -t\\t & 1\end{bmatrix}$, $I - A = \begin{bmatrix}1 & t\\-t & 1\end{bmatrix}$; simplify the right side |
-| 2:15 | Substitute for $\cos \alpha$ and $\sin \alpha$ and simplify the entry $\cos \alpha + t \sin \alpha$. | $\frac{1 - t^2 + 2t^2}{1 + t^2} = 1$ |
-
-**13. Post-video check**
-
-1. Express $\cos \alpha$ using $t = \tan\left(\frac{\alpha}{2}\right)$. Answer: $\frac{1 - t^2}{1 + t^2}$
-2. If $t = \frac{1}{2}$ in these two formulae, what are $\cos \alpha$ and $\sin \alpha$? Answer: $\frac{3}{5}$ and $\frac{4}{5}$
-
-#### Video C3-V405: Splitting an investment with a matrix product
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V405 (slot M4.S42.T42.C136.VID1) |
-| 2. Title | Splitting an investment with a matrix product |
-| 3. Covered concept | Modelling a two bond investment as a row matrix times a column matrix |
-| 4. Book pages | 60 |
-| 5. Learning objective | Set up a matrix equation for a divided investment and solve it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q19 |
-| 11. Key takeaway | Amounts in a row times rates in a column give the total interest, which makes one linear equation. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A trust fund has ₹$30000$ to invest in two bonds. The first pays $5$ per cent interest a year and the second $7$ per cent. Using matrices, how should the money be divided to earn (a) ₹$1800$, (b) ₹$2000$ in a year? Pause and set it up first. | Total ₹$30000$; rates $5$% and $7$%; targets (a) ₹$1800$ (b) ₹$2000$ |
-| 0:35-1:15 | Only one amount is really unknown. Call the money in the first bond $x$. The rest must go into the second. Write the two amounts as a row. | After the pause: $\begin{bmatrix}x & 30000 - x\end{bmatrix}$ |
-| 1:15-2:00 | The rates go in a column, in the same order as the amounts, so that each amount meets its own rate. A one by two times two by one product is a single entry: the interest for the year. | $\begin{bmatrix}x & 30000 - x\end{bmatrix}\begin{bmatrix}\frac{5}{100}\\\frac{7}{100}\end{bmatrix} = \begin{bmatrix}2100 - \frac{2x}{100}\end{bmatrix}$ |
-| 2:00-2:40 | For part (a) this one entry must equal the target. Solve the linear equation. The money in the second bond is what remains. | After the pause: $2100 - \frac{2x}{100} = 1800$, so $x = 15000$: ₹$15000$ in each bond |
-| 2:40-3:30 | Part (b) changes only the right hand side. Solve it, then check in the original rates. A higher target needs more money in the bond that pays more. | After the pause: $2100 - \frac{2x}{100} = 2000$, so $x = 5000$: ₹$5000$ in the first bond, ₹$25000$ in the second; check $250 + 1750 = 2000$ |
-
-**8. Equations and diagrams**
-
-- $\begin{bmatrix}x & 30000 - x\end{bmatrix}\begin{bmatrix}\frac{5}{100}\\\frac{7}{100}\end{bmatrix} = \begin{bmatrix}2100 - \frac{2x}{100}\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | If ₹$x$ goes into the first bond, write the amounts as a row matrix and the rates as a column matrix. | $\begin{bmatrix}x & 30000 - x\end{bmatrix}$ and $\begin{bmatrix}\frac{5}{100}\\\frac{7}{100}\end{bmatrix}$ |
-| 2:05 | Set the interest equal to ₹$1800$ and find $x$. | $x = 15000$, so ₹$15000$ in each bond |
-| 2:45 | Now solve part (b), where the interest must be ₹$2000$. | ₹$5000$ in the first bond and ₹$25000$ in the second |
-
-**13. Post-video check**
-
-1. ₹$10000$ is split as $\begin{bmatrix}4000 & 6000\end{bmatrix}$ between rates of $5$% and $7$%. What is the interest for a year? Answer: ₹$620$
-2. All of ₹$30000$ is put in the $7$% bond. What is the interest for a year? Answer: ₹$2100$
-
-#### Video C3-V467: Exercise 3.2 Question 20: the school bookshop
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V467 (slot M4.S42.T42.C138.VID1) |
-| 2. Title | Exercise 3.2 Question 20: the school bookshop |
-| 3. Covered concept | A total value as a row matrix times a column matrix |
-| 4. Book pages | 61 |
-| 5. Learning objective | Find a total value using a product of a row of quantities and a column of prices. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q20 |
-| 11. Key takeaway | Match units first, then multiply a row of quantities by a column of prices in the same order. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A school bookshop has $10$ dozen chemistry books, $8$ dozen physics books and $10$ dozen economics books, selling at ₹$80$, ₹$60$ and ₹$40$ each. Find the total amount using matrices. Pause and try. | Chemistry, physics, economics: dozens and price per book |
-| 0:30-1:05 | The prices are for one book, so change dozens into numbers of books first. | $10 \times 12 = 120$, $8 \times 12 = 96$, $10 \times 12 = 120$ |
-| 1:05-1:40 | Put the quantities in a row and the prices in a column, with the subjects in the same order, so that each quantity meets its own price. | $Q = \begin{bmatrix}120 & 96 & 120\end{bmatrix}$, $S = \begin{bmatrix}80\\60\\40\end{bmatrix}$ |
-| 1:40-2:30 | A one by three matrix times a three by one matrix is a single entry, the total. The bookshop receives ₹$20160$. | $QS = \begin{bmatrix}9600 + 5760 + 4800\end{bmatrix} = \begin{bmatrix}20160\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $QS = \begin{bmatrix}20160\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Set up a row and a column and find the total amount. | ₹$20160$ |
-
-**13. Post-video check**
-
-1. Find the total for $2$ dozen notebooks at ₹$30$ each and $5$ dozen pens at ₹$10$ each. Answer: ₹$1320$
-2. Quantities are written as a $3 \times 1$ column and prices as a $1 \times 3$ row. What is the order of quantities times prices? Answer: $3 \times 3$
-
-#### Video C3-V406: Reading orders: when is PY + WY defined
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V406 (slot M4.S33.T33.C99.VID1) |
-| 2. Title | Reading orders: when is PY + WY defined |
-| 3. Covered concept | Conditions on the orders of matrices in an expression with products and a sum |
-| 4. Book pages | 61 |
-| 5. Learning objective | Find the conditions on unknown orders that make a matrix expression defined. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q21 |
-| 11. Key takeaway | Handle each product by its inner numbers first, then match the full orders for the sum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | $X$, $Y$, $Z$, $W$ and $P$ have orders $2 \times n$, $3 \times k$, $2 \times p$, $n \times 3$ and $p \times k$. Which restriction on $n$, $k$ and $p$ makes $PY + WY$ defined? Pause and choose an option. | $PY + WY$ defined: (A) $k = 3$, $p = n$ (B) $k$ is arbitrary, $p = 2$ (C) $p$ is arbitrary, $k = 3$ (D) $k = 2$, $p = 3$ |
-| 0:35-1:10 | Only three of the five matrices appear. Write each of them with its order underneath before deciding anything. | $P: p \times k$, $Y: 3 \times k$, $W: n \times 3$ |
-| 1:10-1:55 | Take one product at a time. For $PY$, the columns of $P$ must equal the rows of $Y$. This also fixes the order of $PY$. | $(p \times k)(3 \times k)$; after the pause $k = 3$, so $PY$ is $p \times 3$ |
-| 1:55-2:20 | In $WY$ the inner numbers are three and three, so it always exists. Its outer numbers give its order, and we already know $k$. | $(n \times 3)(3 \times k) \to n \times k = n \times 3$ |
-| 2:20-3:00 | A sum needs identical orders. Compare the two orders place by place, then match your result with the options. | $p \times 3$ beside $n \times 3$; after the pause $p = n$, with $k = 3$: option (A) |
-
-**8. Equations and diagrams**
-
-- $(p \times k)(3 \times k)$ is defined only if $k = 3$
-- A sum needs both terms of the same order
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the orders of $P$, $Y$ and $W$ and choose an option. | (A) $k = 3$, $p = n$ |
-| 1:15 | What must be true for $PY$ to exist, and what is its order then? | $k = 3$, and $PY$ is $p \times 3$ |
-| 2:25 | $PY$ is $p \times 3$ and $WY$ is $n \times 3$. What must be true for their sum to exist? | $p = n$ |
-
-**13. Post-video check**
-
-1. $M$ is $2 \times a$ and $N$ is $5 \times 3$. For which $a$ is $MN$ defined? Answer: $a = 5$
-2. $R$ is $4 \times b$ and $S$ is $c \times 2$. When can $R + S$ be formed? Answer: When $c = 4$ and $b = 2$
-
-#### Video C3-V457: Exercise 3.2 Question 22: the order of a combination
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V457 (slot M4.S33.T33.C101.VID1) |
-| 2. Title | Exercise 3.2 Question 22: the order of a combination |
-| 3. Covered concept | Order of a difference of scalar multiples |
-| 4. Book pages | 61 |
-| 5. Learning objective | Find the order of a matrix expression from the orders of its parts. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.2 Q22 |
-| 11. Key takeaway | Scalar multiples and differences keep the order, so first make sure the two matrices have the same one. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | $X$, $Y$, $Z$, $W$ and $P$ have orders $2 \times n$, $3 \times k$, $2 \times p$, $n \times 3$ and $p \times k$. If $n = p$, what is the order of $7X - 5Z$? Choose an option and pause. | If $n = p$, order of $7X - 5Z$: (A) $p \times 2$ (B) $2 \times n$ (C) $n \times 3$ (D) $p \times n$ |
-| 0:30-1:05 | Only $X$ and $Z$ appear, so ignore the other three. $X$ is two by $n$ and $Z$ is two by $p$. Since $n = p$, they have the same order. | $X: 2 \times n$; $Z: 2 \times p = 2 \times n$ |
-| 1:05-1:40 | Multiplying by a number changes the entries, not the shape. And a difference of two matrices of one order keeps that order. | $7X: 2 \times n$; $5Z: 2 \times n$; $7X - 5Z: 2 \times n$ |
-| 1:40-2:00 | So the correct choice is option B. | (B) $2 \times n$ ticked |
-
-**8. Equations and diagrams**
-
-- $7X - 5Z$ has order $2 \times n$ when $n = p$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which option gives the order of $7X - 5Z$? | (B) $2 \times n$ |
-
-**13. Post-video check**
-
-1. $X$ is $2 \times n$. What is the order of $4X$? Answer: $2 \times n$
-2. $W$ is $n \times 3$ and $P$ is $p \times k$. When is $WP$ defined? Answer: When $p = 3$
-
 ### Tool specifications
 
 #### Tool C3-T401: Row meets column: build the product
@@ -5835,8 +3698,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 Find $AB$, if $A = \begin{bmatrix}6 & 9\\2 & 3\end{bmatrix}$ and $B = \begin{bmatrix}2 & 6 & 0\\7 & 9 & 8\end{bmatrix}$.
 
-Solution video: C3-V451 (specification under Video specifications).
-
 Solution:
 1. $A$ has $2$ columns, which equals the number of rows of $B$. Hence $AB$ is defined, of order $2 \times 3$.
 2. $AB = \begin{bmatrix}6(2) + 9(7) & 6(6) + 9(9) & 6(0) + 9(8)\\2(2) + 3(7) & 2(6) + 3(9) & 2(0) + 3(8)\end{bmatrix}$
@@ -5848,8 +3709,6 @@ Answer: $AB = \begin{bmatrix}75 & 117 & 72\\25 & 39 & 24\end{bmatrix}$
 **Example 13** (medium, p53)
 
 If $A = \begin{bmatrix}1 & -2 & 3\\-4 & 2 & 5\end{bmatrix}$ and $B = \begin{bmatrix}2 & 3\\4 & 5\\2 & 1\end{bmatrix}$, then find $AB$, $BA$. Show that $AB \neq BA$.
-
-Solution video: C3-V452 (specification under Video specifications).
 
 Solution:
 1. $A$ is a $2 \times 3$ matrix and $B$ is a $3 \times 2$ matrix. Hence $AB$ and $BA$ are both defined, of orders $2 \times 2$ and $3 \times 3$.
@@ -5863,8 +3722,6 @@ Answer: $AB = \begin{bmatrix}0 & -4\\10 & 3\end{bmatrix}$, $BA = \begin{bmatrix}
 
 If $A = \begin{bmatrix}1 & 0\\0 & -1\end{bmatrix}$ and $B = \begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$, then find $AB$ and $BA$. Is $AB = BA$?
 
-Solution video: C3-V453 (specification under Video specifications).
-
 Solution:
 1. Both matrices are square of order $2$, so $AB$ and $BA$ are both defined and are of order $2$.
 2. $AB = \begin{bmatrix}1(0) + 0(1) & 1(1) + 0(0)\\0(0) + (-1)(1) & 0(1) + (-1)(0)\end{bmatrix} = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$
@@ -5877,8 +3734,6 @@ Answer: $AB = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$ and $BA = \begin{bmatri
 
 Find $AB$, if $A = \begin{bmatrix}0 & -1\\0 & 2\end{bmatrix}$ and $B = \begin{bmatrix}3 & 5\\0 & 0\end{bmatrix}$.
 
-Solution video: C3-V454 (specification under Video specifications).
-
 Solution:
 1. $AB = \begin{bmatrix}0(3) + (-1)(0) & 0(5) + (-1)(0)\\0(3) + 2(0) & 0(5) + 2(0)\end{bmatrix}$
 2. $= \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
@@ -5889,8 +3744,6 @@ Answer: $AB = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix} = O$
 **Example 16** (medium, p54)
 
 If $A = \begin{bmatrix}1 & 1 & -1\\2 & 0 & 3\\3 & -1 & 2\end{bmatrix}$, $B = \begin{bmatrix}1 & 3\\0 & 2\\-1 & 4\end{bmatrix}$ and $C = \begin{bmatrix}1 & 2 & 3 & -4\\2 & 0 & -2 & 1\end{bmatrix}$, find $A(BC)$, $(AB)C$ and show that $(AB)C = A(BC)$.
-
-Solution video: C3-V459 (specification under Video specifications).
 
 Solution:
 1. $AB = \begin{bmatrix}1 + 0 + 1 & 3 + 2 - 4\\2 + 0 - 3 & 6 + 0 + 12\\3 + 0 - 2 & 9 - 2 + 8\end{bmatrix} = \begin{bmatrix}2 & 1\\-1 & 18\\1 & 15\end{bmatrix}$
@@ -5905,8 +3758,6 @@ Answer: $(AB)C = A(BC) = \begin{bmatrix}4 & 4 & 4 & -7\\35 & -2 & -39 & 22\\31 &
 
 If $A = \begin{bmatrix}0 & 6 & 7\\-6 & 0 & 8\\7 & -8 & 0\end{bmatrix}$, $B = \begin{bmatrix}0 & 1 & 1\\1 & 0 & 2\\1 & 2 & 0\end{bmatrix}$, $C = \begin{bmatrix}2\\-2\\3\end{bmatrix}$. Calculate $AC$, $BC$ and $(A + B)C$. Also, verify that $(A + B)C = AC + BC$.
 
-Solution video: C3-V460 (specification under Video specifications).
-
 Solution:
 1. $A + B = \begin{bmatrix}0 & 7 & 8\\-5 & 0 & 10\\8 & -6 & 0\end{bmatrix}$
 2. $(A + B)C = \begin{bmatrix}0 - 14 + 24\\-10 + 0 + 30\\16 + 12 + 0\end{bmatrix} = \begin{bmatrix}10\\20\\28\end{bmatrix}$
@@ -5919,8 +3770,6 @@ Answer: $AC = \begin{bmatrix}9\\12\\30\end{bmatrix}$, $BC = \begin{bmatrix}1\\8\
 **Example 18** (medium, p56)
 
 If $A = \begin{bmatrix}1 & 2 & 3\\3 & -2 & 1\\4 & 2 & 1\end{bmatrix}$, then show that $A^3 - 23A - 40I = O$.
-
-Solution video: C3-V461 (specification under Video specifications).
 
 Solution:
 1. $A^2 = A A = \begin{bmatrix}19 & 4 & 8\\1 & 12 & 8\\14 & 6 & 15\end{bmatrix}$
@@ -5938,8 +3787,6 @@ $A = \begin{bmatrix}40\\100\\50\end{bmatrix}$ (rows in order: Telephone, Houseca
 The number of contacts of each type made in two cities $X$ and $Y$ is given by  
 $B = \begin{bmatrix}1000 & 500 & 5000\\3000 & 1000 & 10000\end{bmatrix}$ (columns in order: Telephone, Housecall, Letter; rows in order: $X$, $Y$).  
 Find the total amount spent by the group in the two cities $X$ and $Y$.
-
-Solution video: C3-V466 (specification under Video specifications).
 
 Solution:
 1. $B$ is $2 \times 3$ (cities by type of contact) and $A$ is $3 \times 1$ (type of contact by cost), so $BA$ is defined and is $2 \times 1$ (cities by total cost).
@@ -5960,8 +3807,6 @@ Compute the indicated products.
 (iv) $\begin{bmatrix}2 & 3 & 4\\3 & 4 & 5\\4 & 5 & 6\end{bmatrix}\begin{bmatrix}1 & -3 & 5\\0 & 2 & 4\\3 & 0 & 5\end{bmatrix}$  
 (v) $\begin{bmatrix}2 & 1\\3 & 2\\-1 & 1\end{bmatrix}\begin{bmatrix}1 & 0 & 1\\-1 & 2 & 1\end{bmatrix}$  
 (vi) $\begin{bmatrix}3 & -1 & 3\\-1 & 0 & 2\end{bmatrix}\begin{bmatrix}2 & -3\\1 & 0\\3 & 1\end{bmatrix}$
-
-Solution video: C3-V456 (specification under Video specifications).
 
 Hints:
 1. Write the two orders side by side for each part and decide the order of the answer before computing.
@@ -5987,8 +3832,6 @@ Common wrong responses:
 
 If $F(x) = \begin{bmatrix}\cos x & -\sin x & 0\\\sin x & \cos x & 0\\0 & 0 & 1\end{bmatrix}$, show that $F(x)F(y) = F(x + y)$.
 
-Solution video: C3-V462 (specification under Video specifications).
-
 Hints:
 1. Write $F(y)$ by replacing $x$ with $y$, then write the product with $F(x)$ on the left.
 2. Compute all nine entries. Many of them are zero because of the third row and third column.
@@ -6009,8 +3852,6 @@ Common wrong responses:
 **Exercise 3.2, Q15** (medium, p60, (b) guided practice with hints)
 
 Find $A^2 - 5A + 6I$, if $A = \begin{bmatrix}2 & 0 & 1\\2 & 1 & 3\\1 & -1 & 0\end{bmatrix}$.
-
-Solution video: C3-V463 (specification under Video specifications).
 
 Hints:
 1. First compute $A^2 = AA$ using rows and columns.
@@ -6033,8 +3874,6 @@ Common wrong responses:
 
 If $A = \begin{bmatrix}3 & -2\\4 & -2\end{bmatrix}$ and $I = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$, find $k$ so that $A^2 = kA - 2I$.
 
-Solution video: C3-V465 (specification under Video specifications).
-
 Hints:
 1. Work out $A^2$ and $kA - 2I$ separately.
 2. Two matrices are equal when their corresponding entries are equal.
@@ -6055,8 +3894,6 @@ Common wrong responses:
 **Exercise 3.2, Q20** (easy, p61, (b) guided practice with hints, competency based)
 
 The bookshop of a particular school has $10$ dozen chemistry books, $8$ dozen physics books, $10$ dozen economics books. Their selling prices are ₹$80$, ₹$60$ and ₹$40$ each respectively. Find the total amount the bookshop will receive from selling all the books using matrix algebra.
-
-Solution video: C3-V467 (specification under Video specifications).
 
 Hints:
 1. Convert dozens into numbers of books first.
@@ -6087,8 +3924,6 @@ Find each of the following:
 (iv) $AB$  
 (v) $BA$
 
-Solution video: C3-V455 (specification under Video specifications).
-
 Solution:
 1. (i) $A + B = \begin{bmatrix}2 + 1 & 4 + 3\\3 - 2 & 2 + 5\end{bmatrix} = \begin{bmatrix}3 & 7\\1 & 7\end{bmatrix}$
 2. (ii) $A - B = \begin{bmatrix}2 - 1 & 4 - 3\\3 - (-2) & 2 - 5\end{bmatrix} = \begin{bmatrix}1 & 1\\5 & -3\end{bmatrix}$
@@ -6104,8 +3939,6 @@ Show that
 (i) $\begin{bmatrix}5 & -1\\6 & 7\end{bmatrix}\begin{bmatrix}2 & 1\\3 & 4\end{bmatrix} \neq \begin{bmatrix}2 & 1\\3 & 4\end{bmatrix}\begin{bmatrix}5 & -1\\6 & 7\end{bmatrix}$  
 (ii) $\begin{bmatrix}1 & 2 & 3\\0 & 1 & 0\\1 & 1 & 0\end{bmatrix}\begin{bmatrix}-1 & 1 & 0\\0 & -1 & 1\\2 & 3 & 4\end{bmatrix} \neq \begin{bmatrix}-1 & 1 & 0\\0 & -1 & 1\\2 & 3 & 4\end{bmatrix}\begin{bmatrix}1 & 2 & 3\\0 & 1 & 0\\1 & 1 & 0\end{bmatrix}$
 
-Solution video: C3-V458 (specification under Video specifications).
-
 Solution:
 1. (i) Left side: $\begin{bmatrix}10 - 3 & 5 - 4\\12 + 21 & 6 + 28\end{bmatrix} = \begin{bmatrix}7 & 1\\33 & 34\end{bmatrix}$
 2. (i) Right side: $\begin{bmatrix}10 + 6 & -2 + 7\\15 + 24 & -3 + 28\end{bmatrix} = \begin{bmatrix}16 & 5\\39 & 25\end{bmatrix}$. The two matrices differ, so the sides are unequal.
@@ -6117,8 +3950,6 @@ Answer: In both parts the two products are different matrices: (i) $\begin{bmatr
 **Exercise 3.2, Q16** (hard, p60, (c) independent practice)
 
 If $A = \begin{bmatrix}1 & 0 & 2\\0 & 2 & 1\\2 & 0 & 3\end{bmatrix}$, prove that $A^3 - 6A^2 + 7A + 2I = 0$.
-
-Solution video: C3-V464 (specification under Video specifications).
 
 Solution:
 1. Here $0$ on the right stands for the zero matrix $O$ of order $3$.
@@ -6139,22 +3970,18 @@ If $n = p$, then the order of the matrix $7X - 5Z$ is:
 (C) $n \times 3$  
 (D) $p \times n$
 
-Solution video: C3-V457 (specification under Video specifications).
-
 Solution:
 1. $X$ is $2 \times n$ and $Z$ is $2 \times p$. Since $n = p$, both are of order $2 \times n$.
 2. Multiplying by a number does not change the order, and the difference of two $2 \times n$ matrices is $2 \times n$.
 
 Answer: (B) $2 \times n$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 3.2, Q18** (hard, p60, (a) solved in a video)
+**Exercise 3.2, Q18** (hard, p60, (a) fully worked solution)
 
 If $A = \begin{bmatrix}0 & -\tan\left(\frac{\alpha}{2}\right)\\\tan\left(\frac{\alpha}{2}\right) & 0\end{bmatrix}$ and $I$ is the identity matrix of order $2$, show that  
 $I + A = (I - A)\begin{bmatrix}\cos \alpha & -\sin \alpha\\\sin \alpha & \cos \alpha\end{bmatrix}$
-
-Solution video: C3-V404 (specification under Video specifications).
 
 Solution:
 1. Put $t = \tan\left(\frac{\alpha}{2}\right)$ (defined when $\alpha$ is not an odd multiple of $\pi$). Then $I + A = \begin{bmatrix}1 & -t\\t & 1\end{bmatrix}$ and $I - A = \begin{bmatrix}1 & t\\-t & 1\end{bmatrix}$.
@@ -6167,13 +3994,11 @@ Solution:
 
 Answer: $I + A = (I - A)\begin{bmatrix}\cos \alpha & -\sin \alpha\\\sin \alpha & \cos \alpha\end{bmatrix}$ is proved.
 
-**Exercise 3.2, Q19** (medium, p60, (a) solved in a video, competency based)
+**Exercise 3.2, Q19** (medium, p60, (a) fully worked solution, competency based)
 
 A trust fund has ₹$30{,}000$ that must be invested in two different types of bonds. The first bond pays $5$% interest per year, and the second bond pays $7$% interest per year. Using matrix multiplication, determine how to divide ₹$30{,}000$ among the two types of bonds. If the trust fund must obtain an annual total interest of:  
 (a) ₹$1800$  
 (b) ₹$2000$
-
-Solution video: C3-V405 (specification under Video specifications).
 
 Solution:
 1. Let ₹$x$ be invested in the first bond. Then ₹$(30000 - x)$ is invested in the second bond.
@@ -6184,7 +4009,7 @@ Solution:
 
 Answer: (a) ₹$15{,}000$ in each bond (b) ₹$5000$ in the first bond and ₹$25{,}000$ in the second
 
-**Exercise 3.2, Q21** (medium, p61, (a) solved in a video)
+**Exercise 3.2, Q21** (medium, p61, (a) fully worked solution)
 
 Assume $X$, $Y$, $Z$, $W$ and $P$ are matrices of order $2 \times n$, $3 \times k$, $2 \times p$, $n \times 3$ and $p \times k$, respectively. Choose the correct answer.  
 The restriction on $n$, $k$ and $p$ so that $PY + WY$ will be defined are:  
@@ -6192,8 +4017,6 @@ The restriction on $n$, $k$ and $p$ so that $PY + WY$ will be defined are:
 (B) $k$ is arbitrary, $p = 2$  
 (C) $p$ is arbitrary, $k = 3$  
 (D) $k = 2$, $p = 3$
-
-Solution video: C3-V406 (specification under Video specifications).
 
 Solution:
 1. $PY$ is $(p \times k)(3 \times k)$. It is defined only if $k = 3$, and then it has order $p \times k = p \times 3$.
@@ -6913,610 +4736,6 @@ Concept image slot: *Transpose and symmetry on one map*. A concept map joining t
 2. Is $\begin{bmatrix}0 & -4\\4 & 0\end{bmatrix}$ skew symmetric? Answer: Yes
 3. If $A$ and $B$ are symmetric of the same order, which product of $A$ and $B$ equals $(AB)'$? Answer: $BA$
 
-#### Video C3-V551: Checking three transpose rules on given matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V551 (slot M5.S45.T45.C145.VID1) |
-| 2. Title | Checking three transpose rules on given matrices |
-| 3. Covered concept | Example 20 |
-| 4. Book pages | 61 to 62 |
-| 5. Learning objective | Verify the double transpose, sum and constant multiple rules for two given matrices. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 20 |
-| 11. Key takeaway | To verify a matrix identity, compute the left side and the right side separately and compare entry by entry. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | We have two $2 \times 3$ matrices and three statements to verify. Pause and try all three yourself first. | $A = \begin{bmatrix}3 & \sqrt{3} & 2\\4 & 2 & 0\end{bmatrix}$, $B = \begin{bmatrix}2 & -1 & 2\\1 & 2 & 4\end{bmatrix}$; (i) $(A')' = A$ (ii) $(A+B)' = A' + B'$ (iii) $(kB)' = kB'$. |
-| 0:30-1:20 | For part (i), write rows as columns to get $A'$. Doing the same again sends every entry back to its first place, so we return to $A$. | $A' = \begin{bmatrix}3 & 4\\\sqrt{3} & 2\\2 & 0\end{bmatrix}$, $(A')' = \begin{bmatrix}3 & \sqrt{3} & 2\\4 & 2 & 0\end{bmatrix} = A$. |
-| 1:20-2:30 | To verify an identity, work out each side on its own. Left side: add, then transpose. Right side: transpose each matrix, then add. Keep $\sqrt{3} - 1$ exact; a decimal would spoil the comparison. | $A + B = \begin{bmatrix}5 & \sqrt{3}-1 & 4\\5 & 4 & 4\end{bmatrix}$, $(A+B)' = \begin{bmatrix}5 & 5\\\sqrt{3}-1 & 4\\4 & 4\end{bmatrix}$; $B' = \begin{bmatrix}2 & 1\\-1 & 2\\2 & 4\end{bmatrix}$ and $A' + B'$ gives the same. |
-| 2:30-3:30 | In part (iii), every entry of $kB$ carries the factor $k$. It still carries it after transposing, so $k$ can be taken outside, and what remains is $B'$. | $kB = \begin{bmatrix}2k & -k & 2k\\k & 2k & 4k\end{bmatrix}$, $(kB)' = \begin{bmatrix}2k & k\\-k & 2k\\2k & 4k\end{bmatrix} = k\begin{bmatrix}2 & 1\\-1 & 2\\2 & 4\end{bmatrix} = kB'$. |
-| 3:30-4:00 | All three statements are verified. In each case the two sides were built separately and agreed in every place. | Three ticks beside (i), (ii) and (iii). |
-
-**8. Equations and diagrams**
-
-- $(A')' = A$
-- $(A+B)' = A' + B'$
-- $(kB)' = kB'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. How will you organise the check in part (ii)? | Find $(A+B)'$ and $A' + B'$ separately and compare them. |
-| 2:30 | Before part (iii) is worked: what is the entry in row $2$, column $1$ of $(kB)'$? | $-k$ |
-
-**13. Post-video check**
-
-1. If $B = \begin{bmatrix}2 & -1 & 2\\1 & 2 & 4\end{bmatrix}$, write $(3B)'$. Answer: $\begin{bmatrix}6 & 3\\-3 & 6\\6 & 12\end{bmatrix}$
-2. If $(A')' = \begin{bmatrix}4 & \sqrt{5}\end{bmatrix}$, what is $A$? Answer: $\begin{bmatrix}4 & \sqrt{5}\end{bmatrix}$
-
-#### Video C3-V552: Verifying the reversal law for a column times a row
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V552 (slot M5.S48.T48.C156.VID1) |
-| 2. Title | Verifying the reversal law for a column times a row |
-| 3. Covered concept | Example 21 |
-| 4. Book pages | 63 |
-| 5. Learning objective | Verify $(AB)' = B'A'$ for a given column matrix and row matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 21 |
-| 11. Key takeaway | Compute the two sides independently: transpose the finished product on one side, and multiply the transposes in reverse order on the other. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Here $A$ is a column and $B$ is a row, and we must verify $(AB)' = B'A'$. Pause and try it yourself first. | $A = \begin{bmatrix}-2\\4\\5\end{bmatrix}$, $B = \begin{bmatrix}1 & 3 & -6\end{bmatrix}$. |
-| 0:30-1:30 | Start inside the bracket. A $3 \times 1$ matrix times a $1 \times 3$ matrix is $3 \times 3$. Each row of $A$ is a single number, so each row of the product is that number times $B$. | $AB = \begin{bmatrix}-2 & -6 & 12\\4 & 12 & -24\\5 & 15 & -30\end{bmatrix}$. |
-| 1:30-2:20 | Now turn rows into columns to get the left side. For the right side, transpose each matrix and keep $B'$ in front, because only that order matches the way rows pair with columns. | $(AB)' = \begin{bmatrix}-2 & 4 & 5\\-6 & 12 & 15\\12 & -24 & -30\end{bmatrix}$; $B' = \begin{bmatrix}1\\3\\-6\end{bmatrix}$, $A' = \begin{bmatrix}-2 & 4 & 5\end{bmatrix}$. |
-| 2:20-3:00 | Multiply $B'$ by $A'$. Every place agrees with the left side, so the statement is verified. | $B'A' = \begin{bmatrix}-2 & 4 & 5\\-6 & 12 & 15\\12 & -24 & -30\end{bmatrix} = (AB)'$. |
-
-**8. Equations and diagrams**
-
-- $(AB)' = B'A'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. What is the order of $AB$? | $3 \times 3$ |
-| 1:30 | With $AB$ on screen, what is the first row of $(AB)'$? | The first column of $AB$ written across: $-2$, $4$, $5$. |
-
-**13. Post-video check**
-
-1. If $A$ is $3 \times 1$ and $B$ is $1 \times 3$, what is the order of $B'A'$? Answer: $3 \times 3$
-2. If $A = \begin{bmatrix}2\\1\end{bmatrix}$ and $B = \begin{bmatrix}3 & -1\end{bmatrix}$, find $(AB)'$. Answer: $\begin{bmatrix}6 & 3\\-2 & -1\end{bmatrix}$
-
-#### Video C3-V553: Splitting a given matrix into its two parts
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V553 (slot M5.S53.T53.C173.VID1) |
-| 2. Title | Splitting a given matrix into its two parts |
-| 3. Covered concept | Example 22 |
-| 4. Book pages | 65 to 66 |
-| 5. Learning objective | Express a given matrix as the sum of a symmetric and a skew symmetric matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 22 |
-| 11. Key takeaway | Write $B'$, form $\frac{1}{2}(B+B')$ and $\frac{1}{2}(B-B')$, and check type and sum. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | We must write this matrix $B$ as a symmetric matrix plus a skew symmetric matrix. Pause and try it first. | $B = \begin{bmatrix}2 & -2 & -4\\-1 & 3 & 4\\1 & -2 & -3\end{bmatrix}$. |
-| 0:30-1:10 | Theorem 2 tells us what to build: half of $B + B'$ and half of $B - B'$. Both need the transpose, so write it first. | $B' = \begin{bmatrix}2 & -1 & 1\\-2 & 3 & -2\\-4 & 4 & -3\end{bmatrix}$. |
-| 1:10-2:20 | Add and halve to get $P$. Its mirror entries agree, so $P' = P$ and $P$ is symmetric, as the theorem promises. | $P = \frac{1}{2}\begin{bmatrix}4 & -3 & -3\\-3 & 6 & 2\\-3 & 2 & -6\end{bmatrix} = \begin{bmatrix}2 & -\frac{3}{2} & -\frac{3}{2}\\-\frac{3}{2} & 3 & 1\\-\frac{3}{2} & 1 & -3\end{bmatrix}$. |
-| 2:20-3:10 | Subtract $B'$ from $B$, in that order, and halve to get $Q$. The diagonal is zero and mirror entries are opposite, so $Q' = -Q$. | $Q = \frac{1}{2}\begin{bmatrix}0 & -1 & -5\\1 & 0 & 6\\5 & -6 & 0\end{bmatrix} = \begin{bmatrix}0 & -\frac{1}{2} & -\frac{5}{2}\\\frac{1}{2} & 0 & 3\\\frac{5}{2} & -3 & 0\end{bmatrix}$. |
-| 3:10-4:00 | Last, check the sum. $P + Q$ gives back $B$, so the answer is $B = P + Q$, with the symmetric part first. | $P + Q = \begin{bmatrix}2 & -2 & -4\\-1 & 3 & 4\\1 & -2 & -3\end{bmatrix} = B$. |
-
-**8. Equations and diagrams**
-
-- $P = \frac{1}{2}(B+B')$
-- $Q = \frac{1}{2}(B-B')$
-- $B = P + Q$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. Which two matrices will you compute? | $\frac{1}{2}(B+B')$ and $\frac{1}{2}(B-B')$. |
-| 2:20 | Find the entry of $\frac{1}{2}(B-B')$ in row $1$, column $3$. | $\frac{1}{2}(-4 - 1) = -\frac{5}{2}$ |
-
-**13. Post-video check**
-
-1. What is the diagonal of the skew symmetric part of any square matrix? Answer: All zeros
-2. Find the symmetric part of $\begin{bmatrix}2 & -2\\-1 & 3\end{bmatrix}$. Answer: $\begin{bmatrix}2 & -\frac{3}{2}\\-\frac{3}{2} & 3\end{bmatrix}$
-
-#### Video C3-V554: Writing the transposes of three matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V554 (slot M5.S46.T46.C147.VID1) |
-| 2. Title | Writing the transposes of three matrices |
-| 3. Covered concept | Exercise 3.3, question 1 |
-| 4. Book pages | 66 |
-| 5. Learning objective | Find the transposes of a column matrix and two square matrices. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q1 |
-| 11. Key takeaway | Take the rows one at a time and write each as a column; in a square matrix the diagonal does not move. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Three matrices are given and we want the transpose of each. Pause and try them first. | (i) $\begin{bmatrix}5\\\frac{1}{2}\\-1\end{bmatrix}$ (ii) $\begin{bmatrix}1 & -1\\2 & 3\end{bmatrix}$ (iii) $\begin{bmatrix}-1 & 5 & 6\\\sqrt{3} & 5 & 6\\2 & 3 & -1\end{bmatrix}$ |
-| 0:30-1:10 | A transpose writes each row as a column. In part (i) the three rows hold one number each, so the column turns into a row. In part (ii), row $1$ goes down as column $1$ and row $2$ as column $2$. | (i) $\begin{bmatrix}5 & \frac{1}{2} & -1\end{bmatrix}$ (ii) $\begin{bmatrix}1 & 2\\-1 & 3\end{bmatrix}$ |
-| 1:10-2:00 | Part (iii) works the same way, one row at a time. The diagonal entries stay where they were, which gives a quick check. | (iii) $\begin{bmatrix}-1 & \sqrt{3} & 2\\5 & 5 & 3\\6 & 6 & -1\end{bmatrix}$ with the diagonal $-1, 5, -1$ ringed. |
-
-**8. Equations and diagrams**
-
-- $(A')_{ij} = a_{ji}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. What is the order of each transpose? | (i) $1 \times 3$, (ii) $2 \times 2$, (iii) $3 \times 3$. |
-| 1:10 | What is the first column of the transpose in part (iii)? | The first row written downwards: $-1$, $5$, $6$. |
-
-**13. Post-video check**
-
-1. Find the transpose of $\begin{bmatrix}7 & -2 & \sqrt{2}\end{bmatrix}$. Answer: $\begin{bmatrix}7\\-2\\\sqrt{2}\end{bmatrix}$
-2. Find the transpose of $\begin{bmatrix}4 & 9\\-6 & 1\end{bmatrix}$. Answer: $\begin{bmatrix}4 & -6\\9 & 1\end{bmatrix}$
-
-#### Video C3-V555: Transpose of a sum and of a difference
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V555 (slot M5.S46.T46.C149.VID1) |
-| 2. Title | Transpose of a sum and of a difference |
-| 3. Covered concept | Exercise 3.3, question 2 |
-| 4. Book pages | 66 |
-| 5. Learning objective | Verify $(A+B)' = A' + B'$ and $(A-B)' = A' - B'$ for two given square matrices. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q2 |
-| 11. Key takeaway | Find $A'$ and $B'$ once, then compare each combined and transposed matrix with the combined transposes. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Two $3 \times 3$ matrices are given. We must verify the transpose rule for their sum and for their difference. Pause and try first. | $A = \begin{bmatrix}-1 & 2 & 3\\5 & 7 & 9\\-2 & 1 & 1\end{bmatrix}$, $B = \begin{bmatrix}-4 & 1 & -5\\1 & 2 & 0\\1 & 3 & 1\end{bmatrix}$. |
-| 0:30-1:10 | Both right sides need the two transposes, so find them once and reuse them. | $A' = \begin{bmatrix}-1 & 5 & -2\\2 & 7 & 1\\3 & 9 & 1\end{bmatrix}$, $B' = \begin{bmatrix}-4 & 1 & 1\\1 & 2 & 3\\-5 & 0 & 1\end{bmatrix}$. |
-| 1:10-2:20 | Part (i). On the left, add first and transpose the total. On the right, add the two transposes. The two results are the same matrix. | $A + B = \begin{bmatrix}-5 & 3 & -2\\6 & 9 & 9\\-1 & 4 & 2\end{bmatrix}$, $(A+B)' = \begin{bmatrix}-5 & 6 & -1\\3 & 9 & 4\\-2 & 9 & 2\end{bmatrix} = A' + B'$. |
-| 2:20-3:30 | Part (ii). Follow the same plan with subtraction, and watch the signs: subtracting a negative entry adds. The difference keeps its order, $A$ first. | $A - B = \begin{bmatrix}3 & 1 & 8\\4 & 5 & 9\\-3 & -2 & 0\end{bmatrix}$, $(A-B)' = \begin{bmatrix}3 & 4 & -3\\1 & 5 & -2\\8 & 9 & 0\end{bmatrix} = A' - B'$. |
-| 3:30-4:00 | Both identities are verified. Notice that each side was computed without using the other. | Two ticks: $(A+B)' = A' + B'$ and $(A-B)' = A' - B'$. |
-
-**8. Equations and diagrams**
-
-- $(A+B)' = A' + B'$
-- $(A-B)' = A' - B'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. Which matrices will you need for the two right sides? | $A'$ and $B'$. |
-| 2:20 | Before part (ii) is worked: what is the first row of $(A-B)'$? | The first column of $A - B$: $3$, $4$, $-3$. |
-
-**13. Post-video check**
-
-1. If $A' = \begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$ and $B' = \begin{bmatrix}0 & 5\\-1 & 2\end{bmatrix}$, find $(A+B)'$. Answer: $\begin{bmatrix}1 & 7\\2 & 6\end{bmatrix}$
-2. If $A' = \begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$ and $B' = \begin{bmatrix}0 & 5\\-1 & 2\end{bmatrix}$, find $(A-B)'$. Answer: $\begin{bmatrix}1 & -3\\4 & 2\end{bmatrix}$
-
-#### Video C3-V503: Starting from the transpose: checking the sum and difference rules
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V503 (slot M5.S46.T46.C151.VID1) |
-| 2. Title | Starting from the transpose: checking the sum and difference rules |
-| 3. Covered concept | Exercise 3.3, question 3 |
-| 4. Book pages | 66 |
-| 5. Learning objective | Recover a matrix from its transpose and verify the transpose rules for a sum and a difference. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q3 |
-| 11. Key takeaway | If $A'$ is given, $A$ is its transpose; then each side of a transpose identity is computed separately. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | We are given $A'$ and $B$, and we must verify $(A+B)' = A' + B'$ and $(A-B)' = A' - B'$. Pause and try it first. | $A' = \begin{bmatrix}3 & 4\\-1 & 2\\0 & 1\end{bmatrix}$, $B = \begin{bmatrix}-1 & 2 & 1\\1 & 2 & 3\end{bmatrix}$ |
-| 0:30-1:00 | The left sides need $A$ itself. Transposing twice returns the matrix, so $A$ is the transpose of $A'$. Both $A$ and $B$ are $2 \times 3$, so they can be added. | $A = (A')' = \begin{bmatrix}3 & -1 & 0\\4 & 2 & 1\end{bmatrix}$, $B' = \begin{bmatrix}-1 & 1\\2 & 2\\1 & 3\end{bmatrix}$ |
-| 1:00-1:50 | Part (i). On the left, add first and then transpose. On the right, add the two transposes. Each side is built separately, and they agree. | $A + B = \begin{bmatrix}2 & 1 & 1\\5 & 4 & 4\end{bmatrix}$, $(A+B)' = \begin{bmatrix}2 & 5\\1 & 4\\1 & 4\end{bmatrix} = A' + B'$ |
-| 1:50-3:00 | Part (ii) is the same plan with subtraction. Take care with the signs when an entry of $B$ is negative. The two sides agree again. | After the pause: $A - B = \begin{bmatrix}4 & -3 & -1\\3 & 0 & -2\end{bmatrix}$, $(A-B)' = \begin{bmatrix}4 & 3\\-3 & 0\\-1 & -2\end{bmatrix} = A' - B'$ |
-
-**8. Equations and diagrams**
-
-- $A = (A')'$
-- $(A+B)' = A' + B'$
-- $(A-B)' = A' - B'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which matrix must you find before you can compute the left sides, and what is it? | $A = \begin{bmatrix}3 & -1 & 0\\4 & 2 & 1\end{bmatrix}$, the transpose of $A'$ |
-| 1:55 | Before part (ii) is worked: find the entry in row $1$, column $1$ of $A' - B'$. | $3 - (-1) = 4$ |
-
-**13. Post-video check**
-
-1. If $A'$ has order $5 \times 2$, what is the order of $A$? Answer: $2 \times 5$
-2. If $A' = \begin{bmatrix}2 & 7\\1 & 0\end{bmatrix}$, what is $A$? Answer: $\begin{bmatrix}2 & 1\\7 & 0\end{bmatrix}$
-
-#### Video C3-V556: Using transpose rules when A' is given
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V556 (slot M5.S46.T46.C153.VID1) |
-| 2. Title | Using transpose rules when A' is given |
-| 3. Covered concept | Exercise 3.3, question 4 |
-| 4. Book pages | 67 |
-| 5. Learning objective | Find $(A+2B)'$ from $A'$ and $B$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q4 |
-| 11. Key takeaway | Apply the rules to the bracket first: $(A+2B)' = A' + 2B'$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | We are given $A'$ and $B$, and asked for $(A+2B)'$. Pause and try it first. | $A' = \begin{bmatrix}-2 & 3\\1 & 2\end{bmatrix}$, $B = \begin{bmatrix}-1 & 0\\1 & 2\end{bmatrix}$; find $(A+2B)'$. |
-| 0:30-1:10 | Break the bracket with two rules. A sum is transposed term by term, and the constant $2$ stays outside. So $A'$ appears exactly as it was given, and we never need $A$ itself. | $(A+2B)' = A' + (2B)' = A' + 2B'$. |
-| 1:10-2:00 | Now transpose $B$ and double every entry. Notice that $A'$ is already a transpose, so it is not transposed again. | $B' = \begin{bmatrix}-1 & 1\\0 & 2\end{bmatrix}$, $2B' = \begin{bmatrix}-2 & 2\\0 & 4\end{bmatrix}$. |
-| 2:00-3:00 | Add the two matrices entry by entry. This is the required matrix. | $A' + 2B' = \begin{bmatrix}-4 & 5\\1 & 6\end{bmatrix} = (A+2B)'$. |
-
-**8. Equations and diagrams**
-
-- $(A+2B)' = A' + 2B'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. Do you need to find $A$ first? | No, because $(A+2B)' = A' + 2B'$ and $A'$ is given. |
-| 2:00 | Add $A'$ and $2B'$ yourself. | $\begin{bmatrix}-4 & 5\\1 & 6\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. If $A' = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$ and $B' = \begin{bmatrix}2 & 1\\0 & 3\end{bmatrix}$, find $(A+3B)'$. Answer: $\begin{bmatrix}7 & 3\\0 & 10\end{bmatrix}$
-2. Express $(3A - 2B)'$ using $A'$ and $B'$. Answer: $3A' - 2B'$
-
-#### Video C3-V557: Reversal law checked on two column and row pairs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V557 (slot M5.S49.T49.C158.VID1) |
-| 2. Title | Reversal law checked on two column and row pairs |
-| 3. Covered concept | Exercise 3.3, question 5 |
-| 4. Book pages | 67 |
-| 5. Learning objective | Verify $(AB)' = B'A'$ for two pairs made of a column matrix and a row matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q5 |
-| 11. Key takeaway | Find $(AB)'$ and $B'A'$ separately, keeping $B'$ in front. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | In both parts $A$ is a column and $B$ is a row, and we must verify $(AB)' = B'A'$. Pause and try first. | (i) $A = \begin{bmatrix}1\\-4\\3\end{bmatrix}$, $B = \begin{bmatrix}-1 & 2 & 1\end{bmatrix}$ (ii) $A = \begin{bmatrix}0\\1\\2\end{bmatrix}$, $B = \begin{bmatrix}1 & 5 & 7\end{bmatrix}$ |
-| 0:30-1:20 | Part (i), left side. Each row of the product is one entry of $A$ times the row $B$. Then turn the rows into columns. | $AB = \begin{bmatrix}-1 & 2 & 1\\4 & -8 & -4\\-3 & 6 & 3\end{bmatrix}$, $(AB)' = \begin{bmatrix}-1 & 4 & -3\\2 & -8 & 6\\1 & -4 & 3\end{bmatrix}$. |
-| 1:20-1:50 | Right side: $B'$ is a column and $A'$ is a row, with $B'$ in front. Their product matches the left side. | $B'A' = \begin{bmatrix}-1\\2\\1\end{bmatrix}\begin{bmatrix}1 & -4 & 3\end{bmatrix} = (AB)'$. |
-| 1:50-3:00 | Part (ii) follows the same plan. The first entry of $A$ is $0$, so $AB$ has a row of zeros and its transpose has a column of zeros. Again the two sides agree. | $AB = \begin{bmatrix}0 & 0 & 0\\1 & 5 & 7\\2 & 10 & 14\end{bmatrix}$, $(AB)' = \begin{bmatrix}0 & 1 & 2\\0 & 5 & 10\\0 & 7 & 14\end{bmatrix} = \begin{bmatrix}1\\5\\7\end{bmatrix}\begin{bmatrix}0 & 1 & 2\end{bmatrix} = B'A'$. |
-
-**8. Equations and diagrams**
-
-- $(AB)' = B'A'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. What is the order of $AB$, and which product stands on the right side? | $3 \times 3$, and $B'A'$. |
-| 1:50 | Before part (ii) is worked: what is the first row of $AB$ in part (ii)? | $0$, $0$, $0$ |
-
-**13. Post-video check**
-
-1. If $A = \begin{bmatrix}1\\2\end{bmatrix}$ and $B = \begin{bmatrix}0 & 4\end{bmatrix}$, find $(AB)'$. Answer: $\begin{bmatrix}0 & 0\\4 & 8\end{bmatrix}$
-2. For a $3 \times 1$ matrix $A$ and a $1 \times 3$ matrix $B$, what is the order of $A'B'$? Answer: $1 \times 1$
-
-#### Video C3-V504: When the transpose times the matrix gives the identity
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V504 (slot M5.S49.T49.C160.VID1) |
-| 2. Title | When the transpose times the matrix gives the identity |
-| 3. Covered concept | Exercise 3.3, question 6 |
-| 4. Book pages | 67 |
-| 5. Learning objective | Verify that A'A = I for two matrices with trigonometric entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q6 |
-| 11. Key takeaway | Each entry of $A'A$ pairs one column of $A$ with another: a column with itself gives $1$ here, and two different columns give $0$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | There are two matrices with entries $\sin\alpha$ and $\cos\alpha$. For each one we must verify that $A'A = I$. Pause and try both first. | (i) $A = \begin{bmatrix}\cos\alpha & \sin\alpha\\-\sin\alpha & \cos\alpha\end{bmatrix}$ (ii) $A = \begin{bmatrix}\sin\alpha & \cos\alpha\\-\cos\alpha & \sin\alpha\end{bmatrix}$ |
-| 0:30-1:00 | Part (i). Write $A'$ by turning the rows into columns. The diagonal stays, and only the two sine entries change places. | (i) $A' = \begin{bmatrix}\cos\alpha & -\sin\alpha\\\sin\alpha & \cos\alpha\end{bmatrix}$ |
-| 1:00-2:00 | Now multiply $A'$ by $A$, row into column. On the diagonal we meet $\cos^2\alpha + \sin^2\alpha$. Off the diagonal the same product appears twice with opposite signs, so it cancels. | $A'A = \begin{bmatrix}\cos^2\alpha + \sin^2\alpha & \cos\alpha\sin\alpha - \sin\alpha\cos\alpha\\\sin\alpha\cos\alpha - \cos\alpha\sin\alpha & \sin^2\alpha + \cos^2\alpha\end{bmatrix} = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix} = I$ |
-| 2:00-3:00 | In part (ii) sine and cosine have swapped places, so do not copy the answer from part (i). Write the new $A'$ and multiply again. The same identity for $\sin^2\alpha + \cos^2\alpha$ finishes it. | After the pause: (ii) $A' = \begin{bmatrix}\sin\alpha & -\cos\alpha\\\cos\alpha & \sin\alpha\end{bmatrix}$, $A'A = \begin{bmatrix}\sin^2\alpha + \cos^2\alpha & \sin\alpha\cos\alpha - \cos\alpha\sin\alpha\\\cos\alpha\sin\alpha - \sin\alpha\cos\alpha & \cos^2\alpha + \sin^2\alpha\end{bmatrix} = I$ |
-
-**8. Equations and diagrams**
-
-- $\sin^2\alpha + \cos^2\alpha = 1$
-- $A'A = I$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | What is the first matrix you will write for each part? | The transpose $A'$ |
-| 2:05 | For part (ii), find the entries of $A'A$ in row $1$, column $1$ and in row $1$, column $2$. | $\sin^2\alpha + \cos^2\alpha = 1$ and $\sin\alpha\cos\alpha - \cos\alpha\sin\alpha = 0$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix}$, find $A'A$. Answer: $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$
-2. For $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$, is $A'A = I$? Answer: No
-
-#### Video C3-V558: Showing that a matrix is symmetric or skew symmetric
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V558 (slot M5.S51.T51.C166.VID1) |
-| 2. Title | Showing that a matrix is symmetric or skew symmetric |
-| 3. Covered concept | Exercise 3.3, question 7 |
-| 4. Book pages | 67 |
-| 5. Learning objective | Prove the type of two given matrices from their transposes. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q7 |
-| 11. Key takeaway | Quote the definition: find the transpose, compare it with the matrix or its negative, and state the conclusion. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | We must show that the first matrix is symmetric and the second is skew symmetric. Pause and try first. | (i) $A = \begin{bmatrix}1 & -1 & 5\\-1 & 2 & 1\\5 & 1 & 3\end{bmatrix}$ (ii) $A = \begin{bmatrix}0 & 1 & -1\\-1 & 0 & 1\\1 & -1 & 0\end{bmatrix}$ |
-| 0:25-1:10 | The definition tells us what to do: write $A'$ and compare. In part (i) the transpose is the same matrix, so $A' = A$ and $A$ is symmetric. | (i) $A' = \begin{bmatrix}1 & -1 & 5\\-1 & 2 & 1\\5 & 1 & 3\end{bmatrix} = A$. |
-| 1:10-2:00 | In part (ii), every entry of $A'$ is the negative of the entry of $A$ in the same place. So $A' = -A$, and $A$ is skew symmetric. | (ii) $A' = \begin{bmatrix}0 & -1 & 1\\1 & 0 & -1\\-1 & 1 & 0\end{bmatrix} = -A$. |
-
-**8. Equations and diagrams**
-
-- $A' = A$ (symmetric)
-- $A' = -A$ (skew symmetric)
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. What will you compare in each part? | In (i) $A'$ with $A$; in (ii) $A'$ with $-A$. |
-| 1:10 | Write the first row of $A'$ for the matrix in part (ii). | $0$, $-1$, $1$ |
-
-**13. Post-video check**
-
-1. Is $\begin{bmatrix}4 & -3\\-3 & 9\end{bmatrix}$ symmetric or skew symmetric? Answer: Symmetric
-2. Is $\begin{bmatrix}0 & 7\\-7 & 0\end{bmatrix}$ symmetric or skew symmetric? Answer: Skew symmetric
-
-#### Video C3-V559: Verifying the type of A plus A' and A minus A'
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V559 (slot M5.S54.T54.C175.VID1) |
-| 2. Title | Verifying the type of A plus A' and A minus A' |
-| 3. Covered concept | Exercise 3.3, question 8 |
-| 4. Book pages | 67 |
-| 5. Learning objective | Verify that $A + A'$ is symmetric and $A - A'$ is skew symmetric for a given matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q8 |
-| 11. Key takeaway | To verify a type, form the matrix, transpose it, and compare it with itself or with its negative. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For this matrix we must verify the type of $A + A'$ and of $A - A'$. Pause and try first. | $A = \begin{bmatrix}1 & 5\\6 & 7\end{bmatrix}$; (i) $A + A'$ is symmetric (ii) $A - A'$ is skew symmetric. |
-| 0:30-1:30 | Write $A'$ and add. It is not enough to say the result looks symmetric. We transpose the new matrix and see that it comes back unchanged. | $A' = \begin{bmatrix}1 & 6\\5 & 7\end{bmatrix}$, $A + A' = \begin{bmatrix}2 & 11\\11 & 14\end{bmatrix} = (A + A')'$. |
-| 1:30-2:20 | Now subtract, keeping the order $A - A'$. In row $1$, column $2$ we get $5 - 6$, and in row $2$, column $1$ we get $6 - 5$. | $A - A' = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$. |
-| 2:20-3:00 | Transpose this matrix and compare it with its negative. They are equal, so $A - A'$ is skew symmetric. | $(A - A')' = \begin{bmatrix}0 & 1\\-1 & 0\end{bmatrix} = -(A - A')$. |
-
-**8. Equations and diagrams**
-
-- $(A+A')' = A+A'$
-- $(A-A')' = -(A-A')$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. What is the first matrix you will write? | $A' = \begin{bmatrix}1 & 6\\5 & 7\end{bmatrix}$ |
-| 1:30 | Compute $A - A'$ yourself, with care for the signs. | $\begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}2 & 3\\8 & 4\end{bmatrix}$, find $A + A'$. Answer: $\begin{bmatrix}4 & 11\\11 & 8\end{bmatrix}$
-2. For $A = \begin{bmatrix}2 & 3\\8 & 4\end{bmatrix}$, find $A - A'$. Answer: $\begin{bmatrix}0 & -5\\5 & 0\end{bmatrix}$
-
-#### Video C3-V560: The two parts of a skew symmetric matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V560 (slot M5.S54.T54.C177.VID1) |
-| 2. Title | The two parts of a skew symmetric matrix |
-| 3. Covered concept | Exercise 3.3, question 9 |
-| 4. Book pages | 67 |
-| 5. Learning objective | Find $\frac{1}{2}(A+A')$ and $\frac{1}{2}(A-A')$ for a matrix with letter entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q9 |
-| 11. Key takeaway | When $A' = -A$, the symmetric part is $O$ and the skew symmetric part is $A$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Here the entries are letters. We want half of $A + A'$ and half of $A - A'$. Pause and try first. | $A = \begin{bmatrix}0 & a & b\\-a & 0 & c\\-b & -c & 0\end{bmatrix}$. |
-| 0:30-1:20 | Write rows as columns. Compare the result with $A$: every sign has been reversed, so $A' = -A$. | $A' = \begin{bmatrix}0 & -a & -b\\a & 0 & -c\\b & c & 0\end{bmatrix} = -A$. |
-| 1:20-2:10 | That settles both questions. The sum $A + A'$ is $A + (-A)$, the zero matrix. The difference $A - A'$ is $A - (-A)$, which is $2A$. | $A + A' = O$, $A - A' = 2A$. |
-| 2:10-3:00 | Halving gives the zero matrix and $A$ itself. This fits the theory: a skew symmetric matrix has no symmetric part. | $\frac{1}{2}(A+A') = \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$, $\frac{1}{2}(A-A') = \begin{bmatrix}0 & a & b\\-a & 0 & c\\-b & -c & 0\end{bmatrix}$. |
-
-**8. Equations and diagrams**
-
-- $A' = -A$
-- $\frac{1}{2}(A+A') = O$
-- $\frac{1}{2}(A-A') = A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. Write $A'$ and say how it is related to $A$. | $A' = -A$ |
-| 1:20 | Using $A' = -A$, what are $A + A'$ and $A - A'$? | $O$ and $2A$. |
-
-**13. Post-video check**
-
-1. If $A' = -A$, what is $A - A'$ in terms of $A$? Answer: $2A$
-2. For $A = \begin{bmatrix}0 & p\\-p & 0\end{bmatrix}$, what is $\frac{1}{2}(A+A')$? Answer: $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-
-#### Video C3-V505: Four matrices split into symmetric plus skew symmetric
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V505 (slot M5.S54.T54.C179.VID1) |
-| 2. Title | Four matrices split into symmetric plus skew symmetric |
-| 3. Covered concept | Exercise 3.3, question 10 |
-| 4. Book pages | 67 to 68 |
-| 5. Learning objective | Express given square matrices as the sum of a symmetric and a skew symmetric matrix and check the result. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q10 |
-| 11. Key takeaway | The diagonal of $A$ goes entirely into the symmetric part; each mirror pair is shared as average and half difference. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We must write each of these four matrices as a symmetric matrix plus a skew symmetric matrix. Pause and try them first. | (i) $\begin{bmatrix}3 & 5\\1 & -1\end{bmatrix}$ (ii) $\begin{bmatrix}6 & -2 & 2\\-2 & 3 & -1\\2 & -1 & 3\end{bmatrix}$ (iii) $\begin{bmatrix}3 & 3 & -1\\-2 & -2 & 1\\-4 & -5 & 2\end{bmatrix}$ (iv) $\begin{bmatrix}1 & 5\\-1 & 2\end{bmatrix}$ |
-| 0:35-1:15 | One recipe serves all four. Call the matrix $A$. $P$ is half of $A + A'$ and is symmetric. $Q$ is half of $A - A'$ and is skew symmetric. Their sum is $A$. Here it is for part (i). | $P = \frac{1}{2}(A+A')$, $Q = \frac{1}{2}(A-A')$; (i) $\begin{bmatrix}3 & 5\\1 & -1\end{bmatrix} = \begin{bmatrix}3 & 3\\3 & -1\end{bmatrix} + \begin{bmatrix}0 & 2\\-2 & 0\end{bmatrix}$ |
-| 1:15-1:45 | Look before you compute. In part (ii), compare each entry with its mirror partner and decide what that does to $Q$. | (ii) $\begin{bmatrix}6 & -2 & 2\\-2 & 3 & -1\\2 & -1 & 3\end{bmatrix}$; after the pause $A' = A$, so $A = \begin{bmatrix}6 & -2 & 2\\-2 & 3 & -1\\2 & -1 & 3\end{bmatrix} + \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$ |
-| 1:45-3:10 | Part (iii) needs the full recipe. Write $A'$, form the sum and the difference, and keep the halves as fractions. | (iii) $A' = \begin{bmatrix}3 & -2 & -4\\3 & -2 & -5\\-1 & 1 & 2\end{bmatrix}$; after the pause $P = \begin{bmatrix}3 & \frac{1}{2} & -\frac{5}{2}\\\frac{1}{2} & -2 & -2\\-\frac{5}{2} & -2 & 2\end{bmatrix}$, $Q = \begin{bmatrix}0 & \frac{5}{2} & \frac{3}{2}\\-\frac{5}{2} & 0 & 3\\-\frac{3}{2} & -3 & 0\end{bmatrix}$ |
-| 3:10-4:00 | Finish part (iv) yourself, then compare. Check every answer in the same way: $P' = P$, $Q' = -Q$, and $P + Q$ gives back the matrix you started with. | After the pause: (iv) $\begin{bmatrix}1 & 5\\-1 & 2\end{bmatrix} = \begin{bmatrix}1 & 2\\2 & 2\end{bmatrix} + \begin{bmatrix}0 & 3\\-3 & 0\end{bmatrix}$; ticks for $P' = P$, $Q' = -Q$, $P + Q = A$ |
-
-**8. Equations and diagrams**
-
-- $P = \frac{1}{2}(A+A')$
-- $Q = \frac{1}{2}(A-A')$
-- $A = P + Q$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which two matrices will you form in each part? | $\frac{1}{2}(A+A')$ and $\frac{1}{2}(A-A')$ |
-| 1:20 | Look at the matrix in part (ii). What can you say before computing anything? | It is symmetric, so $Q = O$. |
-| 1:50 | In part (iii), what must the diagonal of $Q$ be, and what is the diagonal of $P$? | $Q$ has zeros; $P$ has the diagonal of $A$, namely $3$, $-2$, $2$. |
-| 3:15 | Split the matrix of part (iv) yourself. | $\begin{bmatrix}1 & 2\\2 & 2\end{bmatrix} + \begin{bmatrix}0 & 3\\-3 & 0\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. In $\begin{bmatrix}4 & 9\\1 & 0\end{bmatrix}$, what is the entry in row $1$, column $2$ of the skew symmetric part? Answer: $4$
-2. Find the symmetric part of $\begin{bmatrix}4 & 9\\1 & 0\end{bmatrix}$. Answer: $\begin{bmatrix}4 & 5\\5 & 0\end{bmatrix}$
-
-#### Video C3-V561: What kind of matrix is AB minus BA
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V561 (slot M5.S51.T51.C168.VID1) |
-| 2. Title | What kind of matrix is AB minus BA |
-| 3. Covered concept | Exercise 3.3, question 11 |
-| 4. Book pages | 68 |
-| 5. Learning objective | Decide the type of $AB - BA$ for symmetric matrices $A$ and $B$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q11 |
-| 11. Key takeaway | For symmetric $A$ and $B$ of the same order, $AB - BA$ is skew symmetric. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | $A$ and $B$ are symmetric matrices of the same order. We must decide what $AB - BA$ is. Pause and choose an option with a reason. | $AB - BA$ is: (A) skew symmetric (B) symmetric (C) zero matrix (D) identity matrix. |
-| 0:40-1:40 | The type of a matrix is decided by its transpose. A difference is transposed term by term, and each product is transposed by reversing its factors. | $(AB - BA)' = (AB)' - (BA)' = B'A' - A'B'$. |
-| 1:40-2:30 | Now use symmetry: replace $A'$ by $A$ and $B'$ by $B$. The two products have changed places, so the whole expression has changed sign. | $B'A' - A'B' = BA - AB = -(AB - BA)$. |
-| 2:30-3:00 | The transpose is the negative of the matrix, so the answer is (A), skew symmetric. It need not be zero, because $AB$ and $BA$ can differ. | Option (A) circled. |
-
-**8. Equations and diagrams**
-
-- $(AB - BA)' = -(AB - BA)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. What will you compute to decide the type? | The transpose $(AB - BA)'$. |
-| 1:40 | Replace $A'$ and $B'$ in $B'A' - A'B'$. How does the result compare with $AB - BA$? | It is $BA - AB$, the negative of $AB - BA$. |
-
-**13. Post-video check**
-
-1. If $M' = -M$ and $M$ is $2 \times 2$, what is $m_{11}$? Answer: $0$
-2. For symmetric $A$ and $B$ of the same order, is $AB + BA$ symmetric or skew symmetric? Answer: Symmetric
-
-#### Video C3-V562: Finding the angle from A plus A' equals I
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V562 (slot M5.S49.T49.C162.VID1) |
-| 2. Title | Finding the angle from A plus A' equals I |
-| 3. Covered concept | Exercise 3.3, question 12 |
-| 4. Book pages | 68 |
-| 5. Learning objective | Find an angle from a matrix equation that involves a transpose. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.3 Q12 |
-| 11. Key takeaway | $A + A'$ has diagonal entries $2\cos\alpha$ here, so $A + A' = I$ gives $\cos\alpha = \frac{1}{2}$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | We are given a matrix with cosines and sines, and the condition $A + A' = I$. We must pick the value of $\alpha$. Pause and try first. | $A = \begin{bmatrix}\cos\alpha & -\sin\alpha\\\sin\alpha & \cos\alpha\end{bmatrix}$; (A) $\frac{\pi}{6}$ (B) $\frac{\pi}{3}$ (C) $\pi$ (D) $\frac{3\pi}{2}$ |
-| 0:40-1:40 | Write $A'$ and add. The two sine entries now have opposite signs in each place off the diagonal, so they cancel. Each diagonal entry is counted twice. | $A' = \begin{bmatrix}\cos\alpha & \sin\alpha\\-\sin\alpha & \cos\alpha\end{bmatrix}$, $A + A' = \begin{bmatrix}2\cos\alpha & 0\\0 & 2\cos\alpha\end{bmatrix}$. |
-| 1:40-2:20 | Two matrices are equal when their entries are equal. The zeros already match, and the diagonal gives one equation. | $\begin{bmatrix}2\cos\alpha & 0\\0 & 2\cos\alpha\end{bmatrix} = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$. |
-| 2:20-3:00 | So $2\cos\alpha = 1$. Among the options, only $\frac{\pi}{3}$ has cosine one half, so the answer is (B). | $\cos\alpha = \frac{1}{2}$, $\alpha = \frac{\pi}{3}$. |
-
-**8. Equations and diagrams**
-
-- $A + A' = I$
-- $2\cos\alpha = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. What is the first matrix you need besides $A$? | $A'$ |
-| 1:40 | Set $A + A'$ equal to $I$. Which equation in $\alpha$ do you get? | $2\cos\alpha = 1$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}\cos\alpha & -\sin\alpha\\\sin\alpha & \cos\alpha\end{bmatrix}$, which $\alpha$ in $[0, \pi]$ gives $A + A' = O$? Answer: $\frac{\pi}{2}$
-2. For the same kind of matrix, which acute angle $\alpha$ gives $A + A' = \sqrt{2}\,I$? Answer: $\frac{\pi}{4}$
-
 ### Tool specifications
 
 #### Tool C3-T501: Transpose Builder
@@ -7770,8 +4989,6 @@ If $A = \begin{bmatrix}3 & \sqrt{3} & 2\\4 & 2 & 0\end{bmatrix}$ and $B = \begin
 (ii) $(A+B)' = A' + B'$,  
 (iii) $(kB)' = kB'$, where $k$ is any constant.
 
-Solution video: C3-V551 (specification under Video specifications).
-
 Solution:
 1. (i) Turning rows into columns, $A' = \begin{bmatrix}3 & 4\\\sqrt{3} & 2\\2 & 0\end{bmatrix}$.
 2. Transposing once more, $(A')' = \begin{bmatrix}3 & \sqrt{3} & 2\\4 & 2 & 0\end{bmatrix} = A$.
@@ -7787,8 +5004,6 @@ Answer: $(A')' = A$, $(A+B)' = A' + B'$ and $(kB)' = kB'$ are all verified.
 
 If $A = \begin{bmatrix}-2\\4\\5\end{bmatrix}$, $B = \begin{bmatrix}1 & 3 & -6\end{bmatrix}$, verify that $(AB)' = B'A'$.
 
-Solution video: C3-V552 (specification under Video specifications).
-
 Solution:
 1. $A$ is $3 \times 1$ and $B$ is $1 \times 3$, so $AB$ is $3 \times 3$: $AB = \begin{bmatrix}-2 & -6 & 12\\4 & 12 & -24\\5 & 15 & -30\end{bmatrix}$.
 2. Interchanging rows and columns, $(AB)' = \begin{bmatrix}-2 & 4 & 5\\-6 & 12 & 15\\12 & -24 & -30\end{bmatrix}$.
@@ -7801,8 +5016,6 @@ Answer: $(AB)' = B'A' = \begin{bmatrix}-2 & 4 & 5\\-6 & 12 & 15\\12 & -24 & -30\
 **Example 22** (medium, p65)
 
 Express the matrix $B = \begin{bmatrix}2 & -2 & -4\\-1 & 3 & 4\\1 & -2 & -3\end{bmatrix}$ as the sum of a symmetric and a skew symmetric matrix.
-
-Solution video: C3-V553 (specification under Video specifications).
 
 Solution:
 1. Here $B' = \begin{bmatrix}2 & -1 & 1\\-2 & 3 & -2\\-4 & 4 & -3\end{bmatrix}$.
@@ -7821,8 +5034,6 @@ Answer: $B = \begin{bmatrix}2 & -\frac{3}{2} & -\frac{3}{2}\\-\frac{3}{2} & 3 & 
 If $A = \begin{bmatrix}-1 & 2 & 3\\5 & 7 & 9\\-2 & 1 & 1\end{bmatrix}$ and $B = \begin{bmatrix}-4 & 1 & -5\\1 & 2 & 0\\1 & 3 & 1\end{bmatrix}$, then verify that  
 (i) $(A+B)' = A' + B'$,  
 (ii) $(A-B)' = A' - B'$
-
-Solution video: C3-V555 (specification under Video specifications).
 
 Hints:
 1. For each left side, add or subtract first and transpose the result.
@@ -7848,8 +5059,6 @@ For the matrices $A$ and $B$, verify that $(AB)' = B'A'$, where
 (i) $A = \begin{bmatrix}1\\-4\\3\end{bmatrix}$, $B = \begin{bmatrix}-1 & 2 & 1\end{bmatrix}$  
 (ii) $A = \begin{bmatrix}0\\1\\2\end{bmatrix}$, $B = \begin{bmatrix}1 & 5 & 7\end{bmatrix}$
 
-Solution video: C3-V557 (specification under Video specifications).
-
 Hints:
 1. $AB$ is a column times a row. What is its order?
 2. Find $AB$ and then write its rows as columns.
@@ -7872,8 +5081,6 @@ Common wrong responses:
 For the matrix $A = \begin{bmatrix}1 & 5\\6 & 7\end{bmatrix}$, verify that  
 (i) $(A + A')$ is a symmetric matrix  
 (ii) $(A - A')$ is a skew symmetric matrix
-
-Solution video: C3-V559 (specification under Video specifications).
 
 Hints:
 1. Write $A'$ first.
@@ -7898,8 +5105,6 @@ Choose the correct answer. If $A$, $B$ are symmetric matrices of same order, the
 (B) Symmetric matrix  
 (C) Zero matrix  
 (D) Identity matrix
-
-Solution video: C3-V561 (specification under Video specifications).
 
 Hints:
 1. Do not guess from one example. Find the transpose of $AB - BA$.
@@ -7927,8 +5132,6 @@ Choose the correct answer. If $A = \begin{bmatrix}\cos\alpha & -\sin\alpha\\\sin
 (C) $\pi$  
 (D) $\frac{3\pi}{2}$
 
-Solution video: C3-V562 (specification under Video specifications).
-
 Hints:
 1. Write $A'$ and add it to $A$. What happens to the entries off the diagonal?
 2. Compare the sum with $I$ entry by entry to get one equation in $\alpha$.
@@ -7955,8 +5158,6 @@ Find the transpose of each of the following matrices:
 (ii) $\begin{bmatrix}1 & -1\\2 & 3\end{bmatrix}$  
 (iii) $\begin{bmatrix}-1 & 5 & 6\\\sqrt{3} & 5 & 6\\2 & 3 & -1\end{bmatrix}$
 
-Solution video: C3-V554 (specification under Video specifications).
-
 Solution:
 1. The transpose is obtained by writing each row as a column.
 2. (i) The $3 \times 1$ column matrix becomes the $1 \times 3$ row matrix $\begin{bmatrix}5 & \frac{1}{2} & -1\end{bmatrix}$.
@@ -7968,8 +5169,6 @@ Answer: (i) $\begin{bmatrix}5 & \frac{1}{2} & -1\end{bmatrix}$ (ii) $\begin{bmat
 **Exercise 3.3, Q4** (easy, p67, (c) independent practice)
 
 If $A' = \begin{bmatrix}-2 & 3\\1 & 2\end{bmatrix}$ and $B = \begin{bmatrix}-1 & 0\\1 & 2\end{bmatrix}$, then find $(A+2B)'$.
-
-Solution video: C3-V556 (specification under Video specifications).
 
 Solution:
 1. By the transpose rules, $(A+2B)' = A' + (2B)' = A' + 2B'$.
@@ -7983,8 +5182,6 @@ Answer: $(A+2B)' = \begin{bmatrix}-4 & 5\\1 & 6\end{bmatrix}$
 (i) Show that the matrix $A = \begin{bmatrix}1 & -1 & 5\\-1 & 2 & 1\\5 & 1 & 3\end{bmatrix}$ is a symmetric matrix.  
 (ii) Show that the matrix $A = \begin{bmatrix}0 & 1 & -1\\-1 & 0 & 1\\1 & -1 & 0\end{bmatrix}$ is a skew symmetric matrix.
 
-Solution video: C3-V558 (specification under Video specifications).
-
 Solution:
 1. (i) Writing rows as columns, $A' = \begin{bmatrix}1 & -1 & 5\\-1 & 2 & 1\\5 & 1 & 3\end{bmatrix}$.
 2. This is the same matrix, $A' = A$, so $A$ is symmetric.
@@ -7997,8 +5194,6 @@ Answer: (i) $A' = A$, so symmetric. (ii) $A' = -A$, so skew symmetric.
 
 Find $\frac{1}{2}(A+A')$ and $\frac{1}{2}(A-A')$, when $A = \begin{bmatrix}0 & a & b\\-a & 0 & c\\-b & -c & 0\end{bmatrix}$.
 
-Solution video: C3-V560 (specification under Video specifications).
-
 Solution:
 1. $A' = \begin{bmatrix}0 & -a & -b\\a & 0 & -c\\b & c & 0\end{bmatrix} = -A$.
 2. So $A + A' = O$ and $\frac{1}{2}(A+A') = O$, the $3 \times 3$ zero matrix.
@@ -8007,15 +5202,13 @@ Solution:
 
 Answer: $\frac{1}{2}(A+A') = \begin{bmatrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{bmatrix}$ and $\frac{1}{2}(A-A') = \begin{bmatrix}0 & a & b\\-a & 0 & c\\-b & -c & 0\end{bmatrix}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 3.3, Q3** (medium, p66, (a) solved in a video)
+**Exercise 3.3, Q3** (medium, p66, (a) fully worked solution)
 
 If $A' = \begin{bmatrix}3 & 4\\-1 & 2\\0 & 1\end{bmatrix}$ and $B = \begin{bmatrix}-1 & 2 & 1\\1 & 2 & 3\end{bmatrix}$, then verify that  
 (i) $(A+B)' = A' + B'$  
 (ii) $(A-B)' = A' - B'$
-
-Solution video: C3-V503 (specification under Video specifications).
 
 Solution:
 1. Since $(A')' = A$, we have $A = \begin{bmatrix}3 & -1 & 0\\4 & 2 & 1\end{bmatrix}$. Also $B' = \begin{bmatrix}-1 & 1\\2 & 2\\1 & 3\end{bmatrix}$.
@@ -8026,12 +5219,10 @@ Solution:
 
 Answer: Both identities are verified.
 
-**Exercise 3.3, Q6** (medium, p67, (a) solved in a video)
+**Exercise 3.3, Q6** (medium, p67, (a) fully worked solution)
 
 (i) If $A = \begin{bmatrix}\cos\alpha & \sin\alpha\\-\sin\alpha & \cos\alpha\end{bmatrix}$, then verify that $A'A = I$.  
 (ii) If $A = \begin{bmatrix}\sin\alpha & \cos\alpha\\-\cos\alpha & \sin\alpha\end{bmatrix}$, then verify that $A'A = I$.
-
-Solution video: C3-V504 (specification under Video specifications).
 
 Solution:
 1. (i) $A' = \begin{bmatrix}\cos\alpha & -\sin\alpha\\\sin\alpha & \cos\alpha\end{bmatrix}$.
@@ -8042,15 +5233,13 @@ Solution:
 
 Answer: $A'A = I$ in both cases.
 
-**Exercise 3.3, Q10** (medium, p67, (a) solved in a video)
+**Exercise 3.3, Q10** (medium, p67, (a) fully worked solution)
 
 Express the following matrices as the sum of a symmetric and a skew symmetric matrix:  
 (i) $\begin{bmatrix}3 & 5\\1 & -1\end{bmatrix}$  
 (ii) $\begin{bmatrix}6 & -2 & 2\\-2 & 3 & -1\\2 & -1 & 3\end{bmatrix}$  
 (iii) $\begin{bmatrix}3 & 3 & -1\\-2 & -2 & 1\\-4 & -5 & 2\end{bmatrix}$  
 (iv) $\begin{bmatrix}1 & 5\\-1 & 2\end{bmatrix}$
-
-Solution video: C3-V505 (specification under Video specifications).
 
 Solution:
 1. In each part call the matrix $A$ and take $P = \frac{1}{2}(A+A')$ (symmetric) and $Q = \frac{1}{2}(A-A')$ (skew symmetric), so that $A = P + Q$.
@@ -8574,45 +5763,6 @@ Concept image slot: *The map of the inverse*. A concept map of the definition, c
 2. Is $\begin{bmatrix}1 & 0\\-3 & 1\end{bmatrix}$ the inverse of $\begin{bmatrix}1 & 0\\3 & 1\end{bmatrix}$? Answer: Yes
 3. $P = A^{-1}$ and $Q = B^{-1}$. Which product is $(BA)^{-1}$? Answer: $PQ$
 
-#### Video C3-V651: Exercise 3.4 Question 1: when are two matrices inverses?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V651 (slot M6.S57.T57.C186.VID1) |
-| 2. Title | Exercise 3.4 Question 1: when are two matrices inverses? |
-| 3. Covered concept | The condition for two matrices to be inverses of each other |
-| 4. Book pages | 69 |
-| 5. Learning objective | Choose the correct condition for two matrices to be inverses of each other. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 3.4 Q1 |
-| 11. Key takeaway | Two matrices are inverses of each other only when both products equal the identity. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Matrices $A$ and $B$ will be inverses of each other only if which of these holds? Pause and choose. | (A) $AB = BA$ (B) $AB = BA = 0$ (C) $AB = 0$, $BA = I$ (D) $AB = BA = I$ |
-| 0:30-1:00 | Go back to the definition. For numbers an inverse gives $1$, and for matrices the part of $1$ is played by $I$, from both sides. | $B = A^{-1}$ when $AB = BA = I$ |
-| 1:00-1:35 | Test the first two. Commuting is not enough: twice the identity commutes with itself but its square is four times the identity. And the zero matrix is not the identity. | (A): $(2I)(2I) = 4I \neq I$; (B): $O \neq I$ |
-| 1:35-2:05 | The third option cannot even happen. If $BA = I$ and $AB$ were zero, then $B$ would equal $B$ times $AB$, which is zero, and then $BA$ could not be $I$. | (C): $B = (BA)B = B(AB) = O$, so $BA = O \neq I$ |
-| 2:05-2:30 | Only the last option asks for both products to be the identity. So the answer is D, and then each matrix is the inverse of the other. | (D) $AB = BA = I$ ticked |
-
-**8. Equations and diagrams**
-
-- $AB = BA = I$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which option is correct, and why? | (D): both $AB$ and $BA$ must equal $I$ |
-
-**13. Post-video check**
-
-1. For $A = B = 3I$, find $AB$. Are $A$ and $B$ inverses of each other? Answer: $9I$; no
-2. Are $4I$ and $\frac{1}{4}I$ inverses of each other? Answer: Yes
-
 ### Tool specifications
 
 #### Tool C3-T601: Inverse Hunter
@@ -8803,8 +5953,6 @@ Matrices $A$ and $B$ will be inverse of each other only if
 (B) $AB = BA = 0$  
 (C) $AB = 0$, $BA = I$  
 (D) $AB = BA = I$
-
-Solution video: C3-V651 (specification under Video specifications).
 
 Hints:
 1. Recall the definition. Which matrix plays the part that $1$ plays for numbers?
@@ -9101,564 +6249,6 @@ Concept image slot: *How the ideas of matrices connect*. A concept map of six li
 1. If $A$ is $2 \times 2$ and $AX$ is $2 \times 1$, what is the order of $X$? Answer: $2 \times 1$
 2. Find $X$ if $\begin{bmatrix}1 & 0\\0 & 2\end{bmatrix}X = \begin{bmatrix}3\\8\end{bmatrix}$. Answer: $\begin{bmatrix}3\\4\end{bmatrix}$
 
-#### Video C3-V751: Powers of a rotation type matrix by induction
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V751 (slot M7.S61.T61.C195.VID1) |
-| 2. Title | Powers of a rotation type matrix by induction |
-| 3. Covered concept | Example 23 |
-| 4. Book pages | 70 |
-| 5. Learning objective | Prove the formula for $A^n$ for a matrix with cosine and sine entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 23 |
-| 11. Key takeaway | In the induction step use $A^{k+1} = A \cdot A^{k}$ and then the addition formulae. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We must prove a formula for $A^n$ for every natural number $n$. Pause and plan the proof before watching. | $A = \begin{bmatrix}\cos\theta & \sin\theta\\-\sin\theta & \cos\theta\end{bmatrix}$; to prove $A^n = \begin{bmatrix}\cos n\theta & \sin n\theta\\-\sin n\theta & \cos n\theta\end{bmatrix}$. |
-| 0:35-1:20 | The claim is about every natural number, so we use induction. Call the formula $P(n)$. For $n = 1$ the right side is just $A$, so $P(1)$ is true. Now assume $P(k)$. | $P(1)$ true; assume $A^k = \begin{bmatrix}\cos k\theta & \sin k\theta\\-\sin k\theta & \cos k\theta\end{bmatrix}$. |
-| 1:20-2:40 | To reach the next case, write $A^{k+1}$ as $A \cdot A^k$, so that the assumption can be used. Multiply row by column, keeping the signs. | Row 1: $\cos\theta\cos k\theta - \sin\theta\sin k\theta$ and $\cos\theta\sin k\theta + \sin\theta\cos k\theta$. Row 2: $-\sin\theta\cos k\theta - \cos\theta\sin k\theta$ and $-\sin\theta\sin k\theta + \cos\theta\cos k\theta$. |
-| 2:40-3:30 | Each entry is one side of an addition formula. So the four entries become the cosine and sine of $\theta + k\theta$, which is $(k+1)\theta$. | $A^{k+1} = \begin{bmatrix}\cos(k+1)\theta & \sin(k+1)\theta\\-\sin(k+1)\theta & \cos(k+1)\theta\end{bmatrix}$. |
-| 3:30-4:00 | So $P(k+1)$ is true whenever $P(k)$ is true. With $P(1)$ already checked, the principle of mathematical induction gives the formula for all natural numbers $n$. | $P(n)$ is true for all $n \in \mathbf{N}$. |
-
-**8. Equations and diagrams**
-
-- $A^{k+1} = A \cdot A^{k}$
-- $\cos(x+y) = \cos x\cos y - \sin x\sin y$
-- $\sin(x+y) = \sin x\cos y + \cos x\sin y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it yourself. What are the two things you must show? | That $P(1)$ is true, and that $P(k)$ implies $P(k+1)$. |
-| 2:40 | Which single cosine equals $\cos\theta\cos k\theta - \sin\theta\sin k\theta$? | $\cos(\theta + k\theta) = \cos(k+1)\theta$ |
-
-**13. Post-video check**
-
-1. With this matrix $A$, what is the entry in row $1$, column $2$ of $A^3$? Answer: $\sin 3\theta$
-2. With this matrix $A$ and $\theta = \frac{\pi}{2}$, what is $A^2$? Answer: $\begin{bmatrix}-1 & 0\\0 & -1\end{bmatrix}$
-
-#### Video C3-V752: When is a product of symmetric matrices symmetric
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V752 (slot M7.S61.T61.C197.VID1) |
-| 2. Title | When is a product of symmetric matrices symmetric |
-| 3. Covered concept | Example 24 |
-| 4. Book pages | 70 to 71 |
-| 5. Learning objective | Prove both directions of the condition for $AB$ to be symmetric when $A$ and $B$ are symmetric. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 24 |
-| 11. Key takeaway | For symmetric $A$ and $B$, $(AB)' = BA$, so $AB$ is symmetric exactly when $BA = AB$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | $A$ and $B$ are symmetric matrices of the same order. We must show that $AB$ is symmetric if and only if $AB = BA$. Pause and plan it first. | Given $A' = A$, $B' = B$; to show: $AB$ symmetric $\iff AB = BA$. |
-| 0:40-1:50 | The words if and only if ask for two proofs. First, suppose $AB$ is symmetric, so its transpose is itself. But the reversal law and symmetry turn that same transpose into $BA$. So $AB = BA$. | $AB = (AB)' = B'A' = BA$. |
-| 1:50-2:30 | Now the other direction. This time we start from $AB = BA$ and look at the transpose of $AB$. The reversal law gives $BA$, and the assumption turns it into $AB$. | $(AB)' = B'A' = BA = AB$. |
-| 2:30-3:00 | So $AB$ is symmetric. Both directions are proved: for symmetric matrices of the same order, the product is symmetric exactly when they commute. | $AB$ symmetric $\iff AB = BA$. |
-
-**8. Equations and diagrams**
-
-- $(AB)' = B'A' = BA$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. How many statements must be proved, and which are they? | Two: if $AB$ is symmetric then $AB = BA$; and if $AB = BA$ then $AB$ is symmetric. |
-| 1:50 | For the converse, start from $AB = BA$ and simplify $(AB)'$. | $(AB)' = B'A' = BA = AB$ |
-
-**13. Post-video check**
-
-1. If $A' = A$ and $B' = B$ have the same order, what is $(AB)'$ without any primes? Answer: $BA$
-2. If $A$ is symmetric, is $A \cdot A$ symmetric? Answer: Yes, because $A$ commutes with itself
-
-#### Video C3-V753: Solving CD minus AB equals zero for D
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V753 (slot M7.S61.T61.C199.VID1) |
-| 2. Title | Solving CD minus AB equals zero for D |
-| 3. Covered concept | Example 25 |
-| 4. Book pages | 71 to 72 |
-| 5. Learning objective | Find a matrix $D$ that satisfies $CD - AB = O$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 25 |
-| 11. Key takeaway | Fix the order of $D$, reduce $CD - AB = O$ to linear equations in pairs, and solve. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Three $2 \times 2$ matrices are given and we need $D$ with $CD - AB = O$. Pause and try it first. | $A = \begin{bmatrix}2 & -1\\3 & 4\end{bmatrix}$, $B = \begin{bmatrix}5 & 2\\7 & 4\end{bmatrix}$, $C = \begin{bmatrix}2 & 5\\3 & 8\end{bmatrix}$. |
-| 0:35-1:30 | The expression $CD - AB$ must be defined, which forces $D$ to be a $2 \times 2$ matrix. Name its entries, and find the two products. | $D = \begin{bmatrix}a & b\\c & d\end{bmatrix}$, $CD = \begin{bmatrix}2a+5c & 2b+5d\\3a+8c & 3b+8d\end{bmatrix}$, $AB = \begin{bmatrix}3 & 0\\43 & 22\end{bmatrix}$. |
-| 1:30-2:20 | The difference is the zero matrix, so every entry of it is zero. The four equations split into one pair for $a$ and $c$ and another for $b$ and $d$. | $2a+5c-3 = 0$, $3a+8c-43 = 0$; $2b+5d = 0$, $3b+8d-22 = 0$. |
-| 2:20-3:10 | Solve the first pair by eliminating $a$: three times the first equation and twice the second differ only in the terms with $c$. | $6a + 15c = 9$, $6a + 16c = 86$, so $c = 77$ and $a = -191$. |
-| 3:10-4:00 | The second pair is solved the same way. Putting the four values in their places gives $D$. | $b = -110$, $d = 44$; $D = \begin{bmatrix}-191 & -110\\77 & 44\end{bmatrix}$. |
-
-**8. Equations and diagrams**
-
-- $CD - AB = O$
-- $2a+5c = 3$, $3a+8c = 43$
-- $2b+5d = 0$, $3b+8d = 22$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it yourself. What must be the order of $D$? | $2 \times 2$ |
-| 3:10 | Solve $2b + 5d = 0$ and $3b + 8d = 22$ yourself. | $b = -110$, $d = 44$ |
-
-**13. Post-video check**
-
-1. If $\begin{bmatrix}1 & 0\\1 & 1\end{bmatrix}D = \begin{bmatrix}2 & 3\\5 & 4\end{bmatrix}$, find $D$. Answer: $\begin{bmatrix}2 & 3\\3 & 1\end{bmatrix}$
-2. If $C$ is $2 \times 2$ and $AB$ is $2 \times 3$, what order must $D$ have for $CD - AB = O$? Answer: $2 \times 3$
-
-#### Video C3-V754: Proving that AB minus BA is skew symmetric
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V754 (slot M7.S62.T62.C201.VID1) |
-| 2. Title | Proving that AB minus BA is skew symmetric |
-| 3. Covered concept | Miscellaneous Exercise, question 1 |
-| 4. Book pages | 72 |
-| 5. Learning objective | Prove that $AB - BA$ is skew symmetric for symmetric matrices $A$ and $B$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q1 |
-| 11. Key takeaway | To prove a symmetry statement, transpose the whole expression and use only what is given. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | We are told that $A$ and $B$ are symmetric, and we must prove that $AB - BA$ is skew symmetric. Pause and write your own proof first. | To prove: $(AB - BA)' = -(AB - BA)$. |
-| 0:40-1:40 | Write down what is given: $A' = A$ and $B' = B$, with $A$ and $B$ of the same order. A pair of numerical matrices would test only one case, so we work with the symbols. Transpose the whole expression. | $(AB - BA)' = (AB)' - (BA)' = B'A' - A'B'$. |
-| 1:40-2:30 | The reversal law has turned each product around. Now use symmetry to remove the primes. The two terms have exchanged places compared with the start. | $B'A' - A'B' = BA - AB = -(AB - BA)$. |
-| 2:30-3:00 | The transpose equals the negative of the expression, and that is the definition of skew symmetric. The proof is complete. | $AB - BA$ is skew symmetric. |
-
-**8. Equations and diagrams**
-
-- $(AB)' = B'A'$
-- $(AB - BA)' = -(AB - BA)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. What is given, and what must you reach? | Given $A' = A$ and $B' = B$; reach $(AB - BA)' = -(AB - BA)$. |
-| 1:40 | Replace $A'$ and $B'$ in $B'A' - A'B'$. What do you get? | $BA - AB$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}1 & 2\\2 & 0\end{bmatrix}$ and $B = \begin{bmatrix}0 & 1\\1 & 3\end{bmatrix}$, find $AB - BA$. Answer: $\begin{bmatrix}0 & 7\\-7 & 0\end{bmatrix}$
-2. If $A' = A$ and $B' = B$ have the same order, simplify $(2AB - 2BA)'$. Answer: $-(2AB - 2BA)$
-
-#### Video C3-V755: The type of B' A B follows the type of A
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V755 (slot M7.S62.T62.C203.VID1) |
-| 2. Title | The type of B' A B follows the type of A |
-| 3. Covered concept | Miscellaneous Exercise, question 2 |
-| 4. Book pages | 72 |
-| 5. Learning objective | Show that $B'AB$ is symmetric or skew symmetric according to the type of $A$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q2 |
-| 11. Key takeaway | $(B'AB)' = B'A'B$, so $B'AB$ inherits the type of $A$ whatever $B$ is. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | We must show that $B'AB$ has the same type as $A$: symmetric if $A$ is symmetric, skew symmetric if $A$ is skew symmetric. Pause and try first. | $B'AB$, with $A' = A$ or $A' = -A$. |
-| 0:40-1:40 | Transpose first, and decide the cases later. Treat the product as $B'$ times $AB$, reverse the order, then reverse $AB$ as well. Transposing $B'$ gives back $B$. | $(B'AB)' = (AB)'(B')' = (B'A')B = B'A'B$. |
-| 1:40-2:20 | First case: $A$ is symmetric. Replace $A'$ by $A$, and the transpose is the matrix we started with. So $B'AB$ is symmetric. | $A' = A$: $(B'AB)' = B'AB$. |
-| 2:20-3:00 | Second case: $A$ is skew symmetric. The minus sign is a constant factor, so it comes to the front, and $B'AB$ is skew symmetric. Nothing was assumed about $B$. | $A' = -A$: $(B'AB)' = B'(-A)B = -B'AB$. |
-
-**8. Equations and diagrams**
-
-- $(B'AB)' = B'A'B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. Which law do you need, and what is $(B')'$? | The reversal law, and $(B')' = B$. |
-| 2:20 | Now take $A' = -A$. What is $(B'AB)'$? | $B'(-A)B = -B'AB$ |
-
-**13. Post-video check**
-
-1. Simplify $(BAB')'$. Answer: $BA'B'$
-2. If $A$ is symmetric and $B'AB$ is defined, what type of matrix is $B'AB$? Answer: Symmetric
-
-#### Video C3-V702: Finding unknowns from a transpose times matrix equation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V702 (slot M7.S62.T62.C205.VID1) |
-| 2. Title | Finding unknowns from a transpose times matrix equation |
-| 3. Covered concept | Miscellaneous Exercise, question 3 |
-| 4. Book pages | 72 |
-| 5. Learning objective | Solve for unknown entries of a matrix from the condition A'A = I. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q3 |
-| 11. Key takeaway | $A'A = I$ compares each column of $A$ with every column; do not drop the negative roots. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | This matrix has the unknowns $x$, $y$ and $z$, and it satisfies $A'A = I$. Find their values. Pause and try it first. | $A = \begin{bmatrix}0 & 2y & z\\x & y & -z\\x & -y & z\end{bmatrix}$, $A'A = I$ |
-| 0:30-0:50 | The condition contains $A'$, so write it first. The rows of $A$ become its columns. | $A' = \begin{bmatrix}0 & x & x\\2y & y & -y\\z & -z & z\end{bmatrix}$ |
-| 0:50-2:00 | Each entry of $A'A$ is one column of $A$ multiplied into another column. On the diagonal a column meets itself, which gives a sum of squares. Off the diagonal the terms cancel. | After the pause: $A'A = \begin{bmatrix}2x^2 & 0 & 0\\0 & 6y^2 & 0\\0 & 0 & 3z^2\end{bmatrix}$ |
-| 2:00-3:00 | Compare with the identity entry by entry. The zeros already agree. Each diagonal equation has two roots, so keep both signs, and the three signs may be chosen independently. | After the pause: $2x^2 = 1$, $6y^2 = 1$, $3z^2 = 1$, so $x = \pm\frac{1}{\sqrt{2}}$, $y = \pm\frac{1}{\sqrt{6}}$, $z = \pm\frac{1}{\sqrt{3}}$ |
-
-**8. Equations and diagrams**
-
-- $A'A = I$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which matrix must you write first, and which product will you form? | $A'$, then $A'A$ |
-| 0:55 | Find the entry in row $1$, column $1$ of $A'A$. | $x^2 + x^2 = 2x^2$ |
-| 2:05 | Set $A'A$ equal to $I$ and solve for $x$, $y$ and $z$. | $x = \pm\frac{1}{\sqrt{2}}$, $y = \pm\frac{1}{\sqrt{6}}$, $z = \pm\frac{1}{\sqrt{3}}$ |
-
-**13. Post-video check**
-
-1. For $B = \begin{bmatrix}u & v\\u & -v\end{bmatrix}$, find $B'B$. Answer: $\begin{bmatrix}2u^2 & 0\\0 & 2v^2\end{bmatrix}$
-2. Solve $5k^2 = 1$. Answer: $k = \pm\frac{1}{\sqrt{5}}$
-
-#### Video C3-V756: A row, a matrix and a column that give zero
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V756 (slot M7.S62.T62.C207.VID1) |
-| 2. Title | A row, a matrix and a column that give zero |
-| 3. Covered concept | Miscellaneous Exercise, question 4 |
-| 4. Book pages | 72 |
-| 5. Learning objective | Solve for $x$ from a triple product equal to the zero matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q4 |
-| 11. Key takeaway | A $1 \times 1$ matrix equation is one ordinary equation. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A row, a square matrix and a column containing $x$ multiply to give $O$. We need $x$. Pause and try it first. | $\begin{bmatrix}1 & 2 & 1\end{bmatrix}\begin{bmatrix}1 & 2 & 0\\2 & 0 & 1\\1 & 0 & 2\end{bmatrix}\begin{bmatrix}0\\2\\x\end{bmatrix} = O$. |
-| 0:35-1:30 | The orders are $1 \times 3$, $3 \times 3$ and $3 \times 1$, so the answer is a single entry. We may group the first two factors. The row meets each column of the square matrix in turn. | $\begin{bmatrix}1 & 2 & 1\end{bmatrix}\begin{bmatrix}1 & 2 & 0\\2 & 0 & 1\\1 & 0 & 2\end{bmatrix} = \begin{bmatrix}6 & 2 & 4\end{bmatrix}$. |
-| 1:30-2:20 | Now multiply this row by the column. Only one number comes out, and it contains $x$. | $\begin{bmatrix}6 & 2 & 4\end{bmatrix}\begin{bmatrix}0\\2\\x\end{bmatrix} = \begin{bmatrix}4 + 4x\end{bmatrix}$. |
-| 2:20-3:00 | The zero matrix here has one entry, so that single entry must vanish. This gives the value of $x$. | $4 + 4x = 0$, so $x = -1$. |
-
-**8. Equations and diagrams**
-
-- $4 + 4x = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it yourself. What is the order of the whole product? | $1 \times 1$ |
-| 1:30 | Multiply $\begin{bmatrix}6 & 2 & 4\end{bmatrix}$ by the column and write the equation. | $4 + 4x = 0$ |
-
-**13. Post-video check**
-
-1. Solve $\begin{bmatrix}2 & x\end{bmatrix}\begin{bmatrix}3\\1\end{bmatrix} = O$. Answer: $x = -6$
-2. What is the order of a product of matrices of orders $1 \times 3$, $3 \times 3$ and $3 \times 1$? Answer: $1 \times 1$
-
-#### Video C3-V757: A matrix that satisfies a quadratic relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V757 (slot M7.S62.T62.C209.VID1) |
-| 2. Title | A matrix that satisfies a quadratic relation |
-| 3. Covered concept | Miscellaneous Exercise, question 5 |
-| 4. Book pages | 72 |
-| 5. Learning objective | Show that $A^2 - 5A + 7I = O$ for a given matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q5 |
-| 11. Key takeaway | Find $A^2$ first, and read the constant term as a multiple of $I$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | For this matrix we must show that $A^2 - 5A + 7I$ is zero. Pause and try it first. | $A = \begin{bmatrix}3 & 1\\-1 & 2\end{bmatrix}$. |
-| 0:35-1:30 | The square means the matrix product $AA$, not the square of each entry. Multiply row by column. | $A^2 = \begin{bmatrix}8 & 5\\-5 & 3\end{bmatrix}$. |
-| 1:30-2:10 | A number cannot be added to a matrix, so the constant term is $7$ times the identity. Write $5A$ and $7I$. | $5A = \begin{bmatrix}15 & 5\\-5 & 10\end{bmatrix}$, $7I = \begin{bmatrix}7 & 0\\0 & 7\end{bmatrix}$. |
-| 2:10-3:00 | Combine the three matrices place by place. Every entry comes out as zero, so the result is the zero matrix of order $2$. | $A^2 - 5A + 7I = \begin{bmatrix}8-15+7 & 5-5+0\\-5+5+0 & 3-10+7\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix} = O$. |
-
-**8. Equations and diagrams**
-
-- $A^2 - 5A + 7I = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it yourself. What does the term $7$ stand for here? | $7I$ |
-| 2:10 | What is the entry in row $1$, column $1$ of $A^2 - 5A + 7I$? | $8 - 15 + 7 = 0$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$, find $A^2 - 2A + I$. Answer: $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$
-2. Write $4I$ for order $2$. Answer: $\begin{bmatrix}4 & 0\\0 & 4\end{bmatrix}$
-
-#### Video C3-V758: A triple product that leads to a quadratic
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V758 (slot M7.S62.T62.C211.VID1) |
-| 2. Title | A triple product that leads to a quadratic |
-| 3. Covered concept | Miscellaneous Exercise, question 6 |
-| 4. Book pages | 72 |
-| 5. Learning objective | Solve for $x$ when $x$ appears in both the row and the column of a triple product. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q6 |
-| 11. Key takeaway | When the unknown enters twice, expect a quadratic and give both roots. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | This time $x$ appears both in the row and in the column. The product equals $O$. Pause and try it first. | $\begin{bmatrix}x & -5 & -1\end{bmatrix}\begin{bmatrix}1 & 0 & 2\\0 & 2 & 1\\2 & 0 & 3\end{bmatrix}\begin{bmatrix}x\\4\\1\end{bmatrix} = O$. |
-| 0:35-1:40 | Take the row through the square matrix first. Each new entry uses one whole column of the square matrix. | $\begin{bmatrix}x & -5 & -1\end{bmatrix}\begin{bmatrix}1 & 0 & 2\\0 & 2 & 1\\2 & 0 & 3\end{bmatrix} = \begin{bmatrix}x-2 & -10 & 2x-8\end{bmatrix}$. |
-| 1:40-2:30 | Now multiply by the column. The terms in $x$ to the first power cancel, which leaves a simple quadratic. | $(x-2)x + (-10)(4) + (2x-8)(1) = x^2 - 48$. |
-| 2:30-3:00 | A square equal to $48$ has two roots, one positive and one negative. Both satisfy the equation, so keep both. | $x^2 = 48$, $x = \pm 4\sqrt{3}$. |
-
-**8. Equations and diagrams**
-
-- $x^2 - 48 = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it yourself. How many equations in $x$ will the matrix equation give? | One, because the product is $1 \times 1$. |
-| 1:40 | Multiply $\begin{bmatrix}x-2 & -10 & 2x-8\end{bmatrix}$ by the column and solve. | $x^2 - 48 = 0$, so $x = \pm 4\sqrt{3}$. |
-
-**13. Post-video check**
-
-1. Solve $\begin{bmatrix}x & 2\end{bmatrix}\begin{bmatrix}x\\-8\end{bmatrix} = O$. Answer: $x = \pm 4$
-2. Simplify $\sqrt{48}$. Answer: $4\sqrt{3}$
-
-#### Video C3-V759: Revenue and gross profit with matrices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V759 (slot M7.S62.T62.C213.VID1) |
-| 2. Title | Revenue and gross profit with matrices |
-| 3. Covered concept | Miscellaneous Exercise, question 7 |
-| 4. Book pages | 72 to 73 |
-| 5. Learning objective | Model sales in two markets with matrices and find revenue and gross profit. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q7 |
-| 11. Key takeaway | Label rows and columns so that the product has a meaning, and keep all money in one unit. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:45 | A manufacturer sells three products in two markets. Prices and costs per unit are given. We want the revenue of each market and the gross profit. Pause and set it up first. | Sales: I: $10000, 2000, 18000$; II: $6000, 20000, 8000$. Prices ₹$2.50$, ₹$1.50$, ₹$1.00$. Costs ₹$2.00$, ₹$1.00$, $50$ paise. |
-| 0:45-1:40 | Put markets in the rows and products in the columns. Then the prices must form a column in the same product order, so that each row of sales meets its prices. | $S = \begin{bmatrix}10000 & 2000 & 18000\\6000 & 20000 & 8000\end{bmatrix}$, price column $\begin{bmatrix}2.50\\1.50\\1.00\end{bmatrix}$. |
-| 1:40-2:30 | The product gives one total for each market. These two numbers are the revenues. | $S\begin{bmatrix}2.50\\1.50\\1.00\end{bmatrix} = \begin{bmatrix}46000\\53000\end{bmatrix}$. |
-| 2:30-3:20 | Costs work the same way, with one care: every entry must be in rupees, so $50$ paise is written as $0.50$. | $S\begin{bmatrix}2.00\\1.00\\0.50\end{bmatrix} = \begin{bmatrix}31000\\36000\end{bmatrix}$. |
-| 3:20-4:00 | Gross profit is revenue minus cost, market by market. Adding the two gives the total. | $\begin{bmatrix}46000\\53000\end{bmatrix} - \begin{bmatrix}31000\\36000\end{bmatrix} = \begin{bmatrix}15000\\17000\end{bmatrix}$; total ₹$32000$. |
-
-**8. Equations and diagrams**
-
-- revenue $= S \times$ price column
-- gross profit $=$ revenue $-$ cost
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:45 | Try it yourself. What are the orders of the sales matrix and the price column? | $2 \times 3$ and $3 \times 1$. |
-| 2:30 | Write the cost column in rupees. | $\begin{bmatrix}2.00\\1.00\\0.50\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. A shop sells $\begin{bmatrix}10 & 20\end{bmatrix}$ units of two items priced ₹$3$ and ₹$2$. Find the revenue. Answer: ₹$70$
-2. Write $25$ paise in rupees. Answer: ₹$0.25$
-
-#### Video C3-V703: Finding an unknown matrix in a product
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V703 (slot M7.S62.T62.C215.VID1) |
-| 2. Title | Finding an unknown matrix in a product |
-| 3. Covered concept | Miscellaneous Exercise, question 8 |
-| 4. Book pages | 73 |
-| 5. Learning objective | Find the order and the entries of an unknown matrix in a matrix equation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q8 |
-| 11. Key takeaway | Fix the order of the unknown matrix first; then compare entries and check the spare equations. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We must find the matrix $X$ which, written before the first matrix, gives the second. Pause and try it first. | $X\begin{bmatrix}1 & 2 & 3\\4 & 5 & 6\end{bmatrix} = \begin{bmatrix}-7 & -8 & -9\\2 & 4 & 6\end{bmatrix}$ |
-| 0:35-1:15 | Start with the order. $X$ must have as many columns as the known factor has rows, and as many rows as the result. Then give each place a letter and multiply. | After the pause: $X$ is $2 \times 2$; $X = \begin{bmatrix}a & b\\c & d\end{bmatrix}$, left side $= \begin{bmatrix}a+4b & 2a+5b & 3a+6b\\c+4d & 2c+5d & 3c+6d\end{bmatrix}$ |
-| 1:15-1:45 | Compare the first rows. The first two places give two equations in $a$ and $b$. | $a + 4b = -7$, $2a + 5b = -8$, so $a = 1$, $b = -2$ |
-| 1:45-2:25 | The second rows work the same way for $c$ and $d$. Try it before you see it. | After the pause: $c + 4d = 2$, $2c + 5d = 4$, so $c = 2$, $d = 0$ |
-| 2:25-3:00 | Each row has one equation to spare. Use these two as a check before writing the answer. | $3a + 6b = -9$ and $3c + 6d = 6$ both hold; $X = \begin{bmatrix}1 & -2\\2 & 0\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X \cdot (2 \times 3) = (2 \times 3)$ forces $X$ to be $2 \times 2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What is the order of $X$? | $2 \times 2$ |
-| 1:50 | Find $c$ and $d$ from $c + 4d = 2$ and $2c + 5d = 4$. | $c = 2$, $d = 0$ |
-
-**13. Post-video check**
-
-1. If $X$ times a $2 \times 3$ matrix is $4 \times 3$, what is the order of $X$? Answer: $4 \times 2$
-2. Find $X$ if $X\begin{bmatrix}1 & 0\\0 & 2\end{bmatrix} = \begin{bmatrix}3 & 8\end{bmatrix}$. Answer: $\begin{bmatrix}3 & 4\end{bmatrix}$
-
-#### Video C3-V760: The condition for A squared to be the identity
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V760 (slot M7.S62.T62.C217.VID1) |
-| 2. Title | The condition for A squared to be the identity |
-| 3. Covered concept | Miscellaneous Exercise, question 9 |
-| 4. Book pages | 73 |
-| 5. Learning objective | Find the relation between the entries of a matrix whose square is the identity. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q9 |
-| 11. Key takeaway | Here $A^2 = (\alpha^2 + \beta\gamma)I$, so $A^2 = I$ means $\alpha^2 + \beta\gamma = 1$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | The matrix has $\alpha$ and $-\alpha$ on its diagonal, and $A^2 = I$. We must choose the correct relation. Pause and try first. | $A = \begin{bmatrix}\alpha & \beta\\\gamma & -\alpha\end{bmatrix}$; (A) $1+\alpha^2+\beta\gamma = 0$ (B) $1-\alpha^2+\beta\gamma = 0$ (C) $1-\alpha^2-\beta\gamma = 0$ (D) $1+\alpha^2-\beta\gamma = 0$ |
-| 0:40-1:40 | Square the matrix. Off the diagonal the two terms are equal and opposite, because numbers commute. Both diagonal entries come out the same. | $A^2 = \begin{bmatrix}\alpha^2+\beta\gamma & 0\\0 & \alpha^2+\beta\gamma\end{bmatrix}$. |
-| 1:40-2:20 | Now compare with the identity. The zeros already agree, so only the diagonal gives a condition. | $\alpha^2 + \beta\gamma = 1$. |
-| 2:20-3:00 | Bring everything to one side. This matches option (C). | $1 - \alpha^2 - \beta\gamma = 0$: option (C). |
-
-**8. Equations and diagrams**
-
-- $A^2 = (\alpha^2 + \beta\gamma)I$
-- $\alpha^2 + \beta\gamma = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. What will you compute first? | $A^2$ |
-| 1:40 | Set $A^2 = I$. What equation do you get? | $\alpha^2 + \beta\gamma = 1$ |
-
-**13. Post-video check**
-
-1. If $A = \begin{bmatrix}3 & 4\\-2 & -3\end{bmatrix}$, what is $A^2$? Answer: $\begin{bmatrix}1 & 0\\0 & 1\end{bmatrix}$
-2. For $A = \begin{bmatrix}2 & 1\\k & -2\end{bmatrix}$, which $k$ gives $A^2 = I$? Answer: $k = -3$
-
-#### Video C3-V761: A matrix that is symmetric and skew symmetric
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V761 (slot M7.S62.T62.C219.VID1) |
-| 2. Title | A matrix that is symmetric and skew symmetric |
-| 3. Covered concept | Miscellaneous Exercise, question 10 |
-| 4. Book pages | 73 |
-| 5. Learning objective | Deduce what a matrix must be if it is both symmetric and skew symmetric. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q10 |
-| 11. Key takeaway | The only matrices that are both symmetric and skew symmetric are square zero matrices. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A matrix is both symmetric and skew symmetric. What must it be? Pause and choose with a reason. | (A) a diagonal matrix (B) a zero matrix (C) a square matrix (D) none of these |
-| 0:30-0:55 | Write both facts first. Symmetric says what $A'$ equals, and skew symmetric says it again in a second way. | $A' = A$ and $A' = -A$. |
-| 0:55-2:00 | The same transpose equals two things, so they equal each other, which forces $A$ to be zero. A square zero matrix is also square and diagonal, but only (B) says exactly what $A$ must be, and it implies the other two. So we choose (B). | $A = A' = -A$, so $2A = O$ and $A = O$: option (B). |
-
-**8. Equations and diagrams**
-
-- $A' = A$ and $A' = -A$ give $A = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it yourself. Write what the two words say about $A'$. | $A' = A$ and $A' = -A$. |
-| 0:55 | Both $A' = A$ and $A' = -A$ hold. What does this force $A$ to be? | $A = -A$, so $A$ is the zero matrix. |
-
-**13. Post-video check**
-
-1. If $A = -A$ for a matrix $A$, what is $A$? Answer: The zero matrix
-2. Is every diagonal matrix both symmetric and skew symmetric? Answer: No, only the zero matrix is both
-
-#### Video C3-V762: Expanding with a matrix whose square is itself
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C3-V762 (slot M7.S62.T62.C221.VID1) |
-| 2. Title | Expanding with a matrix whose square is itself |
-| 3. Covered concept | Miscellaneous Exercise, question 11 |
-| 4. Book pages | 73 |
-| 5. Learning objective | Simplify $(I + A)^3 - 7A$ when $A^2 = A$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q11 |
-| 11. Key takeaway | Powers of $A$ collapse to $A$ when $A^2 = A$, and $I$ commutes with $A$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | We know that $A^2 = A$, and we must simplify $(I+A)^3 - 7A$. Pause and try it first. | $A^2 = A$; $(I+A)^3 - 7A$: (A) $A$ (B) $I - A$ (C) $I$ (D) $3A$ |
-| 0:40-1:30 | Matrices do not usually commute, but $I$ commutes with every square matrix of its order. So here the cube expands just as it does for numbers. | $(I+A)^3 = I + 3A + 3A^2 + A^3$. |
-| 1:30-2:20 | Now reduce the powers. $A^2$ is $A$, and $A^3$ is $A^2$ times $A$, which is $A$ times $A$, again $A$. | $I + 3A + 3A + A = I + 7A$. |
-| 2:20-3:00 | Subtracting $7A$ leaves only the identity, so the answer is (C). | $(I+A)^3 - 7A = I$: option (C). |
-
-**8. Equations and diagrams**
-
-- $(I+A)^3 = I + 3A + 3A^2 + A^3$
-- $A^3 = A$ when $A^2 = A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it yourself. May $(I+A)^3$ be expanded like a cube of numbers, and why? | Yes, because $I$ and $A$ commute. |
-| 1:30 | Use $A^2 = A$ to simplify $I + 3A + 3A^2 + A^3$. | $I + 7A$ |
-
-**13. Post-video check**
-
-1. If $A^2 = A$, simplify $(I+A)^2$. Answer: $I + 3A$
-2. If $A^2 = A$, what is $A^5$? Answer: $A$
-
 ### Tool specifications
 
 None in this module.
@@ -9670,8 +6260,6 @@ None in this module.
 **Example 23** (hard, p70)
 
 If $A = \begin{bmatrix}\cos\theta & \sin\theta\\-\sin\theta & \cos\theta\end{bmatrix}$, then prove that $A^n = \begin{bmatrix}\cos n\theta & \sin n\theta\\-\sin n\theta & \cos n\theta\end{bmatrix}$, $n \in \mathbf{N}$.
-
-Solution video: C3-V751 (specification under Video specifications).
 
 Solution:
 1. We use the principle of mathematical induction. Let $P(n)$ be the statement $A^n = \begin{bmatrix}\cos n\theta & \sin n\theta\\-\sin n\theta & \cos n\theta\end{bmatrix}$.
@@ -9689,8 +6277,6 @@ Answer: $A^n = \begin{bmatrix}\cos n\theta & \sin n\theta\\-\sin n\theta & \cos 
 
 If $A$ and $B$ are symmetric matrices of the same order, then show that $AB$ is symmetric if and only if $A$ and $B$ commute, that is $AB = BA$.
 
-Solution video: C3-V752 (specification under Video specifications).
-
 Solution:
 1. Since $A$ and $B$ are symmetric, $A' = A$ and $B' = B$.
 2. First part. Let $AB$ be symmetric, so $(AB)' = AB$.
@@ -9704,8 +6290,6 @@ Answer: For symmetric $A$ and $B$ of the same order, $AB$ is symmetric exactly w
 **Example 25** (medium, p71)
 
 Let $A = \begin{bmatrix}2 & -1\\3 & 4\end{bmatrix}$, $B = \begin{bmatrix}5 & 2\\7 & 4\end{bmatrix}$, $C = \begin{bmatrix}2 & 5\\3 & 8\end{bmatrix}$. Find a matrix $D$ such that $CD - AB = O$.
-
-Solution video: C3-V753 (specification under Video specifications).
 
 Solution:
 1. $A$, $B$, $C$ are square of order $2$ and $CD - AB$ is defined, so $D$ must be a square matrix of order $2$. Let $D = \begin{bmatrix}a & b\\c & d\end{bmatrix}$.
@@ -9721,8 +6305,6 @@ Answer: $D = \begin{bmatrix}-191 & -110\\77 & 44\end{bmatrix}$
 **Miscellaneous Exercise, Q1** (medium, p72, (b) guided practice with hints)
 
 If $A$ and $B$ are symmetric matrices, prove that $AB - BA$ is a skew symmetric matrix.
-
-Solution video: C3-V754 (specification under Video specifications).
 
 Hints:
 1. Write down what 'symmetric' tells you about $A'$ and $B'$.
@@ -9746,8 +6328,6 @@ Common wrong responses:
 
 Show that the matrix $B'AB$ is symmetric or skew symmetric according as $A$ is symmetric or skew symmetric.
 
-Solution video: C3-V755 (specification under Video specifications).
-
 Hints:
 1. Transpose the product of three factors: reverse the order and transpose each one.
 2. What is $(B')'$?
@@ -9768,8 +6348,6 @@ Common wrong responses:
 
 For what values of $x$ : $\begin{bmatrix}1 & 2 & 1\end{bmatrix}\begin{bmatrix}1 & 2 & 0\\2 & 0 & 1\\1 & 0 & 2\end{bmatrix}\begin{bmatrix}0\\2\\x\end{bmatrix} = O$?
 
-Solution video: C3-V756 (specification under Video specifications).
-
 Hints:
 1. Write the order under each factor. What is the order of the whole product?
 2. Multiply the first two factors to get a row matrix, then multiply that row by the column.
@@ -9789,8 +6367,6 @@ Common wrong responses:
 **Miscellaneous Exercise, Q6** (medium, p72, (b) guided practice with hints)
 
 Find $x$, if $\begin{bmatrix}x & -5 & -1\end{bmatrix}\begin{bmatrix}1 & 0 & 2\\0 & 2 & 1\\2 & 0 & 3\end{bmatrix}\begin{bmatrix}x\\4\\1\end{bmatrix} = O$
-
-Solution video: C3-V758 (specification under Video specifications).
 
 Hints:
 1. The product of a row, a square matrix and a column is $1 \times 1$.
@@ -9817,8 +6393,6 @@ II : $6{,}000$, $20{,}000$, $8{,}000$
 (a) If unit sale prices of $x$, $y$ and $z$ are ₹$2.50$, ₹$1.50$ and ₹$1.00$, respectively, find the total revenue in each market with the help of matrix algebra.  
 (b) If the unit costs of the above three commodities are ₹$2.00$, ₹$1.00$ and $50$ paise respectively. Find the gross profit.
 
-Solution video: C3-V759 (specification under Video specifications).
-
 Hints:
 1. Put the sales in a matrix with one row for each market. What is its order?
 2. Write the prices as a column matrix in the same product order, so that the product is defined.
@@ -9843,8 +6417,6 @@ Common wrong responses:
 
 If $A = \begin{bmatrix}3 & 1\\-1 & 2\end{bmatrix}$, show that $A^2 - 5A + 7I = 0$.
 
-Solution video: C3-V757 (specification under Video specifications).
-
 Solution:
 1. $A^2 = \begin{bmatrix}3 & 1\\-1 & 2\end{bmatrix}\begin{bmatrix}3 & 1\\-1 & 2\end{bmatrix} = \begin{bmatrix}8 & 5\\-5 & 3\end{bmatrix}$.
 2. $5A = \begin{bmatrix}15 & 5\\-5 & 10\end{bmatrix}$ and $7I = \begin{bmatrix}7 & 0\\0 & 7\end{bmatrix}$.
@@ -9859,8 +6431,6 @@ Choose the correct answer. If $A = \begin{bmatrix}\alpha & \beta\\\gamma & -\alp
 (B) $1 - \alpha^2 + \beta\gamma = 0$  
 (C) $1 - \alpha^2 - \beta\gamma = 0$  
 (D) $1 + \alpha^2 - \beta\gamma = 0$
-
-Solution video: C3-V760 (specification under Video specifications).
 
 Solution:
 1. $A^2 = \begin{bmatrix}\alpha^2 + \beta\gamma & \alpha\beta - \beta\alpha\\\gamma\alpha - \alpha\gamma & \gamma\beta + \alpha^2\end{bmatrix} = \begin{bmatrix}\alpha^2 + \beta\gamma & 0\\0 & \alpha^2 + \beta\gamma\end{bmatrix}$.
@@ -9877,8 +6447,6 @@ Choose the correct answer. If the matrix $A$ is both symmetric and skew symmetri
 (C) $A$ is a square matrix  
 (D) None of these
 
-Solution video: C3-V761 (specification under Video specifications).
-
 Solution:
 1. Symmetric means $A' = A$ and skew symmetric means $A' = -A$.
 2. So $A = -A$, which gives $2A = O$ and hence $A = O$.
@@ -9894,8 +6462,6 @@ Choose the correct answer. If $A$ is square matrix such that $A^2 = A$, then $(I
 (C) $I$  
 (D) $3A$
 
-Solution video: C3-V762 (specification under Video specifications).
-
 Solution:
 1. $I$ commutes with $A$, so $(I + A)^3 = I + 3A + 3A^2 + A^3$.
 2. Since $A^2 = A$, also $A^3 = A^2 A = AA = A$.
@@ -9904,13 +6470,11 @@ Solution:
 
 Answer: (C) $I$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Miscellaneous Exercise, Q3** (medium, p72, (a) solved in a video)
+**Miscellaneous Exercise, Q3** (medium, p72, (a) fully worked solution)
 
 Find the values of $x$, $y$, $z$ if the matrix $A = \begin{bmatrix}0 & 2y & z\\x & y & -z\\x & -y & z\end{bmatrix}$ satisfy the equation $A'A = I$.
-
-Solution video: C3-V702 (specification under Video specifications).
 
 Solution:
 1. $A' = \begin{bmatrix}0 & x & x\\2y & y & -y\\z & -z & z\end{bmatrix}$.
@@ -9921,11 +6485,9 @@ Solution:
 
 Answer: $x = \pm\frac{1}{\sqrt{2}}$, $y = \pm\frac{1}{\sqrt{6}}$, $z = \pm\frac{1}{\sqrt{3}}$
 
-**Miscellaneous Exercise, Q8** (medium, p73, (a) solved in a video)
+**Miscellaneous Exercise, Q8** (medium, p73, (a) fully worked solution)
 
 Find the matrix $X$ so that $X\begin{bmatrix}1 & 2 & 3\\4 & 5 & 6\end{bmatrix} = \begin{bmatrix}-7 & -8 & -9\\2 & 4 & 6\end{bmatrix}$
-
-Solution video: C3-V703 (specification under Video specifications).
 
 Solution:
 1. The given matrix on the left is $2 \times 3$ and the product is $2 \times 3$, so $X$ is $2 \times 2$. Let $X = \begin{bmatrix}a & b\\c & d\end{bmatrix}$.
@@ -9949,12 +6511,12 @@ Answer: $X = \begin{bmatrix}1 & -2\\2 & 0\end{bmatrix}$
 |---|---|---|---|
 | Misc Q1 | (b) guided practice with hints | medium | M7 |
 | Misc Q2 | (b) guided practice with hints | medium | M7 |
-| Misc Q3 | (a) solved in a video | medium | M7 |
+| Misc Q3 | (a) fully worked solution | medium | M7 |
 | Misc Q4 | (b) guided practice with hints | easy | M7 |
 | Misc Q5 | (c) independent practice | easy | M7 |
 | Misc Q6 | (b) guided practice with hints | medium | M7 |
 | Misc Q7 | (b) guided practice with hints | medium | M7 |
-| Misc Q8 | (a) solved in a video | medium | M7 |
+| Misc Q8 | (a) fully worked solution | medium | M7 |
 | Misc Q9 | (c) independent practice | medium | M7 |
 | Misc Q10 | (c) independent practice | easy | M7 |
 | Misc Q11 | (c) independent practice | medium | M7 |
@@ -10039,9 +6601,9 @@ Answer: $X = \begin{bmatrix}1 & -2\\2 & 0\end{bmatrix}$
 | 3.1 Q2 | (b) guided practice with hints | M1 |
 | 3.1 Q3 | (c) independent practice | M1 |
 | 3.1 Q4 | (b) guided practice with hints | M1 |
-| 3.1 Q5 | (a) solved in a video | M1 |
+| 3.1 Q5 | (a) fully worked solution | M1 |
 | 3.1 Q10 | (b) guided practice with hints | M1 |
-| 3.1 Q6 | (a) solved in a video | M2 |
+| 3.1 Q6 | (a) fully worked solution | M2 |
 | 3.1 Q7 | (b) guided practice with hints | M2 |
 | 3.1 Q8 | (c) independent practice | M2 |
 | 3.1 Q9 | (b) guided practice with hints | M2 |
@@ -10049,12 +6611,12 @@ Answer: $X = \begin{bmatrix}1 & -2\\2 & 0\end{bmatrix}$
 | 3.2 Q4 | (b) guided practice with hints | M3 |
 | 3.2 Q5 | (c) independent practice | M3 |
 | 3.2 Q6 | (b) guided practice with hints | M3 |
-| 3.2 Q7 | (a) solved in a video | M3 |
+| 3.2 Q7 | (a) fully worked solution | M3 |
 | 3.2 Q8 | (c) independent practice | M3 |
 | 3.2 Q9 | (c) independent practice | M3 |
 | 3.2 Q10 | (b) guided practice with hints | M3 |
 | 3.2 Q11 | (c) independent practice | M3 |
-| 3.2 Q12 | (a) solved in a video | M3 |
+| 3.2 Q12 | (a) fully worked solution | M3 |
 | 3.2 Q1 | (c) independent practice | M4 |
 | 3.2 Q3 | (b) guided practice with hints | M4 |
 | 3.2 Q13 | (b) guided practice with hints | M4 |
@@ -10062,32 +6624,32 @@ Answer: $X = \begin{bmatrix}1 & -2\\2 & 0\end{bmatrix}$
 | 3.2 Q15 | (b) guided practice with hints | M4 |
 | 3.2 Q16 | (c) independent practice | M4 |
 | 3.2 Q17 | (b) guided practice with hints | M4 |
-| 3.2 Q18 | (a) solved in a video | M4 |
-| 3.2 Q19 | (a) solved in a video | M4 |
+| 3.2 Q18 | (a) fully worked solution | M4 |
+| 3.2 Q19 | (a) fully worked solution | M4 |
 | 3.2 Q20 | (b) guided practice with hints | M4 |
-| 3.2 Q21 | (a) solved in a video | M4 |
+| 3.2 Q21 | (a) fully worked solution | M4 |
 | 3.2 Q22 | (c) independent practice | M4 |
 | 3.3 Q1 | (c) independent practice | M5 |
 | 3.3 Q2 | (b) guided practice with hints | M5 |
-| 3.3 Q3 | (a) solved in a video | M5 |
+| 3.3 Q3 | (a) fully worked solution | M5 |
 | 3.3 Q4 | (c) independent practice | M5 |
 | 3.3 Q5 | (b) guided practice with hints | M5 |
-| 3.3 Q6 | (a) solved in a video | M5 |
+| 3.3 Q6 | (a) fully worked solution | M5 |
 | 3.3 Q7 | (c) independent practice | M5 |
 | 3.3 Q8 | (b) guided practice with hints | M5 |
 | 3.3 Q9 | (c) independent practice | M5 |
-| 3.3 Q10 | (a) solved in a video | M5 |
+| 3.3 Q10 | (a) fully worked solution | M5 |
 | 3.3 Q11 | (b) guided practice with hints | M5 |
 | 3.3 Q12 | (b) guided practice with hints | M5 |
 | 3.4 Q1 | (b) guided practice with hints | M6 |
 | Misc Q1 | (b) guided practice with hints | M7 |
 | Misc Q2 | (b) guided practice with hints | M7 |
-| Misc Q3 | (a) solved in a video | M7 |
+| Misc Q3 | (a) fully worked solution | M7 |
 | Misc Q4 | (b) guided practice with hints | M7 |
 | Misc Q5 | (c) independent practice | M7 |
 | Misc Q6 | (b) guided practice with hints | M7 |
 | Misc Q7 | (b) guided practice with hints | M7 |
-| Misc Q8 | (a) solved in a video | M7 |
+| Misc Q8 | (a) fully worked solution | M7 |
 | Misc Q9 | (c) independent practice | M7 |
 | Misc Q10 | (c) independent practice | M7 |
 | Misc Q11 | (c) independent practice | M7 |

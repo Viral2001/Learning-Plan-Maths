@@ -1,6 +1,6 @@
 # Class 12, Chapter 5: Continuity and Differentiability
 
-On **staging** as `cbse_eng_maths12_ch5_v1`, chapter id 1444, active. First uploaded on 3 December 2026; version 1 was overwritten the same day to bring the tools to two per teaching module.
+On **staging** as `cbse_eng_maths12_ch5_v2`, chapter id 1444, active since 7 December 2026 (earlier versions are archived).
 Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md` (tool section v3, which carries the rules of the Interactive Math Tool Design Framework), with the shape and media of Class 12 Chapter 3.
 
 ## What is in the plan
@@ -9,13 +9,13 @@ Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md` (tool section v3,
 |---|---|
 | Modules / topics / cards | 8 / 83 / 447 |
 | Solved examples | 43 of 43 |
-| Exercise 5.1 to 5.7 and Miscellaneous questions | 137 of 137 (video 28, guided 62, independent 47) |
+| Exercise 5.1 to 5.7 and Miscellaneous questions | 137 of 137 (worked solution 28, guided 62, independent 47) |
 | Concept image slots (every teaching card) | 87 |
-| Video slots: teaching cards / book question solutions | 85 / 180 |
+| Video slots (teaching cards only) | 85 |
 | Diagram slots on questions: question side / solution side | 0 / 18 |
 | Tool specs | 14 |
 
-About 874 minutes of video are specified. Estimated learning time in the plan is 38.8 hours; the per-module minutes are a judgement, not a measured figure.
+About 330 minutes of video are specified. Estimated learning time in the plan is unchanged at 38.8 hours; it was not recalculated after the solution videos were removed.
 
 Files: `LP.md` (full design document), `cbse_eng_maths12_ch5.json` (uploaded plan), `content/` (source).
 
@@ -40,7 +40,7 @@ Files: `LP.md` (full design document), `cbse_eng_maths12_ch5.json` (uploaded pla
 
 Two tools in each of the seven teaching modules; none in the mixed revision module.
 
-Tools take about 120 minutes, roughly 5% of the plan's estimated time, and videos about 37%. The framework suggests 25 to 35% for tools and 10 to 15% for videos; the rule of a video on every card and every question keeps the video share far above that. The plan's estimated time was not recalculated.
+Tools take about 120 minutes, roughly 5% of the plan's estimated time, and videos about 14%. The framework suggests 25 to 35% for tools and 10 to 15% for videos. The plan's estimated time was not recalculated.
 
 ### Weaker tools, please decide whether to keep them
 
@@ -68,6 +68,10 @@ The independent review marked these as not clearly worth more than a video and a
 | M12-CH05-T13 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Tile removal, merge refusal and Refine probing contradictions fixed |
 | M12-CH05-T14 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Rehomed after the second derivative is defined; UI pattern no longer copies T08; path lengthened |
 
+## Solution videos removed (7 December)
+
+On the owner's instruction, textbook questions and their solutions carry no video: all 180 solution videos of this chapter were taken out. Nothing else changed: question and answer text, images, diagrams, tools and teaching-card videos are as before. The removed video specifications are still in `content/` (`question_videos=False` in `content/chapter.py` leaves them out of the plan).
+
 ## Not done yet
 
 - No video, image, diagram or tool has been made. All are written specs with empty slots. Tool urls are reserved paths that do not exist yet.
@@ -82,7 +86,7 @@ The independent review marked these as not clearly worth more than a video and a
 - Every module was reviewed independently against the page images and re-solved, with derivatives checked numerically: no wrong final answer was found. The reviews fixed pauses and images that gave answers away, post-video checks answered inside their own video, unlabelled added reasons and some wording.
 - All tools, old and new, had a further independent review against Section 5. It found and fixed places where a challenge answer could be obtained from an open tab before committing, and gaps a developer would have had to ask about. The sign-off table above records its verdicts.
 - The chapter PDF has no printed answer key, so answers were not compared with one.
-- Server read-back on staging after the overwrite: identical to the file apart from an activation flag the server adds and `grade`, which the upload stores as 85 (the internal grade id). The grade has not been changed back to 12: all seven Class 11 and 12 chapters had been reset to 85 or 84 at 17:47 IST on 3 December by something other than this work, so it waits for your decision.
+- Server read-back: identical to the file apart from `grade` and an activation flag the server adds. The stored grade is 85, the internal grade id. It was shown as 12 for a while through a database edit; on 8 December it was put back to 85 on the owner's instruction so the chapter can be fetched on staging (`_db_fixes/2026-12-08_grade_back_to_internal_ids_before.json` has the undo). Do not change it to 12 again.
 
 ## Please confirm
 

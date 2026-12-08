@@ -1160,1333 +1160,6 @@ Concept image slot: *Three ways to pass or fail at a point*. A summary sheet wit
 2. Is $s(x) = 2x + 1$ for $x < 0$, $s(x) = 1 - x$ for $x \ge 0$, continuous at $0$? Answer: Yes.
 3. A function has both one sided limits $6$ at $2$ but its value there is $6.5$. Is it continuous at $2$? Answer: No.
 
-#### Video C5-V151: Solved: A Linear Function at One Point
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V151 (slot M1.S4.T4.C7.VID1) |
-| 2. Title | Solved: A Linear Function at One Point |
-| 3. Covered concept | Continuity of a linear function at a point |
-| 4. Book pages | 106 |
-| 5. Learning objective | Check continuity at a point by comparing the limit with the value. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 1 |
-| 11. Key takeaway | Find the value, find the limit, compare. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Check the continuity of f of x equals two x plus three at x equals one. Pause and try it first. | $f(x) = 2x + 3$, point $x = 1$ |
-| 0:30-1:00 | We need two numbers, the value and the limit. The function is defined at one, so substitute. | $f(1) = 2(1) + 3 = 5$ |
-| 1:00-1:30 | Now the limit. One polynomial rules the whole neighbourhood of one. Pause and evaluate it. | $\lim_{x \to 1}(2x + 3)$ |
-| 1:30-2:00 | The limit is five, the same as the value. So f is continuous at x equals one. | $\lim_{x \to 1} f(x) = 5 = f(1)$: continuous at $x = 1$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = 2x + 3$
-- $\lim_{x \to 1} f(x) = f(1)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ continuous at $x = 1$? Give your reason. | Yes: the limit and the value at $1$ are both $5$. |
-| 1:20 | Evaluate $\lim_{x \to 1}(2x + 3)$. | $5$ |
-
-**13. Post-video check**
-
-1. Is $f(x) = 3x - 4$ continuous at $x = 2$? State $f(2)$. Answer: Yes, $f(2) = 2$.
-2. For $g(x) = 4x + 1$ to be continuous at $3$, what must $\lim_{x \to 3} g(x)$ equal? Answer: $13$
-
-#### Video C5-V152: Solved: The Square Function at Zero
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V152 (slot M1.S4.T4.C9.VID1) |
-| 2. Title | Solved: The Square Function at Zero |
-| 3. Covered concept | Continuity of the square function at zero |
-| 4. Book pages | 106 |
-| 5. Learning objective | Examine continuity of a function at zero using the definition. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 2 |
-| 11. Key takeaway | A value of zero is a perfectly good value; compare it with the limit as usual. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine whether f of x equals x squared is continuous at x equals zero. Pause and try it. | $f(x) = x^2$, point $x = 0$ |
-| 0:30-1:05 | First the point must be in the domain, and it is. Square zero to get the value. | $f(0) = 0^2 = 0$ |
-| 1:05-1:30 | Pause and find the limit of x squared as x tends to zero. | $\lim_{x \to 0} x^2$ |
-| 1:30-2:00 | The limit is zero, equal to the value. Hence f is continuous at zero. | $\lim_{x \to 0} x^2 = 0 = f(0)$: continuous at $x = 0$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = x^2$
-- $\lim_{x \to 0} f(x) = f(0)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ continuous at $0$? | Yes, since the limit and the value are both $0$. |
-| 1:20 | Find $\lim_{x \to 0} x^2$. | $0$ |
-
-**13. Post-video check**
-
-1. Is $g(x) = x^4$ continuous at $x = 0$? Answer: Yes; the limit and the value are both $0$.
-2. Find $\lim_{x \to -2} x^2$ and compare it with $(-2)^2$. Answer: Both are $4$.
-
-#### Video C5-V153: Solved: The Modulus Function at Zero
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V153 (slot M1.S4.T4.C11.VID1) |
-| 2. Title | Solved: The Modulus Function at Zero |
-| 3. Covered concept | Continuity of the modulus function at zero |
-| 4. Book pages | 106 |
-| 5. Learning objective | Discuss continuity at a point where the formula changes by using one sided limits. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 3 |
-| 11. Key takeaway | Where the formula changes, take each side with its own formula. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f of x equals mod x at x equals zero. Pause and try it. | $f(x) = \vert x\vert $, point $x = 0$ |
-| 0:30-1:00 | Mod x has two formulas: minus x for negative x, and x from zero onwards. So zero is a point where the rule changes. | $\vert x\vert  = \begin{cases} -x, & \text{if } x < 0 \\ x, & \text{if } x \ge 0 \end{cases}$ |
-| 1:00-1:25 | The value at zero comes from the second line. | $f(0) = 0$ |
-| 1:25-2:00 | Pause and find the left hand limit and the right hand limit. | Arrows approaching $0$ from each side. |
-| 2:00-2:30 | From the left, minus x tends to zero. From the right, x tends to zero. Both agree with the value, so f is continuous at zero. | $\lim_{x \to 0^-}(-x) = 0 = \lim_{x \to 0^+} x = f(0)$: continuous at $x = 0$. |
-
-**8. Equations and diagrams**
-
-- $|x| = \begin{cases} -x, & \text{if } x < 0 \\ x, & \text{if } x \ge 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $\vert x\vert $ continuous at $0$? | Yes. |
-| 1:45 | Find both one sided limits of $\vert x\vert $ at $0$. | Both are $0$. |
-
-**13. Post-video check**
-
-1. Find the left hand limit of $|2x|$ at $0$. Answer: $0$
-2. Is $h(x) = |x| + 1$ continuous at $0$? State $h(0)$. Answer: Yes, $h(0) = 1$.
-
-#### Video C5-V154: Solved: A Value That Does Not Fit
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V154 (slot M1.S4.T4.C13.VID1) |
-| 2. Title | Solved: A Value That Does Not Fit |
-| 3. Covered concept | Discontinuity caused by a separately assigned value |
-| 4. Book pages | 106 to 107 |
-| 5. Learning objective | Show that a function is not continuous at a point by comparing the limit with the assigned value. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 4 |
-| 11. Key takeaway | The limit ignores the value at the point, so the two can disagree. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that the function equal to x cubed plus three away from zero, and equal to one at zero, is not continuous at zero. Pause and try it. | $f(x) = \begin{cases} x^3 + 3, & \text{if } x \ne 0 \\ 1, & \text{if } x = 0 \end{cases}$ |
-| 0:30-1:00 | The function is defined at zero, and the second line gives its value there. | $f(0) = 1$ |
-| 1:00-1:30 | Near zero but not at zero, the function is a polynomial. Pause and find the limit. | For $x \ne 0$: $f(x) = x^3 + 3$ |
-| 1:30-2:00 | The limit is three, but the value is one. They differ, so f is not continuous at zero. | $\lim_{x \to 0} f(x) = 3 \ne 1 = f(0)$ |
-| 2:00-2:30 | At every other point c both the limit and the value are c cubed plus three. So zero is the only point of discontinuity. | $c \ne 0$: $\lim_{x \to c} f(x) = c^3 + 3 = f(c)$; only point of discontinuity $x = 0$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x^3 + 3, & \text{if } x \ne 0 \\ 1, & \text{if } x = 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: why does $f$ fail to be continuous at $0$? | The limit is $3$ but $f(0) = 1$. |
-| 1:20 | Find $\lim_{x \to 0} f(x)$. | $3$ |
-
-**13. Post-video check**
-
-1. Let $g(x) = x^2 - 5$ for $x \ne 0$ and $g(0) = 2$. Find $\lim_{x \to 0} g(x)$. Answer: $-5$
-2. For the same $g$, which value of $g(0)$ would make $g$ continuous at $0$? Answer: $-5$
-
-#### Video C5-V155: Solved: Where Is a Constant Function Continuous?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V155 (slot M1.S7.T7.C21.VID1) |
-| 2. Title | Solved: Where Is a Constant Function Continuous? |
-| 3. Covered concept | Continuity of a constant function |
-| 4. Book pages | 107 |
-| 5. Learning objective | Determine the points of continuity of a constant function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 5 |
-| 11. Key takeaway | An arbitrary point $c$ settles every point at once. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Check the points where the constant function f of x equals k is continuous. Pause and try it. | $f(x) = k$ |
-| 0:30-1:00 | The function is defined at every real number, and its value is always k. Take any real number c. | $f(c) = k$ |
-| 1:00-1:25 | Pause: what is the limit of the constant k as x tends to c? | $\lim_{x \to c} f(x)$ |
-| 1:25-2:00 | It is k. Value and limit agree at every c, so f is continuous at every real number. | $\lim_{x \to c} f(x) = k = f(c)$: continuous at every real number. |
-
-**8. Equations and diagrams**
-
-- $\lim_{x \to c} k = k$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: at which points is a constant function continuous? | At every real number. |
-| 1:15 | Find $\lim_{x \to c} k$. | $k$ |
-
-**13. Post-video check**
-
-1. At which real numbers is $f(x) = -7$ continuous? Answer: At every real number.
-2. Find $\lim_{x \to 100} 3$. Answer: $3$
-
-#### Video C5-V156: Solved: The Identity Function Is Continuous
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V156 (slot M1.S7.T7.C23.VID1) |
-| 2. Title | Solved: The Identity Function Is Continuous |
-| 3. Covered concept | Continuity of the identity function |
-| 4. Book pages | 107 |
-| 5. Learning objective | Prove that the identity function is continuous at every real number. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 6 |
-| 11. Key takeaway | A proof of continuity names an arbitrary point and checks the definition there. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that the identity function f of x equals x is continuous at every real number. Pause and try to write the proof. | $f(x) = x$, $x \in \mathbb{R}$ |
-| 0:30-1:00 | Let c be any real number. The function is defined at c. | $f(c) = c$ |
-| 1:00-1:25 | Pause: what is the limit of x as x tends to c? | $\lim_{x \to c} x$ |
-| 1:25-2:00 | The limit is c, which is f of c. Since c was arbitrary, the identity function is continuous at every real number. | $\lim_{x \to c} f(x) = c = f(c)$ for every $c$. |
-
-**8. Equations and diagrams**
-
-- $\lim_{x \to c} x = c$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: what must be shown at an arbitrary point $c$? | That $\lim_{x \to c} f(x) = f(c)$. |
-| 1:15 | Find $\lim_{x \to c} x$. | $c$ |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to -4} x$. Answer: $-4$
-2. Is $f(x) = -x$ continuous at every real number? Answer: Yes.
-
-#### Video C5-V157: Solved: Is the Modulus Function Continuous?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V157 (slot M1.S7.T7.C25.VID1) |
-| 2. Title | Solved: Is the Modulus Function Continuous? |
-| 3. Covered concept | Continuity of the modulus function on all real numbers |
-| 4. Book pages | 108 |
-| 5. Learning objective | Prove that the modulus function is continuous by splitting the real line into cases. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 7 |
-| 11. Key takeaway | Split at the point where the formula changes, then argue with an arbitrary point on each side. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Is the function f of x equals mod x a continuous function? Pause and plan your cases. | $f(x) = \vert x\vert $ |
-| 0:30-1:00 | Write the two formulas. At zero we already showed, in an earlier solved example, that mod x is continuous. | $f(x) = \begin{cases} -x, & \text{if } x < 0 \\ x, & \text{if } x \ge 0 \end{cases}$; continuous at $x = 0$. |
-| 1:00-1:50 | Take c negative. Pause: why is the limit at c found from minus x alone, and what is it? | $c < 0$, $f(c) = -c$ |
-| 1:50-2:20 | All x close enough to c are negative too, so only minus x matters. The limit is minus c, equal to f of c. | $\lim_{x \to c} f(x) = \lim_{x \to c}(-x) = -c = f(c)$ |
-| 2:20-3:00 | For c positive, nearby x are positive, so the limit of x is c, again the value. Every real number passes, so f is a continuous function. | $c > 0$: $\lim_{x \to c} x = c = f(c)$. $f$ is continuous at all points. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} -x, & \text{if } x < 0 \\ x, & \text{if } x \ge 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $\vert x\vert $ a continuous function, and which cases do you need? | Yes; the cases $c < 0$, $c = 0$ and $c > 0$. |
-| 1:30 | For $c < 0$, why does only the formula $-x$ matter near $c$, and what is the limit? | All $x$ close to $c$ are negative; the limit is $-c$. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to -6} |x|$. Answer: $6$
-2. Is $|x| + 2$ continuous at $x = 5$? State its value there. Answer: Yes, the value is $7$.
-
-#### Video C5-V158: Solved: A Cubic Expression Everywhere
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V158 (slot M1.S7.T7.C27.VID1) |
-| 2. Title | Solved: A Cubic Expression Everywhere |
-| 3. Covered concept | Continuity of a cubic polynomial |
-| 4. Book pages | 108 |
-| 5. Learning objective | Discuss the continuity of a cubic polynomial at an arbitrary point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 8 |
-| 11. Key takeaway | At an arbitrary $c$, limit and value of this cubic are the same expression. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f of x equals x cubed plus x squared minus one. Pause and try it. | $f(x) = x^3 + x^2 - 1$ |
-| 0:30-1:00 | f is defined at every real number c, and its value there is found by substitution. | $f(c) = c^3 + c^2 - 1$ |
-| 1:00-1:25 | Pause and write the limit as x tends to c. | $\lim_{x \to c}(x^3 + x^2 - 1)$ |
-| 1:25-2:00 | The limit equals f of c. So f is continuous at every real number: it is a continuous function. | $\lim_{x \to c} f(x) = c^3 + c^2 - 1 = f(c)$ |
-
-**8. Equations and diagrams**
-
-- $f(x) = x^3 + x^2 - 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: where is $f$ continuous? | At every real number. |
-| 1:15 | Write $\lim_{x \to c} f(x)$. | $c^3 + c^2 - 1$ |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to 2}(x^3 - x^2 + 1)$. Answer: $5$
-2. Is $x^4 + x$ continuous at $x = -1$? State the value. Answer: Yes, the value is $0$.
-
-#### Video C5-V159: Solved: The Reciprocal on Its Domain
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V159 (slot M1.S7.T7.C29.VID1) |
-| 2. Title | Solved: The Reciprocal on Its Domain |
-| 3. Covered concept | Continuity of the reciprocal function on its domain |
-| 4. Book pages | 108 |
-| 5. Learning objective | Discuss the continuity of the reciprocal function at every point of its domain. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 9 |
-| 11. Key takeaway | The missing input zero is not tested, because it is not in the domain. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f of x equals one over x, where x is not zero. Pause and try it. | $f(x) = \frac{1}{x}$, $x \ne 0$ |
-| 0:30-1:00 | Only points of the domain are tested. Fix any non zero real number c. | $c \ne 0$ |
-| 1:00-1:25 | Pause and find both the limit at c and the value at c. | $\lim_{x \to c} \frac{1}{x}$ and $f(c)$ |
-| 1:25-2:00 | Both are one over c. So f is continuous at every point of its domain, and f is a continuous function. | $\lim_{x \to c} \frac{1}{x} = \frac{1}{c} = f(c)$ |
-
-**8. Equations and diagrams**
-
-- $f(x) = \frac{1}{x}$, $x \ne 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is this a continuous function? | Yes, it is continuous at every point of its domain. |
-| 1:15 | For $c \ne 0$, find $\lim_{x \to c} f(x)$ and $f(c)$. | Both are $\frac{1}{c}$. |
-
-**13. Post-video check**
-
-1. Is $g(x) = \frac{2}{x}$, $x \ne 0$, continuous at $x = 4$? State $g(4)$. Answer: Yes, $g(4) = \frac{1}{2}$.
-2. At which input is $h(x) = \frac{1}{x + 3}$ not defined? Answer: $x = -3$
-
-#### Video C5-V160: Solved: Two Lines That Miss Each Other
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V160 (slot M1.S11.T11.C40.VID1) |
-| 2. Title | Solved: Two Lines That Miss Each Other |
-| 3. Covered concept | Continuity of a function in two linear pieces |
-| 4. Book pages | 110 |
-| 5. Learning objective | Discuss the continuity of a function in two pieces using cases and one sided limits. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 10 |
-| 11. Key takeaway | Interior points pass at once; the joining point needs both sides. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f, equal to x plus two for x up to one, and x minus two beyond one. Pause and try it. | $f(x) = \begin{cases} x + 2, & \text{if } x \le 1 \\ x - 2, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:10 | f is defined everywhere. Case one, c less than one: near c the rule is x plus two, so limit and value are c plus two. | $c < 1$: $\lim_{x \to c}(x + 2) = c + 2 = f(c)$ |
-| 1:10-1:40 | Case two, c greater than one: the rule is x minus two, so limit and value are c minus two. | $c > 1$: $\lim_{x \to c}(x - 2) = c - 2 = f(c)$ |
-| 1:40-2:30 | Case three, c equals one. The two sides use different rules. Pause and find both one sided limits. | $\lim_{x \to 1^-} f(x)$ and $\lim_{x \to 1^+} f(x)$ |
-| 2:30-3:00 | From the left we get three, from the right minus one. They differ, so f is not continuous at one. | $\lim_{x \to 1^-}(x + 2) = 3$, $\lim_{x \to 1^+}(x - 2) = -1$ |
-| 3:00-3:30 | So one is the only point of discontinuity. The graph shows two parallel rays with a jump at one. | Graph: filled point $(1, 3)$, open point $(1, -1)$; only point of discontinuity $x = 1$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x + 2, & \text{if } x \le 1 \\ x - 2, & \text{if } x > 1 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: where, if anywhere, is $f$ discontinuous? | Only at $x = 1$. |
-| 2:15 | Find the left hand and right hand limits at $x = 1$. | $3$ and $-1$ |
-
-**13. Post-video check**
-
-1. Let $g(x) = x + 3$ for $x \le 0$ and $g(x) = x - 3$ for $x > 0$. Find both one sided limits at $0$. Answer: Left $3$, right $-3$.
-2. For the same $g$, is $g$ continuous at $x = 2$? Answer: Yes; $g(2) = -1$ equals the limit.
-
-#### Video C5-V161: Solved: Adding a Value Does Not Repair It
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V161 (slot M1.S11.T11.C42.VID1) |
-| 2. Title | Solved: Adding a Value Does Not Repair It |
-| 3. Covered concept | Points of discontinuity of a function in three pieces |
-| 4. Book pages | 110 |
-| 5. Learning objective | Find all points of discontinuity of a function in three pieces with a separate value at the joining point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 11 |
-| 11. Key takeaway | If the one sided limits differ, no choice of value can make the function continuous there. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to x plus two below one, zero at one, and x minus two above one. Pause and try it. | $f(x) = \begin{cases} x + 2, & \text{if } x < 1 \\ 0, & \text{if } x = 1 \\ x - 2, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:10 | As in the previous solved example, every c other than one passes, because one linear rule holds near c. | $f$ is continuous at all real $x \ne 1$. |
-| 1:10-1:55 | At one, pause and find both one sided limits. | $\lim_{x \to 1^-} f(x)$ and $\lim_{x \to 1^+} f(x)$ |
-| 1:55-2:30 | The left limit is three and the right limit is minus one. No value at one can match both, so f is not continuous at one. | $\lim_{x \to 1^-}(x + 2) = 3 \ne -1 = \lim_{x \to 1^+}(x - 2)$ |
-| 2:30-3:00 | One is the only point of discontinuity. On the graph, both rays end in open circles, and the value zero sits on its own at the point one, zero. | Graph: open points $(1, 3)$, $(1, -1)$, filled point $(1, 0)$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x + 2, & \text{if } x < 1 \\ 0, & \text{if } x = 1 \\ x - 2, & \text{if } x > 1 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: list all points of discontinuity. | Only $x = 1$. |
-| 1:40 | Find both one sided limits at $x = 1$. | $3$ and $-1$ |
-
-**13. Post-video check**
-
-1. Let $h(x) = x + 1$ for $x < 2$, $h(2) = 4$, $h(x) = 5 - x$ for $x > 2$. Find all points of discontinuity. Answer: Only $x = 2$: both side limits are $3$ but $h(2) = 4$.
-2. Let $m(x) = x$ for $x < 0$, $m(x) = x + 1$ for $x > 0$. Can a value $m(0)$ make $m$ continuous at $0$? Answer: No; the side limits $0$ and $1$ differ.
-
-#### Video C5-V162: Solved: Continuous but Broken in Appearance
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V162 (slot M1.S11.T11.C44.VID1) |
-| 2. Title | Solved: Continuous but Broken in Appearance |
-| 3. Covered concept | Continuity of a function that is not defined at zero |
-| 4. Book pages | 111 |
-| 5. Learning objective | Discuss the continuity of a function whose domain excludes the joining point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 12 |
-| 11. Key takeaway | Zero is outside the domain, so it is not tested. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f, equal to x plus two below zero and minus x plus two above zero. Pause and try it. | $f(x) = \begin{cases} x + 2, & \text{if } x < 0 \\ -x + 2, & \text{if } x > 0 \end{cases}$ |
-| 0:30-1:00 | Look carefully: nothing is said at zero. The domain is the negatives together with the positives. | $D_1 = \{x \in \mathbb{R} : x < 0\}$, $D_2 = \{x \in \mathbb{R} : x > 0\}$ |
-| 1:00-1:40 | Take c in the first set. Pause and check the definition at c. | $c \in D_1$ |
-| 1:40-2:20 | Limit and value are both c plus two. For c in the second set both are minus c plus two. | $c \in D_1$: $\lim_{x \to c}(x + 2) = c + 2 = f(c)$; $c \in D_2$: $\lim_{x \to c}(-x + 2) = -c + 2 = f(c)$ |
-| 2:20-3:00 | f is continuous at every point of its domain, so f is continuous. We lift the pen only at zero, where f is not defined. | Graph with an open point at $(0, 2)$; $f$ is a continuous function. |
-
-**8. Equations and diagrams**
-
-- $D_1 \cup D_2$
-- $f(x) = \begin{cases} x + 2, & \text{if } x < 0 \\ -x + 2, & \text{if } x > 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ a continuous function? | Yes. |
-| 1:20 | For $c < 0$, find $\lim_{x \to c} f(x)$ and $f(c)$. | Both are $c + 2$. |
-
-**13. Post-video check**
-
-1. Let $p(x) = x + 4$ for $x < 0$ and $p(x) = 4 - 2x$ for $x > 0$, with $p$ not defined at $0$. Is $p$ a continuous function? Answer: Yes.
-2. If $p$ is extended by giving it a value at $0$, which value makes it continuous there? Answer: $4$
-
-#### Video C5-V163: Solved: A Parabola Joined to a Line
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V163 (slot M1.S11.T11.C46.VID1) |
-| 2. Title | Solved: A Parabola Joined to a Line |
-| 3. Covered concept | Continuity of a function made of a parabola and a line |
-| 4. Book pages | 111 to 112 |
-| 5. Learning objective | Discuss the continuity of a function by partitioning its domain into three sets. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 13 |
-| 11. Key takeaway | A graph with two different shapes can still join without a break. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f, equal to x from zero onwards and x squared below zero. Pause and try it. | $f(x) = \begin{cases} x, & \text{if } x \ge 0 \\ x^2, & \text{if } x < 0 \end{cases}$ |
-| 0:30-1:00 | f is defined everywhere. Partition the line into the negatives, the single point zero and the positives. | $D_1 = \{x < 0\}$, $D_2 = \{0\}$, $D_3 = \{x > 0\}$ |
-| 1:00-1:45 | On the negatives f is x squared, and on the positives f is x. Both are continuous there. | $c < 0$: $\lim_{x \to c} x^2 = c^2 = f(c)$; $c > 0$: $\lim_{x \to c} x = c = f(c)$ |
-| 1:45-2:35 | Now zero. Pause and find the value and both one sided limits. | $f(0)$, $\lim_{x \to 0^-} f(x)$, $\lim_{x \to 0^+} f(x)$ |
-| 2:35-3:05 | The value is zero. From the left x squared tends to zero, from the right x tends to zero. | $f(0) = 0$, $\lim_{x \to 0^-} x^2 = 0 = \lim_{x \to 0^+} x$ |
-| 3:05-3:30 | So f is continuous at zero, and therefore at every point of its domain. It is a continuous function. | Graph of the parabola arm and the ray meeting at the origin. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x, & \text{if } x \ge 0 \\ x^2, & \text{if } x < 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ continuous at every point? | Yes. |
-| 2:15 | Find $f(0)$ and both one sided limits at $0$. | All three are $0$. |
-
-**13. Post-video check**
-
-1. Let $q(x) = 2x$ for $x \ge 0$ and $q(x) = x^3$ for $x < 0$. Is $q$ continuous at $0$? Answer: Yes.
-2. Let $r(x) = x + 1$ for $x \ge 0$ and $r(x) = x^2$ for $x < 0$. Is $r$ continuous at $0$? Answer: No; the side limits are $0$ and $1$.
-
-#### Video C5-V164: Solved: Every Polynomial Is Continuous
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V164 (slot M1.S14.T14.C67.VID1) |
-| 2. Title | Solved: Every Polynomial Is Continuous |
-| 3. Covered concept | Continuity of a general polynomial function |
-| 4. Book pages | 112 |
-| 5. Learning objective | Prove that every polynomial function is continuous. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 14 |
-| 11. Key takeaway | The algebra of limits carries continuity from $x$ to every polynomial. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that every polynomial function is continuous. Pause and plan the proof. | $p(x) = a_0 + a_1 x + \ldots + a_n x^n$, $a_n \ne 0$, $a_i \in \mathbb{R}$ |
-| 0:30-1:05 | A polynomial is defined for every real number. Fix any real number c. | $p(c) = a_0 + a_1 c + \ldots + a_n c^n$ |
-| 1:05-1:45 | Pause: which limit laws give the limit of one term a k x to the k, and what is it? | $\lim_{x \to c} a_k x^k$ |
-| 1:45-2:30 | The product law gives x to the k tends to c to the k, and the constant factor passes outside. | $\lim_{x \to c} a_k x^k = a_k c^k$ |
-| 2:30-3:00 | Add the finitely many terms with the sum law. The limit of p at c is p of c. | $\lim_{x \to c} p(x) = p(c)$ |
-| 3:00-3:30 | So p is continuous at c. As c was any real number, p is a continuous function. | Every polynomial function is continuous. |
-
-**8. Equations and diagrams**
-
-- $p(x) = a_0 + a_1 x + \ldots + a_n x^n$
-- $\lim_{x \to c} p(x) = p(c)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: what single equation must be proved at an arbitrary $c$? | $\lim_{x \to c} p(x) = p(c)$ |
-| 1:25 | Find $\lim_{x \to c} a_k x^k$ and name the laws used. | $a_k c^k$, by the product law and the constant multiple law. |
-
-**13. Post-video check**
-
-1. Is $x^6 - 4x^3 + 2$ continuous at $x = -1$? State its value there. Answer: Yes, the value is $7$.
-2. Find $\lim_{x \to 1}(5x^7 - 2x + 1)$. Answer: $4$
-
-#### Video C5-V165: Solved: Jumps of the Greatest Integer Function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V165 (slot M1.S14.T14.C69.VID1) |
-| 2. Title | Solved: Jumps of the Greatest Integer Function |
-| 3. Covered concept | Points of discontinuity of the greatest integer function |
-| 4. Book pages | 112 to 113 |
-| 5. Learning objective | Find every point of discontinuity of the greatest integer function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 15 |
-| 11. Key takeaway | Between integers the function is constant; at each integer the two sides differ by one. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f of x equals the greatest integer less than or equal to x. Pause and make a guess with a reason. | $f(x) = [x]$ |
-| 0:30-1:00 | f is defined for every real number. Its graph is a staircase, and it seems to jump at the integers. Let us prove it. | Staircase graph of $y = [x]$ from $x = -3$ to $x = 4$. |
-| 1:00-1:50 | Case one, c is not an integer. Close to c, every x lies between the same two integers. So the function is constant near c. | $\lim_{x \to c} [x] = [c] = f(c)$ |
-| 1:50-2:50 | Case two, c is an integer. Take a small positive r, less than one. Pause and find the greatest integer of c minus r and of c plus r. | $[c - r]$ and $[c + r]$, $0 < r < 1$ |
-| 2:50-3:30 | Just below c the value is c minus one, just above it is c. So the one sided limits are c minus one and c. | $\lim_{x \to c^-} f(x) = c - 1$, $\lim_{x \to c^+} f(x) = c$ |
-| 3:30-4:00 | They can never be equal. So the greatest integer function is discontinuous at every integer, and nowhere else. | Points of discontinuity: all integers. |
-
-**8. Equations and diagrams**
-
-- $f(x) = [x]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: at which points does $[x]$ fail to be continuous? | At every integer. |
-| 2:30 | For an integer $c$ and $0 < r < 1$, find $[c - r]$ and $[c + r]$. | $c - 1$ and $c$ |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to 2.6} [x]$. Answer: $2$
-2. Find the left hand and right hand limits of $2[x]$ at $x = 3$. Answer: $4$ and $6$
-
-#### Video C5-V166: Solved: One Line, Three Points
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V166 (slot M1.S5.T5.C15.VID1) |
-| 2. Title | Solved: One Line, Three Points |
-| 3. Covered concept | Continuity of a linear function at three points |
-| 4. Book pages | 116 |
-| 5. Learning objective | Prove continuity of a linear function at three given points. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q1 |
-| 11. Key takeaway | The same test is run at each point separately. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that f of x equals five x minus three is continuous at zero, at minus three and at five. Pause and try it. | $f(x) = 5x - 3$ at $x = 0$, $x = -3$, $x = 5$ |
-| 0:30-1:15 | At zero the value is minus three, and the limit of five x minus three is minus three. | $\lim_{x \to 0}(5x - 3) = -3 = f(0)$ |
-| 1:15-2:00 | At minus three, pause and find the value and the limit. | $f(-3)$ and $\lim_{x \to -3}(5x - 3)$ |
-| 2:00-2:30 | Both are minus eighteen. At five both are twenty two. So f is continuous at all three points. | $\lim_{x \to -3} f(x) = -18 = f(-3)$, $\lim_{x \to 5} f(x) = 22 = f(5)$ |
-
-**8. Equations and diagrams**
-
-- $f(x) = 5x - 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: what must be checked at each point? | That the limit equals the value. |
-| 1:30 | Find $f(-3)$ and $\lim_{x \to -3} f(x)$. | Both are $-18$. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to -2}(7x + 1)$. Answer: $-13$
-2. Is $f(x) = 4 - 3x$ continuous at $x = 6$? State $f(6)$. Answer: Yes, $f(6) = -14$.
-
-#### Video C5-V167: Solved: A Quadratic at Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V167 (slot M1.S5.T5.C17.VID1) |
-| 2. Title | Solved: A Quadratic at Three |
-| 3. Covered concept | Continuity of a quadratic function at a point |
-| 4. Book pages | 116 |
-| 5. Learning objective | Examine the continuity of a quadratic function at a given point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q2 |
-| 11. Key takeaway | Value and limit of the quadratic agree at the point. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine the continuity of f of x equals two x squared minus one at x equals three. Pause and try it. | $f(x) = 2x^2 - 1$, point $x = 3$ |
-| 0:30-1:00 | The function is defined at three. Substitute to get the value. | $f(3) = 2(9) - 1 = 17$ |
-| 1:00-1:25 | Pause and evaluate the limit. | $\lim_{x \to 3}(2x^2 - 1)$ |
-| 1:25-2:00 | The limit is seventeen, equal to the value. So f is continuous at three. | $\lim_{x \to 3} f(x) = 17 = f(3)$: continuous at $x = 3$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = 2x^2 - 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ continuous at $3$? | Yes. |
-| 1:15 | Evaluate $\lim_{x \to 3}(2x^2 - 1)$. | $17$ |
-
-**13. Post-video check**
-
-1. Is $f(x) = 3x^2 + 2$ continuous at $x = -1$? State the value. Answer: Yes, the value is $5$.
-2. Find $\lim_{x \to 4}(x^2 - 2x)$. Answer: $8$
-
-#### Video C5-V168: Solved: Four Functions to Examine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V168 (slot M1.S8.T8.C31.VID1) |
-| 2. Title | Solved: Four Functions to Examine |
-| 3. Covered concept | Continuity of a linear, two rational and a modulus function |
-| 4. Book pages | 116 |
-| 5. Learning objective | Examine functions for continuity at every point of their domains. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q3 |
-| 11. Key takeaway | Check each function only on its own domain. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Examine for continuity: x minus five; one over x minus five; x squared minus twenty five over x plus five; and mod of x minus five. Pause and try all four. | (a) $x - 5$; (b) $\frac{1}{x - 5}$, $x \ne 5$; (c) $\frac{x^2 - 25}{x + 5}$, $x \ne -5$; (d) $\vert x - 5\vert $ |
-| 0:40-1:20 | Part a is a polynomial: at any c, limit and value are c minus five. Part b: at any c other than five, both are one over c minus five. | (a) $\lim_{x \to c}(x - 5) = c - 5$; (b) $\lim_{x \to c} \frac{1}{x - 5} = \frac{1}{c - 5}$, $c \ne 5$ |
-| 1:20-2:30 | Part c: for c other than minus five, pause, simplify the quotient and find the limit. | $\lim_{x \to c} \frac{x^2 - 25}{x + 5}$, $c \ne -5$ |
-| 2:30-2:55 | Cancel the factor x plus five. The limit is c minus five, equal to the value. | $\frac{(x - 5)(x + 5)}{x + 5} = x - 5$; limit $c - 5 = f(c)$ |
-| 2:55-3:30 | Part d: mod of x minus five is five minus x below five and x minus five from five onwards. Pause: what are the side limits at five? | $\vert x - 5\vert  = \begin{cases} 5 - x, & \text{if } x < 5 \\ x - 5, & \text{if } x \ge 5 \end{cases}$ |
-| 3:30-4:00 | Both side limits and the value are zero, and away from five each formula is a polynomial. All four functions are continuous on their domains. | (a) and (d) continuous at every real number; (b) at every $x \ne 5$; (c) at every $x \ne -5$. |
-
-**8. Equations and diagrams**
-
-- $\frac{x^2 - 25}{x + 5} = x - 5$ for $x \ne -5$
-- $|x - 5|$ in two pieces
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it first: which of the four are continuous at every point of their domains? | All four. |
-| 2:00 | For $c \ne -5$, find $\lim_{x \to c} \frac{x^2 - 25}{x + 5}$. | $c - 5$ |
-| 3:15 | Find both one sided limits of $\vert x - 5\vert $ at $x = 5$. | Both are $0$. |
-
-**13. Post-video check**
-
-1. At which points is $g(x) = \frac{x^2 - 49}{x - 7}$, $x \ne 7$, continuous? Answer: At every $x \ne 7$.
-2. Is $|x + 2|$ continuous at $x = -2$? State its value there. Answer: Yes, the value is $0$.
-
-#### Video C5-V169: Solved: A Power at Its Own Exponent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V169 (slot M1.S8.T8.C33.VID1) |
-| 2. Title | Solved: A Power at Its Own Exponent |
-| 3. Covered concept | Continuity of a power function at x = n |
-| 4. Book pages | 116 |
-| 5. Learning objective | Prove that a positive integer power is continuous at a point named by the exponent. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q4 |
-| 11. Key takeaway | The base and the point are both $n$, but the argument is the ordinary one. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that f of x equals x to the n is continuous at x equals n, where n is a positive integer. Pause and try it. | $f(x) = x^n$ at $x = n$ |
-| 0:30-1:00 | The function is defined at every real number, in particular at n. | $f(n) = n^n$ |
-| 1:00-1:35 | x to the n is a product of n copies of x. Pause: what does the product law give for its limit at n? | $\lim_{x \to n} x^n$ |
-| 1:35-2:05 | Each copy tends to n, so the product tends to n multiplied by itself n times. | $\lim_{x \to n} x^n = \left(\lim_{x \to n} x\right)^n = n^n$ |
-| 2:05-2:30 | The limit equals the value, so x to the n is continuous at x equals n. | $\lim_{x \to n} f(x) = n^n = f(n)$ |
-
-**8. Equations and diagrams**
-
-- $\lim_{x \to n} x^n = n^n$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: what are $f(n)$ and the limit you expect? | Both are $n^n$. |
-| 1:20 | By the product law, what is $\lim_{x \to n} x^n$? | $n^n$ |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to 3} x^3$. Answer: $27$
-2. For a positive integer $m$ and $f(x) = x^m$, find $\lim_{x \to 1} f(x)$. Answer: $1$
-
-#### Video C5-V170: Solved: One Function, Three Points
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V170 (slot M1.S8.T8.C35.VID1) |
-| 2. Title | Solved: One Function, Three Points |
-| 3. Covered concept | Continuity of a two piece function at three points |
-| 4. Book pages | 116 |
-| 5. Learning objective | Decide continuity at three points of a function in two pieces. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q5 |
-| 11. Key takeaway | Only the joining point needs two sides. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Is f, equal to x up to one and five beyond one, continuous at zero, at one and at two? Pause and try it. | $f(x) = \begin{cases} x, & \text{if } x \le 1 \\ 5, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:10 | Near zero the rule is x. So the limit is zero, which is the value. | $\lim_{x \to 0} f(x) = 0 = f(0)$ |
-| 1:10-2:00 | At one the rule changes. Pause and find the value and both one sided limits. | $f(1)$, $\lim_{x \to 1^-} f(x)$, $\lim_{x \to 1^+} f(x)$ |
-| 2:00-2:30 | The value and the left limit are one, the right limit is five. So f is not continuous at one. | $f(1) = 1$, left $1$, right $5$ |
-| 2:30-3:00 | Near two the rule is the constant five, so f is continuous at two. | Continuous at $x = 0$ and $x = 2$; not continuous at $x = 1$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x, & \text{if } x \le 1 \\ 5, & \text{if } x > 1 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: at which of $0$, $1$, $2$ is $f$ continuous? | At $0$ and $2$, not at $1$. |
-| 1:40 | Find $f(1)$ and both one sided limits at $1$. | $1$; left $1$, right $5$. |
-
-**13. Post-video check**
-
-1. Let $g(x) = 2x$ for $x \le 3$ and $g(x) = 1$ for $x > 3$. Is $g$ continuous at $3$? Answer: No; the side limits are $6$ and $1$.
-2. For the same $g$, is $g$ continuous at $0$? Answer: Yes.
-
-#### Video C5-V171: Solved: Two Parallel Pieces
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V171 (slot M1.S12.T12.C48.VID1) |
-| 2. Title | Solved: Two Parallel Pieces |
-| 3. Covered concept | Points of discontinuity of a two piece linear function |
-| 4. Book pages | 116 |
-| 5. Learning objective | Find all points of discontinuity of a function in two linear pieces. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q6 |
-| 11. Key takeaway | The two rays are parallel, so their ends can never meet at the joining point. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to two x plus three up to two, and two x minus three beyond two. Pause and try it. | $f(x) = \begin{cases} 2x + 3, & \text{if } x \le 2 \\ 2x - 3, & \text{if } x > 2 \end{cases}$ |
-| 0:30-1:05 | Away from two a single linear rule holds near each point, so f is continuous there. | $c \ne 2$: continuous. |
-| 1:05-1:50 | At two, pause and find both one sided limits. | $\lim_{x \to 2^-} f(x)$, $\lim_{x \to 2^+} f(x)$ |
-| 1:50-2:30 | From the left seven, from the right one. They differ, so the only point of discontinuity is two. | Left $7$, right $1$: discontinuous only at $x = 2$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} 2x + 3, & \text{if } x \le 2 \\ 2x - 3, & \text{if } x > 2 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: which points of discontinuity does $f$ have? | Only $x = 2$. |
-| 1:30 | Find both one sided limits at $2$. | $7$ and $1$ |
-
-**13. Post-video check**
-
-1. Let $h(x) = 3x + 1$ for $x \le 1$ and $h(x) = 3x - 1$ for $x > 1$. Find all points of discontinuity of $h$. Answer: Only $x = 1$.
-2. For this $h$, by how much do the two one sided limits at $1$ differ? Answer: $2$
-
-#### Video C5-V172: Solved: Three Pieces and a Modulus
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V172 (slot M1.S12.T12.C50.VID1) |
-| 2. Title | Solved: Three Pieces and a Modulus |
-| 3. Covered concept | Points of discontinuity of a function in three pieces |
-| 4. Book pages | 116 |
-| 5. Learning objective | Find all points of discontinuity of a function in three pieces by testing both joining points. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q7 |
-| 11. Key takeaway | Rewrite a modulus on the side where it is used, then test each joining point. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find all points of discontinuity of f: mod x plus three up to minus three, minus two x between minus three and three, and six x plus two from three onwards. Pause and try it. | $f(x) = \begin{cases} \vert x\vert  + 3, & \text{if } x \le -3 \\ -2x, & \text{if } -3 < x < 3 \\ 6x + 2, & \text{if } x \ge 3 \end{cases}$ |
-| 0:35-1:15 | Inside each piece there is no trouble. For x below minus three, mod x is minus x, so the first rule is minus x plus three. | $c < -3$, $-3 < c < 3$, $c > 3$: one polynomial near $c$. |
-| 1:15-2:15 | First joining point, minus three. Pause and find the value and both one sided limits. | $f(-3)$, $\lim_{x \to -3^-}(-x + 3)$, $\lim_{x \to -3^+}(-2x)$ |
-| 2:15-2:45 | All three are six, so f is continuous at minus three. | $6 = 6 = 6$ |
-| 2:45-3:30 | Second joining point, three. Pause and compare the two sides. | $\lim_{x \to 3^-}(-2x)$, $\lim_{x \to 3^+}(6x + 2)$ |
-| 3:30-4:00 | The left limit is minus six, the right limit twenty. So three is the only point of discontinuity. | Left $-6$, right $20 = f(3)$: only point of discontinuity $x = 3$. |
-
-**8. Equations and diagrams**
-
-- $f(x)$ in three pieces joined at $-3$ and $3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first: which of the joining points are points of discontinuity? | Only $x = 3$. |
-| 1:55 | Find $f(-3)$ and both one sided limits at $-3$. | All are $6$. |
-| 3:10 | Find both one sided limits at $3$. | $-6$ and $20$ |
-
-**13. Post-video check**
-
-1. Let $m(x) = |x| + 1$ for $x \le -2$ and $m(x) = 1 - x$ for $x > -2$. Is $m$ continuous at $-2$? Answer: Yes; both sides give $3$.
-2. Let $n(x) = -x$ for $x < 4$ and $n(x) = 2x$ for $x \ge 4$. Find both one sided limits at $4$. Answer: Left $-4$, right $8$.
-
-#### Video C5-V173: Solved: The Sign Quotient
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V173 (slot M1.S12.T12.C52.VID1) |
-| 2. Title | Solved: The Sign Quotient |
-| 3. Covered concept | Points of discontinuity of the quotient of the modulus by x |
-| 4. Book pages | 116 |
-| 5. Learning objective | Find all points of discontinuity of a function built from a modulus quotient. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q8 |
-| 11. Key takeaway | A modulus quotient is a constant on each side of zero. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to mod x over x when x is not zero, and zero at zero. Pause and try it. | $f(x) = \begin{cases} \frac{\vert x\vert }{x}, & \text{if } x \ne 0 \\ 0, & \text{if } x = 0 \end{cases}$ |
-| 0:30-1:20 | Remove the modulus. Pause and decide the value of the quotient for negative x and for positive x. | $\frac{\vert x\vert }{x}$ for $x < 0$ and for $x > 0$ |
-| 1:20-1:55 | It is minus one on the left and plus one on the right. Away from zero f is constant near each point, so continuous. | $f(x) = \begin{cases} -1, & x < 0 \\ 0, & x = 0 \\ 1, & x > 0 \end{cases}$ |
-| 1:55-2:30 | At zero the left limit is minus one and the right limit is one. | $\lim_{x \to 0^-} f(x) = -1$, $\lim_{x \to 0^+} f(x) = 1$ |
-| 2:30-3:00 | The sides differ, so zero is the only point of discontinuity. | Discontinuous only at $x = 0$. |
-
-**8. Equations and diagrams**
-
-- $\frac{|x|}{x} = \begin{cases} -1, & x < 0 \\ 1, & x > 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: where is $f$ discontinuous? | Only at $x = 0$. |
-| 1:00 | What is $\frac{\vert x\vert }{x}$ for $x < 0$ and for $x > 0$? | $-1$ and $1$ |
-
-**13. Post-video check**
-
-1. Find the left hand and right hand limits of $\frac{|x - 1|}{x - 1}$ at $x = 1$. Answer: $-1$ and $1$
-2. Can any value at $x = 1$ make $\frac{|x - 1|}{x - 1}$ continuous there? Answer: No.
-
-#### Video C5-V174: Solved: A Break That Is Not There
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V174 (slot M1.S12.T12.C54.VID1) |
-| 2. Title | Solved: A Break That Is Not There |
-| 3. Covered concept | A function in two pieces that is constant |
-| 4. Book pages | 116 |
-| 5. Learning objective | Show that a function in two pieces has no point of discontinuity by simplifying each piece. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q9 |
-| 11. Key takeaway | Simplify each piece before deciding; a change of formula need not change the values. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to x over mod x for negative x, and minus one from zero onwards. Pause and try it. | $f(x) = \begin{cases} \frac{x}{\vert x\vert }, & \text{if } x < 0 \\ -1, & \text{if } x \ge 0 \end{cases}$ |
-| 0:30-1:30 | Look at the first piece. For negative x, pause and simplify x over mod x. | $\frac{x}{\vert x\vert }$, $x < 0$ |
-| 1:30-2:10 | Mod x is minus x, so the quotient is minus one. Both pieces give minus one. | $\frac{x}{-x} = -1$, so $f(x) = -1$ for every real $x$. |
-| 2:10-3:00 | f is a constant function, and a constant function is continuous everywhere. There is no point of discontinuity. | Both side limits at $0$ are $-1 = f(0)$; no point of discontinuity. |
-
-**8. Equations and diagrams**
-
-- $|x| = -x$ for $x < 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: does $f$ have any point of discontinuity? | No. |
-| 1:10 | Simplify $\frac{x}{\vert x\vert }$ for $x < 0$. | $-1$ |
-
-**13. Post-video check**
-
-1. Let $p(x) = \frac{x}{|x|}$ for $x > 0$ and $p(x) = 1$ for $x \le 0$. How many points of discontinuity has $p$? Answer: None.
-2. Simplify $\frac{3x}{|x|}$ for $x < 0$. Answer: $-3$
-
-#### Video C5-V175: Solved: A Line Meets a Parabola
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V175 (slot M1.S12.T12.C56.VID1) |
-| 2. Title | Solved: A Line Meets a Parabola |
-| 3. Covered concept | Points of discontinuity of a parabola and line in pieces |
-| 4. Book pages | 116 |
-| 5. Learning objective | Find all points of discontinuity of a function in two pieces joined at one. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q10 |
-| 11. Key takeaway | Read which line owns the equality sign, then compare all three numbers. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to x plus one from one onwards and x squared plus one below one. Pause and try it. | $f(x) = \begin{cases} x + 1, & \text{if } x \ge 1 \\ x^2 + 1, & \text{if } x < 1 \end{cases}$ |
-| 0:30-1:00 | Away from one, each piece is a polynomial, so f is continuous there. | $c \ne 1$: continuous. |
-| 1:00-1:50 | At one, pause and find the value and both one sided limits. | $f(1)$, $\lim_{x \to 1^-}(x^2 + 1)$, $\lim_{x \to 1^+}(x + 1)$ |
-| 1:50-2:30 | All three are two. So f is continuous at one, and it has no point of discontinuity. | $2 = 2 = 2$: no point of discontinuity. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x + 1, & \text{if } x \ge 1 \\ x^2 + 1, & \text{if } x < 1 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: how many points of discontinuity are there? | None. |
-| 1:30 | Find $f(1)$ and both one sided limits. | All are $2$. |
-
-**13. Post-video check**
-
-1. Let $r(x) = 2x$ for $x \ge 2$ and $r(x) = x^2$ for $x < 2$. Is $r$ continuous at $2$? Answer: Yes; all three numbers are $4$.
-2. Let $s(x) = x + 3$ for $x \ge 1$ and $s(x) = x^2 + 2$ for $x < 1$. Find both one sided limits at $1$. Answer: Left $3$, right $4$.
-
-#### Video C5-V176: Solved: A Cubic Meets a Quadratic
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V176 (slot M1.S12.T12.C58.VID1) |
-| 2. Title | Solved: A Cubic Meets a Quadratic |
-| 3. Covered concept | Points of discontinuity of a cubic and quadratic in pieces |
-| 4. Book pages | 116 |
-| 5. Learning objective | Find all points of discontinuity of a function in two polynomial pieces. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q11 |
-| 11. Key takeaway | Two quite different curves may meet at exactly the same height. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to x cubed minus three up to two and x squared plus one beyond two. Pause and try it. | $f(x) = \begin{cases} x^3 - 3, & \text{if } x \le 2 \\ x^2 + 1, & \text{if } x > 2 \end{cases}$ |
-| 0:30-1:00 | Away from two each piece is a polynomial, so there is nothing to find there. | $c \ne 2$: continuous. |
-| 1:00-1:50 | At two, pause and compare the value with both sides. | $f(2)$, $\lim_{x \to 2^-}(x^3 - 3)$, $\lim_{x \to 2^+}(x^2 + 1)$ |
-| 1:50-2:30 | All three equal five. So f is continuous everywhere, with no point of discontinuity. | $5 = 5 = 5$: no point of discontinuity. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x^3 - 3, & \text{if } x \le 2 \\ x^2 + 1, & \text{if } x > 2 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: does $f$ have a point of discontinuity? | No. |
-| 1:30 | Find $f(2)$ and both one sided limits. | All are $5$. |
-
-**13. Post-video check**
-
-1. Let $t(x) = x^3$ for $x \le 1$ and $t(x) = 3x - 2$ for $x > 1$. Is $t$ continuous at $1$? Answer: Yes; all three numbers are $1$.
-2. Let $u(x) = x^3$ for $x \le 2$ and $u(x) = x^2$ for $x > 2$. Find both one sided limits at $2$. Answer: Left $8$, right $4$.
-
-#### Video C5-V177: Solved: A Tenth Power Meets a Square
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V177 (slot M1.S12.T12.C60.VID1) |
-| 2. Title | Solved: A Tenth Power Meets a Square |
-| 3. Covered concept | Points of discontinuity of two power pieces |
-| 4. Book pages | 116 |
-| 5. Learning objective | Find all points of discontinuity of a function with a high power in one piece. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q12 |
-| 11. Key takeaway | A large power behaves like any polynomial at the joining point. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of discontinuity of f, equal to x to the tenth minus one up to one and x squared beyond one. Pause and try it. | $f(x) = \begin{cases} x^{10} - 1, & \text{if } x \le 1 \\ x^2, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:00 | Away from one each piece is a polynomial, so f is continuous there. | $c \ne 1$: continuous. |
-| 1:00-1:50 | At one, pause and find the value and both sides. | $f(1)$, $\lim_{x \to 1^-}(x^{10} - 1)$, $\lim_{x \to 1^+} x^2$ |
-| 1:50-2:30 | From the left zero, from the right one. So the only point of discontinuity is one. | $f(1) = 0$, left $0$, right $1$: discontinuous only at $x = 1$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x^{10} - 1, & \text{if } x \le 1 \\ x^2, & \text{if } x > 1 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: which point of discontinuity do you find? | $x = 1$ only. |
-| 1:30 | Find $f(1)$ and both one sided limits. | $0$; left $0$, right $1$. |
-
-**13. Post-video check**
-
-1. Let $v(x) = x^8 - 1$ for $x \le -1$ and $v(x) = x^2$ for $x > -1$. Find all points of discontinuity of $v$. Answer: Only $x = -1$.
-2. Find $d$ if $w(x) = x^6 + d$ for $x \le 1$ and $w(x) = x^2$ for $x > 1$ is continuous at $1$. Answer: $d = 0$
-
-#### Video C5-V178: Solved: Is It a Continuous Function?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V178 (slot M1.S12.T12.C62.VID1) |
-| 2. Title | Solved: Is It a Continuous Function? |
-| 3. Covered concept | Deciding whether a two piece function is continuous |
-| 4. Book pages | 116 |
-| 5. Learning objective | Decide whether a function in two pieces is a continuous function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q13 |
-| 11. Key takeaway | A single point of discontinuity in the domain stops a function from being continuous. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Is the function equal to x plus five up to one, and x minus five beyond one, a continuous function? Pause and try it. | $f(x) = \begin{cases} x + 5, & \text{if } x \le 1 \\ x - 5, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:00 | A continuous function must pass at every point of its domain. Away from one it does. | $c \ne 1$: continuous. |
-| 1:00-1:50 | Pause and test the point one. | $f(1)$, $\lim_{x \to 1^-} f(x)$, $\lim_{x \to 1^+} f(x)$ |
-| 1:50-2:30 | The value and the left limit are six, the right limit is minus four. One failure is enough: f is not a continuous function. | $f(1) = 6$, left $6$, right $-4$: not a continuous function. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} x + 5, & \text{if } x \le 1 \\ x - 5, & \text{if } x > 1 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ a continuous function? | No, it fails at $x = 1$. |
-| 1:30 | Find $f(1)$ and both one sided limits. | $6$; left $6$, right $-4$. |
-
-**13. Post-video check**
-
-1. Is $y(x) = x + 4$ for $x \le 2$, $y(x) = 2x + 2$ for $x > 2$, a continuous function? Answer: Yes.
-2. Let $z(x) = x + 7$ for $x \le 0$ and $z(x) = x - 7$ for $x > 0$. How large is the jump at $0$? Answer: $14$
-
-#### Video C5-V179: Solved: Three Levels on a Closed Interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V179 (slot M1.S15.T15.C71.VID1) |
-| 2. Title | Solved: Three Levels on a Closed Interval |
-| 3. Covered concept | Continuity of a step function on a closed interval |
-| 4. Book pages | 117 |
-| 5. Learning objective | Discuss the continuity of a step function on a closed interval, including its end points. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q14 |
-| 11. Key takeaway | End points need one side; joining points need both. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Discuss the continuity of f: three from zero to one, four between one and three, and five from three to ten. Pause and try it. | $f(x) = \begin{cases} 3, & \text{if } 0 \le x \le 1 \\ 4, & \text{if } 1 < x < 3 \\ 5, & \text{if } 3 \le x \le 10 \end{cases}$ |
-| 0:35-1:10 | The domain is the closed interval from zero to ten. Inside each step the function is constant, so it is continuous there. | $(0, 1)$, $(1, 3)$, $(3, 10)$: constant. |
-| 1:10-2:00 | Now the end points. Pause: which one sided limit belongs to zero, which to ten, and what do they give? | Points $x = 0$ and $x = 10$ |
-| 2:00-2:30 | At zero the right limit is three, the value. At ten the left limit is five, the value. Both end points pass. | $\lim_{x \to 0^+} f = 3 = f(0)$, $\lim_{x \to 10^-} f = 5 = f(10)$ |
-| 2:30-3:20 | Then the joining points one and three. Pause and find both sides at each. | Points $x = 1$ and $x = 3$ |
-| 3:20-4:00 | At one the sides give three and four, at three they give four and five. So f is continuous on its domain except at one and three. | At $1$: $3 \ne 4$. At $3$: $4 \ne 5$. Discontinuous only at $x = 1$ and $x = 3$. |
-
-**8. Equations and diagrams**
-
-- $f$ on $[0, 10]$ with levels $3$, $4$, $5$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first: at which points of $[0, 10]$ is $f$ discontinuous? | At $x = 1$ and $x = 3$. |
-| 1:30 | Find the one sided limits that test the two end points. | $3$ from the right at $0$ and $5$ from the left at $10$. |
-| 3:00 | Find both one sided limits at $1$ and at $3$. | $3, 4$ and $4, 5$ |
-
-**13. Post-video check**
-
-1. Let $f(x) = 1$ for $0 \le x \le 2$ and $f(x) = 6$ for $2 < x \le 5$. Find the point of discontinuity. Answer: $x = 2$
-2. For this $f$, which one sided limit decides continuity at $x = 5$, and is $f$ continuous there? Answer: The left hand limit; yes.
-
-#### Video C5-V180: Solved: A Flat Middle Section
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V180 (slot M1.S15.T15.C73.VID1) |
-| 2. Title | Solved: A Flat Middle Section |
-| 3. Covered concept | Continuity of a function with a zero middle piece |
-| 4. Book pages | 117 |
-| 5. Learning objective | Discuss the continuity of a function in three pieces with a flat middle piece. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q15 |
-| 11. Key takeaway | Test each joining point separately; one may hold while the other fails. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f: two x below zero, zero from zero to one, and four x beyond one. Pause and try it. | $f(x) = \begin{cases} 2x, & \text{if } x < 0 \\ 0, & \text{if } 0 \le x \le 1 \\ 4x, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:00 | Inside each piece f is a polynomial, so it is continuous there. | $x \ne 0, 1$: continuous. |
-| 1:00-1:45 | At zero, pause and compare the value with both sides. | $\lim_{x \to 0^-} 2x$, $f(0)$, $\lim_{x \to 0^+} 0$ |
-| 1:45-2:05 | All are zero, so f is continuous at zero. | $0 = 0 = 0$ |
-| 2:05-2:35 | At one, pause and do the same. | $\lim_{x \to 1^-} 0$, $f(1)$, $\lim_{x \to 1^+} 4x$ |
-| 2:35-3:00 | The left side is zero and the right side four. So f is discontinuous only at one. | $0 \ne 4$: only point of discontinuity $x = 1$. |
-
-**8. Equations and diagrams**
-
-- $f$ in three pieces joined at $0$ and $1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: at which points is $f$ discontinuous? | Only at $x = 1$. |
-| 1:30 | Find the value and both side limits at $0$. | All are $0$. |
-| 2:25 | Find both side limits at $1$. | $0$ and $4$ |
-
-**13. Post-video check**
-
-1. Let $g(x) = 3x$ for $x < 0$, $0$ for $0 \le x \le 2$ and $x - 2$ for $x > 2$. How many points of discontinuity has $g$? Answer: None.
-2. Let $h(x) = x$ for $x < 0$, $0$ for $0 \le x \le 1$ and $x + 1$ for $x > 1$. Find the point of discontinuity. Answer: $x = 1$
-
-#### Video C5-V181: Solved: A Ramp Between Two Levels
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V181 (slot M1.S15.T15.C75.VID1) |
-| 2. Title | Solved: A Ramp Between Two Levels |
-| 3. Covered concept | Continuity of a function with a linear middle piece |
-| 4. Book pages | 117 |
-| 5. Learning objective | Discuss the continuity of a function that ramps between two constant levels. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q16 |
-| 11. Key takeaway | A middle piece that starts and ends at the right heights makes the whole function continuous. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Discuss the continuity of f: minus two up to minus one, two x between minus one and one including one, and two beyond one. Pause and try it. | $f(x) = \begin{cases} -2, & \text{if } x \le -1 \\ 2x, & \text{if } -1 < x \le 1 \\ 2, & \text{if } x > 1 \end{cases}$ |
-| 0:30-1:00 | Inside each piece f is a polynomial, so it is continuous there. | $x \ne -1, 1$: continuous. |
-| 1:00-1:45 | At minus one, pause and find the value and both sides. | $f(-1)$, $\lim_{x \to -1^-} f$, $\lim_{x \to -1^+} f$ |
-| 1:45-2:05 | All are minus two, so f is continuous at minus one. | $-2 = -2 = -2$ |
-| 2:05-2:35 | Pause and repeat the test at one. | $f(1)$, $\lim_{x \to 1^-} f$, $\lim_{x \to 1^+} f$ |
-| 2:35-3:00 | All are two. So f is continuous at every real number. | $2 = 2 = 2$: $f$ is a continuous function. |
-
-**8. Equations and diagrams**
-
-- $f$ in three pieces joined at $-1$ and $1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: is $f$ continuous everywhere? | Yes. |
-| 1:30 | Find $f(-1)$ and both side limits at $-1$. | All are $-2$. |
-| 2:25 | Find $f(1)$ and both side limits at $1$. | All are $2$. |
-
-**13. Post-video check**
-
-1. Is $k(x) = -3$ for $x \le -1$, $3x$ for $-1 < x \le 1$ and $3$ for $x > 1$ a continuous function? Answer: Yes.
-2. Let $m(x) = -1$ for $x \le -2$, $x$ for $-2 < x \le 2$ and $2$ for $x > 2$. Find the point of discontinuity. Answer: $x = -2$
-
-#### Video C5-V182: Solved: Linking Two Unknown Constants
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V182 (slot M1.S15.T15.C77.VID1) |
-| 2. Title | Solved: Linking Two Unknown Constants |
-| 3. Covered concept | Relation between constants that gives continuity |
-| 4. Book pages | 117 |
-| 5. Learning objective | Find the relation between two constants that makes a function continuous at a joining point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q17 |
-| 11. Key takeaway | One joining point gives one equation, so two unknowns are only related, not fixed. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the relationship between a and b so that f, equal to a x plus one up to three and b x plus three beyond three, is continuous at three. Pause and try it. | $f(x) = \begin{cases} ax + 1, & \text{if } x \le 3 \\ bx + 3, & \text{if } x > 3 \end{cases}$ |
-| 0:30-1:10 | At three the first line gives the value. | $f(3) = 3a + 1$ |
-| 1:10-1:55 | Pause and write both one sided limits. | $\lim_{x \to 3^-} f(x)$, $\lim_{x \to 3^+} f(x)$ |
-| 1:55-2:25 | From the left three a plus one, from the right three b plus three. Continuity makes them equal. | $3a + 1 = 3b + 3$ |
-| 2:25-3:00 | So three a equals three b plus two, and a equals b plus two thirds. Any pair of this kind works. | $a = b + \frac{2}{3}$ |
-
-**8. Equations and diagrams**
-
-- $3a + 1 = 3b + 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first: what relation links $a$ and $b$? | $a = b + \frac{2}{3}$ |
-| 1:35 | Write the left hand and right hand limits at $3$. | $3a + 1$ and $3b + 3$ |
-
-**13. Post-video check**
-
-1. Find the relation between $a$ and $b$ if $ax + 2$ for $x \le 2$ and $bx + 6$ for $x > 2$ join continuously at $2$. Answer: $a - b = 2$
-2. Find the relation between $p$ and $q$ if $px - 1$ for $x \le 1$ and $qx + 4$ for $x > 1$ join continuously at $1$. Answer: $p - q = 5$
-
-#### Video C5-V183: Solved: A Constant That Cannot Help
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V183 (slot M1.S15.T15.C79.VID1) |
-| 2. Title | Solved: A Constant That Cannot Help |
-| 3. Covered concept | Continuity of a function with an unknown multiplier |
-| 4. Book pages | 117 |
-| 5. Learning objective | Decide for which value of a constant a function is continuous at two points. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q18 |
-| 11. Key takeaway | Check whether the unknown survives at the joining point before solving for it. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | For what value of lambda is f, equal to lambda times x squared minus two x up to zero and four x plus one beyond zero, continuous at zero? What about x equals one? Pause and try it. | $f(x) = \begin{cases} \lambda(x^2 - 2x), & \text{if } x \le 0 \\ 4x + 1, & \text{if } x > 0 \end{cases}$ |
-| 0:35-1:45 | At zero, pause and find the value and both one sided limits, keeping lambda as a letter. | $f(0)$, $\lim_{x \to 0^-} f(x)$, $\lim_{x \to 0^+} f(x)$ |
-| 1:45-2:20 | The value and left limit are zero whatever lambda is, because the bracket vanishes. The right limit is one. | $f(0) = \lambda \cdot 0 = 0$, left $0$, right $1$ |
-| 2:20-2:45 | Zero never equals one. So no value of lambda makes f continuous at zero. | No value of $\lambda$. |
-| 2:45-3:15 | Now one. Pause: which formula rules near one, and what happens there? | Near $x = 1$ |
-| 3:15-3:30 | Near one only four x plus one is used, so limit and value are five. f is continuous at one for every lambda. | $\lim_{x \to 1} f(x) = 5 = f(1)$ for every $\lambda$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \begin{cases} \lambda(x^2 - 2x), & \text{if } x \le 0 \\ 4x + 1, & \text{if } x > 0 \end{cases}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first: which $\lambda$ works at $0$? | None. |
-| 1:20 | Find $f(0)$ and both one sided limits at $0$. | $0$; left $0$, right $1$. |
-| 3:00 | Is $f$ continuous at $1$, and for which $\lambda$? | Yes, for every $\lambda$. |
-
-**13. Post-video check**
-
-1. For which $k$ is $k(x^2 + 3x)$ for $x \le 0$, $2x - 3$ for $x > 0$, continuous at $0$? Answer: For no value of $k$.
-2. For which $k$ is $k(x^2 - 1)$ for $x \le 1$, $x - 1$ for $x > 1$, continuous at $1$? Answer: For every value of $k$.
-
 ### Tool specifications
 
 #### Tool M12-CH05-T01: Close the Break at a Point
@@ -2723,8 +1396,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: the domain stri
 
 Check the continuity of the function $f$ given by $f(x) = 2x + 3$ at $x = 1$.
 
-Solution video: C5-V151 (specification under Video specifications).
-
 Solution:
 1. The function is defined at the given point $x = 1$, and its value there is $f(1) = 2(1) + 3 = 5$.
 2. The limit of the function at $x = 1$ is $\lim_{x \to 1} f(x) = \lim_{x \to 1}(2x + 3) = 2(1) + 3 = 5$.
@@ -2736,8 +1407,6 @@ Answer: $f$ is continuous at $x = 1$.
 
 Examine whether the function $f$ given by $f(x) = x^2$ is continuous at $x = 0$.
 
-Solution video: C5-V152 (specification under Video specifications).
-
 Solution:
 1. The function is defined at $x = 0$ and $f(0) = 0$.
 2. $\lim_{x \to 0} f(x) = \lim_{x \to 0} x^2 = 0^2 = 0$.
@@ -2748,8 +1417,6 @@ Answer: $f$ is continuous at $x = 0$.
 **Example 3** (easy, p106)
 
 Discuss the continuity of the function $f$ given by $f(x) = |x|$ at $x = 0$.
-
-Solution video: C5-V153 (specification under Video specifications).
 
 Solution:
 1. By definition, $f(x) = \begin{cases} -x, & \text{if } x < 0 \\ x, & \text{if } x \ge 0 \end{cases}$.
@@ -2766,8 +1433,6 @@ Show that the function $f$ given by
 $f(x) = \begin{cases} x^3 + 3, & \text{if } x \ne 0 \\ 1, & \text{if } x = 0 \end{cases}$  
 is not continuous at $x = 0$.
 
-Solution video: C5-V154 (specification under Video specifications).
-
 Solution:
 1. The function is defined at $x = 0$ and its value there is $f(0) = 1$.
 2. When $x \ne 0$ the function is a polynomial, so $\lim_{x \to 0} f(x) = \lim_{x \to 0}(x^3 + 3) = 0^3 + 3 = 3$.
@@ -2780,8 +1445,6 @@ Answer: $\lim_{x \to 0} f(x) = 3 \ne 1 = f(0)$, so $f$ is not continuous at $x =
 
 Check the points where the constant function $f(x) = k$ is continuous.
 
-Solution video: C5-V155 (specification under Video specifications).
-
 Solution:
 1. The function is defined at all real numbers and its value at any real number is $k$.
 2. Let $c$ be any real number. Then $\lim_{x \to c} f(x) = \lim_{x \to c} k = k$.
@@ -2793,8 +1456,6 @@ Answer: The constant function $f(x) = k$ is continuous at every real number.
 
 Prove that the identity function on real numbers given by $f(x) = x$ is continuous at every real number.
 
-Solution video: C5-V156 (specification under Video specifications).
-
 Solution:
 1. The function is defined at every point, and $f(c) = c$ for every real number $c$.
 2. Also $\lim_{x \to c} f(x) = \lim_{x \to c} x = c$.
@@ -2805,8 +1466,6 @@ Answer: Proved: the identity function is continuous at every real number.
 **Example 7** (medium, p108)
 
 Is the function defined by $f(x) = |x|$, a continuous function?
-
-Solution video: C5-V157 (specification under Video specifications).
 
 Solution:
 1. Rewrite $f$ as $f(x) = \begin{cases} -x, & \text{if } x < 0 \\ x, & \text{if } x \ge 0 \end{cases}$.
@@ -2822,8 +1481,6 @@ Answer: Yes, $f(x) = |x|$ is a continuous function.
 
 Discuss the continuity of the function $f$ given by $f(x) = x^3 + x^2 - 1$.
 
-Solution video: C5-V158 (specification under Video specifications).
-
 Solution:
 1. $f$ is defined at every real number $c$ and $f(c) = c^3 + c^2 - 1$.
 2. $\lim_{x \to c} f(x) = \lim_{x \to c}(x^3 + x^2 - 1) = c^3 + c^2 - 1$.
@@ -2834,8 +1491,6 @@ Answer: $f$ is continuous at every real number; it is a continuous function.
 **Example 9** (easy, p108)
 
 Discuss the continuity of the function $f$ defined by $f(x) = \frac{1}{x}$, $x \ne 0$.
-
-Solution video: C5-V159 (specification under Video specifications).
 
 Solution:
 1. Fix any non zero real number $c$. Then $\lim_{x \to c} f(x) = \lim_{x \to c} \frac{1}{x} = \frac{1}{c}$.
@@ -2850,8 +1505,6 @@ Discuss the continuity of the function $f$ defined by
 $f(x) = \begin{cases} x + 2, & \text{if } x \le 1 \\ x - 2, & \text{if } x > 1 \end{cases}$
 
 Diagram slot (solution side): *Graph of two line pieces with a jump*. Axes with the line $y = x + 2$ for $x \le 1$, ending in a filled point at $(1, 3)$, and the line $y = x - 2$ for $x > 1$, starting at an open circle at $(1, -1)$. Drawing: White background. Axes in ink #2B2B2B with equal unit length, x from −4 to 4 and y from −3 to 4, integer tick labels except 0, origin 'O', axis names 'x' and 'y'. Blue (#0072B2) straight segment from (−4, −2) to (1, 3) with a filled dot at (1, 3). Orange (#E69F00) straight segment from (1, −1) to (4, 2) with an open circle at (1, −1). Grey (#6B7280) dashed vertical segment from (1, −1) to (1, 3). Point labels '(1, 3)' and '(1, −1)'. Tag the blue line 'y = x + 2' and the orange line 'y = x − 2'.
-
-Solution video: C5-V160 (specification under Video specifications).
 
 Solution:
 1. The function $f$ is defined at all points of the real line.
@@ -2870,8 +1523,6 @@ $f(x) = \begin{cases} x + 2, & \text{if } x < 1 \\ 0, & \text{if } x = 1 \\ x - 
 
 Diagram slot (solution side): *Graph with a jump and an isolated point*. Axes with the line $y = x + 2$ for $x < 1$ ending at an open circle $(1, 3)$, the line $y = x - 2$ for $x > 1$ starting at an open circle $(1, -1)$, and the single filled point $(1, 0)$. Drawing: White background. Axes in ink #2B2B2B with equal unit length, x from −4 to 4 and y from −3 to 4, integer tick labels except 0, origin 'O', axis names 'x' and 'y'. Blue (#0072B2) straight segment from (−4, −2) to (1, 3) with an open circle at (1, 3). Orange (#E69F00) straight segment from (1, −1) to (4, 2) with an open circle at (1, −1). Filled green (#009E73) dot at (1, 0). Point labels '(1, 3)', '(1, 0)' and '(1, −1)'. Tag the blue line 'y = x + 2' and the orange line 'y = x − 2'.
 
-Solution video: C5-V161 (specification under Video specifications).
-
 Solution:
 1. As in the previous solved example, $f$ is continuous at all real numbers $x \ne 1$.
 2. The left hand limit at $x = 1$ is $\lim_{x \to 1^-} f(x) = \lim_{x \to 1^-}(x + 2) = 3$.
@@ -2887,8 +1538,6 @@ Discuss the continuity of the function defined by
 $f(x) = \begin{cases} x + 2, & \text{if } x < 0 \\ -x + 2, & \text{if } x > 0 \end{cases}$
 
 Diagram slot (solution side): *Two rays meeting at a missing point*. Axes with $y = x + 2$ for $x < 0$ and $y = -x + 2$ for $x > 0$, meeting at an open circle at $(0, 2)$. Drawing: White background. Axes in ink #2B2B2B with equal unit length, x from −4 to 4 and y from −2 to 3, integer tick labels except 0, origin 'O', axis names 'x' and 'y'. Blue (#0072B2) straight segment from (−4, −2) up to (0, 2). Orange (#E69F00) straight segment from (0, 2) down to (4, −2). An open circle at (0, 2) with the label '(0, 2)'. Tag the blue line 'y = x + 2' and the orange line 'y = −x + 2'.
-
-Solution video: C5-V162 (specification under Video specifications).
 
 Solution:
 1. The function is defined at all real numbers except $0$. Its domain is $D_1 \cup D_2$, where $D_1 = \{x \in \mathbb{R} : x < 0\}$ and $D_2 = \{x \in \mathbb{R} : x > 0\}$.
@@ -2906,8 +1555,6 @@ $f(x) = \begin{cases} x, & \text{if } x \ge 0 \\ x^2, & \text{if } x < 0 \end{ca
 
 Diagram slot (solution side): *Parabola arm joined to a ray*. Axes with $y = x^2$ for $x < 0$ and $y = x$ for $x \ge 0$, joined at the origin, with the points $(-2, 4)$, $(-1, 1)$, $(1, 1)$ and $(2, 2)$ marked. Drawing: White background. Axes in ink #2B2B2B with equal unit length, x from −3 to 4 and y from −1 to 5, integer tick labels except 0, origin 'O', axis names 'x' and 'y'. Blue (#0072B2) smooth curve y = x² for x from −2.2 to 0. Orange (#E69F00) straight segment y = x from (0, 0) to (4, 4). Filled dots at (−2, 4), (−1, 1), (1, 1) and (2, 2) with grey (#6B7280) dotted guides to the axes and the labels '(−2, 4)', '(−1, 1)', '(1, 1)', '(2, 2)'. Tag the curve 'y = x²' and the segment 'y = x'.
 
-Solution video: C5-V163 (specification under Video specifications).
-
 Solution:
 1. The function is defined at every real number. Partition the domain into $D_1 = \{x \in \mathbb{R} : x < 0\}$, $D_2 = \{0\}$ and $D_3 = \{x \in \mathbb{R} : x > 0\}$.
 2. Case $1$: at any point $c$ of $D_1$, $f(x) = x^2$ near $c$ and $\lim_{x \to c} x^2 = c^2 = f(c)$, so $f$ is continuous there.
@@ -2920,8 +1567,6 @@ Answer: $f$ is continuous at every point of its domain; it is a continuous funct
 **Example 14** (medium, p112)
 
 Show that every polynomial function is continuous.
-
-Solution video: C5-V164 (specification under Video specifications).
 
 Solution:
 1. A function $p$ is a polynomial function if $p(x) = a_0 + a_1 x + \ldots + a_n x^n$ for some natural number $n$, where $a_n \ne 0$ and each $a_i \in \mathbb{R}$.
@@ -2938,8 +1583,6 @@ Find all the points of discontinuity of the greatest integer function defined by
 
 Diagram slot (solution side): *Staircase of the greatest integer function*. The graph of $y = [x]$ for $-3 \le x < 4$: a horizontal step of height $n$ over $[n, n + 1)$ for $n = -3, -2, -1, 0, 1, 2, 3$, closed at the left end and open at the right end. Drawing: White background. Axes in ink #2B2B2B with equal unit length, x from −4 to 5 and y from −4 to 4, integer tick labels except 0, origin 'O', axis names 'x' and 'y'. For each n = −3, −2, −1, 0, 1, 2, 3 draw a blue (#0072B2) horizontal segment from (n, n) to (n + 1, n) with a filled dot at (n, n) and an open circle at (n + 1, n). Tag the picture 'y = [x]'.
 
-Solution video: C5-V165 (specification under Video specifications).
-
 Solution:
 1. $f$ is defined for all real numbers. Its graph suggests that it is discontinuous at every integer; we check this.
 2. Case $1$: let $c$ be a real number which is not an integer. For all $x$ close to $c$ the value of $f$ is $[c]$, so $\lim_{x \to c} f(x) = \lim_{x \to c} [x] = [c] = f(c)$. So $f$ is continuous at every non integer.
@@ -2954,8 +1597,6 @@ Answer: The points of discontinuity of $[x]$ are exactly the integers.
 **Exercise 5.1, Q4** (easy, p116, (b) guided practice with hints)
 
 Prove that the function $f(x) = x^n$ is continuous at $x = n$, where $n$ is a positive integer.
-
-Solution video: C5-V169 (specification under Video specifications).
 
 Hints:
 1. Which equation does the definition of continuity ask you to prove at the point $x = n$?
@@ -2979,8 +1620,6 @@ Is the function $f$ defined by
 $f(x) = \begin{cases} x, & \text{if } x \le 1 \\ 5, & \text{if } x > 1 \end{cases}$  
 continuous at $x = 0$? At $x = 1$? At $x = 2$?
 
-Solution video: C5-V170 (specification under Video specifications).
-
 Hints:
 1. Which of the three points is the one where the formula changes?
 2. Near $0$ and near $2$, which single formula is used on both sides?
@@ -3002,8 +1641,6 @@ Common wrong responses:
 
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} \frac{|x|}{x}, & \text{if } x \ne 0 \\ 0, & \text{if } x = 0 \end{cases}$
-
-Solution video: C5-V173 (specification under Video specifications).
 
 Hints:
 1. What is $|x|$ when $x$ is negative? When $x$ is positive?
@@ -3027,8 +1664,6 @@ Common wrong responses:
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} \frac{x}{|x|}, & \text{if } x < 0 \\ -1, & \text{if } x \ge 0 \end{cases}$
 
-Solution video: C5-V174 (specification under Video specifications).
-
 Hints:
 1. The first formula is used only for negative $x$. What is $|x|$ there?
 2. Simplify the first piece before you test any point.
@@ -3049,8 +1684,6 @@ Common wrong responses:
 
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} x + 1, & \text{if } x \ge 1 \\ x^2 + 1, & \text{if } x < 1 \end{cases}$
-
-Solution video: C5-V175 (specification under Video specifications).
 
 Hints:
 1. Which points could possibly cause trouble for two polynomial pieces?
@@ -3074,8 +1707,6 @@ Common wrong responses:
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} x^{10} - 1, & \text{if } x \le 1 \\ x^2, & \text{if } x > 1 \end{cases}$
 
-Solution video: C5-V177 (specification under Video specifications).
-
 Hints:
 1. Inside each piece, what kind of function is $f$?
 2. Which formula gives $f(1)$?
@@ -3097,8 +1728,6 @@ Common wrong responses:
 
 Discuss the continuity of the function $f$, where $f$ is defined by  
 $f(x) = \begin{cases} 2x, & \text{if } x < 0 \\ 0, & \text{if } 0 \le x \le 1 \\ 4x, & \text{if } x > 1 \end{cases}$
-
-Solution video: C5-V180 (specification under Video specifications).
 
 Hints:
 1. Which two points join different formulas?
@@ -3123,8 +1752,6 @@ For what value of $\lambda$ is the function defined by
 $f(x) = \begin{cases} \lambda(x^2 - 2x), & \text{if } x \le 0 \\ 4x + 1, & \text{if } x > 0 \end{cases}$  
 continuous at $x = 0$? What about continuity at $x = 1$?
 
-Solution video: C5-V183 (specification under Video specifications).
-
 Hints:
 1. Write the condition for continuity at the joining point before solving anything.
 2. Find the value of the first formula at the joining point. Does the unknown survive?
@@ -3148,8 +1775,6 @@ Common wrong responses:
 
 Prove that the function $f(x) = 5x - 3$ is continuous at $x = 0$, at $x = -3$ and at $x = 5$.
 
-Solution video: C5-V166 (specification under Video specifications).
-
 Solution:
 1. At $x = 0$: $f(0) = -3$ and $\lim_{x \to 0}(5x - 3) = -3$. The limit equals the value.
 2. At $x = -3$: $f(-3) = -18$ and $\lim_{x \to -3}(5x - 3) = -18$. The limit equals the value.
@@ -3160,8 +1785,6 @@ Answer: Proved: $f$ is continuous at $x = 0$, at $x = -3$ and at $x = 5$.
 **Exercise 5.1, Q2** (easy, p116, (c) independent practice)
 
 Examine the continuity of the function $f(x) = 2x^2 - 1$ at $x = 3$.
-
-Solution video: C5-V167 (specification under Video specifications).
 
 Solution:
 1. $f$ is defined at $x = 3$ and $f(3) = 2(9) - 1 = 17$.
@@ -3174,8 +1797,6 @@ Answer: $f$ is continuous at $x = 3$.
 
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} 2x + 3, & \text{if } x \le 2 \\ 2x - 3, & \text{if } x > 2 \end{cases}$
-
-Solution video: C5-V171 (specification under Video specifications).
 
 Solution:
 1. For $c < 2$ and for $c > 2$ one linear formula holds near $c$, so $f$ is continuous there.
@@ -3190,8 +1811,6 @@ Answer: $x = 2$ is the only point of discontinuity.
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} x^3 - 3, & \text{if } x \le 2 \\ x^2 + 1, & \text{if } x > 2 \end{cases}$
 
-Solution video: C5-V176 (specification under Video specifications).
-
 Solution:
 1. For $c \ne 2$ one polynomial holds near $c$, so $f$ is continuous there.
 2. At $c = 2$: $f(2) = 8 - 3 = 5$ and $\lim_{x \to 2^-}(x^3 - 3) = 5$.
@@ -3204,8 +1823,6 @@ Answer: $f$ has no point of discontinuity.
 Is the function defined by  
 $f(x) = \begin{cases} x + 5, & \text{if } x \le 1 \\ x - 5, & \text{if } x > 1 \end{cases}$  
 a continuous function?
-
-Solution video: C5-V178 (specification under Video specifications).
 
 Solution:
 1. A continuous function must be continuous at every point of its domain, here every real number.
@@ -3220,8 +1837,6 @@ Answer: No. $f$ is not a continuous function: it is discontinuous at $x = 1$.
 Discuss the continuity of the function $f$, where $f$ is defined by  
 $f(x) = \begin{cases} -2, & \text{if } x \le -1 \\ 2x, & \text{if } -1 < x \le 1 \\ 2, & \text{if } x > 1 \end{cases}$
 
-Solution video: C5-V181 (specification under Video specifications).
-
 Solution:
 1. For $x < -1$, $-1 < x < 1$ and $x > 1$ one polynomial holds near each point, so $f$ is continuous there.
 2. At $x = -1$: $f(-1) = -2$, $\lim_{x \to -1^-} f(x) = -2$ and $\lim_{x \to -1^+} 2x = -2$. So $f$ is continuous at $-1$.
@@ -3229,17 +1844,15 @@ Solution:
 
 Answer: $f$ is continuous at every real number.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.1, Q3** (medium, p116, (a) solved in a video)
+**Exercise 5.1, Q3** (medium, p116, (a) fully worked solution)
 
 Examine the following functions for continuity.  
 (a) $f(x) = x - 5$  
 (b) $f(x) = \frac{1}{x - 5}$, $x \ne 5$  
 (c) $f(x) = \frac{x^2 - 25}{x + 5}$, $x \ne -5$  
 (d) $f(x) = |x - 5|$
-
-Solution video: C5-V168 (specification under Video specifications).
 
 Solution:
 1. (a) $f$ is a polynomial. For any real $c$, $\lim_{x \to c}(x - 5) = c - 5 = f(c)$, so $f$ is continuous at every real number.
@@ -3250,12 +1863,10 @@ Solution:
 
 Answer: (a) Continuous at every real number. (b) Continuous at every $x \ne 5$. (c) Continuous at every $x \ne -5$. (d) Continuous at every real number. All four are continuous functions.
 
-**Exercise 5.1, Q7** (medium, p116, (a) solved in a video)
+**Exercise 5.1, Q7** (medium, p116, (a) fully worked solution)
 
 Find all points of discontinuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} |x| + 3, & \text{if } x \le -3 \\ -2x, & \text{if } -3 < x < 3 \\ 6x + 2, & \text{if } x \ge 3 \end{cases}$
-
-Solution video: C5-V172 (specification under Video specifications).
 
 Solution:
 1. For $c < -3$ we have $f(x) = |x| + 3 = -x + 3$ near $c$; for $-3 < c < 3$, $f(x) = -2x$; for $c > 3$, $f(x) = 6x + 2$. In each case one polynomial holds near $c$, so $f$ is continuous there.
@@ -3265,12 +1876,10 @@ Solution:
 
 Answer: $x = 3$ is the only point of discontinuity.
 
-**Exercise 5.1, Q14** (medium, p117, (a) solved in a video)
+**Exercise 5.1, Q14** (medium, p117, (a) fully worked solution)
 
 Discuss the continuity of the function $f$, where $f$ is defined by  
 $f(x) = \begin{cases} 3, & \text{if } 0 \le x \le 1 \\ 4, & \text{if } 1 < x < 3 \\ 5, & \text{if } 3 \le x \le 10 \end{cases}$
-
-Solution video: C5-V179 (specification under Video specifications).
 
 Solution:
 1. The domain of $f$ is $[0, 10]$. On $(0, 1)$, $(1, 3)$ and $(3, 10)$ the function is constant near each point, so it is continuous there.
@@ -3280,13 +1889,11 @@ Solution:
 
 Answer: $f$ is continuous at every point of $[0, 10]$ except $x = 1$ and $x = 3$.
 
-**Exercise 5.1, Q17** (medium, p117, (a) solved in a video)
+**Exercise 5.1, Q17** (medium, p117, (a) fully worked solution)
 
 Find the relationship between $a$ and $b$ so that the function $f$ defined by  
 $f(x) = \begin{cases} ax + 1, & \text{if } x \le 3 \\ bx + 3, & \text{if } x > 3 \end{cases}$  
 is continuous at $x = 3$.
-
-Solution video: C5-V182 (specification under Video specifications).
 
 Solution:
 1. $f(3) = 3a + 1$.
@@ -4194,831 +2801,6 @@ Concept image slot: *A broken function whose square is unbroken*. Left, the step
 2. $m(x) = 4$ for $x \ge 1$ and $6$ for $x < 1$, and $n(x) = 10 - m(x)$. Is $m + n$ continuous at $1$? Answer yes or no. Answer: Yes.
 3. $f$ is continuous everywhere and $f(2) = 0$. Is $\frac{1}{f}$ defined at $2$? Answer yes or no. Answer: No.
 
-#### Video C5-V251: Example 16
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V251 (slot M2.S18.T18.C86.VID1) |
-| 2. Title | Example 16 |
-| 3. Covered concept | Continuity of rational functions |
-| 4. Book pages | 114 |
-| 5. Learning objective | Prove that a rational function is continuous on its domain. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 16 |
-| 11. Key takeaway | A rational function is continuous at every point of its domain. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Here is the task: prove that every rational function is continuous. Take a moment to plan a proof before we begin. | The statement: prove that every rational function is continuous. |
-| 0:35-1:30 | A rational function is a quotient of two polynomials, p over q, where q of x is not zero. Its domain is every real number except the zeros of q. | $f(x) = \frac{p(x)}{q(x)}$, $q(x) \neq 0$; the domain written below. |
-| 1:30-2:10 | Take any point c of that domain. Both p and q are polynomial functions, and every polynomial function is continuous, as we showed earlier. | $p$, $q$ continuous at $c$ and $q(c) \neq 0$. |
-| 2:10-3:00 | The quotient part of the algebra of continuity now applies, so f is continuous at c. Since c was any point of the domain, every rational function is continuous. | $\lim_{x \to c} \frac{p(x)}{q(x)} = \frac{p(c)}{q(c)}$; every rational function is continuous. |
-
-**8. Equations and diagrams**
-
-- $f(x) = \frac{p(x)}{q(x)}$, $q(x) \neq 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write the general form of a rational function and say where it is defined. | $f(x) = \frac{p(x)}{q(x)}$ with $p$, $q$ polynomials, defined where $q(x) \neq 0$. |
-| 2:10 | Which earlier result finishes the proof? | The quotient part of the algebra of continuous functions. |
-
-**13. Post-video check**
-
-1. At which real numbers is $\frac{x + 2}{x - 6}$ continuous? Answer: All real numbers except $6$.
-2. At which real numbers is $\frac{x^2}{x^2 - 5x + 6}$ not defined? Answer: $x = 2$ and $x = 3$
-
-#### Video C5-V252: Example 17
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V252 (slot M2.S20.T20.C89.VID1) |
-| 2. Title | Example 17 |
-| 3. Covered concept | Continuity of the sine function |
-| 4. Book pages | 114 |
-| 5. Learning objective | Prove that sine is continuous at every real number. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 17 |
-| 11. Key takeaway | Sine is continuous at every real number. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Discuss the continuity of the sine function. We may use that sine h tends to zero and cosine h tends to one as h tends to zero. Try it yourself first. | $f(x) = \sin x$; $\lim_{h \to 0} \sin h = 0$, $\lim_{h \to 0} \cos h = 1$. |
-| 0:35-1:20 | Sine is defined at every real number. Let c be any real number and put x equal to c plus h. As x tends to c, h tends to zero. | $\lim_{x \to c} \sin x = \lim_{h \to 0} \sin(c + h)$ |
-| 1:20-2:20 | Expand with the addition formula and split the limit into two limits. | $= \lim_{h \to 0} [\sin c \cos h] + \lim_{h \to 0} [\cos c \sin h]$ |
-| 2:20-3:30 | The first term tends to sine c and the second to zero. So the limit is sine c, the value of the function at c. Therefore sine is a continuous function. | $= \sin c + 0 = \sin c = f(c)$ |
-
-**8. Equations and diagrams**
-
-- $\sin(c + h) = \sin c \cos h + \cos c \sin h$
-- $\lim_{x \to c} \sin x = \sin c$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | With $x = c + h$, what does $h$ approach, and how will you expand $\sin(c + h)$? | $h \to 0$ and $\sin c \cos h + \cos c \sin h$. |
-| 2:20 | What do the two terms tend to as $h \to 0$? | $\sin c$ and $0$. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to \frac{\pi}{4}} \sin x$. Answer: $\frac{\sqrt{2}}{2}$
-2. Find $\lim_{x \to \frac{3\pi}{2}} \sin x$. Answer: $-1$
-
-#### Video C5-V253: Example 18
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V253 (slot M2.S22.T22.C93.VID1) |
-| 2. Title | Example 18 |
-| 3. Covered concept | Continuity of the tangent function |
-| 4. Book pages | 115 |
-| 5. Learning objective | Prove that tangent is continuous wherever it is defined. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 18 |
-| 11. Key takeaway | Tangent is continuous at every point of its domain. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Prove that tan x is a continuous function. Think about how tangent is built from functions you already know. | $f(x) = \tan x$ |
-| 0:35-1:20 | Tangent is sine over cosine. It is defined only where cosine is not zero, that is, where x is not an odd multiple of pi by two. | $\tan x = \frac{\sin x}{\cos x}$, $x \neq (2n + 1)\frac{\pi}{2}$. |
-| 1:20-2:00 | We have already shown that sine is continuous, and a similar argument shows that cosine is continuous. | $\sin x$ continuous; $\cos x$ continuous. |
-| 2:00-3:00 | So tangent is a quotient of two continuous functions with a non zero denominator on its domain. It is continuous wherever it is defined. | $\tan x$ is continuous for all $x \neq (2n + 1)\frac{\pi}{2}$. |
-
-**8. Equations and diagrams**
-
-- $\tan x = \frac{\sin x}{\cos x}$, $x \neq (2n + 1)\frac{\pi}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write $\tan x$ as a quotient and say where it is defined. | $\frac{\sin x}{\cos x}$, for $x \neq (2n + 1)\frac{\pi}{2}$. |
-| 2:00 | Which result about quotients completes the proof? | A quotient of continuous functions is continuous where the denominator is not zero. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to \frac{\pi}{3}} \tan x$. Answer: $\sqrt{3}$
-2. Is $\tan x$ defined at $x = \frac{7\pi}{2}$? Answer yes or no. Answer: No.
-
-#### Video C5-V254: Example 19
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V254 (slot M2.S29.T29.C124.VID1) |
-| 2. Title | Example 19 |
-| 3. Covered concept | Continuity of a composite of sine and a square |
-| 4. Book pages | 115 |
-| 5. Learning objective | Use the composite theorem to prove continuity. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 19 |
-| 11. Key takeaway | Split into inner and outer functions, check continuity of each, apply the composite theorem. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that sine of x squared is a continuous function. Pause and decide how this function is put together. | $f(x) = \sin(x^2)$ |
-| 0:35-1:50 | The function is defined at every real number. It is a composite: first square x, then take the sine. Call the square h of x and the sine g. | $f = g \circ h$ with $g(x) = \sin x$ and $h(x) = x^2$. |
-| 1:50-2:30 | Now check the two functions. One is the sine function and the other is a polynomial. | $g$ and $h$ listed with a blank beside each. |
-| 2:30-3:00 | Both are continuous everywhere. By the theorem on composites, sine of x squared is continuous. | $f(x) = \sin(x^2)$ is continuous at every real number. |
-
-**8. Equations and diagrams**
-
-- $f = g \circ h$, $g(x) = \sin x$, $h(x) = x^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Name an inner function and an outer function for $\sin(x^2)$. | Inner $h(x) = x^2$, outer $g(x) = \sin x$. |
-| 1:50 | What must be known about the two functions before the composite theorem can be used? | Both are continuous: the sine function and a polynomial. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to \sqrt{\pi}} \sin(x^2)$. Answer: $0$
-2. In $\sin(x^3 + 1)$, what is the inner function? Answer: $x^3 + 1$
-
-#### Video C5-V255: Example 20
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V255 (slot M2.S29.T29.C126.VID1) |
-| 2. Title | Example 20 |
-| 3. Covered concept | Continuity of a nested modulus expression |
-| 4. Book pages | 115 |
-| 5. Learning objective | Express a nested modulus as a composite and prove its continuity. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 20 |
-| 11. Key takeaway | Build the function as a composite and use the algebra of continuity for the inner part. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Show that the modulus of one minus x plus the modulus of x is a continuous function on all real numbers. Look for an inside and an outside. | $f(x) = \left\vert 1 - x + \vert x\vert \right\vert $, $x \in \mathbb{R}$ |
-| 0:40-1:40 | Take g of x as one minus x plus modulus x, and h as the modulus. Then h of g of x gives back f. | $g(x) = 1 - x + \vert x\vert $, $h(x) = \vert x\vert $; $(h \circ g)(x) = h(g(x)) = \left\vert 1 - x + \vert x\vert \right\vert  = f(x)$. |
-| 1:40-2:20 | The modulus function h is continuous, as shown earlier. What about g? | $h$ continuous; $g(x) = (1 - x) + \vert x\vert $. |
-| 2:20-3:30 | g is the sum of a polynomial and the modulus function, so it is continuous. A composite of two continuous functions is continuous. Therefore f is continuous. | $f = h \circ g$ is continuous at every real number. |
-
-**8. Equations and diagrams**
-
-- $g(x) = 1 - x + |x|$, $h(x) = |x|$, $f = h \circ g$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Find $g$ and $h$ with $f = h \circ g$. | $g(x) = 1 - x + \vert x\vert $ and $h(x) = \vert x\vert $. |
-| 2:20 | Why is $g$ continuous? | It is the sum of a polynomial and the modulus function. |
-
-**13. Post-video check**
-
-1. Find the value of $\left|2 + x - |x|\right|$ at $x = -5$. Answer: $8$
-2. Is $\left|x^2 - |x|\right|$ continuous at $0$? Answer yes or no. Answer: Yes.
-
-#### Video C5-V256: Exercise 5.1 Q19
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V256 (slot M2.S23.T23.C95.VID1) |
-| 2. Title | Exercise 5.1 Q19 |
-| 3. Covered concept | Discontinuity of x minus its greatest integer |
-| 4. Book pages | 117 |
-| 5. Learning objective | Prove a jump at every integer from the one sided limits. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q19 |
-| 11. Key takeaway | At every integer the left limit is 1 and the right limit is 0. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that g of x equals x minus the greatest integer of x is discontinuous at all integral points. Here the bracket means the greatest integer less than or equal to x. Try it first. | $g(x) = x - [x]$; $[x]$ is the greatest integer less than or equal to $x$. |
-| 0:35-1:15 | Fix any integer n. At n the greatest integer is n itself, so g of n is zero. Just to the left of n the greatest integer drops to n minus one. | $g(n) = n - n = 0$; for $n - 1 < x < n$: $[x] = n - 1$. |
-| 1:15-1:55 | Just to the right of n the greatest integer is n. Now you have both formulas. Work out the one sided limits. | Left: $g(x) = x - (n - 1)$. Right, $n < x < n + 1$: $g(x) = x - n$. |
-| 1:55-3:00 | From the left g tends to one. From the right it tends to zero. They are unequal, so the limit at n does not exist and g is discontinuous at n. Since n was any integer, this holds at every integral point. | $\lim_{x \to n^-} g(x) = 1$, $\lim_{x \to n^+} g(x) = 0$. |
-
-**8. Equations and diagrams**
-
-- $g(x) = x - [x]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | For an integer $n$, what is $[x]$ when $x$ is just to the left of $n$? | $n - 1$ |
-| 1:55 | Find the two one sided limits of $g$ at $n$. | $1$ from the left and $0$ from the right. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to 3^+} (2x - [x])$. Answer: $3$
-2. Find the value of $x - [x]$ at $x = 4.75$. Answer: $0.75$
-3. Find $\lim_{x \to 2^-} (x + [x])$. Answer: $3$
-
-#### Video C5-V257: Exercise 5.1 Q20
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V257 (slot M2.S23.T23.C97.VID1) |
-| 2. Title | Exercise 5.1 Q20 |
-| 3. Covered concept | Continuity of a combination at pi |
-| 4. Book pages | 117 |
-| 5. Learning objective | Test continuity at a given point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q20 |
-| 11. Key takeaway | The limit at pi equals the value pi squared plus five, so the function is continuous there. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Is x squared minus sine x plus five continuous at x equal to pi? Try it before we go on. | $f(x) = x^2 - \sin x + 5$ at $x = \pi$. |
-| 0:30-1:00 | The value at pi is pi squared minus sine pi plus five, which is pi squared plus five. | $f(\pi) = \pi^2 + 5$ |
-| 1:00-1:30 | For the limit put x equal to pi plus h. Think about what sine of pi plus h becomes. | $\lim_{h \to 0} [(\pi + h)^2 - \sin(\pi + h) + 5]$ |
-| 1:30-2:30 | Sine of pi plus h is minus sine h, which tends to zero. So the limit is pi squared plus five. It equals the value, so f is continuous at pi. | $\lim_{h \to 0} [(\pi + h)^2 + \sin h + 5] = \pi^2 + 5 = f(\pi)$ |
-
-**8. Equations and diagrams**
-
-- $\sin(\pi + h) = -\sin h$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What is $f(\pi)$? | $\pi^2 + 5$ |
-| 1:30 | Simplify $\sin(\pi + h)$ and find the limit of the whole expression as $h \to 0$. | $-\sin h$; the limit is $\pi^2 + 5$. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to \pi} (x^2 + \cos x)$. Answer: $\pi^2 - 1$
-2. Find $\lim_{x \to 0} (x^3 - \sin x + 2)$. Answer: $2$
-
-#### Video C5-V258: Exercise 5.1 Q21
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V258 (slot M2.S23.T23.C99.VID1) |
-| 2. Title | Exercise 5.1 Q21 |
-| 3. Covered concept | Continuity of a sum, a difference and a product of sine and cosine |
-| 4. Book pages | 117 |
-| 5. Learning objective | Apply the algebra of continuity to sine and cosine. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q21 |
-| 11. Key takeaway | Sums, differences and products of sine and cosine are continuous everywhere. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Discuss the continuity of sine x plus cos x, sine x minus cos x, and sine x times cos x. Decide your strategy first. | (a) $\sin x + \cos x$ (b) $\sin x - \cos x$ (c) $\sin x \cdot \cos x$ |
-| 0:35-1:20 | Both building blocks are known. Sine is continuous at every real number, and so is cosine. | $g(x) = \sin x$, $h(x) = \cos x$, continuous for every real $c$. |
-| 1:20-1:55 | Parts a and b are a sum and a difference, which the first two parts of the theorem cover. Which part covers c? | (a) $g + h$ (b) $g - h$ continuous. |
-| 1:55-3:00 | Part c is a product, covered by the third part. So all three functions are continuous at every real number. No point needs to be excluded. | (a), (b), (c) are continuous on $\mathbb{R}$. |
-
-**8. Equations and diagrams**
-
-- $g(x) = \sin x$, $h(x) = \cos x$
-- $g + h$, $g - h$, $g \cdot h$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Which two facts do all three parts rest on? | Sine and cosine are continuous at every real number. |
-| 1:55 | Which part of the algebra of continuity handles the function in (c)? | The product part. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to \pi} (\sin x - 3 \cos x)$. Answer: $3$
-2. Find $\lim_{x \to \frac{\pi}{4}} \sin x \cos x$. Answer: $\frac{1}{2}$
-
-#### Video C5-V259: Exercise 5.1 Q22
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V259 (slot M2.S23.T23.C101.VID1) |
-| 2. Title | Exercise 5.1 Q22 |
-| 3. Covered concept | Continuity of cosine, cosecant, secant and cotangent |
-| 4. Book pages | 117 |
-| 5. Learning objective | Determine the domain and continuity of four trigonometric functions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q22 |
-| 11. Key takeaway | Each of the four functions is continuous at every point where it is defined. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Discuss the continuity of cosine, cosecant, secant and cotangent. Start with cosine and think about how the other three are built. | $\cos x$, $\operatorname{cosec} x$, $\sec x$, $\cot x$ |
-| 0:40-1:40 | For cosine put x equal to c plus h. The expansion gives cos c cos h minus sin c sin h, which tends to cos c. So cosine is continuous at every real number. | $\lim_{h \to 0} \cos(c + h) = \lim_{h \to 0} (\cos c \cos h - \sin c \sin h) = \cos c$ |
-| 1:40-2:30 | Cosecant is one over sine, secant is one over cosine and cotangent is cos over sine. Each is a quotient of continuous functions. We only need their domains. | $\operatorname{cosec} x = \frac{1}{\sin x}$, $\sec x = \frac{1}{\cos x}$, $\cot x = \frac{\cos x}{\sin x}$. |
-| 2:30-4:00 | Sine vanishes at integer multiples of pi, so cosecant and cotangent are continuous away from those points. Cosine vanishes at odd multiples of pi by two, so secant is continuous away from those. Here n is any integer. | $\operatorname{cosec}$, $\cot$: $x \neq n\pi$; $\sec$: $x \neq (2n + 1)\frac{\pi}{2}$; $n \in \mathbb{Z}$. |
-
-**8. Equations and diagrams**
-
-- $\cos(c + h) = \cos c \cos h - \sin c \sin h$
-- $x \neq n\pi$ and $x \neq (2n + 1)\frac{\pi}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Expand $\cos(c + h)$. What does it tend to as $h \to 0$? | $\cos c \cos h - \sin c \sin h$, tending to $\cos c$. |
-| 2:30 | Which points must be removed for cosecant and cotangent, and which for secant? | $x = n\pi$ for cosecant and cotangent; $x = (2n + 1)\frac{\pi}{2}$ for secant. |
-
-**13. Post-video check**
-
-1. At which point of $(0, \pi)$ is $\sec x$ not defined? Answer: $x = \frac{\pi}{2}$
-2. Find $\lim_{x \to \frac{\pi}{6}} \cot x$. Answer: $\sqrt{3}$
-3. Find $\lim_{x \to \frac{\pi}{2}} \operatorname{cosec} x$. Answer: $1$
-
-#### Video C5-V260: Exercise 5.1 Q23
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V260 (slot M2.S25.T25.C104.VID1) |
-| 2. Title | Exercise 5.1 Q23 |
-| 3. Covered concept | Points of discontinuity of a function with a sine quotient |
-| 4. Book pages | 117 |
-| 5. Learning objective | Find all points of discontinuity of a function in two pieces. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q23 |
-| 11. Key takeaway | Both one sided limits and the value at zero are 1, so there is no discontinuity. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find all points of discontinuity of f, which is sine x over x for negative x and x plus one from zero onwards. Try it. | $f(x) = \frac{\sin x}{x}$ if $x < 0$; $x + 1$ if $x \ge 0$. |
-| 0:35-1:20 | For c negative, f is a quotient of continuous functions with a non zero denominator. For c positive, f is a polynomial. So only zero is left. | $c < 0$: continuous. $c > 0$: continuous. Test $x = 0$. |
-| 1:20-1:55 | At zero the value comes from the second piece. For the left limit we need the first formula. | $f(0) = 1$; $\lim_{x \to 0^-} \frac{\sin x}{x}$ with a blank. |
-| 1:55-3:00 | The left limit is the standard one, equal to one. The right limit of x plus one is also one. Both equal f of zero, so f is continuous at zero. There is no point of discontinuity. | $\lim_{x \to 0^-} f(x) = 1 = \lim_{x \to 0^+} f(x) = f(0)$ |
-
-**8. Equations and diagrams**
-
-- $\lim_{x \to 0} \frac{\sin x}{x} = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Which points can be settled without any limit calculation at a join, and which point cannot? | All $x \neq 0$ are settled; only $x = 0$ needs the one sided limits. |
-| 1:55 | Find the left hand limit of $f$ at $0$. | $1$ |
-
-**13. Post-video check**
-
-1. $g(x) = \frac{\sin 2x}{x}$ for $x < 0$ and $g(x) = x + 2$ for $x \ge 0$. Is $g$ continuous at $0$? Answer yes or no. Answer: Yes.
-2. $w(x) = \frac{\sin x}{x}$ for $x < 0$ and $w(x) = x + 4$ for $x \ge 0$. Name the point of discontinuity of $w$. Answer: $x = 0$
-
-#### Video C5-V261: Exercise 5.1 Q24
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V261 (slot M2.S25.T25.C106.VID1) |
-| 2. Title | Exercise 5.1 Q24 |
-| 3. Covered concept | Continuity of x squared sine of one over x |
-| 4. Book pages | 117 |
-| 5. Learning objective | Prove continuity at zero by a squeeze argument. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q24 |
-| 11. Key takeaway | A bounded oscillation times a vanishing factor tends to zero, which matches the value. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Determine whether the function equal to x squared sine of one over x away from zero, and zero at zero, is continuous. Try it before watching on. | $f(x) = x^2 \sin \frac{1}{x}$ if $x \neq 0$; $0$ if $x = 0$. |
-| 0:40-1:30 | At any c not zero, one over x is continuous, so its sine is continuous, and the product with x squared is continuous too. The only question is at zero. | $c \neq 0$: composite and product of continuous functions. |
-| 1:30-2:20 | Near zero the sine oscillates without a limit, but it never leaves the interval from minus one to one. Multiply that inequality by x squared, which is positive. | $-1 \le \sin \frac{1}{x} \le 1$, so $-x^2 \le x^2 \sin \frac{1}{x} \le x^2$. |
-| 2:20-3:30 | Both outer functions tend to zero. So the function in the middle is forced to zero. The limit equals f of zero, and f is a continuous function. | $\lim_{x \to 0} f(x) = 0 = f(0)$; $f$ is continuous on $\mathbb{R}$. |
-
-**8. Equations and diagrams**
-
-- $-x^2 \le x^2 \sin \frac{1}{x} \le x^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Between which two numbers does $\sin \frac{1}{x}$ always lie? | $-1$ and $1$ |
-| 2:20 | What do $-x^2$ and $x^2$ tend to as $x \to 0$, and what does that force on $f(x)$? | Both tend to $0$, so $f(x) \to 0$. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to 0} x^4 \cos \frac{3}{x}$. Answer: $0$
-2. What value at $0$ makes $x^2 \cos \frac{1}{x}$ continuous there? Answer: $0$
-
-#### Video C5-V262: Exercise 5.1 Q25
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V262 (slot M2.S25.T25.C108.VID1) |
-| 2. Title | Exercise 5.1 Q25 |
-| 3. Covered concept | Continuity of a difference of sine and cosine with a separate value |
-| 4. Book pages | 118 |
-| 5. Learning objective | Examine continuity where a separate value is given at zero. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q25 |
-| 11. Key takeaway | The limit at zero equals the assigned value, so the function is continuous everywhere. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine the continuity of the function equal to sine x minus cos x when x is not zero, and minus one at zero. Try it. | $f(x) = \sin x - \cos x$ if $x \neq 0$; $-1$ if $x = 0$. |
-| 0:30-1:00 | Away from zero f is a difference of continuous functions. So it is continuous at every c that is not zero. | $c \neq 0$: continuous. |
-| 1:00-1:40 | At zero we need the limit from the first formula, and then compare it with the given value. | $\lim_{x \to 0} (\sin x - \cos x)$ with a blank; $f(0) = -1$. |
-| 1:40-2:30 | The limit is zero minus one, which is minus one. It matches f of zero. So f is continuous at zero, and therefore at every real number. | $\lim_{x \to 0} f(x) = 0 - 1 = -1 = f(0)$ |
-
-**8. Equations and diagrams**
-
-- $\lim_{x \to 0} (\sin x - \cos x) = -1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | At which single point is a limit calculation needed? | At $x = 0$. |
-| 1:40 | Find $\lim_{x \to 0} (\sin x - \cos x)$. | $-1$ |
-
-**13. Post-video check**
-
-1. $g(x) = \cos x + \sin x$ for $x \neq 0$ and $g(0) = 2$. Is $g$ continuous at $0$? Answer yes or no. Answer: No.
-2. $h(x) = 3 \cos x - \sin x$ for $x \neq 0$. What value $h(0)$ makes $h$ continuous at $0$? Answer: $3$
-
-#### Video C5-V263: Exercise 5.1 Q26
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V263 (slot M2.S27.T27.C112.VID1) |
-| 2. Title | Exercise 5.1 Q26 |
-| 3. Covered concept | A constant in a trigonometric quotient |
-| 4. Book pages | 118 |
-| 5. Learning objective | Find the constant that makes a trigonometric quotient continuous. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q26 |
-| 11. Key takeaway | Shift the point to zero, use the standard sine limit and equate with the value. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find k so that f is continuous at pi by two, where f is k cos x over pi minus two x away from that point and three at it. Try it first. | $f(x) = \frac{k \cos x}{\pi - 2x}$ if $x \neq \frac{\pi}{2}$; $3$ if $x = \frac{\pi}{2}$. |
-| 0:40-1:30 | Put x equal to pi by two plus h. Then h tends to zero. Cos of pi by two plus h is minus sine h, and the denominator becomes minus two h. | $x = \frac{\pi}{2} + h$; $\cos\left(\frac{\pi}{2} + h\right) = -\sin h$; $\pi - 2x = -2h$. |
-| 1:30-2:20 | The two minus signs cancel. We are left with k over two, times sine h over h. Now find the limit and set up continuity. | $\frac{-k \sin h}{-2h} = \frac{k}{2} \cdot \frac{\sin h}{h}$ |
-| 2:20-3:30 | The limit is k over two. Continuity needs it to equal the value three. So k is six. | $\frac{k}{2} = 3 \Rightarrow k = 6$ |
-
-**8. Equations and diagrams**
-
-- $\cos\left(\frac{\pi}{2} + h\right) = -\sin h$
-- $\frac{k}{2} = 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Which substitution moves the point $\frac{\pi}{2}$ to $0$? | $x = \frac{\pi}{2} + h$ |
-| 2:20 | What is the limit in terms of $k$, and what equation follows? | $\frac{k}{2}$, so $\frac{k}{2} = 3$. |
-
-**13. Post-video check**
-
-1. Find $k$ so that the function equal to $\frac{k \sin x}{\pi - x}$ for $x \neq \pi$ and to $4$ at $x = \pi$ is continuous at $\pi$. Answer: $k = 4$
-2. Find $k$ so that the function equal to $\frac{k \sin 2x}{x}$ for $x \neq 0$ and to $10$ at $x = 0$ is continuous at $0$. Answer: $k = 5$
-
-#### Video C5-V264: Exercise 5.1 Q27
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V264 (slot M2.S27.T27.C114.VID1) |
-| 2. Title | Exercise 5.1 Q27 |
-| 3. Covered concept | A constant in a quadratic piece |
-| 4. Book pages | 118 |
-| 5. Learning objective | Find a constant from continuity at a joining point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q27 |
-| 11. Key takeaway | Equate the value from the left piece with the limit from the right. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find k so that f is continuous at two, where f is k x squared up to two and three beyond two. Try it. | $f(x) = kx^2$ if $x \le 2$; $3$ if $x > 2$. |
-| 0:30-1:00 | The point two belongs to the first piece. So the value at two and the left limit both come from k x squared. The right limit comes from the constant. | $f(2) = \lim_{x \to 2^-} kx^2$; $\lim_{x \to 2^+} f(x)$. |
-| 1:00-1:30 | Write the two sides as expressions and set up the equation. | Left side and right side with blanks. |
-| 1:30-2:30 | The left side is four k and the right side is three. So four k equals three, and k is three quarters. | $4k = 3 \Rightarrow k = \frac{3}{4}$ |
-
-**8. Equations and diagrams**
-
-- $4k = 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which piece gives $f(2)$? | $kx^2$, since $x \le 2$ includes $2$. |
-| 1:30 | Write the equation that $k$ must satisfy. | $4k = 3$ |
-
-**13. Post-video check**
-
-1. $f(x) = kx^2$ for $x \le 3$ and $18$ for $x > 3$. Find $k$ for continuity at $3$. Answer: $k = 2$
-2. $g(x) = kx^3$ for $x \le 2$ and $24$ for $x > 2$. Find $k$ for continuity at $2$. Answer: $k = 3$
-
-#### Video C5-V265: Exercise 5.1 Q28
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V265 (slot M2.S27.T27.C116.VID1) |
-| 2. Title | Exercise 5.1 Q28 |
-| 3. Covered concept | A constant in a linear piece meeting cosine |
-| 4. Book pages | 118 |
-| 5. Learning objective | Find a constant when a line must meet the cosine curve. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q28 |
-| 11. Key takeaway | The line must reach the height of the cosine curve at pi. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find k so that f is continuous at pi, where f is k x plus one up to pi and cos x beyond pi. Try it. | $f(x) = kx + 1$ if $x \le \pi$; $\cos x$ if $x > \pi$. |
-| 0:30-1:10 | The left limit and the value come from the line. The right limit comes from cosine, which is continuous. | $\lim_{x \to \pi^-} f(x) = f(\pi) = k\pi + 1$; $\lim_{x \to \pi^+} f(x) = \cos \pi$. |
-| 1:10-1:40 | Cos pi is minus one. Now equate the two sides and solve for k. | $k\pi + 1 = -1$ |
-| 1:40-2:30 | Subtract one from both sides to get k pi equal to minus two. So k is minus two over pi. | $k = -\frac{2}{\pi}$ |
-
-**8. Equations and diagrams**
-
-- $k\pi + 1 = \cos \pi = -1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the left hand and right hand limits of $f$ at $\pi$. | $k\pi + 1$ and $\cos \pi = -1$. |
-| 1:40 | Solve $k\pi + 1 = -1$. | $k = -\frac{2}{\pi}$ |
-
-**13. Post-video check**
-
-1. $f(x) = kx + 3$ for $x \le \pi$ and $\cos x$ for $x > \pi$. Find $k$ for continuity at $\pi$. Answer: $k = -\frac{4}{\pi}$
-2. $g(x) = kx + 1$ for $x \le \frac{\pi}{2}$ and $\sin x$ for $x > \frac{\pi}{2}$. Find $k$ for continuity at $\frac{\pi}{2}$. Answer: $k = 0$
-
-#### Video C5-V266: Exercise 5.1 Q29
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V266 (slot M2.S27.T27.C118.VID1) |
-| 2. Title | Exercise 5.1 Q29 |
-| 3. Covered concept | A constant in one of two linear pieces |
-| 4. Book pages | 118 |
-| 5. Learning objective | Find a constant that joins two linear pieces. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q29 |
-| 11. Key takeaway | Two linear pieces join when their heights agree at the point. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find k so that f is continuous at five, where f is k x plus one up to five and three x minus five beyond five. Try it. | $f(x) = kx + 1$ if $x \le 5$; $3x - 5$ if $x > 5$. |
-| 0:30-1:00 | The right piece has no unknown. Find where it starts as x comes down to five. | $\lim_{x \to 5^+} (3x - 5)$ with a blank. |
-| 1:00-1:30 | It starts at height ten. The left piece gives five k plus one at five. Write the condition and solve. | $\lim_{x \to 5^+} f(x) = 10$; $f(5) = 5k + 1$. |
-| 1:30-2:30 | Five k plus one equals ten, so five k is nine and k is nine fifths. | $5k + 1 = 10 \Rightarrow k = \frac{9}{5}$ |
-
-**8. Equations and diagrams**
-
-- $5k + 1 = 10$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Find the right hand limit of $f$ at $5$. | $10$ |
-| 1:30 | Solve the condition for $k$. | $k = \frac{9}{5}$ |
-
-**13. Post-video check**
-
-1. $f(x) = kx + 2$ for $x \le 4$ and $5x - 6$ for $x > 4$. Find $k$ for continuity at $4$. Answer: $k = 3$
-2. $g(x) = kx - 1$ for $x \le 2$ and $x + 5$ for $x > 2$. Find $k$ for continuity at $2$. Answer: $k = 4$
-
-#### Video C5-V267: Exercise 5.1 Q30
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V267 (slot M2.S27.T27.C120.VID1) |
-| 2. Title | Exercise 5.1 Q30 |
-| 3. Covered concept | Two constants from two joining points |
-| 4. Book pages | 118 |
-| 5. Learning objective | Find two constants that make a three piece function continuous. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q30 |
-| 11. Key takeaway | Two joins give two linear equations with solution a equal to 2 and b equal to 1. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find a and b so that f is continuous, where f is five up to two, a x plus b between two and ten, and twenty one from ten onwards. Try it. | $f(x) = 5$ if $x \le 2$; $ax + b$ if $2 < x < 10$; $21$ if $x \ge 10$. |
-| 0:40-1:30 | Inside each interval the formula is a constant or a polynomial. So continuity is automatic there. At two, the left limit and the value are five, and the right limit is two a plus b. | At $x = 2$: $2a + b = 5$. |
-| 1:30-2:15 | At ten the left limit comes from the middle piece and the value from the last piece. That gives a second equation. Now solve the pair. | At $x = 10$: $10a + b = 21$. |
-| 2:15-3:30 | Subtracting gives eight a equal to sixteen, so a is two. Then b is five minus four, which is one. | $a = 2$, $b = 1$ |
-
-**8. Equations and diagrams**
-
-- $2a + b = 5$, $10a + b = 21$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Which points need to be checked, and why only those? | $x = 2$ and $x = 10$, because the formula changes only there. |
-| 2:15 | Solve $2a + b = 5$ and $10a + b = 21$. | $a = 2$, $b = 1$ |
-
-**13. Post-video check**
-
-1. $f(x) = 3$ for $x \le 1$, $ax + b$ for $1 < x < 6$ and $18$ for $x \ge 6$. Find $a$ and $b$ for continuity. Answer: $a = 3$, $b = 0$
-2. $g(x) = 4$ for $x \le 0$, $ax + b$ for $0 < x < 5$ and $-6$ for $x \ge 5$. Find $a$ and $b$ for continuity. Answer: $a = -2$, $b = 4$
-
-#### Video C5-V268: Exercise 5.1 Q31
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V268 (slot M2.S30.T30.C128.VID1) |
-| 2. Title | Exercise 5.1 Q31 |
-| 3. Covered concept | Continuity of cosine of x squared |
-| 4. Book pages | 118 |
-| 5. Learning objective | Prove continuity of a composite with cosine. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q31 |
-| 11. Key takeaway | Cosine of a polynomial is continuous by the composite theorem. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that cos of x squared is a continuous function. Try it. | $f(x) = \cos(x^2)$ |
-| 0:30-1:30 | Write f as a composite. The inner function squares x and the outer function takes the cosine. | $f = g \circ h$, $g(x) = \cos x$, $h(x) = x^2$. |
-| 1:30-1:50 | State what you need before using the theorem on composites. | Conditions left blank beside $g$ and $h$. |
-| 1:50-2:30 | h is a polynomial and cosine is continuous everywhere. By the composite theorem, cos of x squared is continuous at every real number. | $f(x) = \cos(x^2)$ is continuous. |
-
-**8. Equations and diagrams**
-
-- $f = g \circ h$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Name the inner and outer functions. | Inner $x^2$, outer cosine. |
-| 1:50 | Which theorem will you use, and what must be true of the two functions? | The composite theorem; both functions must be continuous. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to 0} \cos(x^2 + \pi)$. Answer: $-1$
-2. Is $\cos(x^3 - 2x)$ continuous at every real number? Answer yes or no. Answer: Yes.
-
-#### Video C5-V269: Exercise 5.1 Q32
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V269 (slot M2.S30.T30.C130.VID1) |
-| 2. Title | Exercise 5.1 Q32 |
-| 3. Covered concept | Continuity of the modulus of cosine |
-| 4. Book pages | 118 |
-| 5. Learning objective | Prove continuity of a modulus of a continuous function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q32 |
-| 11. Key takeaway | A corner is not a break: the modulus of cosine is continuous. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the modulus of cos x is a continuous function. Decide which operation comes last. | $f(x) = \vert \cos x\vert $ |
-| 0:35-1:20 | Cosine is computed first and the modulus last. So take h as cosine and g as the modulus. | $h(x) = \cos x$, $g(t) = \vert t\vert $, $f = g \circ h$. |
-| 1:20-1:55 | Now justify the continuity of each of the two functions and name the theorem. | $g$ and $h$ with blank reasons. |
-| 1:55-3:00 | Cosine is continuous and the modulus function is continuous. By the composite theorem f is continuous everywhere, even though its graph has corners. | $\vert \cos x\vert $ is continuous on $\mathbb{R}$; a sketch with corners but no gaps. |
-
-**8. Equations and diagrams**
-
-- $f = g \circ h$, $g(t) = |t|$, $h(x) = \cos x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Which operation is done last in $\vert \cos x\vert $? | Taking the modulus. |
-| 1:55 | Why are the two functions continuous, and which theorem combines them? | Cosine and the modulus function are continuous; the composite theorem. |
-
-**13. Post-video check**
-
-1. Find $\lim_{x \to \pi} |\sin x - 1|$. Answer: $1$
-2. Is $|x^2 - 7x|$ continuous at $x = 7$? Answer yes or no. Answer: Yes.
-
-#### Video C5-V270: Exercise 5.1 Q33
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V270 (slot M2.S30.T30.C132.VID1) |
-| 2. Title | Exercise 5.1 Q33 |
-| 3. Covered concept | Continuity of sine of the modulus |
-| 4. Book pages | 118 |
-| 5. Learning objective | Examine the continuity of sine of a modulus. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q33 |
-| 11. Key takeaway | Sine of a modulus is continuous by the composite theorem. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine that sine of modulus x is a continuous function. Try it. | $f(x) = \sin \vert x\vert $ |
-| 0:30-1:20 | This time the modulus is inside. Put h as the modulus and g as sine. | $h(x) = \vert x\vert $, $g(t) = \sin t$, $f = g \circ h$. |
-| 1:20-1:45 | Say why each is continuous and which theorem applies. | $h$ and $g$ with blank reasons. |
-| 1:45-2:30 | The modulus is continuous and sine is continuous. So their composite sine of modulus x is continuous at every real number. | $\sin \vert x\vert $ is continuous on $\mathbb{R}$. |
-
-**8. Equations and diagrams**
-
-- $f = g \circ h$, $g(t) = \sin t$, $h(x) = |x|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which is the inner function in $\sin \vert x\vert $? | The modulus. |
-| 1:45 | Why is the composite continuous? | Both the modulus and sine are continuous, so the composite theorem applies. |
-
-**13. Post-video check**
-
-1. Find the value of $\sin |x|$ at $x = -\frac{\pi}{6}$. Answer: $\frac{1}{2}$
-2. Find $\lim_{x \to 0} \cos |x|$. Answer: $1$
-
-#### Video C5-V271: Exercise 5.1 Q34
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V271 (slot M2.S30.T30.C134.VID1) |
-| 2. Title | Exercise 5.1 Q34 |
-| 3. Covered concept | Discontinuities of a difference of two modulus functions |
-| 4. Book pages | 118 |
-| 5. Learning objective | Decide whether a difference of modulus functions has points of discontinuity. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.1 Q34 |
-| 11. Key takeaway | A difference of continuous functions has no point of discontinuity. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find all the points of discontinuity of modulus x minus modulus x plus one. Think before you draw anything. | $f(x) = \vert x\vert  - \vert x + 1\vert $ |
-| 0:35-1:25 | The modulus function is continuous. The second term is a composite: first add one, then take the modulus. | $g(x) = \vert x\vert $, $u(x) = x + 1$, $\vert x + 1\vert  = g(u(x))$. |
-| 1:25-2:20 | So both terms are continuous. As a check, write the function in pieces. It changes formula at minus one and at zero. | $f(x) = 1$ for $x < -1$; $-2x - 1$ for $-1 \le x < 0$; $-1$ for $x \ge 0$. |
-| 2:20-3:30 | At minus one both sides give one. At zero both sides give minus one. A difference of continuous functions is continuous, so there is no point of discontinuity. | $f(-1) = 1$, $f(0) = -1$; no point of discontinuity. |
-
-**8. Equations and diagrams**
-
-- $|x + 1| = g(x + 1)$ with $g(x) = |x|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write $\vert x + 1\vert $ as a composite of two functions you know. | $g(u(x))$ with $g(x) = \vert x\vert $ and $u(x) = x + 1$. |
-| 2:20 | At $x = -1$ and $x = 0$, is there any break? | No. The one sided limits equal the values. |
-
-**13. Post-video check**
-
-1. How many points of discontinuity does $|x - 2| - |x|$ have? Answer: $0$
-2. Find the value of $|x - 2| + |x|$ at $x = 1$. Answer: $2$
-
 ### Tool specifications
 
 #### Tool M12-CH05-T02: Breaking the Algebra of Continuity
@@ -5250,8 +3032,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: the point $t = 
 
 Prove that every rational function is continuous.
 
-Solution video: C5-V251 (specification under Video specifications).
-
 Solution:
 1. Every rational function $f$ is given by $f(x) = \frac{p(x)}{q(x)}$, $q(x) \neq 0$, where $p$ and $q$ are polynomial functions.
 2. The domain of $f$ is all real numbers except the points at which $q$ is zero.
@@ -5263,8 +3043,6 @@ Answer: Every rational function $\frac{p(x)}{q(x)}$ is continuous at every point
 **Example 17** (medium, p114)
 
 Discuss the continuity of sine function.
-
-Solution video: C5-V252 (specification under Video specifications).
 
 Solution:
 1. We use the facts $\lim_{h \to 0} \sin h = 0$ and $\lim_{h \to 0} \cos h = 1$. They are not proved here but are clear from the graphs near $0$.
@@ -5278,8 +3056,6 @@ Answer: $\lim_{x \to c} \sin x = \sin c$ for every real $c$, so the sine functio
 
 Prove that the function defined by $f(x) = \tan x$ is a continuous function.
 
-Solution video: C5-V253 (specification under Video specifications).
-
 Solution:
 1. $f(x) = \tan x = \frac{\sin x}{\cos x}$.
 2. This is defined for all real numbers such that $\cos x \neq 0$, that is, $x \neq (2n + 1)\frac{\pi}{2}$.
@@ -5291,8 +3067,6 @@ Answer: $\tan x$ is continuous at every point of its domain, that is, for all $x
 **Example 19** (easy, p115)
 
 Show that the function defined by $f(x) = \sin(x^2)$ is a continuous function.
-
-Solution video: C5-V254 (specification under Video specifications).
 
 Solution:
 1. The function is defined for every real number.
@@ -5307,8 +3081,6 @@ Answer: $f(x) = \sin(x^2)$ is a continuous function, being the composite of the 
 Show that the function $f$ defined by  
 $f(x) = \left|1 - x + |x|\right|$,  
 where $x$ is any real number, is a continuous function.
-
-Solution video: C5-V255 (specification under Video specifications).
 
 Solution:
 1. Define $g$ by $g(x) = 1 - x + |x|$ and $h$ by $h(x) = |x|$ for all real $x$.
@@ -5326,8 +3098,6 @@ Answer: $f(x) = \left|1 - x + |x|\right|$ is continuous at every real number.
 Show that the function defined by $g(x) = x - [x]$ is discontinuous at all integral points. Here $[x]$ denotes the greatest integer less than or equal to $x$.
 
 Diagram slot (solution side): *Graph of x minus its greatest integer*. The sawtooth graph of $g(x) = x - [x]$ from $x = -2$ to $x = 3$, with a filled point at height $0$ and a hollow circle at height $1$ at each integer. Drawing: Axes with x from −2 to 3 (integer ticks) and y from −0.3 to 1.4 with a tick at 1. For each n = −2, −1, 0, 1, 2 draw the straight segment from (n, 0) to (n + 1, 1) in blue #0072B2, with a solid dot at (n, 0) and a hollow circle at (n + 1, 1). Add a solid dot at (3, 0). Dashed grey #6B7280 horizontal line at y = 1.
-
-Solution video: C5-V256 (specification under Video specifications).
 
 Hints:
 1. Fix an integer $n$. What is $g(n)$?
@@ -5353,8 +3123,6 @@ Discuss the continuity of the following functions:
 (b) $f(x) = \sin x - \cos x$  
 (c) $f(x) = \sin x \cdot \cos x$
 
-Solution video: C5-V258 (specification under Video specifications).
-
 Hints:
 1. Which functions in these three expressions are already known to be continuous everywhere?
 2. Which part of the algebra of continuity matches each operation?
@@ -5375,8 +3143,6 @@ Common wrong responses:
 **Exercise 5.1, Q22** (medium, p117, (b) guided practice with hints)
 
 Discuss the continuity of the cosine, cosecant, secant and cotangent functions.
-
-Solution video: C5-V259 (specification under Video specifications).
 
 Hints:
 1. Start with cosine and use $x = c + h$.
@@ -5399,8 +3165,6 @@ Common wrong responses:
 
 Find all points of discontinuity of $f$, where  
 $f(x) = \begin{cases} \frac{\sin x}{x}, & \text{if } x < 0 \\ x + 1, & \text{if } x \ge 0 \end{cases}$
-
-Solution video: C5-V260 (specification under Video specifications).
 
 Hints:
 1. Which points can be settled by looking at the formula on one whole side?
@@ -5425,8 +3189,6 @@ Common wrong responses:
 Find the values of $k$ so that the function $f$ is continuous at the indicated point.  
 $f(x) = \begin{cases} kx + 1, & \text{if } x \le \pi \\ \cos x, & \text{if } x > \pi \end{cases}$ at $x = \pi$
 
-Solution video: C5-V265 (specification under Video specifications).
-
 Hints:
 1. Which piece gives $f(\pi)$ and the left hand limit?
 2. Which property of cosine gives the right hand limit directly?
@@ -5446,8 +3208,6 @@ Common wrong responses:
 **Exercise 5.1, Q32** (medium, p118, (b) guided practice with hints)
 
 Show that the function defined by $f(x) = |\cos x|$ is a continuous function.
-
-Solution video: C5-V269 (specification under Video specifications).
 
 Hints:
 1. In $|\cos x|$, which operation is carried out first and which last?
@@ -5470,8 +3230,6 @@ Common wrong responses:
 Find all the points of discontinuity of $f$ defined by $f(x) = |x| - |x + 1|$.
 
 Diagram slot (solution side): *Difference of two modulus functions*. The unbroken graph of $y = |x| - |x + 1|$: level at $1$ for $x \le -1$, falling in a straight line from $(-1, 1)$ to $(0, -1)$, and level at $-1$ for $x \ge 0$. Drawing: Axes with x from −4 to 3 (ticks −1 labelled) and y from −2 to 2 (ticks −1 and 1). Blue #0072B2 polyline: y = 1 from x = −4 to −1, straight segment from (−1, 1) to (0, −1), y = −1 from x = 0 to 3. Solid dots at (−1, 1) and (0, −1) with coordinates.
-
-Solution video: C5-V271 (specification under Video specifications).
 
 Hints:
 1. Is the modulus function continuous?
@@ -5496,8 +3254,6 @@ Common wrong responses:
 
 Is the function defined by $f(x) = x^2 - \sin x + 5$ continuous at $x = \pi$?
 
-Solution video: C5-V257 (specification under Video specifications).
-
 Solution:
 1. $f(\pi) = \pi^2 - \sin \pi + 5 = \pi^2 + 5$.
 2. Put $x = \pi + h$. Then $\sin(\pi + h) = -\sin h$.
@@ -5511,8 +3267,6 @@ Answer: Yes. $\lim_{x \to \pi} f(x) = f(\pi) = \pi^2 + 5$, so $f$ is continuous 
 Examine the continuity of $f$, where $f$ is defined by  
 $f(x) = \begin{cases} \sin x - \cos x, & \text{if } x \neq 0 \\ -1, & \text{if } x = 0 \end{cases}$
 
-Solution video: C5-V262 (specification under Video specifications).
-
 Solution:
 1. For $c \neq 0$, $f$ is the difference of the continuous functions sine and cosine, so it is continuous at $c$.
 2. At $0$: $\lim_{x \to 0} f(x) = \lim_{x \to 0} (\sin x - \cos x) = 0 - 1 = -1$.
@@ -5524,8 +3278,6 @@ Answer: $f$ is continuous at every real number.
 
 Find the values of $k$ so that the function $f$ is continuous at the indicated point.  
 $f(x) = \begin{cases} kx^2, & \text{if } x \le 2 \\ 3, & \text{if } x > 2 \end{cases}$ at $x = 2$
-
-Solution video: C5-V264 (specification under Video specifications).
 
 Solution:
 1. $f(2) = \lim_{x \to 2^-} kx^2 = 4k$.
@@ -5539,8 +3291,6 @@ Answer: $k = \frac{3}{4}$
 Find the values of $k$ so that the function $f$ is continuous at the indicated point.  
 $f(x) = \begin{cases} kx + 1, & \text{if } x \le 5 \\ 3x - 5, & \text{if } x > 5 \end{cases}$ at $x = 5$
 
-Solution video: C5-V266 (specification under Video specifications).
-
 Solution:
 1. $f(5) = \lim_{x \to 5^-} (kx + 1) = 5k + 1$.
 2. $\lim_{x \to 5^+} (3x - 5) = 10$.
@@ -5551,8 +3301,6 @@ Answer: $k = \frac{9}{5}$
 **Exercise 5.1, Q31** (easy, p118, (c) independent practice)
 
 Show that the function defined by $f(x) = \cos(x^2)$ is a continuous function.
-
-Solution video: C5-V268 (specification under Video specifications).
 
 Solution:
 1. $f$ is defined for every real number and $f = g \circ h$, where $g(x) = \cos x$ and $h(x) = x^2$.
@@ -5565,8 +3313,6 @@ Answer: $f(x) = \cos(x^2)$ is a continuous function.
 
 Examine that $\sin |x|$ is a continuous function.
 
-Solution video: C5-V270 (specification under Video specifications).
-
 Solution:
 1. Let $f(x) = \sin |x|$. Then $f = g \circ h$, where $h(x) = |x|$ and $g(t) = \sin t$.
 2. The modulus function and the sine function are both continuous.
@@ -5574,17 +3320,15 @@ Solution:
 
 Answer: $\sin |x|$ is continuous at every real number.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.1, Q24** (hard, p117, (a) solved in a video)
+**Exercise 5.1, Q24** (hard, p117, (a) fully worked solution)
 
 Determine if $f$ defined by  
 $f(x) = \begin{cases} x^2 \sin \frac{1}{x}, & \text{if } x \neq 0 \\ 0, & \text{if } x = 0 \end{cases}$  
 is a continuous function?
 
 Diagram slot (solution side): *Oscillation trapped between two parabolas*. The graph of $y = x^2 \sin \frac{1}{x}$ near $0$ lying between $y = x^2$ and $y = -x^2$, with the point $(0, 0)$ filled. Drawing: Axes with x from −0.4 to 0.4 and y from −0.16 to 0.16. Dashed grey #6B7280 curves y = x² and y = −x², labelled. Blue #0072B2 curve y = x² sin(1/x) for 0.008 ≤ |x| ≤ 0.4, continuing into the origin. Solid green #009E73 dot at (0, 0).
-
-Solution video: C5-V261 (specification under Video specifications).
 
 Solution:
 1. For $c \neq 0$: $\frac{1}{x}$ is continuous at $c$, so $\sin \frac{1}{x}$ is continuous at $c$ (composite), and so is its product with $x^2$.
@@ -5594,12 +3338,10 @@ Solution:
 
 Answer: Yes. $f$ is continuous at every real number, including $x = 0$.
 
-**Exercise 5.1, Q26** (hard, p118, (a) solved in a video)
+**Exercise 5.1, Q26** (hard, p118, (a) fully worked solution)
 
 Find the values of $k$ so that the function $f$ is continuous at the indicated point.  
 $f(x) = \begin{cases} \frac{k \cos x}{\pi - 2x}, & \text{if } x \neq \frac{\pi}{2} \\ 3, & \text{if } x = \frac{\pi}{2} \end{cases}$ at $x = \frac{\pi}{2}$
-
-Solution video: C5-V263 (specification under Video specifications).
 
 Solution:
 1. Put $x = \frac{\pi}{2} + h$. Then $x \to \frac{\pi}{2}$ means $h \to 0$.
@@ -5609,15 +3351,13 @@ Solution:
 
 Answer: $k = 6$
 
-**Exercise 5.1, Q30** (medium, p118, (a) solved in a video)
+**Exercise 5.1, Q30** (medium, p118, (a) fully worked solution)
 
 Find the values of $a$ and $b$ such that the function defined by  
 $f(x) = \begin{cases} 5, & \text{if } x \le 2 \\ ax + b, & \text{if } 2 < x < 10 \\ 21, & \text{if } x \ge 10 \end{cases}$  
 is a continuous function.
 
 Diagram slot (solution side): *The three pieces joined*. The graph with $y = 5$ for $x \le 2$, the segment $y = 2x + 1$ from $(2, 5)$ to $(10, 21)$ and $y = 21$ for $x \ge 10$. Drawing: Axes with x from 0 to 13 (ticks 2 and 10) and y from 0 to 25 (ticks 5 and 21). Draw y = 5 for 0 ≤ x ≤ 2 and y = 21 for 10 ≤ x ≤ 13 in ink #2B2B2B. Draw the green #009E73 segment from (2, 5) to (10, 21) tagged 'y = 2x + 1'. Solid dots at (2, 5) and (10, 21) with coordinates.
-
-Solution video: C5-V267 (specification under Video specifications).
 
 Solution:
 1. In each of the three open intervals the function is a constant or a polynomial, so it is continuous there. Only the two joining points need to be checked.
@@ -6384,440 +4124,6 @@ Concept image slot: *Differentiable functions sit inside continuous ones*. Neste
 2. Differentiate $\sin 9x$. Answer: $9 \cos 9x$
 3. Is $|x + 1|$ differentiable at $x = -1$? Answer yes or no. Answer: No.
 
-#### Video C5-V351: Example 21
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V351 (slot M3.S35.T35.C146.VID1) |
-| 2. Title | Example 21 |
-| 3. Covered concept | Derivative of sine of x squared |
-| 4. Book pages | 121 |
-| 5. Learning objective | Apply the chain rule to a sine of a square. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 21 |
-| 11. Key takeaway | Choose the inner variable, differentiate each layer and multiply. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the derivative of f of x equal to sine of x squared. Think about how this function is put together before you differentiate. | $f(x) = \sin(x^2)$ |
-| 0:35-1:30 | It is a composite of two functions: t equal to u of x equal to x squared, and v of t equal to sine t. Then f is v of u of x. | $t = u(x) = x^2$, $v(t) = \sin t$, $f(x) = (v \circ u)(x) = v(x^2) = \sin x^2$. |
-| 1:30-2:00 | Both pieces are easy to differentiate. Write the two derivatives. | $\frac{dv}{dt} = $ blank, $\frac{dt}{dx} = $ blank. |
-| 2:00-3:00 | We get cos t and two x, and both exist. By the chain rule the derivative is their product. In terms of x alone it is two x cos of x squared. | $\frac{df}{dx} = \frac{dv}{dt} \cdot \frac{dt}{dx} = \cos t \cdot 2x = 2x \cos x^2$ |
-
-**8. Equations and diagrams**
-
-- $\frac{df}{dx} = \frac{dv}{dt} \cdot \frac{dt}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Split $\sin(x^2)$ into an inner function and an outer function. | Inner $t = x^2$, outer $v(t) = \sin t$. |
-| 2:00 | Give $\frac{dv}{dt}$ and $\frac{dt}{dx}$. | $\cos t$ and $2x$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sin(x^3)$. Answer: $3x^2 \cos x^3$
-2. Differentiate $\cos(x^2)$. Answer: $-2x \sin x^2$
-
-#### Video C5-V352: Exercise 5.2 Q1
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V352 (slot M3.S36.T36.C148.VID1) |
-| 2. Title | Exercise 5.2 Q1 |
-| 3. Covered concept | Derivative of a sine of a quadratic |
-| 4. Book pages | 122 |
-| 5. Learning objective | Differentiate a sine of a polynomial. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q1 |
-| 11. Key takeaway | The derivative of the inside multiplies the derivative of the sine. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate sine of x squared plus five with respect to x. Try it first. | $y = \sin(x^2 + 5)$ |
-| 0:30-1:00 | Let t be the expression inside the sine, so that y is sine t. | $t = x^2 + 5$, $y = \sin t$. |
-| 1:00-1:30 | Differentiate the two layers separately. | $\frac{dy}{dt}$ and $\frac{dt}{dx}$ blank. |
-| 1:30-2:30 | They are cos t and two x. The constant five disappears. So the derivative is two x cos of x squared plus five. | $\frac{dy}{dx} = \cos t \cdot 2x = 2x \cos(x^2 + 5)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{dy}{dt} \cdot \frac{dt}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which expression will you call $t$? | $t = x^2 + 5$ |
-| 1:30 | Give $\frac{dy}{dt}$ and $\frac{dt}{dx}$. | $\cos t$ and $2x$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sin(x^2 - 9x)$. Answer: $(2x - 9) \cos(x^2 - 9x)$
-2. Differentiate $\cos(x^3 + 4)$. Answer: $-3x^2 \sin(x^3 + 4)$
-
-#### Video C5-V353: Exercise 5.2 Q2
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V353 (slot M3.S36.T36.C150.VID1) |
-| 2. Title | Exercise 5.2 Q2 |
-| 3. Covered concept | Derivative of a cosine of a sine |
-| 4. Book pages | 122 |
-| 5. Learning objective | Differentiate a composite of two trigonometric functions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q2 |
-| 11. Key takeaway | Keep the inner function inside the derivative of the outer one and multiply by the inner derivative. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate cos of sine x with respect to x. Decide which function is outside. | $y = \cos(\sin x)$ |
-| 0:30-1:00 | The sine is applied first and the cosine last. So put t equal to sine x and y equal to cos t. | $t = \sin x$, $y = \cos t$. |
-| 1:00-1:30 | Differentiate both layers, keeping track of the sign. | $\frac{dy}{dt}$ and $\frac{dt}{dx}$ blank. |
-| 1:30-2:30 | The derivative of cos t is minus sine t and that of sine x is cos x. The product is minus cos x times sine of sine x. | $\frac{dy}{dx} = -\sin t \cdot \cos x = -\cos x \sin(\sin x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dt}\cos t = -\sin t$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | In $\cos(\sin x)$, what are the inner and outer functions? | Inner sine, outer cosine. |
-| 1:30 | Give $\frac{dy}{dt}$ and $\frac{dt}{dx}$. | $-\sin t$ and $\cos x$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sin(\cos x)$. Answer: $-\sin x \cos(\cos x)$
-2. Differentiate $\cos(\tan x)$. Answer: $-\sec^2 x \sin(\tan x)$
-
-#### Video C5-V354: Exercise 5.2 Q3
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V354 (slot M3.S36.T36.C152.VID1) |
-| 2. Title | Exercise 5.2 Q3 |
-| 3. Covered concept | Derivative of a sine of a linear expression |
-| 4. Book pages | 122 |
-| 5. Learning objective | Differentiate a sine of a linear expression with constants. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q3 |
-| 11. Key takeaway | A linear inside contributes its coefficient of x as a factor. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate sine of a x plus b with respect to x, where a and b are constants. Try it. | $y = \sin(ax + b)$ |
-| 0:30-1:00 | Let t be a x plus b, so that y is sine t. | $t = ax + b$, $y = \sin t$. |
-| 1:00-1:30 | Remember that b is a constant and a is a constant multiplier. | $\frac{dt}{dx}$ blank. |
-| 1:30-2:30 | The derivative of t is a. The derivative of y with respect to t is cos t. So the derivative is a cos of a x plus b. | $\frac{dy}{dx} = \cos t \cdot a = a \cos(ax + b)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx} \sin(ax + b) = a \cos(ax + b)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Choose the inner variable. | $t = ax + b$ |
-| 1:30 | What is $\frac{dt}{dx}$? | $a$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin(7x - 2)$. Answer: $7 \cos(7x - 2)$
-2. Differentiate $\cos(ax + b)$. Answer: $-a \sin(ax + b)$
-
-#### Video C5-V355: Exercise 5.2 Q4
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V355 (slot M3.S36.T36.C154.VID1) |
-| 2. Title | Exercise 5.2 Q4 |
-| 3. Covered concept | A chain of three layers with secant, tangent and a root |
-| 4. Book pages | 122 |
-| 5. Learning objective | Differentiate a composite of three functions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q4 |
-| 11. Key takeaway | Three layers give three factors, each evaluated at what lies inside it. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate secant of tan of root x with respect to x. Count the layers before you start. | $y = \sec(\tan(\sqrt{x}))$, $x > 0$. |
-| 0:40-1:30 | From the inside: first the square root, then the tangent, then the secant. Call them t, s and y. | $t = \sqrt{x}$, $s = \tan t$, $y = \sec s$. |
-| 1:30-2:20 | Differentiate each layer with respect to its own variable. | $\frac{dy}{ds}$, $\frac{ds}{dt}$, $\frac{dt}{dx}$ blank. |
-| 2:20-3:30 | We get secant s tan s, then secant squared t, then one over two root x. Multiply and put x back everywhere. This holds for positive x where both trigonometric expressions are defined. | $\frac{dy}{dx} = \frac{\sec(\tan\sqrt{x}) \tan(\tan\sqrt{x}) \sec^2\sqrt{x}}{2\sqrt{x}}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{dy}{ds} \cdot \frac{ds}{dt} \cdot \frac{dt}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | List the layers of $\sec(\tan(\sqrt{x}))$ from the inside out. | Square root, then tangent, then secant. |
-| 2:20 | Give $\frac{dy}{ds}$, $\frac{ds}{dt}$ and $\frac{dt}{dx}$. | $\sec s \tan s$, $\sec^{2} t$ and $\frac{1}{2\sqrt{x}}$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sec 5x$. Answer: $5 \sec 5x \tan 5x$
-2. Differentiate $\tan \sqrt{x}$ for $x > 0$. Answer: $\frac{\sec^2 \sqrt{x}}{2\sqrt{x}}$
-
-#### Video C5-V356: Exercise 5.2 Q5
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V356 (slot M3.S36.T36.C156.VID1) |
-| 2. Title | Exercise 5.2 Q5 |
-| 3. Covered concept | Quotient of a sine and a cosine of linear expressions |
-| 4. Book pages | 122 |
-| 5. Learning objective | Combine the quotient rule with the chain rule. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q5 |
-| 11. Key takeaway | Apply the quotient rule outside and the chain rule inside, watching the signs. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate sine of a x plus b over cos of c x plus d. Plan which rule comes first. | $y = \frac{\sin(ax + b)}{\cos(cx + d)}$ |
-| 0:40-1:30 | The outer structure is a quotient. Take u as the sine and v as the cosine. | $u = \sin(ax + b)$, $v = \cos(cx + d)$, $y' = \frac{u'v - uv'}{v^2}$. |
-| 1:30-2:20 | Each of u and v needs the chain rule. Find u dash and v dash. | $u' = $ blank, $v' = $ blank. |
-| 2:20-3:30 | u dash is a cos of a x plus b and v dash is minus c sine of c x plus d. The two minus signs give a plus in the numerator. The result holds wherever cos of c x plus d is not zero. | $\frac{dy}{dx} = \frac{a \cos(ax + b) \cos(cx + d) + c \sin(ax + b) \sin(cx + d)}{\cos^2(cx + d)}$ |
-
-**8. Equations and diagrams**
-
-- $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Which rule applies to the outermost structure? | The quotient rule. |
-| 2:20 | Find $u'$ and $v'$. | $u' = a \cos(ax + b)$, $v' = -c \sin(cx + d)$. |
-
-**13. Post-video check**
-
-1. Differentiate $\frac{\sin 2x}{\cos 3x}$. Answer: $\frac{2 \cos 2x \cos 3x + 3 \sin 2x \sin 3x}{\cos^2 3x}$
-2. Differentiate $\frac{x}{\cos 2x}$. Answer: $\frac{\cos 2x + 2x \sin 2x}{\cos^2 2x}$
-
-#### Video C5-V357: Exercise 5.2 Q6
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V357 (slot M3.S36.T36.C158.VID1) |
-| 2. Title | Exercise 5.2 Q6 |
-| 3. Covered concept | Product of a cosine of a cube and a squared sine |
-| 4. Book pages | 122 |
-| 5. Learning objective | Combine the product rule with chains of two and three layers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q6 |
-| 11. Key takeaway | Use the product rule first, then peel each factor. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate cos x cubed times sine squared of x to the fifth. Decide the first rule you will use. | $y = \cos x^3 \cdot \sin^2(x^5)$ |
-| 0:40-1:30 | It is a product. Let u be cos x cubed and v be sine squared of x to the fifth. u is a composite of two layers, so u dash is minus three x squared sine x cubed. | $u = \cos x^3$, $v = \sin^2(x^5)$; $u' = -3x^2 \sin x^3$. |
-| 1:30-2:00 | v has three layers: the square, the sine and the fifth power. Differentiate it yourself. | $v = (\sin(x^5))^2$; $v' = $ blank. |
-| 2:00-3:00 | v dash is two sine x to the fifth, times cos x to the fifth, times five x to the fourth. Now assemble u dash v plus u v dash. What do you get? | $v' = 10x^4 \sin x^5 \cos x^5$; $y' = u'v + uv'$ left to complete. |
-| 3:00-4:00 | The derivative is ten x to the fourth sine x to the fifth cos x to the fifth cos x cubed, minus three x squared sine x cubed sine squared x to the fifth. | $y' = 10x^4 \sin x^5 \cos x^5 \cos x^3 - 3x^2 \sin x^3 \sin^2 x^5$ |
-
-**8. Equations and diagrams**
-
-- $(uv)' = u'v + uv'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Which rule comes first, and what are $u$ and $v$? | Product rule with $u = \cos x^3$ and $v = \sin^2(x^5)$. |
-| 2:00 | Differentiate $\sin^2(x^5)$ layer by layer. | $10x^4 \sin x^5 \cos x^5$ |
-| 3:00 | Assemble $u'v + uv'$. | $10x^4 \sin x^5 \cos x^5 \cos x^3 - 3x^2 \sin x^3 \sin^2 x^5$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^2 3x$. Answer: $6 \sin 3x \cos 3x$
-2. Differentiate $x^2 \cos(x^3)$. Answer: $2x \cos x^3 - 3x^4 \sin x^3$
-
-#### Video C5-V358: Exercise 5.2 Q7
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V358 (slot M3.S36.T36.C160.VID1) |
-| 2. Title | Exercise 5.2 Q7 |
-| 3. Covered concept | Square root of a cotangent of a square |
-| 4. Book pages | 122 |
-| 5. Learning objective | Differentiate a root of a trigonometric function of a square. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q7 |
-| 11. Key takeaway | The factor 2 cancels with the one half from the square root. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate two root cot of x squared. Identify the layers first. | $y = 2\sqrt{\cot(x^2)}$, where $\cot(x^2) > 0$. |
-| 0:40-1:30 | Inside is x squared, then the cotangent, and outside two times a square root. Name them t, s and y. | $t = x^2$, $s = \cot t$, $y = 2\sqrt{s}$. |
-| 1:30-2:20 | Differentiate each layer. Remember that the derivative of cot carries a minus sign. | $\frac{dy}{ds}$, $\frac{ds}{dt}$, $\frac{dt}{dx}$ blank. |
-| 2:20-3:30 | They are one over root s, minus cosec squared t, and two x. So the derivative is minus two x cosec squared of x squared over root cot of x squared. | $\frac{dy}{dx} = -\frac{2x \operatorname{cosec}^2(x^2)}{\sqrt{\cot(x^2)}}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{ds}(2\sqrt{s}) = \frac{1}{\sqrt{s}}$
-- $\frac{d}{dt}\cot t = -\operatorname{cosec}^{2} t$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | List the layers of $2\sqrt{\cot(x^2)}$ from the inside out. | The square, the cotangent, and twice the square root. |
-| 2:20 | Give the three derivatives. | $\frac{1}{\sqrt{s}}$, $-\operatorname{cosec}^{2} t$ and $2x$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sqrt{\sin 2x}$, where $\sin 2x > 0$. Answer: $\frac{\cos 2x}{\sqrt{\sin 2x}}$
-2. Differentiate $\cot 3x$. Answer: $-3 \operatorname{cosec}^2 3x$
-
-#### Video C5-V359: Exercise 5.2 Q8
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V359 (slot M3.S36.T36.C162.VID1) |
-| 2. Title | Exercise 5.2 Q8 |
-| 3. Covered concept | Cosine of a square root |
-| 4. Book pages | 122 |
-| 5. Learning objective | Differentiate a cosine of a square root. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q8 |
-| 11. Key takeaway | The inner square root contributes one over twice itself. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate cos of root x with respect to x. Try it first. | $y = \cos(\sqrt{x})$, $x > 0$. |
-| 0:30-1:00 | Let t be root x, so that y is cos t. | $t = \sqrt{x}$, $y = \cos t$. |
-| 1:00-1:30 | Write the derivative of each layer. The square root is the power one half. | $\frac{dy}{dt}$, $\frac{dt}{dx}$ blank. |
-| 1:30-2:30 | They are minus sine t and one over two root x. So the derivative is minus sine root x over two root x, for positive x. | $\frac{dy}{dx} = -\frac{\sin\sqrt{x}}{2\sqrt{x}}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which function is the inner one? | The square root. |
-| 1:30 | Give $\frac{dy}{dt}$ and $\frac{dt}{dx}$. | $-\sin t$ and $\frac{1}{2\sqrt{x}}$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sin \sqrt{x}$ for $x > 0$. Answer: $\frac{\cos \sqrt{x}}{2\sqrt{x}}$
-2. Differentiate $\cos(2\sqrt{x})$ for $x > 0$. Answer: $-\frac{\sin(2\sqrt{x})}{\sqrt{x}}$
-
-#### Video C5-V360: Exercise 5.2 Q9
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V360 (slot M3.S38.T38.C165.VID1) |
-| 2. Title | Exercise 5.2 Q9 |
-| 3. Covered concept | A modulus function is not differentiable at its corner |
-| 4. Book pages | 122 |
-| 5. Learning objective | Prove non differentiability from the one sided derivatives. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q9 |
-| 11. Key takeaway | Unequal one sided derivatives mean there is no derivative. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Prove that the modulus of x minus one is not differentiable at x equal to one. Think about what you must compare. | $f(x) = \vert x - 1\vert $, $x \in \mathbb{R}$; point $x = 1$. |
-| 0:35-1:25 | At one the value is zero. So the difference quotient is modulus h over h. | $\frac{f(1 + h) - f(1)}{h} = \frac{\vert h\vert }{h}$ |
-| 1:25-1:55 | The modulus behaves differently for the two signs of h. Compute each one sided limit. | $\lim_{h \to 0^-}$ and $\lim_{h \to 0^+}$ with blanks. |
-| 1:55-3:00 | From the left the limit is minus one and from the right it is one. They are not equal, so the limit does not exist. Therefore f is not differentiable at one, although it is continuous there. | $-1 \neq 1$, so $f'(1)$ does not exist. |
-
-**8. Equations and diagrams**
-
-- $\frac{f(1 + h) - f(1)}{h} = \frac{|h|}{h}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write the difference quotient of $f$ at $1$. | $\frac{\vert h\vert }{h}$ |
-| 1:55 | Find the left hand and right hand limits of the quotient. | $-1$ and $1$. |
-
-**13. Post-video check**
-
-1. What is the left hand derivative of $|x - 6|$ at $6$? Answer: $-1$
-2. What is the right hand derivative of $|2x + 8|$ at $-4$? Answer: $2$
-3. Find the derivative of $|x - 1|$ at $x = 4$. Answer: $1$
-
-#### Video C5-V361: Exercise 5.2 Q10
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V361 (slot M3.S38.T38.C167.VID1) |
-| 2. Title | Exercise 5.2 Q10 |
-| 3. Covered concept | The greatest integer function is not differentiable at 1 and 2 |
-| 4. Book pages | 122 |
-| 5. Learning objective | Prove non differentiability at the jumps of the greatest integer function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.2 Q10 |
-| 11. Key takeaway | At a jump the quotient from one side is unbounded, so there is no derivative. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Prove that the greatest integer function on the interval from zero to three is not differentiable at one and at two. Try it before watching on. | $f(x) = [x]$, $0 < x < 3$; points $x = 1$ and $x = 2$. |
-| 0:40-1:30 | At one the value is one. For a small negative h the number one plus h lies just below one, so its greatest integer is zero. The left quotient is minus one over h. | $f(1) = 1$; for $-1 < h < 0$: $\frac{f(1 + h) - f(1)}{h} = \frac{0 - 1}{h} = -\frac{1}{h}$. |
-| 1:30-2:15 | Look at what happens to this expression as h comes up to zero from below. | $\lim_{h \to 0^-} \left(-\frac{1}{h}\right)$ with a question mark. |
-| 2:15-3:30 | It grows without bound, so there is no finite left hand derivative at one. At two the same happens: just below two the value is one, so the left quotient is again minus one over h. So f is not differentiable at one or at two. It is not even continuous there. | $f'(1)$ and $f'(2)$ do not exist; the step graph with jumps at $1$ and $2$. |
-
-**8. Equations and diagrams**
-
-- $\frac{f(1 + h) - f(1)}{h} = -\frac{1}{h}$ for $-1 < h < 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | What are $f(1)$ and $f(1 + h)$ for a small negative $h$? | $f(1) = 1$ and $f(1 + h) = 0$. |
-| 2:15 | What happens to $-\frac{1}{h}$ as $h \to 0^-$? | It grows without bound. |
-
-**13. Post-video check**
-
-1. What is the derivative of $[x]$ at $x = 1.5$? Answer: $0$
-2. Is $[x]$ differentiable at $x = 5$? Answer yes or no. Answer: No.
-3. For $f(x) = [x]$, compute $\frac{f(3 + h) - f(3)}{h}$ at $h = -0.1$. Answer: $10$
-
 ### Tool specifications
 
 #### Tool M12-CH05-T03: Continuity and Differentiability Zoom Microscope
@@ -7052,8 +4358,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: the segment on 
 
 Find the derivative of the function given by $f(x) = \sin(x^2)$.
 
-Solution video: C5-V351 (specification under Video specifications).
-
 Solution:
 1. The function is a composite of two functions: if $t = u(x) = x^2$ and $v(t) = \sin t$, then $f(x) = (v \circ u)(x) = v(u(x)) = v(x^2) = \sin x^2$.
 2. Put $t = u(x) = x^2$. Then $\frac{dv}{dt} = \cos t$ and $\frac{dt}{dx} = 2x$ exist.
@@ -7068,8 +4372,6 @@ Answer: $\frac{df}{dx} = 2x \cos x^2$
 
 Differentiate the functions with respect to $x$.  
 $\cos(\sin x)$
-
-Solution video: C5-V353 (specification under Video specifications).
 
 Hints:
 1. Which of the two functions is applied last?
@@ -7091,8 +4393,6 @@ Common wrong responses:
 
 Differentiate the functions with respect to $x$.  
 $\sec(\tan(\sqrt{x}))$
-
-Solution video: C5-V355 (specification under Video specifications).
 
 Hints:
 1. Count the layers. Which operation is applied to $x$ first?
@@ -7116,8 +4416,6 @@ Common wrong responses:
 Differentiate the functions with respect to $x$.  
 $\frac{\sin(ax + b)}{\cos(cx + d)}$
 
-Solution video: C5-V356 (specification under Video specifications).
-
 Hints:
 1. Which rule handles the outermost structure of this expression?
 2. Differentiate the numerator and the denominator separately, each by the chain rule.
@@ -7139,8 +4437,6 @@ Common wrong responses:
 
 Differentiate the functions with respect to $x$.  
 $2\sqrt{\cot(x^2)}$
-
-Solution video: C5-V358 (specification under Video specifications).
 
 Hints:
 1. Write the square root as a power and list the three layers.
@@ -7168,8 +4464,6 @@ is not differentiable at $x = 1$.
 
 Diagram slot (solution side): *Corner of the modulus of x minus 1*. The graph of $y = |x - 1|$ with slope $-1$ to the left of $(1, 0)$ and slope $1$ to the right. Drawing: Axes with x from −1 to 3 (integer ticks) and y from −0.5 to 2.5, equal scales. Blue #0072B2 ray from (1, 0) to (−1, 2) tagged 'slope −1', blue ray from (1, 0) to (3, 2) tagged 'slope 1'. Solid green #009E73 dot at (1, 0) with coordinates.
 
-Solution video: C5-V360 (specification under Video specifications).
-
 Hints:
 1. Write the difference quotient of $f$ at $1$.
 2. Simplify it separately for $h < 0$ and for $h > 0$.
@@ -7194,8 +4488,6 @@ Common wrong responses:
 Differentiate the functions with respect to $x$.  
 $\sin(x^2 + 5)$
 
-Solution video: C5-V352 (specification under Video specifications).
-
 Solution:
 1. Let $y = \sin t$ with $t = x^2 + 5$.
 2. $\frac{dy}{dt} = \cos t$ and $\frac{dt}{dx} = 2x$.
@@ -7207,8 +4499,6 @@ Answer: $2x \cos(x^2 + 5)$
 
 Differentiate the functions with respect to $x$.  
 $\sin(ax + b)$
-
-Solution video: C5-V354 (specification under Video specifications).
 
 Solution:
 1. Let $y = \sin t$ with $t = ax + b$, where $a$ and $b$ are constants.
@@ -7222,8 +4512,6 @@ Answer: $a \cos(ax + b)$
 Differentiate the functions with respect to $x$.  
 $\cos(\sqrt{x})$
 
-Solution video: C5-V359 (specification under Video specifications).
-
 Solution:
 1. Take $x > 0$. Let $y = \cos t$ with $t = \sqrt{x}$.
 2. $\frac{dy}{dt} = -\sin t$ and $\frac{dt}{dx} = \frac{1}{2\sqrt{x}}$.
@@ -7231,14 +4519,12 @@ Solution:
 
 Answer: $-\frac{\sin\sqrt{x}}{2\sqrt{x}}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.2, Q6** (hard, p122, (a) solved in a video)
+**Exercise 5.2, Q6** (hard, p122, (a) fully worked solution)
 
 Differentiate the functions with respect to $x$.  
 $\cos x^3 \cdot \sin^2(x^5)$
-
-Solution video: C5-V357 (specification under Video specifications).
 
 Solution:
 1. Let $u = \cos x^3$ and $v = \sin^2(x^5)$.
@@ -7248,15 +4534,13 @@ Solution:
 
 Answer: $10x^4 \sin x^5 \cos x^5 \cos x^3 - 3x^2 \sin x^3 \sin^2 x^5$
 
-**Exercise 5.2, Q10** (hard, p122, (a) solved in a video)
+**Exercise 5.2, Q10** (hard, p122, (a) fully worked solution)
 
 Prove that the greatest integer function defined by  
 $f(x) = [x]$, $0 < x < 3$  
 is not differentiable at $x = 1$ and $x = 2$.
 
 Diagram slot (solution side): *Greatest integer function between 0 and 3*. The step graph of $y = [x]$ for $0 < x < 3$: heights $0$, $1$ and $2$ on successive unit intervals, with jumps at $x = 1$ and $x = 2$. Drawing: Axes with x from 0 to 3.3 (ticks 1, 2, 3) and y from −0.4 to 2.5 (ticks 1, 2). Blue #0072B2 segment at height 0 from x = 0 (hollow circle) to x = 1 (hollow circle); segment at height 1 from x = 1 (solid dot) to x = 2 (hollow circle); segment at height 2 from x = 2 (solid dot) to x = 3 (hollow circle).
-
-Solution video: C5-V361 (specification under Video specifications).
 
 Solution:
 1. At $x = 1$: $f(1) = 1$. For $-1 < h < 0$, $f(1 + h) = 0$, so $\frac{f(1 + h) - f(1)}{h} = -\frac{1}{h}$.
@@ -7926,728 +5210,6 @@ Concept image slot: *Implicit and inverse derivatives on one sheet*. A concept m
 1. Find $\frac{dy}{dx}$ if $x^2 y = 3$, $x \ne 0$. Answer: $-\frac{2y}{x}$
 2. What is $\sec^{-1}\left(\sec\frac{4\pi}{3}\right)$? Answer: $\frac{2\pi}{3}$
 
-#### Video C5-V451: Solved: Two Routes to One Derivative
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V451 (slot M4.S41.T41.C174.VID1) |
-| 2. Title | Solved: Two Routes to One Derivative |
-| 3. Covered concept | Differentiating a linear relation in two ways |
-| 4. Book pages | 123 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x - y = \pi$ explicitly and implicitly. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 22 |
-| 11. Key takeaway | A relation may be solved first or differentiated as it stands; both give the same derivative. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx if x minus y equals pi. Pause and try it first. | $x - y = \pi$, find $\frac{dy}{dx}$. |
-| 0:35-0:55 | Route one is to solve for y and keep that line ready. Route two leaves the relation alone and differentiates both sides. | $y = x - \pi$ on the left; $\frac{d}{dx}(x - y) = \frac{d\pi}{dx}$ on the right. |
-| 0:55-1:30 | The right side asks for the derivative of pi. Pause and decide what it is. | $\frac{d}{dx}(x) - \frac{d}{dx}(y) = \frac{d\pi}{dx}$ |
-| 1:30-2:00 | Pi is a constant function, so the derivative is zero. Then one minus dy by dx is zero. Route one agrees: x minus a constant has slope one. | $1 - \frac{dy}{dx} = 0$, so $\frac{dy}{dx} = 1$ by both routes. |
-
-**8. Equations and diagrams**
-
-- $x - y = \pi$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Name two ways of getting $\frac{dy}{dx}$ from $x - y = \pi$. | Solve for $y$ and differentiate, or differentiate the relation directly. |
-| 1:10 | What is $\frac{d\pi}{dx}$? | $0$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x + y = \sqrt{2}$. Answer: $-1$
-2. Find $\frac{dy}{dx}$ if $5x - y = \pi^2$. Answer: $5$
-
-#### Video C5-V452: Solved: y Plus Sine y Equals Cosine x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V452 (slot M4.S41.T41.C176.VID1) |
-| 2. Title | Solved: y Plus Sine y Equals Cosine x |
-| 3. Covered concept | Implicit differentiation with a sine of y |
-| 4. Book pages | 123 |
-| 5. Learning objective | Differentiate $y + \sin y = \cos x$ and state where the result holds. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 23 |
-| 11. Key takeaway | State the values for which the divisor vanishes. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx if y plus sine y equals cos x. Pause and try it first. | $y + \sin y = \cos x$ |
-| 0:35-1:10 | We cannot free y easily, so we differentiate the relation with respect to x. Pause: what happens to sine y? | $\frac{dy}{dx} + \frac{d}{dx}(\sin y) = \frac{d}{dx}(\cos x)$ |
-| 1:10-1:50 | The chain rule gives cos y times dy by dx. The right side is minus sine x. | $\frac{dy}{dx} + \cos y\frac{dy}{dx} = -\sin x$ |
-| 1:50-2:20 | Take dy by dx out as a factor. Before dividing, pause: for which y would the factor be zero? | $(1 + \cos y)\frac{dy}{dx} = -\sin x$ |
-| 2:20-3:00 | Cos y is minus one exactly at odd multiples of pi. Away from them we divide. | $\frac{dy}{dx} = -\frac{\sin x}{1 + \cos y}$, $y \ne (2n + 1)\pi$. |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(\sin y) = \cos y\frac{dy}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Can you write $y$ alone from this relation, and if not, what will you do instead? | No easy way; differentiate the relation as it stands. |
-| 0:55 | What is $\frac{d}{dx}(\sin y)$? | $\cos y\frac{dy}{dx}$ |
-| 2:05 | For which $y$ is $1 + \cos y = 0$? | $y = (2n + 1)\pi$ for an integer $n$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $2y + \cos y = x^2$. Answer: $\frac{2x}{2 - \sin y}$
-2. Find $\frac{dy}{dx}$ if $y - \cos y = x$, where $\sin y \ne -1$. Answer: $\frac{1}{1 + \sin y}$
-
-#### Video C5-V453: Solved: 2x Plus 3y Equals Sine x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V453 (slot M4.S42.T42.C178.VID1) |
-| 2. Title | Solved: 2x Plus 3y Equals Sine x |
-| 3. Covered concept | Implicit differentiation of a relation linear in y |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $2x + 3y = \sin x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q1 |
-| 11. Key takeaway | Differentiate term by term and solve for $\frac{dy}{dx}$. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx for two x plus three y equals sine x. Pause and try it first. | $2x + 3y = \sin x$ |
-| 0:30-1:10 | Differentiate each term with respect to x. The term three y is three times a function of x. | $\frac{d}{dx}(2x) + \frac{d}{dx}(3y) = \frac{d}{dx}(\sin x)$, then $2 + 3\frac{dy}{dx} = \cos x$. |
-| 1:10-1:30 | This is now a linear equation for dy by dx. Pause and solve it. | $2 + 3\frac{dy}{dx} = \cos x$ |
-| 1:30-2:00 | Subtract two and divide by three. Notice that the answer contains only x here. | $\frac{dy}{dx} = \frac{\cos x - 2}{3}$ |
-
-**8. Equations and diagrams**
-
-- $2 + 3\frac{dy}{dx} = \cos x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{d}{dx}(3y)$? | $3\frac{dy}{dx}$ |
-| 1:15 | Solve $2 + 3\frac{dy}{dx} = \cos x$ for $\frac{dy}{dx}$. | $\frac{\cos x - 2}{3}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $4x + 5y = \cos x$. Answer: $-\frac{4 + \sin x}{5}$
-2. Find $\frac{dy}{dx}$ if $x - 7y = x^3$. Answer: $\frac{1 - 3x^2}{7}$
-
-#### Video C5-V454: Solved: 2x Plus 3y Equals Sine y
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V454 (slot M4.S42.T42.C180.VID1) |
-| 2. Title | Solved: 2x Plus 3y Equals Sine y |
-| 3. Covered concept | Implicit differentiation with y on both sides |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $2x + 3y = \sin y$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q2 |
-| 11. Key takeaway | When $y$ appears on both sides, collect every term with $\frac{dy}{dx}$ before dividing. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for two x plus three y equals sine y. Pause and try it first. | $2x + 3y = \sin y$ |
-| 0:35-1:15 | This looks like the previous kind, but the right side now depends on y. The chain rule gives cos y times dy by dx. | $2 + 3\frac{dy}{dx} = \cos y\frac{dy}{dx}$ |
-| 1:15-1:45 | Both sides carry dy by dx. Pause, gather them together and solve. | $2 + 3\frac{dy}{dx} = \cos y\frac{dy}{dx}$ |
-| 1:45-2:30 | We get two equals cos y minus three, all times dy by dx. Since cos y is never as large as three, we may always divide. | $2 = (\cos y - 3)\frac{dy}{dx}$, so $\frac{dy}{dx} = \frac{2}{\cos y - 3}$. |
-
-**8. Equations and diagrams**
-
-- $2 = (\cos y - 3)\frac{dy}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. How does $\sin y$ differentiate with respect to $x$? | $\cos y\frac{dy}{dx}$ |
-| 1:30 | Solve $2 + 3\frac{dy}{dx} = \cos y\frac{dy}{dx}$ for $\frac{dy}{dx}$. | $\frac{2}{\cos y - 3}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x + 4y = \cos y$. Answer: $-\frac{1}{4 + \sin y}$
-2. Find $\frac{dy}{dx}$ if $3x + y = \tan y$, where $\sec^2 y \ne 1$. Answer: $\frac{3}{\sec^2 y - 1}$
-
-#### Video C5-V455: Solved: ax Plus by Squared
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V455 (slot M4.S42.T42.C182.VID1) |
-| 2. Title | Solved: ax Plus by Squared |
-| 3. Covered concept | Implicit differentiation with constants |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $ax + by^2 = \cos y$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q3 |
-| 11. Key takeaway | Constants stay as multipliers; only the variables change with respect to the independent variable. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for a x plus b y squared equals cos y. Here a and b are constants. Pause and try it first. | $ax + by^2 = \cos y$ |
-| 0:35-1:25 | Term by term. a x gives a. b y squared gives two b y times dy by dx. Cos y gives minus sine y times dy by dx. | $a + 2by\frac{dy}{dx} = -\sin y\frac{dy}{dx}$ |
-| 1:25-2:00 | Bring the derivative terms to one side. Pause and finish. | $a + 2by\frac{dy}{dx} = -\sin y\frac{dy}{dx}$ |
-| 2:00-2:30 | Factor, then divide by two b y plus sine y, provided it is not zero. | $(2by + \sin y)\frac{dy}{dx} = -a$, so $\frac{dy}{dx} = -\frac{a}{2by + \sin y}$. |
-
-**8. Equations and diagrams**
-
-- $(2by + \sin y)\frac{dy}{dx} = -a$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Differentiate $by^2$ with respect to $x$. | $2by\frac{dy}{dx}$ |
-| 1:40 | Collect the terms in $\frac{dy}{dx}$ and solve. | $-\frac{a}{2by + \sin y}$ |
-
-**13. Post-video check**
-
-1. Here $a$ and $b$ are constants. Find $\frac{dy}{dx}$ if $ax^2 + by = \sin y$, where $\cos y \ne b$. Answer: $\frac{2ax}{\cos y - b}$
-2. Find $\frac{dy}{dx}$ if $px + qy^3 = 1$, where $p$ and $q$ are constants and $qy \ne 0$. Answer: $-\frac{p}{3qy^2}$
-
-#### Video C5-V456: Solved: A Product Term in an Implicit Relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V456 (slot M4.S42.T42.C184.VID1) |
-| 2. Title | Solved: A Product Term in an Implicit Relation |
-| 3. Covered concept | Implicit differentiation using the product rule |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $xy + y^2 = \tan x + y$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q4 |
-| 11. Key takeaway | Use the product rule on mixed terms and look for the unknown derivative on both sides. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x y plus y squared equals tan x plus y. Pause and try it first. | $xy + y^2 = \tan x + y$ |
-| 0:35-1:15 | The first term is a product of x and a function of x, so the product rule applies. The second is a square of y, so the chain rule applies. | $\frac{d}{dx}(xy) = y + x\frac{dy}{dx}$ and $\frac{d}{dx}(y^2) = 2y\frac{dy}{dx}$. |
-| 1:15-1:55 | Now the right side. Pause and differentiate both of its terms. | $\frac{d}{dx}(\tan x + y)$ |
-| 1:55-2:30 | Sec squared x plus dy by dx. The y on the right must not be forgotten. Pause and solve for the derivative. | $y + x\frac{dy}{dx} + 2y\frac{dy}{dx} = \sec^2 x + \frac{dy}{dx}$ |
-| 2:30-3:00 | Gather the derivative terms on the left and everything else on the right, then divide. | $(x + 2y - 1)\frac{dy}{dx} = \sec^2 x - y$, so $\frac{dy}{dx} = \frac{\sec^2 x - y}{x + 2y - 1}$, $x + 2y \ne 1$. |
-
-**8. Equations and diagrams**
-
-- $y + x\frac{dy}{dx} + 2y\frac{dy}{dx} = \sec^2 x + \frac{dy}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Differentiate the product $xy$ with respect to $x$. | $y + x\frac{dy}{dx}$ |
-| 1:30 | Differentiate $\tan x + y$ with respect to $x$. | $\sec^2 x + \frac{dy}{dx}$ |
-| 2:15 | Now solve for $\frac{dy}{dx}$. | $\frac{\sec^2 x - y}{x + 2y - 1}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $xy + x = \sin y$, where $\cos y \ne x$. Answer: $\frac{y + 1}{\cos y - x}$
-2. Find $\frac{dy}{dx}$ if $x^2 + 3xy = 4$, $x \ne 0$. Answer: $-\frac{2x + 3y}{3x}$
-
-#### Video C5-V457: Solved: A Tilted Quadratic Relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V457 (slot M4.S42.T42.C186.VID1) |
-| 2. Title | Solved: A Tilted Quadratic Relation |
-| 3. Covered concept | Implicit differentiation of a quadratic relation |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $x^2 + xy + y^2 = 100$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q5 |
-| 11. Key takeaway | The derivative of a constant right side is zero. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x squared plus x y plus y squared equals one hundred. Pause and try it first. | $x^2 + xy + y^2 = 100$ |
-| 0:35-1:15 | Three terms on the left and a constant on the right. The constant will vanish on differentiating. | $2x + \left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$ |
-| 1:15-1:45 | Pause and solve this for dy by dx. | $2x + y + (x + 2y)\frac{dy}{dx} = 0$ |
-| 1:45-2:30 | Move two x plus y across and divide by x plus two y, where that is not zero. | $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$, $x + 2y \ne 0$. |
-
-**8. Equations and diagrams**
-
-- $2x + y + (x + 2y)\frac{dy}{dx} = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is the derivative of $xy$ with respect to $x$? | $y + x\frac{dy}{dx}$ |
-| 1:30 | Solve $2x + y + (x + 2y)\frac{dy}{dx} = 0$. | $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x^2 - xy + y^2 = 7$, where $x \ne 2y$. Answer: $\frac{y - 2x}{2y - x}$
-2. Find the slope of $x^2 + xy = 6$ at the point $(2, 1)$. Answer: $-\frac{5}{2}$
-
-#### Video C5-V458: Solved: A Cubic Relation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V458 (slot M4.S42.T42.C188.VID1) |
-| 2. Title | Solved: A Cubic Relation |
-| 3. Covered concept | Implicit differentiation with two product terms |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $x^3 + x^2 y + x y^2 + y^3 = 81$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q6 |
-| 11. Key takeaway | Apply the product rule to every mixed term before grouping. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find dy by dx for x cubed plus x squared y plus x y squared plus y cubed equals eighty one. Pause and try it first. | $x^3 + x^2 y + xy^2 + y^3 = 81$ |
-| 0:40-1:30 | x cubed gives three x squared. x squared y is a product: two x y plus x squared times dy by dx. x y squared is a product too: y squared plus two x y times dy by dx. y cubed gives three y squared times dy by dx. | $3x^2 + 2xy + x^2\frac{dy}{dx} + y^2 + 2xy\frac{dy}{dx} + 3y^2\frac{dy}{dx} = 0$ |
-| 1:30-2:15 | Three terms carry the derivative. Pause, group them and solve. | The line above with the three derivative terms underlined. |
-| 2:15-3:00 | The divisor is x plus y, squared, plus two y squared. It is zero only at the origin, which is not on this curve, so it never vanishes here. | $\frac{dy}{dx} = -\frac{3x^2 + 2xy + y^2}{x^2 + 2xy + 3y^2}$ |
-
-**8. Equations and diagrams**
-
-- $(x^2 + 2xy + 3y^2)\frac{dy}{dx} = -(3x^2 + 2xy + y^2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which of the four terms on the left need the product rule? | $x^2 y$ and $xy^2$ |
-| 1:50 | Group the terms in $\frac{dy}{dx}$ and solve. | $-\frac{3x^2 + 2xy + y^2}{x^2 + 2xy + 3y^2}$ |
-
-**13. Post-video check**
-
-1. Differentiate $x^3 y^2$ with respect to $x$, where $y$ depends on $x$. Answer: $3x^2 y^2 + 2x^3 y\frac{dy}{dx}$
-2. Find $\frac{dy}{dx}$ if $x^2 y + y^3 = 2$. Answer: $-\frac{2xy}{x^2 + 3y^2}$
-
-#### Video C5-V459: Solved: Sine Squared y Plus Cosine xy
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V459 (slot M4.S42.T42.C190.VID1) |
-| 2. Title | Solved: Sine Squared y Plus Cosine xy |
-| 3. Covered concept | Implicit differentiation with trigonometric terms |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $\sin^2 y + \cos xy = \kappa$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q7 |
-| 11. Key takeaway | Peel the layers one at a time and keep the bracket from the product rule. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find dy by dx for sine squared y plus cosine of x y equals kappa, a constant. Pause and try it first. | $\sin^2 y + \cos xy = \kappa$ |
-| 0:40-1:15 | Sine squared y has three layers: a square, a sine and y itself. | $\frac{d}{dx}(\sin^2 y) = 2\sin y\cos y\frac{dy}{dx} = \sin 2y\frac{dy}{dx}$ |
-| 1:15-2:05 | Now the cosine of the product. Pause and differentiate it. | $\frac{d}{dx}(\cos xy)$ |
-| 2:05-2:55 | Minus sine x y, times y plus x dy by dx. Kappa is constant, so the right side is zero. Pause and solve. | $\sin 2y\frac{dy}{dx} - \sin xy\left(y + x\frac{dy}{dx}\right) = 0$ |
-| 2:55-3:30 | Put the derivative terms together and divide, where the divisor is not zero. | $(\sin 2y - x\sin xy)\frac{dy}{dx} = y\sin xy$, so $\frac{dy}{dx} = \frac{y\sin xy}{\sin 2y - x\sin xy}$. |
-
-**8. Equations and diagrams**
-
-- $\sin 2y\frac{dy}{dx} - \sin xy\left(y + x\frac{dy}{dx}\right) = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Differentiate $\sin^2 y$ with respect to $x$. | $2\sin y\cos y\frac{dy}{dx}$ |
-| 1:35 | Differentiate $\cos xy$ with respect to $x$. | $-\sin xy\left(y + x\frac{dy}{dx}\right)$ |
-| 2:30 | Solve for $\frac{dy}{dx}$. | $\frac{y\sin xy}{\sin 2y - x\sin xy}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\cos^2 y$ with respect to $x$, where $y$ depends on $x$. Answer: $-\sin 2y\frac{dy}{dx}$
-2. Find $\frac{dy}{dx}$ if $y + \cos xy = 1$, where $x\sin xy \ne 1$. Answer: $\frac{y\sin xy}{1 - x\sin xy}$
-
-#### Video C5-V460: Solved: Sine Squared x Plus Cosine Squared y
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V460 (slot M4.S42.T42.C192.VID1) |
-| 2. Title | Solved: Sine Squared x Plus Cosine Squared y |
-| 3. Covered concept | Implicit differentiation of squared trigonometric terms |
-| 4. Book pages | 125 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ from $\sin^2 x + \cos^2 y = 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q8 |
-| 11. Key takeaway | The square of a trigonometric function of $y$ needs both the power rule and the factor $\frac{dy}{dx}$. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for sine squared x plus cos squared y equals one. Pause and try it first. | $\sin^2 x + \cos^2 y = 1$ |
-| 0:35-1:10 | Do not be tempted to use the identity: the two angles are different. Differentiate both squares by the chain rule. | $2\sin x\cos x + 2\cos y(-\sin y)\frac{dy}{dx} = 0$ |
-| 1:10-1:50 | Each product is a double angle sine. Pause and solve for dy by dx. | $\sin 2x - \sin 2y\frac{dy}{dx} = 0$ |
-| 1:50-2:30 | Move one term across and divide, where sine two y is not zero. | $\frac{dy}{dx} = \frac{\sin 2x}{\sin 2y}$, $\sin 2y \ne 0$. |
-
-**8. Equations and diagrams**
-
-- $\sin 2x - \sin 2y\frac{dy}{dx} = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Differentiate $\sin^2 x$ with respect to $x$. | $2\sin x\cos x = \sin 2x$ |
-| 1:30 | Solve $\sin 2x - \sin 2y\frac{dy}{dx} = 0$. | $\frac{dy}{dx} = \frac{\sin 2x}{\sin 2y}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $\sin^2 x + \sin^2 y = 1$, where $\sin 2y \ne 0$. Answer: $-\frac{\sin 2x}{\sin 2y}$
-2. Find $\frac{dy}{dx}$ if $\tan x + \tan y = 1$. Answer: $-\frac{\sec^2 x}{\sec^2 y}$
-
-#### Video C5-V461: Solved: The Derivative of Inverse Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V461 (slot M4.S44.T44.C196.VID1) |
-| 2. Title | Solved: The Derivative of Inverse Sine |
-| 3. Covered concept | Derivation of the derivative of inverse sine |
-| 4. Book pages | 124 |
-| 5. Learning objective | Derive $\frac{d}{dx}(\sin^{-1} x)$ and find where it holds. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 24 |
-| 11. Key takeaway | $\frac{d}{dx}(\sin^{-1} x) = \frac{1}{\sqrt{1 - x^2}}$ on $(-1, 1)$. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the derivative of f of x equals inverse sine x, assuming it exists. Pause and try it first. | $f(x) = \sin^{-1} x$ |
-| 0:40-1:20 | Let y be inverse sine x. Then x equals sine y, with y between minus half pi and half pi. Now differentiate both sides with respect to x. | $y = \sin^{-1} x$, $x = \sin y$, $1 = \cos y\frac{dy}{dx}$. |
-| 1:20-2:05 | To divide by cos y we need it to be non zero. Pause: which values of x must we leave out? | $\frac{dy}{dx} = \frac{1}{\cos y}$ |
-| 2:05-2:55 | Cos y vanishes at y equal to plus or minus half pi, that is at x equal to plus or minus one. For x strictly between them, pause and express cos y through x. | $x \in (-1, 1)$ and $\cos^2 y = 1 - \sin^2 y$. |
-| 2:55-3:30 | Here y lies strictly between minus half pi and half pi, where cosine is positive. So we take the positive root. | $\cos y = \sqrt{1 - x^2}$, so $\frac{dy}{dx} = \frac{1}{\sqrt{1 - x^2}}$ for $x \in (-1, 1)$. |
-
-**8. Equations and diagrams**
-
-- $1 = \cos y\frac{dy}{dx}$
-- $\cos^2 y = 1 - x^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Rewrite $y = \sin^{-1} x$ without the inverse function. | $x = \sin y$ |
-| 1:40 | In $1 = \cos y\frac{dy}{dx}$, for which $x$ is $\cos y \ne 0$? | $x \ne \pm 1$, that is $x \in (-1, 1)$ |
-| 2:30 | For $-\frac{\pi}{2} < y < \frac{\pi}{2}$ and $\sin y = x$, express $\cos y$ through $x$. | $\cos y = \sqrt{1 - x^2}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^{-1}(4x)$ for $-\frac{1}{4} < x < \frac{1}{4}$. Answer: $\frac{4}{\sqrt{1 - 16x^2}}$
-2. What is the slope of $y = \sin^{-1} x$ at $x = \frac{3}{5}$? Answer: $\frac{5}{4}$
-
-#### Video C5-V462: Solved: Inverse Sine of a Double Angle Form
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V462 (slot M4.S46.T46.C200.VID1) |
-| 2. Title | Solved: Inverse Sine of a Double Angle Form |
-| 3. Covered concept | A substitution whose result depends on the interval |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\sin^{-1}\left(\frac{2x}{1 + x^2}\right)$ on every interval where it is differentiable. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q9 |
-| 11. Key takeaway | When no interval is given, split the real line where the new angle leaves the principal branch. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx for y equals inverse sine of two x over one plus x squared. Notice that no interval is given. Pause and try it first. | $y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$ |
-| 0:30-1:10 | Let x be tan theta, with theta between minus half pi and half pi. Pause: what does the fraction become? | $x = \tan\theta$, $-\frac{\pi}{2} < \theta < \frac{\pi}{2}$. |
-| 1:10-1:55 | It is sine of two theta. But two theta runs from minus pi to pi, which is wider than the principal branch. Pause: for which x is two theta on that branch? | $y = \sin^{-1}(\sin 2\theta)$, $-\pi < 2\theta < \pi$. |
-| 1:55-2:40 | Exactly for x from minus one to one. There y equals two theta. Now take x greater than one. Pause: what is inverse sine of sine two theta then? | For $\vert x\vert  \le 1$: $y = 2\tan^{-1} x$. For $x > 1$: $\frac{\pi}{2} < 2\theta < \pi$. |
-| 2:40-3:20 | It is pi minus two theta. In the same way, for x less than minus one it is minus pi minus two theta. | $x > 1$: $y = \pi - 2\tan^{-1} x$; $x < -1$: $y = -\pi - 2\tan^{-1} x$. |
-| 3:20-4:00 | Differentiate each piece. Inside the interval the slope is two over one plus x squared; outside it is the negative of that. At plus and minus one the two sides disagree, so there is no derivative there. | $\frac{dy}{dx} = \frac{2}{1 + x^2}$ for $\vert x\vert  < 1$ and $-\frac{2}{1 + x^2}$ for $\vert x\vert  > 1$; a sketch of the graph with corners at $x = \pm 1$. |
-
-**8. Equations and diagrams**
-
-- $\sin 2\theta = \frac{2\tan\theta}{1 + \tan^2\theta}$
-- Graph of $y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$ with corners at $x = \pm 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. Which substitution suits $\frac{2x}{1 + x^2}$? | $x = \tan\theta$ |
-| 0:50 | With $x = \tan\theta$, simplify $\frac{2x}{1 + x^2}$. | $\sin 2\theta$ |
-| 1:35 | For which $x$ does $2\theta$ lie in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$? | $-1 \le x \le 1$ |
-| 2:25 | If $\frac{\pi}{2} < 2\theta < \pi$, what is $\sin^{-1}(\sin 2\theta)$? | $\pi - 2\theta$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^{-1}\left(\frac{4x}{1 + 4x^2}\right)$ for $-\frac{1}{2} < x < \frac{1}{2}$. Answer: $\frac{4}{1 + 4x^2}$
-2. Differentiate $\sin^{-1}\left(\frac{4x}{1 + 4x^2}\right)$ for $x > \frac{1}{2}$. Answer: $-\frac{4}{1 + 4x^2}$
-
-#### Video C5-V463: Solved: Inverse Tangent of a Triple Angle Form
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V463 (slot M4.S46.T46.C202.VID1) |
-| 2. Title | Solved: Inverse Tangent of a Triple Angle Form |
-| 3. Covered concept | Simplifying with a triple angle tangent identity |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\tan^{-1}\left(\frac{3x - x^3}{1 - 3x^2}\right)$ on the given interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q10 |
-| 11. Key takeaway | The given interval is exactly what lets the inverse tangent cancel. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find dy by dx for y equals inverse tan of three x minus x cubed over one minus three x squared, with x between minus and plus one over root three. Pause and try it first. | $y = \tan^{-1}\left(\frac{3x - x^3}{1 - 3x^2}\right)$, $-\frac{1}{\sqrt{3}} < x < \frac{1}{\sqrt{3}}$. |
-| 0:40-1:15 | The shape is the triple angle formula for tangent. Put x equals tan theta. | $x = \tan\theta$, $\frac{3x - x^3}{1 - 3x^2} = \tan 3\theta$. |
-| 1:15-2:00 | Now translate the interval. Theta lies between minus and plus pi by six. Pause: where does three theta lie? | $-\frac{\pi}{6} < \theta < \frac{\pi}{6}$ |
-| 2:00-2:30 | Between minus and plus half pi, the principal branch of inverse tangent. So the inverse cancels. | $y = \tan^{-1}(\tan 3\theta) = 3\theta = 3\tan^{-1} x$ |
-| 2:30-3:00 | Differentiate: three times one over one plus x squared. | $\frac{dy}{dx} = \frac{3}{1 + x^2}$ |
-
-**8. Equations and diagrams**
-
-- $\tan 3\theta = \frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which substitution turns the fraction into a single tangent? | $x = \tan\theta$ |
-| 1:35 | If $-\frac{\pi}{6} < \theta < \frac{\pi}{6}$, which interval contains $3\theta$? | $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ |
-
-**13. Post-video check**
-
-1. For $-\frac{1}{2} < x < \frac{1}{2}$, differentiate $\tan^{-1}\left(\frac{4x}{1 - 4x^2}\right)$. Answer: $\frac{4}{1 + 4x^2}$
-2. If $x = \tan\theta$ with $\frac{1}{\sqrt{3}} < x < 1$, in which interval does $3\theta$ lie? Answer: $\left(\frac{\pi}{2}, \frac{3\pi}{4}\right)$
-
-#### Video C5-V464: Solved: Inverse Cosine of a Double Angle Form
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V464 (slot M4.S46.T46.C204.VID1) |
-| 2. Title | Solved: Inverse Cosine of a Double Angle Form |
-| 3. Covered concept | Simplifying an inverse cosine with a double angle |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$ for $0 < x < 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q11 |
-| 11. Key takeaway | Inverse cosine cancels for angles in $[0, \pi]$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for y equals inverse cos of one minus x squared over one plus x squared, with x between zero and one. Pause and try it first. | $y = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$, $0 < x < 1$. |
-| 0:35-1:15 | Put x equals tan theta. The fraction is one of the forms of cosine of two theta. | $x = \tan\theta$, $\frac{1 - \tan^2\theta}{1 + \tan^2\theta} = \cos 2\theta$. |
-| 1:15-2:05 | For x from zero to one, theta runs from zero to pi by four. Pause: where is two theta, and may inverse cosine cancel? | $0 < \theta < \frac{\pi}{4}$ |
-| 2:05-2:30 | Two theta lies between zero and half pi, inside the range of inverse cosine. | $y = 2\theta = 2\tan^{-1} x$ |
-| 2:30-3:00 | Differentiate. | $\frac{dy}{dx} = \frac{2}{1 + x^2}$ |
-
-**8. Equations and diagrams**
-
-- $\cos 2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which substitution turns the fraction into a single cosine? | $x = \tan\theta$ |
-| 1:40 | For $0 < \theta < \frac{\pi}{4}$, where does $2\theta$ lie, and is $\cos^{-1}(\cos 2\theta) = 2\theta$? | In $\left(0, \frac{\pi}{2}\right)$; yes, since this is inside $[0, \pi]$. |
-
-**13. Post-video check**
-
-1. For $-1 < x < 0$, write $\cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$ in terms of $\tan^{-1} x$. Answer: $-2\tan^{-1} x$
-2. For $x > 0$, differentiate $\cos^{-1}\left(\frac{1 - 9x^2}{1 + 9x^2}\right)$. Answer: $\frac{6}{1 + 9x^2}$
-
-#### Video C5-V465: Solved: Inverse Sine of a Cosine Form
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V465 (slot M4.S46.T46.C206.VID1) |
-| 2. Title | Solved: Inverse Sine of a Cosine Form |
-| 3. Covered concept | Changing a cosine into a sine before cancelling |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\sin^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$ for $0 < x < 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q12 |
-| 11. Key takeaway | Match the inner function to the outer inverse before cancelling. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for y equals inverse sine of one minus x squared over one plus x squared, with x between zero and one. Pause and try it first. | $y = \sin^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$, $0 < x < 1$. |
-| 0:35-1:00 | With x equals tan theta and theta between zero and pi by four, the fraction is cosine of two theta. | $y = \sin^{-1}(\cos 2\theta)$ |
-| 1:00-1:45 | Inverse sine can only undo a sine. Pause and rewrite the cosine as a sine. | $\cos 2\theta = \sin(?)$ |
-| 1:45-2:25 | It is the sine of half pi minus two theta. That angle lies between zero and half pi, so the inverse cancels. | $y = \sin^{-1}\left(\sin\left(\frac{\pi}{2} - 2\theta\right)\right) = \frac{\pi}{2} - 2\tan^{-1} x$ |
-| 2:25-3:00 | Half pi is a constant. The derivative is minus two over one plus x squared. | $\frac{dy}{dx} = -\frac{2}{1 + x^2}$ |
-
-**8. Equations and diagrams**
-
-- $\cos 2\theta = \sin\left(\frac{\pi}{2} - 2\theta\right)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which substitution turns the fraction into a single cosine? | $x = \tan\theta$ |
-| 1:20 | Write $\cos 2\theta$ as the sine of another angle on the principal branch, for $0 < \theta < \frac{\pi}{4}$. | $\sin\left(\frac{\pi}{2} - 2\theta\right)$ |
-
-**13. Post-video check**
-
-1. Write $\sin^{-1}(\cos\alpha)$ for $0 \le \alpha \le \pi$. Answer: $\frac{\pi}{2} - \alpha$
-2. Differentiate $\sin^{-1}(\cos(\tan^{-1} x))$ for $x > 0$. Answer: $-\frac{1}{1 + x^2}$
-
-#### Video C5-V466: Solved: Inverse Cosine of a Sine Form
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V466 (slot M4.S46.T46.C208.VID1) |
-| 2. Title | Solved: Inverse Cosine of a Sine Form |
-| 3. Covered concept | Changing a sine into a cosine before cancelling |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\cos^{-1}\left(\frac{2x}{1 + x^2}\right)$ for $-1 < x < 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q13 |
-| 11. Key takeaway | Check that the complementary angle lies in the range of the inverse function. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for y equals inverse cos of two x over one plus x squared, with x between minus one and one. Pause and try it first. | $y = \cos^{-1}\left(\frac{2x}{1 + x^2}\right)$, $-1 < x < 1$. |
-| 0:35-1:10 | Put x equals tan theta, so theta lies between minus and plus pi by four. The fraction is sine of two theta, and sine of two theta is the cosine of half pi minus two theta. | $y = \cos^{-1}(\sin 2\theta) = \cos^{-1}\left(\cos\left(\frac{\pi}{2} - 2\theta\right)\right)$ |
-| 1:10-1:55 | Before cancelling, pause: in which interval does half pi minus two theta lie? | $-\frac{\pi}{4} < \theta < \frac{\pi}{4}$ |
-| 1:55-2:30 | From zero to pi, the range of inverse cosine. So we may cancel. | $y = \frac{\pi}{2} - 2\theta = \frac{\pi}{2} - 2\tan^{-1} x$ |
-| 2:30-3:00 | Differentiate. | $\frac{dy}{dx} = -\frac{2}{1 + x^2}$ |
-
-**8. Equations and diagrams**
-
-- $\sin 2\theta = \cos\left(\frac{\pi}{2} - 2\theta\right)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What does $\frac{2x}{1 + x^2}$ become when $x = \tan\theta$? | $\sin 2\theta$ |
-| 1:30 | For $-\frac{\pi}{4} < \theta < \frac{\pi}{4}$, in which interval does $\frac{\pi}{2} - 2\theta$ lie? | $(0, \pi)$ |
-
-**13. Post-video check**
-
-1. For $-1 < x < 1$, find $\cos^{-1}\left(\frac{2x}{1 + x^2}\right) + \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$. Answer: $\frac{\pi}{2}$
-2. For $-\frac{1}{3} < x < \frac{1}{3}$, differentiate $\cos^{-1}\left(\frac{6x}{1 + 9x^2}\right)$. Answer: $-\frac{6}{1 + 9x^2}$
-
-#### Video C5-V467: Solved: Inverse Sine with a Square Root
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V467 (slot M4.S46.T46.C210.VID1) |
-| 2. Title | Solved: Inverse Sine with a Square Root |
-| 3. Covered concept | The substitution x equals sine theta |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\sin^{-1}(2x\sqrt{1 - x^2})$ on the given interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q14 |
-| 11. Key takeaway | Use the interval twice: to remove the square root and to cancel the inverse. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find dy by dx for y equals inverse sine of two x times the root of one minus x squared, with x between minus and plus one over root two. Pause and try it first. | $y = \sin^{-1}(2x\sqrt{1 - x^2})$, $-\frac{1}{\sqrt{2}} < x < \frac{1}{\sqrt{2}}$. |
-| 0:40-1:15 | The root of one minus x squared asks for x equals sine theta. The interval for x gives theta between minus and plus pi by four. | $x = \sin\theta$, $-\frac{\pi}{4} < \theta < \frac{\pi}{4}$. |
-| 1:15-2:15 | Pause: simplify the expression inside, and say where two theta lies. | $2x\sqrt{1 - x^2}$ with $x = \sin\theta$. |
-| 2:15-2:55 | Cosine is positive here, so the root is cos theta, and the inside is sine of two theta. Two theta is on the principal branch. | $y = \sin^{-1}(\sin 2\theta) = 2\theta = 2\sin^{-1} x$ |
-| 2:55-3:30 | Differentiate: two over the root of one minus x squared. | $\frac{dy}{dx} = \frac{2}{\sqrt{1 - x^2}}$ |
-
-**8. Equations and diagrams**
-
-- $2\sin\theta\cos\theta = \sin 2\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which substitution removes the root in $\sqrt{1 - x^2}$? | $x = \sin\theta$ |
-| 1:45 | With $x = \sin\theta$ and $-\frac{\pi}{4} < \theta < \frac{\pi}{4}$, simplify $2x\sqrt{1 - x^2}$ and locate $2\theta$. | $\sin 2\theta$, with $2\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ |
-
-**13. Post-video check**
-
-1. For $\frac{1}{\sqrt{2}} < x < 1$, write $\sin^{-1}(2x\sqrt{1 - x^2})$ using $\sin^{-1} x$. Answer: $\pi - 2\sin^{-1} x$
-2. For $-\frac{1}{2\sqrt{2}} < x < \frac{1}{2\sqrt{2}}$, differentiate $\sin^{-1}(4x\sqrt{1 - 4x^2})$. Answer: $\frac{4}{\sqrt{1 - 4x^2}}$
-
-#### Video C5-V468: Solved: Inverse Secant on a Narrow Interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V468 (slot M4.S46.T46.C212.VID1) |
-| 2. Title | Solved: Inverse Secant on a Narrow Interval |
-| 3. Covered concept | The substitution x equals cos theta for an inverse secant |
-| 4. Book pages | 125 |
-| 5. Learning objective | Differentiate $\sec^{-1}\left(\frac{1}{2x^2 - 1}\right)$ on the given interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.3 Q15 |
-| 11. Key takeaway | $\sec^{-1}(\sec t) = t$ for $t \in [0, \pi]$, $t \ne \frac{\pi}{2}$. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find dy by dx for y equals inverse secant of one over two x squared minus one, with x between zero and one over root two. Pause and try it first. | $y = \sec^{-1}\left(\frac{1}{2x^2 - 1}\right)$, $0 < x < \frac{1}{\sqrt{2}}$. |
-| 0:40-1:20 | Two x squared minus one is the cosine of a double angle if x is cos theta. The reciprocal of cosine is secant. | $x = \cos\theta$, $\frac{1}{2x^2 - 1} = \sec 2\theta$. |
-| 1:20-2:15 | Now the interval. Pause: as x runs from zero to one over root two, where does two theta lie? | $\theta = \cos^{-1} x$ |
-| 2:15-2:55 | Theta lies between pi by four and half pi, so two theta lies between half pi and pi. That is inside the principal range of inverse secant. | $y = \sec^{-1}(\sec 2\theta) = 2\theta = 2\cos^{-1} x$ |
-| 2:55-3:30 | Differentiate. The inverse cosine brings a minus sign. | $\frac{dy}{dx} = -\frac{2}{\sqrt{1 - x^2}}$ |
-
-**8. Equations and diagrams**
-
-- $\cos 2\theta = 2\cos^2\theta - 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Which substitution turns $2x^2 - 1$ into the cosine of a double angle? | $x = \cos\theta$ |
-| 1:50 | With $x = \cos\theta$ and $0 < x < \frac{1}{\sqrt{2}}$, in which interval does $2\theta$ lie? | $\left(\frac{\pi}{2}, \pi\right)$ |
-
-**13. Post-video check**
-
-1. For $-\frac{1}{\sqrt{2}} < x < 0$, differentiate $\sec^{-1}\left(\frac{1}{2x^2 - 1}\right)$. Answer: $\frac{2}{\sqrt{1 - x^2}}$
-2. For $0 < x < 1$, differentiate $\sec^{-1}\left(\frac{1}{x}\right)$. Answer: $-\frac{1}{\sqrt{1 - x^2}}$
-
 ### Tool specifications
 
 #### Tool M12-CH05-T11: Implicit Differentiation, Move by Move
@@ -8879,8 +5441,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: the principal b
 
 Find $\frac{dy}{dx}$ if $x - y = \pi$.
 
-Solution video: C5-V451 (specification under Video specifications).
-
 Solution:
 1. One way is to solve for $y$: $y = x - \pi$. Then $\frac{dy}{dx} = 1$.
 2. Alternatively, differentiate the relationship directly with respect to $x$: $\frac{d}{dx}(x - y) = \frac{d\pi}{dx}$.
@@ -8893,8 +5453,6 @@ Answer: $\frac{dy}{dx} = 1$
 
 Find $\frac{dy}{dx}$, if $y + \sin y = \cos x$.
 
-Solution video: C5-V452 (specification under Video specifications).
-
 Solution:
 1. Differentiate the relationship directly with respect to $x$: $\frac{dy}{dx} + \frac{d}{dx}(\sin y) = \frac{d}{dx}(\cos x)$.
 2. By the chain rule, $\frac{dy}{dx} + \cos y \cdot \frac{dy}{dx} = -\sin x$.
@@ -8906,8 +5464,6 @@ Answer: $\frac{dy}{dx} = -\frac{\sin x}{1 + \cos y}$, where $y \ne (2n + 1)\pi$
 **Example 24** (medium, p124)
 
 Find the derivative of $f$ given by $f(x) = \sin^{-1} x$ assuming it exists.
-
-Solution video: C5-V461 (specification under Video specifications).
 
 Solution:
 1. Let $y = \sin^{-1} x$. Then $x = \sin y$.
@@ -8926,8 +5482,6 @@ Answer: $f'(x) = \frac{1}{\sqrt{1 - x^2}}$ for $x \in (-1, 1)$
 
 Find $\frac{dy}{dx}$ in the following:  
 $2x + 3y = \sin y$
-
-Solution video: C5-V454 (specification under Video specifications).
 
 Hints:
 1. Which terms of this relation will produce the factor $\frac{dy}{dx}$ when differentiated with respect to $x$?
@@ -8951,8 +5505,6 @@ Common wrong responses:
 Find $\frac{dy}{dx}$ in the following:  
 $xy + y^2 = \tan x + y$
 
-Solution video: C5-V456 (specification under Video specifications).
-
 Hints:
 1. Which term on the left is a product of two functions of $x$?
 2. Differentiate $xy$ by the product rule and $y^2$ by the chain rule. Look carefully at the right side as well.
@@ -8973,8 +5525,6 @@ Common wrong responses:
 
 Find $\frac{dy}{dx}$ in the following:  
 $x^3 + x^2 y + x y^2 + y^3 = 81$
-
-Solution video: C5-V458 (specification under Video specifications).
 
 Hints:
 1. How many of the four terms on the left are products of a power of $x$ and a power of $y$?
@@ -8998,8 +5548,6 @@ Common wrong responses:
 Find $\frac{dy}{dx}$ in the following:  
 $y = \tan^{-1}\left(\frac{3x - x^3}{1 - 3x^2}\right)$, $-\frac{1}{\sqrt{3}} < x < \frac{1}{\sqrt{3}}$
 
-Solution video: C5-V463 (specification under Video specifications).
-
 Hints:
 1. Which trigonometric identity has the shape $\frac{3t - t^3}{1 - 3t^2}$?
 2. Put $x = \tan\theta$ and rewrite the interval of $x$ as an interval for $\theta$.
@@ -9021,8 +5569,6 @@ Common wrong responses:
 
 Find $\frac{dy}{dx}$ in the following:  
 $y = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$, $0 < x < 1$
-
-Solution video: C5-V464 (specification under Video specifications).
 
 Hints:
 1. Which double angle formula can be written using only $\tan\theta$ and has this shape?
@@ -9046,8 +5592,6 @@ Common wrong responses:
 Find $\frac{dy}{dx}$ in the following:  
 $y = \sin^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$, $0 < x < 1$
 
-Solution video: C5-V465 (specification under Video specifications).
-
 Hints:
 1. The fraction is a cosine of a double angle for a suitable substitution. Which one?
 2. Inverse sine can only cancel a sine. Which identity changes a cosine into a sine?
@@ -9069,8 +5613,6 @@ Common wrong responses:
 
 Find $\frac{dy}{dx}$ in the following:  
 $y = \sec^{-1}\left(\frac{1}{2x^2 - 1}\right)$, $0 < x < \frac{1}{\sqrt{2}}$
-
-Solution video: C5-V468 (specification under Video specifications).
 
 Hints:
 1. Which substitution turns $2x^2 - 1$ into the cosine of a double angle?
@@ -9096,8 +5638,6 @@ Common wrong responses:
 Find $\frac{dy}{dx}$ in the following:  
 $2x + 3y = \sin x$
 
-Solution video: C5-V453 (specification under Video specifications).
-
 Solution:
 1. Differentiate both sides with respect to $x$: $2 + 3\frac{dy}{dx} = \cos x$.
 2. So $\frac{dy}{dx} = \frac{\cos x - 2}{3}$.
@@ -9108,8 +5648,6 @@ Answer: $\frac{dy}{dx} = \frac{\cos x - 2}{3}$
 
 Find $\frac{dy}{dx}$ in the following:  
 $ax + by^2 = \cos y$
-
-Solution video: C5-V455 (specification under Video specifications).
 
 Solution:
 1. Here $a$ and $b$ are constants. Differentiate with respect to $x$: $a + 2by\frac{dy}{dx} = -\sin y\frac{dy}{dx}$.
@@ -9123,8 +5661,6 @@ Answer: $\frac{dy}{dx} = -\frac{a}{2by + \sin y}$, where $2by + \sin y \ne 0$
 Find $\frac{dy}{dx}$ in the following:  
 $x^2 + xy + y^2 = 100$
 
-Solution video: C5-V457 (specification under Video specifications).
-
 Solution:
 1. Differentiate with respect to $x$: $2x + \left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$.
 2. So $(x + 2y)\frac{dy}{dx} = -(2x + y)$.
@@ -9136,8 +5672,6 @@ Answer: $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$, where $x + 2y \ne 0$
 
 Find $\frac{dy}{dx}$ in the following:  
 $\sin^2 x + \cos^2 y = 1$
-
-Solution video: C5-V460 (specification under Video specifications).
 
 Solution:
 1. Differentiate with respect to $x$: $2\sin x\cos x + 2\cos y(-\sin y)\frac{dy}{dx} = 0$.
@@ -9151,8 +5685,6 @@ Answer: $\frac{dy}{dx} = \frac{\sin 2x}{\sin 2y}$, where $\sin 2y \ne 0$
 Find $\frac{dy}{dx}$ in the following:  
 $y = \cos^{-1}\left(\frac{2x}{1 + x^2}\right)$, $-1 < x < 1$
 
-Solution video: C5-V466 (specification under Video specifications).
-
 Solution:
 1. Put $x = \tan\theta$ with $-\frac{\pi}{4} < \theta < \frac{\pi}{4}$. Then $\frac{2x}{1 + x^2} = \sin 2\theta = \cos\left(\frac{\pi}{2} - 2\theta\right)$.
 2. Here $0 < \frac{\pi}{2} - 2\theta < \pi$, which is in the principal range of inverse cosine.
@@ -9161,14 +5693,12 @@ Solution:
 
 Answer: $\frac{dy}{dx} = -\frac{2}{1 + x^2}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.3, Q7** (hard, p125, (a) solved in a video)
+**Exercise 5.3, Q7** (hard, p125, (a) fully worked solution)
 
 Find $\frac{dy}{dx}$ in the following:  
 $\sin^2 y + \cos xy = \kappa$
-
-Solution video: C5-V459 (specification under Video specifications).
 
 Solution:
 1. Here $\kappa$ is a constant, so its derivative is $0$.
@@ -9179,14 +5709,12 @@ Solution:
 
 Answer: $\frac{dy}{dx} = \frac{y\sin xy}{\sin 2y - x\sin xy}$, where $\sin 2y \ne x\sin xy$
 
-**Exercise 5.3, Q9** (hard, p125, (a) solved in a video)
+**Exercise 5.3, Q9** (hard, p125, (a) fully worked solution)
 
 Find $\frac{dy}{dx}$ in the following:  
 $y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$
 
 Diagram slot (solution side): *Graph with two corners*. The graph of $y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$ for $x$ from $-4$ to $4$, rising between $x = -1$ and $x = 1$ and falling outside, with corners at $\left(-1, -\frac{\pi}{2}\right)$ and $\left(1, \frac{\pi}{2}\right)$. Drawing: White background, 16:9. Horizontal axis 'x' from −4 to 4 with ticks labelled '−4', '−1', '1', '4' and origin 'O'. Vertical axis 'y' from −2 to 2 with ticks labelled 'π/2' at 1.57 and '−π/2' at −1.57. Middle piece in blue #0072B2, smooth through (−1, −1.57), (−0.5, −0.93), (0, 0), (0.5, 0.93), (1, 1.57). Right piece in orange #E69F00, smooth through (1, 1.57), (1.5, 1.18), (2, 0.93), (3, 0.64), (4, 0.49). Left piece in orange, smooth through (−4, −0.49), (−3, −0.64), (−2, −0.93), (−1.5, −1.18), (−1, −1.57). Pink (#CC79A7) dots at (1, 1.57) labelled '(1, π/2)' and at (−1, −1.57) labelled '(−1, −π/2)'. The pieces must meet in visible sharp corners at the two dots.
-
-Solution video: C5-V462 (specification under Video specifications).
 
 Solution:
 1. The question gives no interval. Since $|2x| \le 1 + x^2$, the function is defined for all real $x$. The form of the derivative depends on where $x$ lies.
@@ -9198,12 +5726,10 @@ Solution:
 
 Answer: $\frac{dy}{dx} = \frac{2}{1 + x^2}$ for $|x| < 1$ and $\frac{dy}{dx} = -\frac{2}{1 + x^2}$ for $|x| > 1$; the derivative does not exist at $x = \pm 1$
 
-**Exercise 5.3, Q14** (hard, p125, (a) solved in a video)
+**Exercise 5.3, Q14** (hard, p125, (a) fully worked solution)
 
 Find $\frac{dy}{dx}$ in the following:  
 $y = \sin^{-1}\left(2x\sqrt{1 - x^2}\right)$, $-\frac{1}{\sqrt{2}} < x < \frac{1}{\sqrt{2}}$
-
-Solution video: C5-V467 (specification under Video specifications).
 
 Solution:
 1. Put $x = \sin\theta$. Since $-\frac{1}{\sqrt{2}} < x < \frac{1}{\sqrt{2}}$, we have $-\frac{\pi}{4} < \theta < \frac{\pi}{4}$.
@@ -9964,487 +6490,6 @@ Concept image slot: *Exponentials and logarithms on one sheet*. A concept map jo
 1. Write $\log 20 - \log 4$ as a single logarithm. Answer: $\log 5$
 2. Differentiate $e^{-x^2}$. Answer: $-2xe^{-x^2}$
 
-#### Video C5-V551: Solved: Is e to the log x Always x?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V551 (slot M5.S52.T52.C223.VID1) |
-| 2. Title | Solved: Is e to the log x Always x? |
-| 3. Covered concept | The domain behind an identity |
-| 4. Book pages | 129 |
-| 5. Learning objective | Decide for which real $x$ the statement $x = e^{\log x}$ holds. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 25 |
-| 11. Key takeaway | $x = e^{\log x}$ is true only for $x > 0$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Is it true that x equals e to the log x for all real x? Pause and decide, with a reason. | Is $x = e^{\log x}$ for all real $x$? |
-| 0:30-1:10 | An equation can only hold where both sides make sense. The right side contains log x. | $e^{\log x}$ with $\log x$ circled. |
-| 1:10-1:50 | The logarithm function takes only positive numbers. So for zero or negative x the right side does not exist. | Domain of $\log$: $\mathbb{R}^+$. |
-| 1:50-2:20 | For positive x, call the right side y. It is positive, so we may take its logarithm. Pause: what is log y? | $y = e^{\log x}$, $y > 0$. |
-| 2:20-3:00 | The exponent comes down: log x times log e, and log e is one. So log y equals log x, and therefore y equals x. The statement is true only for positive x. | $\log y = \log x \cdot \log e = \log x$, so $y = x$ for $x > 0$ only. |
-
-**8. Equations and diagrams**
-
-- $\log\left(e^{\log x}\right) = \log x \cdot \log e = \log x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. For which real $x$ does $\log x$ have a meaning? | Only for $x > 0$. |
-| 2:05 | If $y = e^{\log x}$ with $x > 0$, what is $\log y$? | $\log x \cdot \log e = \log x$ |
-
-**13. Post-video check**
-
-1. For which real $x$ is $\log(e^x) = x$ true? Answer: For all real $x$, since $e^x > 0$ always.
-2. Simplify $e^{3\log x}$ for $x > 0$. Answer: $x^3$
-
-#### Video C5-V552: Solved: Four Chain Rule Derivatives
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V552 (slot M5.S54.T54.C227.VID1) |
-| 2. Title | Solved: Four Chain Rule Derivatives |
-| 3. Covered concept | Chain rule with exponential, logarithmic and inverse trigonometric functions |
-| 4. Book pages | 129 to 130 |
-| 5. Learning objective | Differentiate four composite functions with the chain rule. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 26 |
-| 11. Key takeaway | Name the outer and inner functions, differentiate from outside to inside and multiply. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Differentiate four functions: e to the minus x, sine of log x for positive x, inverse cos of e to the x, and e to the cos x. Pause and try them first. | (i) $e^{-x}$ (ii) $\sin(\log x)$, $x > 0$ (iii) $\cos^{-1}(e^x)$ (iv) $e^{\cos x}$ |
-| 0:35-1:15 | In the first, the exponential is copied and multiplied by the derivative of minus x. | (i) $\frac{dy}{dx} = e^{-x} \cdot (-1) = -e^{-x}$ |
-| 1:15-1:50 | The second is a sine of a logarithm. Pause and differentiate it. | (ii) $y = \sin(\log x)$ |
-| 1:50-2:30 | Cos of log x, times one over x. Now the third: pause, using the rule for inverse cosine. | (ii) $\frac{\cos(\log x)}{x}$; (iii) $y = \cos^{-1}(e^x)$ |
-| 2:30-3:15 | Minus one over the root of one minus e to the two x, times e to the x. This needs x negative, so that e to the x is below one. Pause for the last one. | (iii) $-\frac{e^x}{\sqrt{1 - e^{2x}}}$, $x < 0$; (iv) $y = e^{\cos x}$ |
-| 3:15-4:00 | Copy e to the cos x and multiply by minus sine x. | (iv) $-\sin x \cdot e^{\cos x}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}e^{u} = e^{u}u'$
-- $\frac{d}{dx}\cos^{-1} u = -\frac{u'}{\sqrt{1 - u^2}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try them all first. In part (i), what is the inner function and its derivative? | $-x$, with derivative $-1$. |
-| 1:25 | Differentiate $\sin(\log x)$. | $\frac{\cos(\log x)}{x}$ |
-| 2:10 | Differentiate $\cos^{-1}(e^x)$. | $-\frac{e^x}{\sqrt{1 - e^{2x}}}$ |
-| 3:00 | Differentiate $e^{\cos x}$. | $-\sin x \cdot e^{\cos x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $e^{-4x}$. Answer: $-4e^{-4x}$
-2. Differentiate $\cos(\log x)$ for $x > 0$. Answer: $-\frac{\sin(\log x)}{x}$
-3. Differentiate $\sin^{-1}(e^x)$ for $x < 0$. Answer: $\frac{e^x}{\sqrt{1 - e^{2x}}}$
-
-#### Video C5-V553: Solved: An Exponential over a Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V553 (slot M5.S55.T55.C229.VID1) |
-| 2. Title | Solved: An Exponential over a Sine |
-| 3. Covered concept | Quotient rule with the natural exponential |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\frac{e^x}{\sin x}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q1 |
-| 11. Key takeaway | The exponential keeps its form, so it comes out as a common factor. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Differentiate e to the x over sine x. Pause and try it first. | $y = \frac{e^x}{\sin x}$ |
-| 0:35-1:05 | It is a quotient. Name the top u and the bottom v. | $u = e^x$, $v = \sin x$, $u' = e^x$, $v' = \cos x$. |
-| 1:05-1:35 | Pause and put these into the quotient rule. | $\frac{u'v - uv'}{v^2}$ |
-| 1:35-2:30 | e to the x times sine x minus e to the x times cos x, over sine squared x. Take out e to the x. The result holds wherever sine x is not zero. | $\frac{dy}{dx} = \frac{e^x(\sin x - \cos x)}{\sin^2 x}$, $x \ne n\pi$. |
-
-**8. Equations and diagrams**
-
-- $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which rule does this function need, and what are $u$ and $v$? | The quotient rule with $u = e^x$ and $v = \sin x$. |
-| 1:15 | Substitute into $\frac{u'v - uv'}{v^2}$ and simplify. | $\frac{e^x(\sin x - \cos x)}{\sin^2 x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\frac{e^x}{x}$ for $x \ne 0$. Answer: $\frac{e^x(x - 1)}{x^2}$
-2. Differentiate $e^x\sin x$. Answer: $e^x(\sin x + \cos x)$
-
-#### Video C5-V554: Solved: e to the Inverse Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V554 (slot M5.S55.T55.C231.VID1) |
-| 2. Title | Solved: e to the Inverse Sine |
-| 3. Covered concept | Chain rule with an inverse trigonometric exponent |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $e^{\sin^{-1} x}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q2 |
-| 11. Key takeaway | The exponential is copied; the derivative of the exponent multiplies it. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate e to the inverse sine x. Pause and try it first. | $y = e^{\sin^{-1} x}$ |
-| 0:30-1:00 | The exponential is outside and inverse sine sits in the exponent. | $y = e^{u}$ with $u = \sin^{-1} x$. |
-| 1:00-1:30 | Pause and multiply the two derivatives. | $\frac{dy}{dx} = e^{u}\frac{du}{dx}$ |
-| 1:30-2:00 | e to the inverse sine x over the root of one minus x squared, for x strictly between minus one and one. | $\frac{dy}{dx} = \frac{e^{\sin^{-1} x}}{\sqrt{1 - x^2}}$, $-1 < x < 1$. |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(\sin^{-1} x) = \frac{1}{\sqrt{1 - x^2}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. Which is the outer function and which the inner one? | Outer: the exponential; inner: $\sin^{-1} x$. |
-| 1:10 | Now write the derivative of $e^{\sin^{-1} x}$. | $\frac{e^{\sin^{-1} x}}{\sqrt{1 - x^2}}$ |
-
-**13. Post-video check**
-
-1. Differentiate $e^{\tan^{-1} x}$. Answer: $\frac{e^{\tan^{-1} x}}{1 + x^2}$
-2. Differentiate $e^{\cos^{-1} x}$ for $-1 < x < 1$. Answer: $-\frac{e^{\cos^{-1} x}}{\sqrt{1 - x^2}}$
-
-#### Video C5-V555: Solved: e to the x Cubed
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V555 (slot M5.S55.T55.C233.VID1) |
-| 2. Title | Solved: e to the x Cubed |
-| 3. Covered concept | Chain rule with a power in the exponent |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $e^{x^3}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q3 |
-| 11. Key takeaway | Never lower the exponent of an exponential; multiply by its derivative. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate e to the x cubed. Pause and try it first. | $y = e^{x^3}$ |
-| 0:30-1:00 | The whole of x cubed is the exponent. So the outer function is the exponential. | $y = e^{u}$, $u = x^3$. |
-| 1:00-1:30 | Differentiate the inner function first. Then pause and assemble the answer. | $\frac{du}{dx} = 3x^2$ |
-| 1:30-2:00 | Three x squared times e to the x cubed. The exponent stays as it was. | $\frac{dy}{dx} = 3x^2 e^{x^3}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = e^{u}\frac{du}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is the derivative of the exponent $x^3$? | $3x^2$ |
-| 1:15 | Now write the derivative of $e^{x^3}$. | $3x^2 e^{x^3}$ |
-
-**13. Post-video check**
-
-1. Differentiate $e^{x^6}$. Answer: $6x^5 e^{x^6}$
-2. Differentiate $e^{5x^2}$. Answer: $10x e^{5x^2}$
-
-#### Video C5-V556: Solved: Four Layers Deep
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V556 (slot M5.S55.T55.C235.VID1) |
-| 2. Title | Solved: Four Layers Deep |
-| 3. Covered concept | A long chain with sine, inverse tangent and an exponential |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\sin(\tan^{-1} e^{-x})$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q4 |
-| 11. Key takeaway | Work through the layers one at a time and keep every factor. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate sine of inverse tan of e to the minus x. Pause and try it first. | $y = \sin(\tan^{-1} e^{-x})$ |
-| 0:40-1:15 | Peel it from outside in: sine, then inverse tangent, then the exponential, then minus x. | Four nested boxes: $\sin$, $\tan^{-1}$, $e^{(\cdot)}$, $-x$. |
-| 1:15-2:00 | The outer sine gives cos of inverse tan e to the minus x. Pause: now differentiate the inverse tangent part. | $\frac{dy}{dx} = \cos(\tan^{-1} e^{-x}) \cdot \frac{d}{dx}\left(\tan^{-1} e^{-x}\right)$ |
-| 2:00-2:40 | One over one plus e to the minus two x, times the derivative of e to the minus x, which is minus e to the minus x. | $\frac{d}{dx}\left(\tan^{-1} e^{-x}\right) = -\frac{e^{-x}}{1 + e^{-2x}}$ |
-| 2:40-3:05 | Pause and put all the factors together. | The two factors side by side. |
-| 3:05-3:30 | Multiply: minus e to the minus x times cos of inverse tan e to the minus x, over one plus e to the minus two x. | $\frac{dy}{dx} = -\frac{e^{-x}\cos(\tan^{-1} e^{-x})}{1 + e^{-2x}}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\tan^{-1} u = \frac{u'}{1 + u^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. List the layers of $\sin(\tan^{-1} e^{-x})$ from outside to inside. | Sine, inverse tangent, exponential, then $-x$. |
-| 1:40 | Differentiate $\tan^{-1}(e^{-x})$. | $-\frac{e^{-x}}{1 + e^{-2x}}$ |
-| 2:50 | Combine all the factors. | $-\frac{e^{-x}\cos(\tan^{-1} e^{-x})}{1 + e^{-2x}}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\tan^{-1}(e^{2x})$. Answer: $\frac{2e^{2x}}{1 + e^{4x}}$
-2. Differentiate $\cos(\tan^{-1} x)$. Answer: $-\frac{\sin(\tan^{-1} x)}{1 + x^2}$
-
-#### Video C5-V557: Solved: Logarithm of a Cosine of an Exponential
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V557 (slot M5.S55.T55.C237.VID1) |
-| 2. Title | Solved: Logarithm of a Cosine of an Exponential |
-| 3. Covered concept | A logarithmic chain with a domain condition |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\log(\cos e^x)$ and state where it is defined. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q5 |
-| 11. Key takeaway | State the domain of the logarithm, then chain every layer. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate log of cos of e to the x. Pause and try it first. | $y = \log(\cos e^x)$ |
-| 0:40-1:20 | First the domain: the logarithm accepts only positive numbers, so we work where cos of e to the x is positive. | $\cos e^x > 0$ |
-| 1:20-1:55 | Three layers: logarithm, cosine, exponential. Pause and chain them. | $\log \to \cos \to e^x$ |
-| 1:55-2:30 | One over cos e to the x, times minus sine e to the x, times e to the x. Together that is minus e to the x tan of e to the x. | $\frac{dy}{dx} = \frac{1}{\cos e^x}\cdot(-\sin e^x)\cdot e^x = -e^x\tan(e^x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\log u = \frac{u'}{u}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. For the logarithm to make sense, what must be true of $\cos e^x$? | $\cos e^x > 0$ |
-| 1:35 | Apply the chain rule through all three layers. | $-e^x\tan(e^x)$ |
-
-**13. Post-video check**
-
-1. Differentiate $\log(\sin x)$ where $\sin x > 0$. Answer: $\cot x$
-2. Differentiate $\log(1 + \sin e^x)$ where $\sin e^x > -1$. Answer: $\frac{e^x\cos e^x}{1 + \sin e^x}$
-
-#### Video C5-V558: Solved: A Sum of Five Exponentials
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V558 (slot M5.S55.T55.C239.VID1) |
-| 2. Title | Solved: A Sum of Five Exponentials |
-| 3. Covered concept | Term by term differentiation of exponentials |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $e^x + e^{x^2} + \ldots + e^{x^5}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q6 |
-| 11. Key takeaway | Find the derivative of the general term, then write one term for each value. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate e to the x plus e to the x squared and so on up to e to the x to the fifth. Pause and try it first. | $y = e^x + e^{x^2} + \ldots + e^{x^5}$ |
-| 0:40-1:15 | First make the dots honest: there are five terms, with exponents x to x to the fifth. | $y = e^x + e^{x^2} + e^{x^3} + e^{x^4} + e^{x^5}$ |
-| 1:15-1:50 | A sum is differentiated term by term, and every term has the same shape. Pause: differentiate e to the x to the n. | General term $e^{x^n}$ |
-| 1:50-2:30 | n x to the n minus one times e to the x to the n. Now let n run from one to five and add. | $\frac{dy}{dx} = e^x + 2xe^{x^2} + 3x^2 e^{x^3} + 4x^3 e^{x^4} + 5x^4 e^{x^5}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}e^{x^n} = nx^{n - 1}e^{x^n}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Write out all five terms of the sum. | $e^x + e^{x^2} + e^{x^3} + e^{x^4} + e^{x^5}$ |
-| 1:35 | Differentiate the general term $e^{x^n}$. | $nx^{n - 1}e^{x^n}$ |
-
-**13. Post-video check**
-
-1. Differentiate $e^{2x} + e^{x^2}$. Answer: $2e^{2x} + 2xe^{x^2}$
-2. What is the derivative of $e^{x^7}$ at $x = 1$? Answer: $7e$
-
-#### Video C5-V559: Solved: A Root of an Exponential of a Root
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V559 (slot M5.S55.T55.C241.VID1) |
-| 2. Title | Solved: A Root of an Exponential of a Root |
-| 3. Covered concept | Simplifying an exponential before differentiating |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\sqrt{e^{\sqrt{x}}}$ for $x > 0$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q7 |
-| 11. Key takeaway | Simplify with the laws of exponents before you differentiate. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate the square root of e to the square root of x, for positive x. Pause and try it first. | $y = \sqrt{e^{\sqrt{x}}}$, $x > 0$. |
-| 0:40-1:15 | A square root is a power one half, and a power of a power multiplies exponents. So y is a single exponential. | $y = e^{\frac{\sqrt{x}}{2}}$ |
-| 1:15-1:50 | Pause: differentiate the new exponent. | $\frac{d}{dx}\left(\frac{\sqrt{x}}{2}\right)$ |
-| 1:50-2:30 | One over four root x. Multiply by the exponential itself and we are done. | $\frac{dy}{dx} = \frac{e^{\frac{\sqrt{x}}{2}}}{4\sqrt{x}} = \frac{\sqrt{e^{\sqrt{x}}}}{4\sqrt{x}}$ |
-
-**8. Equations and diagrams**
-
-- $\sqrt{e^{t}} = e^{\frac{t}{2}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Rewrite $\sqrt{e^{\sqrt{x}}}$ as a single power of $e$. | $e^{\frac{\sqrt{x}}{2}}$ |
-| 1:30 | Differentiate $\frac{\sqrt{x}}{2}$. | $\frac{1}{4\sqrt{x}}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sqrt{e^{x}}$. Answer: $\frac{\sqrt{e^x}}{2}$
-2. Differentiate $e^{\sqrt{x}}$ for $x > 0$. Answer: $\frac{e^{\sqrt{x}}}{2\sqrt{x}}$
-
-#### Video C5-V560: Solved: The Logarithm of a Logarithm
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V560 (slot M5.S55.T55.C243.VID1) |
-| 2. Title | Solved: The Logarithm of a Logarithm |
-| 3. Covered concept | A logarithm inside a logarithm |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\log(\log x)$ for $x > 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q8 |
-| 11. Key takeaway | Each logarithm contributes the reciprocal of its own input. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate log of log x, where x is greater than one. Pause and try it first. | $y = \log(\log x)$, $x > 1$. |
-| 0:40-1:10 | The condition guarantees that the inner logarithm is positive, so the outer one is defined. | $x > 1 \Rightarrow \log x > 0$ |
-| 1:10-1:45 | Pause and use the chain rule. | $y = \log u$, $u = \log x$. |
-| 1:45-2:30 | One over log x, times one over x. | $\frac{dy}{dx} = \frac{1}{\log x}\cdot\frac{1}{x} = \frac{1}{x\log x}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\log u = \frac{u'}{u}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Why is the condition $x > 1$ needed? | The outer logarithm needs $\log x > 0$, which means $x > 1$. |
-| 1:25 | Differentiate $\log(\log x)$. | $\frac{1}{x\log x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\log(x^4 + 1)$. Answer: $\frac{4x^3}{x^4 + 1}$
-2. Differentiate $\log(\log 2x)$ for $x > \frac{1}{2}$. Answer: $\frac{1}{x\log 2x}$
-
-#### Video C5-V561: Solved: Cosine over a Logarithm
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V561 (slot M5.S55.T55.C245.VID1) |
-| 2. Title | Solved: Cosine over a Logarithm |
-| 3. Covered concept | Quotient rule with a logarithm in the denominator |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\frac{\cos x}{\log x}$ and state its true domain. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q9 |
-| 11. Key takeaway | Check the denominator: the stated domain may still contain a point where the function is undefined. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate cos x over log x, with x greater than zero. Pause and try it first. | $y = \frac{\cos x}{\log x}$, $x > 0$. |
-| 0:40-1:25 | Look at the denominator before anything else. Log x is zero at x equals one, so the function does not exist there, although the question only says x positive. We work with x positive and not one. | $\log 1 = 0$, so the domain is $x > 0$, $x \ne 1$. |
-| 1:25-1:55 | Here u is cos x and v is log x. Pause and apply the quotient rule. | $u' = -\sin x$, $v' = \frac{1}{x}$. |
-| 1:55-2:30 | Minus sine x times log x, minus cos x over x, all over log x squared. | $\frac{dy}{dx} = \frac{-\sin x\log x - \frac{\cos x}{x}}{(\log x)^2}$ |
-| 2:30-3:00 | Multiply top and bottom by x to clear the small fraction. | $\frac{dy}{dx} = -\frac{x\sin x\log x + \cos x}{x(\log x)^2}$, $x > 0$, $x \ne 1$. |
-
-**8. Equations and diagrams**
-
-- $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. Is the function defined for every $x > 0$? | No. At $x = 1$ the denominator $\log x$ is $0$. |
-| 1:40 | Apply the quotient rule with $u = \cos x$ and $v = \log x$. | $-\frac{x\sin x\log x + \cos x}{x(\log x)^2}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\frac{\log x}{x}$ for $x > 0$. Answer: $\frac{1 - \log x}{x^2}$
-2. At which $x > 0$ is $\frac{\sin x}{\log x - 1}$ undefined? Answer: $x = e$
-
-#### Video C5-V562: Solved: Cosine of a Logarithm Plus an Exponential
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V562 (slot M5.S55.T55.C247.VID1) |
-| 2. Title | Solved: Cosine of a Logarithm Plus an Exponential |
-| 3. Covered concept | Chain rule with a sum inside a cosine |
-| 4. Book pages | 130 |
-| 5. Learning objective | Differentiate $\cos(\log x + e^x)$ for $x > 0$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.4 Q10 |
-| 11. Key takeaway | Differentiate the outer function at the unchanged inside, then multiply by the inside derivative. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Differentiate cos of log x plus e to the x, for positive x. Pause and try it first. | $y = \cos(\log x + e^x)$, $x > 0$. |
-| 0:40-1:10 | One outer function, cosine, and inside it a sum of two familiar functions. | $y = \cos u$, $u = \log x + e^x$. |
-| 1:10-1:45 | Pause: differentiate the inside. | $\frac{du}{dx}$ |
-| 1:45-2:30 | One over x plus e to the x. Cosine differentiates to minus sine, with the inside unchanged. Pause, then finish. | $\frac{du}{dx} = \frac{1}{x} + e^x$ |
-| 2:30-3:00 | Minus sine of log x plus e to the x, times one over x plus e to the x. | $\frac{dy}{dx} = -\left(\frac{1}{x} + e^x\right)\sin(\log x + e^x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\cos u = -\sin u \cdot u'$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it first. What is the inner function here? | $\log x + e^x$ |
-| 1:25 | Differentiate $\log x + e^x$. | $\frac{1}{x} + e^x$ |
-| 2:15 | Complete the chain rule. | $-\left(\frac{1}{x} + e^x\right)\sin(\log x + e^x)$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin(\log x - x)$ for $x > 0$. Answer: $\left(\frac{1}{x} - 1\right)\cos(\log x - x)$
-2. Differentiate $\cos(e^x + x^2)$. Answer: $-(e^x + 2x)\sin(e^x + x^2)$
-
 ### Tool specifications
 
 #### Tool M12-CH05-T12: Logarithm Ruler: Products Become Lengths
@@ -10678,8 +6723,6 @@ Is it true that $x = e^{\log x}$ for all real $x$?
 
 Diagram slot (solution side): *Where the two sides agree*. The graph of $y = e^{\log x}$: the ray $y = x$ for $x > 0$ with an open circle at the origin. The part of the line $y = x$ for $x \le 0$ is shown only as a faint dashed line. Drawing: White background, 16:9. Square axes with x and y from −3 to 3, equal units, axis names 'x' and 'y', origin 'O', ticks labelled '−2' and '2' on both axes. A solid green (#009E73) ray from the origin through (2, 2) to (3, 3), tagged 'y = e^(log x), x > 0'. An open circle (white fill, green rim) at (0, 0). A faint dashed grey (#6B7280) segment from (−3, −3) to just short of the origin, tagged 'not part of the graph'.
 
-Solution video: C5-V551 (specification under Video specifications).
-
 Solution:
 1. The domain of the logarithm function is the set of all positive real numbers. So the equation is not true for non-positive real numbers, where $\log x$ is not defined.
 2. Now let $y = e^{\log x}$ with $x > 0$. Then $y > 0$, so we may take logarithms.
@@ -10696,8 +6739,6 @@ Differentiate the following w.r.t. $x$:
 (iii) $\cos^{-1}(e^x)$  
 (iv) $e^{\cos x}$
 
-Solution video: C5-V552 (specification under Video specifications).
-
 Solution:
 1. (i) Let $y = e^{-x}$. By the chain rule, $\frac{dy}{dx} = e^{-x}\cdot\frac{d}{dx}(-x) = -e^{-x}$.
 2. (ii) Let $y = \sin(\log x)$. Then $\frac{dy}{dx} = \cos(\log x)\cdot\frac{d}{dx}(\log x) = \frac{\cos(\log x)}{x}$.
@@ -10712,8 +6753,6 @@ Answer: (i) $-e^{-x}$ (ii) $\frac{\cos(\log x)}{x}$ (iii) $-\frac{e^x}{\sqrt{1 -
 
 Differentiate the following w.r.t. $x$:  
 $\frac{e^x}{\sin x}$
-
-Solution video: C5-V553 (specification under Video specifications).
 
 Hints:
 1. The function is a quotient. Which function is on top and which is below?
@@ -10736,8 +6775,6 @@ Common wrong responses:
 Differentiate the following w.r.t. $x$:  
 $\log(\cos e^x)$
 
-Solution video: C5-V557 (specification under Video specifications).
-
 Hints:
 1. Name the three functions nested here, from outside to inside.
 2. What is the derivative of $\log u$ with respect to $x$ when $u$ depends on $x$?
@@ -10758,8 +6795,6 @@ Common wrong responses:
 
 Differentiate the following w.r.t. $x$:  
 $e^x + e^{x^2} + \ldots + e^{x^5}$
-
-Solution video: C5-V558 (specification under Video specifications).
 
 Hints:
 1. Write out all the terms that the dots stand for.
@@ -10782,8 +6817,6 @@ Common wrong responses:
 Differentiate the following w.r.t. $x$:  
 $\sqrt{e^{\sqrt{x}}}$, $x > 0$
 
-Solution video: C5-V559 (specification under Video specifications).
-
 Hints:
 1. Can the outer square root be written as a power, so that there is a single exponential?
 2. What is the derivative of $\sqrt{x}$ for $x > 0$?
@@ -10805,8 +6838,6 @@ Common wrong responses:
 
 Differentiate the following w.r.t. $x$:  
 $\cos(\log x + e^x)$, $x > 0$
-
-Solution video: C5-V562 (specification under Video specifications).
 
 Hints:
 1. What is the outer function, and what sits inside it?
@@ -10832,8 +6863,6 @@ Common wrong responses:
 Differentiate the following w.r.t. $x$:  
 $e^{\sin^{-1} x}$
 
-Solution video: C5-V554 (specification under Video specifications).
-
 Solution:
 1. Let $y = e^{\sin^{-1} x}$.
 2. By the chain rule, $\frac{dy}{dx} = e^{\sin^{-1} x}\cdot\frac{d}{dx}(\sin^{-1} x)$.
@@ -10846,8 +6875,6 @@ Answer: $\frac{e^{\sin^{-1} x}}{\sqrt{1 - x^2}}$, for $x \in (-1, 1)$
 Differentiate the following w.r.t. $x$:  
 $e^{x^3}$
 
-Solution video: C5-V555 (specification under Video specifications).
-
 Solution:
 1. Let $y = e^{x^3}$.
 2. By the chain rule, $\frac{dy}{dx} = e^{x^3}\cdot\frac{d}{dx}(x^3) = 3x^2 e^{x^3}$.
@@ -10859,22 +6886,18 @@ Answer: $3x^2 e^{x^3}$
 Differentiate the following w.r.t. $x$:  
 $\log(\log x)$, $x > 1$
 
-Solution video: C5-V560 (specification under Video specifications).
-
 Solution:
 1. Let $y = \log(\log x)$. For $x > 1$ we have $\log x > 0$, so $y$ is defined.
 2. By the chain rule, $\frac{dy}{dx} = \frac{1}{\log x}\cdot\frac{d}{dx}(\log x) = \frac{1}{x\log x}$.
 
 Answer: $\frac{1}{x\log x}$, for $x > 1$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.4, Q4** (hard, p130, (a) solved in a video)
+**Exercise 5.4, Q4** (hard, p130, (a) fully worked solution)
 
 Differentiate the following w.r.t. $x$:  
 $\sin(\tan^{-1} e^{-x})$
-
-Solution video: C5-V556 (specification under Video specifications).
 
 Solution:
 1. Let $y = \sin(\tan^{-1} e^{-x})$.
@@ -10884,12 +6907,10 @@ Solution:
 
 Answer: $-\frac{e^{-x}\cos(\tan^{-1} e^{-x})}{1 + e^{-2x}}$
 
-**Exercise 5.4, Q9** (medium, p130, (a) solved in a video)
+**Exercise 5.4, Q9** (medium, p130, (a) fully worked solution)
 
 Differentiate the following w.r.t. $x$:  
 $\frac{\cos x}{\log x}$, $x > 0$
-
-Solution video: C5-V561 (specification under Video specifications).
 
 Solution:
 1. Let $y = \frac{\cos x}{\log x}$. The question states $x > 0$, but $\log 1 = 0$, so $y$ is not defined at $x = 1$. We differentiate for $x > 0$, $x \ne 1$.
@@ -11632,903 +7653,6 @@ Concept image slot: *Choose the first move from the structure*. A summary chart 
 1. Differentiate $x^{5x}$, $x > 0$. Answer: $5x^{5x}(1 + \log x)$
 2. Which of these is a law of logarithms for positive $p$ and $q$: $\log pq = \log p + \log q$ or $\log(p + q) = \log p + \log q$? Answer: $\log pq = \log p + \log q$
 
-#### Video C5-V651: Example 27
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V651 (slot M6.S58.T58.C255.VID1) |
-| 2. Title | Example 27 |
-| 3. Covered concept | Differentiating the square root of a quotient |
-| 4. Book pages | 131 |
-| 5. Learning objective | Differentiate the square root of a rational expression by logarithms. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 27 |
-| 11. Key takeaway | Logarithms reduce a root of a quotient to a sum of simple terms. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate the square root of x minus three times x squared plus four, over three x squared plus four x plus five. Try it on paper first. | $y = \sqrt{\frac{(x - 3)(x^2 + 4)}{3x^2 + 4x + 5}}$ |
-| 0:30-1:20 | Take x greater than three so that every factor is positive. Taking logarithms, the root becomes a half, the product a sum and the quotient a difference. | $\log y = \frac{1}{2}[\log(x - 3) + \log(x^2 + 4) - \log(3x^2 + 4x + 5)]$ |
-| 1:20-2:10 | Differentiate both sides. Each logarithm gives the derivative of its inside over the inside. | $\frac{1}{y} \cdot \frac{dy}{dx} = \frac{1}{2}\left[\frac{1}{x - 3} + \frac{2x}{x^2 + 4} - \frac{6x + 4}{3x^2 + 4x + 5}\right]$ |
-| 2:10-3:00 | Multiply by y and write y in terms of x. That is the derivative. | $\frac{dy}{dx} = \frac{1}{2}\sqrt{\frac{(x - 3)(x^2 + 4)}{3x^2 + 4x + 5}}\left[\frac{1}{x - 3} + \frac{2x}{x^2 + 4} - \frac{6x + 4}{3x^2 + 4x + 5}\right]$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \frac{1}{2}[\log(x - 3) + \log(x^2 + 4) - \log(3x^2 + 4x + 5)]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How can you rewrite the function so that the root and the quotient disappear? | Take logarithms: $\log y = \frac{1}{2}[\log(x - 3) + \log(x^2 + 4) - \log(3x^2 + 4x + 5)]$. |
-| 1:20 | Differentiate both sides of the logarithmic equation. | $\frac{1}{y} \frac{dy}{dx} = \frac{1}{2}\left[\frac{1}{x - 3} + \frac{2x}{x^2 + 4} - \frac{6x + 4}{3x^2 + 4x + 5}\right]$ |
-
-**13. Post-video check**
-
-1. For $y = \sqrt{\frac{x + 1}{x^2 + 2}}$, $x > -1$, write $\log y$ using two logarithms. Answer: $\frac{1}{2}[\log(x + 1) - \log(x^2 + 2)]$
-2. For $y = \sqrt{(x - 2)(x + 6)}$, $x > 2$, find $\frac{1}{y} \frac{dy}{dx}$. Answer: $\frac{1}{2}\left[\frac{1}{x - 2} + \frac{1}{x + 6}\right]$
-
-#### Video C5-V652: Example 28
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V652 (slot M6.S58.T58.C257.VID1) |
-| 2. Title | Example 28 |
-| 3. Covered concept | The derivative of a positive constant raised to x |
-| 4. Book pages | 131 |
-| 5. Learning objective | Differentiate a to the x by logarithms and by rewriting it as a power of e. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 28 |
-| 11. Key takeaway | The derivative of a to the x is a to the x times log a. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate a raised to x, where a is a positive constant. Which part is moving? Try it first. | $y = a^x$, $a > 0$ |
-| 0:30-1:10 | Take logarithms. Log y equals x log a, and log a is just a constant. | $\log y = x \log a$ |
-| 1:10-1:50 | Differentiating gives one over y times dy by dx equals log a. Multiply by y. | $\frac{1}{y} \frac{dy}{dx} = \log a$, so $\frac{dy}{dx} = y \log a = a^x \log a$ |
-| 1:50-2:20 | Here is a second route to the same result. Write a to the x as a power of e before differentiating. | Alternatively: $a^x = $ left blank. |
-| 2:20-3:00 | A to the x is e raised to x log a. The chain rule gives the same power of e times log a, which is a to the x log a. | $\frac{d}{dx}(a^x) = \frac{d}{dx}(e^{x \log a}) = e^{x \log a} \frac{d}{dx}(x \log a) = a^x \log a$ |
-
-**8. Equations and diagrams**
-
-- $\log y = x \log a$
-- $a^x = e^{x \log a}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What do you get on taking logarithms of $y = a^x$? | $\log y = x \log a$ |
-| 1:10 | Differentiate $\log y = x \log a$ and find $\frac{dy}{dx}$ in terms of $x$. | $\frac{dy}{dx} = a^x \log a$ |
-| 2:20 | Write $a^x$ as a power of $e$, where $a > 0$. | $a^x = e^{x \log a}$ |
-
-**13. Post-video check**
-
-1. Differentiate $7^x$ w.r.t. $x$. Answer: $7^x \log 7$
-2. Differentiate $3^{2x}$ w.r.t. $x$. Answer: $2 \cdot 3^{2x} \log 3$
-
-#### Video C5-V653: Example 29
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V653 (slot M6.S58.T58.C259.VID1) |
-| 2. Title | Example 29 |
-| 3. Covered concept | A power of x with a trigonometric exponent |
-| 4. Book pages | 132 |
-| 5. Learning objective | Differentiate x raised to sin x by logarithmic differentiation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 29 |
-| 11. Key takeaway | Take logarithms, use the product rule, multiply back by y. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x raised to sine x, for positive x. Pause and have a go. | $y = x^{\sin x}$, $x > 0$ |
-| 0:30-1:00 | Both the base and the exponent vary. Taking logarithms gives sine x times log x. | $\log y = \sin x \log x$ |
-| 1:00-1:50 | Differentiate the right side with the product rule. Sine x times the derivative of log x, plus log x times the derivative of sine x. | $\frac{1}{y} \cdot \frac{dy}{dx} = \sin x \frac{d}{dx}(\log x) + \log x \frac{d}{dx}(\sin x) = (\sin x)\frac{1}{x} + \log x \cos x$ |
-| 1:50-2:10 | Now finish: solve for dy by dx and put y back. | $\frac{dy}{dx} = $ left blank. |
-| 2:10-3:00 | Dy by dx is x to the sine x times the bracket sine x over x plus cos x log x. Multiplying out shows two terms, one from each moving part. | $\frac{dy}{dx} = x^{\sin x}\left[\frac{\sin x}{x} + \cos x \log x\right] = x^{\sin x - 1} \cdot \sin x + x^{\sin x} \cdot \cos x \log x$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \sin x \log x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What is the first step when both base and exponent vary? | Take logarithms: $\log y = \sin x \log x$. |
-| 2:10 | Write $\frac{dy}{dx}$ in terms of $x$. | $x^{\sin x}\left[\frac{\sin x}{x} + \cos x \log x\right]$ |
-
-**13. Post-video check**
-
-1. Differentiate $x^{\cos x}$, $x > 0$. Answer: $x^{\cos x}\left[\frac{\cos x}{x} - \sin x \log x\right]$
-2. Find the derivative of $x^{\sin x}$ at $x = \frac{\pi}{2}$. Answer: $1$
-
-#### Video C5-V654: Exercise 5.5 Q1
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V654 (slot M6.S59.T59.C261.VID1) |
-| 2. Title | Exercise 5.5 Q1 |
-| 3. Covered concept | A product of three cosines |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a product of three cosine functions by logarithms. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q1 |
-| 11. Key takeaway | The logarithm of a product of cosines gives a sum of tangent terms. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate cos x times cos two x times cos three x. Try it before watching. | $y = \cos x \cdot \cos 2x \cdot \cos 3x$ |
-| 0:30-1:20 | Work where all three cosines are positive, for example between zero and pi by six. Taking logarithms turns the product into a sum. | $\log y = \log \cos x + \log \cos 2x + \log \cos 3x$ |
-| 1:20-2:10 | Each term differentiates to minus a tangent, with the inner multiple coming out in front. | $\frac{1}{y} \frac{dy}{dx} = -\tan x - 2 \tan 2x - 3 \tan 3x$ |
-| 2:10-3:00 | Multiply by y. This form needs the tangents to exist. Multiplied out, it is the product rule result, which needs no sign condition and holds at every x. | $\frac{dy}{dx} = -\cos x \cos 2x \cos 3x \,(\tan x + 2 \tan 2x + 3 \tan 3x)$; multiplied out: $-(\sin x \cos 2x \cos 3x + 2 \cos x \sin 2x \cos 3x + 3 \cos x \cos 2x \sin 3x)$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \log \cos x + \log \cos 2x + \log \cos 3x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How will you turn this product into a sum? | Take logarithms: $\log y = \log \cos x + \log \cos 2x + \log \cos 3x$. |
-| 1:20 | Find $\frac{1}{y} \frac{dy}{dx}$. | $-\tan x - 2 \tan 2x - 3 \tan 3x$ |
-
-**13. Post-video check**
-
-1. For $y = \cos x \cdot \cos 5x > 0$, find $\frac{1}{y} \frac{dy}{dx}$. Answer: $-\tan x - 5 \tan 5x$
-2. For $y = \sin x \cdot \sin 2x > 0$, find $\frac{1}{y} \frac{dy}{dx}$. Answer: $\cot x + 2 \cot 2x$
-
-#### Video C5-V655: Exercise 5.5 Q2
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V655 (slot M6.S59.T59.C263.VID1) |
-| 2. Title | Exercise 5.5 Q2 |
-| 3. Covered concept | The square root of a quotient with five linear factors |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate the square root of a quotient of linear factors by logarithms. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q2 |
-| 11. Key takeaway | A root of a quotient of linear factors differentiates into half a signed sum of reciprocals. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate the square root of x minus one times x minus two, over x minus three, x minus four, x minus five. Give it a try first. | $y = \sqrt{\frac{(x - 1)(x - 2)}{(x - 3)(x - 4)(x - 5)}}$ |
-| 0:30-1:10 | Take x greater than five, so that all five factors are positive. Now write the logarithm. | $x > 5$; $\log y = $ left blank. |
-| 1:10-2:00 | It is one half of two logarithms from the top minus three from the bottom. | $\log y = \frac{1}{2}[\log(x - 1) + \log(x - 2) - \log(x - 3) - \log(x - 4) - \log(x - 5)]$ |
-| 2:00-2:20 | Differentiate both sides, keeping the signs. | $\frac{1}{y} \frac{dy}{dx} = $ left blank. |
-| 2:20-3:20 | Five simple fractions, two with plus signs and three with minus signs. Multiply by y. The same formula holds on the other intervals where the quantity under the root is positive. | $\frac{dy}{dx} = \frac{1}{2}\sqrt{\frac{(x - 1)(x - 2)}{(x - 3)(x - 4)(x - 5)}}\left[\frac{1}{x - 1} + \frac{1}{x - 2} - \frac{1}{x - 3} - \frac{1}{x - 4} - \frac{1}{x - 5}\right]$ |
-| 3:20-4:00 | Those intervals are one to two and three to four. There, for example, log of four minus x also has derivative one over x minus four. | Radicand positive on $(1, 2)$, $(3, 4)$ and $(5, \infty)$; $\frac{d}{dx}\log(4 - x) = \frac{1}{x - 4}$. |
-
-**8. Equations and diagrams**
-
-- $\log y = \frac{1}{2}[\log(x - 1) + \log(x - 2) - \log(x - 3) - \log(x - 4) - \log(x - 5)]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which method suits this function, and what must you check before using it? | Logarithmic differentiation, on an interval where the factors allow logarithms. |
-| 1:10 | For $x > 5$, write $\log y$ as a sum and difference of logarithms. | $\frac{1}{2}[\log(x - 1) + \log(x - 2) - \log(x - 3) - \log(x - 4) - \log(x - 5)]$ |
-| 2:20 | Differentiate to find $\frac{1}{y} \frac{dy}{dx}$. | $\frac{1}{2}\left[\frac{1}{x - 1} + \frac{1}{x - 2} - \frac{1}{x - 3} - \frac{1}{x - 4} - \frac{1}{x - 5}\right]$ |
-
-**13. Post-video check**
-
-1. For $y = \sqrt{\frac{x - 6}{x - 7}}$, $x > 7$, find $\frac{1}{y} \frac{dy}{dx}$. Answer: $\frac{1}{2}\left[\frac{1}{x - 6} - \frac{1}{x - 7}\right]$
-2. For $y = \sqrt{\frac{x}{(x + 1)(x + 2)}}$, $x > 0$, find $\frac{dy}{dx}$ at $x = 1$. Answer: $\frac{1}{12\sqrt{6}}$
-
-#### Video C5-V656: Exercise 5.5 Q3
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V656 (slot M6.S59.T59.C265.VID1) |
-| 2. Title | Exercise 5.5 Q3 |
-| 3. Covered concept | A logarithm raised to a cosine |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate log x raised to cos x. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q3 |
-| 11. Key takeaway | The inner function log x brings a factor one over x. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate log x raised to cos x. Think about where this is safe, then try it. | $y = (\log x)^{\cos x}$ |
-| 0:30-1:10 | The base log x is positive when x is greater than one. Take logarithms there. The result involves the logarithm of a logarithm. | $x > 1$; $\log y = \cos x \log(\log x)$ |
-| 1:10-1:30 | Now differentiate the right side. Watch the chain inside log of log x. | $\frac{1}{y} \frac{dy}{dx} = $ left blank. |
-| 1:30-2:20 | The product rule gives cos x times one over x log x, minus sine x times log of log x. | $\frac{1}{y} \frac{dy}{dx} = \cos x \cdot \frac{1}{\log x} \cdot \frac{1}{x} - \sin x \log(\log x)$ |
-| 2:20-3:00 | Multiply by y to finish. | $\frac{dy}{dx} = (\log x)^{\cos x}\left[\frac{\cos x}{x \log x} - \sin x \log(\log x)\right]$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \cos x \log(\log x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | For which $x$ is the base positive, and what is $\log y$ there? | For $x > 1$, $\log y = \cos x \log(\log x)$. |
-| 1:30 | Differentiate $\cos x \log(\log x)$. | $\frac{\cos x}{x \log x} - \sin x \log(\log x)$ |
-
-**13. Post-video check**
-
-1. For $y = (\log x)^{x^2}$, $x > 1$, write $\log y$. Answer: $x^2 \log(\log x)$
-2. Differentiate $(\log x)^5$, $x > 0$. Answer: $\frac{5(\log x)^4}{x}$
-
-#### Video C5-V657: Exercise 5.5 Q4
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V657 (slot M6.S59.T59.C267.VID1) |
-| 2. Title | Exercise 5.5 Q4 |
-| 3. Covered concept | A difference of two powers |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a difference of two powers by treating each term separately. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q4 |
-| 11. Key takeaway | Each term of a difference is differentiated on its own. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x to the x minus two to the sine x. Plan your approach first. | $y = x^x - 2^{\sin x}$, $x > 0$ |
-| 0:30-1:10 | This is a difference, so a single logarithm will not work. Put u equal to x to the x and v equal to two to the sine x. Differentiate u first. | $u = x^x$, $v = 2^{\sin x}$; $\log u = x \log x$, so $\frac{du}{dx} = x^x(1 + \log x)$ |
-| 1:10-1:40 | Now do v in the same way. Its base is constant, its exponent is not. | $\log v = $ left blank; $\frac{dv}{dx} = $ left blank. |
-| 1:40-2:20 | Log v is sine x log two, so dv by dx is two to the sine x times cos x log two. | $\log v = \sin x \log 2$, $\frac{dv}{dx} = 2^{\sin x} \cos x \log 2$ |
-| 2:20-3:00 | Subtract the two derivatives. | $\frac{dy}{dx} = x^x(1 + \log x) - 2^{\sin x} \cos x \log 2$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{du}{dx} - \frac{dv}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Can you take one logarithm of the whole expression? What should you do? | No. Name the two terms and differentiate each separately. |
-| 1:40 | Find $\frac{dv}{dx}$ for $v = 2^{\sin x}$. | $2^{\sin x} \cos x \log 2$ |
-
-**13. Post-video check**
-
-1. Differentiate $3^{\cos x}$. Answer: $-3^{\cos x} \sin x \log 3$
-2. Differentiate $x^x - x^2$, $x > 0$. Answer: $x^x(1 + \log x) - 2x$
-
-#### Video C5-V658: Exercise 5.5 Q5
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V658 (slot M6.S59.T59.C269.VID1) |
-| 2. Title | Exercise 5.5 Q5 |
-| 3. Covered concept | A product of three powers of linear factors |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a product of powers of linear factors and simplify. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q5 |
-| 11. Key takeaway | Logarithmic differentiation of powers of linear factors leads to a quick factorised answer. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x plus three squared, times x plus four cubed, times x plus five to the fourth. Try it yourself. | $y = (x + 3)^2 \cdot (x + 4)^3 \cdot (x + 5)^4$ |
-| 0:30-1:10 | For x greater than minus three all factors are positive. Logarithms bring the powers down. | $\log y = 2 \log(x + 3) + 3 \log(x + 4) + 4 \log(x + 5)$ |
-| 1:10-1:50 | Differentiating gives three simple fractions. | $\frac{1}{y} \frac{dy}{dx} = \frac{2}{x + 3} + \frac{3}{x + 4} + \frac{4}{x + 5}$ |
-| 1:50-2:10 | Multiply by y and take out the common factor. What remains in the bracket? | $\frac{dy}{dx} = (x + 3)(x + 4)^2(x + 5)^3 \, [\ldots]$ |
-| 2:10-3:00 | The bracket is nine x squared plus seventy x plus one hundred and thirty three. The result holds for every real x. | $\frac{dy}{dx} = (x + 3)(x + 4)^2(x + 5)^3(9x^2 + 70x + 133)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{1}{y} \frac{dy}{dx} = \frac{2}{x + 3} + \frac{3}{x + 4} + \frac{4}{x + 5}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write $\log y$. | $2 \log(x + 3) + 3 \log(x + 4) + 4 \log(x + 5)$ |
-| 2:10 | After taking out $(x + 3)(x + 4)^2(x + 5)^3$, what quadratic is left? | $9x^2 + 70x + 133$ |
-
-**13. Post-video check**
-
-1. For $y = (x + 1)^3 (x + 2)^2$, $x > -1$, find $\frac{1}{y} \frac{dy}{dx}$. Answer: $\frac{3}{x + 1} + \frac{2}{x + 2}$
-2. For $y = (x + 1)^5 (x - 1)^2$, find $\frac{dy}{dx}$ at $x = 2$. Answer: $891$
-
-#### Video C5-V659: Example 30
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V659 (slot M6.S61.T61.C273.VID1) |
-| 2. Title | Example 30 |
-| 3. Covered concept | An implicit relation adding three variable powers |
-| 4. Book pages | 132 to 133 |
-| 5. Learning objective | Find dy/dx for a relation in which three variable powers add to a constant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 30 |
-| 11. Key takeaway | Differentiate each power separately, add the results to zero and solve. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx if y to the x plus x to the y plus x to the x equals a to the b. This one takes planning, so try it first. | $y^x + x^y + x^x = a^b$ |
-| 0:35-1:00 | Name the three powers u, v and w. The right side is a constant, so the three derivatives add to zero. Start with u equal to y to the x. | $u = y^x$, $v = x^y$, $w = x^x$; $\frac{du}{dx} + \frac{dv}{dx} + \frac{dw}{dx} = 0$ ... (1) |
-| 1:00-1:40 | Log u is x log y. Differentiate, remembering that y depends on x. | $\frac{du}{dx} = y^x\left[\frac{x}{y} \frac{dy}{dx} + \log y\right]$ ... (2) |
-| 1:40-2:00 | Now treat v equal to x to the y in the same way. | $\log v = y \log x$; $\frac{dv}{dx} = $ left blank. |
-| 2:00-3:00 | Dv by dx is x to the y times y over x plus log x dy by dx. For w, equal to x to the x, the derivative is x to the x times one plus log x. | $\frac{dv}{dx} = x^y\left[\frac{y}{x} + \log x \frac{dy}{dx}\right]$ ... (3); $\frac{dw}{dx} = x^x(1 + \log x)$ ... (4) |
-| 3:00-3:20 | Substitute into equation one and make dy by dx the subject. | $y^x\left(\frac{x}{y} \frac{dy}{dx} + \log y\right) + x^y\left(\frac{y}{x} + \log x \frac{dy}{dx}\right) + x^x(1 + \log x) = 0$ |
-| 3:20-4:00 | Collect the dy by dx terms. The derivative is the negative of the remaining terms over their coefficient. | $\frac{dy}{dx} = \frac{-[y^x \log y + y \cdot x^{y - 1} + x^x(1 + \log x)]}{x \cdot y^{x - 1} + x^y \log x}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{du}{dx} + \frac{dv}{dx} + \frac{dw}{dx} = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | The left side is a sum of three powers. How will you set up the work? | Put $u = y^x$, $v = x^y$, $w = x^x$; then $\frac{du}{dx} + \frac{dv}{dx} + \frac{dw}{dx} = 0$. |
-| 2:00 | For $v = x^y$, find $\frac{dv}{dx}$. | $x^y\left[\frac{y}{x} + \log x \frac{dy}{dx}\right]$ |
-| 3:20 | Solve the combined equation for $\frac{dy}{dx}$. | $\frac{-[y^x \log y + y x^{y - 1} + x^x(1 + \log x)]}{x y^{x - 1} + x^y \log x}$ |
-
-**13. Post-video check**
-
-1. For $u = y^{3x}$ with $y > 0$, find $\frac{du}{dx}$. Answer: $y^{3x}\left[3 \log y + \frac{3x}{y} \frac{dy}{dx}\right]$
-2. If $x^y + y = 7$, $x > 0$, find $\frac{dy}{dx}$. Answer: $-\frac{y x^{y - 1}}{x^y \log x + 1}$
-
-#### Video C5-V660: Exercise 5.5 Q6
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V660 (slot M6.S62.T62.C275.VID1) |
-| 2. Title | Exercise 5.5 Q6 |
-| 3. Covered concept | Two powers with reciprocal terms |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a sum of two powers that involve one over x. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q6 |
-| 11. Key takeaway | Each power gets its own logarithm; simplify the inner derivatives carefully. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x plus one over x, raised to x, plus x raised to one plus one over x. Try it first. | $y = \left(x + \frac{1}{x}\right)^x + x^{\left(1 + \frac{1}{x}\right)}$, $x > 0$ |
-| 0:30-1:20 | Call the terms u and v. For u, take logarithms and use the product rule. The inner derivative of x plus one over x is one minus one over x squared. | $\log u = x \log\left(x + \frac{1}{x}\right)$; $\frac{du}{dx} = \left(x + \frac{1}{x}\right)^x\left[\log\left(x + \frac{1}{x}\right) + \frac{x^2 - 1}{x^2 + 1}\right]$ |
-| 1:20-1:50 | Now v. Take its logarithm and differentiate. Both factors depend on x. | $\log v = \left(1 + \frac{1}{x}\right)\log x$; $\frac{1}{v} \frac{dv}{dx} = $ left blank. |
-| 1:50-2:50 | The product rule gives minus log x over x squared plus x plus one over x squared. Combine them over x squared. | $\frac{1}{v} \frac{dv}{dx} = -\frac{\log x}{x^2} + \left(1 + \frac{1}{x}\right)\frac{1}{x} = \frac{x + 1 - \log x}{x^2}$ |
-| 2:50-3:30 | Add the two derivatives. | $\frac{dy}{dx} = \left(x + \frac{1}{x}\right)^x\left[\frac{x^2 - 1}{x^2 + 1} + \log\left(x + \frac{1}{x}\right)\right] + x^{\left(1 + \frac{1}{x}\right)}\left(\frac{x + 1 - \log x}{x^2}\right)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{du}{dx} + \frac{dv}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How should you start with this sum? | Name the two powers and take the logarithm of each separately. |
-| 1:50 | Find $\frac{1}{v} \frac{dv}{dx}$. | $\frac{x + 1 - \log x}{x^2}$ |
-
-**13. Post-video check**
-
-1. For $u = x^{\frac{1}{x}}$, $x > 0$, find $\frac{1}{u} \frac{du}{dx}$. Answer: $\frac{1 - \log x}{x^2}$
-2. For $u = \left(x + \frac{2}{x}\right)^x$, $x > 0$, find $\frac{1}{u} \frac{du}{dx}$. Answer: $\log\left(x + \frac{2}{x}\right) + \frac{x^2 - 2}{x^2 + 2}$
-
-#### Video C5-V661: Exercise 5.5 Q7
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V661 (slot M6.S62.T62.C277.VID1) |
-| 2. Title | Exercise 5.5 Q7 |
-| 3. Covered concept | Powers built from log x |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a sum of two powers in which log x is a base and an exponent. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q7 |
-| 11. Key takeaway | The logarithm of x to the log x is the square of log x. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate log x to the x plus x to the log x. Try it before watching. | $y = (\log x)^x + x^{\log x}$ |
-| 0:30-1:20 | Take x greater than one so that log x is positive. Let u be the first term. Its logarithm is x times log of log x. | $\log u = x \log(\log x)$; $\frac{du}{dx} = (\log x)^x\left[\log(\log x) + \frac{1}{\log x}\right]$ |
-| 1:20-1:50 | For v, equal to x to the log x, what is log v, and what is its derivative? | $\log v = $ left blank. |
-| 1:50-2:30 | Log v is the square of log x. Its derivative is two log x over x. | $\log v = (\log x)^2$; $\frac{dv}{dx} = x^{\log x} \cdot \frac{2 \log x}{x}$ |
-| 2:30-3:00 | Add the two derivatives. | $\frac{dy}{dx} = (\log x)^x\left[\frac{1}{\log x} + \log(\log x)\right] + 2x^{\log x} \cdot \frac{\log x}{x}$ |
-
-**8. Equations and diagrams**
-
-- $\log v = (\log x)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which values of $x$ make both powers suitable for logarithms? | $x > 1$, where $\log x > 0$. |
-| 1:50 | Find $\frac{dv}{dx}$ for $v = x^{\log x}$. | $x^{\log x} \cdot \frac{2 \log x}{x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $x^{2 \log x}$, $x > 0$. Answer: $x^{2 \log x} \cdot \frac{4 \log x}{x}$
-2. For $v = (\log x)^{2x}$, $x > 1$, find $\frac{1}{v} \frac{dv}{dx}$. Answer: $2 \log(\log x) + \frac{2}{\log x}$
-
-#### Video C5-V662: Exercise 5.5 Q8
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V662 (slot M6.S62.T62.C279.VID1) |
-| 2. Title | Exercise 5.5 Q8 |
-| 3. Covered concept | A variable power added to an inverse sine |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a sum of a variable power and an inverse trigonometric function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q8 |
-| 11. Key takeaway | Use logarithms only on the term that needs them. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate sine x to the x plus the inverse sine of root x. Which term needs logarithms? Try it. | $y = (\sin x)^x + \sin^{-1}\sqrt{x}$ |
-| 0:30-1:20 | Work between zero and one. Only the first term needs logarithms. For u equal to sine x to the x, log u is x log sine x. | $0 < x < 1$; $\log u = x \log \sin x$; $\frac{du}{dx} = (\sin x)^x (x \cot x + \log \sin x)$ |
-| 1:20-1:50 | The second term is a chain: an inverse sine of a square root. Differentiate it. | $w = \sin^{-1}\sqrt{x}$; $\frac{dw}{dx} = $ left blank. |
-| 1:50-2:30 | One over the root of one minus x, times one over two root x. | $\frac{dw}{dx} = \frac{1}{\sqrt{1 - x}} \cdot \frac{1}{2\sqrt{x}} = \frac{1}{2\sqrt{x - x^2}}$ |
-| 2:30-3:00 | Add the two pieces. | $\frac{dy}{dx} = (\sin x)^x (x \cot x + \log \sin x) + \frac{1}{2\sqrt{x - x^2}}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(\sin^{-1}\sqrt{x}) = \frac{1}{2\sqrt{x - x^2}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which of the two terms needs logarithmic differentiation? | Only $(\sin x)^x$. |
-| 1:50 | Differentiate $\sin^{-1}\sqrt{x}$. | $\frac{1}{2\sqrt{x - x^2}}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^{-1}\sqrt{3x}$, $0 < x < \frac{1}{3}$. Answer: $\frac{3}{2\sqrt{3x - 9x^2}}$
-2. Differentiate $(\cos x)^x$, $0 < x < \frac{\pi}{2}$. Answer: $(\cos x)^x (\log \cos x - x \tan x)$
-
-#### Video C5-V663: Exercise 5.5 Q9
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V663 (slot M6.S62.T62.C281.VID1) |
-| 2. Title | Exercise 5.5 Q9 |
-| 3. Covered concept | Two variable powers of x and sine x |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a sum of two variable powers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q9 |
-| 11. Key takeaway | Two variable powers are differentiated independently and added. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x to the sine x plus sine x to the cos x. Try the whole question first. | $y = x^{\sin x} + (\sin x)^{\cos x}$ |
-| 0:30-1:00 | Both bases must be positive, so take x between zero and pi. Name the terms u and v. | $0 < x < \pi$; $u = x^{\sin x}$, $v = (\sin x)^{\cos x}$ |
-| 1:00-1:50 | Log u is sine x log x. The product rule and multiplication by u give du by dx. | $\frac{du}{dx} = x^{\sin x}\left(\frac{\sin x}{x} + \cos x \log x\right)$ |
-| 1:50-2:20 | Your turn for v. Write log v and differentiate it. | $\log v = $ left blank. |
-| 2:20-3:10 | Log v is cos x log sine x. Its derivative is cos x cot x minus sine x log sine x. | $\frac{dv}{dx} = (\sin x)^{\cos x}(\cos x \cot x - \sin x \log \sin x)$ |
-| 3:10-4:00 | Add the two derivatives. Notice that each bracket has one term from each moving part. | $\frac{dy}{dx} = x^{\sin x}\left(\frac{\sin x}{x} + \cos x \log x\right) + (\sin x)^{\cos x}(\cos x \cot x - \sin x \log \sin x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{du}{dx} + \frac{dv}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Name an interval of positive $x$ on which both bases are positive. | For example $0 < x < \pi$. |
-| 2:20 | Find $\frac{dv}{dx}$ for $v = (\sin x)^{\cos x}$. | $(\sin x)^{\cos x}(\cos x \cot x - \sin x \log \sin x)$ |
-
-**13. Post-video check**
-
-1. Differentiate $x^{\tan x}$, $0 < x < \frac{\pi}{2}$. Answer: $x^{\tan x}\left(\frac{\tan x}{x} + \sec^2 x \log x\right)$
-2. For $v = (\sin x)^{\sin 2x}$, $0 < x < \pi$, find $\frac{1}{v} \frac{dv}{dx}$. Answer: $2 \cos 2x \log \sin x + \sin 2x \cot x$
-
-#### Video C5-V664: Exercise 5.5 Q10
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V664 (slot M6.S62.T62.C283.VID1) |
-| 2. Title | Exercise 5.5 Q10 |
-| 3. Covered concept | A variable power added to a rational function |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a power with exponent x cos x added to a quotient. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q10 |
-| 11. Key takeaway | A three factor logarithm is differentiated one factor at a time. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x raised to x cos x, plus x squared plus one over x squared minus one. Try it first. | $y = x^{x \cos x} + \frac{x^2 + 1}{x^2 - 1}$ |
-| 0:30-1:00 | Take positive x other than one. For u, the logarithm is x cos x log x, a product of three factors. | $x > 0$, $x \ne 1$; $\log u = x \cos x \log x$ |
-| 1:00-1:50 | Differentiate one factor at a time and add. Then multiply by u. | $\frac{du}{dx} = x^{x \cos x}[\cos x \log x - x \sin x \log x + \cos x]$ |
-| 1:50-2:10 | The second term needs no logarithm. Which rule will you use, and what is the result? | $w = \frac{x^2 + 1}{x^2 - 1}$; $\frac{dw}{dx} = $ left blank. |
-| 2:10-3:00 | The quotient rule gives minus four x over the square of x squared minus one. Add the two derivatives. | $\frac{dy}{dx} = x^{x \cos x}[\cos x (1 + \log x) - x \sin x \log x] - \frac{4x}{(x^2 - 1)^2}$ |
-
-**8. Equations and diagrams**
-
-- $\log u = x \cos x \log x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write $\log u$ for $u = x^{x \cos x}$. | $x \cos x \log x$ |
-| 2:10 | Differentiate $\frac{x^2 + 1}{x^2 - 1}$. | $-\frac{4x}{(x^2 - 1)^2}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\frac{x^2 + 4}{x^2 - 4}$. Answer: $-\frac{16x}{(x^2 - 4)^2}$
-2. For $u = x^{x \sin x}$, $x > 0$, find $\frac{1}{u} \frac{du}{dx}$. Answer: $\sin x \log x + x \cos x \log x + \sin x$
-
-#### Video C5-V665: Exercise 5.5 Q11
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V665 (slot M6.S62.T62.C285.VID1) |
-| 2. Title | Exercise 5.5 Q11 |
-| 3. Covered concept | Two variable powers of x cos x and x sin x |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a sum of two powers whose bases are products. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q11 |
-| 11. Key takeaway | Split the logarithm of a product base into a sum before differentiating. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Differentiate x cos x raised to x, plus x sine x raised to one over x. Give it a serious try first. | $y = (x \cos x)^x + (x \sin x)^{\frac{1}{x}}$ |
-| 0:35-1:00 | For x between zero and pi by two, both bases are positive. Name the terms u and v. | $0 < x < \frac{\pi}{2}$; $\log u = x(\log x + \log \cos x)$ |
-| 1:00-1:50 | Differentiate log u with the product rule. The derivative of log cos x is minus tan x. | $\frac{du}{dx} = (x \cos x)^x[1 - x \tan x + \log(x \cos x)]$ |
-| 1:50-2:20 | Now v. Its logarithm is one over x times log of x sine x. Differentiate it yourself. | $\log v = \frac{1}{x}\log(x \sin x)$; $\frac{1}{v} \frac{dv}{dx} = $ left blank. |
-| 2:20-3:20 | Two terms: minus log of x sine x over x squared, and one over x times one over x plus cot x. Combine them over x squared. | $\frac{1}{v} \frac{dv}{dx} = -\frac{\log(x \sin x)}{x^2} + \frac{1}{x}\left(\frac{1}{x} + \cot x\right) = \frac{1 + x \cot x - \log(x \sin x)}{x^2}$ |
-| 3:20-4:00 | Multiply by v and add du by dx. | $\frac{dy}{dx} = (x \cos x)^x[1 - x \tan x + \log(x \cos x)] + (x \sin x)^{\frac{1}{x}}\left[\frac{x \cot x + 1 - \log(x \sin x)}{x^2}\right]$ |
-
-**8. Equations and diagrams**
-
-- $\log u = x \log(x \cos x)$
-- $\log v = \frac{1}{x}\log(x \sin x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | How will you organise the work, and where are both bases positive? | Take $u$ and $v$ separately, on $0 < x < \frac{\pi}{2}$. |
-| 2:20 | Find $\frac{1}{v} \frac{dv}{dx}$. | $\frac{1 + x \cot x - \log(x \sin x)}{x^2}$ |
-
-**13. Post-video check**
-
-1. For $u = (x e^x)^x$, $x > 0$, find $\frac{1}{u} \frac{du}{dx}$. Answer: $\log x + 2x + 1$
-2. For $v = (3x)^{\frac{1}{x}}$, $x > 0$, find $\frac{1}{v} \frac{dv}{dx}$. Answer: $\frac{1 - \log 3x}{x^2}$
-
-#### Video C5-V666: Exercise 5.5 Q12
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V666 (slot M6.S64.T64.C288.VID1) |
-| 2. Title | Exercise 5.5 Q12 |
-| 3. Covered concept | Two powers that add to one |
-| 4. Book pages | 134 |
-| 5. Learning objective | Find dy/dx for a relation in which two mixed powers add to a constant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q12 |
-| 11. Key takeaway | A sum of powers is split first; the derivative is then collected from both terms. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if x to the y plus y to the x equals one. Try it first. | $x^y + y^x = 1$ |
-| 0:30-1:00 | An honest remark first: no pair of positive numbers actually makes this sum equal to one, so we differentiate formally, as practice of the method. The left side is a sum, so name u as x to the y and v as y to the x. | Formal working: no $x > 0$, $y > 0$ satisfies the relation. $u = x^y$, $v = y^x$; $\frac{du}{dx} + \frac{dv}{dx} = 0$ |
-| 1:00-1:50 | For u, log u is y log x. Differentiate and multiply by u. | $\frac{du}{dx} = x^y\left(\frac{y}{x} + \log x \frac{dy}{dx}\right)$ |
-| 1:50-2:20 | Do the same for v equal to y to the x. | $\log v = x \log y$; $\frac{dv}{dx} = $ left blank. |
-| 2:20-3:00 | Dv by dx is y to the x times log y plus x over y dy by dx. | $\frac{dv}{dx} = y^x\left(\log y + \frac{x}{y} \frac{dy}{dx}\right)$ |
-| 3:00-3:20 | Add the two, set the sum to zero and solve for dy by dx. | $x^y\left(\frac{y}{x} + \log x \frac{dy}{dx}\right) + y^x\left(\log y + \frac{x}{y} \frac{dy}{dx}\right) = 0$ |
-| 3:20-4:00 | Gather the derivative terms and divide. | $\frac{dy}{dx} = -\frac{y x^{y - 1} + y^x \log y}{x^y \log x + x y^{x - 1}}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{du}{dx} + \frac{dv}{dx} = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | The left side is a sum of two powers. How will you set up the work? | Put $u = x^y$ and $v = y^x$; then $\frac{du}{dx} + \frac{dv}{dx} = 0$. |
-| 2:20 | For $v = y^x$, find $\frac{dv}{dx}$. | $y^x\left(\log y + \frac{x}{y} \frac{dy}{dx}\right)$ |
-| 3:20 | Solve for $\frac{dy}{dx}$. | $-\frac{y x^{y - 1} + y^x \log y}{x^y \log x + x y^{x - 1}}$ |
-
-**13. Post-video check**
-
-1. If $x^y + x = 3$, $x > 0$, $x \ne 1$, find $\frac{dy}{dx}$. Answer: $-\frac{1 + y x^{y - 1}}{x^y \log x}$
-2. If $y^x + y = 2$, $y > 0$, find $\frac{dy}{dx}$. Answer: $-\frac{y^x \log y}{x y^{x - 1} + 1}$
-
-#### Video C5-V667: Exercise 5.5 Q13
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V667 (slot M6.S64.T64.C290.VID1) |
-| 2. Title | Exercise 5.5 Q13 |
-| 3. Covered concept | Equal mixed powers |
-| 4. Book pages | 134 |
-| 5. Learning objective | Find dy/dx when y to the x equals x to the y. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q13 |
-| 11. Key takeaway | When both sides are single powers, one logarithm step reduces the relation to two products. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if y to the x equals x to the y. Try it before watching. | $y^x = x^y$ |
-| 0:30-1:00 | Each side is a single power, so for positive x and y we take logarithms of both sides. | $x \log y = y \log x$ |
-| 1:00-1:30 | Differentiate both sides. Each side is a product. | Derivative of both sides: left blank. |
-| 1:30-2:10 | On the left, log y plus x over y dy by dx. On the right, dy by dx log x plus y over x. | $\log y + \frac{x}{y} \frac{dy}{dx} = \log x \frac{dy}{dx} + \frac{y}{x}$ |
-| 2:10-3:00 | Collect the derivative terms, divide, and clear the small fractions. | $\frac{dy}{dx}\left(\frac{x}{y} - \log x\right) = \frac{y}{x} - \log y$, so $\frac{dy}{dx} = \frac{y(y - x \log y)}{x(x - y \log x)}$ |
-
-**8. Equations and diagrams**
-
-- $x \log y = y \log x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What can you do to both sides at once? | Take logarithms: $x \log y = y \log x$. |
-| 1:30 | Differentiate both sides with respect to $x$. | $\log y + \frac{x}{y} \frac{dy}{dx} = \log x \frac{dy}{dx} + \frac{y}{x}$ |
-
-**13. Post-video check**
-
-1. If $y^2 = x^y$ with $x, y > 0$, find $\frac{dy}{dx}$. Answer: $\frac{y^2}{x(2 - y \log x)}$
-2. If $y^x = 5$ with $y > 0$ and $x \ne 0$, find $\frac{dy}{dx}$. Answer: $-\frac{y \log y}{x}$
-
-#### Video C5-V668: Exercise 5.5 Q14
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V668 (slot M6.S64.T64.C292.VID1) |
-| 2. Title | Exercise 5.5 Q14 |
-| 3. Covered concept | Powers of two cosines |
-| 4. Book pages | 134 |
-| 5. Learning objective | Find dy/dx for a relation between powers of cos x and cos y. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q14 |
-| 11. Key takeaway | The chain rule on log cos y brings a derivative of y on the right side too. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if cos x to the y equals cos y to the x. Try it first. | $(\cos x)^y = (\cos y)^x$ |
-| 0:30-1:00 | Where both cosines are positive we take logarithms of both sides. | $y \log \cos x = x \log \cos y$ |
-| 1:00-1:30 | Differentiate. Take care with the chain inside log cos y. | Derivative of both sides: left blank. |
-| 1:30-2:20 | Left: dy by dx log cos x minus y tan x. Right: log cos y minus x tan y dy by dx. | $\frac{dy}{dx}\log \cos x - y \tan x = \log \cos y - x \tan y \frac{dy}{dx}$ |
-| 2:20-3:00 | Collect the derivative terms and divide. | $\frac{dy}{dx} = \frac{y \tan x + \log \cos y}{x \tan y + \log \cos x}$ |
-
-**8. Equations and diagrams**
-
-- $y \log \cos x = x \log \cos y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the relation after taking logarithms of both sides. | $y \log \cos x = x \log \cos y$ |
-| 1:30 | Differentiate both sides with respect to $x$. | $\frac{dy}{dx}\log \cos x - y \tan x = \log \cos y - x \tan y \frac{dy}{dx}$ |
-
-**13. Post-video check**
-
-1. For $(\sin x)^y = (\sin y)^x$ with $\sin x, \sin y > 0$, write the equation obtained on taking logarithms. Answer: $y \log \sin x = x \log \sin y$
-2. If $(\cos x)^y = 2$, $0 < x < \frac{\pi}{2}$, find $\frac{dy}{dx}$. Answer: $\frac{y \tan x}{\log \cos x}$
-
-#### Video C5-V669: Exercise 5.5 Q15
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V669 (slot M6.S64.T64.C294.VID1) |
-| 2. Title | Exercise 5.5 Q15 |
-| 3. Covered concept | A product equal to an exponential |
-| 4. Book pages | 134 |
-| 5. Learning objective | Find dy/dx when x y equals e to the x minus y. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q15 |
-| 11. Key takeaway | Logarithms turn a product equal to an exponential into a simple sum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if x y equals e to the x minus y. Try it first. | $xy = e^{(x - y)}$ |
-| 0:30-1:00 | The right side is positive, so x and y have the same sign. Take both positive and apply logarithms. | $\log x + \log y = x - y$ |
-| 1:00-1:30 | Differentiate both sides term by term. | Derivative of both sides: left blank. |
-| 1:30-2:10 | One over x plus one over y dy by dx equals one minus dy by dx. | $\frac{1}{x} + \frac{1}{y} \frac{dy}{dx} = 1 - \frac{dy}{dx}$ |
-| 2:10-3:00 | Bring the derivative terms together and simplify. If both x and y are negative the same formula results. | $\frac{dy}{dx}\left(1 + \frac{1}{y}\right) = 1 - \frac{1}{x}$, so $\frac{dy}{dx} = \frac{y(x - 1)}{x(y + 1)}$ |
-
-**8. Equations and diagrams**
-
-- $\log x + \log y = x - y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How can logarithms simplify this relation? | $\log x + \log y = x - y$ |
-| 1:30 | Differentiate both sides with respect to $x$. | $\frac{1}{x} + \frac{1}{y} \frac{dy}{dx} = 1 - \frac{dy}{dx}$ |
-
-**13. Post-video check**
-
-1. If $xy = e^{y - x}$ with $x, y > 0$ and $y \ne 1$, find $\frac{dy}{dx}$. Answer: $\frac{y(x + 1)}{x(y - 1)}$
-2. If $x = e^{x - y}$, $x > 0$, find $\frac{dy}{dx}$. Answer: $\frac{x - 1}{x}$
-
-#### Video C5-V670: Exercise 5.5 Q16
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V670 (slot M6.S66.T66.C297.VID1) |
-| 2. Title | Exercise 5.5 Q16 |
-| 3. Covered concept | A product of four factors and its derivative at one |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a product of four factors and evaluate the derivative at 1. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q16 |
-| 11. Key takeaway | At a convenient point the logarithmic derivative is a quick sum of numbers. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the derivative of one plus x, times one plus x squared, times one plus x to the fourth, times one plus x to the eighth, and hence f dash of one. Try it. | $f(x) = (1 + x)(1 + x^2)(1 + x^4)(1 + x^8)$ |
-| 0:30-1:10 | For x greater than minus one every factor is positive. Logarithms give a sum of four terms. | $\log f(x) = \log(1 + x) + \log(1 + x^2) + \log(1 + x^4) + \log(1 + x^8)$ |
-| 1:10-1:40 | Differentiate, then multiply by f of x. | $\frac{f'(x)}{f(x)} = $ left blank. |
-| 1:40-2:30 | Each term is the derivative of the factor over the factor. | $f'(x) = f(x)\left[\frac{1}{1 + x} + \frac{2x}{1 + x^2} + \frac{4x^3}{1 + x^4} + \frac{8x^7}{1 + x^8}\right]$ |
-| 2:30-2:50 | Now evaluate at x equal to one. What is f of one, and what is the bracket? | $f(1) = $ blank, bracket $=$ blank. |
-| 2:50-3:30 | F of one is sixteen and the bracket is fifteen over two, so f dash of one is one hundred and twenty. | $f'(1) = 16 \times \frac{15}{2} = 120$ |
-
-**8. Equations and diagrams**
-
-- $\frac{f'(x)}{f(x)} = \frac{1}{1 + x} + \frac{2x}{1 + x^2} + \frac{4x^3}{1 + x^4} + \frac{8x^7}{1 + x^8}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How can you avoid applying the product rule again and again? | Take logarithms, which turn the four factors into a sum of four terms. |
-| 1:40 | Find $\frac{f'(x)}{f(x)}$. | $\frac{1}{1 + x} + \frac{2x}{1 + x^2} + \frac{4x^3}{1 + x^4} + \frac{8x^7}{1 + x^8}$ |
-| 2:50 | Find $f(1)$ and the value of the bracket at $x = 1$. | $16$ and $\frac{15}{2}$ |
-
-**13. Post-video check**
-
-1. If $g(x) = (1 + x)(1 + x^2)$, find $g'(1)$. Answer: $6$
-2. If $h(x) = (1 + 2x)(1 + 3x)(1 + 4x)$, find $h'(0)$. Answer: $9$
-
-#### Video C5-V671: Exercise 5.5 Q17
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V671 (slot M6.S66.T66.C299.VID1) |
-| 2. Title | Exercise 5.5 Q17 |
-| 3. Covered concept | One product differentiated in three ways |
-| 4. Book pages | 134 |
-| 5. Learning objective | Differentiate a product of a quadratic and a cubic by three methods and compare the answers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q17 |
-| 11. Key takeaway | Three valid methods must give one derivative. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x squared minus five x plus eight, times x cubed plus seven x plus nine, by the product rule, by expansion and by logarithms. Do they agree? Try all three first. | $y = (x^2 - 5x + 8)(x^3 + 7x + 9)$ |
-| 0:30-1:20 | First, the product rule. Differentiate each factor once and keep the other. | $\frac{dy}{dx} = (2x - 5)(x^3 + 7x + 9) + (x^2 - 5x + 8)(3x^2 + 7) = 5x^4 - 20x^3 + 45x^2 - 52x + 11$ |
-| 1:20-1:40 | Second, expand. What single polynomial do you get before differentiating? | $y = $ left blank. |
-| 1:40-2:30 | The product is x to the fifth minus five x to the fourth plus fifteen x cubed minus twenty six x squared plus eleven x plus seventy two. Differentiating term by term gives the same quartic. | $y = x^5 - 5x^4 + 15x^3 - 26x^2 + 11x + 72$, $\frac{dy}{dx} = 5x^4 - 20x^3 + 45x^2 - 52x + 11$ |
-| 2:30-3:00 | Third, logarithms. For x greater than minus one both factors are positive. Write one over y times dy by dx. | $\log y = \log(x^2 - 5x + 8) + \log(x^3 + 7x + 9)$ |
-| 3:00-4:00 | Multiplying by y cancels each denominator, which brings back the product rule expression. All three methods give the same answer. | $\frac{dy}{dx} = y\left[\frac{2x - 5}{x^2 - 5x + 8} + \frac{3x^2 + 7}{x^3 + 7x + 9}\right] = 5x^4 - 20x^3 + 45x^2 - 52x + 11$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = 5x^4 - 20x^3 + 45x^2 - 52x + 11$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the derivative by the product rule, before simplifying. | $(2x - 5)(x^3 + 7x + 9) + (x^2 - 5x + 8)(3x^2 + 7)$ |
-| 1:40 | Expand the product into a single polynomial. | $x^5 - 5x^4 + 15x^3 - 26x^2 + 11x + 72$ |
-| 3:00 | Differentiate $\log y$ and multiply by $y$. What expression appears, and does it match the first two methods? | $(2x - 5)(x^3 + 7x + 9) + (3x^2 + 7)(x^2 - 5x + 8)$, which matches. |
-
-**13. Post-video check**
-
-1. Differentiate $(x^2 + 1)(x^3 + 2)$ and simplify. Answer: $5x^4 + 3x^2 + 4x$
-2. For $y = (x + 2)(x^2 + 3)$, $x > -2$, find $\frac{1}{y} \frac{dy}{dx}$. Answer: $\frac{1}{x + 2} + \frac{2x}{x^2 + 3}$
-
-#### Video C5-V672: Exercise 5.5 Q18
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V672 (slot M6.S66.T66.C301.VID1) |
-| 2. Title | Exercise 5.5 Q18 |
-| 3. Covered concept | The product rule for three functions |
-| 4. Book pages | 134 |
-| 5. Learning objective | Prove the product rule for three functions in two ways. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.5 Q18 |
-| 11. Key takeaway | Each term of the result differentiates exactly one factor. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If u, v and w are functions of x, show the three function product rule in two ways. First by the product rule applied twice, second by logarithms. Try both. | $\frac{d}{dx}(u \cdot v \cdot w) = \frac{du}{dx} v \cdot w + u \cdot \frac{dv}{dx} \cdot w + u \cdot v \frac{dw}{dx}$ |
-| 0:30-1:00 | First way: think of u times the bracket v w, and apply the rule for two functions. | $\frac{d}{dx}[u \cdot (vw)] = \frac{du}{dx}(vw) + u \frac{d}{dx}(vw)$ |
-| 1:00-1:30 | Now apply the rule once more to the bracket and finish the first proof. | $\frac{d}{dx}(vw) = $ left blank. |
-| 1:30-2:10 | The derivative of v w is v dash w plus v w dash. Substituting gives three terms. | $= \frac{du}{dx} vw + u \frac{dv}{dx} w + uv \frac{dw}{dx}$ |
-| 2:10-2:40 | Second way: let y equal u v w, all positive. What do you get after taking logarithms and differentiating? | $y = uvw$; $\frac{1}{y} \frac{dy}{dx} = $ left blank. |
-| 2:40-3:30 | One over y dy by dx is the sum of the three logarithmic derivatives. Multiply by y equals u v w, and each fraction cancels its own factor. The two proofs agree. | $\frac{dy}{dx} = uvw\left[\frac{1}{u}\frac{du}{dx} + \frac{1}{v}\frac{dv}{dx} + \frac{1}{w}\frac{dw}{dx}\right] = \frac{du}{dx} vw + u \frac{dv}{dx} w + uv \frac{dw}{dx}$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \log u + \log v + \log w$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | You know the rule for a product of two functions. How can it be used on three? | Group two of them, for example $u \cdot (vw)$. |
-| 1:30 | Differentiate $vw$ and substitute. | $\frac{d}{dx}(vw) = \frac{dv}{dx} w + v \frac{dw}{dx}$ |
-| 2:40 | For $y = uvw$ with positive factors, find $\frac{1}{y} \frac{dy}{dx}$. | $\frac{1}{u}\frac{du}{dx} + \frac{1}{v}\frac{dv}{dx} + \frac{1}{w}\frac{dw}{dx}$ |
-
-**13. Post-video check**
-
-1. Differentiate $x \cdot e^x \cdot \sin x$. Answer: $e^x \sin x + x e^x \sin x + x e^x \cos x$
-2. The product rule is applied to a product of five differentiable functions. How many terms does the derivative have? Answer: $5$
-
 ### Tool specifications
 
 #### Tool M12-CH05-T07: Base Moves, Exponent Moves
@@ -12751,8 +7875,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: the asymptotes 
 
 Differentiate $\sqrt{\frac{(x - 3)(x^2 + 4)}{3x^2 + 4x + 5}}$ w.r.t. $x$.
 
-Solution video: C5-V651 (specification under Video specifications).
-
 Solution:
 1. Let $y = \sqrt{\frac{(x - 3)(x^2 + 4)}{3x^2 + 4x + 5}}$. We take $x > 3$, so that $y > 0$ and each factor has a logarithm. (The other two factors, $x^2 + 4$ and $3x^2 + 4x + 5$, are positive for every real $x$.)
 2. Taking logarithm on both sides: $\log y = \frac{1}{2}[\log(x - 3) + \log(x^2 + 4) - \log(3x^2 + 4x + 5)]$.
@@ -12764,8 +7886,6 @@ Answer: $\frac{dy}{dx} = \frac{1}{2}\sqrt{\frac{(x - 3)(x^2 + 4)}{3x^2 + 4x + 5}
 **Example 28** (easy, p131)
 
 Differentiate $a^x$ w.r.t. $x$, where $a$ is a positive constant.
-
-Solution video: C5-V652 (specification under Video specifications).
 
 Solution:
 1. Let $y = a^x$. Since $a > 0$, $y > 0$ and $\log y = x \log a$.
@@ -12779,8 +7899,6 @@ Answer: $\frac{d}{dx}(a^x) = a^x \log a$.
 
 Differentiate $x^{\sin x}$, $x > 0$ w.r.t. $x$.
 
-Solution video: C5-V653 (specification under Video specifications).
-
 Solution:
 1. Let $y = x^{\sin x}$. Taking logarithm on both sides: $\log y = \sin x \log x$.
 2. Therefore $\frac{1}{y} \cdot \frac{dy}{dx} = \sin x \frac{d}{dx}(\log x) + \log x \frac{d}{dx}(\sin x)$, by the product rule.
@@ -12793,8 +7911,6 @@ Answer: $\frac{dy}{dx} = x^{\sin x - 1} \cdot \sin x + x^{\sin x} \cdot \cos x \
 **Example 30** (hard, p132)
 
 Find $\frac{dy}{dx}$, if $y^x + x^y + x^x = a^b$.
-
-Solution video: C5-V659 (specification under Video specifications).
 
 Solution:
 1. We take $x > 0$, $y > 0$ and $a > 0$, so that the powers have logarithms. Put $u = y^x$, $v = x^y$ and $w = x^x$. Then $u + v + w = a^b$.
@@ -12813,8 +7929,6 @@ Answer: $\frac{dy}{dx} = \frac{-[y^x \log y + y \cdot x^{y - 1} + x^x(1 + \log x
 
 Differentiate the function given below w.r.t. $x$.  
 $(\log x)^{\cos x}$
-
-Solution video: C5-V656 (specification under Video specifications).
 
 Hints:
 1. Which parts of this power vary with $x$: the base, the exponent or both?
@@ -12838,8 +7952,6 @@ Common wrong responses:
 Differentiate the function given below w.r.t. $x$.  
 $x^x - 2^{\sin x}$
 
-Solution video: C5-V657 (specification under Video specifications).
-
 Hints:
 1. Is the expression one power, or a difference of two powers?
 2. Give each term its own name and take the logarithm of one term at a time.
@@ -12861,8 +7973,6 @@ Common wrong responses:
 
 Differentiate the function given below w.r.t. $x$.  
 $\left(x + \frac{1}{x}\right)^x + x^{\left(1 + \frac{1}{x}\right)}$
-
-Solution video: C5-V660 (specification under Video specifications).
 
 Hints:
 1. Name the two terms $u$ and $v$. Can one logarithm handle both?
@@ -12886,8 +7996,6 @@ Common wrong responses:
 Differentiate the function given below w.r.t. $x$.  
 $(\sin x)^x + \sin^{-1}\sqrt{x}$
 
-Solution video: C5-V662 (specification under Video specifications).
-
 Hints:
 1. Treat the two terms separately. Only one of them has a variable base and a variable exponent.
 2. For the first term, write down the logarithm of $(\sin x)^x$.
@@ -12909,8 +8017,6 @@ Common wrong responses:
 
 Differentiate the function given below w.r.t. $x$.  
 $(x \cos x)^x + (x \sin x)^{\frac{1}{x}}$
-
-Solution video: C5-V665 (specification under Video specifications).
 
 Hints:
 1. Name the two terms and take the logarithm of each one separately.
@@ -12935,8 +8041,6 @@ Common wrong responses:
 Find $\frac{dy}{dx}$ of the function given below.  
 $(\cos x)^y = (\cos y)^x$
 
-Solution video: C5-V668 (specification under Video specifications).
-
 Hints:
 1. Each side is a single power. What can you do to both sides at once?
 2. After that step each side is a product. Differentiate both with the product rule.
@@ -12957,8 +8061,6 @@ Common wrong responses:
 **Exercise 5.5, Q16** (medium, p134, (b) guided practice with hints)
 
 Find the derivative of the function given by $f(x) = (1 + x)(1 + x^2)(1 + x^4)(1 + x^8)$ and hence find $f'(1)$.
-
-Solution video: C5-V670 (specification under Video specifications).
 
 Hints:
 1. Which operation turns a product of four factors into a sum of four terms?
@@ -12983,8 +8085,6 @@ Common wrong responses:
 If $u$, $v$ and $w$ are functions of $x$, then show that  
 $\frac{d}{dx}(u \cdot v \cdot w) = \frac{du}{dx} v \cdot w + u \cdot \frac{dv}{dx} \cdot w + u \cdot v \frac{dw}{dx}$  
 in two ways, first by repeated application of product rule, second by logarithmic differentiation.
-
-Solution video: C5-V672 (specification under Video specifications).
 
 Hints:
 1. For the first way, group two of the functions so that you have a product of only two.
@@ -13012,8 +8112,6 @@ Common wrong responses:
 Differentiate the function given below w.r.t. $x$.  
 $\cos x \cdot \cos 2x \cdot \cos 3x$
 
-Solution video: C5-V654 (specification under Video specifications).
-
 Solution:
 1. Let $y = \cos x \cdot \cos 2x \cdot \cos 3x$. Work first where all three factors are positive, for example $0 < x < \frac{\pi}{6}$.
 2. $\log y = \log \cos x + \log \cos 2x + \log \cos 3x$.
@@ -13027,8 +8125,6 @@ Answer: $\frac{dy}{dx} = -\cos x \cos 2x \cos 3x (\tan x + 2 \tan 2x + 3 \tan 3x
 
 Differentiate the function given below w.r.t. $x$.  
 $(x + 3)^2 \cdot (x + 4)^3 \cdot (x + 5)^4$
-
-Solution video: C5-V658 (specification under Video specifications).
 
 Solution:
 1. Let $y = (x + 3)^2 (x + 4)^3 (x + 5)^4$ and take $x > -3$, so that all factors are positive.
@@ -13044,8 +8140,6 @@ Answer: $\frac{dy}{dx} = (x + 3)(x + 4)^2(x + 5)^3(9x^2 + 70x + 133)$.
 Differentiate the function given below w.r.t. $x$.  
 $(\log x)^x + x^{\log x}$
 
-Solution video: C5-V661 (specification under Video specifications).
-
 Solution:
 1. Take $x > 1$, so that $\log x > 0$. Let $y = u + v$ with $u = (\log x)^x$ and $v = x^{\log x}$.
 2. $\log u = x \log(\log x)$, so $\frac{1}{u} \frac{du}{dx} = \log(\log x) + x \cdot \frac{1}{\log x} \cdot \frac{1}{x} = \log(\log x) + \frac{1}{\log x}$.
@@ -13058,8 +8152,6 @@ Answer: $\frac{dy}{dx} = (\log x)^x\left[\frac{1}{\log x} + \log(\log x)\right] 
 
 Differentiate the function given below w.r.t. $x$.  
 $x^{x \cos x} + \frac{x^2 + 1}{x^2 - 1}$
-
-Solution video: C5-V664 (specification under Video specifications).
 
 Solution:
 1. Take $x > 0$ and $x \ne 1$. Let $y = u + w$ with $u = x^{x \cos x}$ and $w = \frac{x^2 + 1}{x^2 - 1}$.
@@ -13074,8 +8166,6 @@ Answer: $\frac{dy}{dx} = x^{x \cos x}[\cos x(1 + \log x) - x \sin x \log x] - \f
 Find $\frac{dy}{dx}$ of the function given below.  
 $y^x = x^y$
 
-Solution video: C5-V667 (specification under Video specifications).
-
 Solution:
 1. Take $x > 0$ and $y > 0$. Taking logarithm on both sides: $x \log y = y \log x$.
 2. Differentiating: $\log y + \frac{x}{y} \frac{dy}{dx} = \log x \frac{dy}{dx} + \frac{y}{x}$.
@@ -13089,8 +8179,6 @@ Answer: $\frac{dy}{dx} = \frac{y(y - x \log y)}{x(x - y \log x)}$.
 Find $\frac{dy}{dx}$ of the function given below.  
 $xy = e^{(x - y)}$
 
-Solution video: C5-V669 (specification under Video specifications).
-
 Solution:
 1. The right side is positive, so $xy > 0$. Take $x > 0$, $y > 0$. Then $\log x + \log y = x - y$.
 2. Differentiating: $\frac{1}{x} + \frac{1}{y} \frac{dy}{dx} = 1 - \frac{dy}{dx}$.
@@ -13099,14 +8187,12 @@ Solution:
 
 Answer: $\frac{dy}{dx} = \frac{y(x - 1)}{x(y + 1)}$.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.5, Q2** (medium, p134, (a) solved in a video)
+**Exercise 5.5, Q2** (medium, p134, (a) fully worked solution)
 
 Differentiate the function given below w.r.t. $x$.  
 $\sqrt{\frac{(x - 1)(x - 2)}{(x - 3)(x - 4)(x - 5)}}$
-
-Solution video: C5-V655 (specification under Video specifications).
 
 Solution:
 1. Let $y = \sqrt{\frac{(x - 1)(x - 2)}{(x - 3)(x - 4)(x - 5)}}$. Take $x > 5$, so that all five factors are positive.
@@ -13117,12 +8203,10 @@ Solution:
 
 Answer: $\frac{dy}{dx} = \frac{1}{2}\sqrt{\frac{(x - 1)(x - 2)}{(x - 3)(x - 4)(x - 5)}}\left[\frac{1}{x - 1} + \frac{1}{x - 2} - \frac{1}{x - 3} - \frac{1}{x - 4} - \frac{1}{x - 5}\right]$, wherever the quantity under the root is positive.
 
-**Exercise 5.5, Q9** (medium, p134, (a) solved in a video)
+**Exercise 5.5, Q9** (medium, p134, (a) fully worked solution)
 
 Differentiate the function given below w.r.t. $x$.  
 $x^{\sin x} + (\sin x)^{\cos x}$
-
-Solution video: C5-V663 (specification under Video specifications).
 
 Solution:
 1. Both bases must be positive, so take $0 < x < \pi$. Let $y = u + v$ with $u = x^{\sin x}$ and $v = (\sin x)^{\cos x}$.
@@ -13132,12 +8216,10 @@ Solution:
 
 Answer: $\frac{dy}{dx} = x^{\sin x}\left(\frac{\sin x}{x} + \cos x \log x\right) + (\sin x)^{\cos x}(\cos x \cot x - \sin x \log \sin x)$ for $0 < x < \pi$.
 
-**Exercise 5.5, Q12** (hard, p134, (a) solved in a video)
+**Exercise 5.5, Q12** (hard, p134, (a) fully worked solution)
 
 Find $\frac{dy}{dx}$ of the function given below.  
 $x^y + y^x = 1$
-
-Solution video: C5-V666 (specification under Video specifications).
 
 Solution:
 1. We differentiate formally: the powers and their logarithms are written for $x > 0$ and $y > 0$, and $y$ is treated as a differentiable function of $x$. Put $u = x^y$ and $v = y^x$, so that $u + v = 1$ and $\frac{du}{dx} + \frac{dv}{dx} = 0$.
@@ -13149,15 +8231,13 @@ Solution:
 
 Answer: $\frac{dy}{dx} = -\frac{y x^{y - 1} + y^x \log y}{x^y \log x + x y^{x - 1}}$. This is a formal result: no pair with $x > 0$ and $y > 0$ actually satisfies $x^y + y^x = 1$.
 
-**Exercise 5.5, Q17** (medium, p134, (a) solved in a video)
+**Exercise 5.5, Q17** (medium, p134, (a) fully worked solution)
 
 Differentiate $(x^2 - 5x + 8)(x^3 + 7x + 9)$ in three ways mentioned below:  
 (i) by using product rule  
 (ii) by expanding the product to obtain a single polynomial.  
 (iii) by logarithmic differentiation.  
 Do they all give the same answer?
-
-Solution video: C5-V671 (specification under Video specifications).
 
 Solution:
 1. Let $y = (x^2 - 5x + 8)(x^3 + 7x + 9)$.
@@ -14023,1468 +9103,6 @@ Concept image slot: *Parameters and second derivatives on one sheet*. A concept 
 1. For $y = 2x^3$, give the values of $\left(\frac{dy}{dx}\right)^2$ and $\frac{d^2y}{dx^2}$ at $x = 1$. Answer: $36$ and $12$
 2. Find $\frac{d^2y}{dx^2}$ if $x = 4t$, $y = 2t^2$. Answer: $\frac{1}{4}$
 
-#### Video C5-V751: Solved: x as a Cosine and y as a Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V751 (slot M7.S69.T69.C307.VID1) |
-| 2. Title | Solved: x as a Cosine and y as a Sine |
-| 3. Covered concept | Parametric derivative on a circle |
-| 4. Book pages | 135 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a\cos\theta$, $y = a\sin\theta$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 31 |
-| 11. Key takeaway | Differentiate both rules in the parameter, then divide. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if x equals a cos theta and y equals a sine theta. Pause and try it first. | $x = a\cos\theta$, $y = a\sin\theta$ |
-| 0:30-1:10 | Both variables depend on theta. Differentiate each rule with respect to theta: x gives minus a sine theta, y gives a cos theta. | $\frac{dx}{d\theta} = -a\sin\theta$, $\frac{dy}{d\theta} = a\cos\theta$ |
-| 1:10-1:35 | We want y against x, not against theta. Pause and form the quotient. | $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ |
-| 1:35-2:30 | The constant a cancels, since it is not zero, and cos over sine is cot. With the minus sign the slope is minus cot theta, as long as sine theta is not zero. | $\frac{dy}{dx} = \frac{a\cos\theta}{-a\sin\theta} = -\cot\theta$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What are $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$? | $-a\sin\theta$ and $a\cos\theta$ |
-| 1:25 | Form $\frac{dy}{dx}$ from the two derivatives and simplify. | $-\cot\theta$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = 2\cos\theta$, $y = 7\sin\theta$, $\sin\theta \ne 0$. Answer: $-\frac{7}{2}\cot\theta$
-2. Find $\frac{dy}{dx}$ if $x = 3\sin\theta$, $y = 3\cos\theta$, $\cos\theta \ne 0$. Answer: $-\tan\theta$
-
-#### Video C5-V752: Solved: a t Squared and 2at
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V752 (slot M7.S69.T69.C309.VID1) |
-| 2. Title | Solved: a t Squared and 2at |
-| 3. Covered concept | Parametric derivative with a constant |
-| 4. Book pages | 135 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = at^2$, $y = 2at$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 32 |
-| 11. Key takeaway | A constant factor is differentiated along and often cancels in the quotient. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if x equals a t squared and y equals two a t. Pause and try it first. | $x = at^2$, $y = 2at$ |
-| 0:30-1:00 | Here a is a constant and t is the parameter. Differentiating in t gives two a t for x and two a for y. | $\frac{dx}{dt} = 2at$, $\frac{dy}{dt} = 2a$ |
-| 1:00-1:20 | Pause and form the slope, and say where it is valid. | $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ |
-| 1:20-2:00 | Two a cancels and we are left with one over t. We need a and t different from zero, because dx by dt is two a t. | $\frac{dy}{dx} = \frac{2a}{2at} = \frac{1}{t}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dx}{dt} = 2at$, $\frac{dy}{dt} = 2a$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. Find $\frac{dx}{dt}$ and $\frac{dy}{dt}$. | $2at$ and $2a$ |
-| 1:10 | Find $\frac{dy}{dx}$ and the values of $t$ for which it holds. | $\frac{1}{t}$ for $t \ne 0$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = at^3$, $y = 3at$, with $a \ne 0$ and $t \ne 0$. Answer: $\frac{1}{t^2}$
-2. For $x = t^2$, $y = 4t$, find the slope at $t = -2$. Answer: $-1$
-
-#### Video C5-V753: Solved: A Slope That Becomes a Half Angle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V753 (slot M7.S69.T69.C311.VID1) |
-| 2. Title | Solved: A Slope That Becomes a Half Angle |
-| 3. Covered concept | Parametric derivative and half angle formulae |
-| 4. Book pages | 136 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a(\theta + \sin\theta)$, $y = a(1 - \cos\theta)$ and simplify it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 33 |
-| 11. Key takeaway | Look for half angle formulae after forming the quotient. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx if x equals a times theta plus sine theta, and y equals a times one minus cos theta. Pause and try it first. | $x = a(\theta + \sin\theta)$, $y = a(1 - \cos\theta)$ |
-| 0:30-1:10 | Differentiate with respect to theta. Inside the first bracket we get one plus cos theta. Inside the second the constant drops out and minus cos gives plus sine. | $\frac{dx}{d\theta} = a(1 + \cos\theta)$, $\frac{dy}{d\theta} = a\sin\theta$ |
-| 1:10-1:40 | So the slope is sine theta over one plus cos theta. This can be shortened. Pause and use half angles. | $\frac{dy}{dx} = \frac{a\sin\theta}{a(1 + \cos\theta)}$ |
-| 1:40-2:30 | Sine theta is two sine half theta cos half theta. One plus cos theta is two cos squared half theta. Cancelling leaves tan of half theta. | $\frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\cos^2\frac{\theta}{2}} = \tan\frac{\theta}{2}$ |
-| 2:30-3:00 | This holds when cos theta is not minus one. Notice that the answer speaks only of theta. | $\frac{dy}{dx} = \tan\frac{\theta}{2}$, $\cos\theta \ne -1$ |
-
-**8. Equations and diagrams**
-
-- $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$
-- $1 + \cos\theta = 2\cos^2\frac{\theta}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. Find $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$. | $a(1 + \cos\theta)$ and $a\sin\theta$ |
-| 1:30 | Write $\frac{\sin\theta}{1 + \cos\theta}$ using the half angle. | $\tan\frac{\theta}{2}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = 2\theta + \sin 2\theta$, $y = 1 - \cos 2\theta$, $\cos 2\theta \ne -1$. Answer: $\tan\theta$
-2. Find $\frac{dy}{dx}$ if $x = \theta + \sin\theta$, $y = \cos\theta$, $\cos\theta \ne -1$. Answer: $-\tan\frac{\theta}{2}$
-
-#### Video C5-V754: Solved: Creating a Parameter for a Curve
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V754 (slot M7.S71.T71.C315.VID1) |
-| 2. Title | Solved: Creating a Parameter for a Curve |
-| 3. Covered concept | Parametrising a relation with fractional powers |
-| 4. Book pages | 136 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x^{2/3} + y^{2/3} = a^{2/3}$ through a parametric form. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 34 |
-| 11. Key takeaway | A well chosen parameter turns an awkward relation into two simple chain rules. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx if x to the two thirds plus y to the two thirds equals a to the two thirds. Pause and think of a parameter that would help. | $x^{2/3} + y^{2/3} = a^{2/3}$ |
-| 0:35-1:30 | We want the two powers to turn into cos squared and sine squared. So take x equals a cos cubed theta and y equals a sine cubed theta. Substituting, a to the two thirds comes out and the bracket equals one. | $a^{2/3}(\cos^2\theta + \sin^2\theta) = a^{2/3}$ |
-| 1:30-2:00 | So this is a parametric form of our curve. Pause and differentiate both rules in theta. | $x = a\cos^3\theta$, $y = a\sin^3\theta$ |
-| 2:00-2:50 | Use the chain rule on each cube. x gives minus three a cos squared theta sine theta, and y gives three a sine squared theta cos theta. | $\frac{dx}{d\theta} = -3a\cos^2\theta\sin\theta$, $\frac{dy}{d\theta} = 3a\sin^2\theta\cos\theta$ |
-| 2:50-3:10 | Pause: divide, simplify, and then write the result with x and y. | $\frac{dy}{dx} = \frac{3a\sin^2\theta\cos\theta}{-3a\cos^2\theta\sin\theta}$ |
-| 3:10-4:00 | We get minus tan theta. And y over x is tan cubed theta, so tan theta is the cube root of y over x. The parameter rule needs sine theta and cos theta both non zero, that is x and y non zero. | $\frac{dy}{dx} = -\tan\theta = -\sqrt[3]{\frac{y}{x}}$ |
-
-**8. Equations and diagrams**
-
-- $x = a\cos^3\theta$, $y = a\sin^3\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which $x$ and $y$ in terms of $\theta$ turn the left side into a multiple of $\cos^2\theta + \sin^2\theta$? | $x = a\cos^3\theta$, $y = a\sin^3\theta$ |
-| 1:45 | Find $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$. | $-3a\cos^2\theta\sin\theta$ and $3a\sin^2\theta\cos\theta$ |
-| 3:00 | Simplify the quotient and express it with $x$ and $y$. | $-\tan\theta = -\sqrt[3]{\frac{y}{x}}$ |
-
-**13. Post-video check**
-
-1. Which pair satisfies $x^{2/5} + y^{2/5} = a^{2/5}$: $(a\cos^5\theta, a\sin^5\theta)$ or $(a\cos^2\theta, a\sin^2\theta)$? Answer: $(a\cos^5\theta, a\sin^5\theta)$
-2. Find $\frac{dy}{dx}$ if $x = a\cos^7\theta$, $y = a\sin^7\theta$, with $a \ne 0$ and $\sin\theta\cos\theta \ne 0$. Answer: $-\tan^5\theta$
-
-#### Video C5-V755: Solved: Powers of t
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V755 (slot M7.S72.T72.C317.VID1) |
-| 2. Title | Solved: Powers of t |
-| 3. Covered concept | Parametric derivative of power rules |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = 2at^2$, $y = at^4$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q1 |
-| 11. Key takeaway | The derivative of $y$ goes on top. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Without eliminating the parameter, find dy by dx for x equals two a t squared and y equals a t to the fourth. Pause and try it first. | $x = 2at^2$, $y = at^4$ |
-| 0:30-1:00 | Differentiate each in t: x gives four a t, y gives four a t cubed. | $\frac{dx}{dt} = 4at$, $\frac{dy}{dt} = 4at^3$ |
-| 1:00-1:20 | Pause and divide in the right order. | $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ |
-| 1:20-2:00 | The y derivative goes on top. Four a t cancels and t squared remains, for a and t not zero. | $\frac{dy}{dx} = \frac{4at^3}{4at} = t^2$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{4at^3}{4at}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. Find $\frac{dx}{dt}$ and $\frac{dy}{dt}$. | $4at$ and $4at^3$ |
-| 1:10 | Form $\frac{dy}{dx}$ and simplify. | $t^2$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = 3t^2$, $y = t^6$, $t \ne 0$. Answer: $t^4$
-2. Find $\frac{dy}{dx}$ if $x = at^3$, $y = at^6$, with $a \ne 0$ and $t \ne 0$. Answer: $2t^3$
-
-#### Video C5-V756: Solved: Two Multiples of a Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V756 (slot M7.S72.T72.C319.VID1) |
-| 2. Title | Solved: Two Multiples of a Cosine |
-| 3. Covered concept | Parametric derivative that is a constant |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a\cos\theta$, $y = b\cos\theta$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q2 |
-| 11. Key takeaway | A constant slope means the parametric rules trace part of a straight line. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx for x equals a cos theta and y equals b cos theta, without eliminating theta. Pause and try it first. | $x = a\cos\theta$, $y = b\cos\theta$ |
-| 0:30-1:00 | Both rules are multiples of cos theta, so both derivatives carry minus sine theta. | $\frac{dx}{d\theta} = -a\sin\theta$, $\frac{dy}{d\theta} = -b\sin\theta$ |
-| 1:00-1:20 | Pause. What is the quotient, and when may we form it? | $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ |
-| 1:20-2:00 | The sines cancel when sine theta is not zero, and the slope is the constant b over a. That fits: y is always b over a times x, a straight path. | $\frac{dy}{dx} = \frac{-b\sin\theta}{-a\sin\theta} = \frac{b}{a}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{b}{a}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What are $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$? | $-a\sin\theta$ and $-b\sin\theta$ |
-| 1:10 | Find $\frac{dy}{dx}$ and the condition on $\theta$. | $\frac{b}{a}$ when $\sin\theta \ne 0$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = 5\sin\theta$, $y = 2\sin\theta$, $\cos\theta \ne 0$. Answer: $\frac{2}{5}$
-2. Find $\frac{dy}{dx}$ if $x = pt^2$, $y = qt^2$, with $p \ne 0$ and $t \ne 0$. Answer: $\frac{q}{p}$
-
-#### Video C5-V757: Solved: Sine and Cosine of Twice the Angle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V757 (slot M7.S72.T72.C321.VID1) |
-| 2. Title | Solved: Sine and Cosine of Twice the Angle |
-| 3. Covered concept | Parametric derivative with a double angle |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = \sin t$, $y = \cos 2t$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q3 |
-| 11. Key takeaway | Simplify with an identity after forming the quotient. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx for x equals sine t and y equals cos two t. Pause and try it first. | $x = \sin t$, $y = \cos 2t$ |
-| 0:30-1:10 | The x rule gives cos t. The y rule is composite: minus sine two t, times two. | $\frac{dx}{dt} = \cos t$, $\frac{dy}{dt} = -2\sin 2t$ |
-| 1:10-1:35 | Pause: form the quotient and then simplify using the double angle. | $\frac{dy}{dx} = \frac{-2\sin 2t}{\cos t}$ |
-| 1:35-2:30 | Sine two t is two sine t cos t. The cos t cancels when it is not zero, leaving minus four sine t. | $\frac{-4\sin t\cos t}{\cos t} = -4\sin t$ |
-
-**8. Equations and diagrams**
-
-- $\sin 2t = 2\sin t\cos t$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dt}$ for $y = \cos 2t$? | $-2\sin 2t$ |
-| 1:25 | Simplify $\frac{-2\sin 2t}{\cos t}$. | $-4\sin t$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = \cos t$, $y = \cos 2t$, $\sin t \ne 0$. Answer: $4\cos t$
-2. Find $\frac{dy}{dx}$ if $x = \sin t$, $y = \sin 2t$, $\cos t \ne 0$. Answer: $\frac{2\cos 2t}{\cos t}$
-
-#### Video C5-V758: Solved: 4t and 4 over t
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V758 (slot M7.S72.T72.C323.VID1) |
-| 2. Title | Solved: 4t and 4 over t |
-| 3. Covered concept | Parametric derivative with a reciprocal |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = 4t$, $y = \frac{4}{t}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q4 |
-| 11. Key takeaway | Rewrite reciprocals as negative powers before differentiating. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx for x equals four t and y equals four over t, without eliminating t. Pause and try it first. | $x = 4t$, $y = \frac{4}{t}$ |
-| 0:30-1:00 | The first derivative is simply four. For the second, write y as four t to the minus one. | $\frac{dx}{dt} = 4$, $y = 4t^{-1}$ |
-| 1:00-1:20 | Pause and find dy by dt, then the slope. | $y = 4t^{-1}$ |
-| 1:20-2:00 | Dy by dt is minus four over t squared. Dividing by four gives minus one over t squared, for t not zero. The slope is negative everywhere on this curve. | $\frac{dy}{dx} = \frac{-4/t^2}{4} = -\frac{1}{t^2}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = -\frac{1}{t^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dx}{dt}$, and how would you rewrite $\frac{4}{t}$? | $4$ and $4t^{-1}$ |
-| 1:10 | Find $\frac{dy}{dt}$ and then $\frac{dy}{dx}$. | $-\frac{4}{t^2}$ and $-\frac{1}{t^2}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = 2t$, $y = \frac{6}{t}$, $t \ne 0$. Answer: $-\frac{3}{t^2}$
-2. For $x = 5t$, $y = \frac{5}{t}$, find the slope at $t = 5$. Answer: $-\frac{1}{25}$
-
-#### Video C5-V759: Solved: Differences of Single and Double Angles
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V759 (slot M7.S72.T72.C325.VID1) |
-| 2. Title | Solved: Differences of Single and Double Angles |
-| 3. Covered concept | Parametric derivative with two terms in each rule |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = \cos\theta - \cos 2\theta$, $y = \sin\theta - \sin 2\theta$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q5 |
-| 11. Key takeaway | Differentiate term by term and keep the factor from the inner angle. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x equals cos theta minus cos two theta and y equals sine theta minus sine two theta. Pause and try it first. | $x = \cos\theta - \cos 2\theta$, $y = \sin\theta - \sin 2\theta$ |
-| 0:35-1:15 | Take x first. Cos theta gives minus sine theta. Minus cos two theta gives plus two sine two theta. | $\frac{dx}{d\theta} = -\sin\theta + 2\sin 2\theta$ |
-| 1:15-1:40 | Pause and do the same for y, watching the factor two. | $y = \sin\theta - \sin 2\theta$ |
-| 1:40-2:15 | We get cos theta minus two cos two theta. | $\frac{dy}{d\theta} = \cos\theta - 2\cos 2\theta$ |
-| 2:15-2:35 | Pause: write the slope and its condition. | $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ |
-| 2:35-3:00 | It is cos theta minus two cos two theta, over two sine two theta minus sine theta, wherever the denominator is not zero. Nothing simplifies it much, so we leave it in this form. | $\frac{dy}{dx} = \frac{\cos\theta - 2\cos 2\theta}{2\sin 2\theta - \sin\theta}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{\cos\theta - 2\cos 2\theta}{2\sin 2\theta - \sin\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $\frac{dx}{d\theta}$? | $-\sin\theta + 2\sin 2\theta$ |
-| 1:25 | Find $\frac{dy}{d\theta}$. | $\cos\theta - 2\cos 2\theta$ |
-| 2:25 | Write $\frac{dy}{dx}$. | $\frac{\cos\theta - 2\cos 2\theta}{2\sin 2\theta - \sin\theta}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = \sin\theta + \sin 2\theta$, $y = \cos\theta + \cos 2\theta$, where the divisor is not zero. Answer: $-\frac{\sin\theta + 2\sin 2\theta}{\cos\theta + 2\cos 2\theta}$
-2. Find $\frac{dx}{d\theta}$ if $x = \cos\theta + \cos 3\theta$. Answer: $-\sin\theta - 3\sin 3\theta$
-
-#### Video C5-V760: Solved: A Rolling Point Curve
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V760 (slot M7.S72.T72.C327.VID1) |
-| 2. Title | Solved: A Rolling Point Curve |
-| 3. Covered concept | Parametric derivative simplified by half angles |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a(\theta - \sin\theta)$, $y = a(1 + \cos\theta)$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q6 |
-| 11. Key takeaway | $1 - \cos\theta$ calls for the sine of the half angle. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x equals a times theta minus sine theta and y equals a times one plus cos theta. Pause and try it first. | $x = a(\theta - \sin\theta)$, $y = a(1 + \cos\theta)$ |
-| 0:35-1:10 | Differentiate in theta. We get a times one minus cos theta for x, and minus a sine theta for y. | $\frac{dx}{d\theta} = a(1 - \cos\theta)$, $\frac{dy}{d\theta} = -a\sin\theta$ |
-| 1:10-1:35 | Pause and form the quotient. | $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ |
-| 1:35-2:05 | The a cancels and we have minus sine theta over one minus cos theta. Pause: which half angle formulae fit? | $\frac{dy}{dx} = -\frac{\sin\theta}{1 - \cos\theta}$ |
-| 2:05-3:00 | Sine theta is two sine half cos half, and one minus cos theta is two sine squared half. One sine of half theta cancels, leaving minus cot of half theta, when cos theta is not one. | $-\frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\sin^2\frac{\theta}{2}} = -\cot\frac{\theta}{2}$ |
-
-**8. Equations and diagrams**
-
-- $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Find $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$. | $a(1 - \cos\theta)$ and $-a\sin\theta$ |
-| 1:25 | Form $\frac{dy}{dx}$. | $-\frac{\sin\theta}{1 - \cos\theta}$ |
-| 1:55 | Simplify using the half angle. | $-\cot\frac{\theta}{2}$ |
-
-**13. Post-video check**
-
-1. For $x = 2(\theta - \sin\theta)$, $y = 2(1 - \cos\theta)$, find the slope at $\theta = \frac{\pi}{2}$. Answer: $1$
-2. Find $\frac{dy}{dx}$ if $x = \theta - \cos\theta$, $y = \sin\theta$, $\sin\theta \ne -1$. Answer: $\frac{\cos\theta}{1 + \sin\theta}$
-
-#### Video C5-V761: Solved: Cubes over a Square Root
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V761 (slot M7.S72.T72.C329.VID1) |
-| 2. Title | Solved: Cubes over a Square Root |
-| 3. Covered concept | Parametric derivative with quotient rule and triple angles |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = \frac{\sin^3 t}{\sqrt{\cos 2t}}$, $y = \frac{\cos^3 t}{\sqrt{\cos 2t}}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q7 |
-| 11. Key takeaway | Factor before dividing; the triple angle formulae then finish the work. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x equals sine cubed t over root cos two t, and y equals cos cubed t over root cos two t. Pause and plan your first step. | $x = \frac{\sin^3 t}{\sqrt{\cos 2t}}$, $y = \frac{\cos^3 t}{\sqrt{\cos 2t}}$ |
-| 0:35-1:35 | We work where cos two t is positive. By the quotient rule, dx by dt has three sine squared t cos t times the root, minus sine cubed t times the derivative of the root, all over cos two t. The derivative of the root is minus sine two t over the root. | $\frac{dx}{dt} = \frac{3\sin^2 t\cos t\cos 2t + \sin^3 t\sin 2t}{(\cos 2t)^{3/2}}$ |
-| 1:35-2:05 | Take out sine squared t cos t. Pause and simplify the bracket that remains. | $\frac{dx}{dt} = \frac{\sin^2 t\cos t\,(3\cos 2t + 2\sin^2 t)}{(\cos 2t)^{3/2}}$ |
-| 2:05-2:35 | The bracket is three minus four sine squared t. Together with one sine t it forms sine three t. | $\frac{dx}{dt} = \frac{\sin t\cos t\,\sin 3t}{(\cos 2t)^{3/2}}$ |
-| 2:35-3:05 | Pause: repeat the same steps for y. | $y = \frac{\cos^3 t}{\sqrt{\cos 2t}}$ |
-| 3:05-3:25 | For y the bracket becomes three minus four cos squared t, which with cos t gives minus cos three t. | $\frac{dy}{dt} = -\frac{\sin t\cos t\,\cos 3t}{(\cos 2t)^{3/2}}$ |
-| 3:25-4:00 | Dividing, nearly everything cancels and the slope is minus cot three t, where sine t is not zero. | $\frac{dy}{dx} = -\frac{\cos 3t}{\sin 3t} = -\cot 3t$ |
-
-**8. Equations and diagrams**
-
-- $\sin 3t = 3\sin t - 4\sin^3 t$
-- $\cos 3t = 4\cos^3 t - 3\cos t$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which rule differentiates $x$, and what is $\frac{d}{dt}\sqrt{\cos 2t}$? | The quotient rule; $-\frac{\sin 2t}{\sqrt{\cos 2t}}$ |
-| 1:55 | Simplify $3\cos 2t + 2\sin^2 t$ in terms of $\sin t$. | $3 - 4\sin^2 t$ |
-| 2:55 | Find $\frac{dy}{dt}$ in the same way, and then $\frac{dy}{dx}$. | $\frac{dy}{dx} = -\cot 3t$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sqrt{\cos 3t}$ with respect to $t$, where $\cos 3t > 0$. Answer: $-\frac{3\sin 3t}{2\sqrt{\cos 3t}}$
-2. Find $\frac{dy}{dx}$ if $x = \sin^3 t$, $y = \cos^3 t$, $\sin t\cos t \ne 0$. Answer: $-\cot t$
-
-#### Video C5-V762: Solved: A Logarithm of a Half Angle Tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V762 (slot M7.S72.T72.C331.VID1) |
-| 2. Title | Solved: A Logarithm of a Half Angle Tangent |
-| 3. Covered concept | Parametric derivative with a logarithmic term |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a\left(\cos t + \log\tan\frac{t}{2}\right)$, $y = a\sin t$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q8 |
-| 11. Key takeaway | Simplify each derivative fully before dividing. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x equals a times cos t plus log tan half t, and y equals a sine t. Pause and try it first. | $x = a\left(\cos t + \log\tan\frac{t}{2}\right)$, $y = a\sin t$ |
-| 0:35-1:15 | We take tan of half t positive, so that the logarithm is defined. The logarithm has three layers: log, tan and half t. | $\frac{d}{dt}\log\tan\frac{t}{2} = \frac{1}{\tan\frac{t}{2}}\cdot\sec^2\frac{t}{2}\cdot\frac{1}{2}$ |
-| 1:15-1:40 | Pause and reduce this product to a single trigonometric ratio of t. | $\frac{\sec^2\frac{t}{2}}{2\tan\frac{t}{2}}$ |
-| 1:40-2:25 | It equals one over two sine half cos half, which is one over sine t. So dx by dt is a times one over sine t minus sine t. Pause and combine that bracket. | $\frac{dx}{dt} = a\left(-\sin t + \frac{1}{\sin t}\right)$ |
-| 2:25-2:55 | The numerator is one minus sine squared t, that is cos squared t. Also dy by dt is a cos t. | $\frac{dx}{dt} = \frac{a\cos^2 t}{\sin t}$, $\frac{dy}{dt} = a\cos t$ |
-| 2:55-3:10 | Pause and divide. | $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ |
-| 3:10-3:30 | The result is tan t, for cos t not zero and a not zero. | $\frac{dy}{dx} = a\cos t\cdot\frac{\sin t}{a\cos^2 t} = \tan t$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dt}\log\tan\frac{t}{2} = \frac{1}{\sin t}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Differentiate $\log\tan\frac{t}{2}$ by the chain rule. | $\frac{\sec^2\frac{t}{2}}{2\tan\frac{t}{2}}$ |
-| 1:30 | Simplify $\frac{\sec^2\frac{t}{2}}{2\tan\frac{t}{2}}$. | $\frac{1}{\sin t}$ |
-| 2:15 | Combine $-\sin t + \frac{1}{\sin t}$. | $\frac{\cos^2 t}{\sin t}$ |
-| 3:00 | Find $\frac{dy}{dx}$. | $\tan t$ |
-
-**13. Post-video check**
-
-1. Differentiate $\log(\sec t + \tan t)$ with respect to $t$, where $\sec t + \tan t > 0$. Answer: $\sec t$
-2. Find $\frac{dy}{dx}$ if $x = \log\cos t$, $y = \sin t$, with $\cos t > 0$ and $\sin t \ne 0$. Answer: $-\frac{\cos^2 t}{\sin t}$
-
-#### Video C5-V763: Solved: Secant and Tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V763 (slot M7.S72.T72.C333.VID1) |
-| 2. Title | Solved: Secant and Tangent |
-| 3. Covered concept | Parametric derivative of a hyperbola form |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a\sec\theta$, $y = b\tan\theta$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q9 |
-| 11. Key takeaway | Turn secants and tangents into sines and cosines to simplify a quotient. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find dy by dx for x equals a sec theta and y equals b tan theta. Pause and try it first. | $x = a\sec\theta$, $y = b\tan\theta$ |
-| 0:30-1:05 | Sec differentiates to sec tan, and tan to sec squared. | $\frac{dx}{d\theta} = a\sec\theta\tan\theta$, $\frac{dy}{d\theta} = b\sec^2\theta$ |
-| 1:05-1:30 | Pause: form the quotient and cancel one secant. | $\frac{dy}{dx} = \frac{b\sec^2\theta}{a\sec\theta\tan\theta}$ |
-| 1:30-2:30 | We are left with b sec theta over a tan theta. In sines and cosines, sec over tan is one over sine, that is cosec theta. So the slope is b over a times cosec theta, when tan theta is not zero. | $\frac{dy}{dx} = \frac{b\sec\theta}{a\tan\theta} = \frac{b}{a}\operatorname{cosec}\theta$ |
-
-**8. Equations and diagrams**
-
-- $\frac{\sec\theta}{\tan\theta} = \operatorname{cosec}\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What are the derivatives of $a\sec\theta$ and $b\tan\theta$? | $a\sec\theta\tan\theta$ and $b\sec^2\theta$ |
-| 1:15 | Simplify $\frac{b\sec^2\theta}{a\sec\theta\tan\theta}$. | $\frac{b}{a}\operatorname{cosec}\theta$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = 3\tan\theta$, $y = 2\sec\theta$. Answer: $\frac{2}{3}\sin\theta$
-2. Find $\frac{dy}{dx}$ if $x = a\operatorname{cosec}\theta$, $y = b\cot\theta$, with $a \ne 0$ and $\cos\theta \ne 0$. Answer: $\frac{b}{a}\sec\theta$
-
-#### Video C5-V764: Solved: Products with the Parameter
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V764 (slot M7.S72.T72.C335.VID1) |
-| 2. Title | Solved: Products with the Parameter |
-| 3. Covered concept | Parametric derivative using the product rule |
-| 4. Book pages | 137 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for $x = a(\cos\theta + \theta\sin\theta)$, $y = a(\sin\theta - \theta\cos\theta)$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q10 |
-| 11. Key takeaway | Bracket the result of a product rule that is being subtracted. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find dy by dx for x equals a times cos theta plus theta sine theta, and y equals a times sine theta minus theta cos theta. Pause and try it first. | $x = a(\cos\theta + \theta\sin\theta)$, $y = a(\sin\theta - \theta\cos\theta)$ |
-| 0:35-1:25 | In x, cos theta gives minus sine theta, and theta sine theta needs the product rule: sine theta plus theta cos theta. The sines cancel. | $\frac{dx}{d\theta} = a(-\sin\theta + \sin\theta + \theta\cos\theta) = a\theta\cos\theta$ |
-| 1:25-1:50 | Pause and find dy by d theta, being careful with the minus sign. | $y = a(\sin\theta - \theta\cos\theta)$ |
-| 1:50-2:30 | It is a times cos theta minus the whole bracket cos theta minus theta sine theta, which leaves a theta sine theta. | $\frac{dy}{d\theta} = a(\cos\theta - \cos\theta + \theta\sin\theta) = a\theta\sin\theta$ |
-| 2:30-2:45 | Pause: what is the slope? | $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ |
-| 2:45-3:00 | It is tan theta, provided a, theta and cos theta are all non zero. | $\frac{dy}{dx} = \frac{a\theta\sin\theta}{a\theta\cos\theta} = \tan\theta$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dx}{d\theta} = a\theta\cos\theta$
-- $\frac{dy}{d\theta} = a\theta\sin\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Differentiate $\theta\sin\theta$ with respect to $\theta$. | $\sin\theta + \theta\cos\theta$ |
-| 1:35 | Find $\frac{dy}{d\theta}$. | $a\theta\sin\theta$ |
-| 2:35 | Find $\frac{dy}{dx}$. | $\tan\theta$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ if $x = \cos\theta + \theta\sin\theta$, $y = \theta^2$, with $\theta \ne 0$ and $\cos\theta \ne 0$. Answer: $2\sec\theta$
-2. Find $\frac{dy}{dx}$ if $x = \sin\theta - \theta\cos\theta$, $y = \frac{\theta^3}{3}$, with $\theta\sin\theta \ne 0$. Answer: $\frac{\theta}{\sin\theta}$
-
-#### Video C5-V765: Solved: Powers with Inverse Sine and Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V765 (slot M7.S72.T72.C337.VID1) |
-| 2. Title | Solved: Powers with Inverse Sine and Cosine |
-| 3. Covered concept | Parametric derivative with exponential rules |
-| 4. Book pages | 137 |
-| 5. Learning objective | Show that $\frac{dy}{dx} = -\frac{y}{x}$ when $x = \sqrt{a^{\sin^{-1} t}}$ and $y = \sqrt{a^{\cos^{-1} t}}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.6 Q11 |
-| 11. Key takeaway | Writing a derivative in terms of the original variable makes the final quotient immediate. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If x is the root of a to the inverse sine t, and y is the root of a to the inverse cos t, show that dy by dx is minus y over x. Pause and plan it. | $x = \sqrt{a^{\sin^{-1} t}}$, $y = \sqrt{a^{\cos^{-1} t}}$ |
-| 0:35-1:15 | We take a positive and not equal to one, and t between minus one and one. Write the root as a half power inside the exponent. | $x = a^{\frac{1}{2}\sin^{-1} t}$, $y = a^{\frac{1}{2}\cos^{-1} t}$ |
-| 1:15-1:40 | Pause and differentiate x with respect to t. Try to write the result with x itself. | $x = a^{\frac{1}{2}\sin^{-1} t}$ |
-| 1:40-2:25 | The derivative of a power of a is the power times log a, times the derivative of the exponent. So dx by dt is x log a over two root one minus t squared. | $\frac{dx}{dt} = \frac{x\log a}{2\sqrt{1 - t^2}}$ |
-| 2:25-2:45 | Pause: what changes for y? | $y = a^{\frac{1}{2}\cos^{-1} t}$ |
-| 2:45-3:30 | Only the sign, since inverse cos has the opposite derivative. Dividing, log a and the root cancel and we get minus y over x. As a check, x y equals a to the pi by four, a constant. | $\frac{dy}{dt} = -\frac{y\log a}{2\sqrt{1 - t^2}}$, so $\frac{dy}{dx} = -\frac{y}{x}$; $xy = a^{\pi/4}$. |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dt}\left(a^{u}\right) = a^{u}\log a\,\frac{du}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Rewrite $\sqrt{a^{\sin^{-1} t}}$ as a single power of $a$. | $a^{\frac{1}{2}\sin^{-1} t}$ |
-| 1:30 | Find $\frac{dx}{dt}$ and write it using $x$. | $\frac{x\log a}{2\sqrt{1 - t^2}}$ |
-| 2:35 | Find $\frac{dy}{dt}$ using $y$. | $-\frac{y\log a}{2\sqrt{1 - t^2}}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{dy}{dx}$ in terms of $x$ and $y$ if $x = a^{t}$, $y = a^{3t}$, with $a > 0$, $a \ne 1$. Answer: $\frac{3y}{x}$
-2. Differentiate $5^{\sin t}$ with respect to $t$. Answer: $5^{\sin t}\cos t\log 5$
-
-#### Video C5-V766: Solved: A Cube Plus a Tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V766 (slot M7.S74.T74.C343.VID1) |
-| 2. Title | Solved: A Cube Plus a Tangent |
-| 3. Covered concept | Second order derivative of a sum |
-| 4. Book pages | 138 |
-| 5. Learning objective | Find $\frac{d^2y}{dx^2}$ for $y = x^3 + \tan x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 35 |
-| 11. Key takeaway | The second differentiation may need the chain rule even when the first one did not. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find d two y by dx squared if y equals x cubed plus tan x. Pause and try it first. | $y = x^3 + \tan x$ |
-| 0:30-1:00 | The first derivative is three x squared plus sec squared x. | $\frac{dy}{dx} = 3x^2 + \sec^2 x$ |
-| 1:00-1:25 | Differentiate once more. Sec squared x is the square of a function. Pause and finish. | $\frac{d^2y}{dx^2} = \frac{d}{dx}\left(3x^2 + \sec^2 x\right)$ |
-| 1:25-2:30 | Three x squared gives six x. The square gives two sec x times the derivative of sec x, which is sec x tan x. Altogether six x plus two sec squared x tan x, wherever tan x is defined. | $6x + 2\sec x \cdot \sec x\tan x = 6x + 2\sec^2 x\tan x$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(\sec^2 x) = 2\sec^2 x\tan x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $3x^2 + \sec^2 x$ |
-| 1:15 | Differentiate $3x^2 + \sec^2 x$. | $6x + 2\sec^2 x\tan x$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = x^4 + \cot x$. Answer: $12x^2 + 2\operatorname{cosec}^2 x\cot x$
-2. Find $\frac{d^2y}{dx^2}$ if $y = x^2 + \sec x$. Answer: $2 + \sec x\tan^2 x + \sec^3 x$
-
-#### Video C5-V767: Solved: A Quadratic Twice
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V767 (slot M7.S75.T75.C345.VID1) |
-| 2. Title | Solved: A Quadratic Twice |
-| 3. Covered concept | Second order derivative of a polynomial |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $x^2 + 3x + 2$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q1 |
-| 11. Key takeaway | The second derivative of a quadratic is a constant. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the second order derivative of x squared plus three x plus two. Pause and try it first. | $y = x^2 + 3x + 2$ |
-| 0:30-1:00 | First derivative: two x plus three. The constant two has gone. | $\frac{dy}{dx} = 2x + 3$ |
-| 1:00-1:20 | Pause and differentiate once more. | $\frac{dy}{dx} = 2x + 3$ |
-| 1:20-2:00 | The derivative of two x plus three is two. A quadratic has a constant second derivative. | $\frac{d^2y}{dx^2} = 2$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = 2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $2x + 3$ |
-| 1:10 | Find $\frac{d^2y}{dx^2}$. | $2$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = 4x^2 - 7x + 1$. Answer: $8$
-2. Find $\frac{d^2y}{dx^2}$ if $y = x^3 + 2x^2$. Answer: $6x + 4$
-
-#### Video C5-V768: Solved: The Twentieth Power
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V768 (slot M7.S75.T75.C347.VID1) |
-| 2. Title | Solved: The Twentieth Power |
-| 3. Covered concept | Second order derivative of a power |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $x^{20}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q2 |
-| 11. Key takeaway | Each differentiation multiplies by the current exponent. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the second order derivative of x to the twentieth power. Pause and try it first. | $y = x^{20}$ |
-| 0:30-1:00 | The power rule brings down twenty and lowers the exponent by one. | $\frac{dy}{dx} = 20x^{19}$ |
-| 1:00-1:20 | Pause and use the power rule again. | $\frac{dy}{dx} = 20x^{19}$ |
-| 1:20-2:00 | Now nineteen comes down and multiplies the twenty already there: three hundred and eighty x to the eighteenth. | $\frac{d^2y}{dx^2} = 20 \cdot 19\,x^{18} = 380x^{18}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = 20 \cdot 19\,x^{18} = 380x^{18}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $20x^{19}$ |
-| 1:10 | Find $\frac{d^2y}{dx^2}$. | $380x^{18}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = x^{15}$. Answer: $210x^{13}$
-2. Find $\frac{d^2y}{dx^2}$ if $y = x^{-3}$, $x \ne 0$. Answer: $12x^{-5}$
-
-#### Video C5-V769: Solved: x Times Cosine x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V769 (slot M7.S75.T75.C349.VID1) |
-| 2. Title | Solved: x Times Cosine x |
-| 3. Covered concept | Second order derivative of a product |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $x\cos x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q3 |
-| 11. Key takeaway | A product usually has to be differentiated by the product rule both times. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the second order derivative of x cos x. Pause and try it first. | $y = x\cos x$ |
-| 0:30-1:10 | By the product rule the first derivative is cos x minus x sine x. | $\frac{dy}{dx} = \cos x - x\sin x$ |
-| 1:10-1:35 | Pause. Differentiate this, and remember that x sine x is again a product. | $\frac{dy}{dx} = \cos x - x\sin x$ |
-| 1:35-2:30 | Cos x gives minus sine x. The product gives minus the quantity sine x plus x cos x. Together, minus x cos x minus two sine x. | $\frac{d^2y}{dx^2} = -\sin x - (\sin x + x\cos x) = -x\cos x - 2\sin x$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = -\sin x - (\sin x + x\cos x) = -x\cos x - 2\sin x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $\cos x - x\sin x$ |
-| 1:25 | Find $\frac{d^2y}{dx^2}$. | $-x\cos x - 2\sin x$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = x\sin x$. Answer: $2\cos x - x\sin x$
-2. Find $\frac{d^2y}{dx^2}$ if $y = 3x\cos x$. Answer: $-3x\cos x - 6\sin x$
-
-#### Video C5-V770: Solved: The Natural Logarithm Twice
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V770 (slot M7.S75.T75.C351.VID1) |
-| 2. Title | Solved: The Natural Logarithm Twice |
-| 3. Covered concept | Second order derivative of the logarithm |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $\log x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q4 |
-| 11. Key takeaway | Write a reciprocal as a negative power before differentiating again. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the second order derivative of log x, for positive x. Pause and try it first. | $y = \log x$, $x > 0$ |
-| 0:30-1:00 | The first derivative is one over x, which is x to the minus one. | $\frac{dy}{dx} = \frac{1}{x} = x^{-1}$ |
-| 1:00-1:20 | Pause and differentiate x to the minus one. | $\frac{dy}{dx} = \frac{1}{x} = x^{-1}$ |
-| 1:20-2:00 | The power rule gives minus x to the minus two, that is minus one over x squared. | $\frac{d^2y}{dx^2} = -\frac{1}{x^2}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = -\frac{1}{x^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $\frac{1}{x}$ |
-| 1:10 | Find $\frac{d^2y}{dx^2}$. | $-\frac{1}{x^2}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = \log(3x + 1)$, $x > -\frac{1}{3}$. Answer: $-\frac{9}{(3x + 1)^2}$
-2. Find $\frac{d^2y}{dx^2}$ if $y = x + 2\log x$, $x > 0$. Answer: $-\frac{2}{x^2}$
-
-#### Video C5-V771: Solved: x Cubed Times Log x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V771 (slot M7.S75.T75.C353.VID1) |
-| 2. Title | Solved: x Cubed Times Log x |
-| 3. Covered concept | Second order derivative of a product with a logarithm |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $x^3\log x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q5 |
-| 11. Key takeaway | Simplify the first derivative before the second differentiation. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the second order derivative of x cubed log x, for positive x. Pause and try it first. | $y = x^3\log x$, $x > 0$ |
-| 0:30-1:10 | Product rule: three x squared log x, plus x cubed times one over x, which is x squared. | $\frac{dy}{dx} = 3x^2\log x + x^2$ |
-| 1:10-1:35 | Pause and differentiate both terms. | $\frac{dy}{dx} = 3x^2\log x + x^2$ |
-| 1:35-2:30 | The first term is again a product and gives six x log x plus three x. The second gives two x. The total is six x log x plus five x. | $\frac{d^2y}{dx^2} = 6x\log x + 3x + 2x = x(5 + 6\log x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = 6x\log x + 3x + 2x = x(5 + 6\log x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $3x^2\log x + x^2$ |
-| 1:25 | Find $\frac{d^2y}{dx^2}$. | $6x\log x + 5x$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = x^2\log x$, $x > 0$. Answer: $2\log x + 3$
-2. Find $\frac{d^2y}{dx^2}$ if $y = x\log x$, $x > 0$. Answer: $\frac{1}{x}$
-
-#### Video C5-V772: Solved: Exponential Times Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V772 (slot M7.S75.T75.C355.VID1) |
-| 2. Title | Solved: Exponential Times Sine |
-| 3. Covered concept | Second order derivative of an exponential and sine product |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $e^{x}\sin 5x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q6 |
-| 11. Key takeaway | Keep the exponential outside the bracket and differentiate the bracket. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the second order derivative of e to the x times sine five x. Pause and try it first. | $y = e^{x}\sin 5x$ |
-| 0:35-1:10 | Product rule. The exponential stays itself and sine five x gives five cos five x. | $\frac{dy}{dx} = e^{x}(\sin 5x + 5\cos 5x)$ |
-| 1:10-1:35 | Pause and differentiate this product. | $\frac{dy}{dx} = e^{x}(\sin 5x + 5\cos 5x)$ |
-| 1:35-2:25 | We keep the bracket once for the exponential, and add the derivative of the bracket, five cos five x minus twenty five sine five x. | $e^{x}(\sin 5x + 5\cos 5x + 5\cos 5x - 25\sin 5x)$ |
-| 2:25-2:40 | Pause and collect like terms. | $e^{x}(\sin 5x + 5\cos 5x + 5\cos 5x - 25\sin 5x)$ |
-| 2:40-3:00 | Ten cos five x minus twenty four sine five x, times e to the x. | $\frac{d^2y}{dx^2} = 2e^{x}(5\cos 5x - 12\sin 5x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = 2e^{x}(5\cos 5x - 12\sin 5x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $\frac{dy}{dx}$? | $e^{x}(\sin 5x + 5\cos 5x)$ |
-| 1:20 | What is the derivative of $\sin 5x + 5\cos 5x$? | $5\cos 5x - 25\sin 5x$ |
-| 2:30 | Collect like terms in $e^{x}(\sin 5x + 5\cos 5x + 5\cos 5x - 25\sin 5x)$. | $e^{x}(10\cos 5x - 24\sin 5x)$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = e^{x}\cos x$. Answer: $-2e^{x}\sin x$
-2. Find $\frac{d^2y}{dx^2}$ if $y = e^{x}\sin 2x$. Answer: $e^{x}(4\cos 2x - 3\sin 2x)$
-
-#### Video C5-V773: Solved: Exponential Times Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V773 (slot M7.S75.T75.C357.VID1) |
-| 2. Title | Solved: Exponential Times Cosine |
-| 3. Covered concept | Second order derivative with two inner coefficients |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $e^{6x}\cos 3x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q7 |
-| 11. Key takeaway | Both inner coefficients appear again at the second differentiation. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the second order derivative of e to the six x times cos three x. Pause and try it first. | $y = e^{6x}\cos 3x$ |
-| 0:35-1:10 | The exponential brings down six and the cosine brings down three with a minus sign. | $\frac{dy}{dx} = e^{6x}(6\cos 3x - 3\sin 3x)$ |
-| 1:10-1:35 | Pause and differentiate again. | $\frac{dy}{dx} = e^{6x}(6\cos 3x - 3\sin 3x)$ |
-| 1:35-2:30 | Six times the old bracket, plus the derivative of the bracket, which is minus eighteen sine three x minus nine cos three x. | $e^{6x}(36\cos 3x - 18\sin 3x - 18\sin 3x - 9\cos 3x)$ |
-| 2:30-3:00 | Collecting gives twenty seven cos three x minus thirty six sine three x. A common factor nine comes out. | $\frac{d^2y}{dx^2} = 9e^{6x}(3\cos 3x - 4\sin 3x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = 9e^{6x}(3\cos 3x - 4\sin 3x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $\frac{dy}{dx}$? | $e^{6x}(6\cos 3x - 3\sin 3x)$ |
-| 1:20 | Differentiate $e^{6x}(6\cos 3x - 3\sin 3x)$. | $9e^{6x}(3\cos 3x - 4\sin 3x)$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = e^{2x}\sin x$. Answer: $e^{2x}(3\sin x + 4\cos x)$
-2. Find $\frac{d^2y}{dx^2}$ if $y = e^{3x}\cos x$. Answer: $e^{3x}(8\cos x - 6\sin x)$
-
-#### Video C5-V774: Solved: Inverse Tangent Twice
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V774 (slot M7.S75.T75.C359.VID1) |
-| 2. Title | Solved: Inverse Tangent Twice |
-| 3. Covered concept | Second order derivative of inverse tangent |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $\tan^{-1} x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q8 |
-| 11. Key takeaway | A reciprocal is differentiated as a power with the chain rule. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the second order derivative of inverse tan x. Pause and try it first. | $y = \tan^{-1} x$ |
-| 0:30-1:10 | The first derivative is one over one plus x squared. Write it as a power with exponent minus one. | $\frac{dy}{dx} = (1 + x^2)^{-1}$ |
-| 1:10-1:35 | Pause and apply the chain rule to this power. | $\frac{dy}{dx} = (1 + x^2)^{-1}$ |
-| 1:35-2:30 | The exponent comes down as minus one, the power drops to minus two, and the inner derivative is two x. | $\frac{d^2y}{dx^2} = -\frac{2x}{(1 + x^2)^2}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = -\frac{2x}{(1 + x^2)^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $\frac{1}{1 + x^2}$ |
-| 1:25 | Find $\frac{d^2y}{dx^2}$. | $-\frac{2x}{(1 + x^2)^2}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = \tan^{-1} 2x$. Answer: $-\frac{16x}{(1 + 4x^2)^2}$
-2. Find $\frac{d^2y}{dx^2}$ if $y = \cot^{-1} x$. Answer: $\frac{2x}{(1 + x^2)^2}$
-
-#### Video C5-V775: Solved: A Logarithm of a Logarithm
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V775 (slot M7.S75.T75.C361.VID1) |
-| 2. Title | Solved: A Logarithm of a Logarithm |
-| 3. Covered concept | Second order derivative of a repeated logarithm |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $\log(\log x)$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q9 |
-| 11. Key takeaway | Differentiate a reciprocal of a product as a negative power. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the second order derivative of log of log x. Pause and say first where it is defined, then differentiate once. | $y = \log(\log x)$ |
-| 0:35-1:10 | We need log x positive, so x greater than one. By the chain rule the first derivative is one over x log x. | $x > 1$, $\frac{dy}{dx} = \frac{1}{x\log x}$ |
-| 1:10-1:35 | Write it as x log x to the power minus one. Pause and differentiate. | $\frac{dy}{dx} = (x\log x)^{-1}$ |
-| 1:35-2:30 | The chain rule gives minus x log x to the minus two, times the derivative of x log x, which is log x plus one. | $\frac{d^2y}{dx^2} = -(x\log x)^{-2}(\log x + 1)$ |
-| 2:30-3:00 | So the answer carries a minus sign in front of a fraction: one plus log x on top, and the square of x log x below. It is negative for every x greater than one. | $\frac{d^2y}{dx^2} = -\frac{1 + \log x}{(x\log x)^2}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(x\log x) = 1 + \log x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. For which $x$ is $\log(\log x)$ defined, and what is $\frac{dy}{dx}$? | $x > 1$ and $\frac{1}{x\log x}$ |
-| 1:25 | Differentiate $(x\log x)^{-1}$. | $-\frac{1 + \log x}{(x\log x)^2}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = \log(x^2 + 1)$. Answer: $\frac{2 - 2x^2}{(x^2 + 1)^2}$
-2. Find $\frac{d^2y}{dx^2}$ if $y = (\log x)^2$, $x > 0$. Answer: $\frac{2(1 - \log x)}{x^2}$
-
-#### Video C5-V776: Solved: Sine of a Logarithm
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V776 (slot M7.S75.T75.C363.VID1) |
-| 2. Title | Solved: Sine of a Logarithm |
-| 3. Covered concept | Second order derivative with the quotient rule |
-| 4. Book pages | 139 |
-| 5. Learning objective | Find the second order derivative of $\sin(\log x)$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q10 |
-| 11. Key takeaway | The inner factor of the chain rule cancels with the denominator in the quotient rule. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the second order derivative of sine of log x, for positive x. Pause and try it first. | $y = \sin(\log x)$, $x > 0$ |
-| 0:35-1:05 | The chain rule gives cos of log x, divided by x. | $\frac{dy}{dx} = \frac{\cos(\log x)}{x}$ |
-| 1:05-1:30 | Pause and apply the quotient rule. | $\frac{dy}{dx} = \frac{\cos(\log x)}{x}$ |
-| 1:30-2:25 | Denominator times derivative of the numerator is x times minus sine of log x over x, which is just minus sine of log x. Then subtract the numerator times one. | $\frac{d^2y}{dx^2} = \frac{x \cdot \left(-\frac{\sin(\log x)}{x}\right) - \cos(\log x)}{x^2}$ |
-| 2:25-3:00 | The result is minus the sum of sine and cosine of log x, over x squared. | $\frac{d^2y}{dx^2} = -\frac{\sin(\log x) + \cos(\log x)}{x^2}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\cos(\log x) = -\frac{\sin(\log x)}{x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $\frac{dy}{dx}$? | $\frac{\cos(\log x)}{x}$ |
-| 1:20 | Differentiate $\frac{\cos(\log x)}{x}$. | $-\frac{\sin(\log x) + \cos(\log x)}{x^2}$ |
-
-**13. Post-video check**
-
-1. Find $\frac{d^2y}{dx^2}$ if $y = \cos(\log x)$, $x > 0$. Answer: $\frac{\sin(\log x) - \cos(\log x)}{x^2}$
-2. Find $\frac{d^2y}{dx^2}$ if $y = \log(\sin x)$, $\sin x > 0$. Answer: $-\operatorname{cosec}^2 x$
-
-#### Video C5-V777: Solved: A Sine and Cosine Combination
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V777 (slot M7.S77.T77.C368.VID1) |
-| 2. Title | Solved: A Sine and Cosine Combination |
-| 3. Covered concept | Proving a relation with the second derivative |
-| 4. Book pages | 138 |
-| 5. Learning objective | Prove that $y = A\sin x + B\cos x$ satisfies $\frac{d^2y}{dx^2} + y = 0$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 36 |
-| 11. Key takeaway | Look for the original function inside the second derivative. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If y equals A sine x plus B cos x, prove that d two y by dx squared plus y is zero. Here A and B are constants. Pause and try it first. | $y = A\sin x + B\cos x$ |
-| 0:30-1:05 | Differentiate once. Sine becomes cosine and cosine becomes minus sine. | $\frac{dy}{dx} = A\cos x - B\sin x$ |
-| 1:05-1:25 | Pause: differentiate again and compare with y. | $\frac{dy}{dx} = A\cos x - B\sin x$ |
-| 1:25-2:30 | We get minus A sine x minus B cos x. Every term of y has changed sign, so this is minus y. Adding y to both sides gives zero, which is what we had to prove. | $\frac{d^2y}{dx^2} = -A\sin x - B\cos x = -y$, hence $\frac{d^2y}{dx^2} + y = 0$. |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = -y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $A\cos x - B\sin x$ |
-| 1:15 | Find $\frac{d^2y}{dx^2}$ and write it using $y$. | $-A\sin x - B\cos x = -y$ |
-
-**13. Post-video check**
-
-1. For $y = A\sin 2x + B\cos 2x$, find the constant $k$ with $y_2 + ky = 0$. Answer: $k = 4$
-2. For $y = Ae^{x} + Be^{-x}$, what is $y_2 - y$? Answer: $0$
-
-#### Video C5-V778: Solved: Two Exponentials
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V778 (slot M7.S77.T77.C370.VID1) |
-| 2. Title | Solved: Two Exponentials |
-| 3. Covered concept | Proving a relation among y and two derivatives |
-| 4. Book pages | 138 |
-| 5. Learning objective | Prove $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y = 0$ for $y = 3e^{2x} + 2e^{3x}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 37 |
-| 11. Key takeaway | Collect the coefficient of each exponential separately. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If y equals three e to the two x plus two e to the three x, prove that y two minus five y one plus six y is zero. Pause and try it first. | $y = 3e^{2x} + 2e^{3x}$; prove $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y = 0$. |
-| 0:35-1:05 | Each exponential brings down the coefficient of x. The first derivative is six e to the two x plus six e to the three x. | $\frac{dy}{dx} = 6e^{2x} + 6e^{3x} = 6(e^{2x} + e^{3x})$ |
-| 1:05-1:30 | Pause and find the second derivative. | $\frac{dy}{dx} = 6(e^{2x} + e^{3x})$ |
-| 1:30-2:05 | It is twelve e to the two x plus eighteen e to the three x. | $\frac{d^2y}{dx^2} = 12e^{2x} + 18e^{3x} = 6(2e^{2x} + 3e^{3x})$ |
-| 2:05-2:25 | Now build the left side. Pause: what is the total coefficient of each exponential? | $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y$ |
-| 2:25-3:00 | For e to the two x we have twelve minus thirty plus eighteen. For e to the three x, eighteen minus thirty plus twelve. Both are zero, so the whole expression vanishes. | $(12 - 30 + 18)e^{2x} + (18 - 30 + 12)e^{3x} = 0$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $\frac{dy}{dx}$? | $6e^{2x} + 6e^{3x}$ |
-| 1:20 | Find $\frac{d^2y}{dx^2}$. | $12e^{2x} + 18e^{3x}$ |
-| 2:15 | What are the coefficients of $e^{2x}$ and $e^{3x}$ in $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y$? | $0$ and $0$ |
-
-**13. Post-video check**
-
-1. For $y = e^{x} + 5e^{4x}$, find constants $p$, $q$ with $y_2 + py_1 + qy = 0$. Answer: $p = -5$, $q = 4$
-2. For $y = 7e^{-2x}$, what is $y_2 - 4y$? Answer: $0$
-
-#### Video C5-V779: Solved: A Relation for Inverse Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V779 (slot M7.S77.T77.C372.VID1) |
-| 2. Title | Solved: A Relation for Inverse Sine |
-| 3. Covered concept | Clearing a root before the second differentiation |
-| 4. Book pages | 139 |
-| 5. Learning objective | Show that $y = \sin^{-1} x$ satisfies $(1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 0$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 38 |
-| 11. Key takeaway | Multiply or square the first derivative to remove the awkward form, then differentiate once. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If y is inverse sine x, show that one minus x squared times y two, minus x times y one, equals zero. Pause and try it first. | $y = \sin^{-1} x$; show $(1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 0$. |
-| 0:35-1:10 | For x strictly between minus one and one, the first derivative is one over the root of one minus x squared. Multiply across before going further. | $\frac{dy}{dx} = \frac{1}{\sqrt{1 - x^2}}$, so $\sqrt{1 - x^2}\,\frac{dy}{dx} = 1$. |
-| 1:10-1:35 | Pause and differentiate both sides of this line. | $\sqrt{1 - x^2}\,\frac{dy}{dx} = 1$ |
-| 1:35-2:30 | The product rule gives the root times y two, plus y one times the derivative of the root, which is minus x over the root. Multiply every term by the root. | $\sqrt{1 - x^2}\,y_2 - \frac{x}{\sqrt{1 - x^2}}\,y_1 = 0$, so $(1 - x^2)y_2 - xy_1 = 0$. |
-| 2:30-3:00 | There is a second route. Square the first derivative to get one minus x squared times y one squared equals one. Pause and differentiate that. | $(1 - x^2)y_1^2 = 1$ |
-| 3:00-4:00 | We get one minus x squared times two y one y two, minus two x y one squared, equals zero. Since y one is never zero, divide by two y one and the same relation appears. | $(1 - x^2)\,2y_1y_2 - 2xy_1^2 = 0$, so $(1 - x^2)y_2 - xy_1 = 0$. |
-
-**8. Equations and diagrams**
-
-- $\sqrt{1 - x^2}\,y_1 = 1$
-- $(1 - x^2)y_1^2 = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is $\frac{dy}{dx}$? | $\frac{1}{\sqrt{1 - x^2}}$ |
-| 1:20 | Differentiate both sides of $\sqrt{1 - x^2}\,y_1 = 1$. | $\sqrt{1 - x^2}\,y_2 - \frac{x}{\sqrt{1 - x^2}}y_1 = 0$ |
-| 2:45 | Differentiate $(1 - x^2)y_1^2 = 1$. | $(1 - x^2)\,2y_1y_2 - 2xy_1^2 = 0$ |
-
-**13. Post-video check**
-
-1. For $y = \sin^{-1} 2x$, $|x| < \frac{1}{2}$, find the constant $k$ with $(1 - 4x^2)y_2 = kxy_1$. Answer: $k = 4$
-2. For $y = \sin^{-1} x$, what is the value of $y_2$ at $x = 0$? Answer: $0$
-
-#### Video C5-V780: Solved: Five Cosine Minus Three Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V780 (slot M7.S78.T78.C374.VID1) |
-| 2. Title | Solved: Five Cosine Minus Three Sine |
-| 3. Covered concept | Proving a relation with the second derivative |
-| 4. Book pages | 139 |
-| 5. Learning objective | Prove $\frac{d^2y}{dx^2} + y = 0$ for $y = 5\cos x - 3\sin x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q11 |
-| 11. Key takeaway | Sine and cosine come back with a changed sign after two differentiations. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If y equals five cos x minus three sine x, prove that y two plus y is zero. Pause and try it first. | $y = 5\cos x - 3\sin x$ |
-| 0:30-1:05 | Differentiate once: minus five sine x minus three cos x. | $\frac{dy}{dx} = -5\sin x - 3\cos x$ |
-| 1:05-1:25 | Pause and differentiate again. | $\frac{dy}{dx} = -5\sin x - 3\cos x$ |
-| 1:25-2:30 | Minus five cos x plus three sine x. That is the negative of y, term by term. So y two plus y equals zero. | $\frac{d^2y}{dx^2} = -5\cos x + 3\sin x = -y$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2y}{dx^2} = -y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. What is $\frac{dy}{dx}$? | $-5\sin x - 3\cos x$ |
-| 1:15 | Find $\frac{d^2y}{dx^2}$ and compare it with $y$. | $-5\cos x + 3\sin x = -y$ |
-
-**13. Post-video check**
-
-1. For $y = \cos 7x - \sin 7x$, find $k$ with $y_2 + ky = 0$. Answer: $k = 49$
-2. For $y = 5\cos x - 3\sin x + 2$, what is $y_2 + y$? Answer: $2$
-
-#### Video C5-V781: Solved: Second Derivative in Terms of y
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V781 (slot M7.S78.T78.C376.VID1) |
-| 2. Title | Solved: Second Derivative in Terms of y |
-| 3. Covered concept | Writing a second derivative of inverse cosine in y |
-| 4. Book pages | 140 |
-| 5. Learning objective | Find $\frac{d^2y}{dx^2}$ for $y = \cos^{-1} x$ in terms of $y$ alone. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q12 |
-| 11. Key takeaway | Express the first derivative in y, then differentiate with the chain rule. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If y is inverse cos x, find y two in terms of y alone. Pause and think how x can be removed. | $y = \cos^{-1} x$ |
-| 0:35-1:20 | For x strictly between minus one and one, y lies between zero and pi, and x equals cos y. The first derivative is minus one over root of one minus x squared. | $x = \cos y$, $0 < y < \pi$, $\frac{dy}{dx} = -\frac{1}{\sqrt{1 - x^2}}$ |
-| 1:20-1:50 | Put x equals cos y in it. Pause: reduce the result to a single trigonometric ratio of y. | $\frac{dy}{dx} = -\frac{1}{\sqrt{1 - \cos^2 y}}$ |
-| 1:50-2:20 | Sine y is positive here, so the root is sine y and the slope is minus cosec y. | $\frac{dy}{dx} = -\operatorname{cosec} y$ |
-| 2:20-2:45 | Pause and differentiate with respect to x. Remember that y depends on x. | $\frac{dy}{dx} = -\operatorname{cosec} y$ |
-| 2:45-3:30 | The derivative of minus cosec y is cosec y cot y, times dy by dx. Putting minus cosec y in again gives minus cot y cosec squared y. | $\frac{d^2y}{dx^2} = \operatorname{cosec} y\cot y\,\frac{dy}{dx} = -\cot y\operatorname{cosec}^2 y$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dy}(\operatorname{cosec} y) = -\operatorname{cosec} y\cot y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. How are $x$ and $y$ related without the inverse function, and what is the range of $y$? | $x = \cos y$ with $0 \le y \le \pi$ |
-| 1:35 | Write $-\frac{1}{\sqrt{1 - \cos^2 y}}$ as one ratio of $y$, for $0 < y < \pi$. | $-\operatorname{cosec} y$ |
-| 2:30 | Differentiate $-\operatorname{cosec} y$ with respect to $x$. | $\operatorname{cosec} y\cot y\,\frac{dy}{dx}$ |
-
-**13. Post-video check**
-
-1. For $y = \tan^{-1} x$, write $\frac{d^2y}{dx^2}$ in terms of $y$. Answer: $-2\sin y\cos^3 y$
-2. For $y = \sin^{-1} x$, $|x| < 1$, write $\frac{d^2y}{dx^2}$ in terms of $y$. Answer: $\sec^2 y\tan y$
-
-#### Video C5-V782: Solved: Cosine and Sine of Log x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V782 (slot M7.S78.T78.C378.VID1) |
-| 2. Title | Solved: Cosine and Sine of Log x |
-| 3. Covered concept | Proving a relation with y one and y two |
-| 4. Book pages | 140 |
-| 5. Learning objective | Show that $y = 3\cos(\log x) + 4\sin(\log x)$ satisfies $x^2y_2 + xy_1 + y = 0$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q13 |
-| 11. Key takeaway | Multiply the denominator across before differentiating a second time. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If y is three cos of log x plus four sine of log x, show that x squared y two plus x y one plus y is zero. Pause and try it first. | $y = 3\cos(\log x) + 4\sin(\log x)$, $x > 0$ |
-| 0:35-1:10 | Each term needs the chain rule, and each brings a factor one over x. | $y_1 = -\frac{3\sin(\log x)}{x} + \frac{4\cos(\log x)}{x}$ |
-| 1:10-1:35 | Before differentiating again, pause: how can we remove the fractions? | $y_1 = \frac{-3\sin(\log x) + 4\cos(\log x)}{x}$ |
-| 1:35-1:55 | Multiply by x. | $xy_1 = -3\sin(\log x) + 4\cos(\log x)$ |
-| 1:55-2:20 | Pause and differentiate both sides of this line. | $xy_1 = -3\sin(\log x) + 4\cos(\log x)$ |
-| 2:20-3:00 | On the left, the product rule gives x y two plus y one. On the right we get minus three cos minus four sine of log x, over x, which is minus y over x. | $xy_2 + y_1 = -\frac{3\cos(\log x) + 4\sin(\log x)}{x} = -\frac{y}{x}$ |
-| 3:00-3:30 | Multiply by x and take everything to one side. | $x^2y_2 + xy_1 + y = 0$ |
-
-**8. Equations and diagrams**
-
-- $xy_2 + y_1 = -\frac{y}{x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Find $y_1$. | $\frac{-3\sin(\log x) + 4\cos(\log x)}{x}$ |
-| 1:25 | What can be done to $y_1$ to avoid the quotient rule? | Multiply both sides by $x$. |
-| 2:05 | Differentiate $xy_1 = -3\sin(\log x) + 4\cos(\log x)$. | $xy_2 + y_1 = -\frac{y}{x}$ |
-
-**13. Post-video check**
-
-1. For $y = \sin(\log x) + 2$, $x > 0$, what is $x^2y_2 + xy_1 + y$? Answer: $2$
-2. For $y = \cos(2\log x)$, $x > 0$, find the constant $k$ with $x^2y_2 + xy_1 = ky$. Answer: $k = -4$
-
-#### Video C5-V783: Solved: Two General Exponentials
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V783 (slot M7.S78.T78.C380.VID1) |
-| 2. Title | Solved: Two General Exponentials |
-| 3. Covered concept | Proving a relation with two constants in the exponents |
-| 4. Book pages | 140 |
-| 5. Learning objective | Show that $y = Ae^{mx} + Be^{nx}$ satisfies $y_2 - (m + n)y_1 + mny = 0$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q14 |
-| 11. Key takeaway | Group the terms by exponential and show that each coefficient vanishes. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If y is A e to the m x plus B e to the n x, show that y two, minus m plus n times y one, plus m n y, equals zero. Pause and try it first. | $y = Ae^{mx} + Be^{nx}$ |
-| 0:35-1:00 | A and B, m and n are constants. The first derivative brings down m from one exponent and n from the other. | $y_1 = Ame^{mx} + Bne^{nx}$ |
-| 1:00-1:25 | Pause and find y two. | $y_1 = Ame^{mx} + Bne^{nx}$ |
-| 1:25-1:50 | The same factors come down once more. | $y_2 = Am^2e^{mx} + Bn^2e^{nx}$ |
-| 1:50-2:15 | Now form the left side. Pause: what multiplies A e to the m x? | $y_2 - (m + n)y_1 + mny$ |
-| 2:15-3:00 | We get m squared minus m squared minus m n plus m n, which is zero. By the same working the coefficient of B e to the n x is zero. | $(m^2 - (m + n)m + mn)Ae^{mx} + (n^2 - (m + n)n + mn)Be^{nx} = 0$ |
-| 3:00-3:30 | So the relation holds for every choice of the four constants. | $y_2 - (m + n)y_1 + mny = 0$ |
-
-**8. Equations and diagrams**
-
-- $y_2 - (m + n)y_1 + mny = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Find $y_1$. | $Ame^{mx} + Bne^{nx}$ |
-| 1:10 | Find $y_2$. | $Am^2e^{mx} + Bn^2e^{nx}$ |
-| 2:00 | What is the total coefficient of $Ae^{mx}$ in $y_2 - (m + n)y_1 + mny$? | $0$ |
-
-**13. Post-video check**
-
-1. For $y = Ae^{2x} + Be^{5x}$, find constants $p$, $q$ with $y_2 + py_1 + qy = 0$. Answer: $p = -7$, $q = 10$
-2. For $y = Ae^{mx} + Be^{-mx}$, find $k$ in $y_2 = ky$. Answer: $k = m^2$
-
-#### Video C5-V784: Solved: Exponentials with Opposite Powers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V784 (slot M7.S78.T78.C382.VID1) |
-| 2. Title | Solved: Exponentials with Opposite Powers |
-| 3. Covered concept | Proving a second derivative is a multiple of y |
-| 4. Book pages | 140 |
-| 5. Learning objective | Show that $y = 500e^{7x} + 600e^{-7x}$ satisfies $y_2 = 49y$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q15 |
-| 11. Key takeaway | Squaring the coefficient in the exponent removes the minus sign. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If y is five hundred e to the seven x plus six hundred e to the minus seven x, show that y two is forty nine y. Pause and try it first. | $y = 500e^{7x} + 600e^{-7x}$ |
-| 0:30-1:05 | The first exponential brings down seven, the second minus seven. | $y_1 = 3500e^{7x} - 4200e^{-7x}$ |
-| 1:05-1:25 | Pause and differentiate once more, then look for a common factor. | $y_1 = 3500e^{7x} - 4200e^{-7x}$ |
-| 1:25-2:30 | Both signs become positive, and each term carries seven squared. Taking out forty nine leaves exactly y. | $y_2 = 24500e^{7x} + 29400e^{-7x} = 49(500e^{7x} + 600e^{-7x}) = 49y$ |
-
-**8. Equations and diagrams**
-
-- $y_2 = 49y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it first. Find $y_1$. | $3500e^{7x} - 4200e^{-7x}$ |
-| 1:15 | Find $y_2$ and compare it with $y$. | $y_2 = 49y$ |
-
-**13. Post-video check**
-
-1. For $y = 20e^{3x} + 8e^{-3x}$, find $k$ with $y_2 = ky$. Answer: $k = 9$
-2. For $y = 12e^{5x}$, what is $\frac{y_2}{y}$? Answer: $25$
-
-#### Video C5-V785: Solved: A Hidden Logarithm
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V785 (slot M7.S78.T78.C384.VID1) |
-| 2. Title | Solved: A Hidden Logarithm |
-| 3. Covered concept | A relation between the two derivatives of an implicit function |
-| 4. Book pages | 140 |
-| 5. Learning objective | Show that $e^{y}(x + 1) = 1$ gives $y_2 = (y_1)^2$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q16 |
-| 11. Key takeaway | The equality of the second derivative and the squared first derivative is special to this function. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If e to the y times x plus one equals one, show that y two is the square of y one. Pause and try it first. | $e^{y}(x + 1) = 1$ |
-| 0:35-1:10 | Since e to the y is positive, x plus one is positive. Differentiate the product as it stands. | $e^{y}\,y_1(x + 1) + e^{y} = 0$ |
-| 1:10-1:35 | Pause and solve for y one. | $e^{y}\,y_1(x + 1) + e^{y} = 0$ |
-| 1:35-2:00 | Divide by e to the y, which is never zero. We get y one equals minus one over x plus one. | $y_1 = -\frac{1}{x + 1}$ |
-| 2:00-2:20 | Pause: differentiate again, and square y one for comparison. | $y_1 = -(x + 1)^{-1}$ |
-| 2:20-3:00 | The second derivative is one over x plus one squared. The square of the first is the very same. So y two equals y one squared, for this particular function. | $y_2 = \frac{1}{(x + 1)^2} = (y_1)^2$ |
-
-**8. Equations and diagrams**
-
-- $y_2 = (y_1)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Differentiate both sides of $e^{y}(x + 1) = 1$. | $e^{y}y_1(x + 1) + e^{y} = 0$ |
-| 1:20 | Find $y_1$ in terms of $x$. | $-\frac{1}{x + 1}$ |
-| 2:10 | Find $y_2$ and $(y_1)^2$. | Both are $\frac{1}{(x + 1)^2}$. |
-
-**13. Post-video check**
-
-1. For $e^{2y}(x + 3) = 1$, $x > -3$, find $k$ with $y_2 = k(y_1)^2$. Answer: $k = 2$
-2. For $y = \log(x + 5)$, $x > -5$, find $k$ with $y_2 = k(y_1)^2$. Answer: $k = -1$
-
-#### Video C5-V786: Solved: The Square of Inverse Tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V786 (slot M7.S78.T78.C386.VID1) |
-| 2. Title | Solved: The Square of Inverse Tangent |
-| 3. Covered concept | Proving a relation with y one and y two |
-| 4. Book pages | 140 |
-| 5. Learning objective | Show that $y = (\tan^{-1} x)^2$ satisfies $(x^2 + 1)^2y_2 + 2x(x^2 + 1)y_1 = 2$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 5.7 Q17 |
-| 11. Key takeaway | Clear the denominator, differentiate once, then multiply to match the required form. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If y is the square of inverse tan x, show that x squared plus one squared times y two, plus two x times x squared plus one times y one, equals two. Pause and try it first. | $y = (\tan^{-1} x)^2$ |
-| 0:35-1:05 | By the chain rule y one is two inverse tan x over one plus x squared. | $y_1 = \frac{2\tan^{-1} x}{1 + x^2}$ |
-| 1:05-1:30 | Pause: what should we do before differentiating again? | $y_1 = \frac{2\tan^{-1} x}{1 + x^2}$ |
-| 1:30-1:55 | Multiply across, so that the left side is a simple product. | $(1 + x^2)y_1 = 2\tan^{-1} x$ |
-| 1:55-2:15 | Pause and differentiate both sides. | $(1 + x^2)y_1 = 2\tan^{-1} x$ |
-| 2:15-2:55 | The left side gives one plus x squared times y two, plus two x y one. The right side gives two over one plus x squared. | $(1 + x^2)y_2 + 2xy_1 = \frac{2}{1 + x^2}$ |
-| 2:55-3:30 | Multiply through by one plus x squared and we have exactly the required relation. | $(x^2 + 1)^2y_2 + 2x(x^2 + 1)y_1 = 2$ |
-
-**8. Equations and diagrams**
-
-- $(1 + x^2)y_1 = 2\tan^{-1} x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Find $y_1$. | $\frac{2\tan^{-1} x}{1 + x^2}$ |
-| 1:15 | How can $y_1$ be rearranged to avoid the quotient rule? | $(1 + x^2)y_1 = 2\tan^{-1} x$ |
-| 2:05 | Differentiate $(1 + x^2)y_1 = 2\tan^{-1} x$. | $(1 + x^2)y_2 + 2xy_1 = \frac{2}{1 + x^2}$ |
-
-**13. Post-video check**
-
-1. For $y = (\sin^{-1} x)^2$, $|x| < 1$, what is $(1 - x^2)y_2 - xy_1$? Answer: $2$
-2. For $y = \tan^{-1} 3x$, express $(1 + 9x^2)y_2$ using $x$ and $y_1$. Answer: $-18xy_1$
-
 ### Tool specifications
 
 #### Tool M12-CH05-T08: Parametric Point and Its Two Rates
@@ -15711,8 +9329,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: the two formula
 
 Find $\frac{dy}{dx}$, if $x = a\cos\theta$, $y = a\sin\theta$.
 
-Solution video: C5-V751 (specification under Video specifications).
-
 Solution:
 1. Here $\theta$ is the parameter and $a$ is a constant, taken to be non zero.
 2. Differentiating with respect to $\theta$: $\frac{dx}{d\theta} = -a\sin\theta$ and $\frac{dy}{d\theta} = a\cos\theta$.
@@ -15725,8 +9341,6 @@ Answer: $\frac{dy}{dx} = -\cot\theta$
 
 Find $\frac{dy}{dx}$, if $x = at^2$, $y = 2at$.
 
-Solution video: C5-V752 (specification under Video specifications).
-
 Solution:
 1. Here $t$ is the parameter and $a$ is a non zero constant.
 2. $\frac{dx}{dt} = 2at$ and $\frac{dy}{dt} = 2a$.
@@ -15737,8 +9351,6 @@ Answer: $\frac{dy}{dx} = \frac{1}{t}$
 **Example 33** (medium, p136)
 
 Find $\frac{dy}{dx}$, if $x = a(\theta + \sin\theta)$, $y = a(1 - \cos\theta)$.
-
-Solution video: C5-V753 (specification under Video specifications).
 
 Solution:
 1. $\frac{dx}{d\theta} = a(1 + \cos\theta)$ and $\frac{dy}{d\theta} = a\sin\theta$, with $a \ne 0$.
@@ -15753,8 +9365,6 @@ Answer: $\frac{dy}{dx} = \tan\frac{\theta}{2}$
 Find $\frac{dy}{dx}$, if $x^{2/3} + y^{2/3} = a^{2/3}$.
 
 Diagram slot (solution side): *The curve and its parameter*. The curve $x^{2/3} + y^{2/3} = a^{2/3}$ drawn as a four cornered star shape, with the point $(a\cos^3\theta, a\sin^3\theta)$ for one value of $\theta$ and the tangent there. Drawing: White background, 16:9. Centred axes with equal units, drawn for a = 8: x and y from −10 to 10, axis names 'x' and 'y', origin 'O', ticks labelled 'a' at 8 and '−a' at −8 on both axes. A blue (#0072B2) closed curve with four cusps at (8, 0), (0, 8), (−8, 0), (0, −8), concave sides, through (1, 5.2), (2.83, 2.83), (5.2, 1) in the first quadrant and the mirror points in the other quadrants. A pink (#CC79A7) dot at (1, 5.2) tagged '(a cos³θ, a sin³θ)'. A green (#009E73) tangent segment through that point with slope −1.73, tagged 'slope −tan θ'.
-
-Solution video: C5-V754 (specification under Video specifications).
 
 Solution:
 1. Let $x = a\cos^3\theta$ and $y = a\sin^3\theta$, with $a > 0$.
@@ -15771,8 +9381,6 @@ Answer: $\frac{dy}{dx} = -\tan\theta = -\sqrt[3]{\frac{y}{x}}$
 
 Find $\frac{d^2y}{dx^2}$, if $y = x^3 + \tan x$.
 
-Solution video: C5-V766 (specification under Video specifications).
-
 Solution:
 1. $\frac{dy}{dx} = 3x^2 + \sec^2 x$.
 2. $\frac{d^2y}{dx^2} = \frac{d}{dx}\left(3x^2 + \sec^2 x\right)$.
@@ -15783,8 +9391,6 @@ Answer: $\frac{d^2y}{dx^2} = 6x + 2\sec^2 x\tan x$
 **Example 36** (medium, p138)
 
 If $y = A\sin x + B\cos x$, then prove that $\frac{d^2y}{dx^2} + y = 0$.
-
-Solution video: C5-V777 (specification under Video specifications).
 
 Solution:
 1. Here $A$ and $B$ are constants.
@@ -15798,8 +9404,6 @@ Answer: $\frac{d^2y}{dx^2} + y = 0$ (proved).
 
 If $y = 3e^{2x} + 2e^{3x}$, prove that $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y = 0$.
 
-Solution video: C5-V778 (specification under Video specifications).
-
 Solution:
 1. $\frac{dy}{dx} = 6e^{2x} + 6e^{3x} = 6(e^{2x} + e^{3x})$.
 2. $\frac{d^2y}{dx^2} = 12e^{2x} + 18e^{3x} = 6(2e^{2x} + 3e^{3x})$.
@@ -15812,8 +9416,6 @@ Answer: $\frac{d^2y}{dx^2} - 5\frac{dy}{dx} + 6y = 0$ (proved).
 **Example 38** (hard, p139)
 
 If $y = \sin^{-1} x$, show that $(1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 0$.
-
-Solution video: C5-V779 (specification under Video specifications).
 
 Solution:
 1. For $-1 < x < 1$: $\frac{dy}{dx} = \frac{1}{\sqrt{1 - x^2}}$, so $\sqrt{1 - x^2}\,\frac{dy}{dx} = 1$.
@@ -15832,8 +9434,6 @@ Answer: $(1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} = 0$ (shown).
 
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = \sin t$, $y = \cos 2t$
-
-Solution video: C5-V757 (specification under Video specifications).
 
 Hints:
 1. Differentiate each rule with respect to $t$. The second one is a composite function.
@@ -15856,8 +9456,6 @@ Common wrong responses:
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = \cos\theta - \cos 2\theta$, $y = \sin\theta - \sin 2\theta$
 
-Solution video: C5-V759 (specification under Video specifications).
-
 Hints:
 1. Differentiate the two terms of each rule separately.
 2. $\cos 2\theta$ and $\sin 2\theta$ each bring a factor $2$ from the inner angle.
@@ -15878,8 +9476,6 @@ Common wrong responses:
 
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = a(\theta - \sin\theta)$, $y = a(1 + \cos\theta)$
-
-Solution video: C5-V760 (specification under Video specifications).
 
 Hints:
 1. Differentiate both rules with respect to $\theta$; the constant inside the second bracket drops out.
@@ -15903,8 +9499,6 @@ Common wrong responses:
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = a(\cos\theta + \theta\sin\theta)$, $y = a(\sin\theta - \theta\cos\theta)$
 
-Solution video: C5-V764 (specification under Video specifications).
-
 Hints:
 1. Each rule contains a product with $\theta$ as one factor.
 2. Use the product rule on $\theta\sin\theta$ and on $\theta\cos\theta$, keeping the bracket when you subtract.
@@ -15925,8 +9519,6 @@ Common wrong responses:
 
 Find the second order derivative of the function given below.  
 $x \cdot \cos x$
-
-Solution video: C5-V769 (specification under Video specifications).
 
 Hints:
 1. The function is a product, so the first derivative needs the product rule.
@@ -15949,8 +9541,6 @@ Common wrong responses:
 Find the second order derivative of the function given below.  
 $x^3 \log x$
 
-Solution video: C5-V771 (specification under Video specifications).
-
 Hints:
 1. Use the product rule with $u = x^3$ and $v = \log x$.
 2. Simplify $x^3 \cdot \frac{1}{x}$ before going on.
@@ -15971,8 +9561,6 @@ Common wrong responses:
 
 Find the second order derivative of the function given below.  
 $e^{x} \sin 5x$
-
-Solution video: C5-V772 (specification under Video specifications).
 
 Hints:
 1. Use the product rule; the sine of $5x$ brings a factor $5$.
@@ -15995,8 +9583,6 @@ Common wrong responses:
 Find the second order derivative of the function given below.  
 $\tan^{-1} x$
 
-Solution video: C5-V774 (specification under Video specifications).
-
 Hints:
 1. Start from the standard derivative of $\tan^{-1} x$.
 2. Write the first derivative as a power of $1 + x^2$.
@@ -16018,8 +9604,6 @@ Common wrong responses:
 Find the second order derivative of the function given below.  
 $\sin(\log x)$
 
-Solution video: C5-V776 (specification under Video specifications).
-
 Hints:
 1. The first derivative comes from the chain rule.
 2. The result is a quotient with $x$ in the denominator.
@@ -16039,8 +9623,6 @@ Common wrong responses:
 **Exercise 5.7, Q14** (medium, p140, (b) guided practice with hints)
 
 If $y = Ae^{mx} + Be^{nx}$, show that $\frac{d^2y}{dx^2} - (m + n)\frac{dy}{dx} + mny = 0$.
-
-Solution video: C5-V783 (specification under Video specifications).
 
 Hints:
 1. $A$, $B$, $m$ and $n$ are constants; each exponential brings down its own coefficient of $x$.
@@ -16063,8 +9645,6 @@ Common wrong responses:
 
 If $e^{y}(x + 1) = 1$, show that $\frac{d^2y}{dx^2} = \left(\frac{dy}{dx}\right)^2$.
 
-Solution video: C5-V785 (specification under Video specifications).
-
 Hints:
 1. Differentiate both sides, using the product rule and the chain rule on $e^{y}$.
 2. $e^{y}$ is never zero, so you may divide by it.
@@ -16085,8 +9665,6 @@ Common wrong responses:
 **Exercise 5.7, Q17** (hard, p140, (b) guided practice with hints)
 
 If $y = (\tan^{-1} x)^2$, show that $(x^2 + 1)^2 y_2 + 2x(x^2 + 1) y_1 = 2$.
-
-Solution video: C5-V786 (specification under Video specifications).
 
 Hints:
 1. Find $y_1$ with the chain rule.
@@ -16111,8 +9689,6 @@ Common wrong responses:
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = 2at^2$, $y = at^4$
 
-Solution video: C5-V755 (specification under Video specifications).
-
 Solution:
 1. $\frac{dx}{dt} = 4at$ and $\frac{dy}{dt} = 4at^3$, with $a \ne 0$.
 2. For $t \ne 0$: $\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{4at^3}{4at} = t^2$.
@@ -16123,8 +9699,6 @@ Answer: $\frac{dy}{dx} = t^2$
 
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = a\cos\theta$, $y = b\cos\theta$
-
-Solution video: C5-V756 (specification under Video specifications).
 
 Solution:
 1. $\frac{dx}{d\theta} = -a\sin\theta$ and $\frac{dy}{d\theta} = -b\sin\theta$, with $a \ne 0$.
@@ -16137,8 +9711,6 @@ Answer: $\frac{dy}{dx} = \frac{b}{a}$
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = 4t$, $y = \frac{4}{t}$
 
-Solution video: C5-V758 (specification under Video specifications).
-
 Solution:
 1. $\frac{dx}{dt} = 4$ and $\frac{dy}{dt} = -\frac{4}{t^2}$, for $t \ne 0$.
 2. $\frac{dy}{dx} = \frac{-4/t^2}{4} = -\frac{1}{t^2}$.
@@ -16149,8 +9721,6 @@ Answer: $\frac{dy}{dx} = -\frac{1}{t^2}$
 
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = a\sec\theta$, $y = b\tan\theta$
-
-Solution video: C5-V763 (specification under Video specifications).
 
 Solution:
 1. $\frac{dx}{d\theta} = a\sec\theta\tan\theta$ and $\frac{dy}{d\theta} = b\sec^2\theta$, with $a \ne 0$.
@@ -16164,8 +9734,6 @@ Answer: $\frac{dy}{dx} = \frac{b}{a}\operatorname{cosec}\theta$
 Find the second order derivative of the function given below.  
 $x^2 + 3x + 2$
 
-Solution video: C5-V767 (specification under Video specifications).
-
 Solution:
 1. Let $y = x^2 + 3x + 2$. Then $\frac{dy}{dx} = 2x + 3$.
 2. $\frac{d^2y}{dx^2} = 2$.
@@ -16176,8 +9744,6 @@ Answer: $\frac{d^2y}{dx^2} = 2$
 
 Find the second order derivative of the function given below.  
 $x^{20}$
-
-Solution video: C5-V768 (specification under Video specifications).
 
 Solution:
 1. Let $y = x^{20}$. Then $\frac{dy}{dx} = 20x^{19}$.
@@ -16190,8 +9756,6 @@ Answer: $\frac{d^2y}{dx^2} = 380x^{18}$
 Find the second order derivative of the function given below.  
 $\log x$
 
-Solution video: C5-V770 (specification under Video specifications).
-
 Solution:
 1. Let $y = \log x$, $x > 0$. Then $\frac{dy}{dx} = \frac{1}{x}$.
 2. $\frac{d^2y}{dx^2} = -\frac{1}{x^2}$.
@@ -16202,8 +9766,6 @@ Answer: $\frac{d^2y}{dx^2} = -\frac{1}{x^2}$
 
 Find the second order derivative of the function given below.  
 $e^{6x} \cos 3x$
-
-Solution video: C5-V773 (specification under Video specifications).
 
 Solution:
 1. Let $y = e^{6x}\cos 3x$. Then $\frac{dy}{dx} = e^{6x}(6\cos 3x - 3\sin 3x)$.
@@ -16216,8 +9778,6 @@ Answer: $\frac{d^2y}{dx^2} = 9e^{6x}(3\cos 3x - 4\sin 3x)$
 
 If $y = 5\cos x - 3\sin x$, prove that $\frac{d^2y}{dx^2} + y = 0$.
 
-Solution video: C5-V780 (specification under Video specifications).
-
 Solution:
 1. $\frac{dy}{dx} = -5\sin x - 3\cos x$.
 2. $\frac{d^2y}{dx^2} = -5\cos x + 3\sin x = -(5\cos x - 3\sin x) = -y$.
@@ -16229,8 +9789,6 @@ Answer: $\frac{d^2y}{dx^2} + y = 0$ (proved).
 
 If $y = 500e^{7x} + 600e^{-7x}$, show that $\frac{d^2y}{dx^2} = 49y$.
 
-Solution video: C5-V784 (specification under Video specifications).
-
 Solution:
 1. $\frac{dy}{dx} = 3500e^{7x} - 4200e^{-7x}$.
 2. $\frac{d^2y}{dx^2} = 24500e^{7x} + 29400e^{-7x}$.
@@ -16238,14 +9796,12 @@ Solution:
 
 Answer: $\frac{d^2y}{dx^2} = 49y$ (shown).
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 5.6, Q7** (hard, p137, (a) solved in a video)
+**Exercise 5.6, Q7** (hard, p137, (a) fully worked solution)
 
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = \frac{\sin^3 t}{\sqrt{\cos 2t}}$, $y = \frac{\cos^3 t}{\sqrt{\cos 2t}}$
-
-Solution video: C5-V761 (specification under Video specifications).
 
 Solution:
 1. We work where $\cos 2t > 0$. Note that $\frac{d}{dt}\sqrt{\cos 2t} = -\frac{\sin 2t}{\sqrt{\cos 2t}}$.
@@ -16258,12 +9814,10 @@ Solution:
 
 Answer: $\frac{dy}{dx} = -\cot 3t$, for $\cos 2t > 0$ and $\sin t \ne 0$.
 
-**Exercise 5.6, Q8** (hard, p137, (a) solved in a video)
+**Exercise 5.6, Q8** (hard, p137, (a) fully worked solution)
 
 If $x$ and $y$ are connected parametrically by the equations given below, without eliminating the parameter, find $\frac{dy}{dx}$.  
 $x = a\left(\cos t + \log\tan\frac{t}{2}\right)$, $y = a\sin t$
-
-Solution video: C5-V762 (specification under Video specifications).
 
 Solution:
 1. We take $a \ne 0$ and $t$ with $\tan\frac{t}{2} > 0$, so that the logarithm is defined.
@@ -16274,11 +9828,9 @@ Solution:
 
 Answer: $\frac{dy}{dx} = \tan t$
 
-**Exercise 5.6, Q11** (hard, p137, (a) solved in a video)
+**Exercise 5.6, Q11** (hard, p137, (a) fully worked solution)
 
 If $x = \sqrt{a^{\sin^{-1} t}}$, $y = \sqrt{a^{\cos^{-1} t}}$, show that $\frac{dy}{dx} = -\frac{y}{x}$.
-
-Solution video: C5-V765 (specification under Video specifications).
 
 Solution:
 1. We assume $a > 0$, $a \ne 1$, and $-1 < t < 1$.
@@ -16290,12 +9842,10 @@ Solution:
 
 Answer: $\frac{dy}{dx} = -\frac{y}{x}$ (shown).
 
-**Exercise 5.7, Q9** (hard, p139, (a) solved in a video)
+**Exercise 5.7, Q9** (hard, p139, (a) fully worked solution)
 
 Find the second order derivative of the function given below.  
 $\log(\log x)$
-
-Solution video: C5-V775 (specification under Video specifications).
 
 Solution:
 1. Let $y = \log(\log x)$. It is defined when $\log x > 0$, that is $x > 1$.
@@ -16305,11 +9855,9 @@ Solution:
 
 Answer: $\frac{d^2y}{dx^2} = -\frac{1 + \log x}{(x\log x)^2}$, for $x > 1$.
 
-**Exercise 5.7, Q12** (hard, p140, (a) solved in a video)
+**Exercise 5.7, Q12** (hard, p140, (a) fully worked solution)
 
 If $y = \cos^{-1} x$, find $\frac{d^2y}{dx^2}$ in terms of $y$ alone.
-
-Solution video: C5-V781 (specification under Video specifications).
 
 Solution:
 1. For $-1 < x < 1$ we have $0 < y < \pi$, $x = \cos y$ and $\sin y > 0$.
@@ -16319,11 +9867,9 @@ Solution:
 
 Answer: $\frac{d^2y}{dx^2} = -\cot y\operatorname{cosec}^2 y$
 
-**Exercise 5.7, Q13** (hard, p140, (a) solved in a video)
+**Exercise 5.7, Q13** (hard, p140, (a) fully worked solution)
 
 If $y = 3\cos(\log x) + 4\sin(\log x)$, show that $x^2 y_2 + x y_1 + y = 0$.
-
-Solution video: C5-V782 (specification under Video specifications).
 
 Solution:
 1. Here $x > 0$. $y_1 = -\frac{3\sin(\log x)}{x} + \frac{4\cos(\log x)}{x}$.
@@ -16706,1159 +10252,6 @@ Concept image slot: *How the ideas of the chapter connect*. A concept map of ten
 1. If $y = \sqrt{x^2 + 4}$, then $y y' = x$. Differentiate once more. What relation do you get? Answer: $y y'' + (y')^2 = 1$
 2. If $\sqrt{1 - x^2}\, y' = 5$ for $-1 < x < 1$, what is the value of $(1 - x^2) y'' - x y'$? Answer: $0$
 
-#### Video C5-V851: Solved: Two Roots and a Logarithm to Base 7
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V851 (slot M8.S81.T81.C393.VID1) |
-| 2. Title | Solved: Two Roots and a Logarithm to Base 7 |
-| 3. Covered concept | Chain rule on roots and change of base |
-| 4. Book pages | 140 to 141 |
-| 5. Learning objective | Differentiate a sum of roots and a logarithm to base $7$, stating the values of $x$ allowed. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 39 |
-| 11. Key takeaway | Rewrite first: roots as powers and any base as base e. Then apply the chain rule layer by layer. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate both of these with respect to x. The first has two square roots, one of them in a denominator. The second is a logarithm to base seven. Pause and try them. | (i) $\sqrt{3x + 2} + \frac{1}{\sqrt{2x^2 + 4}}$ $\quad$ (ii) $\log_7(\log x)$ |
-| 0:25-1:10 | In part one write each root as a power, a half and minus a half. For the derivative three x plus two must be positive. Pause: differentiate the two powers. | $y = (3x + 2)^{\frac{1}{2}} + (2x^2 + 4)^{-\frac{1}{2}}$, $x > -\frac{2}{3}$ |
-| 1:10-2:10 | Use the power rule with the chain rule on each term. The inner derivatives are three and four x, and the second term picks up a minus sign. | $\frac{dy}{dx} = \frac{3}{2\sqrt{3x + 2}} - \frac{2x}{(2x^2 + 4)^{\frac{3}{2}}}$ |
-| 2:10-3:00 | In part two the base is seven, but our rule is for base e. Change the base first. Pause: which values of x are allowed, and what is the derivative? | $y = \log_7(\log x) = \frac{\log(\log x)}{\log 7}$ |
-| 3:00-4:00 | Log x must be positive, so x is greater than one. Log seven is only a constant. Differentiate the outer logarithm and then the inner one. Here are both results together. | (ii) $\frac{dy}{dx} = \frac{1}{x \log 7 \, \log x}$, $x > 1$. (i) $\frac{3}{2\sqrt{3x + 2}} - \frac{2x}{(2x^2 + 4)^{3/2}}$, $x > -\frac{2}{3}$. |
-
-**8. Equations and diagrams**
-
-- $\log_7 t = \frac{\log t}{\log 7}$
-- $\frac{d}{dx}(\log x) = \frac{1}{x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. How will you rewrite each function before differentiating? | (i) With the powers $\frac{1}{2}$ and $-\frac{1}{2}$. (ii) With logarithms to base $e$. |
-| 1:05 | Differentiate $(3x + 2)^{\frac{1}{2}}$ and $(2x^2 + 4)^{-\frac{1}{2}}$. | $\frac{3}{2\sqrt{3x + 2}}$ and $-\frac{2x}{(2x^2 + 4)^{3/2}}$ |
-| 2:55 | For which $x$ is $\log_7(\log x)$ defined, and what is its derivative? | $x > 1$; $\frac{1}{x \log 7 \, \log x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sqrt{5x + 1}$ for $x > -\frac{1}{5}$. Answer: $\frac{5}{2\sqrt{5x + 1}}$
-2. Differentiate $\log_3(\log x)$ for $x > 1$. Answer: $\frac{1}{x \log 3 \, \log x}$
-
-#### Video C5-V852: Solved: Three Inverse Functions and Their Intervals
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V852 (slot M8.S81.T81.C395.VID1) |
-| 2. Title | Solved: Three Inverse Functions and Their Intervals |
-| 3. Covered concept | Simplifying inverse trigonometric functions on intervals |
-| 4. Book pages | 141 to 142 |
-| 5. Learning objective | Differentiate three inverse trigonometric functions, stating where each formula holds. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 40 |
-| 11. Key takeaway | An inverse trigonometric function cancels only on its principal range; outside it the slope can change sign. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate these three functions. Each one invites you to cancel an inverse with its function. Pause and try them, watching the intervals. | (i) $\cos^{-1}(\sin x)$ $\quad$ (ii) $\tan^{-1}\left(\frac{\sin x}{1 + \cos x}\right)$ $\quad$ (iii) $\sin^{-1}\left(\frac{2^{x + 1}}{1 + 4^x}\right)$ |
-| 0:25-1:05 | Sine x is cos of pi by two minus x. Inverse cosine cancels cosine only when that angle lies between zero and pi, so for x from minus half pi to half pi. There the slope is minus one. Pause: and between half pi and three half pi? | $f(x) = \cos^{-1}\left[\cos\left(\frac{\pi}{2} - x\right)\right] = \frac{\pi}{2} - x$ on $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, $f'(x) = -1$ inside. |
-| 1:05-1:40 | There the slope is plus one. In general the derivative is minus cos x over the modulus of cos x, and at odd multiples of half pi the graph has corners. | $f'(x) = -\frac{\cos x}{\vert \cos x\vert }$ for $\cos x \ne 0$, beside a zigzag sketch. |
-| 1:40-2:15 | Part two is defined unless cos x is minus one, so unless x is an odd multiple of pi. Half angle formulas turn the fraction into one ratio. Pause: finish this part. | $\frac{\sin x}{1 + \cos x} = \frac{2 \sin\frac{x}{2} \cos\frac{x}{2}}{2 \cos^2\frac{x}{2}}$ |
-| 2:15-2:45 | The ratio is tan of x by two, so between minus pi and pi the function is x by two. On every other piece it differs by a constant. The derivative is one half on the whole domain. | $f(x) = \frac{x}{2}$ on $(-\pi, \pi)$ and $f'(x) = \frac{1}{2}$ for $x \ne (2n + 1)\pi$. |
-| 2:45-3:20 | Part three is defined for every x. Put two to the x equal to tan theta, with theta acute. The fraction becomes sine two theta. Pause: for positive x, what is inverse sine of sine two theta? | Defined for all $x$ since $(2^x - 1)^2 \ge 0$. $2^x = \tan\theta$, $0 < \theta < \frac{\pi}{2}$, $f(x) = \sin^{-1}(\sin 2\theta)$ |
-| 3:20-4:00 | Up to zero, two theta stays within half pi and f equals two theta. For positive x it passes half pi, so f is pi minus two theta. The slope changes sign at zero, and f is not differentiable there. | $x < 0$: $f'(x) = \frac{2^{x + 1} \log 2}{1 + 4^x}$; $x > 0$: $f'(x) = -\frac{2^{x + 1} \log 2}{1 + 4^x}$; a corner at $x = 0$. |
-
-**8. Equations and diagrams**
-
-- $\cos^{-1}(\cos u) = u$ for $0 \le u \le \pi$
-- $\sin^{-1}(\sin u) = \pi - u$ for $\frac{\pi}{2} \le u \le \frac{3\pi}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Before cancelling an inverse function with its function, what must you check? | That the angle lies in the principal range of the inverse function. |
-| 1:00 | For $\frac{\pi}{2} < x < \frac{3\pi}{2}$, what is the derivative of $\cos^{-1}(\sin x)$? | $1$ |
-| 2:10 | Simplify $\frac{2 \sin\frac{x}{2} \cos\frac{x}{2}}{2 \cos^2\frac{x}{2}}$ and give the derivative in part (ii). | $\tan\frac{x}{2}$, so the derivative is $\frac{1}{2}$. |
-| 3:15 | For $x > 0$ we have $\frac{\pi}{2} < 2\theta < \pi$. What is $\sin^{-1}(\sin 2\theta)$? | $\pi - 2\theta$ |
-
-**13. Post-video check**
-
-1. What is the derivative of $\sin^{-1}(\sin x)$ for $\frac{\pi}{2} < x < \frac{3\pi}{2}$? Answer: $-1$
-2. What is the derivative of $\cos^{-1}(\cos x)$ at $x = 4$? Answer: $-1$
-3. Differentiate $\tan^{-1}\left(\frac{\sin 2x}{1 + \cos 2x}\right)$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$. Answer: $1$
-
-#### Video C5-V853: Solved: Sine x to the Power Sine x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V853 (slot M8.S81.T81.C397.VID1) |
-| 2. Title | Solved: Sine x to the Power Sine x |
-| 3. Covered concept | Logarithmic differentiation of a variable power |
-| 4. Book pages | 143 |
-| 5. Learning objective | Differentiate $(\sin x)^{\sin x}$ on $0 < x < \pi$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 41 |
-| 11. Key takeaway | For a variable power with a positive base, take logarithms, differentiate and multiply back by the function. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find f dash of x when f of x is sine x raised to the power sine x, for x between zero and pi. Pause and try it first. | $f(x) = (\sin x)^{\sin x}$, $0 < x < \pi$ |
-| 0:30-1:05 | Base and exponent both vary, so neither the power rule nor the exponential rule applies on its own. Sine x is positive here, so we may take logarithms. | $y = (\sin x)^{\sin x}$, $\log y = \sin x \, \log(\sin x)$ |
-| 1:05-1:45 | The right side is a product. Pause and differentiate it, minding the inner function of the logarithm. | $\frac{1}{y} \frac{dy}{dx} = \frac{d}{dx}\left[\sin x \, \log(\sin x)\right]$ |
-| 1:45-2:25 | The product rule gives cos x times log sine x. In the other part the sine cancels and leaves cos x. Pause and solve for dy by dx. | $\frac{1}{y} \frac{dy}{dx} = \cos x \, \log(\sin x) + \cos x = (1 + \log(\sin x)) \cos x$ |
-| 2:25-3:00 | Multiply by y and write y back in terms of x. | $f'(x) = (1 + \log(\sin x)) (\sin x)^{\sin x} \cos x$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \sin x \, \log(\sin x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. Which method fits, and why is it allowed on this interval? | Logarithmic differentiation, because $\sin x > 0$ for $0 < x < \pi$. |
-| 1:40 | Differentiate $\sin x \, \log(\sin x)$. | $\cos x \, \log(\sin x) + \cos x$ |
-| 2:20 | Write $f'(x)$ in terms of $x$ only. | $(1 + \log(\sin x)) (\sin x)^{\sin x} \cos x$ |
-
-**13. Post-video check**
-
-1. Differentiate $(\cos x)^{\cos x}$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$. Answer: $-(1 + \log(\cos x)) (\cos x)^{\cos x} \sin x$
-2. For $f(x) = (\sin x)^{\sin x}$, find $f'\left(\frac{\pi}{2}\right)$. Answer: $0$
-
-#### Video C5-V854: Solved: A Parametric Pair with Powers of a
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V854 (slot M8.S81.T81.C399.VID1) |
-| 2. Title | Solved: A Parametric Pair with Powers of a |
-| 3. Covered concept | Parametric differentiation with an exponential and a power |
-| 4. Book pages | 143 to 144 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ when $x$ and $y$ are powers that depend on a parameter. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 42 |
-| 11. Key takeaway | A constant base takes the exponential rule and a constant exponent takes the power rule; then divide the two rates. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For a positive constant a, y is a to the power t plus one over t, and x is t plus one over t, all to the power a. Find dy by dx. Pause and try it. | $y = a^{t + \frac{1}{t}}$, $\quad x = \left(t + \frac{1}{t}\right)^{a}$, $\quad a > 0$ |
-| 0:30-1:10 | Both depend on t, so we differentiate each with respect to t and divide. For a general power, x needs a positive base, so we take t positive. Pause: differentiate y. | $t > 0$, $\quad \frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ |
-| 1:10-1:55 | In y the base is the constant a and the exponent moves. So this is the exponential rule, followed by the chain rule. | $\frac{dy}{dt} = a^{t + \frac{1}{t}} \left(1 - \frac{1}{t^2}\right) \log a$ |
-| 1:55-2:30 | In x the base moves and the exponent is the constant a, so this is the power rule. Pause: write dx by dt and find where it vanishes. | $x = \left(t + \frac{1}{t}\right)^{a}$ |
-| 2:30-3:30 | It is a times the bracket to the a minus one, times one minus one over t squared. For positive t it vanishes only at one. Elsewhere we divide, and the common factor cancels. | $\frac{dx}{dt} = a \left(t + \frac{1}{t}\right)^{a - 1} \left(1 - \frac{1}{t^2}\right)$, then $\frac{dy}{dx} = \frac{a^{t + \frac{1}{t}} \log a}{a \left(t + \frac{1}{t}\right)^{a - 1}}$, $t > 0$, $t \ne 1$. |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$
-- $\frac{d}{dt}(a^t) = a^t \log a$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. How are $x$ and $y$ connected, and which formula gives $\frac{dy}{dx}$? | Through the parameter $t$: $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$. |
-| 1:05 | Differentiate $y = a^{t + \frac{1}{t}}$ with respect to $t$. | $a^{t + \frac{1}{t}} \left(1 - \frac{1}{t^2}\right) \log a$ |
-| 2:25 | Find $\frac{dx}{dt}$ and the positive value of $t$ at which it is zero. | $a \left(t + \frac{1}{t}\right)^{a - 1} \left(1 - \frac{1}{t^2}\right)$, zero at $t = 1$ |
-
-**13. Post-video check**
-
-1. If $y = 2^{t^2}$, find $\frac{dy}{dt}$. Answer: $2t \cdot 2^{t^2} \log 2$
-2. If $x = (t + 1)^3$ and $y = e^{t}$ with $t \ne -1$, find $\frac{dy}{dx}$. Answer: $\frac{e^{t}}{3 (t + 1)^2}$
-
-#### Video C5-V855: Solved: One Function with Respect to Another
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V855 (slot M8.S81.T81.C401.VID1) |
-| 2. Title | Solved: One Function with Respect to Another |
-| 3. Covered concept | Derivative of one function with respect to another |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $\sin^2 x$ with respect to $e^{\cos x}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 43 |
-| 11. Key takeaway | Treat the second function as the variable: divide the two derivatives with respect to x. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate sine squared x with respect to e to the power cos x. Neither of them is x itself. Pause and try it first. | Differentiate $\sin^2 x$ w.r.t. $e^{\cos x}$. |
-| 0:30-1:05 | Name the two functions u and v. We want du by dv, which is du by dx divided by dv by dx. Pause: find both derivatives. | $u = \sin^2 x$, $v = e^{\cos x}$, $\frac{du}{dv} = \frac{du/dx}{dv/dx}$ |
-| 1:05-1:55 | Both need the chain rule. The square gives two sine x cos x. The exponential keeps itself and is multiplied by minus sine x. | $\frac{du}{dx} = 2 \sin x \cos x$, $\quad \frac{dv}{dx} = -\sin x \, e^{\cos x}$ |
-| 1:55-2:20 | Now form the quotient. Pause: simplify it, and say where this is not allowed. | $\frac{du}{dv} = \frac{2 \sin x \cos x}{-\sin x \, e^{\cos x}}$ |
-| 2:20-3:00 | Sine x cancels, provided it is not zero, and that is exactly where dv by dx does not vanish. | $\frac{du}{dv} = -\frac{2 \cos x}{e^{\cos x}}$, $\sin x \ne 0$ |
-
-**8. Equations and diagrams**
-
-- $\frac{du}{dv} = \frac{du/dx}{dv/dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. What does it mean to differentiate one function with respect to another? | With $u$ and $v$ functions of $x$, find $\frac{du}{dv} = \frac{du/dx}{dv/dx}$. |
-| 1:00 | Find $\frac{d}{dx}(\sin^2 x)$ and $\frac{d}{dx}(e^{\cos x})$. | $2 \sin x \cos x$ and $-\sin x \, e^{\cos x}$ |
-| 2:15 | Simplify the quotient and state the condition on $x$. | $-\frac{2 \cos x}{e^{\cos x}}$ for $\sin x \ne 0$ |
-
-**13. Post-video check**
-
-1. Differentiate $x^4$ with respect to $x^2$, where $x \ne 0$. Answer: $2x^2$
-2. Differentiate $e^{\sin x}$ with respect to $\sin x$, where $\cos x \ne 0$. Answer: $e^{\sin x}$
-
-#### Video C5-V856: Solved: A Quadratic to the Ninth Power
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V856 (slot M8.S82.T82.C403.VID1) |
-| 2. Title | Solved: A Quadratic to the Ninth Power |
-| 3. Covered concept | Chain rule on a power of a polynomial |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $(3x^2 - 9x + 5)^9$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q1 |
-| 11. Key takeaway | Differentiate the outer power, then multiply by the derivative of the inside. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate three x squared minus nine x plus five, all to the ninth power. Pause and try it first. | $(3x^2 - 9x + 5)^9$ |
-| 0:25-0:55 | Expanding a ninth power would be hopeless. See an outer ninth power and an inner quadratic. Pause: write the two separate derivatives. | $t = 3x^2 - 9x + 5$, $\quad y = t^9$ |
-| 0:55-1:25 | The outer derivative is nine t to the eight and the inner one is six x minus nine. Pause: combine them. | $\frac{dy}{dt} = 9t^8$, $\quad \frac{dt}{dx} = 6x - 9$ |
-| 1:25-2:00 | Multiply, put t back, and take the factor three out of six x minus nine. | $\frac{dy}{dx} = 27 (3x^2 - 9x + 5)^8 (2x - 3)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{dy}{dt} \cdot \frac{dt}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. What are the outer function and the inner function? | Outer $t^9$, inner $t = 3x^2 - 9x + 5$. |
-| 0:50 | Find $\frac{dy}{dt}$ and $\frac{dt}{dx}$. | $9t^8$ and $6x - 9$ |
-| 1:20 | Write $\frac{dy}{dx}$ in terms of $x$. | $9 (3x^2 - 9x + 5)^8 (6x - 9)$ |
-
-**13. Post-video check**
-
-1. Differentiate $(x^2 + 4x)^5$. Answer: $5 (x^2 + 4x)^4 (2x + 4)$
-2. For $y = (2x^2 - x + 1)^6$, find $\frac{dy}{dx}$ at $x = 0$. Answer: $-6$
-
-#### Video C5-V857: Solved: Sine Cubed Plus Cosine to the Sixth
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V857 (slot M8.S82.T82.C405.VID1) |
-| 2. Title | Solved: Sine Cubed Plus Cosine to the Sixth |
-| 3. Covered concept | Chain rule on powers of sine and cosine |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $\sin^3 x + \cos^6 x$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q2 |
-| 11. Key takeaway | A power of a trigonometric function needs the power rule and then the derivative of the function inside. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate sine cubed x plus cos to the sixth x. Pause and try it first. | $\sin^3 x + \cos^6 x$ |
-| 0:25-1:00 | It is a sum, so we work term by term. In sine cubed the cube is on the outside. Pause: differentiate the first term. | $y = (\sin x)^3 + (\cos x)^6$ |
-| 1:00-1:40 | Three sine squared x, times cos x. Now the second term. Pause and do it, watching the sign. | $\frac{d}{dx}(\sin^3 x) = 3 \sin^2 x \cos x$ |
-| 1:40-2:30 | Six cos to the fifth, times minus sine x. Both terms contain three sine x cos x, so take that out. | $\frac{dy}{dx} = 3 \sin^2 x \cos x - 6 \sin x \cos^5 x = 3 \sin x \cos x (\sin x - 2 \cos^4 x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(u^n) = n u^{n - 1} \frac{du}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. In $\sin^3 x$, which operation is the outermost one? | The cube; the sine is inside it. |
-| 0:55 | Differentiate $\sin^3 x$. | $3 \sin^2 x \cos x$ |
-| 1:35 | Differentiate $\cos^6 x$. | $-6 \cos^5 x \sin x$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^4 x$. Answer: $4 \sin^3 x \cos x$
-2. Differentiate $\cos^2 x + \sin x$. Answer: $\cos x - 2 \sin x \cos x$
-
-#### Video C5-V858: Solved: 5x to the Power 3 cos 2x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V858 (slot M8.S82.T82.C407.VID1) |
-| 2. Title | Solved: 5x to the Power 3 cos 2x |
-| 3. Covered concept | Logarithmic differentiation |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $(5x)^{3 \cos 2x}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q3 |
-| 11. Key takeaway | State that the base is positive, take logarithms, differentiate the product and multiply back by the function. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate five x raised to the power three cos two x. Pause and try it first. | $(5x)^{3 \cos 2x}$ |
-| 0:25-1:00 | Base and exponent both contain x. Logarithms bring the exponent down, and for that the base must be positive. Pause: write log y. | $y = (5x)^{3 \cos 2x}$, $x > 0$ |
-| 1:00-1:40 | Log y is three cos two x times log five x. Pause: differentiate both sides. | $\log y = 3 \cos 2x \, \log(5x)$ |
-| 1:40-2:25 | On the left, one over y times dy by dx. On the right the product rule. Log five x has derivative one over x, and cos two x has derivative minus two sine two x. | $\frac{1}{y} \frac{dy}{dx} = \frac{3 \cos 2x}{x} - 6 \sin 2x \, \log(5x)$ |
-| 2:25-3:00 | Multiply by y and write y out in full. | $\frac{dy}{dx} = (5x)^{3 \cos 2x} \left[\frac{3 \cos 2x}{x} - 6 \sin 2x \, \log(5x)\right]$ |
-
-**8. Equations and diagrams**
-
-- $\log y = 3 \cos 2x \, \log(5x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Which method suits a variable base with a variable exponent, and on what domain? | Logarithmic differentiation, with $x > 0$. |
-| 0:55 | Write $\log y$ for $y = (5x)^{3 \cos 2x}$. | $3 \cos 2x \, \log(5x)$ |
-| 1:35 | Differentiate $3 \cos 2x \, \log(5x)$. | $\frac{3 \cos 2x}{x} - 6 \sin 2x \, \log(5x)$ |
-
-**13. Post-video check**
-
-1. Differentiate $(2x)^{x}$ for $x > 0$. Answer: $(2x)^{x} (1 + \log 2x)$
-2. Find $\frac{d}{dx}\log(7x)$ for $x > 0$. Answer: $\frac{1}{x}$
-
-#### Video C5-V859: Solved: Inverse Sine of x Root x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V859 (slot M8.S82.T82.C409.VID1) |
-| 2. Title | Solved: Inverse Sine of x Root x |
-| 3. Covered concept | Chain rule with inverse sine |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $\sin^{-1}(x\sqrt{x})$ on $0 \le x \le 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q4 |
-| 11. Key takeaway | Simplify the inner function first, and check the ends of the interval. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate inverse sine of x root x, for x from zero to one. Pause and try it first. | $\sin^{-1}(x \sqrt{x})$, $0 \le x \le 1$ |
-| 0:25-0:55 | Inverse sine is on the outside and x root x inside. Tidy the inside before differentiating. Pause: write it as one power of x. | $y = \sin^{-1}(x \sqrt{x})$ |
-| 0:55-1:40 | It is x to the three halves. Call it u. The derivative of y is one over the root of one minus u squared, times u dash. Pause: find u squared and u dash. | $u = x^{\frac{3}{2}}$, $\quad \frac{dy}{dx} = \frac{1}{\sqrt{1 - u^2}} \frac{du}{dx}$ |
-| 1:40-2:15 | u squared is x cubed and u dash is three halves root x. Pause: assemble the answer and look at the end x equals one. | $u^2 = x^3$, $\quad \frac{du}{dx} = \frac{3}{2} \sqrt{x}$ |
-| 2:15-3:00 | We get three root x over twice the root of one minus x cubed. It holds from zero up to, but not at, one, where the denominator vanishes. At zero it is a right hand derivative, equal to zero. | $\frac{dy}{dx} = \frac{3 \sqrt{x}}{2 \sqrt{1 - x^3}}$, $0 \le x < 1$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(\sin^{-1} u) = \frac{1}{\sqrt{1 - u^2}} \frac{du}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. What is the outer function and what is the inner one? | Outer $\sin^{-1}$, inner $x\sqrt{x}$. |
-| 0:50 | Write $x\sqrt{x}$ as a single power of $x$. | $x^{\frac{3}{2}}$ |
-| 1:35 | For $u = x^{\frac{3}{2}}$ find $u^2$ and $\frac{du}{dx}$. | $x^3$ and $\frac{3}{2}\sqrt{x}$ |
-| 2:10 | Write $\frac{dy}{dx}$ and say what happens at $x = 1$. | $\frac{3\sqrt{x}}{2\sqrt{1 - x^3}}$; the denominator is $0$ at $x = 1$. |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^{-1}(x^2)$ for $-1 < x < 1$. Answer: $\frac{2x}{\sqrt{1 - x^4}}$
-2. Differentiate $\cos^{-1}(x\sqrt{x})$ for $0 < x < 1$. Answer: $-\frac{3\sqrt{x}}{2\sqrt{1 - x^3}}$
-
-#### Video C5-V860: Solved: An Inverse Cosine over a Root
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V860 (slot M8.S82.T82.C411.VID1) |
-| 2. Title | Solved: An Inverse Cosine over a Root |
-| 3. Covered concept | Quotient rule with an inverse trigonometric function |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $\frac{\cos^{-1}\frac{x}{2}}{\sqrt{2x + 7}}$ on $-2 < x < 2$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q5 |
-| 11. Key takeaway | Find the derivatives of the top and bottom separately, then assemble them with the quotient rule. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate inverse cosine of x by two, divided by the square root of two x plus seven, for x between minus two and two. Pause and try it. | $\frac{\cos^{-1}\frac{x}{2}}{\sqrt{2x + 7}}$, $-2 < x < 2$ |
-| 0:25-1:00 | The outermost operation is a division, so the quotient rule leads. Call the top u and the bottom v. Pause: find u dash. | $u = \cos^{-1}\frac{x}{2}$, $\quad v = \sqrt{2x + 7}$ |
-| 1:00-1:45 | Inverse cosine brings a minus sign and the inner function brings a half. Together they give minus one over the root of four minus x squared. Pause: find v dash. | $\frac{du}{dx} = -\frac{1}{\sqrt{4 - x^2}}$ |
-| 1:45-2:20 | The two from the inside cancels the two from the root. Pause: put everything into the quotient rule. | $\frac{dv}{dx} = \frac{1}{\sqrt{2x + 7}}$ |
-| 2:20-3:30 | It is v u dash minus u v dash, over v squared, and v squared is two x plus seven. Splitting the fraction gives a tidy result in which both terms are negative. | $\frac{dy}{dx} = \frac{v u' - u v'}{v^2} = -\left[\frac{1}{\sqrt{4 - x^2} \, \sqrt{2x + 7}} + \frac{\cos^{-1}\frac{x}{2}}{(2x + 7)^{\frac{3}{2}}}\right]$ |
-
-**8. Equations and diagrams**
-
-- $\left(\frac{u}{v}\right)' = \frac{v u' - u v'}{v^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Which rule applies first? | The quotient rule. |
-| 0:55 | Differentiate $\cos^{-1}\frac{x}{2}$. | $-\frac{1}{\sqrt{4 - x^2}}$ |
-| 1:40 | Differentiate $\sqrt{2x + 7}$. | $\frac{1}{\sqrt{2x + 7}}$ |
-| 2:15 | Write the quotient rule with these two derivatives in it. | $\frac{-\frac{\sqrt{2x + 7}}{\sqrt{4 - x^2}} - \frac{\cos^{-1}(x/2)}{\sqrt{2x + 7}}}{2x + 7}$ |
-
-**13. Post-video check**
-
-1. Differentiate $\cos^{-1}\frac{x}{3}$ for $-3 < x < 3$. Answer: $-\frac{1}{\sqrt{9 - x^2}}$
-2. Differentiate $\frac{x}{\sqrt{2x + 1}}$ for $x > -\frac{1}{2}$. Answer: $\frac{x + 1}{(2x + 1)^{3/2}}$
-
-#### Video C5-V861: Solved: Perfect Squares Under the Roots
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V861 (slot M8.S82.T82.C413.VID1) |
-| 2. Title | Solved: Perfect Squares Under the Roots |
-| 3. Covered concept | Simplifying an inverse cotangent before differentiating |
-| 4. Book pages | 144 |
-| 5. Learning objective | Simplify an inverse cotangent with two square roots on its interval and differentiate it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q6 |
-| 11. Key takeaway | A long inverse trigonometric expression can collapse to a linear function once the signs on the interval are fixed. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate this inverse cotangent for x between zero and pi by two. It looks heavy. Pause and think how you would begin. | $\cot^{-1}\left[\frac{\sqrt{1 + \sin x} + \sqrt{1 - \sin x}}{\sqrt{1 + \sin x} - \sqrt{1 - \sin x}}\right]$, $0 < x < \frac{\pi}{2}$ |
-| 0:25-1:10 | A direct chain rule would be very long. The roots suggest looking for perfect squares. Pause: use half angles to write one plus sine x as a square. | $1 = \cos^2\frac{x}{2} + \sin^2\frac{x}{2}$, $\quad \sin x = 2 \sin\frac{x}{2} \cos\frac{x}{2}$ |
-| 1:10-1:55 | One plus sine x is the square of cos plus sine of x by two, and one minus sine x is the square of cos minus sine. A square root gives a modulus. Pause: what is the root of one minus sine x here? | $\sqrt{1 \pm \sin x} = \left\vert \cos\frac{x}{2} \pm \sin\frac{x}{2}\right\vert $ |
-| 1:55-2:35 | Half of x lies between zero and pi by four, where cosine is the larger one. So both moduli open with no change of sign. Pause: simplify the large fraction. | $\sqrt{1 + \sin x} = \cos\frac{x}{2} + \sin\frac{x}{2}$, $\quad \sqrt{1 - \sin x} = \cos\frac{x}{2} - \sin\frac{x}{2}$ |
-| 2:35-3:15 | The sum of the roots is two cos and their difference is two sine, so the fraction is cot of x by two. Pause: may inverse cot cancel cot here, and what is the derivative? | $\frac{2 \cos\frac{x}{2}}{2 \sin\frac{x}{2}} = \cot\frac{x}{2}$, $\quad y = \cot^{-1}\left(\cot\frac{x}{2}\right)$ |
-| 3:15-4:00 | x by two lies between zero and pi, the principal range of inverse cot. So y is simply x by two, and its derivative is one half. | $y = \frac{x}{2}$, $\quad \frac{dy}{dx} = \frac{1}{2}$ |
-
-**8. Equations and diagrams**
-
-- $1 \pm \sin x = \left(\cos\frac{x}{2} \pm \sin\frac{x}{2}\right)^2$
-- $\cot^{-1}(\cot u) = u$ for $0 < u < \pi$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Would you differentiate at once or simplify first? | Simplify first, then differentiate. |
-| 1:05 | Write $1 + \sin x$ as a perfect square using the angle $\frac{x}{2}$. | $\left(\cos\frac{x}{2} + \sin\frac{x}{2}\right)^2$ |
-| 1:50 | For $0 < x < \frac{\pi}{2}$, what is $\sqrt{1 - \sin x}$? | $\cos\frac{x}{2} - \sin\frac{x}{2}$ |
-| 2:30 | Simplify the fraction inside $\cot^{-1}$. | $\cot\frac{x}{2}$ |
-| 3:10 | Simplify $\cot^{-1}\left(\cot\frac{x}{2}\right)$ on the interval and differentiate. | $\frac{x}{2}$, with derivative $\frac{1}{2}$ |
-
-**13. Post-video check**
-
-1. Simplify $\sqrt{1 - \sin x}$ for $\frac{\pi}{2} < x < \pi$. Answer: $\sin\frac{x}{2} - \cos\frac{x}{2}$
-2. Differentiate $\tan^{-1}\left(\frac{\cos x}{1 + \sin x}\right)$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$. Answer: $-\frac{1}{2}$
-
-#### Video C5-V862: Solved: log x to the Power log x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V862 (slot M8.S82.T82.C415.VID1) |
-| 2. Title | Solved: log x to the Power log x |
-| 3. Covered concept | Logarithmic differentiation |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $(\log x)^{\log x}$ for $x > 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q7 |
-| 11. Key takeaway | When the base is itself a logarithm, the same method works as long as that base is positive. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate log x raised to the power log x, for x greater than one. Pause and try it first. | $(\log x)^{\log x}$, $x > 1$ |
-| 0:25-1:00 | Base and exponent are both log x. For x greater than one the base is positive, so logarithms are allowed. Pause: write log y. | $y = (\log x)^{\log x}$ |
-| 1:00-1:35 | Log y is log x times log of log x. Pause: differentiate this product. | $\log y = \log x \cdot \log(\log x)$ |
-| 1:35-2:20 | The first part gives log of log x, over x. In the second part the log x cancels and leaves one over x. | $\frac{1}{y} \frac{dy}{dx} = \frac{\log(\log x)}{x} + \frac{1}{x}$ |
-| 2:20-3:00 | Take one over x outside and multiply by y. | $\frac{dy}{dx} = (\log x)^{\log x} \cdot \frac{1 + \log(\log x)}{x}$ |
-
-**8. Equations and diagrams**
-
-- $\log y = \log x \cdot \log(\log x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Why may logarithms be taken here when $x > 1$? | Because the base $\log x$ is positive there. |
-| 0:55 | Write $\log y$ for $y = (\log x)^{\log x}$. | $\log x \cdot \log(\log x)$ |
-| 1:30 | Differentiate $\log x \cdot \log(\log x)$. | $\frac{\log(\log x)}{x} + \frac{1}{x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $(\log x)^{x^2}$ for $x > 1$. Answer: $(\log x)^{x^2} \left[2x \log(\log x) + \frac{x}{\log x}\right]$
-2. For $y = (\log x)^{\log x}$, find $\frac{dy}{dx}$ at $x = e$. Answer: $\frac{1}{e}$
-
-#### Video C5-V863: Solved: Cosine of a Combination
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V863 (slot M8.S82.T82.C417.VID1) |
-| 2. Title | Solved: Cosine of a Combination |
-| 3. Covered concept | Chain rule with constants |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $\cos(a \cos x + b \sin x)$ for constants $a$ and $b$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q8 |
-| 11. Key takeaway | Constants multiply along; the chain rule links the outer cosine to the inner combination. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate the cosine of a cos x plus b sine x, where a and b are constants. Pause and try it first. | $\cos(a \cos x + b \sin x)$ |
-| 0:25-0:55 | The outer function is cosine and the whole bracket is the inner function. Pause: differentiate the bracket. | $y = \cos t$, $\quad t = a \cos x + b \sin x$ |
-| 0:55-1:30 | The bracket gives minus a sine x plus b cos x. Pause: now apply the chain rule. | $\frac{dt}{dx} = -a \sin x + b \cos x$ |
-| 1:30-2:00 | The outer derivative is minus sine t. We can move that minus sign into the bracket. | $\frac{dy}{dx} = (a \sin x - b \cos x) \sin(a \cos x + b \sin x)$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}\cos t = -\sin t \, \frac{dt}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Which letters are constants, and what is the inner function? | $a$ and $b$ are constants; the inner function is $a \cos x + b \sin x$. |
-| 0:50 | Differentiate $a \cos x + b \sin x$. | $-a \sin x + b \cos x$ |
-| 1:25 | Write $\frac{dy}{dx}$. | $-\sin(a \cos x + b \sin x) \cdot (-a \sin x + b \cos x)$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin(p \cos x)$, where $p$ is a constant. Answer: $-p \sin x \cos(p \cos x)$
-2. For $y = \cos(3 \cos x + 4 \sin x)$, find $\frac{dy}{dx}$ at $x = 0$. Answer: $-4 \sin 3$
-
-#### Video C5-V864: Solved: The Same Expression as Base and Exponent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V864 (slot M8.S82.T82.C419.VID1) |
-| 2. Title | Solved: The Same Expression as Base and Exponent |
-| 3. Covered concept | Logarithmic differentiation with a substitution |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $(\sin x - \cos x)^{(\sin x - \cos x)}$ on the given interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q9 |
-| 11. Key takeaway | Naming a repeated expression turns a frightening power into the familiar form of u to the u. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate sine x minus cos x raised to the power sine x minus cos x, for x between pi by four and three pi by four. Pause and try it. | $(\sin x - \cos x)^{(\sin x - \cos x)}$, $\frac{\pi}{4} < x < \frac{3\pi}{4}$ |
-| 0:25-1:00 | One expression is both base and exponent. Before taking logarithms we must know its sign. Pause: why is it positive on this interval? | $y = (\sin x - \cos x)^{(\sin x - \cos x)}$ |
-| 1:00-1:40 | On this interval sine is greater than cosine. Call the difference u, so that y is u to the power u. Pause: take logarithms and differentiate. | $u = \sin x - \cos x > 0$, $\quad y = u^u$ |
-| 1:40-2:30 | Log y is u log u. The product rule gives u dash times log u, plus u dash. Pause: find u dash and finish. | $\frac{1}{y} \frac{dy}{dx} = (1 + \log u) \frac{du}{dx}$ |
-| 2:30-3:30 | u dash is cos x plus sine x. Multiply by y and write everything in terms of x. | $\frac{dy}{dx} = (\sin x - \cos x)^{(\sin x - \cos x)} (\cos x + \sin x) \left[1 + \log(\sin x - \cos x)\right]$ |
-
-**8. Equations and diagrams**
-
-- $\log y = u \log u$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. What must you check about the base before taking logarithms? | That it is positive. |
-| 0:55 | Why is $\sin x - \cos x > 0$ for $\frac{\pi}{4} < x < \frac{3\pi}{4}$? | There $\sin x > \cos x$; indeed $\sin x - \cos x = \sqrt{2} \sin\left(x - \frac{\pi}{4}\right)$. |
-| 1:35 | For $y = u^u$, find $\frac{1}{y} \frac{dy}{dx}$ in terms of $u$ and $\frac{du}{dx}$. | $(1 + \log u) \frac{du}{dx}$ |
-| 2:25 | Find $\frac{du}{dx}$ and write $\frac{dy}{dx}$ in terms of $x$. | $\frac{du}{dx} = \cos x + \sin x$, and $\frac{dy}{dx} = y (1 + \log u) \frac{du}{dx}$ written in $x$. |
-
-**13. Post-video check**
-
-1. Differentiate $(\sin x + \cos x)^{(\sin x + \cos x)}$ for $-\frac{\pi}{4} < x < \frac{3\pi}{4}$. Answer: $(\sin x + \cos x)^{(\sin x + \cos x)} (\cos x - \sin x) \left[1 + \log(\sin x + \cos x)\right]$
-2. For $y = (\sin x - \cos x)^{(\sin x - \cos x)}$, find $\frac{dy}{dx}$ at $x = \frac{\pi}{2}$. Answer: $1$
-
-#### Video C5-V865: Solved: Four Powers in One Sum
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V865 (slot M8.S82.T82.C421.VID1) |
-| 2. Title | Solved: Four Powers in One Sum |
-| 3. Covered concept | Choosing a rule for each kind of power |
-| 4. Book pages | 144 |
-| 5. Learning objective | Differentiate $x^x + x^a + a^x + a^a$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q10 |
-| 11. Key takeaway | Look at where the variable sits in each term; only the term with the variable in both places needs logarithms. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Differentiate x to the x, plus x to the a, plus a to the x, plus a to the a, for a fixed positive a and positive x. Pause and try it. | $x^x + x^a + a^x + a^a$, $a > 0$, $x > 0$ |
-| 0:25-0:55 | Four terms that look alike. Sort them by where x sits. Pause: which of them can be done with a single standard rule? | $x^x$ $\quad$ $x^a$ $\quad$ $a^x$ $\quad$ $a^a$ |
-| 0:55-1:35 | x to the a is a power, a to the x is an exponential, and a to the a is just a number. Pause: write their three derivatives. | $x^a$: power. $a^x$: exponential. $a^a$: constant. |
-| 1:35-2:10 | Here they are. That leaves x to the x, with x both as base and as exponent. Pause: differentiate it using logarithms. | $a x^{a - 1}$, $\quad a^x \log a$, $\quad 0$; then $u = x^x$ |
-| 2:10-3:00 | Log u is x log x, so u dash is x to the x times one plus log x. Add the four results. | $\frac{dy}{dx} = x^x (1 + \log x) + a x^{a - 1} + a^x \log a$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dx}(x^a) = a x^{a - 1}$
-- $\frac{d}{dx}(a^x) = a^x \log a$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. In which of the four terms does $x$ appear in the exponent? | In $x^x$ and in $a^x$. |
-| 0:50 | Which three terms can be differentiated with one standard rule each? | $x^a$, $a^x$ and $a^a$. |
-| 1:30 | Differentiate $x^a$, $a^x$ and $a^a$. | $a x^{a - 1}$, $a^x \log a$ and $0$ |
-| 2:05 | Differentiate $x^x$. | $x^x (1 + \log x)$ |
-
-**13. Post-video check**
-
-1. Differentiate $3^x + x^3$. Answer: $3^x \log 3 + 3x^2$
-2. Differentiate $x^{2x}$ for $x > 0$. Answer: $2 x^{2x} (1 + \log x)$
-3. What is the derivative of $\pi^{\pi}$ with respect to $x$? Answer: $0$
-
-#### Video C5-V866: Solved: A Sum of Two Variable Powers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V866 (slot M8.S82.T82.C423.VID1) |
-| 2. Title | Solved: A Sum of Two Variable Powers |
-| 3. Covered concept | Logarithmic differentiation term by term |
-| 4. Book pages | 145 |
-| 5. Learning objective | Differentiate $x^{x^2 - 3} + (x - 3)^{x^2}$ for $x > 3$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q11 |
-| 11. Key takeaway | Never take the logarithm of a sum: name each variable power, differentiate it alone and add. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Differentiate x to the power x squared minus three, plus x minus three to the power x squared, for x greater than three. Pause and try it first. | $x^{x^2 - 3} + (x - 3)^{x^2}$, $x > 3$ |
-| 0:30-1:10 | Two variable powers are added, and the logarithm of a sum does not split. So we treat the terms one at a time. Pause: write log u for the first term. | $y = u + v$, $\quad u = x^{x^2 - 3}$, $\quad v = (x - 3)^{x^2}$ |
-| 1:10-1:55 | Log u is x squared minus three, times log x. Pause: differentiate it and find u dash. | $\log u = (x^2 - 3) \log x$ |
-| 1:55-2:40 | The product rule gives two x log x plus x squared minus three over x, and we multiply by u. Now the second term. Pause: do the same for v. | $\frac{du}{dx} = x^{x^2 - 3} \left[\frac{x^2 - 3}{x} + 2x \log x\right]$ |
-| 2:40-3:20 | Log v is x squared times log of x minus three, which exists because x is greater than three. Its derivative has two parts again. Pause: write dy by dx. | $\frac{dv}{dx} = (x - 3)^{x^2} \left[\frac{x^2}{x - 3} + 2x \log(x - 3)\right]$ |
-| 3:20-4:00 | Simply add the two derivatives. | $\frac{dy}{dx} = x^{x^2 - 3} \left[\frac{x^2 - 3}{x} + 2x \log x\right] + (x - 3)^{x^2} \left[\frac{x^2}{x - 3} + 2x \log(x - 3)\right]$ |
-
-**8. Equations and diagrams**
-
-- $\log u = (x^2 - 3) \log x$
-- $\log v = x^2 \log(x - 3)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. Can you take the logarithm of the whole sum? What will you do instead? | No. Each term is differentiated separately with its own logarithm. |
-| 1:05 | Write $\log u$ for $u = x^{x^2 - 3}$. | $(x^2 - 3) \log x$ |
-| 1:50 | Find $\frac{du}{dx}$. | $x^{x^2 - 3} \left[\frac{x^2 - 3}{x} + 2x \log x\right]$ |
-| 2:35 | Find $\frac{dv}{dx}$ for $v = (x - 3)^{x^2}$. | $(x - 3)^{x^2} \left[\frac{x^2}{x - 3} + 2x \log(x - 3)\right]$ |
-| 3:15 | Write $\frac{dy}{dx}$. | The sum $\frac{du}{dx} + \frac{dv}{dx}$ of the two results. |
-
-**13. Post-video check**
-
-1. Differentiate $x^{x^2}$ for $x > 0$. Answer: $x^{x^2} (x + 2x \log x)$
-2. Differentiate $(x - 1)^{x}$ for $x > 1$. Answer: $(x - 1)^{x} \left[\frac{x}{x - 1} + \log(x - 1)\right]$
-
-#### Video C5-V867: Solved: A Parametric Curve with a Sharp Point
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V867 (slot M8.S82.T82.C425.VID1) |
-| 2. Title | Solved: A Parametric Curve with a Sharp Point |
-| 3. Covered concept | Parametric differentiation and an excluded parameter value |
-| 4. Book pages | 145 |
-| 5. Learning objective | Find $\frac{dy}{dx}$ for a parametric curve and treat the value where $\frac{dx}{dt}$ vanishes. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q12 |
-| 11. Key takeaway | A parametric formula holds only where dx/dt is not zero; examine the other values separately. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Find dy by dx if y is twelve times one minus cos t, and x is ten times t minus sine t, for t between minus pi by two and pi by two. Pause and try it. | $y = 12 (1 - \cos t)$, $x = 10 (t - \sin t)$, $-\frac{\pi}{2} < t < \frac{\pi}{2}$ |
-| 0:25-1:00 | Both x and y are given through t. Pause: find dx by dt and dy by dt. | $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ |
-| 1:00-1:35 | We get ten times one minus cos t, and twelve sine t. Before dividing, pause: is there a t in our interval at which dx by dt is zero? | $\frac{dx}{dt} = 10 (1 - \cos t)$, $\quad \frac{dy}{dt} = 12 \sin t$ |
-| 1:35-2:10 | At t equal to zero it is. So we divide only for t different from zero. Pause: simplify the quotient with half angles. | $t \ne 0$: $\quad \frac{dy}{dx} = \frac{12 \sin t}{10 (1 - \cos t)}$ |
-| 2:10-2:50 | Sine t is twice sine times cos of half t, and one minus cos t is twice sine squared of half t. The quotient is six fifths cot of t by two. | $\frac{dy}{dx} = \frac{6}{5} \cot\frac{t}{2}$, $t \ne 0$ |
-| 2:50-3:30 | Near zero this cotangent grows without bound, positive on one side and negative on the other. The curve has a sharp point with a vertical tangent, so there is no derivative at the origin. | A sketch of the curve with a sharp point at the origin. |
-
-**8. Equations and diagrams**
-
-- $1 - \cos t = 2 \sin^2\frac{t}{2}$
-- $\sin t = 2 \sin\frac{t}{2} \cos\frac{t}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Which two derivatives do you need first? | $\frac{dx}{dt}$ and $\frac{dy}{dt}$. |
-| 0:55 | Find $\frac{dx}{dt}$ and $\frac{dy}{dt}$. | $10 (1 - \cos t)$ and $12 \sin t$ |
-| 1:30 | Where in $-\frac{\pi}{2} < t < \frac{\pi}{2}$ is $\frac{dx}{dt} = 0$? | At $t = 0$. |
-| 2:05 | Simplify $\frac{12 \sin t}{10 (1 - \cos t)}$. | $\frac{6}{5} \cot\frac{t}{2}$ |
-
-**13. Post-video check**
-
-1. For $x = 2 (t - \sin t)$ and $y = 2 (1 - \cos t)$ with $0 < t < 2\pi$, find $\frac{dy}{dx}$. Answer: $\cot\frac{t}{2}$
-2. With $x = 10 (t - \sin t)$ and $y = 12 (1 - \cos t)$, what is the slope at $t = \frac{\pi}{3}$? Answer: $\frac{6 \sqrt{3}}{5}$
-
-#### Video C5-V868: Solved: Two Inverse Sines That Add to a Constant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V868 (slot M8.S82.T82.C427.VID1) |
-| 2. Title | Solved: Two Inverse Sines That Add to a Constant |
-| 3. Covered concept | Differentiation after a trigonometric substitution |
-| 4. Book pages | 145 |
-| 5. Learning objective | Differentiate $\sin^{-1} x + \sin^{-1}\sqrt{1 - x^2}$ on $0 < x < 1$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q13 |
-| 11. Key takeaway | Simplify before differentiating: the two terms add up to a constant on this interval. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Find dy by dx if y is inverse sine x plus inverse sine of the root of one minus x squared, for x between zero and one. Pause and try it. | $y = \sin^{-1} x + \sin^{-1}\sqrt{1 - x^2}$, $0 < x < 1$ |
-| 0:25-1:00 | The root of one minus x squared points to a substitution. Put x equal to sine theta. Pause: where does theta lie, and what does the root become? | $x = \sin\theta$ |
-| 1:00-1:45 | Theta is acute, so the root is cos theta, which is sine of pi by two minus theta. That angle is acute as well. Pause: what is y? | $0 < \theta < \frac{\pi}{2}$, $\quad \sqrt{1 - x^2} = \cos\theta = \sin\left(\frac{\pi}{2} - \theta\right)$ |
-| 1:45-2:20 | The two thetas cancel, and y is the constant pi by two. Pause: what is dy by dx? | $y = \theta + \left(\frac{\pi}{2} - \theta\right) = \frac{\pi}{2}$ |
-| 2:20-3:00 | A constant has derivative zero. Differentiating directly agrees, because the two terms are equal and opposite for positive x. | $\frac{dy}{dx} = 0$; check: $\frac{1}{\sqrt{1 - x^2}} - \frac{x}{\vert x\vert  \sqrt{1 - x^2}} = 0$ for $x > 0$. |
-
-**8. Equations and diagrams**
-
-- $\sin^{-1}(\sin u) = u$ for $-\frac{\pi}{2} \le u \le \frac{\pi}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:20 | Try it yourself. Which substitution suits $\sqrt{1 - x^2}$? | $x = \sin\theta$ (or $x = \cos\theta$). |
-| 0:55 | For $0 < x < 1$ and $x = \sin\theta$, give the interval of $\theta$ and simplify $\sqrt{1 - x^2}$. | $0 < \theta < \frac{\pi}{2}$ and $\cos\theta$ |
-| 1:40 | Simplify $y$. | $\frac{\pi}{2}$ |
-| 2:15 | What is $\frac{dy}{dx}$? | $0$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin^{-1} x + \sin^{-1}\sqrt{1 - x^2}$ for $-1 < x < 0$. Answer: $\frac{2}{\sqrt{1 - x^2}}$
-2. Differentiate $\sin^{-1} x + \cos^{-1} x$ for $-1 < x < 1$. Answer: $0$
-
-#### Video C5-V869: Solved: Free y from Two Square Roots
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V869 (slot M8.S82.T82.C429.VID1) |
-| 2. Title | Solved: Free y from Two Square Roots |
-| 3. Covered concept | Solving a relation for y before differentiating |
-| 4. Book pages | 145 |
-| 5. Learning objective | Prove a formula for $\frac{dy}{dx}$ from a relation with two square roots. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q14 |
-| 11. Key takeaway | Squaring may add a false branch: factorise, discard it with a reason, and only then differentiate. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | x root one plus y, plus y root one plus x, equals zero, for x between minus one and one. Prove that dy by dx is minus one over one plus x, squared. Pause and try it. | $x \sqrt{1 + y} + y \sqrt{1 + x} = 0$; prove $\frac{dy}{dx} = -\frac{1}{(1 + x)^2}$ |
-| 0:30-1:05 | The result contains only x, so we would like y on its own. Move one term to the other side and square. Pause: write the new equation. | $x \sqrt{1 + y} = -y \sqrt{1 + x}$ |
-| 1:05-1:50 | We get x squared times one plus y equals y squared times one plus x. Pause: bring everything to one side and factorise. | $x^2 (1 + y) = y^2 (1 + x)$ |
-| 1:50-2:30 | The factor x minus y comes out. Pause: can y equal to x satisfy the original equation for every x? | $(x - y)(x + y + xy) = 0$ |
-| 2:30-3:05 | No. With y equal to x the equation says two x root one plus x is zero, true only at zero. So x plus y plus x y is zero. Pause: solve for y and differentiate. | $2x \sqrt{1 + x} = 0$ only at $x = 0$; hence $x + y + xy = 0$. |
-| 3:05-4:00 | y is minus x over one plus x, and it does satisfy the original equation. The quotient rule gives the result we had to prove. | $y = -\frac{x}{1 + x}$, $\quad \frac{dy}{dx} = -\frac{(1 + x) - x}{(1 + x)^2} = -\frac{1}{(1 + x)^2}$ |
-
-**8. Equations and diagrams**
-
-- $x^2 - y^2 + x^2 y - x y^2 = (x - y)(x + y + xy)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. How can you get rid of the two square roots? | Take one term to the other side and square both sides. |
-| 1:00 | Square both sides of $x \sqrt{1 + y} = -y \sqrt{1 + x}$. | $x^2 (1 + y) = y^2 (1 + x)$ |
-| 1:45 | Factorise $x^2 - y^2 + x^2 y - x y^2$. | $(x - y)(x + y + xy)$ |
-| 2:25 | Can $y = x$ satisfy the given equation for every $x$ in $(-1, 1)$? | No, only at $x = 0$. |
-| 3:00 | Solve $x + y + xy = 0$ for $y$ and differentiate. | $y = -\frac{x}{1 + x}$ and $\frac{dy}{dx} = -\frac{1}{(1 + x)^2}$ |
-
-**13. Post-video check**
-
-1. If $x + y + 2xy = 0$ with $x \ne -\frac{1}{2}$, find $\frac{dy}{dx}$. Answer: $-\frac{1}{(1 + 2x)^2}$
-2. If $y = \frac{x}{1 - x}$ with $x \ne 1$, find $\frac{dy}{dx}$. Answer: $\frac{1}{(1 - x)^2}$
-
-#### Video C5-V870: Solved: A Constant Hidden in Every Circle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V870 (slot M8.S82.T82.C431.VID1) |
-| 2. Title | Solved: A Constant Hidden in Every Circle |
-| 3. Covered concept | Second order derivative of an implicit relation |
-| 4. Book pages | 145 |
-| 5. Learning objective | Prove that an expression in the first two derivatives of a circle is constant on each arc. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q15 |
-| 11. Key takeaway | Differentiate the circle twice as it stands, and remember that the square root of a square is a modulus. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For the circle with centre a, b and radius c, prove that this expression in the first and second derivatives is a constant that does not depend on a or b. Pause and try it. | $(x - a)^2 + (y - b)^2 = c^2$; expression $\frac{\left[1 + (y')^2\right]^{3/2}}{y''}$ |
-| 0:30-1:05 | We need both derivatives. Differentiate the circle as it stands. Pause: do it once. | $(x - a)^2 + (y - b)^2 = c^2$, $c > 0$ |
-| 1:05-1:45 | Halving, x minus a plus y minus b times y dash is zero, and y dash follows where y is not b. Pause: differentiate this line again. | $(x - a) + (y - b) y' = 0$, so $y' = -\frac{x - a}{y - b}$, $y \ne b$ |
-| 1:45-2:25 | One plus y dash squared, plus y minus b times y double dash, is zero. Pause: use the circle to simplify one plus y dash squared. | $1 + (y')^2 + (y - b) y'' = 0$ |
-| 2:25-3:10 | It is c squared over y minus b squared. So y double dash is minus c squared over y minus b cubed. Pause: form the expression, taking care with the power three halves. | $1 + (y')^2 = \frac{c^2}{(y - b)^2}$, $\quad y'' = -\frac{c^2}{(y - b)^3}$ |
-| 3:10-4:00 | The three halves power of that square gives c cubed over a cubed modulus. So the ratio is minus c above the centre and plus c below it. On each arc it is constant, with no a or b. | $\frac{\left[1 + (y')^2\right]^{3/2}}{y''} = -c \, \frac{(y - b)^3}{\vert y - b\vert ^3}$: it is $-c$ if $y > b$ and $c$ if $y < b$. |
-
-**8. Equations and diagrams**
-
-- $\sqrt{(y - b)^2} = |y - b|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. Which two quantities must you find from the circle? | $\frac{dy}{dx}$ and $\frac{d^2 y}{dx^2}$. |
-| 1:00 | Differentiate the equation of the circle once. | $2 (x - a) + 2 (y - b) y' = 0$ |
-| 1:40 | Differentiate $(x - a) + (y - b) y' = 0$. | $1 + (y')^2 + (y - b) y'' = 0$ |
-| 2:20 | Simplify $1 + (y')^2$ when $y' = -\frac{x - a}{y - b}$. | $\frac{c^2}{(y - b)^2}$ |
-| 3:05 | What is $\left(\frac{c^2}{(y - b)^2}\right)^{3/2}$ for $c > 0$, and what does the expression equal? | $\frac{c^3}{\vert y - b\vert ^3}$; the expression is $-c \, \frac{(y - b)^3}{\vert y - b\vert ^3}$. |
-
-**13. Post-video check**
-
-1. For a circle $(x - p)^2 + (y - q)^2 = r^2$ with $r > 0$, at a point of its lower arc $\frac{[1 + (y')^2]^{3/2}}{y''}$ equals $7$. What is $r$? Answer: $7$
-2. For the parabola $y = x^2$, find $\frac{[1 + (y')^2]^{3/2}}{y''}$ at $x = 0$. Answer: $\frac{1}{2}$
-
-#### Video C5-V871: Solved: Make x the Subject
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V871 (slot M8.S82.T82.C433.VID1) |
-| 2. Title | Solved: Make x the Subject |
-| 3. Covered concept | Differentiating x with respect to y and inverting |
-| 4. Book pages | 145 |
-| 5. Learning objective | Prove a formula for $\frac{dy}{dx}$ from $\cos y = x \cos(a + y)$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q16 |
-| 11. Key takeaway | When x is easy to isolate, differentiate it with respect to y and take the reciprocal. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If cos y equals x times cos of a plus y, where cos a is not plus or minus one, prove that dy by dx is cos squared of a plus y, over sine a. Pause and try it. | $\cos y = x \cos(a + y)$, $\cos a \ne \pm 1$; prove $\frac{dy}{dx} = \frac{\cos^2(a + y)}{\sin a}$ |
-| 0:30-1:00 | x appears only once, so we can make it the subject. Pause: write x. | $\cos y = x \cos(a + y)$ |
-| 1:00-1:45 | x is cos y over cos of a plus y. The bottom cannot vanish, since then cos y would vanish too and a would be a multiple of pi. Pause: differentiate x with respect to y. | $x = \frac{\cos y}{\cos(a + y)}$ |
-| 1:45-2:30 | The quotient rule gives sine of a plus y times cos y, minus cos of a plus y times sine y, over cos squared. Pause: simplify the numerator. | $\frac{dx}{dy} = \frac{\sin(a + y) \cos y - \cos(a + y) \sin y}{\cos^2(a + y)}$ |
-| 2:30-2:55 | It is the sine of the difference of the two angles, which is sine a. Pause: how do you reach dy by dx? | $\frac{dx}{dy} = \frac{\sin a}{\cos^2(a + y)}$ |
-| 2:55-3:30 | By the chain rule the product of dx by dy and dy by dx is one. Sine a is not zero, because cos a is not plus or minus one. So we may take the reciprocal. | $\frac{dy}{dx} = \frac{\cos^2(a + y)}{\sin a}$ |
-
-**8. Equations and diagrams**
-
-- $\sin(A - B) = \sin A \cos B - \cos A \sin B$
-- $\frac{dx}{dy} \cdot \frac{dy}{dx} = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. Which of the two variables can easily be made the subject? | $x$. |
-| 0:55 | Write $x$ in terms of $y$. | $\frac{\cos y}{\cos(a + y)}$ |
-| 1:40 | Differentiate $\frac{\cos y}{\cos(a + y)}$ with respect to $y$. | $\frac{\sin(a + y) \cos y - \cos(a + y) \sin y}{\cos^2(a + y)}$ |
-| 2:25 | Simplify $\sin(a + y) \cos y - \cos(a + y) \sin y$. | $\sin a$ |
-| 2:50 | Find $\frac{dy}{dx}$ from $\frac{dx}{dy}$. | $\frac{\cos^2(a + y)}{\sin a}$ |
-
-**13. Post-video check**
-
-1. Simplify $\sin(y + 2) \cos y - \cos(y + 2) \sin y$. Answer: $\sin 2$
-2. If $x = \tan y$ with $-\frac{\pi}{2} < y < \frac{\pi}{2}$, find $\frac{dy}{dx}$ in terms of $y$. Answer: $\cos^2 y$
-
-#### Video C5-V872: Solved: A Second Derivative in Parametric Form
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V872 (slot M8.S82.T82.C435.VID1) |
-| 2. Title | Solved: A Second Derivative in Parametric Form |
-| 3. Covered concept | Second order derivative of a parametric curve |
-| 4. Book pages | 145 |
-| 5. Learning objective | Find $\frac{d^2 y}{dx^2}$ for a parametric pair. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q17 |
-| 11. Key takeaway | Differentiate dy/dx with respect to the parameter, then divide by dx/dt. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | x is a times cos t plus t sine t, and y is a times sine t minus t cos t. Find the second derivative of y with respect to x. Pause and try it. | $x = a (\cos t + t \sin t)$, $y = a (\sin t - t \cos t)$ |
-| 0:30-1:05 | Use the product rule on t sine t and on t cos t. Pause: find dx by dt and dy by dt. | Find $\frac{dx}{dt}$ and $\frac{dy}{dt}$. |
-| 1:05-1:45 | In each, two terms cancel. We are left with a t cos t and a t sine t. Pause: find dy by dx. | $\frac{dx}{dt} = a t \cos t$, $\quad \frac{dy}{dt} = a t \sin t$ |
-| 1:45-2:30 | It is tan t, where a t cos t is not zero. Pause: is the second derivative just the derivative of tan t with respect to t? | $\frac{dy}{dx} = \tan t$ |
-| 2:30-3:30 | No. The second derivative is taken with respect to x, so we multiply by dt by dx, which is one over a t cos t. | $\frac{d^2 y}{dx^2} = \sec^2 t \cdot \frac{dt}{dx} = \frac{\sec^3 t}{a t}$, with $a \ne 0$, $t \ne 0$, $\cos t \ne 0$. |
-
-**8. Equations and diagrams**
-
-- $\frac{d^2 y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{dt}{dx}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. What must you find before the second derivative? | $\frac{dx}{dt}$, $\frac{dy}{dt}$ and then $\frac{dy}{dx}$. |
-| 1:00 | Find $\frac{dx}{dt}$ and $\frac{dy}{dt}$. | $a t \cos t$ and $a t \sin t$ |
-| 1:40 | Find $\frac{dy}{dx}$. | $\tan t$ |
-| 2:25 | Is $\frac{d^2 y}{dx^2}$ equal to $\frac{d}{dt}(\tan t)$? If not, what is missing? | No. It must be multiplied by $\frac{dt}{dx} = \frac{1}{a t \cos t}$. |
-
-**13. Post-video check**
-
-1. If $x = t^2$ and $y = t^3$ with $t \ne 0$, find $\frac{d^2 y}{dx^2}$. Answer: $\frac{3}{4t}$
-2. If $x = \cos t$ and $y = \sin t$ with $\sin t \ne 0$, find $\frac{d^2 y}{dx^2}$. Answer: $-\operatorname{cosec}^3 t$
-
-#### Video C5-V873: Solved: The Cube of a Modulus
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V873 (slot M8.S82.T82.C437.VID1) |
-| 2. Title | Solved: The Cube of a Modulus |
-| 3. Covered concept | Second order differentiability of a modulus power |
-| 4. Book pages | 145 |
-| 5. Learning objective | Show that $f(x) = \vert x\vert ^3$ has a second derivative everywhere and find it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q18 |
-| 11. Key takeaway | Differentiate each side by rule and test the joint by the definition, once for each derivative. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If f of x is the cube of the modulus of x, show that the second derivative exists for every real x, and find it. Pause and try it first. | $f(x) = \vert x\vert ^3$ |
-| 0:30-1:05 | A modulus sign hides two formulas. Pause: write f without it. | $f(x) = \vert x\vert ^3$, $x \in \mathbf{R}$ |
-| 1:05-1:45 | It is x cubed for x at least zero and minus x cubed for negative x. Pause: differentiate twice on each open side. | $f(x) = \begin{cases} x^3, & x \ge 0 \\ -x^3, & x < 0 \end{cases}$ |
-| 1:45-2:25 | On the right we get three x squared, then six x. On the left, minus three x squared, then minus six x. At zero we return to the definition. Pause: find f dash of zero. | $x > 0$: $f' = 3x^2$, $f'' = 6x$. $x < 0$: $f' = -3x^2$, $f'' = -6x$. |
-| 2:25-3:05 | The quotient is h times the modulus of h, which tends to zero. So f dash of zero is zero, and f dash x is three x times modulus x. Pause: now test f dash at zero. | $\frac{f(h) - f(0)}{h} = h \vert h\vert  \to 0$, so $f'(x) = 3x\vert x\vert $ for all $x$. |
-| 3:05-4:00 | The new quotient is three times the modulus of h, which tends to zero. So the second derivative exists at zero too, and everywhere it equals six times the modulus of x. | $f''(0) = \lim_{h \to 0} \frac{3h\vert h\vert }{h} = 0$, so $f''(x) = 6\vert x\vert $ for all real $x$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 3x|x|$
-- $f''(x) = 6|x|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. At which point will the usual rules not be enough? | At $x = 0$, where the formula for $\vert x\vert $ changes. |
-| 1:00 | Write $\vert x\vert ^3$ without the modulus sign. | $x^3$ for $x \ge 0$ and $-x^3$ for $x < 0$ |
-| 1:40 | Give the first and second derivatives for $x > 0$ and for $x < 0$. | $3x^2$, $6x$ and $-3x^2$, $-6x$ |
-| 2:20 | What is the limit of $\frac{f(h) - f(0)}{h}$ as $h \to 0$? | $0$ |
-| 3:00 | Does $\frac{f'(h) - f'(0)}{h}$ have a limit as $h \to 0$? | Yes: it equals $3\vert h\vert $, which tends to $0$. |
-
-**13. Post-video check**
-
-1. If $f(x) = |x|^5$, find $f''(x)$. Answer: $20|x|^3$
-2. For $f(x) = |x - 2|^3$, what is $f''(2)$? Answer: $0$
-
-#### Video C5-V874: Solved: A New Formula by Differentiating
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V874 (slot M8.S82.T82.C439.VID1) |
-| 2. Title | Solved: A New Formula by Differentiating |
-| 3. Covered concept | Differentiating an identity |
-| 4. Book pages | 145 |
-| 5. Learning objective | Obtain the cosine sum formula by differentiating the sine sum formula. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q19 |
-| 11. Key takeaway | An identity may be differentiated on both sides, and a new identity appears. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Using the sum formula for sine, and differentiation, obtain the sum formula for cosine. Pause and try it first. | $\sin(A + B) = \sin A \cos B + \cos A \sin B$ |
-| 0:30-1:05 | The formula holds for all angles. Two functions that are equal everywhere have equal derivatives. Pause: which letter will you treat as the variable? | Both sides of the identity, boxed. |
-| 1:05-1:45 | Let A vary and hold B fixed. Pause: differentiate the left side with respect to A. | $\frac{d}{dA}\sin(A + B) = \frac{d}{dA}\left(\sin A \cos B + \cos A \sin B\right)$ |
-| 1:45-2:20 | The left side is cos of A plus B. Pause: differentiate the right side, remembering that sine B and cos B are constants. | Left side: $\cos(A + B)$ |
-| 2:20-3:00 | We get cos A cos B minus sine A sine B. Setting the two sides equal gives the sum formula for cosine. | $\cos(A + B) = \cos A \cos B - \sin A \sin B$ |
-
-**8. Equations and diagrams**
-
-- $\frac{d}{dA}\sin(A + B) = \cos(A + B)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. What may you do to both sides of an identity? | Differentiate both sides with respect to the same variable. |
-| 1:00 | Which letter will you treat as the variable, and which as a constant? | $A$ as the variable and $B$ as a constant (or the other way round). |
-| 1:40 | Differentiate $\sin(A + B)$ with respect to $A$. | $\cos(A + B)$ |
-| 2:15 | Differentiate $\sin A \cos B + \cos A \sin B$ with respect to $A$. | $\cos A \cos B - \sin A \sin B$ |
-
-**13. Post-video check**
-
-1. Differentiate $\sin 2A = 2 \sin A \cos A$ with respect to $A$ and divide by $2$. Which identity results? Answer: $\cos 2A = \cos^2 A - \sin^2 A$
-2. What is $\frac{d}{dA}\sin(A + 3)$? Answer: $\cos(A + 3)$
-
-#### Video C5-V875: Solved: Exactly Two Corners
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V875 (slot M8.S82.T82.C441.VID1) |
-| 2. Title | Solved: Exactly Two Corners |
-| 3. Covered concept | A continuous function that is not differentiable at two points |
-| 4. Book pages | 145 |
-| 5. Learning objective | Construct and justify a continuous function that fails to be differentiable at exactly two points. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q20 |
-| 11. Key takeaway | To justify such an example, prove continuity everywhere, compare one sided derivatives at the two joints and check all other points. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Is there a function that is continuous everywhere but not differentiable at exactly two points? Justify your answer. Pause and try to find one. | The question written in full; empty axes. |
-| 0:30-1:05 | We need no break anywhere, but a sharp turn at two places. The modulus function has exactly one such turn. Pause: how would you build two? | The graph of $y = \vert x\vert $ with its corner. |
-| 1:05-1:45 | Add two shifted copies: the modulus of x minus one and the modulus of x minus two. Pause: why is this sum continuous everywhere? | $f(x) = \vert x - 1\vert  + \vert x - 2\vert $ |
-| 1:45-2:30 | Each term is the modulus of a polynomial, so a composite of continuous functions, and a sum of continuous functions is continuous. Pause: remove the modulus signs on three intervals. | $\vert x - 1\vert $ and $\vert x - 2\vert $ continuous, so $f$ is continuous on $\mathbf{R}$. |
-| 2:30-3:15 | On the left it is three minus two x, in the middle the constant one, on the right two x minus three. Pause: compare the one sided derivatives at one and at two. | $f(x) = \begin{cases} 3 - 2x, & x < 1 \\ 1, & 1 \le x \le 2 \\ 2x - 3, & x > 2 \end{cases}$ |
-| 3:15-4:00 | At one they are minus two and zero. At two they are zero and two. Around every other point f is a polynomial. So yes: it is continuous everywhere and not differentiable at exactly two points. | At $1$: $-2$ and $0$. At $2$: $0$ and $2$. The graph with two corners. |
-
-**8. Equations and diagrams**
-
-- $f(x) = |x - 1| + |x - 2|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. Name a continuous function with exactly one point where it is not differentiable. | $\vert x\vert $, at $x = 0$. |
-| 1:00 | How could you combine modulus functions to get two corners? | Add two modulus functions with their corners at different points. |
-| 1:40 | Why is $\vert x - 1\vert  + \vert x - 2\vert $ continuous everywhere? | Modulus of a polynomial is a composite of continuous functions, and sums of continuous functions are continuous. |
-| 2:25 | Write $f(x)$ without modulus signs for $x < 1$, $1 \le x \le 2$ and $x > 2$. | $3 - 2x$, $1$ and $2x - 3$ |
-| 3:10 | Find the left and right hand derivatives at $x = 1$ and at $x = 2$. | $-2$, $0$ at $1$ and $0$, $2$ at $2$ |
-
-**13. Post-video check**
-
-1. At which points is $|x + 1| + |x - 3|$ not differentiable? Answer: $x = -1$ and $x = 3$
-2. What is the derivative of $|x| + |x - 4|$ for $0 < x < 4$? Answer: $0$
-3. At how many points is $|x - 1| + |x - 2| + |x - 3|$ not differentiable? Answer: $3$
-
-#### Video C5-V876: Solved: Differentiating a Determinant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V876 (slot M8.S82.T82.C443.VID1) |
-| 2. Title | Solved: Differentiating a Determinant |
-| 3. Covered concept | Derivative of a determinant with one variable row |
-| 4. Book pages | 145 |
-| 5. Learning objective | Prove the rule for differentiating a determinant whose first row alone depends on the variable. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q21 |
-| 11. Key takeaway | Expand along the row that varies; the constant cofactors pass through the differentiation. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | y is a three by three determinant with f, g and h in the first row and constants below. Prove that its derivative is the same determinant with the first row differentiated. Pause and try it. | $y = \begin{vmatrix}f(x) & g(x) & h(x)\\l & m & n\\a & b & c\end{vmatrix}$ |
-| 0:30-1:05 | Only the first row depends on x. The other six entries are constants. Pause: expand along the first row. | The first row highlighted; the other two rows marked constant. |
-| 1:05-1:50 | Each of f, g and h is multiplied by a two by two determinant of constants, with signs plus, minus and plus. Pause: differentiate. | $y = f(x)(mc - nb) - g(x)(lc - na) + h(x)(lb - ma)$ |
-| 1:50-2:35 | The constants stay in front and only f, g and h are differentiated. Pause: which determinant has exactly this expansion? | $\frac{dy}{dx} = f'(x)(mc - nb) - g'(x)(lc - na) + h'(x)(lb - ma)$ |
-| 2:35-3:30 | It is the original determinant with the first row replaced by f dash, g dash and h dash. That proves the result. It works because only one row varies. | $\frac{dy}{dx} = \begin{vmatrix}f'(x) & g'(x) & h'(x)\\l & m & n\\a & b & c\end{vmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $y = f(x)(mc - nb) - g(x)(lc - na) + h(x)(lb - ma)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. Which entries depend on $x$? | Only $f(x)$, $g(x)$ and $h(x)$. |
-| 1:00 | Expand the determinant along its first row. | $f(x)(mc - nb) - g(x)(lc - na) + h(x)(lb - ma)$ |
-| 1:45 | Differentiate the expansion. | $f'(x)(mc - nb) - g'(x)(lc - na) + h'(x)(lb - ma)$ |
-| 2:30 | Which determinant has exactly this expansion along its first row? | The one with first row $f'(x)$, $g'(x)$, $h'(x)$ and the same other two rows. |
-
-**13. Post-video check**
-
-1. If $y = \begin{vmatrix}x & x^2\\1 & 3\end{vmatrix}$, find $\frac{dy}{dx}$. Answer: $3 - 2x$
-2. If $y = \begin{vmatrix}\sin x & \cos x\\2 & 5\end{vmatrix}$, find $\frac{dy}{dx}$. Answer: $5 \cos x + 2 \sin x$
-
-#### Video C5-V877: Solved: An Exponential of Inverse Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C5-V877 (slot M8.S82.T82.C445.VID1) |
-| 2. Title | Solved: An Exponential of Inverse Cosine |
-| 3. Covered concept | Proving a second order relation |
-| 4. Book pages | 145 |
-| 5. Learning objective | Prove a second order relation for $e^{a \cos^{-1} x}$. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q22 |
-| 11. Key takeaway | Write the first derivative with y, clear the root, differentiate again and substitute. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If y is e to the power a times inverse cos x, show that one minus x squared times y double dash, minus x y dash, minus a squared y, is zero. Pause and try it. | $y = e^{a \cos^{-1} x}$, $-1 \le x \le 1$; show $(1 - x^2) y'' - x y' - a^2 y = 0$ |
-| 0:30-1:05 | The result links y with its first two derivatives. Pause: differentiate once and write the answer using y. | $y = e^{a \cos^{-1} x}$ |
-| 1:05-1:50 | The exponential returns itself, times the derivative of the exponent. This holds for x strictly between minus one and one. Pause: clear the square root. | $y' = -\frac{a y}{\sqrt{1 - x^2}}$, $-1 < x < 1$ |
-| 1:50-2:35 | Root of one minus x squared times y dash equals minus a y. Pause: differentiate both sides. | $\sqrt{1 - x^2} \, y' = -a y$ |
-| 2:35-3:15 | The left side was a product. Pause: multiply the new line by the root and see what can be substituted. | $\sqrt{1 - x^2} \, y'' - \frac{x y'}{\sqrt{1 - x^2}} = -a y'$ |
-| 3:15-4:00 | We get one minus x squared times y double dash, minus x y dash, equal to minus a root times y dash. That root times y dash is minus a y, so the right side is a squared y. | $(1 - x^2) y'' - x y' = a^2 y$, so $(1 - x^2) y'' - x y' - a^2 y = 0$. |
-
-**8. Equations and diagrams**
-
-- $\sqrt{1 - x^2} \, y' = -a y$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it yourself. How many times will you need to differentiate? | Twice. |
-| 1:00 | Differentiate $y = e^{a \cos^{-1} x}$ and write the result using $y$. | $y' = -\frac{a y}{\sqrt{1 - x^2}}$ |
-| 1:45 | Rewrite the first derivative with no quotient. | $\sqrt{1 - x^2} \, y' = -a y$ |
-| 2:30 | Differentiate $\sqrt{1 - x^2} \, y' = -a y$. | $\sqrt{1 - x^2} \, y'' - \frac{x y'}{\sqrt{1 - x^2}} = -a y'$ |
-| 3:10 | Multiply by $\sqrt{1 - x^2}$ and replace $\sqrt{1 - x^2} \, y'$. What do you get? | $(1 - x^2) y'' - x y' = a^2 y$ |
-
-**13. Post-video check**
-
-1. If $y = e^{3 \sin^{-1} x}$ with $-1 < x < 1$, express $\sqrt{1 - x^2} \, y'$ in terms of $y$. Answer: $3y$
-2. If $y = e^{2x}$, express $y''$ in terms of $y$. Answer: $4y$
-
 ### Tool specifications
 
 None in this module.
@@ -17872,8 +10265,6 @@ None in this module.
 Differentiate w.r.t. $x$, the following function:  
 (i) $\sqrt{3x + 2} + \frac{1}{\sqrt{2x^2 + 4}}$  
 (ii) $\log_7(\log x)$
-
-Solution video: C5-V851 (specification under Video specifications).
 
 Solution:
 1. (i) Let $y = \sqrt{3x + 2} + \frac{1}{\sqrt{2x^2 + 4}} = (3x + 2)^{\frac{1}{2}} + (2x^2 + 4)^{-\frac{1}{2}}$.
@@ -17895,8 +10286,6 @@ Differentiate the following w.r.t. $x$.
 
 Diagram slot (solution side): *Three graphs and where their slopes change*. Three panels: the zigzag graph of $y = \cos^{-1}(\sin x)$, the repeating straight pieces of $y = \tan^{-1}\left(\frac{\sin x}{1 + \cos x}\right)$ and the peaked graph of $y = \sin^{-1}\left(\frac{2^{x + 1}}{1 + 4^x}\right)$. Drawing: White background, 16:9, three panels side by side separated by thin grey (#6B7280) lines, headed '(i)', '(ii)' and '(iii)'. Panel (i): x from −4.71 to 4.71 with ticks labelled '−π/2', 'π/2', y from −0.3 to 3.5 with ticks labelled 'π/2' at 1.57 and 'π' at 3.14. Blue #0072B2 straight segments joining, in order, (−4.71, 0), (−1.57, 3.14), (1.57, 0), (4.71, 3.14). Tag 'slope −1' on the middle segment and 'slope 1' on the right segment. Pink #CC79A7 dots at the corners (−1.57, 3.14) and (1.57, 0). Panel (ii): x from −6.28 to 6.28 with ticks labelled '−π', 'π', y from −1.9 to 1.9 with ticks labelled '−π/2', 'π/2'. Orange #E69F00 segments from (−6.28, 0) to (−3.14, 1.57), from (−3.14, −1.57) to (3.14, 1.57) and from (3.14, −1.57) to (6.28, 0), each with open circles at the ends that lie at x = −3.14 or x = 3.14. Tag 'slope 1/2' on the middle segment. Panel (iii): x from −4 to 4 with ticks labelled '−2', '2', y from −0.2 to 1.9 with a tick labelled 'π/2' at 1.57. A green #009E73 curve through (−4, 0.125), (−3, 0.249), (−2, 0.490), (−1, 0.927), (−0.5, 1.231), (0, 1.571), (0.5, 1.231), (1, 0.927), (2, 0.490), (3, 0.249), (4, 0.125), with a sharp peak at (0, 1.571) marked by a pink dot and tagged 'corner'. All text in ink #2B2B2B, axis names 'x' and 'y' in each panel.
 
-Solution video: C5-V852 (specification under Video specifications).
-
 Solution:
 1. (i) Let $f(x) = \cos^{-1}(\sin x)$. It is defined for all real $x$. Write $\sin x = \cos\left(\frac{\pi}{2} - x\right)$, so $f(x) = \cos^{-1}\left[\cos\left(\frac{\pi}{2} - x\right)\right]$.
 2. $\cos^{-1}(\cos u) = u$ only for $0 \le u \le \pi$. With $u = \frac{\pi}{2} - x$ this means $-\frac{\pi}{2} \le x \le \frac{\pi}{2}$. There $f(x) = \frac{\pi}{2} - x$, so $f'(x) = -1$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$.
@@ -17916,8 +10305,6 @@ Answer: (i) $f'(x) = -1$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$; in general $f
 
 Find $f'(x)$ if $f(x) = (\sin x)^{\sin x}$ for all $0 < x < \pi$.
 
-Solution video: C5-V853 (specification under Video specifications).
-
 Solution:
 1. Let $y = (\sin x)^{\sin x}$. For $0 < x < \pi$ we have $\sin x > 0$, so $y$ is defined and positive and logarithms may be taken.
 2. $\log y = \sin x \, \log(\sin x)$.
@@ -17932,8 +10319,6 @@ Answer: $f'(x) = (1 + \log(\sin x))(\sin x)^{\sin x}\cos x$ for $0 < x < \pi$.
 For a positive constant $a$ find $\frac{dy}{dx}$, where  
 $y = a^{t + \frac{1}{t}}$, and $x = \left(t + \frac{1}{t}\right)^{a}$.
 
-Solution video: C5-V854 (specification under Video specifications).
-
 Solution:
 1. $x$ and $y$ are given through the parameter $t$. $y = a^{t + \frac{1}{t}}$ is defined for $t \ne 0$. For a general positive constant $a$ the power $x = \left(t + \frac{1}{t}\right)^{a}$ needs a positive base, so we take $t > 0$.
 2. $\frac{dy}{dt} = a^{t + \frac{1}{t}}\log a \cdot \frac{d}{dt}\left(t + \frac{1}{t}\right) = a^{t + \frac{1}{t}}\left(1 - \frac{1}{t^2}\right)\log a$.
@@ -17946,8 +10331,6 @@ Answer: $\frac{dy}{dx} = \frac{a^{t + \frac{1}{t}}\log a}{a\left(t + \frac{1}{t}
 **Example 43** (medium, p144)
 
 Differentiate $\sin^2 x$ w.r.t. $e^{\cos x}$.
-
-Solution video: C5-V855 (specification under Video specifications).
 
 Solution:
 1. Let $u = \sin^2 x$ and $v = e^{\cos x}$. We want $\frac{du}{dv} = \frac{du/dx}{dv/dx}$.
@@ -17963,8 +10346,6 @@ Answer: $\frac{du}{dv} = -\frac{2\cos x}{e^{\cos x}}$, for $\sin x \ne 0$.
 
 Differentiate w.r.t. $x$ the function:  
 $(5x)^{3\cos 2x}$
-
-Solution video: C5-V858 (specification under Video specifications).
 
 Hints:
 1. Both the base and the exponent contain $x$. Which technique brings an exponent down?
@@ -17989,8 +10370,6 @@ Common wrong responses:
 Differentiate w.r.t. $x$ the function:  
 $\sin^{-1}(x\sqrt{x})$, $0 \le x \le 1$
 
-Solution video: C5-V859 (specification under Video specifications).
-
 Hints:
 1. Write $x\sqrt{x}$ as one power of $x$.
 2. The outer function is inverse sine. What is its derivative at an inner value $u$?
@@ -18012,8 +10391,6 @@ Common wrong responses:
 
 Differentiate w.r.t. $x$ the function:  
 $\frac{\cos^{-1}\frac{x}{2}}{\sqrt{2x + 7}}$, $-2 < x < 2$
-
-Solution video: C5-V860 (specification under Video specifications).
 
 Hints:
 1. The outermost operation is a division. Name the top and the bottom.
@@ -18037,8 +10414,6 @@ Common wrong responses:
 
 Differentiate w.r.t. $x$ the function:  
 $(\sin x - \cos x)^{(\sin x - \cos x)}$, $\frac{\pi}{4} < x < \frac{3\pi}{4}$
-
-Solution video: C5-V864 (specification under Video specifications).
 
 Hints:
 1. Check the sign of the base on the given interval.
@@ -18064,8 +10439,6 @@ Find $\frac{dy}{dx}$, if $y = 12(1 - \cos t)$, $x = 10(t - \sin t)$, $-\frac{\pi
 
 Diagram slot (solution side): *A vertical tangent at the sharp point*. The curve $x = 10(t - \sin t)$, $y = 12(1 - \cos t)$ for $-\frac{\pi}{2} < t < \frac{\pi}{2}$, with a sharp point at the origin. Drawing: White background, 16:9. Axes with x from −7 to 7 (ticks labelled '−5' and '5') and y from −1 to 13 (ticks labelled '4', '8', '12'), axis names 'x' and 'y', origin 'O'. Blue #0072B2 right branch through (0, 0), (0.10, 0.91), (0.78, 3.51), (2.54, 7.41), (5.71, 12). Orange #E69F00 left branch, its mirror image in the y axis, through (0, 0), (−0.10, 0.91), (−0.78, 3.51), (−2.54, 7.41), (−5.71, 12). Both branches leave the origin vertically, touching the y axis there. Open circles at the two upper ends. Pink #CC79A7 dot at the origin with the tag 'sharp point'. Tag 'slope > 0' beside the right branch and 'slope < 0' beside the left branch.
 
-Solution video: C5-V867 (specification under Video specifications).
-
 Hints:
 1. Both coordinates depend on the parameter $t$. Which two derivatives do you need first?
 2. Before dividing, find every $t$ in the interval at which $\frac{dx}{dt}$ vanishes.
@@ -18087,8 +10460,6 @@ Common wrong responses:
 
 If $x\sqrt{1 + y} + y\sqrt{1 + x} = 0$, for $-1 < x < 1$, prove that  
 $\frac{dy}{dx} = -\frac{1}{(1 + x)^2}$
-
-Solution video: C5-V869 (specification under Video specifications).
 
 Hints:
 1. Move one term to the other side and square both sides to remove the roots.
@@ -18112,8 +10483,6 @@ Common wrong responses:
 **Miscellaneous Exercise, Q16** (hard, p145, (b) guided practice with hints)
 
 If $\cos y = x\cos(a + y)$, with $\cos a \ne \pm 1$, prove that $\frac{dy}{dx} = \frac{\cos^2(a + y)}{\sin a}$.
-
-Solution video: C5-V871 (specification under Video specifications).
 
 Hints:
 1. The variable $x$ appears only once. Make it the subject.
@@ -18139,8 +10508,6 @@ Common wrong responses:
 
 If $x = a(\cos t + t\sin t)$ and $y = a(\sin t - t\cos t)$, find $\frac{d^2 y}{dx^2}$.
 
-Solution video: C5-V872 (specification under Video specifications).
-
 Hints:
 1. Find $\frac{dx}{dt}$ and $\frac{dy}{dt}$, using the product rule on $t\sin t$ and $t\cos t$.
 2. Form $\frac{dy}{dx}$ and simplify it before going further.
@@ -18165,8 +10532,6 @@ Does there exist a function which is continuous everywhere but not differentiabl
 
 Diagram slot (solution side): *Continuous with exactly two corners*. The graph of $y = |x - 1| + |x - 2|$: falling with slope $-2$ to $(1, 1)$, level up to $(2, 1)$ and rising with slope $2$ afterwards. Drawing: White background, 16:9. Axes with x from −0.8 to 3.8 and y from −0.4 to 4.4, equal units, axis names 'x' and 'y', origin 'O', ticks labelled '1', '2', '3' on the x axis and '1', '2', '3', '4' on the y axis. Blue #0072B2 straight segment from (−0.5, 4) to (1, 1), green #009E73 horizontal segment from (1, 1) to (2, 1), orange #E69F00 straight segment from (2, 1) to (3.5, 4). Pink #CC79A7 dots at (1, 1) and (2, 1) labelled '(1, 1)' and '(2, 1)'. Tags 'slope −2', 'slope 0' and 'slope 2' beside the three segments. At the top centre the label 'y = |x − 1| + |x − 2|'.
 
-Solution video: C5-V875 (specification under Video specifications).
-
 Hints:
 1. Recall a function that is continuous everywhere and has exactly one corner.
 2. How could you combine two shifted copies of it so that both corners survive?
@@ -18190,8 +10555,6 @@ Common wrong responses:
 **Miscellaneous Exercise, Q22** (medium, p145, (b) guided practice with hints)
 
 If $y = e^{a\cos^{-1} x}$, $-1 \le x \le 1$, show that $(1 - x^2)\frac{d^2 y}{dx^2} - x\frac{dy}{dx} - a^2 y = 0$.
-
-Solution video: C5-V877 (specification under Video specifications).
 
 Hints:
 1. Differentiate once by the chain rule and write the result using $y$.
@@ -18219,8 +10582,6 @@ Common wrong responses:
 Differentiate w.r.t. $x$ the function:  
 $(3x^2 - 9x + 5)^9$
 
-Solution video: C5-V856 (specification under Video specifications).
-
 Solution:
 1. Let $y = (3x^2 - 9x + 5)^9$. Put $t = 3x^2 - 9x + 5$, so that $y = t^9$.
 2. By the chain rule, $\frac{dy}{dx} = \frac{dy}{dt} \cdot \frac{dt}{dx} = 9t^8(6x - 9)$.
@@ -18232,8 +10593,6 @@ Answer: $27(3x^2 - 9x + 5)^8(2x - 3)$
 
 Differentiate w.r.t. $x$ the function:  
 $\sin^3 x + \cos^6 x$
-
-Solution video: C5-V857 (specification under Video specifications).
 
 Solution:
 1. Let $y = (\sin x)^3 + (\cos x)^6$ and differentiate term by term.
@@ -18247,8 +10606,6 @@ Answer: $3\sin x\cos x(\sin x - 2\cos^4 x)$
 
 Differentiate w.r.t. $x$ the function:  
 $(\log x)^{\log x}$, $x > 1$
-
-Solution video: C5-V862 (specification under Video specifications).
 
 Solution:
 1. Let $y = (\log x)^{\log x}$. For $x > 1$, $\log x > 0$, so logarithms may be taken.
@@ -18264,8 +10621,6 @@ Answer: $(\log x)^{\log x} \cdot \frac{1 + \log(\log x)}{x}$, for $x > 1$.
 Differentiate w.r.t. $x$ the function:  
 $\cos(a\cos x + b\sin x)$, for some constant $a$ and $b$.
 
-Solution video: C5-V863 (specification under Video specifications).
-
 Solution:
 1. Let $y = \cos(a\cos x + b\sin x)$ and put $t = a\cos x + b\sin x$, so $y = \cos t$.
 2. $\frac{dt}{dx} = -a\sin x + b\cos x$.
@@ -18278,8 +10633,6 @@ Answer: $(a\sin x - b\cos x)\sin(a\cos x + b\sin x)$
 
 Differentiate w.r.t. $x$ the function:  
 $x^x + x^a + a^x + a^a$, for some fixed $a > 0$ and $x > 0$
-
-Solution video: C5-V865 (specification under Video specifications).
 
 Solution:
 1. Let $y = x^x + x^a + a^x + a^a$ and differentiate term by term.
@@ -18295,8 +10648,6 @@ Answer: $x^x(1 + \log x) + a x^{a - 1} + a^x\log a$
 
 Find $\frac{dy}{dx}$, if $y = \sin^{-1} x + \sin^{-1}\sqrt{1 - x^2}$, $0 < x < 1$.
 
-Solution video: C5-V868 (specification under Video specifications).
-
 Solution:
 1. Put $x = \sin\theta$. Since $0 < x < 1$, we have $0 < \theta < \frac{\pi}{2}$.
 2. Then $\sqrt{1 - x^2} = \sqrt{\cos^2\theta} = \cos\theta$, because $\cos\theta > 0$. Also $\cos\theta = \sin\left(\frac{\pi}{2} - \theta\right)$.
@@ -18310,8 +10661,6 @@ Answer: $\frac{dy}{dx} = 0$ for $0 < x < 1$.
 
 Using the fact that $\sin(A + B) = \sin A\cos B + \cos A\sin B$ and the differentiation, obtain the sum formula for cosines.
 
-Solution video: C5-V874 (specification under Video specifications).
-
 Solution:
 1. The identity $\sin(A + B) = \sin A\cos B + \cos A\sin B$ holds for all real $A$ and $B$. Regard $A$ as the variable and $B$ as a constant, and differentiate both sides with respect to $A$.
 2. Left side: $\frac{d}{dA}\sin(A + B) = \cos(A + B) \cdot \frac{d}{dA}(A + B) = \cos(A + B)$.
@@ -18324,8 +10673,6 @@ Answer: $\cos(A + B) = \cos A\cos B - \sin A\sin B$
 
 If $y = \begin{vmatrix}f(x) & g(x) & h(x)\\l & m & n\\a & b & c\end{vmatrix}$, prove that $\frac{dy}{dx} = \begin{vmatrix}f'(x) & g'(x) & h'(x)\\l & m & n\\a & b & c\end{vmatrix}$.
 
-Solution video: C5-V876 (specification under Video specifications).
-
 Solution:
 1. Here $f$, $g$, $h$ are differentiable functions of $x$, and $l$, $m$, $n$, $a$, $b$, $c$ are constants.
 2. Expanding along the first row: $y = (mc - nb)f(x) - (lc - na)g(x) + (lb - ma)h(x)$.
@@ -18334,14 +10681,12 @@ Solution:
 
 Answer: $\frac{dy}{dx} = \begin{vmatrix}f'(x) & g'(x) & h'(x)\\l & m & n\\a & b & c\end{vmatrix}$, as required.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Miscellaneous Exercise, Q6** (hard, p144, (a) solved in a video)
+**Miscellaneous Exercise, Q6** (hard, p144, (a) fully worked solution)
 
 Differentiate w.r.t. $x$ the function:  
 $\cot^{-1}\left[\frac{\sqrt{1 + \sin x} + \sqrt{1 - \sin x}}{\sqrt{1 + \sin x} - \sqrt{1 - \sin x}}\right]$, $0 < x < \frac{\pi}{2}$
-
-Solution video: C5-V861 (specification under Video specifications).
 
 Solution:
 1. Let $y$ be the given function. Use $1 = \cos^2\frac{x}{2} + \sin^2\frac{x}{2}$ and $\sin x = 2\sin\frac{x}{2}\cos\frac{x}{2}$.
@@ -18353,12 +10698,10 @@ Solution:
 
 Answer: $\frac{1}{2}$
 
-**Miscellaneous Exercise, Q11** (hard, p145, (a) solved in a video)
+**Miscellaneous Exercise, Q11** (hard, p145, (a) fully worked solution)
 
 Differentiate w.r.t. $x$ the function:  
 $x^{x^2 - 3} + (x - 3)^{x^2}$, for $x > 3$
-
-Solution video: C5-V866 (specification under Video specifications).
 
 Solution:
 1. Let $y = u + v$ with $u = x^{x^2 - 3}$ and $v = (x - 3)^{x^2}$. For $x > 3$ both bases are positive. The logarithm of a sum cannot be split, so each term is treated separately.
@@ -18370,15 +10713,13 @@ Solution:
 
 Answer: $x^{x^2 - 3}\left[\frac{x^2 - 3}{x} + 2x\log x\right] + (x - 3)^{x^2}\left[\frac{x^2}{x - 3} + 2x\log(x - 3)\right]$
 
-**Miscellaneous Exercise, Q15** (hard, p145, (a) solved in a video)
+**Miscellaneous Exercise, Q15** (hard, p145, (a) fully worked solution)
 
 If $(x - a)^2 + (y - b)^2 = c^2$, for some $c > 0$, prove that  
 $\frac{\left[1 + \left(\frac{dy}{dx}\right)^2\right]^{\frac{3}{2}}}{\frac{d^2 y}{dx^2}}$  
 is a constant independent of $a$ and $b$.
 
 Diagram slot (solution side): *The sign depends on the arc*. A circle with centre $(a, b)$ and radius $c$, whose upper arc carries the value $-c$ of the expression and whose lower arc carries the value $c$. Drawing: White background, 16:9. No coordinate grid. A circle of radius 3 units centred in the picture. A dashed grey #6B7280 horizontal line through the centre, extended slightly beyond the circle, tagged 'y = b' at its right end. The upper arc, above that line, is blue #0072B2 with the tag 'value −c' above it. The lower arc is orange #E69F00 with the tag 'value c' below it. A dot at the centre labelled '(a, b)'. A straight radius from the centre to the circle at an angle of 40 degrees above the horizontal, labelled 'c'. Open circles at the leftmost and rightmost points of the circle.
-
-Solution video: C5-V870 (specification under Video specifications).
 
 Solution:
 1. Differentiate with respect to $x$: $2(x - a) + 2(y - b)y' = 0$, so $(x - a) + (y - b)y' = 0$. For $y \ne b$ this gives $y' = -\frac{x - a}{y - b}$.
@@ -18391,11 +10732,9 @@ Solution:
 
 Answer: The expression equals $-c$ where $y > b$ and $c$ where $y < b$: a constant on each arc, independent of $a$ and $b$.
 
-**Miscellaneous Exercise, Q18** (hard, p145, (a) solved in a video)
+**Miscellaneous Exercise, Q18** (hard, p145, (a) fully worked solution)
 
 If $f(x) = |x|^3$, show that $f''(x)$ exists for all real $x$ and find it.
-
-Solution video: C5-V873 (specification under Video specifications).
 
 Solution:
 1. $f(x) = \begin{cases} x^3, & x \ge 0 \\ -x^3, & x < 0 \end{cases}$.
@@ -18425,19 +10764,19 @@ Answer: $f''(x) = 6|x|$ for all real $x$.
 | Misc Q3 | (b) guided practice with hints | medium | M8 |
 | Misc Q4 | (b) guided practice with hints | medium | M8 |
 | Misc Q5 | (b) guided practice with hints | medium | M8 |
-| Misc Q6 | (a) solved in a video | hard | M8 |
+| Misc Q6 | (a) fully worked solution | hard | M8 |
 | Misc Q7 | (c) independent practice | medium | M8 |
 | Misc Q8 | (c) independent practice | easy | M8 |
 | Misc Q9 | (b) guided practice with hints | medium | M8 |
 | Misc Q10 | (c) independent practice | medium | M8 |
-| Misc Q11 | (a) solved in a video | hard | M8 |
+| Misc Q11 | (a) fully worked solution | hard | M8 |
 | Misc Q12 | (b) guided practice with hints | medium | M8 |
 | Misc Q13 | (c) independent practice | medium | M8 |
 | Misc Q14 | (b) guided practice with hints | hard | M8 |
-| Misc Q15 | (a) solved in a video | hard | M8 |
+| Misc Q15 | (a) fully worked solution | hard | M8 |
 | Misc Q16 | (b) guided practice with hints | hard | M8 |
 | Misc Q17 | (b) guided practice with hints | medium | M8 |
-| Misc Q18 | (a) solved in a video | hard | M8 |
+| Misc Q18 | (a) fully worked solution | hard | M8 |
 | Misc Q19 | (c) independent practice | medium | M8 |
 | Misc Q20 | (b) guided practice with hints | hard | M8 |
 | Misc Q21 | (c) independent practice | medium | M8 |
@@ -18524,34 +10863,34 @@ Answer: $f''(x) = 6|x|$ for all real $x$.
 |---|---|---|
 | 5.1 Q1 | (c) independent practice | M1 |
 | 5.1 Q2 | (c) independent practice | M1 |
-| 5.1 Q3 | (a) solved in a video | M1 |
+| 5.1 Q3 | (a) fully worked solution | M1 |
 | 5.1 Q4 | (b) guided practice with hints | M1 |
 | 5.1 Q5 | (b) guided practice with hints | M1 |
 | 5.1 Q6 | (c) independent practice | M1 |
-| 5.1 Q7 | (a) solved in a video | M1 |
+| 5.1 Q7 | (a) fully worked solution | M1 |
 | 5.1 Q8 | (b) guided practice with hints | M1 |
 | 5.1 Q9 | (b) guided practice with hints | M1 |
 | 5.1 Q10 | (b) guided practice with hints | M1 |
 | 5.1 Q11 | (c) independent practice | M1 |
 | 5.1 Q12 | (b) guided practice with hints | M1 |
 | 5.1 Q13 | (c) independent practice | M1 |
-| 5.1 Q14 | (a) solved in a video | M1 |
+| 5.1 Q14 | (a) fully worked solution | M1 |
 | 5.1 Q15 | (b) guided practice with hints | M1 |
 | 5.1 Q16 | (c) independent practice | M1 |
-| 5.1 Q17 | (a) solved in a video | M1 |
+| 5.1 Q17 | (a) fully worked solution | M1 |
 | 5.1 Q18 | (b) guided practice with hints | M1 |
 | 5.1 Q19 | (b) guided practice with hints | M2 |
 | 5.1 Q20 | (c) independent practice | M2 |
 | 5.1 Q21 | (b) guided practice with hints | M2 |
 | 5.1 Q22 | (b) guided practice with hints | M2 |
 | 5.1 Q23 | (b) guided practice with hints | M2 |
-| 5.1 Q24 | (a) solved in a video | M2 |
+| 5.1 Q24 | (a) fully worked solution | M2 |
 | 5.1 Q25 | (c) independent practice | M2 |
-| 5.1 Q26 | (a) solved in a video | M2 |
+| 5.1 Q26 | (a) fully worked solution | M2 |
 | 5.1 Q27 | (c) independent practice | M2 |
 | 5.1 Q28 | (b) guided practice with hints | M2 |
 | 5.1 Q29 | (c) independent practice | M2 |
-| 5.1 Q30 | (a) solved in a video | M2 |
+| 5.1 Q30 | (a) fully worked solution | M2 |
 | 5.1 Q31 | (c) independent practice | M2 |
 | 5.1 Q32 | (b) guided practice with hints | M2 |
 | 5.1 Q33 | (c) independent practice | M2 |
@@ -18561,53 +10900,53 @@ Answer: $f''(x) = 6|x|$ for all real $x$.
 | 5.2 Q3 | (c) independent practice | M3 |
 | 5.2 Q4 | (b) guided practice with hints | M3 |
 | 5.2 Q5 | (b) guided practice with hints | M3 |
-| 5.2 Q6 | (a) solved in a video | M3 |
+| 5.2 Q6 | (a) fully worked solution | M3 |
 | 5.2 Q7 | (b) guided practice with hints | M3 |
 | 5.2 Q8 | (c) independent practice | M3 |
 | 5.2 Q9 | (b) guided practice with hints | M3 |
-| 5.2 Q10 | (a) solved in a video | M3 |
+| 5.2 Q10 | (a) fully worked solution | M3 |
 | 5.3 Q1 | (c) independent practice | M4 |
 | 5.3 Q2 | (b) guided practice with hints | M4 |
 | 5.3 Q3 | (c) independent practice | M4 |
 | 5.3 Q4 | (b) guided practice with hints | M4 |
 | 5.3 Q5 | (c) independent practice | M4 |
 | 5.3 Q6 | (b) guided practice with hints | M4 |
-| 5.3 Q7 | (a) solved in a video | M4 |
+| 5.3 Q7 | (a) fully worked solution | M4 |
 | 5.3 Q8 | (c) independent practice | M4 |
-| 5.3 Q9 | (a) solved in a video | M4 |
+| 5.3 Q9 | (a) fully worked solution | M4 |
 | 5.3 Q10 | (b) guided practice with hints | M4 |
 | 5.3 Q11 | (b) guided practice with hints | M4 |
 | 5.3 Q12 | (b) guided practice with hints | M4 |
 | 5.3 Q13 | (c) independent practice | M4 |
-| 5.3 Q14 | (a) solved in a video | M4 |
+| 5.3 Q14 | (a) fully worked solution | M4 |
 | 5.3 Q15 | (b) guided practice with hints | M4 |
 | 5.4 Q1 | (b) guided practice with hints | M5 |
 | 5.4 Q2 | (c) independent practice | M5 |
 | 5.4 Q3 | (c) independent practice | M5 |
-| 5.4 Q4 | (a) solved in a video | M5 |
+| 5.4 Q4 | (a) fully worked solution | M5 |
 | 5.4 Q5 | (b) guided practice with hints | M5 |
 | 5.4 Q6 | (b) guided practice with hints | M5 |
 | 5.4 Q7 | (b) guided practice with hints | M5 |
 | 5.4 Q8 | (c) independent practice | M5 |
-| 5.4 Q9 | (a) solved in a video | M5 |
+| 5.4 Q9 | (a) fully worked solution | M5 |
 | 5.4 Q10 | (b) guided practice with hints | M5 |
 | 5.5 Q1 | (c) independent practice | M6 |
-| 5.5 Q2 | (a) solved in a video | M6 |
+| 5.5 Q2 | (a) fully worked solution | M6 |
 | 5.5 Q3 | (b) guided practice with hints | M6 |
 | 5.5 Q4 | (b) guided practice with hints | M6 |
 | 5.5 Q5 | (c) independent practice | M6 |
 | 5.5 Q6 | (b) guided practice with hints | M6 |
 | 5.5 Q7 | (c) independent practice | M6 |
 | 5.5 Q8 | (b) guided practice with hints | M6 |
-| 5.5 Q9 | (a) solved in a video | M6 |
+| 5.5 Q9 | (a) fully worked solution | M6 |
 | 5.5 Q10 | (c) independent practice | M6 |
 | 5.5 Q11 | (b) guided practice with hints | M6 |
-| 5.5 Q12 | (a) solved in a video | M6 |
+| 5.5 Q12 | (a) fully worked solution | M6 |
 | 5.5 Q13 | (c) independent practice | M6 |
 | 5.5 Q14 | (b) guided practice with hints | M6 |
 | 5.5 Q15 | (c) independent practice | M6 |
 | 5.5 Q16 | (b) guided practice with hints | M6 |
-| 5.5 Q17 | (a) solved in a video | M6 |
+| 5.5 Q17 | (a) fully worked solution | M6 |
 | 5.5 Q18 | (b) guided practice with hints | M6 |
 | 5.6 Q1 | (c) independent practice | M7 |
 | 5.6 Q2 | (c) independent practice | M7 |
@@ -18615,11 +10954,11 @@ Answer: $f''(x) = 6|x|$ for all real $x$.
 | 5.6 Q4 | (c) independent practice | M7 |
 | 5.6 Q5 | (b) guided practice with hints | M7 |
 | 5.6 Q6 | (b) guided practice with hints | M7 |
-| 5.6 Q7 | (a) solved in a video | M7 |
-| 5.6 Q8 | (a) solved in a video | M7 |
+| 5.6 Q7 | (a) fully worked solution | M7 |
+| 5.6 Q8 | (a) fully worked solution | M7 |
 | 5.6 Q9 | (c) independent practice | M7 |
 | 5.6 Q10 | (b) guided practice with hints | M7 |
-| 5.6 Q11 | (a) solved in a video | M7 |
+| 5.6 Q11 | (a) fully worked solution | M7 |
 | 5.7 Q1 | (c) independent practice | M7 |
 | 5.7 Q2 | (c) independent practice | M7 |
 | 5.7 Q3 | (b) guided practice with hints | M7 |
@@ -18628,11 +10967,11 @@ Answer: $f''(x) = 6|x|$ for all real $x$.
 | 5.7 Q6 | (b) guided practice with hints | M7 |
 | 5.7 Q7 | (c) independent practice | M7 |
 | 5.7 Q8 | (b) guided practice with hints | M7 |
-| 5.7 Q9 | (a) solved in a video | M7 |
+| 5.7 Q9 | (a) fully worked solution | M7 |
 | 5.7 Q10 | (b) guided practice with hints | M7 |
 | 5.7 Q11 | (c) independent practice | M7 |
-| 5.7 Q12 | (a) solved in a video | M7 |
-| 5.7 Q13 | (a) solved in a video | M7 |
+| 5.7 Q12 | (a) fully worked solution | M7 |
+| 5.7 Q13 | (a) fully worked solution | M7 |
 | 5.7 Q14 | (b) guided practice with hints | M7 |
 | 5.7 Q15 | (c) independent practice | M7 |
 | 5.7 Q16 | (b) guided practice with hints | M7 |
@@ -18642,19 +10981,19 @@ Answer: $f''(x) = 6|x|$ for all real $x$.
 | Misc Q3 | (b) guided practice with hints | M8 |
 | Misc Q4 | (b) guided practice with hints | M8 |
 | Misc Q5 | (b) guided practice with hints | M8 |
-| Misc Q6 | (a) solved in a video | M8 |
+| Misc Q6 | (a) fully worked solution | M8 |
 | Misc Q7 | (c) independent practice | M8 |
 | Misc Q8 | (c) independent practice | M8 |
 | Misc Q9 | (b) guided practice with hints | M8 |
 | Misc Q10 | (c) independent practice | M8 |
-| Misc Q11 | (a) solved in a video | M8 |
+| Misc Q11 | (a) fully worked solution | M8 |
 | Misc Q12 | (b) guided practice with hints | M8 |
 | Misc Q13 | (c) independent practice | M8 |
 | Misc Q14 | (b) guided practice with hints | M8 |
-| Misc Q15 | (a) solved in a video | M8 |
+| Misc Q15 | (a) fully worked solution | M8 |
 | Misc Q16 | (b) guided practice with hints | M8 |
 | Misc Q17 | (b) guided practice with hints | M8 |
-| Misc Q18 | (a) solved in a video | M8 |
+| Misc Q18 | (a) fully worked solution | M8 |
 | Misc Q19 | (c) independent practice | M8 |
 | Misc Q20 | (b) guided practice with hints | M8 |
 | Misc Q21 | (c) independent practice | M8 |

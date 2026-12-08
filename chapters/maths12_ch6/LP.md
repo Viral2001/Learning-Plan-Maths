@@ -1208,959 +1208,6 @@ Concept image slot: *Rates of change at a glance*. A concept map with the deriva
 1. The side $s$ of a square grows at $4$ cm per second. Find the rate of change of its area when $s = 5$ cm. Answer: $40$ square cm per second
 2. $x$ is decreasing at $3$ units per second and $y$ is increasing at $1$ unit per second. Find $\frac{d}{dt}(x + y)$. Answer: $-2$ units per second
 
-#### Video C6-V151: Solved: Area of a Circle against Its Radius
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V151 (slot M1.S4.T4.C6.VID1) |
-| 2. Title | Solved: Area of a Circle against Its Radius |
-| 3. Covered concept | Rate of change of the area of a circle with respect to its radius |
-| 4. Book pages | 148 |
-| 5. Learning objective | Find the rate of change of the area of a circle with respect to its radius at a given radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 1 |
-| 11. Key takeaway | The words 'with respect to' name the variable of differentiation and fix the units. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the rate of change of the area of a circle per second with respect to its radius r, when r is five centimetres. Pause, write the area as a formula in r and differentiate it. | Question card with $r = 5$ cm and a circle with radius $r$. |
-| 0:30-1:30 | The phrase with respect to its radius tells us that r is the variable. Write the area as a function of r and differentiate. | $A = \pi r^2$, $\frac{dA}{dr} = 2\pi r$ |
-| 1:30-1:50 | Now put in the radius. Pause and give the value with its units. | The rate at $r = 5$, left as an empty box. |
-| 1:50-2:30 | The value is ten pi. Although the wording says per second, no time enters this calculation. A rate with respect to the radius is measured per centimetre of radius. | $\frac{dA}{dr} = 10\pi$ square cm per cm of radius. |
-
-**8. Equations and diagrams**
-
-- $A = \pi r^2$
-- $\frac{dA}{dr} = 2\pi r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Write the area $A$ of the circle in terms of $r$ and find $\frac{dA}{dr}$. | $A = \pi r^2$, $\frac{dA}{dr} = 2\pi r$ |
-| 1:50 | Evaluate $\frac{dA}{dr}$ at $r = 5$ and give the units. | $10\pi$ square cm per cm of radius. |
-
-**13. Post-video check**
-
-1. For a circle of radius $r$ cm, find $\frac{dA}{dr}$ at $r = 9$. Answer: $18\pi$ square cm per cm
-2. For the circumference $C = 2\pi r$, what is $\frac{dC}{dr}$? Answer: $2\pi$
-
-#### Video C6-V152: Solved: Surface of a Swelling Cube
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V152 (slot M1.S7.T7.C13.VID1) |
-| 2. Title | Solved: Surface of a Swelling Cube |
-| 3. Covered concept | Related rates for the volume and surface area of a cube |
-| 4. Book pages | 148 |
-| 5. Learning objective | Find the rate of increase of the surface area of a cube from the rate of increase of its volume. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 2 |
-| 11. Key takeaway | When the needed rate is hidden, find it from the given rate first, then use it in the second formula. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The volume of a cube increases at nine cubic centimetres per second. How fast is the surface area increasing when an edge is ten centimetres? Pause and name the variable that links volume and surface. | Question card: $\frac{dV}{dt} = 9$, edge $10$ cm. |
-| 0:35-1:15 | The edge x links them. Volume is x cubed, surface is six x squared, and x depends on time. Differentiate the volume by the chain rule. Pause and express d x by d t. | $V = x^3$, $S = 6x^2$ and $9 = 3x^2\frac{dx}{dt}$. |
-| 1:15-1:50 | Dividing, the edge grows at three over x squared. | $\frac{dx}{dt} = \frac{3}{x^2}$ |
-| 1:50-2:30 | Differentiate the surface area in the same way and use the edge rate just found. Pause and find the rate when the edge is ten. | $\frac{dS}{dt} = 12x\frac{dx}{dt} = \frac{36}{x}$ with an empty box for $x = 10$. |
-| 2:30-3:00 | The surface area is increasing at three point six square centimetres per second. | At $x = 10$: $\frac{dS}{dt} = 3.6$ square cm per second. |
-
-**8. Equations and diagrams**
-
-- $\frac{dx}{dt} = \frac{3}{x^2}$
-- $\frac{dS}{dt} = \frac{36}{x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try the question. Which single variable determines both the volume and the surface area of a cube? | The length x of an edge. |
-| 1:15 | From $9 = 3x^2\frac{dx}{dt}$, express $\frac{dx}{dt}$ in terms of $x$. | $\frac{dx}{dt} = \frac{3}{x^2}$ |
-| 2:30 | Find $\frac{dS}{dt}$ when $x = 10$. | $3.6$ square cm per second. |
-
-**13. Post-video check**
-
-1. The volume of a cube increases at $6$ cubic cm per second. Find the rate of increase of its edge when the edge is $2$ cm. Answer: $\frac{1}{2}$ cm per second
-2. At that same instant (edge $2$ cm, volume rate $6$), find the rate of increase of the surface area. Answer: $12$ square cm per second
-
-#### Video C6-V153: Solved: Ripples on a Quiet Lake
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V153 (slot M1.S7.T7.C15.VID1) |
-| 2. Title | Solved: Ripples on a Quiet Lake |
-| 3. Covered concept | Rate of change of the area enclosed by a circular wave |
-| 4. Book pages | 149 |
-| 5. Learning objective | Find the rate at which the area inside a circular wave increases at a given radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 3 |
-| 11. Key takeaway | The speed of a circular wave is the rate of its radius. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A stone is dropped into a quiet lake, and waves move out in circles at four centimetres per second. How fast is the enclosed area increasing when the radius is ten centimetres? Pause and say what the four describes. | A spreading circular wave with the speed 4 cm per second marked outward. |
-| 0:30-1:30 | The four centimetres per second is the rate of the radius. Write the area and differentiate with respect to time, using the chain rule. | $\frac{dr}{dt} = 4$; $A = \pi r^2$; $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$. |
-| 1:30-1:45 | Everything on the right is known at the instant. Pause and compute. | $r = 10$ and $\frac{dr}{dt} = 4$ placed under the formula. |
-| 1:45-2:30 | Two pi times ten times four is eighty pi. The enclosed area is increasing at eighty pi square centimetres per second. | $\frac{dA}{dt} = 80\pi$ square cm per second. |
-
-**8. Equations and diagrams**
-
-- $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which quantity is changing at 4 cm per second? | The radius of the circular wave. |
-| 1:45 | Find $\frac{dA}{dt}$ when $r = 10$. | $80\pi$ square cm per second. |
-
-**13. Post-video check**
-
-1. A circular ripple has its radius growing at $2$ cm per second. How fast is the enclosed area growing when the radius is $7$ cm? Answer: $28\pi$ square cm per second
-2. A ripple's radius grows at $4$ cm per second. At what radius is the enclosed area growing at $40\pi$ square cm per second? Answer: $5$ cm
-
-#### Video C6-V154: Solved: One Side Shrinks, One Grows
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V154 (slot M1.S10.T10.C29.VID1) |
-| 2. Title | Solved: One Side Shrinks, One Grows |
-| 3. Covered concept | Rates of the perimeter and area of a changing rectangle |
-| 4. Book pages | 149 |
-| 5. Learning objective | Find the rates of change of the perimeter and area of a rectangle whose sides change in opposite directions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 4 |
-| 11. Key takeaway | A falling perimeter and a rising area can happen together: each rate must be computed from its own formula. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The length x of a rectangle decreases at three centimetres per minute and the width y increases at two. When x is ten and y is six, find the rates of the perimeter and the area. Pause and sign the two rates. | Question card with a rectangle of sides x and y and two arrows. |
-| 0:35-1:10 | The length is decreasing, so its rate is minus three, and the width rate is plus two. The perimeter is twice x plus y. Pause and find its rate. | $\frac{dx}{dt} = -3$, $\frac{dy}{dt} = 2$ and $P = 2(x + y)$. |
-| 1:10-1:35 | The two side rates add and the sum is doubled, so the perimeter changes at minus two centimetres per minute. | $\frac{dP}{dt} = 2(-3 + 2) = -2$ cm per minute. |
-| 1:35-2:00 | The area is the product x y, so use the product rule. Pause and evaluate it at this instant. | $\frac{dA}{dt} = \frac{dx}{dt}y + x\frac{dy}{dt}$ with $x = 10$ and $y = 6$. |
-| 2:00-3:00 | Minus three times six plus ten times two is two. So the perimeter is falling at two centimetres per minute while the area is rising at two square centimetres per minute. | $\frac{dA}{dt} = -18 + 20 = 2$ square cm per minute. |
-
-**8. Equations and diagrams**
-
-- $P = 2(x + y)$
-- $A = xy$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Write $\frac{dx}{dt}$ and $\frac{dy}{dt}$ with their signs. | $\frac{dx}{dt} = -3$, $\frac{dy}{dt} = 2$ |
-| 1:10 | Find the rate of change of the perimeter. | $-2$ cm per minute. |
-| 2:00 | Find $\frac{dA}{dt}$ when $x = 10$ and $y = 6$. | $2$ square cm per minute. |
-
-**13. Post-video check**
-
-1. A length decreases at $2$ cm per minute and a width increases at $5$ cm per minute. Find the rate of change of the rectangle's perimeter. Answer: $6$ cm per minute
-2. With $x = 7$, $y = 3$, $\frac{dx}{dt} = -2$ and $\frac{dy}{dt} = 5$, find $\frac{d}{dt}(xy)$. Answer: $29$
-
-#### Video C6-V155: Solved: A Marginal Cost
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V155 (slot M1.S15.T15.C52.VID1) |
-| 2. Title | Solved: A Marginal Cost |
-| 3. Covered concept | Marginal cost from a cubic total cost function |
-| 4. Book pages | 150 |
-| 5. Learning objective | Compute the marginal cost at a given output from a total cost function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 5 |
-| 11. Key takeaway | Marginal cost is the derivative of total cost; the fixed cost drops out. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The total cost in rupees of producing x units is nought point nought nought five x cubed, minus nought point nought two x squared, plus thirty x, plus five thousand. Find the marginal cost when three units are produced. Pause and say what marginal cost is. | $C(x) = 0.005x^3 - 0.02x^2 + 30x + 5000$ |
-| 0:35-1:45 | Marginal cost is the instantaneous rate of change of total cost with respect to output, so we differentiate term by term. The five thousand disappears. | $MC = \frac{dC}{dx} = 0.015x^2 - 0.04x + 30$ |
-| 1:45-1:55 | Pause and substitute three units. | $x = 3$ written under each term. |
-| 1:55-2:45 | Nought point one three five, minus nought point one two, plus thirty, gives thirty point nought one five. The marginal cost is about thirty rupees and two paise. | $MC = 30.015$, that is about ₹$30.02$. |
-
-**8. Equations and diagrams**
-
-- $MC = 0.015x^2 - 0.04x + 30$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. What operation on the total cost gives the marginal cost? | Differentiation with respect to the number of units x. |
-| 1:55 | Evaluate the marginal cost at 3 units. | ₹$30.015$, nearly ₹$30.02$. |
-
-**13. Post-video check**
-
-1. For $C(x) = 0.001x^3 + 10x + 50$ rupees, find the marginal cost at $x = 10$. Answer: ₹$10.30$ per unit
-2. For $C(x) = 4x + 900$ rupees, what is the marginal cost at any output? Answer: ₹$4$ per unit
-
-#### Video C6-V156: Solved: A Marginal Revenue
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V156 (slot M1.S15.T15.C54.VID1) |
-| 2. Title | Solved: A Marginal Revenue |
-| 3. Covered concept | Marginal revenue from a quadratic total revenue function |
-| 4. Book pages | 150 |
-| 5. Learning objective | Compute the marginal revenue at a given number of units from a total revenue function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 6 |
-| 11. Key takeaway | Marginal revenue is the derivative of total revenue at the number of units sold. |
-| 12. Suggested duration | 2.25 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | The total revenue in rupees from selling x units is three x squared plus thirty six x plus five. Find the marginal revenue when x is five. Pause and try it. | $R(x) = 3x^2 + 36x + 5$ |
-| 0:30-1:15 | Marginal revenue is the rate of change of total revenue with respect to the number of items sold, so we differentiate. The derivative is six x plus thirty six. | $MR = \frac{dR}{dx} = 6x + 36$ |
-| 1:15-1:35 | Now put in five units. Pause and compute. | $x = 5$ under $6x + 36$. |
-| 1:35-2:15 | Six times five plus thirty six is sixty six. The marginal revenue is sixty six rupees. | $MR = 66$ rupees per unit. |
-
-**8. Equations and diagrams**
-
-- $MR = 6x + 36$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Find the marginal revenue function for $R(x) = 3x^2 + 36x + 5$. | $6x + 36$ |
-| 1:35 | Find the marginal revenue at 5 units. | ₹$66$ |
-
-**13. Post-video check**
-
-1. For $R(x) = 2x^2 + 15x + 8$ rupees, find the marginal revenue at $x = 4$. Answer: ₹$31$ per unit
-2. For $R(x) = 50x$ rupees, find the marginal revenue. Answer: ₹$50$ per unit, at every $x$
-
-#### Video C6-V157: Solved: One Formula, Two Radii
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V157 (slot M1.S5.T5.C8.VID1) |
-| 2. Title | Solved: One Formula, Two Radii |
-| 3. Covered concept | Rate of change of the area of a circle with respect to its radius |
-| 4. Book pages | 150 |
-| 5. Learning objective | Evaluate the rate of change of the area of a circle with respect to its radius at two radii. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q1 |
-| 11. Key takeaway | Differentiate once as a formula, then substitute as many values as you need. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the rate of change of the area of a circle with respect to its radius r, when r is three centimetres and when r is four centimetres. Pause and try it. | Question card with the two radii. |
-| 0:30-1:15 | Write the area and differentiate once with respect to r. The derivative is two pi r, and the same formula serves both parts. | $A = \pi r^2$, $\frac{dA}{dr} = 2\pi r$ |
-| 1:15-1:30 | Substitute each radius. Pause and give both values. | Two empty boxes for $r = 3$ and $r = 4$. |
-| 1:30-2:30 | Six pi and eight pi square centimetres per centimetre. The rate is larger for the larger circle, because a thin ring there has a longer edge. | $6\pi$ and $8\pi$ square cm per cm. |
-
-**8. Equations and diagrams**
-
-- $\frac{dA}{dr} = 2\pi r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. For $A = \pi r^2$, what is $\frac{dA}{dr}$? | $2\pi r$ |
-| 1:30 | Find the rate at $r = 3$ and at $r = 4$. | $6\pi$ and $8\pi$ square cm per cm. |
-
-**13. Post-video check**
-
-1. At what radius, in cm, is the rate of change of a circle's area with respect to its radius equal to $20\pi$? Answer: $10$ cm
-2. Find $\frac{dA}{dr}$ for a circle when $r = 0.5$ cm. Answer: $\pi$ square cm per cm
-
-#### Video C6-V158: Solved: Cube Volume to Cube Surface
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V158 (slot M1.S8.T8.C17.VID1) |
-| 2. Title | Solved: Cube Volume to Cube Surface |
-| 3. Covered concept | Related rates for a cube |
-| 4. Book pages | 150 |
-| 5. Learning objective | Find the rate of increase of the surface area of a cube from the rate of increase of its volume. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q2 |
-| 11. Key takeaway | Go through the edge: volume rate to edge rate to surface rate. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The volume of a cube increases at eight cubic centimetres per second. How fast is the surface area increasing when an edge is twelve centimetres? Pause and plan your two steps. | $\frac{dV}{dt} = 8$, edge $12$ cm. |
-| 0:35-1:40 | Let the edge be x. Step one: from the volume find the rate of the edge. It is eight over three x squared. | $8 = 3x^2\frac{dx}{dt}$, so $\frac{dx}{dt} = \frac{8}{3x^2}$. |
-| 1:40-2:25 | Step two: differentiate six x squared and replace the edge rate. Pause and put in the edge of twelve. | $\frac{dS}{dt} = 12x\frac{dx}{dt} = \frac{32}{x}$ with an empty box for $x = 12$. |
-| 2:25-3:00 | The surface area increases at eight thirds square centimetres per second. | At $x = 12$: $\frac{dS}{dt} = \frac{32}{12} = \frac{8}{3}$. |
-
-**8. Equations and diagrams**
-
-- $\frac{dx}{dt} = \frac{8}{3x^2}$
-- $\frac{dS}{dt} = \frac{32}{x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. From $\frac{dV}{dt} = 8$ and $V = x^3$, find $\frac{dx}{dt}$. | $\frac{8}{3x^2}$ |
-| 2:25 | Find $\frac{dS}{dt}$ when $x = 12$. | $\frac{8}{3}$ square cm per second. |
-
-**13. Post-video check**
-
-1. A cube's volume increases at $12$ cubic cm per second. Find the rate of increase of its surface area when the edge is $6$ cm. Answer: $8$ square cm per second
-2. If the volume of a cube increases at $k$ cubic units per second, express $\frac{dS}{dt}$ in terms of $k$ and the edge $x$. Answer: $\frac{4k}{x}$
-
-#### Video C6-V159: Solved: A Steadily Growing Circle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V159 (slot M1.S8.T8.C19.VID1) |
-| 2. Title | Solved: A Steadily Growing Circle |
-| 3. Covered concept | Rate of change of the area of a circle with time |
-| 4. Book pages | 150 |
-| 5. Learning objective | Find the rate at which the area of a circle increases when its radius grows uniformly. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q3 |
-| 11. Key takeaway | A uniform radius rate still gives an area rate that grows with the radius. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | The radius of a circle increases uniformly at three centimetres per second. Find the rate at which the area is increasing when the radius is ten centimetres. Pause and try it. | $\frac{dr}{dt} = 3$, $r = 10$. |
-| 0:30-1:15 | Uniformly means that the radius rate stays at three. By the chain rule the area rate is two pi r times d r by d t. | $\frac{dr}{dt} = 3$, $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$ |
-| 1:15-1:35 | Substitute the radius and its rate. Pause and compute. | $2\pi \times 10 \times 3$ with the product left open. |
-| 1:35-2:30 | The area increases at sixty pi square centimetres per second. | $\frac{dA}{dt} = 60\pi$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Differentiate $A = \pi r^2$ with respect to $t$. | $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$ |
-| 1:35 | Find $\frac{dA}{dt}$ at $r = 10$ when $\frac{dr}{dt} = 3$. | $60\pi$ square cm per second. |
-
-**13. Post-video check**
-
-1. A circle's radius increases at $4$ cm per second. How fast is its area increasing when the radius is $5$ cm? Answer: $40\pi$ square cm per second
-2. A circle's radius increases at $3$ cm per second. At what radius is its area increasing at $24\pi$ square cm per second? Answer: $4$ cm
-
-#### Video C6-V160: Solved: A Variable Cube
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V160 (slot M1.S8.T8.C21.VID1) |
-| 2. Title | Solved: A Variable Cube |
-| 3. Covered concept | Rate of change of the volume of a cube |
-| 4. Book pages | 150 |
-| 5. Learning objective | Find the rate of increase of the volume of a cube from the rate of increase of its edge. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q4 |
-| 11. Key takeaway | Differentiate the volume formula first and substitute afterwards. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | An edge of a variable cube increases at three centimetres per second. How fast is the volume increasing when the edge is ten centimetres? Pause and try it. | $\frac{dx}{dt} = 3$, $x = 10$. |
-| 0:30-1:15 | Let the edge be x, so the volume is x cubed. The chain rule gives three x squared times d x by d t. | $V = x^3$, $\frac{dV}{dt} = 3x^2\frac{dx}{dt}$ |
-| 1:15-1:35 | Put in the values at the instant. Pause and compute. | $3 \times 10^2 \times 3$ with the product left open. |
-| 1:35-2:30 | The volume is increasing at nine hundred cubic centimetres per second. | $\frac{dV}{dt} = 900$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dV}{dt} = 3x^2\frac{dx}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Differentiate $V = x^3$ with respect to $t$. | $\frac{dV}{dt} = 3x^2\frac{dx}{dt}$ |
-| 1:35 | Find $\frac{dV}{dt}$ when $x = 10$ and $\frac{dx}{dt} = 3$. | $900$ cubic cm per second. |
-
-**13. Post-video check**
-
-1. The edge of a cube increases at $2$ cm per second. How fast is its volume increasing when the edge is $5$ cm? Answer: $150$ cubic cm per second
-2. The edge of a cube increases at $2$ cm per second. How fast is its surface area increasing when the edge is $5$ cm? Answer: $120$ square cm per second
-
-#### Video C6-V161: Solved: Faster Waves on the Lake
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V161 (slot M1.S8.T8.C23.VID1) |
-| 2. Title | Solved: Faster Waves on the Lake |
-| 3. Covered concept | Rate of change of the area enclosed by a circular wave |
-| 4. Book pages | 150 |
-| 5. Learning objective | Find the rate of increase of the area enclosed by a circular wave moving at a given speed. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q5 |
-| 11. Key takeaway | The wave speed is the radius rate; the area rate also depends on the present radius. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A stone is dropped into a quiet lake, and circular waves move at five centimetres per second. When the radius is eight centimetres, how fast is the enclosed area increasing? Pause and try it. | A circular wave with radius and outward speed marked. |
-| 0:30-1:15 | The speed of the wave is the rate of its radius. So the rate of the area is two pi r times five, that is ten pi r. | $\frac{dr}{dt} = 5$; $\frac{dA}{dt} = 2\pi r\frac{dr}{dt} = 10\pi r$. |
-| 1:15-1:35 | Now use the radius at the instant. Pause and compute. | $10\pi r$ with $r = 8$. |
-| 1:35-2:30 | The enclosed area is increasing at eighty pi square centimetres per second. | $\frac{dA}{dt} = 80\pi$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. With $\frac{dr}{dt} = 5$, write $\frac{dA}{dt}$ in terms of $r$. | $10\pi r$ |
-| 1:35 | Find $\frac{dA}{dt}$ when $r = 8$. | $80\pi$ square cm per second. |
-
-**13. Post-video check**
-
-1. A circular wave moves at $3$ cm per second. How fast is the enclosed area increasing when the radius is $6$ cm? Answer: $36\pi$ square cm per second
-2. A circular wave moves at $3$ cm per second. How fast is its circumference increasing? Answer: $6\pi$ cm per second
-
-#### Video C6-V162: Solved: How Fast the Circumference Grows
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V162 (slot M1.S8.T8.C25.VID1) |
-| 2. Title | Solved: How Fast the Circumference Grows |
-| 3. Covered concept | Rate of change of the circumference of a circle |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate of increase of the circumference of a circle from the rate of its radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q6 |
-| 11. Key takeaway | A linear relation gives a rate that does not depend on the present size. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | The radius of a circle increases at nought point seven centimetres per second. What is the rate of increase of its circumference? Pause and ask whether you need the radius. | $\frac{dr}{dt} = 0.7$, circle with no radius given. |
-| 0:25-1:15 | Write the circumference and differentiate with respect to time. | $C = 2\pi r$, $\frac{dC}{dt} = 2\pi\frac{dr}{dt}$ |
-| 1:15-1:35 | No r is left on the right, so the rate is the same for every circle. Pause and compute it. | $\frac{dC}{dt} = 2\pi \times 0.7$ with the product left open. |
-| 1:35-2:30 | The circumference increases at one point four pi centimetres per second. | $1.4\pi$ cm per second. |
-
-**8. Equations and diagrams**
-
-- $\frac{dC}{dt} = 2\pi\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Do you expect the answer to depend on the present radius? | No, because the circumference is a linear function of the radius. |
-| 1:35 | Find $\frac{dC}{dt}$. | $1.4\pi$ cm per second. |
-
-**13. Post-video check**
-
-1. The radius of a circle increases at $2.5$ cm per second. Find the rate of increase of its circumference. Answer: $5\pi$ cm per second
-2. The circumference of a circle increases at $8\pi$ cm per second. Find the rate of increase of its radius. Answer: $4$ cm per second
-
-#### Video C6-V163: Solved: A Rectangle Changing Both Ways
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V163 (slot M1.S11.T11.C31.VID1) |
-| 2. Title | Solved: A Rectangle Changing Both Ways |
-| 3. Covered concept | Rates of the perimeter and area of a changing rectangle |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rates of change of the perimeter and area of a rectangle with one side decreasing and one increasing. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q7 |
-| 11. Key takeaway | The sign of each side rate decides the sign of the answer. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | The length x of a rectangle decreases at five centimetres per minute and the width y increases at four. When x is eight and y is six, find the rates of the perimeter and of the area. Pause and try it. | Question card with parts (a) perimeter and (b) area. |
-| 0:40-1:30 | Sign the rates first: minus five for the length and plus four for the width. The perimeter rate is twice their sum, minus two. | $\frac{dx}{dt} = -5$, $\frac{dy}{dt} = 4$; $\frac{dP}{dt} = 2(-5 + 4) = -2$. |
-| 1:30-2:00 | For the area use the product rule. Pause and evaluate it with x equal to eight and y equal to six. | $\frac{dA}{dt} = \frac{dx}{dt}y + x\frac{dy}{dt}$ |
-| 2:00-3:00 | Minus thirty plus thirty two is two. The perimeter decreases at two centimetres per minute and the area increases at two square centimetres per minute. | $\frac{dA}{dt} = -30 + 32 = 2$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dP}{dt} = 2\left(\frac{dx}{dt} + \frac{dy}{dt}\right)$
-- $\frac{dA}{dt} = \frac{dx}{dt}y + x\frac{dy}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it. Find the rate of change of the perimeter. | $-2$ cm per minute. |
-| 2:00 | Find the rate of change of the area at this instant. | $2$ square cm per minute. |
-
-**13. Post-video check**
-
-1. One side of a rectangle decreases at $6$ cm per minute and the other increases at $2$ cm per minute. Find the rate of change of the perimeter. Answer: $-8$ cm per minute
-2. With $x = 5$, $y = 4$, $\frac{dx}{dt} = -6$ and $\frac{dy}{dt} = 2$, find $\frac{d}{dt}(xy)$. Answer: $-14$
-
-#### Video C6-V164: Solved: Inflating a Spherical Balloon
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V164 (slot M1.S13.T13.C36.VID1) |
-| 2. Title | Solved: Inflating a Spherical Balloon |
-| 3. Covered concept | Rate of change of the radius of a sphere from the rate of its volume |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate at which the radius of a spherical balloon increases from the rate at which gas is pumped in. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q8 |
-| 11. Key takeaway | Differentiate the sphere volume with respect to time, then solve for the radius rate. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A balloon that stays spherical is inflated by pumping in nine hundred cubic centimetres of gas per second. Find the rate at which the radius increases when the radius is fifteen centimetres. Pause and say which rate is given. | A balloon with gas entering; $r = 15$. |
-| 0:30-1:35 | The gas rate is the rate of the volume. Relate volume to radius and differentiate with respect to time. Pause and write the result. | $V = \frac{4}{3}\pi r^3$, $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$ |
-| 1:35-2:10 | The volume rate is nine hundred and the radius is fifteen. Fifteen squared is two hundred and twenty five, and four times that is nine hundred. Pause and solve for the radius rate. | $900 = 4\pi (225)\frac{dr}{dt} = 900\pi\frac{dr}{dt}$ |
-| 2:10-3:00 | The radius increases at one over pi centimetres per second. | $\frac{dr}{dt} = \frac{1}{\pi}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which derivative does the figure of 900 cubic cm per second describe? | $\frac{dV}{dt}$ |
-| 2:10 | Solve $900 = 900\pi\frac{dr}{dt}$. | $\frac{dr}{dt} = \frac{1}{\pi}$ cm per second. |
-
-**13. Post-video check**
-
-1. Gas enters a spherical balloon at $72\pi$ cubic cm per second. Find the rate of increase of the radius when it is $3$ cm. Answer: $2$ cm per second
-2. Gas enters a spherical balloon at $36\pi$ cubic cm per second. Find the rate of increase of the radius when it is $6$ cm. Answer: $\frac{1}{4}$ cm per second
-
-#### Video C6-V165: Solved: Volume against Radius
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V165 (slot M1.S13.T13.C38.VID1) |
-| 2. Title | Solved: Volume against Radius |
-| 3. Covered concept | Rate of change of the volume of a sphere with respect to its radius |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate of change of the volume of a sphere with respect to its radius at a given radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q9 |
-| 11. Key takeaway | A rate with respect to the radius is the derivative with respect to r, measured per unit of radius. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A balloon that stays spherical has a variable radius. Find the rate at which its volume increases with the radius when the radius is ten centimetres. Pause and try it. | A sphere with a variable radius r. |
-| 0:30-1:15 | The words with the radius mean that we differentiate with respect to r, not time. The derivative of the volume is four pi r squared. | $V = \frac{4}{3}\pi r^3$, $\frac{dV}{dr} = 4\pi r^2$ |
-| 1:15-1:35 | Substitute the radius. Pause and give the value with units. | $4\pi (10)^2$ with the product left open. |
-| 1:35-2:30 | Four hundred pi cubic centimetres of volume for each centimetre of radius. | $\frac{dV}{dr} = 400\pi$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dV}{dr} = 4\pi r^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Find $\frac{dV}{dr}$ for $V = \frac{4}{3}\pi r^3$. | $4\pi r^2$ |
-| 1:35 | Evaluate it at $r = 10$. | $400\pi$ cubic cm per cm. |
-
-**13. Post-video check**
-
-1. Find the rate of change of the volume of a sphere with respect to its radius when $r = 3$ cm. Answer: $36\pi$ cubic cm per cm
-2. Find the rate of change of the surface area of a sphere with respect to its radius when $r = 10$ cm. Answer: $80\pi$ square cm per cm
-
-#### Video C6-V166: Solved: The Sliding Ladder
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V166 (slot M1.S13.T13.C40.VID1) |
-| 2. Title | Solved: The Sliding Ladder |
-| 3. Covered concept | Related rates for a ladder sliding down a wall |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate at which the top of a sliding ladder comes down a wall. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q10 |
-| 11. Key takeaway | A fixed length gives an equation that holds at every instant; differentiate it, then substitute. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A five metre ladder leans against a wall. Its foot is pulled away from the wall at two centimetres per second. How fast is the height on the wall decreasing when the foot is four metres from the wall? Pause and draw the triangle. | A wall, the ground and a ladder; the foot moving away. |
-| 0:35-1:25 | Let x be the distance of the foot and y the height, both in metres. The ladder never changes length, so Pythagoras ties them. When x is four, y is three. | $x^2 + y^2 = 25$; at $x = 4$, $y = 3$. |
-| 1:25-2:20 | Differentiate with respect to time before using the numbers. Then solve for the rate of y. | $2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0$, so $\frac{dy}{dt} = -\frac{x}{y}\frac{dx}{dt}$. |
-| 2:20-2:40 | The ratio x over y compares two lengths, so it has no unit, and the answer comes out in centimetres per second like the pull. Pause and evaluate. | $\frac{dy}{dt} = -\frac{4}{3}\times 2$ with the product left open. |
-| 2:40-3:30 | The rate is minus eight thirds. The minus sign says that the height is falling: it decreases at eight thirds centimetres per second. | Height decreasing at $\frac{8}{3}$ cm per second. |
-
-**8. Equations and diagrams**
-
-- $x^2 + y^2 = 25$
-- $\frac{dy}{dt} = -\frac{x}{y}\frac{dx}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. The ladder is $5$ m long and the foot is $4$ m from the wall. How high up the wall is the top? | $3$ m |
-| 2:40 | Evaluate $\frac{dy}{dt} = -\frac{x}{y}\frac{dx}{dt}$ and say how fast the height is decreasing. | The height decreases at $\frac{8}{3}$ cm per second. |
-
-**13. Post-video check**
-
-1. A $10$ m ladder leans on a wall. Its foot, $6$ m from the wall, is pulled away at $4$ cm per second. How fast is the top coming down? Answer: $3$ cm per second
-2. For a sliding ladder, at an instant the foot distance equals the height and the foot moves away at $3$ cm per second. Find the rate of change of the height. Answer: $-3$ cm per second
-
-#### Video C6-V167: Solved: When y Changes Eight Times as Fast
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V167 (slot M1.S13.T13.C42.VID1) |
-| 2. Title | Solved: When y Changes Eight Times as Fast |
-| 3. Covered concept | Points on a curve where the coordinate rates are in a given ratio |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the points of a cubic curve at which the y coordinate changes eight times as fast as the x coordinate. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q11 |
-| 11. Key takeaway | Translate the speed condition into a relation between the two rates, and keep both roots. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A particle moves along the curve six y equals x cubed plus two. Find the points on the curve where the y coordinate changes eight times as fast as the x coordinate. Pause, and begin by differentiating the curve with respect to time. | $6y = x^3 + 2$ |
-| 0:35-1:30 | Eight times as fast means d y by d t equals eight d x by d t. Differentiating the curve with respect to time gives six d y by d t equals three x squared d x by d t. | $\frac{dy}{dt} = 8\frac{dx}{dt}$; $6\frac{dy}{dt} = 3x^2\frac{dx}{dt}$. |
-| 1:30-1:55 | Substitute the condition. The particle is moving, so d x by d t is not zero and may be cancelled. Pause and solve for x. | $48\frac{dx}{dt} = 3x^2\frac{dx}{dt}$ |
-| 1:55-2:30 | There are two values, four and minus four. Pause and find y for each of them from the curve. | $x^2 = 16$, so $x = 4$ or $x = -4$, with two empty boxes for $y$. |
-| 2:30-3:30 | For x equal to four, y is eleven. For x equal to minus four, y is minus thirty one over three. These two points are the answer. | $(4, 11)$ and $\left(-4, -\frac{31}{3}\right)$ |
-
-**8. Equations and diagrams**
-
-- $6\frac{dy}{dt} = 3x^2\frac{dx}{dt}$
-- $x^2 = 16$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Differentiate $6y = x^3 + 2$ with respect to $t$. | $6\frac{dy}{dt} = 3x^2\frac{dx}{dt}$ |
-| 1:55 | Use $\frac{dy}{dt} = 8\frac{dx}{dt}$ and find every possible $x$. | $x = 4$ and $x = -4$. |
-| 2:30 | Find the point of the curve for each value of x. | $(4, 11)$ and $\left(-4, -\frac{31}{3}\right)$ |
-
-**13. Post-video check**
-
-1. At which point of $y = x^2 + 3$ does $y$ change $4$ times as fast as $x$? Answer: $(2, 7)$
-2. On $3y = x^3$, find the points where $y$ changes $4$ times as fast as $x$. Answer: $\left(2, \frac{8}{3}\right)$ and $\left(-2, -\frac{8}{3}\right)$
-
-#### Video C6-V168: Solved: A Rising Air Bubble
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V168 (slot M1.S13.T13.C44.VID1) |
-| 2. Title | Solved: A Rising Air Bubble |
-| 3. Covered concept | Rate of change of the volume of a spherical bubble |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate of increase of the volume of an air bubble from the rate of its radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q12 |
-| 11. Key takeaway | Volume rate of a sphere equals surface area times radius rate. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | The radius of an air bubble increases at half a centimetre per second. At what rate is its volume increasing when the radius is one centimetre? Pause and try it. | A bubble with $\frac{dr}{dt} = \frac{1}{2}$ and $r = 1$. |
-| 0:30-1:15 | A bubble is a sphere. Differentiating its volume with respect to time gives four pi r squared times d r by d t. | $V = \frac{4}{3}\pi r^3$, $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$ |
-| 1:15-1:35 | Put in the radius and its rate. Pause and compute. | $4\pi (1)^2 \times \frac{1}{2}$ with the product left open. |
-| 1:35-2:30 | The volume is increasing at two pi cubic centimetres per second. | $\frac{dV}{dt} = 2\pi$ |
-
-**8. Equations and diagrams**
-
-- $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Differentiate $V = \frac{4}{3}\pi r^3$ with respect to $t$. | $4\pi r^2\frac{dr}{dt}$ |
-| 1:35 | Find $\frac{dV}{dt}$ when $r = 1$ and $\frac{dr}{dt} = \frac{1}{2}$. | $2\pi$ cubic cm per second. |
-
-**13. Post-video check**
-
-1. A bubble's radius increases at $\frac{1}{4}$ cm per second. Find the rate of increase of its volume when the radius is $2$ cm. Answer: $4\pi$ cubic cm per second
-2. A bubble's radius increases at $\frac{1}{2}$ cm per second. Find the rate of increase of its surface area when the radius is $3$ cm. Answer: $12\pi$ square cm per second
-
-#### Video C6-V169: Solved: A Diameter Given in x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V169 (slot M1.S13.T13.C46.VID1) |
-| 2. Title | Solved: A Diameter Given in x |
-| 3. Covered concept | Rate of change of the volume of a sphere with respect to a parameter |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate of change of the volume of a sphere whose diameter is a linear function of x. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q13 |
-| 11. Key takeaway | Halve the diameter first and do not forget the derivative of the inside bracket. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A balloon that stays spherical has diameter three halves times two x plus one. Find the rate of change of its volume with respect to x. Pause, and begin by writing the radius and the volume in terms of x. | Diameter $\frac{3}{2}(2x + 1)$ with empty boxes for $r$ and $V$. |
-| 0:35-1:30 | Halve the diameter, cube the radius and simplify the constant. | $r = \frac{3}{4}(2x + 1)$; $V = \frac{4}{3}\pi r^3 = \frac{9\pi}{16}(2x + 1)^3$. |
-| 1:30-2:00 | Differentiate with respect to x. The chain rule brings down three and also the derivative of the bracket, which is two. Pause and simplify. | $\frac{dV}{dx} = \frac{9\pi}{16}\cdot 3(2x + 1)^2\cdot 2$ |
-| 2:00-3:00 | The result is twenty seven pi over eight, times two x plus one squared. | $\frac{dV}{dx} = \frac{27\pi}{8}(2x + 1)^2$ |
-
-**8. Equations and diagrams**
-
-- $V = \frac{9\pi}{16}(2x + 1)^3$
-- $\frac{dV}{dx} = \frac{27\pi}{8}(2x + 1)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. The diameter is $\frac{3}{2}(2x + 1)$. Write the radius and then the volume in terms of $x$. | $r = \frac{3}{4}(2x + 1)$, $V = \frac{9\pi}{16}(2x + 1)^3$ |
-| 2:00 | Find $\frac{dV}{dx}$ in its simplest form. | $\frac{27\pi}{8}(2x + 1)^2$ |
-
-**13. Post-video check**
-
-1. A sphere has diameter $4x + 2$. Find $\frac{dV}{dx}$. Answer: $8\pi(2x + 1)^2$
-2. A sphere has diameter $6x$. Find $\frac{dV}{dx}$. Answer: $108\pi x^2$
-
-#### Video C6-V170: Solved: The Growing Sand Cone
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V170 (slot M1.S13.T13.C48.VID1) |
-| 2. Title | Solved: The Growing Sand Cone |
-| 3. Covered concept | Rate of change of the height of a cone of sand |
-| 4. Book pages | 151 |
-| 5. Learning objective | Find the rate at which the height of a sand cone increases when its shape stays fixed. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q14 |
-| 11. Key takeaway | Use the fixed proportion to keep only the variable whose rate is asked. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Sand pours from a pipe at twelve cubic centimetres per second and forms a cone whose height is always one sixth of the base radius. How fast is the height increasing when it is four centimetres? Pause and relate r and h. | A pipe pouring sand onto a flat cone. |
-| 0:35-1:30 | Height one sixth of radius means that the radius is six times the height. Using the height only, the volume is twelve pi h cubed. | $r = 6h$; $V = \frac{1}{3}\pi r^2 h = 12\pi h^3$. |
-| 1:30-2:15 | Differentiate with respect to time. The volume rate is the rate at which sand arrives. | $\frac{dV}{dt} = 36\pi h^2\frac{dh}{dt}$ |
-| 2:15-2:35 | Substitute twelve for the volume rate and four for the height. Pause and solve for the height rate. | $12 = 36\pi (16)\frac{dh}{dt}$ |
-| 2:35-3:30 | The height increases at one over forty eight pi centimetres per second. | $\frac{dh}{dt} = \frac{1}{48\pi}$ |
-
-**8. Equations and diagrams**
-
-- $V = 12\pi h^3$
-- $\frac{dV}{dt} = 36\pi h^2\frac{dh}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. With $h = \frac{r}{6}$, write the volume of the cone using $h$ alone. | $V = 12\pi h^3$ |
-| 2:35 | Solve $12 = 36\pi (16)\frac{dh}{dt}$. | $\frac{dh}{dt} = \frac{1}{48\pi}$ cm per second. |
-
-**13. Post-video check**
-
-1. Sand forms a cone with height always half the base radius and arrives at $16\pi$ cubic cm per second. Find the rate of increase of the height when it is $2$ cm. Answer: $1$ cm per second
-2. The height of a cone is always one third of its base radius. Write its volume in terms of the height $h$. Answer: $V = 3\pi h^3$
-
-#### Video C6-V171: Solved: Marginal Cost at 17 Units
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V171 (slot M1.S16.T16.C56.VID1) |
-| 2. Title | Solved: Marginal Cost at 17 Units |
-| 3. Covered concept | Marginal cost from a cubic total cost function |
-| 4. Book pages | 151 |
-| 5. Learning objective | Compute the marginal cost of producing a given number of units. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q15 |
-| 11. Key takeaway | Differentiate first; only then substitute the number of units. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The total cost in rupees of x units is nought point nought nought seven x cubed, minus nought point nought nought three x squared, plus fifteen x, plus four thousand. Find the marginal cost when seventeen units are produced. Pause and try it. | $C(x) = 0.007x^3 - 0.003x^2 + 15x + 4000$ |
-| 0:35-1:30 | Differentiate term by term. The marginal cost is nought point nought two one x squared, minus nought point nought nought six x, plus fifteen. | $MC = 0.021x^2 - 0.006x + 15$ |
-| 1:30-1:55 | Seventeen squared is two hundred and eighty nine. Pause and finish the arithmetic. | $MC = 0.021(289) - 0.006(17) + 15$ |
-| 1:55-2:45 | Six point nought six nine, minus nought point one nought two, plus fifteen, gives twenty point nine six seven rupees, nearly twenty rupees ninety seven paise. | $MC = 20.967$, about ₹$20.97$. |
-
-**8. Equations and diagrams**
-
-- $MC = 0.021x^2 - 0.006x + 15$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Differentiate the total cost function. | $0.021x^2 - 0.006x + 15$ |
-| 1:55 | Evaluate $0.021(289) - 0.006(17) + 15$. | $20.967$ |
-
-**13. Post-video check**
-
-1. For $C(x) = 0.002x^2 + 7x + 100$ rupees, find the marginal cost at $x = 50$. Answer: ₹$7.20$ per unit
-2. For $C(x) = x^3 + 2x$ rupees, find the marginal cost at $x = 2$. Answer: ₹$14$ per unit
-
-#### Video C6-V172: Solved: Marginal Revenue at 7
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V172 (slot M1.S16.T16.C58.VID1) |
-| 2. Title | Solved: Marginal Revenue at 7 |
-| 3. Covered concept | Marginal revenue from a quadratic total revenue function |
-| 4. Book pages | 151 |
-| 5. Learning objective | Compute the marginal revenue at a given number of units. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q16 |
-| 11. Key takeaway | Marginal revenue is the derivative of the total revenue. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | The total revenue in rupees from selling x units is thirteen x squared plus twenty six x plus fifteen. Find the marginal revenue when x is seven. Pause and try it. | $R(x) = 13x^2 + 26x + 15$ |
-| 0:30-1:15 | Differentiate the total revenue. The marginal revenue is twenty six x plus twenty six. | $MR = \frac{dR}{dx} = 26x + 26$ |
-| 1:15-1:30 | Put in seven. Pause and compute. | $26(7) + 26$ |
-| 1:30-2:30 | The marginal revenue is two hundred and eight rupees. | $MR = 208$ |
-
-**8. Equations and diagrams**
-
-- $MR = 26x + 26$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Differentiate the total revenue function. | $26x + 26$ |
-| 1:30 | Find the marginal revenue at $x = 7$. | ₹$208$ |
-
-**13. Post-video check**
-
-1. For $R(x) = 6x^2 + 4x + 1$ rupees, find the marginal revenue at $x = 3$. Answer: ₹$40$ per unit
-2. For $R(x) = 8x^2 + 2x$ rupees, at what $x$ is the marginal revenue $50$ rupees per unit? Answer: $x = 3$
-
-#### Video C6-V173: Solved: Choosing the Radius Rate
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V173 (slot M1.S16.T16.C60.VID1) |
-| 2. Title | Solved: Choosing the Radius Rate |
-| 3. Covered concept | Rate of change of the area of a circle with respect to its radius |
-| 4. Book pages | 151 |
-| 5. Learning objective | Choose the correct rate of change of the area of a circle with respect to its radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q17 |
-| 11. Key takeaway | The rate of change of a circle's area with respect to its radius equals its circumference. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Choose the correct answer. The rate of change of the area of a circle with respect to its radius r at r equals six centimetres is ten pi, twelve pi, eight pi or eleven pi. Pause and try it. | Options (A) $10\pi$, (B) $12\pi$, (C) $8\pi$, (D) $11\pi$. |
-| 0:35-1:15 | Write the area and differentiate with respect to r. The derivative is two pi r. | $A = \pi r^2$, $\frac{dA}{dr} = 2\pi r$ |
-| 1:15-1:30 | Substitute the radius and match the option. Pause and choose. | $2\pi \times 6$ |
-| 1:30-2:30 | Two pi times six is twelve pi, so the correct choice is B. | (B) $12\pi$ ticked. |
-
-**8. Equations and diagrams**
-
-- $\frac{dA}{dr} = 2\pi r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Differentiate $\pi r^2$ with respect to $r$. | $2\pi r$ |
-| 1:30 | Which option matches the value at $r = 6$? | (B) $12\pi$ |
-
-**13. Post-video check**
-
-1. Find the rate of change of the area of a circle with respect to its radius at $r = 11$ cm. Answer: $22\pi$ square cm per cm
-2. The area of a circle in terms of its diameter $d$ is $\frac{\pi d^2}{4}$. Find its rate of change with respect to $d$ at $d = 6$. Answer: $3\pi$
-
-#### Video C6-V174: Solved: Choosing the Marginal Revenue
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V174 (slot M1.S16.T16.C62.VID1) |
-| 2. Title | Solved: Choosing the Marginal Revenue |
-| 3. Covered concept | Marginal revenue from a quadratic total revenue function |
-| 4. Book pages | 152 |
-| 5. Learning objective | Choose the correct marginal revenue at a given number of units. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.1 Q18 |
-| 11. Key takeaway | Differentiate the total revenue and substitute; do not forget the constant term of the derivative. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Choose the correct answer. The total revenue from selling x units is three x squared plus thirty six x plus five rupees. The marginal revenue when x is fifteen is one hundred and sixteen, ninety six, ninety, or one hundred and twenty six. Pause and try it. | $R(x) = 3x^2 + 36x + 5$ with options (A) $116$, (B) $96$, (C) $90$, (D) $126$. |
-| 0:35-1:15 | Differentiate the revenue. The marginal revenue is six x plus thirty six. | $MR = 6x + 36$ |
-| 1:15-1:30 | Substitute fifteen and match the option. Pause and choose. | $6(15) + 36$ |
-| 1:30-2:30 | Ninety plus thirty six is one hundred and twenty six. The correct choice is D. | (D) $126$ ticked. |
-
-**8. Equations and diagrams**
-
-- $MR = 6x + 36$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Find the marginal revenue function. | $6x + 36$ |
-| 1:30 | Which option is the marginal revenue at $x = 15$? | (D) $126$ |
-
-**13. Post-video check**
-
-1. For $R(x) = 5x^2 + 20x + 7$ rupees, find the marginal revenue at $x = 12$. Answer: ₹$140$ per unit
-2. For $R(x) = 2x^2 + 11x$ rupees, find the marginal revenue at $x = 15$. Answer: ₹$71$ per unit
-
 ### Tool specifications
 
 #### Tool M12-CH06-T01: Linked Rates on One Clock
@@ -2416,8 +1463,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: one 200 ms puls
 
 Find the rate of change of the area of a circle per second with respect to its radius $r$ when $r = 5$ cm.
 
-Solution video: C6-V151 (specification under Video specifications).
-
 Solution:
 1. The area $A$ of a circle with radius $r$ is $A = \pi r^2$.
 2. The rate of change of the area with respect to the radius is $\frac{dA}{dr} = \frac{d}{dr}(\pi r^2) = 2\pi r$.
@@ -2429,8 +1474,6 @@ Answer: The area is changing at the rate of $10\pi$ square cm per cm of radius w
 **Example 2** (medium, p148)
 
 The volume of a cube is increasing at a rate of $9$ cubic centimetres per second. How fast is the surface area increasing when the length of an edge is $10$ centimetres?
-
-Solution video: C6-V152 (specification under Video specifications).
 
 Solution:
 1. Let $x$ be the length of an edge, $V$ the volume and $S$ the surface area. Then $V = x^3$ and $S = 6x^2$, where $x$ is a function of time $t$.
@@ -2444,8 +1487,6 @@ Answer: The surface area is increasing at $3.6\ \text{cm}^2/\text{s}$.
 **Example 3** (easy, p149)
 
 A stone is dropped into a quiet lake and waves move in circles at a speed of $4$ cm per second. At the instant, when the radius of the circular wave is $10$ cm, how fast is the enclosed area increasing?
-
-Solution video: C6-V153 (specification under Video specifications).
 
 Solution:
 1. The area of a circle with radius $r$ is $A = \pi r^2$.
@@ -2461,8 +1502,6 @@ The length $x$ of a rectangle is decreasing at the rate of $3$ cm/minute and the
 (a) the perimeter and  
 (b) the area of the rectangle.
 
-Solution video: C6-V154 (specification under Video specifications).
-
 Solution:
 1. The length is decreasing and the width is increasing, so $\frac{dx}{dt} = -3$ cm/min and $\frac{dy}{dt} = 2$ cm/min.
 2. (a) The perimeter is $P = 2(x + y)$, so $\frac{dP}{dt} = 2\left(\frac{dx}{dt} + \frac{dy}{dt}\right) = 2(-3 + 2) = -2$ cm/min.
@@ -2477,8 +1516,6 @@ The total cost $C(x)$ in Rupees, associated with the production of $x$ units of 
 $C(x) = 0.005x^3 - 0.02x^2 + 30x + 5000$  
 Find the marginal cost when $3$ units are produced, where by marginal cost we mean the instantaneous rate of change of total cost at any level of output.
 
-Solution video: C6-V155 (specification under Video specifications).
-
 Solution:
 1. Marginal cost is the rate of change of total cost with respect to the output.
 2. $MC = \frac{dC}{dx} = 0.005(3x^2) - 0.02(2x) + 30 = 0.015x^2 - 0.04x + 30$.
@@ -2489,8 +1526,6 @@ Answer: The marginal cost is ₹$30.015$, that is ₹$30.02$ (nearly).
 **Example 6** (easy, p150)
 
 The total revenue in Rupees received from the sale of $x$ units of a product is given by $R(x) = 3x^2 + 36x + 5$. Find the marginal revenue, when $x = 5$, where by marginal revenue we mean the rate of change of total revenue with respect to the number of items sold at an instant.
-
-Solution video: C6-V156 (specification under Video specifications).
 
 Solution:
 1. Marginal revenue is the rate of change of total revenue with respect to the number of units sold.
@@ -2504,8 +1539,6 @@ Answer: The marginal revenue is ₹$66$.
 **Exercise 6.1, Q2** (medium, p150, (b) guided practice with hints)
 
 The volume of a cube is increasing at the rate of $8\ \text{cm}^3/\text{s}$. How fast is the surface area increasing when the length of an edge is $12$ cm?
-
-Solution video: C6-V158 (specification under Video specifications).
 
 Hints:
 1. Write the volume and the surface area in terms of the edge $x$.
@@ -2527,8 +1560,6 @@ Common wrong responses:
 **Exercise 6.1, Q3** (easy, p150, (b) guided practice with hints)
 
 The radius of a circle is increasing uniformly at the rate of $3$ cm/s. Find the rate at which the area of the circle is increasing when the radius is $10$ cm.
-
-Solution video: C6-V159 (specification under Video specifications).
 
 Hints:
 1. Which derivative is given, and which is asked?
@@ -2552,8 +1583,6 @@ The length $x$ of a rectangle is decreasing at the rate of $5$ cm/minute and the
 (a) the perimeter, and  
 (b) the area of the rectangle.
 
-Solution video: C6-V163 (specification under Video specifications).
-
 Hints:
 1. Give each side rate its sign before using it.
 2. Write $P$ and $A$ in terms of $x$ and $y$.
@@ -2574,8 +1603,6 @@ Common wrong responses:
 **Exercise 6.1, Q9** (easy, p151, (b) guided practice with hints)
 
 A balloon, which always remains spherical has a variable radius. Find the rate at which its volume is increasing with the radius when the latter is $10$ cm.
-
-Solution video: C6-V165 (specification under Video specifications).
 
 Hints:
 1. The words 'with the radius' tell you which variable to differentiate with respect to.
@@ -2598,8 +1625,6 @@ Common wrong responses:
 
 The radius of an air bubble is increasing at the rate of $\frac{1}{2}$ cm/s. At what rate is the volume of the bubble increasing when the radius is $1$ cm?
 
-Solution video: C6-V168 (specification under Video specifications).
-
 Hints:
 1. What solid is a bubble, and what is its volume formula?
 2. Differentiate the volume with respect to $t$; do not forget $\frac{dr}{dt}$.
@@ -2619,8 +1644,6 @@ Common wrong responses:
 **Exercise 6.1, Q13** (medium, p151, (b) guided practice with hints)
 
 A balloon, which always remains spherical, has a variable diameter $\frac{3}{2}(2x + 1)$. Find the rate of change of its volume with respect to $x$.
-
-Solution video: C6-V169 (specification under Video specifications).
 
 Hints:
 1. The volume formula needs the radius, not the diameter.
@@ -2644,8 +1667,6 @@ Common wrong responses:
 The total cost $C(x)$ in Rupees associated with the production of $x$ units of an item is given by  
 $C(x) = 0.007x^3 - 0.003x^2 + 15x + 4000$.  
 Find the marginal cost when $17$ units are produced.
-
-Solution video: C6-V171 (specification under Video specifications).
 
 Hints:
 1. What does marginal cost measure?
@@ -2672,8 +1693,6 @@ The rate of change of the area of a circle with respect to its radius $r$ at $r 
 (C) $8\pi$  
 (D) $11\pi$
 
-Solution video: C6-V173 (specification under Video specifications).
-
 Hints:
 1. Write the area as a function of the radius.
 2. Differentiate with respect to $r$.
@@ -2698,8 +1717,6 @@ Find the rate of change of the area of a circle with respect to its radius $r$ w
 (a) $r = 3$ cm  
 (b) $r = 4$ cm
 
-Solution video: C6-V157 (specification under Video specifications).
-
 Solution:
 1. The area is $A = \pi r^2$, so $\frac{dA}{dr} = 2\pi r$.
 2. (a) At $r = 3$: $\frac{dA}{dr} = 6\pi$.
@@ -2712,8 +1729,6 @@ Answer: (a) $6\pi$ square cm per cm. (b) $8\pi$ square cm per cm.
 
 An edge of a variable cube is increasing at the rate of $3$ cm/s. How fast is the volume of the cube increasing when the edge is $10$ cm long?
 
-Solution video: C6-V160 (specification under Video specifications).
-
 Solution:
 1. Let the edge be $x$ cm, with $\frac{dx}{dt} = 3$. The volume is $V = x^3$.
 2. $\frac{dV}{dt} = 3x^2\frac{dx}{dt}$.
@@ -2725,8 +1740,6 @@ Answer: The volume is increasing at $900\ \text{cm}^3/\text{s}$.
 
 A stone is dropped into a quiet lake and waves move in circles at the speed of $5$ cm/s. At the instant when the radius of the circular wave is $8$ cm, how fast is the enclosed area increasing?
 
-Solution video: C6-V161 (specification under Video specifications).
-
 Solution:
 1. Let the radius of the wave be $r$ cm. Given $\frac{dr}{dt} = 5$.
 2. $A = \pi r^2$, so $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$.
@@ -2737,8 +1750,6 @@ Answer: The enclosed area is increasing at $80\pi\ \text{cm}^2/\text{s}$.
 **Exercise 6.1, Q6** (easy, p151, (c) independent practice)
 
 The radius of a circle is increasing at the rate of $0.7$ cm/s. What is the rate of increase of its circumference?
-
-Solution video: C6-V162 (specification under Video specifications).
 
 Solution:
 1. The circumference is $C = 2\pi r$.
@@ -2752,8 +1763,6 @@ Answer: The circumference is increasing at $1.4\pi$ cm/s.
 The total revenue in Rupees received from the sale of $x$ units of a product is given by  
 $R(x) = 13x^2 + 26x + 15$.  
 Find the marginal revenue when $x = 7$.
-
-Solution video: C6-V172 (specification under Video specifications).
 
 Solution:
 1. $MR = \frac{dR}{dx} = 26x + 26$.
@@ -2771,8 +1780,6 @@ $R(x) = 3x^2 + 36x + 5$. The marginal revenue, when $x = 15$ is
 (C) $90$  
 (D) $126$
 
-Solution video: C6-V174 (specification under Video specifications).
-
 Solution:
 1. $MR = \frac{dR}{dx} = 6x + 36$.
 2. At $x = 15$: $MR = 6(15) + 36 = 126$.
@@ -2780,13 +1787,11 @@ Solution:
 
 Answer: (D) $126$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 6.1, Q8** (medium, p151, (a) solved in a video)
+**Exercise 6.1, Q8** (medium, p151, (a) fully worked solution)
 
 A balloon, which always remains spherical on inflation, is being inflated by pumping in $900$ cubic centimetres of gas per second. Find the rate at which the radius of the balloon increases when the radius is $15$ cm.
-
-Solution video: C6-V164 (specification under Video specifications).
 
 Solution:
 1. Let the radius be $r$ cm and the volume $V$ cubic cm. Then $V = \frac{4}{3}\pi r^3$.
@@ -2796,15 +1801,13 @@ Solution:
 
 Answer: The radius is increasing at $\frac{1}{\pi}$ cm/s.
 
-**Exercise 6.1, Q10** (hard, p151, (a) solved in a video)
+**Exercise 6.1, Q10** (hard, p151, (a) fully worked solution)
 
 A ladder $5$ m long is leaning against a wall. The bottom of the ladder is pulled along the ground, away from the wall, at the rate of $2$ cm/s. How fast is its height on the wall decreasing when the foot of the ladder is $4$ m away from the wall?
 
 Diagram slot (question side): *Ladder leaning against a wall*. A vertical wall and level ground with a straight ladder of length 5 m leaning on the wall; the foot is 4 m from the wall and an arrow shows it being pulled away at 2 cm/s. Drawing: White background. Draw a vertical wall on the left and horizontal ground to its right in INK (#2B2B2B), meeting with a small right angle square. Draw the ladder as a straight segment from the point 4 units right of the corner on the ground to the point 3 units above the corner on the wall (to scale). Label the ladder '5 m'. Below the ground mark the distance from the corner to the foot with a double headed arrow labelled '4 m'. Beside the wall mark the height from the ground to the top of the ladder with a double headed arrow labelled '?'. At the foot draw an arrow pointing right, away from the wall, labelled '2 cm/s'.
 
 Diagram slot (solution side): *Ladder with both rates marked*. The same ladder with the foot distance x = 4 m, the height y = 3 m, the outward rate 2 cm/s at the foot and the downward rate 8/3 cm/s at the top. Drawing: White background. Same layout and scale as the question figure: wall on the left, ground to the right, ladder from (4, 0) to (0, 3), labelled '5 m'. Mark the ground distance with a double headed arrow labelled 'x = 4 m' and the wall height with a double headed arrow labelled 'y = 3 m' in ANSWER green (#009E73). At the foot draw an arrow pointing right labelled '2 cm/s' in INK. At the top draw an arrow pointing down along the wall in ANSWER green labelled '8/3 cm/s'.
-
-Solution video: C6-V166 (specification under Video specifications).
 
 Solution:
 1. Let the foot of the ladder be $x$ m from the wall and the top be $y$ m above the ground. Then $x^2 + y^2 = 25$ at every instant.
@@ -2815,13 +1818,11 @@ Solution:
 
 Answer: The height on the wall is decreasing at $\frac{8}{3}$ cm/s.
 
-**Exercise 6.1, Q11** (medium, p151, (a) solved in a video)
+**Exercise 6.1, Q11** (medium, p151, (a) fully worked solution)
 
 A particle moves along the curve $6y = x^3 + 2$. Find the points on the curve at which the $y$-coordinate is changing $8$ times as fast as the $x$-coordinate.
 
 Diagram slot (solution side): *The two points on the curve*. The curve 6y = x³ + 2 with the points (4, 11) and (−4, −31/3) marked, each with a short segment of slope 8 along the curve. Drawing: White background. Draw axes in INK (#2B2B2B) with x from −5 to 5 and y from −14 to 14 (different unit lengths allowed), ticks at x = −4 and 4 and at y = 11 and y = −31/3. Plot y = (x³ + 2)/6 for x from −4.4 to 4.3 in INK. Mark the points (4, 11) and (−4, −31/3) with ANSWER green (#009E73) dots labelled '(4, 11)' and '(−4, −31/3)'. Through each dot draw a short straight segment of slope 8 in FOCUS pink (#CC79A7), tagged 'slope 8'.
-
-Solution video: C6-V167 (specification under Video specifications).
 
 Solution:
 1. The condition is $\frac{dy}{dt} = 8\frac{dx}{dt}$.
@@ -2832,15 +1833,13 @@ Solution:
 
 Answer: The points are $(4, 11)$ and $\left(-4, -\frac{31}{3}\right)$.
 
-**Exercise 6.1, Q14** (hard, p151, (a) solved in a video)
+**Exercise 6.1, Q14** (hard, p151, (a) fully worked solution)
 
 Sand is pouring from a pipe at the rate of $12\ \text{cm}^3/\text{s}$. The falling sand forms a cone on the ground in such a way that the height of the cone is always one-sixth of the radius of the base. How fast is the height of the sand cone increasing when the height is $4$ cm?
 
 Diagram slot (question side): *Sand falling into a cone*. A pipe above a cone shaped heap of sand on level ground, with the height h and base radius r marked, h equal to one sixth of r, and the sand arriving at 12 cubic cm per second. Drawing: White background. Draw level ground in INK (#2B2B2B). On it draw a low cone: base drawn as a flat ellipse of semi width 6 units, apex 1 unit above the centre of the base. Above the apex draw a vertical pipe opening with a short dotted stream of sand falling to the apex. Mark the height from the centre of the base to the apex with a dashed segment labelled 'h' and a base radius with a segment labelled 'r'. Write 'h = r/6' beside the cone and '12 cm³/s' beside the stream.
 
 Diagram slot (solution side): *Sand cone at height 4 cm*. The sand cone at the instant when the height is 4 cm and the base radius 24 cm, with the volume rate 12 cubic cm per second and the height rate marked upward. Drawing: White background. Same layout as the question figure. Label the dashed height 'h = 4 cm' and the base radius 'r = 6h = 24 cm' in ANSWER green (#009E73). Keep '12 cm³/s' beside the sand stream in INK. At the apex draw a short upward arrow in ANSWER green labelled 'dh/dt = 1/(48π) cm/s'.
-
-Solution video: C6-V170 (specification under Video specifications).
 
 Solution:
 1. Let the radius be $r$ cm and the height $h$ cm. Given $h = \frac{r}{6}$, so $r = 6h$.
@@ -3844,1052 +2843,6 @@ Concept image slot: *Rise and fall on one sheet*. A summary chart linking the si
 1. Is $f(x) = (x + 3)^3$ strictly increasing on $\mathbf{R}$, although $f'(-3) = 0$? Answer: Yes.
 2. For $f(x) = x^2 - 2x$, give one point of $(0, 3)$ at which $f' < 0$. Answer: Any $x$ in $(0, 1)$, for example $x = \frac{1}{2}$.
 
-#### Video C6-V251: Solved: A Linear Function Climbs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V251 (slot M2.S19.T19.C70.VID1) |
-| 2. Title | Solved: A Linear Function Climbs |
-| 3. Covered concept | Proving that a linear function is increasing from the definition |
-| 4. Book pages | 153 |
-| 5. Learning objective | Prove from the definition that a linear function with positive slope is increasing. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 7 |
-| 11. Key takeaway | Starting from a general pair in order and keeping the order through each operation proves increase. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that f of x equals seven x minus three is increasing on the whole real line. Pause and try it first. | $f(x) = 7x - 3$, show increasing on $\mathbf{R}$. |
-| 0:30-1:00 | We use the definition. Take any two real numbers with x one less than x two. Pause and build f of x one and f of x two out of this inequality. | Let $x_1, x_2 \in \mathbf{R}$ with $x_1 < x_2$. |
-| 1:00-1:35 | Multiply by seven, which is positive, so the sign stays. Then subtract three from both sides. | $7x_1 < 7x_2$, then $7x_1 - 3 < 7x_2 - 3$, so $f(x_1) < f(x_2)$. |
-| 1:35-2:00 | Larger inputs give strictly larger outputs, for every pair. So f is strictly increasing, and therefore increasing, on the whole line. | $f$ is strictly increasing on $\mathbf{R}$. |
-
-**8. Equations and diagrams**
-
-- $x_1 < x_2 \Rightarrow 7x_1 - 3 < 7x_2 - 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which definition can you use with two general inputs? | Take two real numbers in order and compare their outputs. |
-| 0:55 | Starting from $x_1 < x_2$, how do you reach $f(x_1)$ and $f(x_2)$? | Multiply by $7$ and subtract $3$: $f(x_1) < f(x_2)$. |
-
-**13. Post-video check**
-
-1. Is $f(x) = 4x + 9$ strictly increasing on $\mathbf{R}$? Answer: Yes.
-2. For $g(x) = 2 - 5x$ and $x_1 < x_2$, which of $g(x_1)$ and $g(x_2)$ is larger? Answer: $g(x_1)$
-
-#### Video C6-V252: Solved: A Cubic that Never Falls
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V252 (slot M2.S21.T21.C77.VID1) |
-| 2. Title | Solved: A Cubic that Never Falls |
-| 3. Covered concept | Increase of a cubic from a completed square in its derivative |
-| 4. Book pages | 154 |
-| 5. Learning objective | Show that a cubic is increasing on the real line using the derivative test. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 8 |
-| 11. Key takeaway | A derivative written as a square plus a positive number is positive everywhere. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that f of x equals x cubed minus three x squared plus four x is increasing on the whole line. Pause and try it first. | $f(x) = x^3 - 3x^2 + 4x$, $x \in \mathbf{R}$. |
-| 0:30-1:00 | Differentiate term by term. | $f'(x) = 3x^2 - 6x + 4$. |
-| 1:00-1:50 | Pause and arrange this as three times a perfect square plus a number. | $f'(x) = 3(x^2 - 2x + 1) + 1 = 3(x - 1)^2 + 1$. |
-| 1:50-2:30 | A square is never negative, so the derivative is at least one at every real number. Hence f is increasing on the whole line. | $f'(x) = 3(x - 1)^2 + 1 > 0$, so $f$ is increasing on $\mathbf{R}$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 3(x - 1)^2 + 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What has to be shown about the derivative? | That it is positive at every real number. |
-| 1:10 | Write $3x^2 - 6x + 4$ as $3(\text{square}) + \text{number}$. | $3(x - 1)^2 + 1$ |
-
-**13. Post-video check**
-
-1. Write $3x^2 + 6x + 5$ in the form $3(x + p)^2 + r$. Answer: $3(x + 1)^2 + 2$
-2. Is $f(x) = x^3 + 3x^2 + 5x$ increasing on $\mathbf{R}$? Answer: Yes, since $f'(x) = 3(x + 1)^2 + 2 > 0$.
-
-#### Video C6-V253: Solved: The Behaviour of Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V253 (slot M2.S21.T21.C79.VID1) |
-| 2. Title | Solved: The Behaviour of Cosine |
-| 3. Covered concept | Increase and decrease of the cosine function on a period |
-| 4. Book pages | 154 to 155 |
-| 5. Learning objective | Prove where the cosine function decreases and increases and why neither holds on a whole period. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 9 |
-| 11. Key takeaway | The sign of sine decides the behaviour of cosine, and a change of behaviour rules out both words on the whole period. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that cos x is decreasing from zero to pi, increasing from pi to two pi, and neither on the whole interval from zero to two pi. Pause and try it first. | $f(x) = \cos x$: (a) $(0, \pi)$ (b) $(\pi, 2\pi)$ (c) $(0, 2\pi)$. |
-| 0:30-1:20 | The derivative is minus sine x. On the first interval sine is positive. Pause and conclude part a. | $f'(x) = -\sin x$; on $(0, \pi)$, $\sin x > 0$, so $f'(x) < 0$: decreasing. |
-| 1:20-2:10 | Between pi and two pi sine is negative. Pause and settle part b. | On $(\pi, 2\pi)$, $\sin x < 0$, so $f'(x) > 0$: increasing. |
-| 2:10-3:00 | On the whole period the function falls on one part and rises on another. So it is neither increasing nor decreasing there. | Neither on $(0, 2\pi)$; graph of $\cos x$ over one period. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = -\sin x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which derivative decides all three parts? | $f'(x) = -\sin x$ |
-| 1:00 | Given $\sin x > 0$ on $(0, \pi)$, what is the sign of $f'(x)$ there, and why does this prove part (a)? | $f'(x) = -\sin x < 0$, and a negative derivative means that $\cos x$ is decreasing. |
-| 1:40 | What is the sign of $f'(x) = -\sin x$ on $(\pi, 2\pi)$, and what does it prove? | $\sin x < 0$ there, so $f'(x) > 0$, which proves that $\cos x$ is increasing. |
-
-**13. Post-video check**
-
-1. Is $f(x) = -\cos x$ increasing or decreasing on $(0, \pi)$? Answer: Increasing.
-2. What is the sign of $-\sin x$ for $x \in (2\pi, 3\pi)$? Answer: Negative.
-
-#### Video C6-V254: Solved: A Quadratic Split at One Point
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V254 (slot M2.S24.T24.C89.VID1) |
-| 2. Title | Solved: A Quadratic Split at One Point |
-| 3. Covered concept | Intervals of increase and decrease of a quadratic |
-| 4. Book pages | 155 |
-| 5. Learning objective | Find the intervals on which a quadratic function increases and decreases. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 10 |
-| 11. Key takeaway | One zero of a linear derivative gives one falling and one rising interval. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find where f of x equals x squared minus four x plus six is increasing and where it is decreasing. Pause and try it first. | $f(x) = x^2 - 4x + 6$. |
-| 0:30-1:15 | Differentiate. Pause and find where the derivative is zero. | $f'(x) = 2x - 4$; then $x = 2$. |
-| 1:15-2:00 | The point two cuts the line into two disjoint intervals. To the left of two the derivative is negative. To the right it is positive. | Number line split at $2$; $f'(x) < 0$ on $(-\infty, 2)$, $f'(x) > 0$ on $(2, \infty)$. |
-| 2:00-2:30 | So f is decreasing from minus infinity to two, and increasing from two to infinity. | Decreasing in $(-\infty, 2)$; increasing in $(2, \infty)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 2x - 4$
-- A number line split at two
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Where could the behaviour change? | Where the derivative is zero. |
-| 0:55 | Solve $2x - 4 = 0$. | $x = 2$ |
-
-**13. Post-video check**
-
-1. On which interval is $f(x) = x^2 - 12x$ decreasing? Answer: $(-\infty, 6)$
-2. On which interval is $f(x) = -x^2 + 8x$ increasing? Answer: $(-\infty, 4)$
-
-#### Video C6-V255: Solved: A Cubic and its Sign Table
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V255 (slot M2.S24.T24.C91.VID1) |
-| 2. Title | Solved: A Cubic and its Sign Table |
-| 3. Covered concept | Intervals of increase and decrease of a cubic using a sign table |
-| 4. Book pages | 155 to 156 |
-| 5. Learning objective | Find the intervals of increase and decrease of a cubic from a sign table. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 11 |
-| 11. Key takeaway | The signs of the factors on each interval give the behaviour of the function. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the intervals where four x cubed minus six x squared minus seventy two x plus thirty is increasing and where it is decreasing. Pause and try it first. | $f(x) = 4x^3 - 6x^2 - 72x + 30$. |
-| 0:30-1:40 | Differentiate. Pause and factorise the derivative. | $f'(x) = 12x^2 - 12x - 72 = 12(x^2 - x - 6) = 12(x - 3)(x + 2)$. |
-| 1:40-2:20 | The derivative vanishes at minus two and three. These points give three disjoint intervals. | Number line marked $-2$ and $3$. |
-| 2:20-3:20 | Pause and find the sign of each factor on each interval. | Sign table: $(-\infty, -2)$: $(-)(-) > 0$; $(-2, 3)$: $(-)(+) < 0$; $(3, \infty)$: $(+)(+) > 0$. |
-| 3:20-4:00 | So f increases before minus two and after three, and decreases between them. On the whole line it is neither increasing nor decreasing. | Increasing in $(-\infty, -2)$ and $(3, \infty)$; decreasing in $(-2, 3)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 12(x - 3)(x + 2)$
-- A sign table with three rows
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What is the first thing to compute? | The derivative, then its zeros. |
-| 0:55 | Factorise $12x^2 - 12x - 72$. | $12(x - 3)(x + 2)$ |
-| 2:35 | What is the sign of $(x - 3)(x + 2)$ on $(-2, 3)$? | Negative. |
-
-**13. Post-video check**
-
-1. If $f'(x) = 6(x - 2)(x + 5)$, on which open interval is $f$ decreasing? Answer: $(-5, 2)$
-2. Find the zeros of $f'(x)$ for $f(x) = x^3 - 27x + 4$. Answer: $x = -3$ and $x = 3$
-
-#### Video C6-V256: Solved: Sine of Three x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V256 (slot M2.S24.T24.C93.VID1) |
-| 2. Title | Solved: Sine of Three x |
-| 3. Covered concept | Intervals of increase and decrease of a sine function on a closed interval |
-| 4. Book pages | 156 to 157 |
-| 5. Learning objective | Find the intervals of increase and decrease of a multiple angle sine function on a closed interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 12 |
-| 11. Key takeaway | Find the zeros inside the interval only, read the signs, then close the intervals by continuity. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find where sine three x is increasing and where it is decreasing, for x from zero to pi by two. Pause and try it first. | $f(x) = \sin 3x$, $x \in \left[0, \frac{\pi}{2}\right]$. |
-| 0:30-1:40 | The derivative is three cos three x. As x runs from zero to pi by two, three x runs from zero to three pi by two. Pause and solve cos three x equal to zero. | $f'(x) = 3\cos 3x = 0$ gives $3x = \frac{\pi}{2}, \frac{3\pi}{2}$, so $x = \frac{\pi}{6}, \frac{\pi}{2}$. |
-| 1:40-2:50 | The point pi by six splits the interval into two pieces. On the first piece three x is below pi by two. On the second it lies between pi by two and three pi by two. Pause and read the two signs. | $f'(x) > 0$ on $\left[0, \frac{\pi}{6}\right)$; $f'(x) < 0$ on $\left(\frac{\pi}{6}, \frac{\pi}{2}\right)$. |
-| 2:50-4:00 | The function is continuous at zero, at pi by six and at pi by two. So the derivative test lets us include those points. It increases up to pi by six and decreases after it. | Increasing on $\left[0, \frac{\pi}{6}\right]$; decreasing on $\left[\frac{\pi}{6}, \frac{\pi}{2}\right]$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 3\cos 3x$
-- A number line from zero to pi by two split at pi by six
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. In what range does $3x$ lie? | $\left[0, \frac{3\pi}{2}\right]$ |
-| 1:05 | Solve $\cos 3x = 0$ with $x \in \left[0, \frac{\pi}{2}\right]$. | $x = \frac{\pi}{6}$ and $x = \frac{\pi}{2}$ |
-| 2:20 | What is the sign of $\cos 3x$ when $\frac{\pi}{6} < x < \frac{\pi}{2}$? | Negative. |
-
-**13. Post-video check**
-
-1. At which point of $\left(0, \frac{\pi}{4}\right)$ is the derivative of $\sin 4x$ zero? Answer: $\frac{\pi}{8}$
-2. Is $\sin 4x$ increasing or decreasing on $\left(0, \frac{\pi}{8}\right)$? Answer: Increasing.
-
-#### Video C6-V257: Solved: Sine Plus Cosine over a Period
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V257 (slot M2.S24.T24.C95.VID1) |
-| 2. Title | Solved: Sine Plus Cosine over a Period |
-| 3. Covered concept | Intervals of increase and decrease of the sum of sine and cosine |
-| 4. Book pages | 157 to 158 |
-| 5. Learning objective | Find the intervals of increase and decrease of the sum of sine and cosine over a full period. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 13 |
-| 11. Key takeaway | Two zeros of the derivative give three intervals, each decided by one test value. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find where sine x plus cos x is increasing or decreasing, for x from zero to two pi. Pause and try it first. | $f(x) = \sin x + \cos x$, $0 \le x \le 2\pi$. |
-| 0:30-1:40 | The derivative is cos x minus sine x. Pause and solve for its zeros in the interval. | $f'(x) = \cos x - \sin x = 0$ gives $\sin x = \cos x$, so $x = \frac{\pi}{4}, \frac{5\pi}{4}$. |
-| 1:40-2:20 | These two points divide the interval into three disjoint pieces. | $\left[0, \frac{\pi}{4}\right)$, $\left(\frac{\pi}{4}, \frac{5\pi}{4}\right)$, $\left(\frac{5\pi}{4}, 2\pi\right]$. |
-| 2:20-3:20 | Pause and test the derivative at zero, at pi and at two pi. | $f'(0) = 1 > 0$, $f'(\pi) = -1 < 0$, $f'(2\pi) = 1 > 0$. |
-| 3:20-4:00 | So f increases on the first and the third pieces and decreases on the middle one. Since f is continuous, the two dividing points may also be included in these intervals. | Increasing in $\left[0, \frac{\pi}{4}\right)$ and $\left(\frac{5\pi}{4}, 2\pi\right]$; decreasing in $\left(\frac{\pi}{4}, \frac{5\pi}{4}\right)$. Note: $\frac{\pi}{4}$ and $\frac{5\pi}{4}$ may be included, by continuity. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \cos x - \sin x$
-- A number line from zero to two pi with two dividing points
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which equation locates the dividing points? | $\cos x = \sin x$ |
-| 1:00 | Solve $\sin x = \cos x$ for $0 \le x \le 2\pi$. | $x = \frac{\pi}{4}$ and $x = \frac{5\pi}{4}$ |
-| 2:35 | What are the signs of $\cos x - \sin x$ at $x = 0$, $\pi$ and $2\pi$? | Positive, negative, positive. |
-
-**13. Post-video check**
-
-1. Solve $\tan x = -1$ for $x \in [0, \pi]$. Answer: $x = \frac{3\pi}{4}$
-2. For $f(x) = \sin x - x$, what is the sign of $f'$ on $(0, \pi)$? Answer: Negative, since $\cos x - 1 < 0$.
-
-#### Video C6-V258: Solved: Slope Three Everywhere
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V258 (slot M2.S22.T22.C81.VID1) |
-| 2. Title | Solved: Slope Three Everywhere |
-| 3. Covered concept | Increase of a linear function by the derivative test |
-| 4. Book pages | 158 |
-| 5. Learning objective | Show that a linear function is increasing using its derivative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q1 |
-| 11. Key takeaway | A constant positive derivative gives increase everywhere. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that f of x equals three x plus seventeen is increasing on the whole line. Pause and try it first. | $f(x) = 3x + 17$, show increasing on $\mathbf{R}$. |
-| 0:30-1:00 | Differentiate. Pause and say what the derivative is. | $f(x) = 3x + 17$. |
-| 1:00-1:30 | The derivative is the constant three, which is positive at every real number. | $f'(x) = 3 > 0$. |
-| 1:30-2:00 | By the derivative test f is increasing on the whole line, in fact strictly. | $f$ is increasing on $\mathbf{R}$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 3 > 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What do you need to check about the derivative? | That it is positive for every real number. |
-| 0:55 | What is $f'(x)$ for $f(x) = 3x + 17$? | $3$ |
-
-**13. Post-video check**
-
-1. Is $f(x) = 8x - 1$ increasing on $\mathbf{R}$? Answer: Yes.
-2. Is $f(x) = 11 - 4x$ increasing or decreasing on $\mathbf{R}$? Answer: Decreasing.
-
-#### Video C6-V259: Solved: An Exponential Climbs
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V259 (slot M2.S22.T22.C83.VID1) |
-| 2. Title | Solved: An Exponential Climbs |
-| 3. Covered concept | Increase of an exponential function |
-| 4. Book pages | 158 |
-| 5. Learning objective | Show that an exponential function with a positive multiple in the exponent is increasing. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q2 |
-| 11. Key takeaway | The derivative of an exponential keeps a positive sign. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that e to the two x is increasing on the whole line. Pause and try it first. | $f(x) = e^{2x}$. |
-| 0:30-1:05 | Pause and differentiate, remembering the chain rule. | $f(x) = e^{2x}$, derivative to be found. |
-| 1:05-1:35 | The derivative is two times e to the two x. An exponential is positive for every real exponent. | $f'(x) = 2e^{2x} > 0$. |
-| 1:35-2:00 | So the derivative is positive everywhere and f is increasing on the whole line. | $f$ is increasing on $\mathbf{R}$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 2e^{2x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which fact about exponentials will you need? | An exponential is always positive. |
-| 1:00 | Differentiate $e^{2x}$. | $2e^{2x}$ |
-
-**13. Post-video check**
-
-1. Differentiate $e^{5x}$. Answer: $5e^{5x}$
-2. Is $e^{-3x}$ increasing or decreasing on $\mathbf{R}$? Answer: Decreasing, since $-3e^{-3x} < 0$.
-
-#### Video C6-V260: Solved: The Behaviour of Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V260 (slot M2.S22.T22.C85.VID1) |
-| 2. Title | Solved: The Behaviour of Sine |
-| 3. Covered concept | Increase and decrease of the sine function from zero to pi |
-| 4. Book pages | 158 |
-| 5. Learning objective | Prove where the sine function increases and decreases between zero and pi. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q3 |
-| 11. Key takeaway | The sign of cosine changes at pi by two, so sine rises and then falls. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that sine x is increasing from zero to pi by two, decreasing from pi by two to pi, and neither on the whole interval from zero to pi. Pause and try it first. | $f(x) = \sin x$: (a) $\left(0, \frac{\pi}{2}\right)$ (b) $\left(\frac{\pi}{2}, \pi\right)$ (c) $(0, \pi)$. |
-| 0:30-1:20 | The derivative is cos x. Pause and decide its sign in the first quadrant, then conclude part a. | $f'(x) = \cos x > 0$ on $\left(0, \frac{\pi}{2}\right)$: increasing. |
-| 1:20-2:10 | Pause and do the same for the second quadrant. | $\cos x < 0$ on $\left(\frac{\pi}{2}, \pi\right)$: decreasing. |
-| 2:10-3:00 | Since sine rises on one part and falls on the other, it is neither increasing nor decreasing on the whole interval from zero to pi. | Neither on $(0, \pi)$; one arch of $\sin x$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \cos x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which function carries the sign information? | $f'(x) = \cos x$ |
-| 0:55 | What is the sign of $\cos x$ on $\left(0, \frac{\pi}{2}\right)$? | Positive. |
-| 1:30 | What is the sign of $\cos x$ on $\left(\frac{\pi}{2}, \pi\right)$? | Negative. |
-
-**13. Post-video check**
-
-1. Is $\cos x$ positive or negative on $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$? Answer: Positive.
-2. Is $\sin x$ increasing or decreasing on $\left(\frac{3\pi}{2}, 2\pi\right)$? Answer: Increasing.
-
-#### Video C6-V261: Solved: Where this Quadratic Turns
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V261 (slot M2.S25.T25.C97.VID1) |
-| 2. Title | Solved: Where this Quadratic Turns |
-| 3. Covered concept | Intervals of increase and decrease of a quadratic |
-| 4. Book pages | 158 |
-| 5. Learning objective | Find where a quadratic function increases and decreases. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q4 |
-| 11. Key takeaway | The sign of a linear derivative changes at its zero. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find where two x squared minus three x is increasing and where it is decreasing. Pause and try it first. | $f(x) = 2x^2 - 3x$. |
-| 0:30-1:15 | Differentiate. Pause and find the zero of the derivative. | $f'(x) = 4x - 3 = 0$ at $x = \frac{3}{4}$. |
-| 1:15-2:00 | Below three quarters the derivative is negative, above three quarters it is positive. | $f'(x) < 0$ for $x < \frac{3}{4}$; $f'(x) > 0$ for $x > \frac{3}{4}$. |
-| 2:00-2:30 | So f increases after three quarters and decreases before it. | Increasing in $\left(\frac{3}{4}, \infty\right)$; decreasing in $\left(-\infty, \frac{3}{4}\right)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 4x - 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Where can the behaviour change? | At the zero of the derivative. |
-| 0:55 | Solve $4x - 3 = 0$. | $x = \frac{3}{4}$ |
-
-**13. Post-video check**
-
-1. Where is $f(x) = 3x^2 - 12x$ increasing? Answer: In $(2, \infty)$.
-2. Where is $f(x) = 5x^2 + 10x$ decreasing? Answer: In $(-\infty, -1)$.
-
-#### Video C6-V262: Solved: A Cubic with Two Turns
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V262 (slot M2.S25.T25.C99.VID1) |
-| 2. Title | Solved: A Cubic with Two Turns |
-| 3. Covered concept | Intervals of increase and decrease of a cubic |
-| 4. Book pages | 158 |
-| 5. Learning objective | Find the intervals of increase and decrease of a cubic by factorising its derivative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q5 |
-| 11. Key takeaway | Two zeros of the derivative of a cubic give three intervals. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find where two x cubed minus three x squared minus thirty six x plus seven is increasing and where it is decreasing. Pause and try it first. | $f(x) = 2x^3 - 3x^2 - 36x + 7$. |
-| 0:30-1:40 | Differentiate and take out six. Pause and factorise the quadratic. | $f'(x) = 6x^2 - 6x - 36 = 6(x^2 - x - 6) = 6(x - 3)(x + 2)$. |
-| 1:40-2:40 | The zeros are minus two and three. Pause and decide the sign of the derivative on the three intervals. | $(-\infty, -2)$: positive; $(-2, 3)$: negative; $(3, \infty)$: positive. |
-| 2:40-3:30 | So f is increasing before minus two and after three, and decreasing between. | Increasing in $(-\infty, -2)$ and $(3, \infty)$; decreasing in $(-2, 3)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 6(x - 3)(x + 2)$
-- A number line marked at minus two and three
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What will you factorise? | The derivative. |
-| 1:05 | Factorise $x^2 - x - 6$. | $(x - 3)(x + 2)$ |
-| 2:10 | Give the three signs from left to right. | Positive, negative, positive. |
-
-**13. Post-video check**
-
-1. Find the zeros of $f'$ for $f(x) = x^3 - 6x^2$. Answer: $x = 0$ and $x = 4$
-2. If $f'(x) = 4(x - 1)(x - 6)$, what is the sign of $f'(3)$? Answer: Negative.
-
-#### Video C6-V263: Solved: Five Functions, Strictly
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V263 (slot M2.S25.T25.C101.VID1) |
-| 2. Title | Solved: Five Functions, Strictly |
-| 3. Covered concept | Intervals of strict increase and decrease of five polynomials |
-| 4. Book pages | 158 |
-| 5. Learning objective | Find the intervals of strict increase and strict decrease of polynomial functions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q6 |
-| 11. Key takeaway | Factorise the derivative fully; squared factors do not change the sign. |
-| 12. Suggested duration | 8 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the intervals in which these five functions are strictly increasing or decreasing. Pause and try them all first. | (a) $x^2 + 2x - 5$ (b) $10 - 6x - 2x^2$ (c) $-2x^3 - 9x^2 - 12x + 1$ (d) $6 - 9x - x^2$ (e) $(x + 1)^3(x - 3)^3$. |
-| 0:40-1:50 | Part a. The derivative is two x plus two, zero at minus one. Negative before it and positive after it. | (a) $f'(x) = 2x + 2$: strictly decreasing in $(-\infty, -1)$, strictly increasing in $(-1, \infty)$. |
-| 1:50-3:00 | Part b. Pause, differentiate and watch the negative coefficient. | (b) $f'(x) = -6 - 4x$, zero at $x = -\frac{3}{2}$: strictly increasing in $\left(-\infty, -\frac{3}{2}\right)$, strictly decreasing in $\left(-\frac{3}{2}, \infty\right)$. |
-| 3:00-4:30 | Part c. The derivative is minus six times x plus one times x plus two. Pause and find the signs, keeping the minus in front. | (c) $f'(x) = -6(x + 1)(x + 2)$: strictly decreasing in $(-\infty, -2)$ and $(-1, \infty)$, strictly increasing in $(-2, -1)$. |
-| 4:30-5:20 | Part d. The derivative is minus nine minus two x, zero at minus nine by two. | (d) $f'(x) = -9 - 2x$: strictly increasing in $\left(-\infty, -\frac{9}{2}\right)$, strictly decreasing in $\left(-\frac{9}{2}, \infty\right)$. |
-| 5:20-6:50 | Part e. Use the product rule and take out the common squares. Pause and simplify. | (e) $f'(x) = 3(x + 1)^2(x - 3)^3 + 3(x + 1)^3(x - 3)^2 = 6(x + 1)^2(x - 3)^2(x - 1)$. |
-| 6:50-8:00 | The squares are never negative, so the sign is that of x minus one. The derivative vanishes at minus one and at three only as single points. So the function is strictly decreasing up to one and strictly increasing after one. | (e) strictly decreasing in $(-\infty, 1)$, strictly increasing in $(1, \infty)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = -6(x + 1)(x + 2)$ for part (c)
-- $f'(x) = 6(x + 1)^2(x - 3)^2(x - 1)$ for part (e)
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try all five first. What do you compute for each? | The derivative, its zeros and its sign between them. |
-| 2:10 | Differentiate $10 - 6x - 2x^2$ and find the zero. | $-6 - 4x$, zero at $x = -\frac{3}{2}$. |
-| 3:30 | On which interval is $-6(x + 1)(x + 2)$ positive? | $(-2, -1)$ |
-| 6:00 | Take out the common factors of $3(x + 1)^2(x - 3)^3 + 3(x + 1)^3(x - 3)^2$. | $6(x + 1)^2(x - 3)^2(x - 1)$ |
-
-**13. Post-video check**
-
-1. Where is $f(x) = x^2 + 8x$ strictly increasing? Answer: In $(-4, \infty)$.
-2. If $f'(x) = (x - 2)^2(x - 9)$, on which side of $9$ is $f$ strictly increasing? Answer: To the right, in $(9, \infty)$.
-3. If $f'(x) = -3(x - 1)(x - 4)$, on which interval is $f$ strictly increasing? Answer: $(1, 4)$
-
-#### Video C6-V264: Solved: A Logarithm Minus a Fraction
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V264 (slot M2.S27.T27.C104.VID1) |
-| 2. Title | Solved: A Logarithm Minus a Fraction |
-| 3. Covered concept | Showing that an expression with a logarithm increases on its domain |
-| 4. Book pages | 158 |
-| 5. Learning objective | Show that a function with a logarithm and a rational term is increasing on its domain. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q7 |
-| 11. Key takeaway | A single fraction shows the sign of every factor. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that y equals log of one plus x, minus two x over two plus x, is increasing for x greater than minus one. Pause and try it first. | $y = \log(1 + x) - \frac{2x}{2 + x}$, $x > -1$. |
-| 0:30-1:30 | Differentiate each term. The quotient rule gives four over two plus x, all squared. | $\frac{dy}{dx} = \frac{1}{1 + x} - \frac{4}{(2 + x)^2}$. |
-| 1:30-2:30 | Pause and combine these into a single fraction. | $\frac{dy}{dx} = \frac{(2 + x)^2 - 4(1 + x)}{(1 + x)(2 + x)^2} = \frac{x^2}{(1 + x)(2 + x)^2}$. |
-| 2:30-3:30 | For x above minus one, one plus x is positive and the square below is positive. The top is never negative, and it is zero only at x equal to zero. So y is increasing throughout its domain. | $\frac{dy}{dx} \ge 0$ for $x > -1$, zero only at $x = 0$; $y$ is increasing. |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = \frac{x^2}{(1 + x)(2 + x)^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What must you show about the derivative? | That it is not negative for any $x > -1$. |
-| 1:50 | Combine $\frac{1}{1 + x} - \frac{4}{(2 + x)^2}$ into one fraction. | $\frac{x^2}{(1 + x)(2 + x)^2}$ |
-
-**13. Post-video check**
-
-1. Combine $\frac{1}{1 + x} - \frac{1}{2 + x}$ into one fraction. Answer: $\frac{1}{(1 + x)(2 + x)}$
-2. What is the sign of $\frac{x^2}{(x + 3)(x + 5)^2}$ for $x > -3$, $x \ne 0$? Answer: Positive.
-
-#### Video C6-V265: Solved: A Squared Product
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V265 (slot M2.S27.T27.C106.VID1) |
-| 2. Title | Solved: A Squared Product |
-| 3. Covered concept | Values of x for which a squared quadratic expression increases |
-| 4. Book pages | 158 |
-| 5. Learning objective | Find where the square of a quadratic expression is increasing. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q8 |
-| 11. Key takeaway | Three zeros of the derivative give four intervals whose signs alternate here. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the values of x for which y equals x times x minus two, all squared, is increasing. Pause and try it first. | $y = [x(x - 2)]^2$. |
-| 0:30-1:30 | Use the chain rule. Pause and write the derivative in factors. | $\frac{dy}{dx} = 2(x^2 - 2x)(2x - 2) = 4x(x - 1)(x - 2)$. |
-| 1:30-2:50 | The zeros are zero, one and two. Pause and find the sign on the four intervals. | $(-\infty, 0)$: negative; $(0, 1)$: positive; $(1, 2)$: negative; $(2, \infty)$: positive. |
-| 2:50-3:30 | So y increases between zero and one and again beyond two. Since y is continuous, the dividing points may be included. | Increasing for $0 < x < 1$ and $x > 2$, that is on $[0, 1]$ and on $[2, \infty)$. |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = 4x(x - 1)(x - 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which rule differentiates the square? | The chain rule. |
-| 0:55 | Factorise $2(x^2 - 2x)(2x - 2)$. | $4x(x - 1)(x - 2)$ |
-| 2:00 | On which of the four intervals is $4x(x - 1)(x - 2)$ positive? | $(0, 1)$ and $(2, \infty)$ |
-
-**13. Post-video check**
-
-1. Find the zeros of the derivative of $y = (x^2 - 6x)^2$. Answer: $x = 0$, $3$ and $6$
-2. Is $y = (x^2 - 6x)^2$ increasing or decreasing on $(0, 3)$? Answer: Increasing.
-
-#### Video C6-V266: Solved: A Trigonometric Quotient
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V266 (slot M2.S27.T27.C108.VID1) |
-| 2. Title | Solved: A Trigonometric Quotient |
-| 3. Covered concept | Increase of a function made of sine, cosine and the angle |
-| 4. Book pages | 158 |
-| 5. Learning objective | Prove that a trigonometric quotient minus the angle is increasing on the first quadrant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q9 |
-| 11. Key takeaway | Combine with the constant before factorising; then each factor has a clear sign. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that y equals four sine theta over two plus cos theta, minus theta, is increasing from zero to pi by two. Pause and try it first. | $y = \frac{4\sin\theta}{2 + \cos\theta} - \theta$ on $\left[0, \frac{\pi}{2}\right]$. |
-| 0:30-1:30 | Apply the quotient rule. The top of the new fraction has a sine squared and a cos squared. | $\frac{dy}{d\theta} = \frac{4\cos\theta(2 + \cos\theta) + 4\sin^2\theta}{(2 + \cos\theta)^2} - 1 = \frac{8\cos\theta + 4}{(2 + \cos\theta)^2} - 1$. |
-| 1:30-2:40 | Pause. Take the one inside the fraction and factorise the new numerator. | $\frac{dy}{d\theta} = \frac{4\cos\theta - \cos^2\theta}{(2 + \cos\theta)^2} = \frac{\cos\theta(4 - \cos\theta)}{(2 + \cos\theta)^2}$. |
-| 2:40-3:25 | Pause and read the sign of each factor inside the first quadrant. | On $\left(0, \frac{\pi}{2}\right)$: $\cos\theta > 0$, $4 - \cos\theta > 0$, $(2 + \cos\theta)^2 > 0$. |
-| 3:25-4:00 | The derivative is positive inside, and y is continuous at both ends. So y is increasing on the closed interval from zero to pi by two. | $\frac{dy}{d\theta} > 0$ on $\left(0, \frac{\pi}{2}\right)$; $y$ is increasing in $\left[0, \frac{\pi}{2}\right]$. |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{d\theta} = \frac{\cos\theta(4 - \cos\theta)}{(2 + \cos\theta)^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which rule and which identity will you need? | The quotient rule and $\sin^2\theta + \cos^2\theta = 1$. |
-| 1:45 | Simplify $\frac{8\cos\theta + 4}{(2 + \cos\theta)^2} - 1$. | $\frac{\cos\theta(4 - \cos\theta)}{(2 + \cos\theta)^2}$ |
-| 2:55 | What is the sign of each factor on $\left(0, \frac{\pi}{2}\right)$? | All are positive. |
-
-**13. Post-video check**
-
-1. Differentiate $\frac{\sin\theta}{2 + \cos\theta}$. Answer: $\frac{2\cos\theta + 1}{(2 + \cos\theta)^2}$
-2. What is the sign of $5 - \cos\theta$ for a real $\theta$? Answer: Positive.
-
-#### Video C6-V267: Solved: The Logarithm Increases
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V267 (slot M2.S27.T27.C110.VID1) |
-| 2. Title | Solved: The Logarithm Increases |
-| 3. Covered concept | Increase of the logarithmic function on the positive reals |
-| 4. Book pages | 159 |
-| 5. Learning objective | Prove that the logarithmic function is increasing for positive inputs. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q10 |
-| 11. Key takeaway | A positive derivative throughout the domain proves the increase. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that the logarithmic function is increasing from zero to infinity. Pause and try it first. | $f(x) = \log x$, $x > 0$. |
-| 0:30-1:05 | Pause and write the derivative. | $f(x) = \log x$. |
-| 1:05-1:35 | The derivative is one over x. For a positive x this is positive. | $f'(x) = \frac{1}{x} > 0$ for $x > 0$. |
-| 1:35-2:00 | So the logarithmic function is increasing on the interval from zero to infinity. | $\log x$ is increasing on $(0, \infty)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{1}{x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What would you have to show about the derivative to prove this? | That it is positive at every $x$ in $(0, \infty)$. |
-| 1:00 | Differentiate $\log x$. | $\frac{1}{x}$ |
-
-**13. Post-video check**
-
-1. Is $f(x) = \log(x - 4)$ increasing on $(4, \infty)$? Answer: Yes.
-2. Is $f(x) = -\log x$ increasing or decreasing on $(0, \infty)$? Answer: Decreasing.
-
-#### Video C6-V268: Solved: Neither Way on a Short Interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V268 (slot M2.S29.T29.C114.VID1) |
-| 2. Title | Solved: Neither Way on a Short Interval |
-| 3. Covered concept | Showing that a quadratic is neither strictly increasing nor decreasing |
-| 4. Book pages | 159 |
-| 5. Learning objective | Prove that a quadratic is neither strictly increasing nor strictly decreasing on an interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q11 |
-| 11. Key takeaway | A change of sign of the derivative inside the interval settles the matter. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that x squared minus x plus one is neither strictly increasing nor decreasing from minus one to one. Pause and try it first. | $f(x) = x^2 - x + 1$ on $(-1, 1)$. |
-| 0:30-1:20 | Differentiate. Pause and find where the derivative changes sign. | $f'(x) = 2x - 1$, zero at $x = \frac{1}{2}$. |
-| 1:20-2:10 | Before one half the derivative is negative and after it the derivative is positive. | $f'(x) < 0$ on $\left(-1, \frac{1}{2}\right)$; $f'(x) > 0$ on $\left(\frac{1}{2}, 1\right)$. |
-| 2:10-3:00 | So f is strictly decreasing on the first part and strictly increasing on the second. Therefore it is neither on the whole interval. | Neither strictly increasing nor strictly decreasing on $(-1, 1)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 2x - 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What would you have to find to disprove both properties? | A part where the function falls and a part where it rises. |
-| 0:55 | Where is $2x - 1 = 0$, and is that point inside $(-1, 1)$? | At $x = \frac{1}{2}$, which is inside. |
-
-**13. Post-video check**
-
-1. At which point does the derivative of $x^2 - 3x$ change sign? Answer: At $x = \frac{3}{2}$.
-2. Is $f(x) = x^2 - 3x$ strictly increasing on $(0, 3)$? Answer: No.
-
-#### Video C6-V269: Solved: Which Functions Decrease?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V269 (slot M2.S29.T29.C116.VID1) |
-| 2. Title | Solved: Which Functions Decrease? |
-| 3. Covered concept | Testing four trigonometric functions for decrease on the first quadrant |
-| 4. Book pages | 159 |
-| 5. Learning objective | Identify every function in a list that decreases on the first quadrant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q12 |
-| 11. Key takeaway | Track the range of the inner angle before judging the sign. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Which of cos x, cos two x, cos three x and tan x are decreasing from zero to pi by two? Pause and test each one. | (A) $\cos x$ (B) $\cos 2x$ (C) $\cos 3x$ (D) $\tan x$ on $\left(0, \frac{\pi}{2}\right)$. |
-| 0:30-1:30 | For cos x the derivative is minus sine x. Pause and do cos two x yourself, watching the range of two x. | (A) $-\sin x < 0$. (B) $-2\sin 2x < 0$ since $2x \in (0, \pi)$. |
-| 1:30-2:50 | For cos three x the angle three x runs up to three pi by two. Pause and decide whether the sign stays the same. | (C) $-3\sin 3x < 0$ on $\left(0, \frac{\pi}{3}\right)$ but $> 0$ on $\left(\frac{\pi}{3}, \frac{\pi}{2}\right)$. |
-| 2:50-3:30 | The derivative of tan x is sec squared x, which is positive. So tan x increases. | (D) $\sec^2 x > 0$. |
-| 3:30-4:00 | Two of the options are correct, A and B. Always test every option. | Correct: (A) and (B). |
-
-**8. Equations and diagrams**
-
-- $-\sin x$, $-2\sin 2x$, $-3\sin 3x$, $\sec^2 x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. May more than one option be correct? | Yes, every option must be tested. |
-| 1:00 | What is the sign of $-2\sin 2x$ on $\left(0, \frac{\pi}{2}\right)$? | Negative. |
-| 2:05 | Does $-3\sin 3x$ keep one sign on $\left(0, \frac{\pi}{2}\right)$? | No, it changes at $x = \frac{\pi}{3}$. |
-
-**13. Post-video check**
-
-1. Is $\sin 2x$ decreasing on $\left(\frac{\pi}{4}, \frac{\pi}{2}\right)$? Answer: Yes, since $2\cos 2x < 0$ there.
-2. Is $\cot x$ increasing or decreasing on $\left(0, \frac{\pi}{2}\right)$? Answer: Decreasing.
-
-#### Video C6-V270: Solved: A Hundredth Power Plus Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V270 (slot M2.S29.T29.C118.VID1) |
-| 2. Title | Solved: A Hundredth Power Plus Sine |
-| 3. Covered concept | Ruling out decrease on three intervals |
-| 4. Book pages | 159 |
-| 5. Learning objective | Decide on which given intervals a function is decreasing by bounding its derivative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q13 |
-| 11. Key takeaway | A large positive term outweighs a cosine, which is never below minus one. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | On which of these intervals is x to the hundred plus sine x minus one decreasing: zero to one, pi by two to pi, zero to pi by two, or none of these? Pause and try it first. | $f(x) = x^{100} + \sin x - 1$: (A) $(0, 1)$ (B) $\left(\frac{\pi}{2}, \pi\right)$ (C) $\left(0, \frac{\pi}{2}\right)$ (D) None of these. |
-| 0:30-1:00 | Differentiate. | $f'(x) = 100x^{99} + \cos x$. |
-| 1:00-1:50 | Pause and decide the sign on zero to one. Notice that one is less than pi by two. | On $(0, 1)$: $100x^{99} > 0$ and $\cos x > 0$, so $f'(x) > 0$. |
-| 1:50-3:00 | From pi by two to pi cos x is negative, but never below minus one. Pause and compare it with the power term. | On $\left(\frac{\pi}{2}, \pi\right)$: $100x^{99} > 100$ and $\cos x > -1$, so $f'(x) > 0$. |
-| 3:00-4:00 | On zero to pi by two both terms are positive again. The function increases on all three intervals, so the answer is D. | On $\left(0, \frac{\pi}{2}\right)$: $f'(x) > 0$. Answer: (D). |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 100x^{99} + \cos x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What do you need for the function to decrease? | A negative derivative. |
-| 1:10 | What is the sign of $100x^{99} + \cos x$ on $(0, 1)$? | Positive. |
-| 2:15 | On $\left(\frac{\pi}{2}, \pi\right)$, which is larger in size, $100x^{99}$ or $\cos x$? | $100x^{99}$, which exceeds $100$. |
-
-**13. Post-video check**
-
-1. What is the sign of $8x^7 + \cos x$ on $(0, 1)$? Answer: Positive.
-2. Is $f(x) = x^{50} + x$ increasing or decreasing on $(0, 1)$? Answer: Increasing.
-
-#### Video C6-V271: Solved: Choosing the Constant a
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V271 (slot M2.S29.T29.C120.VID1) |
-| 2. Title | Solved: Choosing the Constant a |
-| 3. Covered concept | Values of a constant that make a quadratic increase on an interval |
-| 4. Book pages | 159 |
-| 5. Learning objective | Find all values of a constant for which a quadratic increases on a closed interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q14 |
-| 11. Key takeaway | The smallest value of the derivative on the interval controls the constant. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For what values of a is x squared plus a x plus one increasing on the closed interval from one to two? Pause and try it first. | $f(x) = x^2 + ax + 1$ on $[1, 2]$. |
-| 0:30-1:20 | The derivative is two x plus a. Pause and find the range of this expression when x is between one and two. | $f'(x) = 2x + a$; for $x \in (1, 2)$, $2 + a < 2x + a < 4 + a$. |
-| 1:20-2:20 | We need the derivative to be at least zero inside the interval. Pause and write the condition. | $f'(x) \ge 0$ on $(1, 2)$ exactly when $2 + a \ge 0$. |
-| 2:20-3:30 | So a is at least minus two. At a equal to minus two the derivative is two x minus two, positive inside, so this value works. Below minus two the function falls near one. | $a \ge -2$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 2x + a$
-- $2 + a \ge 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which condition on the derivative do you need? | $f'(x) \ge 0$ on $(1, 2)$. |
-| 0:55 | Between which values does $2x + a$ lie for $1 < x < 2$? | Between $2 + a$ and $4 + a$. |
-| 1:50 | Write the condition on $a$. | $2 + a \ge 0$ |
-
-**13. Post-video check**
-
-1. For which $b$ is $f(x) = x^2 + bx$ increasing on $[2, 5]$? Answer: $b \ge -4$
-2. For which $b$ is $f(x) = x^2 + bx$ decreasing on $[0, 3]$? Answer: $b \le -6$
-
-#### Video C6-V272: Solved: x Plus Its Reciprocal
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V272 (slot M2.S29.T29.C122.VID1) |
-| 2. Title | Solved: x Plus Its Reciprocal |
-| 3. Covered concept | Increase of x plus its reciprocal away from the middle interval |
-| 4. Book pages | 159 |
-| 5. Learning objective | Prove that a number plus its reciprocal increases on any interval disjoint from the closed interval from minus one to one. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q15 |
-| 11. Key takeaway | The condition on the interval is exactly what makes the derivative positive. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Let I be any interval disjoint from the closed interval from minus one to one. Prove that x plus one over x is increasing on I. Pause and try it first. | $f(x) = x + \frac{1}{x}$ on $I$, where $I$ is disjoint from $[-1, 1]$. |
-| 0:30-1:20 | Zero is not in I, so f is differentiable there. Pause and write the derivative as one fraction. | $f'(x) = 1 - \frac{1}{x^2} = \frac{x^2 - 1}{x^2}$. |
-| 1:20-2:20 | What does disjoint from minus one to one tell us about a point of I? Pause and answer. | For $x \in I$: $x < -1$ or $x > 1$, so $x^2 > 1$. |
-| 2:20-3:00 | So the top and bottom are both positive, the derivative is positive throughout I, and f is increasing on I. | $f'(x) > 0$ on $I$; $f$ is increasing on $I$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{x^2 - 1}{x^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What would you have to show about the derivative on $I$? | That $f'(x)$ exists and is positive at every point of $I$. |
-| 0:55 | Write $1 - \frac{1}{x^2}$ as one fraction. | $\frac{x^2 - 1}{x^2}$ |
-| 1:45 | If $x \in I$, what can you say about $x^2$? | $x^2 > 1$ |
-
-**13. Post-video check**
-
-1. Is $f(x) = x - \frac{1}{x}$ increasing for $x > 0$? Answer: Yes, since $f'(x) = 1 + \frac{1}{x^2} > 0$.
-2. For $f(x) = x + \frac{25}{x}$, for which positive $x$ is $f'(x) > 0$? Answer: $x > 5$
-
-#### Video C6-V273: Solved: Logarithm of Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V273 (slot M2.S29.T29.C124.VID1) |
-| 2. Title | Solved: Logarithm of Sine |
-| 3. Covered concept | Increase and decrease of the logarithm of sine |
-| 4. Book pages | 159 |
-| 5. Learning objective | Prove where the logarithm of sine increases and decreases. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q16 |
-| 11. Key takeaway | The logarithm of a function has derivative equal to the derivative of the function divided by the function. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that log sine x is increasing from zero to pi by two and decreasing from pi by two to pi. Pause and try it first. | $f(x) = \log \sin x$. |
-| 0:30-1:15 | On zero to pi sine is positive, so the logarithm is defined. Pause and differentiate. | $f'(x) = \frac{\cos x}{\sin x} = \cot x$. |
-| 1:15-2:00 | Cot x is positive in the first quadrant and negative in the second. | $\cot x > 0$ on $\left(0, \frac{\pi}{2}\right)$; $\cot x < 0$ on $\left(\frac{\pi}{2}, \pi\right)$. |
-| 2:00-2:30 | So f increases on the first interval and decreases on the second. | Increasing on $\left(0, \frac{\pi}{2}\right)$; decreasing on $\left(\frac{\pi}{2}, \pi\right)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \cot x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Where is the function defined between $0$ and $\pi$? | Everywhere in $(0, \pi)$, since $\sin x > 0$. |
-| 0:55 | Differentiate $\log \sin x$. | $\cot x$ |
-
-**13. Post-video check**
-
-1. Differentiate $\log(x^2 + 1)$. Answer: $\frac{2x}{x^2 + 1}$
-2. What is the sign of $\cot x$ on $\left(\pi, \frac{3\pi}{2}\right)$? Answer: Positive.
-
-#### Video C6-V274: Solved: Logarithm of the Size of Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V274 (slot M2.S29.T29.C126.VID1) |
-| 2. Title | Solved: Logarithm of the Size of Cosine |
-| 3. Covered concept | Behaviour of the logarithm of the modulus of cosine |
-| 4. Book pages | 159 |
-| 5. Learning objective | Prove where the logarithm of the modulus of cosine decreases and increases. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q17 |
-| 11. Key takeaway | The modulus does not change the form of the logarithmic derivative. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that log of mod cos x is decreasing from zero to pi by two and increasing from three pi by two to two pi. Pause and try it first. | $f(x) = \log \vert \cos x\vert $. |
-| 0:30-1:20 | Where cos x is not zero, the derivative of log mod u is u dash over u. Pause and apply this. | $f'(x) = \frac{-\sin x}{\cos x} = -\tan x$. |
-| 1:20-2:10 | In the first quadrant tan x is positive. Pause and conclude. | On $\left(0, \frac{\pi}{2}\right)$: $f'(x) = -\tan x < 0$. |
-| 2:10-3:00 | In the fourth quadrant tan x is negative, so the derivative is positive. This gives both claims. | On $\left(\frac{3\pi}{2}, 2\pi\right)$: $-\tan x > 0$. Decreasing, then increasing. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = -\tan x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. At which points is the function not defined? | Where $\cos x = 0$. |
-| 0:55 | Differentiate $\log \vert \cos x\vert $. | $-\tan x$ |
-| 1:40 | What is the sign of $f'(x) = -\tan x$ on $\left(0, \frac{\pi}{2}\right)$, and what does it prove? | $\tan x > 0$ there, so $f'(x) < 0$, which proves that $f$ is decreasing. |
-
-**13. Post-video check**
-
-1. What is the sign of $\tan x$ on $\left(\frac{\pi}{2}, \pi\right)$? Answer: Negative.
-2. Differentiate $\log |\sin x|$ where $\sin x \ne 0$. Answer: $\cot x$
-
-#### Video C6-V275: Solved: A Cubic with a Flat Spot
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V275 (slot M2.S29.T29.C128.VID1) |
-| 2. Title | Solved: A Cubic with a Flat Spot |
-| 3. Covered concept | Increase of a cubic whose derivative vanishes once |
-| 4. Book pages | 159 |
-| 5. Learning objective | Prove that a cubic whose derivative is a multiple of a square is increasing on the real line. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q18 |
-| 11. Key takeaway | A derivative that is a multiple of a square gives increase, even though it vanishes once. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that x cubed minus three x squared plus three x minus one hundred is increasing on the whole line. Pause and try it first. | $f(x) = x^3 - 3x^2 + 3x - 100$. |
-| 0:30-1:15 | Differentiate. Pause and factorise. | $f'(x) = 3x^2 - 6x + 3 = 3(x - 1)^2$. |
-| 1:15-2:00 | A square is never negative, so the derivative is at least zero for every real x. It is zero only at one. | $f'(x) \ge 0$ for all $x$; $f'(x) = 0$ only at $x = 1$. |
-| 2:00-2:30 | By the derivative test f is increasing on the whole line. | $f$ is increasing in $\mathbf{R}$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 3(x - 1)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which sign of the derivative do you need? | Never negative. |
-| 0:55 | Factorise $3x^2 - 6x + 3$. | $3(x - 1)^2$ |
-
-**13. Post-video check**
-
-1. Is $f(x) = x^3 + 6x^2 + 12x$ increasing on $\mathbf{R}$? Answer: Yes, since $f'(x) = 3(x + 2)^2 \ge 0$.
-2. At how many points is the derivative of $x^3 - 9x^2 + 27x$ zero? Answer: At one point, $x = 3$.
-
-#### Video C6-V276: Solved: A Square Times a Decaying Exponential
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V276 (slot M2.S29.T29.C130.VID1) |
-| 2. Title | Solved: A Square Times a Decaying Exponential |
-| 3. Covered concept | Interval of increase of a product with a decaying exponential |
-| 4. Book pages | 159 |
-| 5. Learning objective | Find the interval on which a product of a square and a decaying exponential increases. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.2 Q19 |
-| 11. Key takeaway | Drop the positive exponential and judge the remaining factors. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | In which interval is x squared times e to the minus x increasing: the whole line, minus two to zero, two to infinity, or zero to two? Pause and try it first. | $y = x^2 e^{-x}$: (A) $(-\infty, \infty)$ (B) $(-2, 0)$ (C) $(2, \infty)$ (D) $(0, 2)$. |
-| 0:30-1:20 | Use the product rule. Pause and take out the common factors. | $\frac{dy}{dx} = 2xe^{-x} - x^2 e^{-x} = x(2 - x)e^{-x}$. |
-| 1:20-2:20 | The exponential is always positive. Pause and find where x times two minus x is positive. | $x(2 - x) > 0$ exactly when $0 < x < 2$. |
-| 2:20-3:00 | So y increases on the interval from zero to two, which is option D. | Answer: (D) $(0, 2)$. |
-
-**8. Equations and diagrams**
-
-- $\frac{dy}{dx} = x(2 - x)e^{-x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which factor of the derivative can never change sign? | $e^{-x}$ |
-| 0:55 | Factorise $2xe^{-x} - x^2 e^{-x}$. | $x(2 - x)e^{-x}$ |
-| 1:45 | Where is $x(2 - x) > 0$? | On $(0, 2)$. |
-
-**13. Post-video check**
-
-1. Differentiate $xe^{-x}$. Answer: $(1 - x)e^{-x}$
-2. On which interval is $xe^{-x}$ increasing? Answer: $(-\infty, 1)$
-
 ### Tool specifications
 
 #### Tool M12-CH06-T02: Slope Sign, Rise and Fall
@@ -5146,8 +3099,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: one 200 ms puls
 
 Show that the function given by $f(x) = 7x - 3$ is increasing on $\mathbf{R}$.
 
-Solution video: C6-V251 (specification under Video specifications).
-
 Solution:
 1. Let $x_1$ and $x_2$ be any two numbers in $\mathbf{R}$ with $x_1 < x_2$.
 2. Multiplying by the positive number $7$ keeps the order: $7x_1 < 7x_2$.
@@ -5161,8 +3112,6 @@ Answer: By the definition, $f$ is strictly increasing on $\mathbf{R}$, and there
 Show that the function $f$ given by  
 $f(x) = x^3 - 3x^2 + 4x$, $x \in \mathbf{R}$  
 is increasing on $\mathbf{R}$.
-
-Solution video: C6-V252 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 3x^2 - 6x + 4$.
@@ -5180,8 +3129,6 @@ Prove that the function given by $f(x) = \cos x$ is
 
 Diagram slot (solution side): *Cosine falls and then rises on one period*. The graph of $y = \cos x$ on $(0, 2\pi)$, coloured as decreasing on $(0, \pi)$ and increasing on $(\pi, 2\pi)$. Drawing: White background, 16:9. Axes with x from 0 to 6.6 and y from −1.4 to 1.4, axis names 'x' and 'y', origin 'O', x ticks labelled 'π' and '2π', y ticks labelled '1' and '−1'. Draw y = cos x from x = 0 to x = 2π with hollow circles at (0, 1) and (2π, 1): the part on (0, π) in orange (#E69F00) tagged 'decreasing', the part on (π, 2π) in blue (#0072B2) tagged 'increasing'. Dashed grey (#6B7280) vertical line at x = π.
 
-Solution video: C6-V253 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = -\sin x$.
 2. (a) For each $x \in (0, \pi)$ we have $\sin x > 0$, so $f'(x) < 0$. Hence $f$ is decreasing in $(0, \pi)$.
@@ -5198,8 +3145,6 @@ Find the intervals in which the function $f$ given by $f(x) = x^2 - 4x + 6$ is
 
 Diagram slot (solution side): *Number line split at 2*. A number line split at $2$, decreasing to the left with $f'(x) < 0$ and increasing to the right with $f'(x) > 0$. Drawing: White background, strip 4:1. A horizontal line with arrow heads at both ends labelled '−∞' and '+∞', one tick labelled '2'. Above the left piece 'f′ < 0' and below it 'decreasing' in orange (#E69F00). Above the right piece 'f′ > 0' and below it 'increasing' in blue (#0072B2).
 
-Solution video: C6-V254 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = 2x - 4$.
 2. $f'(x) = 0$ gives $x = 2$. The point $x = 2$ divides the real line into the disjoint intervals $(-\infty, 2)$ and $(2, \infty)$.
@@ -5215,8 +3160,6 @@ Find the intervals in which the function $f$ given by $f(x) = 4x^3 - 6x^2 - 72x 
 (b) decreasing.
 
 Diagram slot (solution side): *Number line split at minus 2 and 3*. A number line split at $-2$ and $3$ with $f'$ positive, negative and positive on the three pieces. Drawing: White background, strip 4:1. A horizontal line with arrow heads at both ends labelled '−∞' and '+∞', ticks labelled '−2' and '3'. Above the three pieces 'f′ > 0', 'f′ < 0', 'f′ > 0'. Below them 'increasing' in blue (#0072B2), 'decreasing' in orange (#E69F00), 'increasing' in blue.
-
-Solution video: C6-V255 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 12x^2 - 12x - 72 = 12(x^2 - x - 6) = 12(x - 3)(x + 2)$.
@@ -5236,8 +3179,6 @@ Find intervals in which the function given by $f(x) = \sin 3x$, $x \in \left[0, 
 
 Diagram slot (solution side): *Interval from 0 to pi by 2 split at pi by 6*. The interval $\left[0, \frac{\pi}{2}\right]$ split at $\frac{\pi}{6}$, increasing before it and decreasing after it. Drawing: White background, strip 4:1. A horizontal segment with filled dots at its ends labelled '0' and 'π/2', and one tick at one third of its length labelled 'π/6'. Above the first piece 'f′ > 0' and below it 'increasing' in blue (#0072B2). Above the second piece 'f′ < 0' and below it 'decreasing' in orange (#E69F00).
 
-Solution video: C6-V256 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = 3\cos 3x$.
 2. $f'(x) = 0$ gives $\cos 3x = 0$. As $x \in \left[0, \frac{\pi}{2}\right]$ implies $3x \in \left[0, \frac{3\pi}{2}\right]$, we get $3x = \frac{\pi}{2}, \frac{3\pi}{2}$, so $x = \frac{\pi}{6}$ and $\frac{\pi}{2}$.
@@ -5256,8 +3197,6 @@ $f(x) = \sin x + \cos x$, $0 \le x \le 2\pi$
 is increasing or decreasing.
 
 Diagram slot (solution side): *One period split at pi by 4 and 5 pi by 4*. The interval $[0, 2\pi]$ split at $\frac{\pi}{4}$ and $\frac{5\pi}{4}$ with $f'$ positive, negative and positive on the three pieces. Drawing: White background, strip 4:1. A horizontal segment with filled dots at its ends labelled '0' and '2π', ticks at one eighth and five eighths of its length labelled 'π/4' and '5π/4'. Above the three pieces 'f′ > 0', 'f′ < 0', 'f′ > 0'. Below them 'increasing' in blue (#0072B2), 'decreasing' in orange (#E69F00), 'increasing' in blue.
-
-Solution video: C6-V257 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = \cos x - \sin x$.
@@ -5279,8 +3218,6 @@ Show that the function given by $f(x) = \sin x$ is
 (c) neither increasing nor decreasing in $(0, \pi)$
 
 Diagram slot (solution side): *Sine rises and then falls from 0 to pi*. The graph of $y = \sin x$ on $(0, \pi)$, coloured as increasing on $\left(0, \frac{\pi}{2}\right)$ and decreasing on $\left(\frac{\pi}{2}, \pi\right)$. Drawing: White background, 16:9. Axes with x from 0 to 3.5 and y from 0 to 1.3, axis names 'x' and 'y', origin 'O', x ticks labelled 'π/2' and 'π', y tick labelled '1'. Draw y = sin x from x = 0 to x = π with hollow circles at both ends: the first half in blue (#0072B2) tagged 'increasing', the second half in orange (#E69F00) tagged 'decreasing'. Dashed grey (#6B7280) vertical line at x = π/2.
-
-Solution video: C6-V260 (specification under Video specifications).
 
 Hints:
 1. Which function tells you whether $\sin x$ is rising or falling?
@@ -5305,8 +3242,6 @@ Find the intervals in which the function $f$ given by $f(x) = 2x^3 - 3x^2 - 36x 
 (a) increasing  
 (b) decreasing
 
-Solution video: C6-V262 (specification under Video specifications).
-
 Hints:
 1. Differentiate, then take out any common numerical factor.
 2. Factorise the quadratic and find the points where $f'(x) = 0$.
@@ -5326,8 +3261,6 @@ Common wrong responses:
 **Exercise 6.2, Q7** (medium, p158, (b) guided practice with hints)
 
 Show that $y = \log(1 + x) - \frac{2x}{2 + x}$, $x > -1$, is an increasing function of $x$ throughout its domain.
-
-Solution video: C6-V264 (specification under Video specifications).
 
 Hints:
 1. Differentiate both terms; the second needs the quotient rule.
@@ -5349,8 +3282,6 @@ Common wrong responses:
 
 Find the values of $x$ for which $y = [x(x - 2)]^2$ is an increasing function.
 
-Solution video: C6-V265 (specification under Video specifications).
-
 Hints:
 1. Write $y = (x^2 - 2x)^2$ and use the chain rule.
 2. Factorise $\frac{dy}{dx}$ completely. How many zeros does it have?
@@ -5371,8 +3302,6 @@ Common wrong responses:
 **Exercise 6.2, Q11** (medium, p159, (b) guided practice with hints)
 
 Prove that the function $f$ given by $f(x) = x^2 - x + 1$ is neither strictly increasing nor decreasing on $(-1, 1)$.
-
-Solution video: C6-V268 (specification under Video specifications).
 
 Hints:
 1. Where is $f'(x) = 0$? Does that point lie inside $(-1, 1)$?
@@ -5399,8 +3328,6 @@ Which of the following functions are decreasing on $\left(0, \frac{\pi}{2}\right
 (C) $\cos 3x$  
 (D) $\tan x$
 
-Solution video: C6-V269 (specification under Video specifications).
-
 Hints:
 1. A function is decreasing here if its derivative is negative on the whole of $\left(0, \frac{\pi}{2}\right)$.
 2. For each cosine, find the range of the angle inside it.
@@ -5422,8 +3349,6 @@ Common wrong responses:
 
 Let I be any interval disjoint from $[-1, 1]$. Prove that the function $f$ given by $f(x) = x + \frac{1}{x}$ is increasing on I.
 
-Solution video: C6-V272 (specification under Video specifications).
-
 Hints:
 1. Is $f$ defined and differentiable at every point of $I$?
 2. Write $f'(x)$ as a single fraction.
@@ -5444,8 +3369,6 @@ Common wrong responses:
 **Exercise 6.2, Q17** (medium, p159, (b) guided practice with hints)
 
 Prove that the function $f$ given by $f(x) = \log |\cos x|$ is decreasing on $\left(0, \frac{\pi}{2}\right)$ and increasing on $\left(\frac{3\pi}{2}, 2\pi\right)$.
-
-Solution video: C6-V274 (specification under Video specifications).
 
 Hints:
 1. Where $u \ne 0$, what is the derivative of $\log |u|$?
@@ -5471,8 +3394,6 @@ The interval in which $y = x^2 e^{-x}$ is increasing is
 (C) $(2, \infty)$  
 (D) $(0, 2)$
 
-Solution video: C6-V276 (specification under Video specifications).
-
 Hints:
 1. Use the product rule.
 2. Take $x e^{-x}$ out as a common factor.
@@ -5495,8 +3416,6 @@ Common wrong responses:
 
 Show that the function given by $f(x) = 3x + 17$ is increasing on $\mathbf{R}$.
 
-Solution video: C6-V258 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = 3$.
 2. $f'(x) > 0$ for every $x \in \mathbf{R}$, so $f$ is increasing (indeed strictly increasing) on $\mathbf{R}$.
@@ -5506,8 +3425,6 @@ Answer: $f'(x) = 3 > 0$, so $f$ is increasing on $\mathbf{R}$.
 **Exercise 6.2, Q2** (easy, p158, (c) independent practice)
 
 Show that the function given by $f(x) = e^{2x}$ is increasing on $\mathbf{R}$.
-
-Solution video: C6-V259 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 2e^{2x}$.
@@ -5521,8 +3438,6 @@ Find the intervals in which the function $f$ given by $f(x) = 2x^2 - 3x$ is
 (a) increasing  
 (b) decreasing
 
-Solution video: C6-V261 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = 4x - 3$, which is zero at $x = \frac{3}{4}$.
 2. $f'(x) > 0$ for $x > \frac{3}{4}$ and $f'(x) < 0$ for $x < \frac{3}{4}$.
@@ -5533,8 +3448,6 @@ Answer: (a) increasing in $\left(\frac{3}{4}, \infty\right)$. (b) decreasing in 
 
 Prove that the logarithmic function is increasing on $(0, \infty)$.
 
-Solution video: C6-V267 (specification under Video specifications).
-
 Solution:
 1. Let $f(x) = \log x$ for $x > 0$. Then $f'(x) = \frac{1}{x}$.
 2. For every $x \in (0, \infty)$ we have $\frac{1}{x} > 0$.
@@ -5544,8 +3457,6 @@ Answer: $f'(x) = \frac{1}{x} > 0$ on $(0, \infty)$, so the logarithmic function 
 **Exercise 6.2, Q16** (easy, p159, (c) independent practice)
 
 Prove that the function $f$ given by $f(x) = \log \sin x$ is increasing on $\left(0, \frac{\pi}{2}\right)$ and decreasing on $\left(\frac{\pi}{2}, \pi\right)$.
-
-Solution video: C6-V273 (specification under Video specifications).
 
 Solution:
 1. On $(0, \pi)$, $\sin x > 0$, so $f$ is defined and $f'(x) = \frac{\cos x}{\sin x} = \cot x$.
@@ -5558,17 +3469,15 @@ Answer: $f'(x) = \cot x$ is positive on $\left(0, \frac{\pi}{2}\right)$ and nega
 
 Prove that the function given by $f(x) = x^3 - 3x^2 + 3x - 100$ is increasing in $\mathbf{R}$.
 
-Solution video: C6-V275 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = 3x^2 - 6x + 3 = 3(x - 1)^2$.
 2. $f'(x) \ge 0$ for every $x \in \mathbf{R}$, with equality only at $x = 1$.
 
 Answer: $f'(x) = 3(x - 1)^2 \ge 0$, so $f$ is increasing in $\mathbf{R}$.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 6.2, Q6** (medium, p158, (a) solved in a video)
+**Exercise 6.2, Q6** (medium, p158, (a) fully worked solution)
 
 Find the intervals in which the following functions are strictly increasing or decreasing:  
 (a) $x^2 + 2x - 5$  
@@ -5576,8 +3485,6 @@ Find the intervals in which the following functions are strictly increasing or d
 (c) $-2x^3 - 9x^2 - 12x + 1$  
 (d) $6 - 9x - x^2$  
 (e) $(x + 1)^3 (x - 3)^3$
-
-Solution video: C6-V263 (specification under Video specifications).
 
 Solution:
 1. (a) $f'(x) = 2x + 2$, zero at $x = -1$. $f'(x) < 0$ for $x < -1$ and $f'(x) > 0$ for $x > -1$.
@@ -5593,11 +3500,9 @@ Answer: (a) strictly decreasing in $(-\infty, -1)$, strictly increasing in $(-1,
 (d) strictly increasing in $\left(-\infty, -\frac{9}{2}\right)$, strictly decreasing in $\left(-\frac{9}{2}, \infty\right)$.
 (e) strictly increasing in $(1, 3)$ and $(3, \infty)$, and strictly decreasing in $(-\infty, -1)$ and $(-1, 1)$; in fact strictly increasing in $(1, \infty)$ and strictly decreasing in $(-\infty, 1)$.
 
-**Exercise 6.2, Q9** (hard, p158, (a) solved in a video)
+**Exercise 6.2, Q9** (hard, p158, (a) fully worked solution)
 
 Prove that $y = \frac{4\sin\theta}{(2 + \cos\theta)} - \theta$ is an increasing function of $\theta$ in $\left[0, \frac{\pi}{2}\right]$.
-
-Solution video: C6-V266 (specification under Video specifications).
 
 Solution:
 1. $\frac{dy}{d\theta} = \frac{4\cos\theta(2 + \cos\theta) - 4\sin\theta(-\sin\theta)}{(2 + \cos\theta)^2} - 1$.
@@ -5608,15 +3513,13 @@ Solution:
 
 Answer: $\frac{dy}{d\theta} = \frac{\cos\theta(4 - \cos\theta)}{(2 + \cos\theta)^2} > 0$ on $\left(0, \frac{\pi}{2}\right)$ and $y$ is continuous, so $y$ is increasing in $\left[0, \frac{\pi}{2}\right]$.
 
-**Exercise 6.2, Q13** (hard, p159, (a) solved in a video)
+**Exercise 6.2, Q13** (hard, p159, (a) fully worked solution)
 
 On which of the following intervals is the function $f$ given by $f(x) = x^{100} + \sin x - 1$ decreasing?  
 (A) $(0, 1)$  
 (B) $\left(\frac{\pi}{2}, \pi\right)$  
 (C) $\left(0, \frac{\pi}{2}\right)$  
 (D) None of these
-
-Solution video: C6-V270 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 100x^{99} + \cos x$.
@@ -5627,11 +3530,9 @@ Solution:
 
 Answer: (D) None of these.
 
-**Exercise 6.2, Q14** (medium, p159, (a) solved in a video)
+**Exercise 6.2, Q14** (medium, p159, (a) fully worked solution)
 
 For what values of $a$ the function $f$ given by $f(x) = x^2 + ax + 1$ is increasing on $[1, 2]$?
-
-Solution video: C6-V271 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 2x + a$.
@@ -6719,508 +4620,6 @@ Concept image slot: *Local extrema on one sheet*. A summary chart from critical 
 2. Find the minimum value of $f(x) = |x + 3| - 2$ and where it occurs. Answer: $-2$, at $x = -3$.
 3. For $f(x) = -(x - 4)^6$, what kind of point is $x = 4$? Answer: A point of local maximum.
 
-#### Video C6-V351: Solved: Extremes of the Square Function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V351 (slot M3.S32.T32.C138.VID1) |
-| 2. Title | Solved: Extremes of the Square Function |
-| 3. Covered concept | Maximum and minimum values of the square function read from its graph |
-| 4. Book pages | 161 |
-| 5. Learning objective | Find the extreme values of the square function on the real line. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 14 |
-| 11. Key takeaway | The graph settles the minimum, and the endless rise shows there is no maximum. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the maximum and minimum values, if any, of x squared on the whole real line. Pause and try it first. | $f(x) = x^2$, $x \in \mathbf{R}$. |
-| 0:30-1:20 | Look at the graph. Pause and name the lowest height it ever reaches. | The parabola $y = x^2$, with no height marked yet. |
-| 1:20-2:00 | So the minimum value is zero, at the point zero. Going out to either side the graph climbs without end, so there is no maximum value. | $f(0) = 0$ and $f(x) \ge 0$ for all $x$. Minimum value $0$ at $x = 0$; no maximum value. |
-| 2:00-2:30 | A note. If the domain is cut down to the interval from minus two to one, a maximum value appears: four, at minus two. | On $[-2, 1]$: maximum value $(-2)^2 = 4$ at $x = -2$. |
-
-**8. Equations and diagrams**
-
-- $x^2 \ge 0$
-- The graph of the square function
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. What can you say about the sign of $x^2$? | It is never negative. |
-| 0:55 | What is the least value of $x^2$, and where is it taken? | $0$, at $x = 0$. |
-
-**13. Post-video check**
-
-1. Find the minimum value of $f(x) = 5x^2$ on $\mathbf{R}$. Answer: $0$, at $x = 0$.
-2. What is the maximum value of $x^2$ on $[-5, 2]$? Answer: $25$, at $x = -5$.
-
-#### Video C6-V352: Solved: Extremes of the Modulus
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V352 (slot M3.S32.T32.C140.VID1) |
-| 2. Title | Solved: Extremes of the Modulus |
-| 3. Covered concept | Maximum and minimum values of the modulus function |
-| 4. Book pages | 161 to 162 |
-| 5. Learning objective | Find the extreme values of the modulus function on the real line. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 15 |
-| 11. Key takeaway | An extreme value can sit at a corner where there is no derivative. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the maximum and minimum values, if any, of mod x on the whole line. Pause and try it first. | $f(x) = \vert x\vert $, $x \in \mathbf{R}$. |
-| 0:30-1:20 | The graph is a V. Pause and find its lowest point. | The V shaped graph, with no point marked yet. |
-| 1:20-2:00 | The minimum value is zero at zero. Both arms rise without end, so there is no maximum value. | $f(x) \ge 0$ and $f(0) = 0$. Minimum value $0$ at $x = 0$; no maximum value. |
-| 2:00-2:30 | Two notes. On the interval from minus two to one there is a maximum value two. And the minimum sits at a corner, where mod x is not differentiable. | On $[-2, 1]$: maximum value $\vert -2\vert  = 2$; no derivative at $x = 0$. |
-
-**8. Equations and diagrams**
-
-- $|x| \ge 0$
-- The graph of the modulus function
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Can $\vert x\vert $ ever be negative? | No. |
-| 0:55 | Where is $\vert x\vert $ least, and what is that value? | At $x = 0$, with value $0$. |
-
-**13. Post-video check**
-
-1. Find the minimum value of $f(x) = |2x|$ on $\mathbf{R}$. Answer: $0$, at $x = 0$.
-2. Find the maximum value of $|x|$ on $[-6, 4]$. Answer: $6$, at $x = -6$.
-
-#### Video C6-V353: Solved: No Extremes on an Open Interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V353 (slot M3.S32.T32.C142.VID1) |
-| 2. Title | Solved: No Extremes on an Open Interval |
-| 3. Covered concept | A strictly increasing function on an open interval |
-| 4. Book pages | 162 |
-| 5. Learning objective | Show that the identity function on the open unit interval has neither a maximum nor a minimum value. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 16 |
-| 11. Key takeaway | Any candidate can be beaten, so neither extreme value exists. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the maximum and minimum values, if any, of f of x equals x, for x strictly between zero and one. Pause and try it first. | $f(x) = x$, $x \in (0, 1)$. |
-| 0:30-1:20 | The function is strictly increasing, so we would want the smallest value nearest zero and the largest nearest one. Pause and ask whether a point nearest zero exists. | Graph of $y = x$ with open circles at both ends. |
-| 1:20-2:10 | Take any point x nought of the interval. Half of it is also in the interval and is smaller. So no point gives a minimum value. Now pause and do the same near one. | $\frac{x_0}{2} < x_0$ for all $x_0 \in (0, 1)$. |
-| 2:10-3:00 | Near one, take x one and average it with one. That is bigger and still inside. So there is no maximum value either. If zero and one were added, the minimum would be zero and the maximum one. | $\frac{x_1 + 1}{2} > x_1$ for all $x_1 \in (0, 1)$; neither value exists. |
-
-**8. Equations and diagrams**
-
-- $\frac{x_0}{2} < x_0$
-- $\frac{x_1 + 1}{2} > x_1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which points would you need to give the extreme values? | A point closest to 0 and a point closest to 1. |
-| 1:12 | Given $x_0 \in (0, 1)$, name a point of $(0, 1)$ with a smaller value. | $\frac{x_0}{2}$ |
-| 2:05 | Given $x_1 \in (0, 1)$, name a point of $(0, 1)$ with a larger value. | $\frac{x_1 + 1}{2}$ |
-
-**13. Post-video check**
-
-1. Does $f(x) = x$ on $(2, 5)$ have a minimum value? Answer: No.
-2. State the maximum and minimum values of $f(x) = x$ on $[2, 5]$. Answer: Maximum $5$, minimum $2$.
-
-#### Video C6-V354: Solved: A Cubic by the First Test
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V354 (slot M3.S36.T36.C156.VID1) |
-| 2. Title | Solved: A Cubic by the First Test |
-| 3. Covered concept | Local maxima and minima of a cubic by the first derivative test |
-| 4. Book pages | 165 |
-| 5. Learning objective | Find the points of local maxima and minima of a cubic by the first derivative test. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 17 |
-| 11. Key takeaway | Follow the change of sign of the derivative at each critical point. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of local maxima and minima of x cubed minus three x plus three. Pause and try it first. | $f(x) = x^3 - 3x + 3$. |
-| 0:30-1:20 | Differentiate. Pause and factorise the derivative to find the critical points. | $f'(x) = 3x^2 - 3$. After the pause: $f'(x) = 3(x - 1)(x + 1)$; $x = 1, -1$. |
-| 1:20-2:20 | Look near one. A little to the left, say at point nine, the derivative is negative. A little to the right, at one point one, it is positive. Pause and name the point. | $f'(0.9) < 0$, $f'(1.1) > 0$. After the pause: local minima at $x = 1$, value $f(1) = 1$. |
-| 2:20-3:30 | Near minus one the derivative is positive on the left and negative on the right. So minus one is a point of local maxima, with value five. | $f'(-1.1) > 0$, $f'(-0.9) < 0$: local maxima at $x = -1$, value $f(-1) = 5$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 3(x - 1)(x + 1)$
-- A table of signs close to one and minus one
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Where can the local extrema be? | Only at the critical points. |
-| 0:55 | Solve $3x^2 - 3 = 0$. | $x = \pm 1$ |
-| 1:55 | $f'$ changes from negative to positive at $x = 1$. What is $x = 1$? | A point of local minima. |
-
-**13. Post-video check**
-
-1. Find the points of local maxima and local minima of $f(x) = x^3 - 12x + 1$. Answer: Local maxima at $x = -2$, local minima at $x = 2$.
-2. If $f'(x) = 3(x - 4)(x + 4)$, what is $x = 4$? Answer: A point of local minima.
-
-#### Video C6-V355: Solved: A Critical Point without a Turn
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V355 (slot M3.S36.T36.C158.VID1) |
-| 2. Title | Solved: A Critical Point without a Turn |
-| 3. Covered concept | A cubic whose derivative does not change sign |
-| 4. Book pages | 166 |
-| 5. Learning objective | Show that the single critical point of a cubic is a point of inflexion. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 18 |
-| 11. Key takeaway | A squared factor does not change sign, so the point is not a turning point. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of local maxima and minima of two x cubed minus six x squared plus six x plus five. Pause and try it first. | $f(x) = 2x^3 - 6x^2 + 6x + 5$. |
-| 0:30-1:20 | Differentiate and take out six. Pause and finish the factorisation. | $f'(x) = 6x^2 - 12x + 6 = 6(x^2 - 2x + 1)$. After the pause: $f'(x) = 6(x - 1)^2$. |
-| 1:20-2:10 | The only critical point is one. Pause and decide the sign of the derivative on each side of it. | The point $1$ on a number line. After the pause: $f'(x) > 0$ for $x$ close to $1$ on both sides. |
-| 2:10-3:00 | There is no change of sign. So one is neither a point of local maxima nor of local minima. It is a point of inflexion, and the graph has no turning point at all. | $x = 1$ is a point of inflexion; no local maxima or minima. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 6(x - 1)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. At which points of this cubic can a local maximum or minimum occur? | Only where the derivative is zero. |
-| 0:55 | Factorise $6x^2 - 12x + 6$. | $6(x - 1)^2$ |
-| 1:45 | What is the sign of $6(x - 1)^2$ on the two sides of $1$? | Positive on both sides. |
-
-**13. Post-video check**
-
-1. How many points of local maxima or minima has $f(x) = (x - 7)^3 + 2$? Answer: None.
-2. If $f'(x) = 5(x + 1)^2$, what is $x = -1$? Answer: A point of inflexion.
-
-#### Video C6-V356: Solved: A Minimum at a Corner
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V356 (slot M3.S36.T36.C160.VID1) |
-| 2. Title | Solved: A Minimum at a Corner |
-| 3. Covered concept | Local minimum of a function involving a modulus |
-| 4. Book pages | 166 to 167 |
-| 5. Learning objective | Find the local minimum value of a function with a corner by the first derivative test. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 19 |
-| 11. Key takeaway | At a corner use the first derivative test on the two sides. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the local minimum value of three plus mod x. Pause and try it first. | $f(x) = 3 + \vert x\vert $, $x \in \mathbf{R}$. |
-| 0:30-1:00 | At zero the function is not differentiable, so the second derivative test cannot be used. But zero is a critical point. Pause and write the function on each side of zero. | $f(x) = 3 + \vert x\vert $ with two empty branches, for $x < 0$ and for $x > 0$. |
-| 1:00-1:40 | On the left it is three minus x and on the right it is three plus x. Pause and differentiate each branch. | For $x < 0$: $f(x) = 3 - x$; for $x > 0$: $f(x) = 3 + x$. |
-| 1:40-2:20 | On the left the derivative is minus one. On the right it is plus one. | $f'(x) = -1 < 0$ on the left; $f'(x) = 1 > 0$ on the right. |
-| 2:20-3:00 | The sign changes from negative to positive, so zero is a point of local minima, and the local minimum value is three. | Local minimum value $f(0) = 3$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = 3 - x$ and $f(x) = 3 + x$
-- The V shaped graph
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which test can be used at a corner? | The first derivative test. |
-| 0:58 | Write $3 + \vert x\vert $ without the modulus for $x < 0$ and for $x > 0$. | $3 - x$ and $3 + x$. |
-| 1:38 | Find $f'(x)$ on each side. | $-1$ and $1$. |
-
-**13. Post-video check**
-
-1. Find the local minimum value of $f(x) = 8 + |x|$. Answer: $8$
-2. Find the local maximum value of $f(x) = 6 - |x|$. Answer: $6$
-
-#### Video C6-V357: Solved: A Quartic by the Second Test
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V357 (slot M3.S38.T38.C166.VID1) |
-| 2. Title | Solved: A Quartic by the Second Test |
-| 3. Covered concept | Local extreme values of a quartic by the second derivative test |
-| 4. Book pages | 167 |
-| 5. Learning objective | Find all local maximum and minimum values of a quartic using the second derivative test. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 20 |
-| 11. Key takeaway | Evaluate the second derivative at each critical point, then the function itself. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the local maximum and local minimum values of three x to the fourth plus four x cubed minus twelve x squared plus twelve. Pause and try it first. | $f(x) = 3x^4 + 4x^3 - 12x^2 + 12$. |
-| 0:30-1:30 | Differentiate. Pause and factorise the derivative completely. | $f'(x) = 12x^3 + 12x^2 - 24x$. After the pause: $f'(x) = 12x(x - 1)(x + 2)$; zeros $0, 1, -2$. |
-| 1:30-2:30 | The second derivative is twelve times three x squared plus two x minus two. Pause and evaluate it at the three points. | $f''(x) = 36x^2 + 24x - 24$. After the pause: $f''(0) = -24$, $f''(1) = 36$, $f''(-2) = 72$. |
-| 2:30-3:15 | A negative value at zero means local maxima. Positive values at one and minus two mean local minima. | Local maxima at $x = 0$; local minima at $x = 1$ and $x = -2$. |
-| 3:15-4:00 | The values are twelve at zero, seven at one and minus twenty at minus two. | $f(0) = 12$; $f(1) = 7$; $f(-2) = -20$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 12x(x - 1)(x + 2)$
-- $f''(x) = 12(3x^2 + 2x - 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. How many critical points can a quartic have at most? | Three. |
-| 0:55 | Factorise $12x^3 + 12x^2 - 24x$. | $12x(x - 1)(x + 2)$ |
-| 2:00 | Find $f''(0)$, $f''(1)$ and $f''(-2)$. | $-24$, $36$ and $72$. |
-
-**13. Post-video check**
-
-1. For $f(x) = x^4 - 18x^2$, classify $x = 0$. Answer: A point of local maxima, since $f''(0) = -36 < 0$.
-2. For $f(x) = x^4 - 18x^2$, classify $x = 3$. Answer: A point of local minima, since $f''(3) = 72 > 0$.
-
-#### Video C6-V358: Solved: When the Second Test Fails
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V358 (slot M3.S38.T38.C168.VID1) |
-| 2. Title | Solved: When the Second Test Fails |
-| 3. Covered concept | A cubic for which the second derivative test decides nothing |
-| 4. Book pages | 167 |
-| 5. Learning objective | Recognise the failure of the second derivative test and finish with the first derivative test. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 21 |
-| 11. Key takeaway | A zero second derivative sends us back to the signs of the first derivative. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find all points of local maxima and minima of two x cubed minus six x squared plus six x plus five, trying the second derivative test. Pause and try it first. | $f(x) = 2x^3 - 6x^2 + 6x + 5$. |
-| 0:30-1:10 | The first derivative is six times x minus one squared. Pause and find the second derivative at one. | $f'(x) = 6(x - 1)^2$. After the pause: $f''(x) = 12(x - 1)$, $f''(1) = 0$. |
-| 1:10-1:50 | The second derivative is zero, so this test fails. Pause and say what to do now. | The second derivative test fails at $x = 1$. |
-| 1:50-2:30 | We return to the first derivative test. The derivative is positive on both sides of one, so one is a point of inflexion. There are no local maxima or minima. | $f'(x) = 6(x - 1)^2 > 0$ near $1$: point of inflexion. |
-
-**8. Equations and diagrams**
-
-- $f''(x) = 12(x - 1)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Which points must be examined? | The zeros of the first derivative. |
-| 0:52 | Find $f''(1)$ when $f'(x) = 6(x - 1)^2$. | $f''(x) = 12(x - 1)$, so $f''(1) = 0$. |
-| 1:30 | The second derivative test fails. Which test do you use next? | The first derivative test. |
-
-**13. Post-video check**
-
-1. For $f(x) = (x + 4)^4$, find $f''(-4)$ and say what kind of point $x = -4$ is. Answer: $f''(-4) = 0$; a point of local minima, by the first derivative test.
-2. For $f(x) = (x - 2)^3$, what is $f''(2)$? Answer: $0$
-
-#### Video C6-V359: Solved: Four Functions, Largest and Smallest
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V359 (slot M3.S33.T33.C144.VID1) |
-| 2. Title | Solved: Four Functions, Largest and Smallest |
-| 3. Covered concept | Extreme values of quadratics and a cubic from their form |
-| 4. Book pages | 174 |
-| 5. Learning objective | Find maximum and minimum values of functions from squares that cannot be negative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q1 |
-| 11. Key takeaway | Read the extreme value from the square; a cube has none. |
-| 12. Suggested duration | 5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the maximum and minimum values, if any, of these four functions. Pause and try them all first. | (i) $(2x - 1)^2 + 3$ (ii) $9x^2 + 12x + 2$ (iii) $-(x - 1)^2 + 10$ (iv) $x^3 + 1$. |
-| 0:40-1:40 | Part one. A square is never negative, so the function is at least three, and it equals three at one half. It grows without end. | (i) minimum value $3$ at $x = \frac{1}{2}$; no maximum value. |
-| 1:40-2:50 | Part two. Pause and complete the square. | (ii) $9x^2 + 12x + 2$. After the pause: $(3x + 2)^2 - 2$; minimum value $-2$ at $x = -\frac{2}{3}$; no maximum value. |
-| 2:50-3:50 | Part three has a minus sign in front of the square. Pause and decide which extreme value exists. | (iii) $-(x - 1)^2 + 10$. After the pause: maximum value $10$ at $x = 1$; no minimum value. |
-| 3:50-5:00 | Part four. A cube takes every real value, however large or however negative. So x cubed plus one has neither a maximum nor a minimum value. | (iv) neither a maximum nor a minimum value. |
-
-**8. Equations and diagrams**
-
-- $(3x + 2)^2 - 2$
-- Squares are never negative
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try all four first. Which property of a square will help? | A square is never negative. |
-| 2:00 | Write $9x^2 + 12x + 2$ as a square minus a number. | $(3x + 2)^2 - 2$ |
-| 3:05 | Does $-(x - 1)^2 + 10$ have a largest or a smallest value? | A largest value, $10$, at $x = 1$. |
-
-**13. Post-video check**
-
-1. Find the minimum value of $(3x - 6)^2 + 1$. Answer: $1$, at $x = 2$.
-2. Find the maximum value of $4 - (x + 5)^2$. Answer: $4$, at $x = -5$.
-
-#### Video C6-V360: Solved: Moduli, Sines and an Open Interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V360 (slot M3.S33.T33.C146.VID1) |
-| 2. Title | Solved: Moduli, Sines and an Open Interval |
-| 3. Covered concept | Extreme values of functions built from modulus and sine |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find extreme values of modulus, sine and linear functions from the ranges of their parts. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q2 |
-| 11. Key takeaway | Bound the modulus or the sine first, then shift the bounds; on an open interval check whether the bounds are reached. |
-| 12. Suggested duration | 6 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the maximum and minimum values, if any, of these five functions. Pause and try them first. | (i) $\vert x + 2\vert  - 1$ (ii) $-\vert x + 1\vert  + 3$ (iii) $\sin 2x + 5$ (iv) $\vert \sin 4x + 3\vert $ (v) $x + 1$ on $(-1, 1)$. |
-| 0:40-1:40 | Part one. A modulus is at least zero, so the function is at least minus one, reached at minus two. | (i) minimum value $-1$ at $x = -2$; no maximum value. |
-| 1:40-2:40 | Part two has a minus in front of the modulus. Pause and read the extreme value. | (ii) $-\vert x + 1\vert  + 3$. After the pause: maximum value $3$ at $x = -1$; no minimum value. |
-| 2:40-3:50 | Part three. Sine lies between minus one and one. Pause and find the range of the whole expression. | (iii) $\sin 2x + 5$. After the pause: $4 \le \sin 2x + 5 \le 6$; maximum $6$, minimum $4$. |
-| 3:50-5:00 | Part four. The quantity inside lies between two and four, always positive, so the modulus changes nothing. | (iv) $2 \le \vert \sin 4x + 3\vert  \le 4$: maximum $4$, minimum $2$. |
-| 5:00-6:00 | Part five. The values fill the open interval from zero to two, and neither end is reached. So there is neither a maximum nor a minimum value. | (v) $0 < x + 1 < 2$: neither value exists. |
-
-**8. Equations and diagrams**
-
-- $|u| \ge 0$
-- $-1 \le \sin\theta \le 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try all five first. Which two facts bound a modulus and a sine? | A modulus is at least $0$, and a sine lies from $-1$ to $1$. |
-| 1:55 | What is the largest value of $-\vert x + 1\vert  + 3$? | $3$, at $x = -1$. |
-| 3:00 | Between which numbers does $\sin 2x + 5$ lie? | $4$ and $6$. |
-
-**13. Post-video check**
-
-1. Find the maximum and minimum values of $\sin 3x + 2$. Answer: Maximum $3$, minimum $1$.
-2. Find the minimum value of $|x - 9| + 4$. Answer: $4$, at $x = 9$.
-
-#### Video C6-V361: Solved: Eight Searches for Local Extrema
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V361 (slot M3.S39.T39.C170.VID1) |
-| 2. Title | Solved: Eight Searches for Local Extrema |
-| 3. Covered concept | Local maxima and minima of eight functions |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find local maxima and minima and their values for polynomial, trigonometric and rational functions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q3 |
-| 11. Key takeaway | Keep only critical points inside the domain, then classify each by the quicker of the two tests. |
-| 12. Suggested duration | 11 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the local maxima and minima, and their values, for these eight functions. Pause and try them first. | (i) $x^2$ (ii) $x^3 - 3x$ (iii) $\sin x + \cos x$, $0 < x < \frac{\pi}{2}$ (iv) $\sin x - \cos x$, $0 < x < 2\pi$ (v) $x^3 - 6x^2 + 9x + 15$ (vi) $\frac{x}{2} + \frac{2}{x}$, $x > 0$ (vii) $\frac{1}{x^2 + 2}$ (viii) $x\sqrt{1 - x}$, $0 < x < 1$. |
-| 0:40-1:30 | Part one. The derivative two x vanishes at zero and the second derivative is two, positive. So there is a local minimum value zero. | (i) $f''(0) = 2 > 0$: local minimum value $0$ at $x = 0$; no local maximum. |
-| 1:30-2:40 | Part two. Pause, find the critical points and use the second derivative. | (ii) $g(x) = x^3 - 3x$. After the pause: $g'(x) = 3x^2 - 3$, $g''(x) = 6x$; local minimum $g(1) = -2$, local maximum $g(-1) = 2$. |
-| 2:40-3:50 | Part three. Cos x equals sine x only at pi by four in this interval, and the second derivative there is negative. | (iii) $h''\left(\frac{\pi}{4}\right) = -\sqrt{2} < 0$: local maximum $\sqrt{2}$ at $x = \frac{\pi}{4}$. |
-| 3:50-5:30 | Part four. Now cos x plus sine x is zero, so tan x is minus one. Pause and find both points and test them. | (iv) $\cos x + \sin x = 0$. After the pause: local maximum $\sqrt{2}$ at $x = \frac{3\pi}{4}$; local minimum $-\sqrt{2}$ at $x = \frac{7\pi}{4}$. |
-| 5:30-6:50 | Part five. The derivative is three times x minus one times x minus three. The second derivative is six x minus twelve. | (v) local maximum $f(1) = 19$; local minimum $f(3) = 15$. |
-| 6:50-8:00 | Part six, for positive x. Pause and solve derivative equals zero, keeping the condition on x. | (vi) $g'(x) = \frac{1}{2} - \frac{2}{x^2}$, $x > 0$. After the pause: $g'(2) = 0$ and $g''(2) > 0$; local minimum value $2$. |
-| 8:00-9:00 | Part seven. The derivative is minus two x over a square. It changes from positive to negative at zero. | (vii) $g'(x) = \frac{-2x}{(x^2 + 2)^2}$: local maximum value $\frac{1}{2}$ at $x = 0$. |
-| 9:00-10:10 | Part eight. Use the product and chain rules and combine into one fraction. Pause and find its zero. | (viii) $f'(x) = \frac{2 - 3x}{2\sqrt{1 - x}}$. After the pause: zero at $x = \frac{2}{3}$. |
-| 10:10-11:00 | The sign changes from positive to negative, so there is a local maximum, of value two root three over nine. | Local maximum value $\frac{2\sqrt{3}}{9}$ at $x = \frac{2}{3}$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 0$, then $f''(x)$ or a change of sign
-- $f'(x) = \frac{2 - 3x}{2\sqrt{1 - x}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try the eight parts first. What do you find before applying a test? | The critical points inside the given domain. |
-| 1:45 | For $x^3 - 3x$, give the critical points and the sign of the second derivative at each. | $x = \pm 1$; positive at $1$, negative at $-1$. |
-| 4:20 | Solve $\cos x + \sin x = 0$ for $0 < x < 2\pi$. | $x = \frac{3\pi}{4}, \frac{7\pi}{4}$ |
-| 7:05 | Solve $\frac{1}{2} - \frac{2}{x^2} = 0$ with $x > 0$. | $x = 2$ |
-| 9:30 | Where is $\frac{2 - 3x}{2\sqrt{1 - x}}$ zero? | At $x = \frac{2}{3}$. |
-
-**13. Post-video check**
-
-1. Find the local minimum value of $x + \frac{16}{x}$ for $x > 0$. Answer: $8$, at $x = 4$.
-2. At which point has $\frac{1}{x^2 + 5}$ a local maximum? Answer: At $x = 0$.
-
-#### Video C6-V362: Solved: Functions without Maxima or Minima
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V362 (slot M3.S39.T39.C172.VID1) |
-| 2. Title | Solved: Functions without Maxima or Minima |
-| 3. Covered concept | Proving that three functions have no extrema |
-| 4. Book pages | 175 |
-| 5. Learning objective | Prove that a function has no maxima or minima by showing that its derivative never vanishes. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q4 |
-| 11. Key takeaway | A derivative that exists everywhere and never vanishes leaves no candidate for an extremum. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that e to the x, log x, and x cubed plus x squared plus x plus one have no maxima or minima. Pause and try it first. | (i) $e^x$ (ii) $\log x$ (iii) $x^3 + x^2 + x + 1$. |
-| 0:30-1:20 | For e to the x the derivative is e to the x itself, never zero. Pause and do log x. | (i) $f'(x) = e^x > 0$. After the pause: (ii) $g'(x) = \frac{1}{x} > 0$ for $x > 0$. |
-| 1:20-2:40 | For the cubic the derivative is three x squared plus two x plus one. Pause and show that it can never be zero. | (iii) $h'(x) = 3x^2 + 2x + 1$. After the pause: $h'(x) = 3\left(x + \frac{1}{3}\right)^2 + \frac{2}{3} > 0$. |
-| 2:40-3:20 | So none of the three has a critical point, because each is differentiable throughout its domain and the derivative is never zero. | No critical points. |
-| 3:20-4:00 | Without a critical point there can be no local maximum or minimum. And since each function is strictly increasing on an open domain, there is no largest or smallest value either. | No maxima and no minima. |
-
-**8. Equations and diagrams**
-
-- $e^x > 0$
-- $3\left(x + \frac{1}{3}\right)^2 + \frac{2}{3}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it first. Where must a local maximum or minimum occur? | At a critical point. |
-| 0:58 | What is the derivative of $\log x$ and what is its sign? | $\frac{1}{x}$, positive for $x > 0$. |
-| 1:40 | Show that $3x^2 + 2x + 1$ is never zero. | It equals $3\left(x + \frac{1}{3}\right)^2 + \frac{2}{3}$, which is positive. |
-
-**13. Post-video check**
-
-1. Does $f(x) = e^{3x}$ have any local maximum or minimum? Answer: No.
-2. Does $f(x) = x^5 + x$ have a critical point? Answer: No, since $5x^4 + 1 > 0$.
-
 ### Tool specifications
 
 #### Tool M12-CH06-T08: Why a Smooth Turn Is Flat
@@ -7469,8 +4868,6 @@ $f(x) = x^2$, $x \in \mathbf{R}$.
 
 Diagram slot (solution side): *The square function and its lowest point*. The parabola $y = x^2$ with its lowest point at the origin, rising without end on both sides. Drawing: White background, 16:9. Axes with x from −3.5 to 3.5 and y from 0 to 11, axis names 'x' and 'y', origin 'O', x ticks labelled '−3', '−2', '−1', '1', '2', '3'. Draw y = x² from x = −3.3 to x = 3.3 in blue (#0072B2) with arrow heads at both upper ends. Mark the origin with a green (#009E73) dot tagged 'minimum value 0'.
 
-Solution video: C6-V351 (specification under Video specifications).
-
 Solution:
 1. From the graph of the function, $f(x) = 0$ if $x = 0$.
 2. Also $f(x) \ge 0$ for all $x \in \mathbf{R}$.
@@ -7485,8 +4882,6 @@ Answer: Minimum value $0$ at $x = 0$; $f$ has no maximum value in $\mathbf{R}$.
 Find the maximum and minimum values of $f$, if any, of the function given by $f(x) = |x|$, $x \in \mathbf{R}$.
 
 Diagram slot (solution side): *The modulus function and its corner*. The V shaped graph of $y = |x|$ with its lowest point at the origin. Drawing: White background, 16:9. Axes with x from −4 to 4 and y from 0 to 4.5, axis names 'x' and 'y', origin 'O', x ticks labelled '−3', '−2', '−1', '1', '2', '3', y ticks labelled '1', '2', '3'. Draw y = |x| from x = −4 to x = 4 in blue (#0072B2) with arrow heads at both upper ends. Mark the origin with a green (#009E73) dot tagged 'minimum value 0'.
-
-Solution video: C6-V352 (specification under Video specifications).
 
 Solution:
 1. From the graph, $f(x) \ge 0$ for all $x \in \mathbf{R}$ and $f(x) = 0$ if $x = 0$.
@@ -7504,8 +4899,6 @@ $f(x) = x$, $x \in (0, 1)$.
 
 Diagram slot (solution side): *A line with both ends missing*. The graph of $y = x$ for $0 < x < 1$ with hollow circles at both ends. Drawing: White background, 16:9. Axes with x from −0.2 to 1.4 and y from −0.2 to 1.3, equal units, axis names 'x' and 'y', origin 'O', x tick labelled '1', y tick labelled '1'. Draw the segment from (0, 0) to (1, 1) in blue (#0072B2) with hollow circles at both ends. Dashed grey (#6B7280) vertical from (1, 1) to the x axis. Write 'y = x on (0, 1)' beside the segment.
 
-Solution video: C6-V353 (specification under Video specifications).
-
 Solution:
 1. The function is strictly increasing in $(0, 1)$. From the graph, a minimum value would have to be at a point closest to $0$ and a maximum value at a point closest to $1$.
 2. No point is closest to $0$: for every $x_0 \in (0, 1)$ we have $\frac{x_0}{2} \in (0, 1)$ and $\frac{x_0}{2} < x_0$.
@@ -7518,8 +4911,6 @@ Answer: $f$ has neither a maximum value nor a minimum value in $(0, 1)$.
 
 Find all points of local maxima and local minima of the function $f$ given by  
 $f(x) = x^3 - 3x + 3$.
-
-Solution video: C6-V354 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$, so $f'(x) = 0$ at $x = 1$ and $x = -1$. These are the only critical points.
@@ -7534,8 +4925,6 @@ Answer: Local maxima at $x = -1$ with local maximum value $5$; local minima at $
 
 Find all the points of local maxima and local minima of the function $f$ given by  
 $f(x) = 2x^3 - 6x^2 + 6x + 5$.
-
-Solution video: C6-V355 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 6x^2 - 12x + 6 = 6(x - 1)^2$, so $f'(x) = 0$ only at $x = 1$.
@@ -7552,8 +4941,6 @@ Find local minimum value of the function $f$ given by $f(x) = 3 + |x|$, $x \in \
 
 Diagram slot (solution side): *The graph of 3 plus the modulus*. The V shaped graph of $y = 3 + |x|$ with its corner at $(0, 3)$, the left arm $y = 3 - x$ and the right arm $y = 3 + x$. Drawing: White background, 16:9. Axes with x from −4 to 4 and y from 0 to 7.5, axis names 'x' and 'y', origin 'O', x ticks labelled '−3', '−2', '−1', '1', '2', '3', y tick labelled '3'. Draw y = 3 − x for x from −4 to 0 in orange (#E69F00) labelled 'y = 3 − x' and y = 3 + x for x from 0 to 4 in blue (#0072B2) labelled 'y = 3 + x'. Mark (0, 3) with a green (#009E73) dot tagged 'minimum value 3'.
 
-Solution video: C6-V356 (specification under Video specifications).
-
 Solution:
 1. $f$ is not differentiable at $x = 0$, so the second derivative test cannot be used there. We use the first derivative test; $0$ is a critical point.
 2. To the left of $0$, $f(x) = 3 - x$, so $f'(x) = -1 < 0$.
@@ -7566,8 +4953,6 @@ Answer: The local minimum value is $f(0) = 3$.
 
 Find local maximum and local minimum values of the function $f$ given by  
 $f(x) = 3x^4 + 4x^3 - 12x^2 + 12$
-
-Solution video: C6-V357 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 12x^3 + 12x^2 - 24x = 12x(x - 1)(x + 2)$, so $f'(x) = 0$ at $x = 0$, $x = 1$ and $x = -2$.
@@ -7582,8 +4967,6 @@ Answer: Local maximum value $12$ at $x = 0$; local minimum values $7$ at $x = 1$
 
 Find all the points of local maxima and local minima of the function $f$ given by  
 $f(x) = 2x^3 - 6x^2 + 6x + 5$.
-
-Solution video: C6-V358 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 6x^2 - 12x + 6 = 6(x - 1)^2$ and $f''(x) = 12(x - 1)$.
@@ -7602,8 +4985,6 @@ Find the maximum and minimum values, if any, of the following functions given by
 (ii) $f(x) = 9x^2 + 12x + 2$  
 (iii) $f(x) = -(x - 1)^2 + 10$  
 (iv) $g(x) = x^3 + 1$
-
-Solution video: C6-V359 (specification under Video specifications).
 
 Hints:
 1. What is the smallest value a square can take?
@@ -7631,8 +5012,6 @@ Prove that the following functions do not have maxima or minima:
 (i) $f(x) = e^x$  
 (ii) $g(x) = \log x$  
 (iii) $h(x) = x^3 + x^2 + x + 1$
-
-Solution video: C6-V362 (specification under Video specifications).
 
 Hints:
 1. At what kind of point can a local maximum or minimum occur?
@@ -7663,8 +5042,6 @@ Find the maximum and minimum values, if any, of the following functions given by
 (iv) $f(x) = |\sin 4x + 3|$  
 (v) $h(x) = x + 1$, $x \in (-1, 1)$
 
-Solution video: C6-V360 (specification under Video specifications).
-
 Solution:
 1. (i) $|x + 2| \ge 0$, so $f(x) \ge -1$, with equality at $x = -2$. There is no upper bound.
 2. (ii) $-|x + 1| \le 0$, so $g(x) \le 3$, with equality at $x = -1$. There is no lower bound.
@@ -7678,9 +5055,9 @@ Answer: (i) Minimum value $-1$; no maximum value.
 (iv) Maximum value $4$, minimum value $2$.
 (v) Neither a maximum value nor a minimum value.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 6.3, Q3** (hard, p175, (a) solved in a video)
+**Exercise 6.3, Q3** (hard, p175, (a) fully worked solution)
 
 Find the local maxima and local minima, if any, of the following functions. Find also the local maximum and the local minimum values, as the case may be:  
 (i) $f(x) = x^2$  
@@ -7691,8 +5068,6 @@ Find the local maxima and local minima, if any, of the following functions. Find
 (vi) $g(x) = \frac{x}{2} + \frac{2}{x}$, $x > 0$  
 (vii) $g(x) = \frac{1}{x^2 + 2}$  
 (viii) $f(x) = x\sqrt{1 - x}$, $0 < x < 1$
-
-Solution video: C6-V361 (specification under Video specifications).
 
 Solution:
 1. (i) $f'(x) = 2x = 0$ at $x = 0$ and $f''(0) = 2 > 0$: local minima at $x = 0$, value $0$.
@@ -8524,896 +5899,6 @@ Concept image slot: *From a story to the best value*. A concept map of applied m
 2. Squares of side $x$ cm are cut from the corners of a square sheet of side $24$ cm to fold an open box. Which $x$ gives the greatest volume? Answer: $x = 4$
 3. Two numbers have sum $40$. Which pair has the greatest product? Answer: $20$ and $20$
 
-#### Video C6-V451: Two numbers with the smallest sum of squares
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V451 (slot M4.S42.T42.C178.VID1) |
-| 2. Title | Two numbers with the smallest sum of squares |
-| 3. Covered concept | Example 22 |
-| 4. Book pages | 167 to 168 |
-| 5. Learning objective | Find two positive numbers with sum 15 whose sum of squares is least. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 22 |
-| 11. Key takeaway | Write the sum of squares in one variable; the second derivative confirms the minimum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find two positive numbers whose sum is fifteen and the sum of whose squares is minimum. Try it before we begin. | The question written in ink. |
-| 0:30-1:20 | Let one number be $x$. The other is then fifteen minus $x$, and both are positive. The quantity to make small is the sum of the squares. | $S(x) = x^2 + (15 - x)^2 = 2x^2 - 30x + 225$, $0 < x < 15$. |
-| 1:20-2:10 | Differentiate twice. The first derivative tells us where to look, the second what we find there. | $S'(x) = 4x - 30$, $S''(x) = 4$. |
-| 2:10-3:00 | The derivative is zero at fifteen over two, and the second derivative is positive, so this is a point of local minima. The other number is also fifteen over two. | $x = \frac{15}{2}$, $S'' = 4 > 0$; numbers $\frac{15}{2}$ and $\frac{15}{2}$ boxed. |
-
-**8. Equations and diagrams**
-
-- $S(x) = 2x^2 - 30x + 225$
-- $S'(x) = 4x - 30$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Call one number $x$ and write the sum of the squares in terms of $x$. | $S(x) = x^2 + (15 - x)^2$ |
-| 2:10 | Where is $S'(x) = 0$? | $x = \frac{15}{2}$ |
-
-**13. Post-video check**
-
-1. Two positive numbers have sum $11$. For which numbers is the sum of squares least? Answer: $\frac{11}{2}$ and $\frac{11}{2}$
-2. What is the least value of $x^2 + (8 - x)^2$? Answer: $32$
-
-#### Video C6-V452: Closest approach of a parabola to a point on its axis
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V452 (slot M4.S47.T47.C194.VID1) |
-| 2. Title | Closest approach of a parabola to a point on its axis |
-| 3. Covered concept | Example 23 |
-| 4. Book pages | 168 to 169 |
-| 5. Learning objective | Find the shortest distance from (0, c) to the parabola y = x squared. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 23 |
-| 11. Key takeaway | Write the distance in one variable on its domain; the sign of the first derivative settles the minimum. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the shortest distance of the point zero, $c$ from the parabola $y$ equals $x$ squared, where $c$ lies between a half and five. Pause and try it. | The question with $\frac{1}{2} \le c \le 5$; a sketch of the parabola and the point $(0, c)$. |
-| 0:30-1:20 | Take any point $h$, $k$ on the parabola. Its distance from the point is a square root. Since $k$ equals $h$ squared, everything can be written in $k$, and $k$ cannot be negative. | $D = \sqrt{h^2 + (k - c)^2}$, $k = h^2$, so $D(k) = \sqrt{k + (k - c)^2}$, $k \ge 0$. |
-| 1:20-2:10 | Differentiate with the chain rule. | $D'(k) = \frac{1 + 2(k - c)}{2\sqrt{k + (k - c)^2}}$. |
-| 2:10-3:00 | The numerator vanishes at $k$ equals two $c$ minus one, over two. It is allowed, since $c$ is at least a half. Before it the derivative is negative, after it positive, so the first derivative test gives a minimum. | $k = \frac{2c - 1}{2} \ge 0$; sign line $-$ then $+$. |
-| 3:00-4:00 | Put this value back. Inside the root we get $k$ plus a quarter. The shortest distance is the square root of four $c$ minus one, all over two. | $D = \sqrt{\frac{2c - 1}{2} + \frac{1}{4}} = \frac{\sqrt{4c - 1}}{2}$. |
-
-**8. Equations and diagrams**
-
-- $D(k) = \sqrt{k + (k - c)^2}$
-- $D'(k) = \frac{1 + 2(k - c)}{2\sqrt{k + (k - c)^2}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Write the distance from $(0, c)$ to a point $(h, k)$ of the parabola using $k$ only. | $D(k) = \sqrt{k + (k - c)^2}$, $k \ge 0$ |
-| 2:10 | Find the critical value of $k$. | $k = \frac{2c - 1}{2}$ |
-
-**13. Post-video check**
-
-1. Find the shortest distance from $(0, 3)$ to the parabola $y = 2x^2$. Answer: $\frac{\sqrt{23}}{4}$
-2. Which point of $y = x^2$ is nearest to $\left(0, \frac{1}{4}\right)$? Answer: $(0, 0)$
-
-#### Video C6-V453: A point between two poles
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V453 (slot M4.S47.T47.C196.VID1) |
-| 2. Title | A point between two poles |
-| 3. Covered concept | Example 24 |
-| 4. Book pages | 169 |
-| 5. Learning objective | Find the point on the ground line between two poles that makes the sum of squared distances to the tops least. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 24 |
-| 11. Key takeaway | Squared distances avoid square roots, and the minimum follows from a quadratic. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Two vertical poles stand at A and B, twenty metres apart. AP is sixteen metres and BQ is twenty two metres. Where should R lie on AB so that RP squared plus RQ squared is least? Try it first. | The poles with $AP = 16$ m, $BQ = 22$ m, $AB = 20$ m and a point $R$ on $AB$. |
-| 0:35-1:30 | Let AR be $x$ metres, so RB is twenty minus $x$. Each squared distance comes from the Pythagoras theorem. | $RP^2 = x^2 + 16^2$, $RQ^2 = (20 - x)^2 + 22^2$. |
-| 1:30-2:10 | Add and simplify to get a quadratic in $x$. Then differentiate. | $S(x) = 2x^2 - 40x + 1140$, $S'(x) = 4x - 40$. |
-| 2:10-3:00 | The derivative is zero at ten and the second derivative is four, which is positive. So R is ten metres from A. The pole heights only added a constant. | $x = 10$, $S''(10) = 4 > 0$; $AR = 10$ m boxed. |
-
-**8. Equations and diagrams**
-
-- $S(x) = x^2 + 16^2 + (20 - x)^2 + 22^2$
-- $S'(x) = 4x - 40$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Put $AR = x$ and write $RP^2 + RQ^2$. | $x^2 + 256 + (20 - x)^2 + 484 = 2x^2 - 40x + 1140$ |
-| 2:10 | Where is $S'(x) = 0$? | $x = 10$ |
-
-**13. Post-video check**
-
-1. Poles of heights $9$ m and $12$ m stand $14$ m apart at A and B. How far from A should R lie on AB so that $RP^2 + RQ^2$ is least? Answer: $7$ m
-2. Poles AP and BQ of heights $5$ m and $11$ m stand $8$ m apart, and R lies on AB. What is the least value of $RP^2 + RQ^2$? Answer: $178$ square m
-
-#### Video C6-V454: The widest trapezium is not the largest
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V454 (slot M4.S49.T49.C200.VID1) |
-| 2. Title | The widest trapezium is not the largest |
-| 3. Covered concept | Example 25 |
-| 4. Book pages | 169 to 170 |
-| 5. Learning objective | Find the greatest area of a trapezium whose three sides other than the base are 10 cm. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 25 |
-| 11. Key takeaway | Perpendiculars give one variable; reject the negative root and confirm the maximum. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Three sides of a trapezium, all except the base, are ten centimetres. Find its area when it is maximum. Try it first. | Trapezium $ABCD$ with $AD = DC = CB = 10$ cm and base $AB$ unmarked. |
-| 0:35-1:30 | Drop perpendiculars DP and CQ on the base and let AP be $x$. The two end triangles are congruent, so QB is also $x$. The height comes from the Pythagoras theorem. $x$ is a length from zero up to, but not including, ten. | $QB = x$, $DP = \sqrt{100 - x^2}$, $A(x) = (x + 10)\sqrt{100 - x^2}$, $0 \le x < 10$. |
-| 1:30-2:20 | Differentiate with the product rule and put everything over one root. | $A'(x) = \frac{-2x^2 - 10x + 100}{\sqrt{100 - x^2}}$. |
-| 2:20-3:10 | The numerator gives five and minus ten. A distance cannot be negative, so only five remains. | $2x^2 + 10x - 100 = 0$, $x = 5$ ticked, $x = -10$ crossed out. |
-| 3:10-4:00 | The second derivative at five is negative, so the area is maximum there. Put five back: the area is seventy five root three square centimetres. | $A''(5) = -\frac{30}{\sqrt{75}} < 0$; $A(5) = 15\sqrt{75} = 75\sqrt{3}$ square cm. |
-
-**8. Equations and diagrams**
-
-- $A(x) = (x + 10)\sqrt{100 - x^2}$
-- $A''(x) = \frac{2x^3 - 300x - 1000}{(100 - x^2)^{\frac{3}{2}}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Draw the two perpendiculars, put $AP = x$ and write the area. | $A(x) = (x + 10)\sqrt{100 - x^2}$ |
-| 2:20 | Solve $A'(x) = 0$ and choose the root that can be used. | $x = 5$ |
-
-**13. Post-video check**
-
-1. Three sides of a trapezium other than the base are $6$ cm. With $AP = x$ for the foot of a perpendicular, write the area. Answer: $(x + 6)\sqrt{36 - x^2}$
-2. For that trapezium, which $x$ gives the greatest area? Answer: $x = 3$
-
-#### Video C6-V455: The cylinder with the largest curved surface
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V455 (slot M4.S52.T52.C210.VID1) |
-| 2. Title | The cylinder with the largest curved surface |
-| 3. Covered concept | Example 26 |
-| 4. Book pages | 170 to 171 |
-| 5. Learning objective | Prove that the inscribed cylinder of greatest curved surface has half the radius of the cone. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 26 |
-| 11. Key takeaway | Similar triangles remove the height of the cylinder; the surface is then a quadratic in its radius. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Prove that the radius of the right circular cylinder of greatest curved surface area which can be inscribed in a given cone is half of that of the cone. Try to set it up first. | A cone of radius $r$ and height $h$ with a cylinder of radius $x$ inside it. Section through the axis lettered: apex $A$, base ends $B$ and $C$, centre $O$, cylinder corners $D$, $E$ on the base and $P$, $Q$ on the slant sides; $OC = r$, $OA = h$, $OE = x$. |
-| 0:40-1:30 | In the section through the axis there are two similar right triangles. They give the height of the cylinder in terms of its radius. | $\triangle QEC \sim \triangle AOC$: $\frac{QE}{h} = \frac{r - x}{r}$, so $QE = \frac{h(r - x)}{r}$. |
-| 1:30-2:00 | The curved surface is two pi radius times height. Only $x$ varies. | $S(x) = \frac{2\pi h}{r}(rx - x^2)$, $0 < x < r$. |
-| 2:00-2:50 | Differentiate. The derivative is zero when $r$ equals two $x$, and the second derivative is a negative constant. | $S'(x) = \frac{2\pi h}{r}(r - 2x)$, $S''(x) = -\frac{4\pi h}{r} < 0$. |
-| 2:50-4:00 | So the radius that gives the greatest curved surface is half the radius of the cone, which is what we had to prove. | $x = \frac{r}{2}$ boxed beside the section. |
-
-**8. Equations and diagrams**
-
-- $QE = \frac{h(r - x)}{r}$
-- $S(x) = \frac{2\pi h}{r}(rx - x^2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Pause and try. Which similar triangles give the height of the cylinder, and what is that height? | $\triangle QEC$ and $\triangle AOC$; $QE = \frac{h(r - x)}{r}$ |
-| 2:00 | At which $x$ is $S'(x) = 0$? | $x = \frac{r}{2}$ |
-
-**13. Post-video check**
-
-1. A cylinder of radius $x$ is inscribed in a cone of radius $6$ and height $15$. Write the height of the cylinder. Answer: $\frac{5}{2}(6 - x)$
-2. For that cone, what is the greatest curved surface area of an inscribed cylinder? Answer: $45\pi$
-
-#### Video C6-V456: The best value of a profit function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V456 (slot M4.S43.T43.C180.VID1) |
-| 2. Title | The best value of a profit function |
-| 3. Covered concept | Exercise 6.3, question 6 |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find the maximum value of a quadratic profit function and interpret the point where it occurs. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q6 |
-| 11. Key takeaway | The maximum profit is the value of the function at the critical point; always read what that point means. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the maximum profit that a company can make if the profit function is forty one minus seventy two $x$ minus eighteen $x$ squared. Try it first. | $p(x) = 41 - 72x - 18x^2$. |
-| 0:30-1:40 | Differentiate and set the derivative to zero. Then check the second derivative, which is a negative constant. | $p'(x) = -72 - 36x = 0$ gives $x = -2$; $p''(x) = -36 < 0$. |
-| 1:40-2:20 | The maximum profit is the value of $p$ there: forty one plus one hundred and forty four minus seventy two, which is one hundred and thirteen. | $p(-2) = 41 + 144 - 72 = 113$. |
-| 2:20-3:00 | Notice something about the point. It is negative, so it cannot count units. The question treats the profit as a function of any real number. If only $x$ at least zero were allowed, the profit would fall from the start. | $x = -2 < 0$ ringed; a sketch showing $p$ decreasing for $x \ge 0$ from $p(0) = 41$. |
-
-**8. Equations and diagrams**
-
-- $p'(x) = -72 - 36x$
-- $p(-2) = 113$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Where is $p'(x) = 0$? | $x = -2$ |
-| 1:40 | Work out $p(-2)$. | $113$ |
-
-**13. Post-video check**
-
-1. Find the maximum value of $p(x) = 10 + 24x - 6x^2$. Answer: $34$, at $x = 2$
-2. The profit $p(x) = 5 - 8x - 2x^2$ is allowed only for $x \ge 0$. What is its greatest value? Answer: $5$, at $x = 0$
-
-#### Video C6-V457: The largest product with a fixed sum
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V457 (slot M4.S43.T43.C182.VID1) |
-| 2. Title | The largest product with a fixed sum |
-| 3. Covered concept | Exercise 6.3, question 13 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find two numbers with sum 24 whose product is greatest. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q13 |
-| 11. Key takeaway | For a fixed sum the product is greatest when the numbers are equal. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find two numbers whose sum is twenty four and whose product is as large as possible. Try it first. | The question in ink. |
-| 0:30-1:30 | With one number $x$, the other is twenty four minus $x$. Differentiate the product. | $P(x) = x(24 - x)$, $P'(x) = 24 - 2x$. |
-| 1:30-3:00 | The derivative is zero at twelve and the second derivative is minus two, so the product is greatest there. The numbers are twelve and twelve, with product one hundred and forty four. | $x = 12$, $P'' = -2 < 0$; $12$, $12$; $P = 144$. |
-
-**8. Equations and diagrams**
-
-- $P(x) = 24x - x^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Write the product using one variable. | $P(x) = x(24 - x)$ |
-| 1:30 | Where is $P'(x) = 0$? | $x = 12$ |
-
-**13. Post-video check**
-
-1. Two numbers have sum $50$. What is the largest possible product? Answer: $625$
-2. Two numbers differ by $10$. What is the least possible product? Answer: $-25$
-
-#### Video C6-V458: One number cubed in the product
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V458 (slot M4.S45.T45.C186.VID1) |
-| 2. Title | One number cubed in the product |
-| 3. Covered concept | Exercise 6.3, question 14 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find positive x and y with x + y = 60 that make x y cubed greatest. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q14 |
-| 11. Key takeaway | Keep the letter with the higher power and read the sign of the factorised derivative. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find two positive numbers $x$ and $y$ with sum sixty such that $x$ times $y$ cubed is maximum. Try it first. | $x + y = 60$, maximise $x y^3$. |
-| 0:30-1:20 | Keep the number that is cubed. Then $x$ is sixty minus $y$ and the product is a polynomial. | $P(y) = (60 - y)y^3 = 60y^3 - y^4$, $0 < y < 60$. |
-| 1:20-1:50 | Differentiate and take out the common factor. | $P'(y) = 180y^2 - 4y^3$. |
-| 1:50-3:00 | The factor four $y$ squared is positive, so the sign is that of forty five minus $y$: positive then negative. So $y$ is forty five and $x$ is fifteen. | $P'(y) = 4y^2(45 - y)$; sign line $+$ then $-$; $x = 15$, $y = 45$. |
-
-**8. Equations and diagrams**
-
-- $P(y) = 60y^3 - y^4$
-- $P'(y) = 4y^2(45 - y)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Which letter would you keep, and what is the product then? | Keep $y$: $(60 - y)y^3$ |
-| 1:50 | Factorise $P'(y)$. | $4y^2(45 - y)$ |
-
-**13. Post-video check**
-
-1. Positive numbers $x$ and $y$ have sum $20$. Find them if $x y^3$ is greatest. Answer: $x = 5$, $y = 15$
-2. For $P(y) = y^3(12 - y)$, at which positive $y$ does $P'$ change sign? Answer: $y = 9$
-
-#### Video C6-V459: A square times a fifth power
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V459 (slot M4.S45.T45.C188.VID1) |
-| 2. Title | A square times a fifth power |
-| 3. Covered concept | Exercise 6.3, question 15 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find positive x and y with sum 35 that make x squared y to the fifth greatest. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q15 |
-| 11. Key takeaway | Factorising the derivative of a product of powers leaves one linear factor that decides the sign. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find two positive numbers with sum thirty five such that $x$ squared times $y$ to the fifth is a maximum. Try it first. | $x + y = 35$, maximise $x^2 y^5$. |
-| 0:35-1:20 | Replace $y$. Do not expand the fifth power. | $P(x) = x^2(35 - x)^5$, $0 < x < 35$. |
-| 1:20-2:00 | Use the product rule and the chain rule. | $P'(x) = 2x(35 - x)^5 - 5x^2(35 - x)^4$. |
-| 2:00-2:40 | Take out $x$ and the fourth power. The bracket left is linear. | $P'(x) = x(35 - x)^4(70 - 7x)$. |
-| 2:40-4:00 | Inside the interval the common factors are positive, so the sign is that of ten minus $x$: positive then negative. So $x$ is ten and $y$ is twenty five. | $P'(x) = 7x(35 - x)^4(10 - x)$; $x = 10$, $y = 25$. |
-
-**8. Equations and diagrams**
-
-- $P(x) = x^2(35 - x)^5$
-- $P'(x) = 7x(35 - x)^4(10 - x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Write the product as a function of $x$ and give its domain. | $P(x) = x^2(35 - x)^5$, $0 < x < 35$ |
-| 2:00 | Factorise $P'(x)$ completely. | $7x(35 - x)^4(10 - x)$ |
-
-**13. Post-video check**
-
-1. Positive numbers with sum $14$: find them if $x^3 y^4$ is greatest. Answer: $x = 6$, $y = 8$
-2. Factorise the derivative of $P(x) = x^2(10 - x)^3$. Answer: $P'(x) = 5x(10 - x)^2(4 - x)$
-
-#### Video C6-V460: The smallest sum of cubes
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V460 (slot M4.S45.T45.C190.VID1) |
-| 2. Title | The smallest sum of cubes |
-| 3. Covered concept | Exercise 6.3, question 16 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find positive numbers with sum 16 whose sum of cubes is least. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q16 |
-| 11. Key takeaway | The derivative of the sum of cubes is linear, and the equal split is the minimum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find two positive numbers whose sum is sixteen and the sum of whose cubes is minimum. Try it first. | The question in ink. |
-| 0:30-1:20 | With one number $x$, the sum of cubes is a function of $x$. When we differentiate, the squared terms in $x$ will cancel. | $S(x) = x^3 + (16 - x)^3$, $S'(x) = 3x^2 - 3(16 - x)^2$. |
-| 1:20-2:10 | Simplify the derivative. It is linear. | $S'(x) = 96x - 768 = 96(x - 8)$. |
-| 2:10-3:00 | It vanishes at eight, and the second derivative is ninety six, which is positive. The numbers are eight and eight. | $x = 8$, $S'' = 96 > 0$; $8$ and $8$. |
-
-**8. Equations and diagrams**
-
-- $S'(x) = 96(x - 8)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Write the sum of cubes and differentiate it. | $S'(x) = 3x^2 - 3(16 - x)^2 = 96x - 768$ |
-| 2:10 | Which value of $x$ makes $S'$ zero, and is it a minimum? | $x = 8$, a minimum since $S'' = 96 > 0$ |
-
-**13. Post-video check**
-
-1. Positive numbers have sum $12$. Find them if the sum of their cubes is least. Answer: $6$ and $6$
-2. For $S(x) = x^3 + (10 - x)^3$, find $S'(x)$. Answer: $S'(x) = 60x - 300$
-
-#### Video C6-V461: The best box from a square of tin
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V461 (slot M4.S50.T50.C202.VID1) |
-| 2. Title | The best box from a square of tin |
-| 3. Covered concept | Exercise 6.3, question 17 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find the corner cut that gives the box of greatest volume from a square of side 18 cm. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q17 |
-| 11. Key takeaway | Fix the domain from the geometry, reject the root that destroys the box and test the other. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | A square piece of tin of side eighteen centimetres is made into a box without top by cutting a square from each corner and folding up the flaps. What side should be cut off for the maximum volume? Try it first. | A square marked $18$ cm with four equal corner squares of unknown side. |
-| 0:40-1:30 | Let the cut have side $x$. The base loses two cuts, and $x$ is the height. The base must stay positive. | $V(x) = x(18 - 2x)^2$, $0 < x < 9$. |
-| 1:30-2:10 | Differentiate by the product rule and take out the common bracket. | $V'(x) = (18 - 2x)(18 - 6x)$. |
-| 2:10-3:00 | The roots are three and nine. Nine would leave no base, so only three is possible. | $x = 3$ ticked, $x = 9$ crossed out. |
-| 3:00-4:00 | The second derivative at three is minus seventy two, so the volume is maximum. Cut squares of side three centimetres. The box then holds four hundred and thirty two cubic centimetres. | $V''(x) = 24x - 144$, $V''(3) = -72 < 0$; box $12 \times 12 \times 3$, $V = 432$. |
-
-**8. Equations and diagrams**
-
-- $V(x) = x(18 - 2x)^2$
-- $V'(x) = (18 - 2x)(18 - 6x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Pause and try. With a cut of side $x$, write the volume and the values $x$ can take. | $V(x) = x(18 - 2x)^2$, $0 < x < 9$ |
-| 2:10 | Which root of $V'(x) = 0$ can be used? | $x = 3$ |
-
-**13. Post-video check**
-
-1. A square sheet of side $30$ cm is made into an open box by cutting squares from its corners. Which cut gives the greatest volume? Answer: A cut of side $5$ cm
-2. For that sheet of side $30$ cm, what is the greatest volume? Answer: $2000$ cubic cm
-
-#### Video C6-V462: The best box from a rectangular sheet
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V462 (slot M4.S50.T50.C204.VID1) |
-| 2. Title | The best box from a rectangular sheet |
-| 3. Covered concept | Exercise 6.3, question 18 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find the corner cut that gives the box of greatest volume from a 45 cm by 24 cm sheet. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q18 |
-| 11. Key takeaway | In a rectangular sheet the shorter side fixes the domain of the cut. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | A rectangular sheet of tin forty five centimetres by twenty four centimetres is made into a box without top by cutting off a square from each corner. What side gives the maximum volume? Try it first. | A rectangle marked $45$ cm and $24$ cm with equal corner squares. |
-| 0:40-1:30 | With cut $x$, both sides lose two $x$. The shorter side limits $x$. | $V(x) = x(45 - 2x)(24 - 2x)$, $0 < x < 12$. |
-| 1:30-2:30 | Expand first, then differentiate and factorise. | $V = 4x^3 - 138x^2 + 1080x$, $V' = 12x^2 - 276x + 1080 = 12(x - 5)(x - 18)$. |
-| 2:30-3:10 | Only five lies in the domain. Eighteen cannot be cut from a side of twenty four on both ends. | $x = 5$ ticked, $x = 18$ crossed out. |
-| 3:10-4:00 | The second derivative at five is negative. So squares of side five centimetres give the largest box, of volume two thousand four hundred and fifty cubic centimetres. | $V''(5) = -156 < 0$; box $35 \times 14 \times 5$, $V = 2450$. |
-
-**8. Equations and diagrams**
-
-- $V(x) = x(45 - 2x)(24 - 2x)$
-- $V'(x) = 12(x - 5)(x - 18)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Pause and try. Write the volume and its domain. | $V(x) = x(45 - 2x)(24 - 2x)$, $0 < x < 12$ |
-| 2:30 | Which root of $V'(x) = 0$ lies in the domain? | $x = 5$ |
-
-**13. Post-video check**
-
-1. A $16$ cm by $10$ cm sheet is made into an open box by cutting squares from its corners. Which cut gives the greatest volume? Answer: A cut of side $2$ cm
-2. For that $16$ cm by $10$ cm sheet, what is the greatest volume? Answer: $144$ cubic cm
-
-#### Video C6-V463: Why the square is the largest rectangle in a circle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V463 (slot M4.S50.T50.C206.VID1) |
-| 2. Title | Why the square is the largest rectangle in a circle |
-| 3. Covered concept | Exercise 6.3, question 19 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Show that the rectangle of greatest area inscribed in a fixed circle is a square. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q19 |
-| 11. Key takeaway | A diameter is the diagonal; maximising the squared area shows both sides become equal. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that of all the rectangles inscribed in a given fixed circle, the square has the maximum area. Try to set it up first. | A circle of radius $a$ with an inscribed rectangle. |
-| 0:35-1:30 | The diagonal of an inscribed rectangle is a diameter. So if one side is $x$, the Pythagoras theorem gives the other. | Diagonal $2a$; sides $x$ and $\sqrt{4a^2 - x^2}$, $0 < x < 2a$. |
-| 1:30-2:20 | The area is positive, so it is largest when its square is largest. The square of the area is a polynomial. Inside the interval its derivative vanishes only at root two $a$. | $Z(x) = A^2 = 4a^2x^2 - x^4$, $Z'(x) = 4x(2a^2 - x^2) = 0$ at $x = \sqrt{2}\,a$. |
-| 2:20-3:10 | The second derivative there is negative, so this really is a maximum. | $Z''(\sqrt{2}\,a) = -16a^2 < 0$. |
-| 3:10-4:00 | Now find the other side. It is also root two $a$. The rectangle of greatest area is a square, with area two $a$ squared. | $\sqrt{4a^2 - 2a^2} = \sqrt{2}\,a$; the square drawn in the circle; area $2a^2$. |
-
-**8. Equations and diagrams**
-
-- $A = x\sqrt{4a^2 - x^2}$
-- $Z'(x) = 4x(2a^2 - x^2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Call the radius $a$ and one side $x$. What is the other side? | $\sqrt{4a^2 - x^2}$ |
-| 2:20 | At the critical value $x = \sqrt{2}\,a$, what is the other side? | $\sqrt{2}\,a$, equal to $x$ |
-
-**13. Post-video check**
-
-1. The largest rectangle inscribed in a circle of radius $3\sqrt{2}$ is a square. What is its side? Answer: $6$
-2. What is the greatest area of a rectangle inscribed in a circle of radius $5$? Answer: $50$
-
-#### Video C6-V464: A cylinder of given surface and largest volume
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V464 (slot M4.S53.T53.C212.VID1) |
-| 2. Title | A cylinder of given surface and largest volume |
-| 3. Covered concept | Exercise 6.3, question 20 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Show that the closed cylinder of given surface and maximum volume has height equal to its diameter. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q20 |
-| 11. Key takeaway | Eliminate the height with the fixed surface and return to that equation at the critical point. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the right circular cylinder of given surface and maximum volume is such that its height equals the diameter of the base. Try to set it up first. | A closed cylinder with radius $r$ and height $h$. |
-| 0:35-1:30 | The surface is fixed. It covers the curved part and both ends. We solve this equation for the height. | $S = 2\pi r^2 + 2\pi rh$, $h = \frac{S - 2\pi r^2}{2\pi r}$. |
-| 1:30-2:20 | Put the height into the volume. It becomes a cubic in $r$. | $V = \pi r^2 h = \frac{Sr}{2} - \pi r^3$. |
-| 2:20-3:10 | Differentiate. The derivative is zero when $r$ squared is $S$ over six pi, and the second derivative is negative, so the volume is maximum. | $\frac{dV}{dr} = \frac{S}{2} - 3\pi r^2 = 0$, $\frac{d^2V}{dr^2} = -6\pi r < 0$. |
-| 3:10-4:00 | At that point $S$ equals six pi $r$ squared. Put this into the height. The height is twice the radius, that is, the diameter. | $h = \frac{6\pi r^2 - 2\pi r^2}{2\pi r} = 2r$ boxed. |
-
-**8. Equations and diagrams**
-
-- $V = \frac{Sr}{2} - \pi r^3$
-- $h = 2r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Use the fixed surface $S$ to write the volume in terms of $r$. | $V = \frac{Sr}{2} - \pi r^3$ |
-| 2:20 | At which $r$ is $\frac{dV}{dr} = 0$? | When $r^2 = \frac{S}{6\pi}$ |
-
-**13. Post-video check**
-
-1. A closed cylinder has total surface $54\pi$. Find its radius and height when its volume is greatest. Answer: $r = 3$, $h = 6$
-2. A closed cylinder has total surface $24\pi$. What is its greatest volume? Answer: $16\pi$
-
-#### Video C6-V465: The cheapest closed can
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V465 (slot M4.S53.T53.C214.VID1) |
-| 2. Title | The cheapest closed can |
-| 3. Covered concept | Exercise 6.3, question 21 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find the dimensions of a closed can of volume 100 cubic cm with least surface area. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q21 |
-| 11. Key takeaway | For the least material at a fixed volume, the can is as tall as it is wide. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Of all the closed cylindrical cans of volume one hundred cubic centimetres, find the dimensions of the can with minimum surface area. Try it first. | A closed can with radius $r$ and height $h$, volume $100$. |
-| 0:35-1:30 | The volume gives the height. Substitute it into the surface, which includes both ends. | $h = \frac{100}{\pi r^2}$, $S = 2\pi r^2 + \frac{200}{r}$, $r > 0$. |
-| 1:30-2:30 | Differentiate and solve for the cube of the radius. The second derivative is positive for every positive $r$. | $S'(r) = 4\pi r - \frac{200}{r^2} = 0$, $r^3 = \frac{50}{\pi}$; $S''(r) = 4\pi + \frac{400}{r^3} > 0$. |
-| 2:30-3:20 | Since pi $r$ cubed is fifty, the height simplifies to twice the radius. | $h = \frac{100 r}{\pi r^3} = 2r$. |
-| 3:20-4:00 | So the radius is the cube root of fifty over pi, about two point five two centimetres, and the height is twice that, about five point zero three centimetres. | $r = \left(\frac{50}{\pi}\right)^{\frac{1}{3}} \approx 2.52$ cm, $h = 2r \approx 5.03$ cm. |
-
-**8. Equations and diagrams**
-
-- $S(r) = 2\pi r^2 + \frac{200}{r}$
-- $r^3 = \frac{50}{\pi}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Write the surface of the closed can using $r$ only. | $S = 2\pi r^2 + \frac{200}{r}$ |
-| 2:30 | Use $\pi r^3 = 50$ to find $h$ in terms of $r$. | $h = 2r$ |
-
-**13. Post-video check**
-
-1. A closed can holds $16\pi$ cubic cm. Find its radius when the surface is least. Answer: $2$ cm
-2. A closed can holds $250\pi$ cubic cm. Find its height when the surface is least. Answer: $10$ cm
-
-#### Video C6-V466: One wire, a square and a circle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V466 (slot M4.S53.T53.C216.VID1) |
-| 2. Title | One wire, a square and a circle |
-| 3. Covered concept | Exercise 6.3, question 22 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Cut a 28 m wire so that a square and a circle made from it have least total area. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q22 |
-| 11. Key takeaway | Express both shapes through one piece length; the sum of two squares of linear terms has a single minimum. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A wire twenty eight metres long is cut into two pieces, one bent into a square and the other into a circle. How long should the pieces be for the least combined area? Try it first. | A segment of length $28$ split into two parts; a square and a circle. |
-| 0:35-1:30 | Give the square piece length $x$. Its side is $x$ over four. The other piece is the circumference of the circle. | Side $\frac{x}{4}$, radius $\frac{28 - x}{2\pi}$; $A(x) = \frac{x^2}{16} + \frac{(28 - x)^2}{4\pi}$, $0 < x < 28$. |
-| 1:30-2:20 | Differentiate the two terms. | $A'(x) = \frac{x}{8} - \frac{28 - x}{2\pi}$. |
-| 2:20-3:10 | Setting it to zero gives pi $x$ equal to four times twenty eight minus $x$. The second derivative is positive, so the area is least. | $x = \frac{112}{\pi + 4}$, $A''(x) = \frac{1}{8} + \frac{1}{2\pi} > 0$. |
-| 3:10-4:00 | The circle takes the rest, twenty eight pi over pi plus four. These are about fifteen point seven and twelve point three metres. | Square piece $\frac{112}{\pi + 4}$ m, circle piece $\frac{28\pi}{\pi + 4}$ m. |
-
-**8. Equations and diagrams**
-
-- $A(x) = \frac{x^2}{16} + \frac{(28 - x)^2}{4\pi}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. If the square uses $x$ metres, write the total area. | $A(x) = \frac{x^2}{16} + \frac{(28 - x)^2}{4\pi}$ |
-| 2:20 | Solve $A'(x) = 0$. | $x = \frac{112}{\pi + 4}$ |
-
-**13. Post-video check**
-
-1. A wire of length $40$ cm is cut into two pieces, each bent into a square. How should it be cut for the least total area? Answer: Into two pieces of $20$ cm
-2. A wire of length $20$ m gives a square from a piece of length $x$ and a circle from the rest. Write the total area. Answer: $\frac{x^2}{16} + \frac{(20 - x)^2}{4\pi}$
-
-#### Video C6-V467: The largest cone in a sphere
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V467 (slot M4.S53.T53.C218.VID1) |
-| 2. Title | The largest cone in a sphere |
-| 3. Covered concept | Exercise 6.3, question 23 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Prove that the largest cone inscribed in a sphere has eight twenty sevenths of its volume. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q23 |
-| 11. Key takeaway | The distance of the base from the centre is a convenient single variable for inscribed solids. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Prove that the volume of the largest cone that can be inscribed in a sphere of radius $R$ is eight twenty sevenths of the volume of the sphere. Try to set it up first. | A sphere of radius $R$ with an inscribed cone. |
-| 0:35-1:40 | Slice through the axis. Let the base of the cone be a distance $x$ below the centre, with $x$ negative if the base is above it. Then the height and the base radius both follow. | $h = R + x$, $r^2 = R^2 - x^2$, $-R < x < R$; $V(x) = \frac{\pi}{3}(R^2 - x^2)(R + x)$. |
-| 1:40-2:40 | Differentiate with the product rule and take out the bracket $R$ plus $x$. | $V'(x) = \frac{\pi}{3}(R + x)(R - 3x)$. |
-| 2:40-3:20 | Inside the interval the only zero is $R$ over three. The derivative changes from positive to negative, so this is the maximum. | $x = \frac{R}{3}$; sign line $+$ then $-$. |
-| 3:20-4:00 | Then the height is four $R$ over three and the base radius squared is eight $R$ squared over nine. The volume is thirty two pi $R$ cubed over eighty one, which is eight twenty sevenths of the volume of the sphere. | $V = \frac{32\pi R^3}{81} = \frac{8}{27} \cdot \frac{4\pi R^3}{3}$. |
-
-**8. Equations and diagrams**
-
-- $V(x) = \frac{\pi}{3}(R^2 - x^2)(R + x)$
-- $V'(x) = \frac{\pi}{3}(R + x)(R - 3x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. If the base is $x$ below the centre, write the height and the squared base radius. | $h = R + x$ and $r^2 = R^2 - x^2$ |
-| 2:40 | Which value of $x$ in $(-R, R)$ makes $V'$ zero? | $x = \frac{R}{3}$ |
-
-**13. Post-video check**
-
-1. A cone of height $h$ is inscribed in a sphere of radius $3$. Write its squared base radius in terms of $h$. Answer: $6h - h^2$
-2. For a sphere of radius $3$, what is the volume of the largest inscribed cone? Answer: $\frac{32\pi}{3}$
-
-#### Video C6-V468: The cone that uses least curved surface
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V468 (slot M4.S53.T53.C220.VID1) |
-| 2. Title | The cone that uses least curved surface |
-| 3. Covered concept | Exercise 6.3, question 24 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Show that a cone of given volume and least curved surface has altitude root two times its radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q24 |
-| 11. Key takeaway | Square a positive surface to remove the root, then compare the dimensions at the critical point. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the right circular cone of least curved surface and given volume has an altitude equal to root two times the radius of the base. Try to set it up first. | A cone with radius $r$, altitude $h$ and slant side $\sqrt{r^2 + h^2}$. |
-| 0:35-1:30 | The fixed volume gives the altitude. The curved surface has a square root, so we study its square, which is positive and least at the same place. | $h = \frac{3V}{\pi r^2}$, $Z = C^2 = \pi^2 r^2(r^2 + h^2) = \pi^2 r^4 + \frac{9V^2}{r^2}$. |
-| 1:30-2:30 | Differentiate with respect to $r$ and set the result to zero. | $Z'(r) = 4\pi^2 r^3 - \frac{18V^2}{r^3} = 0$ gives $2\pi^2 r^6 = 9V^2$. |
-| 2:30-3:10 | The second derivative is a sum of positive terms, so this is a minimum. | $Z''(r) = 12\pi^2 r^2 + \frac{54V^2}{r^4} > 0$. |
-| 3:10-4:00 | Finally return to the volume. Nine $V$ squared is pi squared $r$ to the fourth $h$ squared. So $h$ squared is two $r$ squared, and the altitude is root two times the radius. | $2\pi^2 r^6 = \pi^2 r^4 h^2$, so $h = \sqrt{2}\,r$ boxed. |
-
-**8. Equations and diagrams**
-
-- $Z(r) = \pi^2 r^4 + \frac{9V^2}{r^2}$
-- $h = \sqrt{2}\,r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Write the square of the curved surface in terms of $r$ and the fixed volume $V$. | $\pi^2 r^4 + \frac{9V^2}{r^2}$ |
-| 3:10 | Replace $9V^2$ by $\pi^2 r^4 h^2$. What is $h$ in terms of $r$? | $h = \sqrt{2}\,r$ |
-
-**13. Post-video check**
-
-1. A cone has altitude $\sqrt{2}$ times its base radius $r$. What is its slant height? Answer: $\sqrt{3}\,r$
-2. For which $x > 0$ is $x^4 + \frac{128}{x^2}$ least? Answer: $x = 2$
-
-#### Video C6-V469: The cone of fixed slant height
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V469 (slot M4.S53.T53.C222.VID1) |
-| 2. Title | The cone of fixed slant height |
-| 3. Covered concept | Exercise 6.3, question 25 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Show that the cone of given slant height and maximum volume has semi-vertical angle inverse tan root two. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q25 |
-| 11. Key takeaway | Choose the variable that makes the volume a polynomial, then turn the dimensions into the angle. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the semi-vertical angle of the cone of maximum volume and given slant height is tan inverse root two. Try to set it up first. | A cone with fixed slant height $l$ and semi-vertical angle $\theta$. |
-| 0:35-1:30 | With the slant height fixed, the radius squared is $l$ squared minus $h$ squared. Choosing the height as the variable gives a cubic. | $V = \frac{\pi}{3}(l^2 h - h^3)$, $0 < h < l$. |
-| 1:30-2:30 | Differentiate. The derivative is zero when $h$ is $l$ over root three, and the second derivative is negative. | $\frac{dV}{dh} = \frac{\pi}{3}(l^2 - 3h^2)$, $\frac{d^2V}{dh^2} = -2\pi h < 0$. |
-| 2:30-3:10 | Find the radius at that height. | $r^2 = l^2 - \frac{l^2}{3} = \frac{2l^2}{3}$. |
-| 3:10-4:00 | The tangent of the semi-vertical angle is radius over height, which is root two. So the angle is tan inverse root two. | $\tan\theta = \frac{r}{h} = \sqrt{2}$, $\theta = \tan^{-1}\sqrt{2}$. |
-
-**8. Equations and diagrams**
-
-- $V(h) = \frac{\pi}{3}(l^2 h - h^3)$
-- $\tan\theta = \frac{r}{h}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Write the volume in terms of the height $h$ and the fixed slant height $l$. | $V = \frac{\pi}{3}(l^2 - h^2)h$ |
-| 2:30 | At $h = \frac{l}{\sqrt{3}}$, what is $r^2$? | $\frac{2l^2}{3}$ |
-
-**13. Post-video check**
-
-1. A cone has slant height $3\sqrt{3}$. Which height gives the greatest volume? Answer: $3$
-2. For slant height $3\sqrt{3}$, what is that greatest volume? Answer: $18\pi$
-
-#### Video C6-V470: A cone of fixed total surface
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V470 (slot M4.S53.T53.C224.VID1) |
-| 2. Title | A cone of fixed total surface |
-| 3. Covered concept | Exercise 6.3, question 26 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Show that the cone of given surface area and maximum volume has semi-vertical angle inverse sine one third. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q26 |
-| 11. Key takeaway | Square the volume, maximise in the radius and read the angle from the slant height. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the semi-vertical angle of a right circular cone of given surface area and maximum volume is sine inverse one third. Try to set it up first. | A cone with radius $r$, slant height $l$ and total surface $S$. |
-| 0:35-1:30 | The total surface is the base plus the curved part. Solve it for the slant height. | $S = \pi r^2 + \pi rl$, $l = \frac{S}{\pi r} - r$. |
-| 1:30-2:30 | The height involves a square root, so work with the square of the volume. | $h^2 = l^2 - r^2 = \frac{S^2}{\pi^2 r^2} - \frac{2S}{\pi}$; $Z = V^2 = \frac{S^2 r^2 - 2\pi S r^4}{9}$. |
-| 2:30-3:20 | Differentiate. The only positive root has $r$ squared equal to $S$ over four pi, and the second derivative there is negative. | $Z'(r) = \frac{2Sr}{9}(S - 4\pi r^2)$, $Z'' = -\frac{4S^2}{9} < 0$. |
-| 3:20-4:00 | So $S$ equals four pi $r$ squared. Then the slant height is three $r$, and the sine of the semi-vertical angle is one third. | $\pi r^2 + \pi rl = 4\pi r^2$, $l = 3r$, $\sin\theta = \frac{r}{l} = \frac{1}{3}$. |
-
-**8. Equations and diagrams**
-
-- $V^2 = \frac{S^2 r^2 - 2\pi S r^4}{9}$
-- $l = 3r$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Express the slant height using the total surface $S$ and the radius $r$. | $l = \frac{S}{\pi r} - r$ |
-| 3:20 | If $S = 4\pi r^2$, what is $l$ in terms of $r$? | $l = 3r$ |
-
-**13. Post-video check**
-
-1. A cone has total surface $16\pi$. Which radius gives the greatest volume? Answer: $2$
-2. For the cone of greatest volume with total surface $16\pi$, what is the slant height? Answer: $6$
-
-#### Video C6-V471: The nearest point of a parabola
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V471 (slot M4.S53.T53.C226.VID1) |
-| 2. Title | The nearest point of a parabola |
-| 3. Covered concept | Exercise 6.3, question 27 |
-| 4. Book pages | 177 |
-| 5. Learning objective | Find the point of x squared equals 2y nearest to the point (0, 5). |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q27 |
-| 11. Key takeaway | Remove x squared with the equation of the curve and respect the domain of y. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Choose the correct answer: the point on the curve $x$ squared equals two $y$ nearest to zero, five is which of the four options? Try it first. | The question and the options $(2\sqrt{2}, 4)$, $(2\sqrt{2}, 0)$, $(0, 0)$, $(2, 2)$. |
-| 0:35-1:30 | Write the square of the distance. The curve lets us replace $x$ squared, and $y$ cannot be negative. | $D^2 = x^2 + (y - 5)^2 = 2y + (y - 5)^2$, $y \ge 0$. |
-| 1:30-2:20 | Differentiate with respect to $y$. The derivative changes from negative to positive at its zero. | $\frac{d}{dy}D^2 = 2y - 8$, zero at $y = 4$. |
-| 2:20-3:00 | At $y$ equals four the distance is three, less than five at the vertex. Then $x$ is plus or minus two root two. The correct option is A. | $D = 3$, $x = \pm 2\sqrt{2}$; option (A) circled. |
-
-**8. Equations and diagrams**
-
-- $D^2 = 2y + (y - 5)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Write the squared distance using one variable. | $2y + (y - 5)^2$ with $y \ge 0$ |
-| 2:20 | For $y = 4$, what are the values of $x$ and the distance? | $x = \pm 2\sqrt{2}$, distance $3$ |
-
-**13. Post-video check**
-
-1. Find the point of $x^2 = 4y$ with $x > 0$ nearest to $(0, 6)$. Answer: $(4, 4)$
-2. What is the least distance from $(0, 6)$ to the curve $x^2 = 4y$? Answer: $2\sqrt{5}$
-
-#### Video C6-V472: The least value of a rational function
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V472 (slot M4.S53.T53.C228.VID1) |
-| 2. Title | The least value of a rational function |
-| 3. Covered concept | Exercise 6.3, question 28 |
-| 4. Book pages | 177 |
-| 5. Learning objective | Find the minimum value of a quotient of quadratics over all real numbers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q28 |
-| 11. Key takeaway | On the whole real line, check that a local minimum is also the least value. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Choose the correct answer: for all real $x$, the minimum value of one minus $x$ plus $x$ squared over one plus $x$ plus $x$ squared is zero, one, three or one third? Try it first. | $f(x) = \frac{1 - x + x^2}{1 + x + x^2}$ with the four options. |
-| 0:35-1:40 | The denominator is always positive, so $f$ is defined everywhere. Apply the quotient rule and simplify the numerator. | $f'(x) = \frac{2(x^2 - 1)}{(1 + x + x^2)^2}$. |
-| 1:40-2:40 | The derivative vanishes at minus one and at one. Its sign is that of $x$ squared minus one. | Sign line $+$ on $(-\infty, -1)$, $-$ on $(-1, 1)$, $+$ on $(1, \infty)$. |
-| 2:40-3:20 | So there is a local minimum at one. Evaluate there. | $f(1) = \frac{1}{3}$. |
-| 3:20-4:00 | Is it the least value everywhere? The difference between $f$ and one third is a square over a positive number, so it is never negative. The answer is D, one third. | $f(x) - \frac{1}{3} = \frac{2(x - 1)^2}{3(1 + x + x^2)} \ge 0$; option (D) circled. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{2(x^2 - 1)}{(1 + x + x^2)^2}$
-- $f(x) - \frac{1}{3} = \frac{2(x - 1)^2}{3(1 + x + x^2)}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Differentiate $f$ and simplify. | $f'(x) = \frac{2(x^2 - 1)}{(1 + x + x^2)^2}$ |
-| 2:40 | What is $f(1)$? | $\frac{1}{3}$ |
-
-**13. Post-video check**
-
-1. Find the minimum value of $\frac{x^2 - x + 4}{x^2 + x + 4}$ over all real $x$. Answer: $\frac{3}{5}$
-2. Find the maximum value of $\frac{x^2 - x + 4}{x^2 + x + 4}$ over all real $x$. Answer: $\frac{5}{3}$
-
 ### Tool specifications
 
 #### Tool M12-CH06-T04: Open Box Design Laboratory
@@ -9659,8 +6144,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: one 200 ms puls
 
 Find two positive numbers whose sum is $15$ and the sum of whose squares is minimum.
 
-Solution video: C6-V451 (specification under Video specifications).
-
 Solution:
 1. Let one of the numbers be $x$. Then the other number is $15 - x$, with $0 < x < 15$.
 2. Let $S(x)$ be the sum of their squares: $S(x) = x^2 + (15 - x)^2 = 2x^2 - 30x + 225$.
@@ -9676,8 +6159,6 @@ Answer: The two numbers are $\frac{15}{2}$ and $\frac{15}{2}$.
 Find the shortest distance of the point $(0, c)$ from the parabola $y = x^2$, where $\frac{1}{2} \le c \le 5$.
 
 Diagram slot (solution side): *Nearest points of the parabola*. The parabola $y = x^2$, the point $(0, c)$ on the vertical axis and the two points at height $\frac{2c - 1}{2}$ joined to it by shortest segments. Drawing: Axes x and y with origin O, equal scales. Plot $y = x^2$ in ink for $-2.2 \le x \le 2.2$. Draw the case $c = 3$ without writing the number: mark the point $(0, 3)$ labelled (0, c). Mark the points $(\pm 1.581, 2.5)$ with answer green #009E73 dots and join each to $(0, 3)$ with a green segment; write the length $\sqrt{4c - 1}/2$ beside the right segment. Draw a dashed construction grey #6B7280 horizontal line at height $2.5$ labelled $k = (2c - 1)/2$. Label the curve $y = x^2$. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
-
-Solution video: C6-V452 (specification under Video specifications).
 
 Solution:
 1. Let $(h, k)$ be any point on the parabola $y = x^2$ and $D$ its distance from $(0, c)$. Then $D = \sqrt{(h - 0)^2 + (k - c)^2} = \sqrt{h^2 + (k - c)^2}$.
@@ -9697,8 +6178,6 @@ Diagram slot (question side): *Two poles and a point between them*. Vertical pol
 
 Diagram slot (solution side): *The best point between the poles*. The two poles with the best point $R$ at $10$ m from $A$ and from $B$, joined to the tops of the poles. Drawing: Same coordinates as the question figure: $A(0, 0)$, $B(20, 0)$, $P(0, 16)$, $Q(20, 22)$, with right angle marks. Draw $R$ at its best position $(10, 0)$ as an answer green #009E73 dot with green segments $RP$ and $RQ$. Write 10 m under $AR$ and 10 m under $RB$ in green. Keep 16 m, 22 m and 20 m in ink. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V453 (specification under Video specifications).
-
 Solution:
 1. Let R be a point on AB such that $AR = x$ m. Then $RB = (20 - x)$ m, since $AB = 20$ m, and $0 \le x \le 20$.
 2. In the right triangles RAP and RBQ, $RP^2 = AR^2 + AP^2$ and $RQ^2 = RB^2 + BQ^2$.
@@ -9715,8 +6194,6 @@ If length of three sides of a trapezium other than base are equal to $10$ cm, th
 Diagram slot (question side): *Trapezium with three equal sides*. A trapezium $ABCD$ with base $AB$ whose other three sides $AD$, $DC$ and $CB$ are each $10$ cm. Drawing: To scale: $A(0, 0)$, $D(3, 9.54)$, $C(13, 9.54)$, $B(16, 0)$, with $DC$ parallel to $AB$. Draw all four sides in ink. Label the vertices A, B, C, D and write 10 cm beside $AD$, $DC$ and $CB$. Write nothing beside the base. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
 Diagram slot (solution side): *The trapezium of greatest area*. The trapezium of greatest area with perpendiculars $DP$ and $CQ$, end pieces $AP = QB = 5$ cm and height $5\sqrt{3}$ cm. Drawing: To scale: $A(0, 0)$, $P(5, 0)$, $Q(15, 0)$, $B(20, 0)$, $D(5, 8.66)$, $C(15, 8.66)$. Draw the trapezium in ink, perpendiculars $DP$ and $CQ$ dashed in construction grey #6B7280 with right angle marks. Write 10 cm beside $AD$, $DC$, $CB$ and under $PQ$. Write 5 cm under $AP$ and under $QB$ in answer green #009E73, and $5\sqrt{3}$ cm beside $DP$ in green. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
-
-Solution video: C6-V454 (specification under Video specifications).
 
 Solution:
 1. Let the trapezium be ABCD with base AB and $AD = DC = CB = 10$ cm. Draw perpendiculars DP and CQ on AB and let $AP = x$ cm.
@@ -9737,8 +6214,6 @@ Diagram slot (question side): *A cylinder inscribed in a cone*. A right circular
 
 Diagram slot (solution side): *Cross-section of cone and cylinder*. The cone of radius $r$ and height $h$ with the inscribed cylinder of radius $x$, its axial section lettered to show the similar triangles $QEC$ and $AOC$; the best case $x = \frac{r}{2}$ is drawn. Drawing: Axial section to scale for $r = 5$, $h = 9$ without writing numbers: triangle with $A(0, 9)$, $B(-5, 0)$, $C(5, 0)$; centre $O(0, 0)$; rectangle with $D(-2.5, 0)$, $E(2.5, 0)$, $Q(2.5, 4.5)$, $P(-2.5, 4.5)$. Axis $AO$ dashed grey #6B7280. Shade triangle $QEC$ lightly in orange #E69F00. Label the points A, B, C, O, D, E, P, Q. Mark h beside the axis, r under $OC$ with a bracket, x under $OE$. Write x = r/2 in answer green #009E73 above the figure. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V455 (specification under Video specifications).
-
 Solution:
 1. Let $OC = r$ be the radius of the cone and $OA = h$ its height. Let a cylinder of radius $OE = x$, with $0 < x < r$, be inscribed in the cone, its upper rim meeting the side AC at Q, vertically above E.
 2. Triangles QEC and AOC are similar, so $\frac{QE}{OA} = \frac{EC}{OC}$, that is $\frac{QE}{h} = \frac{r - x}{r}$. Hence $QE = \frac{h(r - x)}{r}$.
@@ -9755,8 +6230,6 @@ Answer: The cylinder of greatest curved surface area has radius $\frac{r}{2}$, h
 
 Find the maximum profit that a company can make, if the profit function is given by  
 $p(x) = 41 - 72x - 18x^2$
-
-Solution video: C6-V456 (specification under Video specifications).
 
 Hints:
 1. Differentiate $p$ and find where $p'(x) = 0$.
@@ -9780,8 +6253,6 @@ Common wrong responses:
 **Exercise 6.3, Q15** (medium, p176, (b) guided practice with hints)
 
 Find two positive numbers $x$ and $y$ such that their sum is $35$ and the product $x^2y^5$ is a maximum.
-
-Solution video: C6-V459 (specification under Video specifications).
 
 Hints:
 1. Use the sum to write the product as a function of $x$ alone, and state the domain.
@@ -9810,8 +6281,6 @@ Diagram slot (question side): *A rectangular sheet with corners to be cut*. A re
 
 Diagram slot (solution side): *The rectangular box of greatest volume*. The $45$ cm by $24$ cm sheet with corner squares of side $5$ cm, and the folded box $35$ cm by $14$ cm by $5$ cm. Drawing: Left: rectangle $45$ by $24$ units with corner squares of side $5$ shaded in focus colour #CC79A7; write 45 cm under it, 24 cm at its left, 5 cm on a corner square, and 35 cm and 14 cm on the middle parts of two edges in answer green #009E73. Arrow to the right. Right: oblique drawing of the open box with edges 35 cm, 14 cm and height 5 cm in green. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V462 (specification under Video specifications).
-
 Hints:
 1. If each square has side $x$ cm, write the length, breadth and height of the box.
 2. Which side of the sheet limits $x$? State the domain.
@@ -9839,8 +6308,6 @@ Diagram slot (question side): *A rectangle inscribed in a circle*. A fixed circl
 
 Diagram slot (solution side): *Diameter as diagonal and the best rectangle*. Left: a rectangle in a circle of radius $a$ with its diagonal of length $2a$ and sides $x$ and $\sqrt{4a^2 - x^2}$. Right: the same circle with the inscribed square of side $\sqrt{2}\,a$. Drawing: Two equal circles of radius $5$ side by side, centres marked O. Left circle: rectangle with vertices $(\pm 4.3, \pm 2.55)$ in ink, one diagonal in orange #E69F00 labelled 2a, bottom side labelled $x$, right side labelled $\sqrt{4a^2 - x^2}$. Right circle: square with vertices $(\pm 3.54, \pm 3.54)$ in answer green #009E73 with one side labelled $\sqrt{2}\,a$. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V463 (specification under Video specifications).
-
 Hints:
 1. What line of the circle is a diagonal of an inscribed rectangle?
 2. Call the fixed radius $a$ and one side $x$, and use the Pythagoras theorem for the other side.
@@ -9863,8 +6330,6 @@ Common wrong responses:
 **Exercise 6.3, Q21** (medium, p176, (b) guided practice with hints, competency based)
 
 Of all the closed cylindrical cans (right circular), of a given volume of $100$ cubic centimetres, find the dimensions of the can which has the minimum surface area?
-
-Solution video: C6-V465 (specification under Video specifications).
 
 Hints:
 1. Use the volume to write $h$ in terms of $r$.
@@ -9891,8 +6356,6 @@ Show that the right circular cone of least curved surface and given volume has a
 
 Diagram slot (solution side): *The cone of least curved surface*. A cone with base radius $r$, altitude $\sqrt{2}\,r$ and slant height $\sqrt{3}\,r$. Drawing: Line drawing of a right circular cone with base half axis $4$ and height $5.66$, hidden base arc dashed. Altitude dashed grey #6B7280 with a right angle mark at the centre. Label the base radius $r$, the altitude $\sqrt{2}\,r$ and the slant side $\sqrt{3}\,r$, the last two in answer green #009E73. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V468 (specification under Video specifications).
-
 Hints:
 1. Write the curved surface as $\pi r\sqrt{r^2 + h^2}$ and use the fixed volume to remove $h$.
 2. The curved surface is positive, so you may minimise its square.
@@ -9917,8 +6380,6 @@ Common wrong responses:
 Show that the semi-vertical angle of the cone of the maximum volume and of given slant height is $\tan^{-1}\sqrt{2}$.
 
 Diagram slot (solution side): *Semi-vertical angle of the largest cone*. A cone of slant height $l$ with altitude $\frac{l}{\sqrt{3}}$, base radius $\frac{\sqrt{2}\,l}{\sqrt{3}}$ and semi-vertical angle $\theta$ between the axis and the slant side. Drawing: Line drawing of a cone with height $3$ units and base half axis $4.24$, hidden base arc dashed. Axis dashed grey #6B7280 with right angle mark at the base centre. Mark the angle $\theta$ at the apex between the axis and the right slant side in focus colour #CC79A7. Label the slant side $l$, the axis $l/\sqrt{3}$ and the base radius $\sqrt{2}\,l/\sqrt{3}$. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
-
-Solution video: C6-V469 (specification under Video specifications).
 
 Hints:
 1. With the slant height $l$ fixed, relate $r$, $h$ and $l$.
@@ -9951,8 +6412,6 @@ The point on the curve $x^2 = 2y$ which is nearest to the point $(0, 5)$ is
 
 Diagram slot (solution side): *Nearest points to the point on the axis*. The parabola $x^2 = 2y$, the point $(0, 5)$ and the two nearest points $(\pm 2\sqrt{2}, 4)$ at distance $3$. Drawing: Axes x and y with origin O, equal scales, x from $-4.5$ to $4.5$, y from $0$ to $7$. Plot $y = x^2/2$ in ink for $-3.7 \le x \le 3.7$. Mark $(0, 5)$. Mark $(2.828, 4)$ and $(-2.828, 4)$ with answer green #009E73 dots, join each to $(0, 5)$ in green and write 3 beside the right segment. Label the curve $x^2 = 2y$. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V471 (specification under Video specifications).
-
 Hints:
 1. Write the square of the distance from $(0, 5)$ to a point $(x, y)$ of the curve.
 2. Use the equation of the curve to keep only one variable.
@@ -9976,8 +6435,6 @@ Common wrong responses:
 
 Find two numbers whose sum is $24$ and whose product is as large as possible.
 
-Solution video: C6-V457 (specification under Video specifications).
-
 Solution:
 1. Let the numbers be $x$ and $24 - x$.
 2. Their product is $P(x) = x(24 - x) = 24x - x^2$.
@@ -9990,8 +6447,6 @@ Answer: The numbers are $12$ and $12$.
 **Exercise 6.3, Q14** (medium, p176, (c) independent practice)
 
 Find two positive numbers $x$ and $y$ such that $x + y = 60$ and $xy^3$ is maximum.
-
-Solution video: C6-V458 (specification under Video specifications).
 
 Solution:
 1. From $x + y = 60$, $x = 60 - y$ with $0 < y < 60$.
@@ -10007,8 +6462,6 @@ Answer: $x = 15$ and $y = 45$.
 
 Find two positive numbers whose sum is $16$ and the sum of whose cubes is minimum.
 
-Solution video: C6-V460 (specification under Video specifications).
-
 Solution:
 1. Let the numbers be $x$ and $16 - x$ with $0 < x < 16$.
 2. Let $S(x) = x^3 + (16 - x)^3$.
@@ -10023,8 +6476,6 @@ Answer: The numbers are $8$ and $8$.
 A wire of length $28$ m is to be cut into two pieces. One of the pieces is to be made into a square and the other into a circle. What should be the length of the two pieces so that the combined area of the square and the circle is minimum?
 
 Diagram slot (solution side): *The wire cut into two pieces*. A $28$ m wire cut into a piece of length $\frac{112}{\pi + 4}$ m bent into a square and a piece of length $\frac{28\pi}{\pi + 4}$ m bent into a circle, whose diameter equals the side of the square. Drawing: Top: a straight bar representing $28$ m, divided at $56$ per cent of its length; left part in blue #0072B2 labelled $112/(\pi + 4)$ m, right part in orange #E69F00 labelled $28\pi/(\pi + 4)$ m, total labelled 28 m. Below left: a square in blue with side labelled $28/(\pi + 4)$ m. Below right: a circle in orange with radius labelled $14/(\pi + 4)$ m. Draw the circle's diameter equal to the side of the square. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
-
-Solution video: C6-V466 (specification under Video specifications).
 
 Solution:
 1. Let the piece for the square have length $x$ m. Then the piece for the circle has length $28 - x$ m, with $0 < x < 28$.
@@ -10043,8 +6494,6 @@ Show that semi-vertical angle of right circular cone of given surface area and m
 
 Diagram slot (solution side): *Cone of given surface and greatest volume*. A cone with base radius $r$, slant height $3r$ and semi-vertical angle $\theta$ with $\sin\theta = \frac{1}{3}$. Drawing: Line drawing of a cone with base half axis $2$ and height $5.66$, hidden base arc dashed. Axis dashed grey #6B7280 with a right angle mark at the base centre. Mark the angle $\theta$ at the apex between the axis and the right slant side in focus colour #CC79A7. Label the base radius $r$ and the slant side $3r$. Under the figure write $\sin\theta = 1/3$. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V470 (specification under Video specifications).
-
 Solution:
 1. Let the cone have base radius $r$, slant height $l$ and given total surface $S = \pi r^2 + \pi rl$. So $l = \frac{S}{\pi r} - r$.
 2. The height satisfies $h^2 = l^2 - r^2 = \frac{S^2}{\pi^2 r^2} - \frac{2S}{\pi}$.
@@ -10056,17 +6505,15 @@ Solution:
 
 Answer: The semi-vertical angle of the cone of maximum volume is $\sin^{-1}\left(\frac{1}{3}\right)$.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 6.3, Q17** (medium, p176, (a) solved in a video, competency based)
+**Exercise 6.3, Q17** (medium, p176, (a) fully worked solution, competency based)
 
 A square piece of tin of side $18$ cm is to be made into a box without top, by cutting a square from each corner and folding up the flaps to form the box. What should be the side of the square to be cut off so that the volume of the box is the maximum possible.
 
 Diagram slot (question side): *A square sheet with corners to be cut*. A square piece of tin of side $18$ cm with a small square of unknown side marked at each corner. Drawing: Square of side $18$ units in ink. At each corner a square of side $4.5$ units with dashed outline in focus colour #CC79A7 and light shading. Fold lines dashed grey #6B7280. Write 18 cm under the sheet and a question mark along one side of a corner square. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
 Diagram slot (solution side): *The box of greatest volume*. The square sheet of side $18$ cm with corner squares of side $3$ cm, and the folded box with base $12$ cm by $12$ cm and height $3$ cm. Drawing: Left: square of side $18$ units with corner squares of side $3$ units shaded in focus colour #CC79A7; write 18 cm under it, 3 cm on a corner square and 12 cm on the middle part of one edge in answer green #009E73. Arrow to the right. Right: oblique drawing of an open box, base edges 12 cm and 12 cm, height 3 cm, in green. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
-
-Solution video: C6-V461 (specification under Video specifications).
 
 Solution:
 1. Let the side of the square cut off at each corner be $x$ cm. The box has height $x$ and a square base of side $18 - 2x$, with $0 < x < 9$.
@@ -10077,11 +6524,9 @@ Solution:
 
 Answer: Squares of side $3$ cm should be cut off (the maximum volume is then $432$ cm$^3$).
 
-**Exercise 6.3, Q20** (medium, p176, (a) solved in a video)
+**Exercise 6.3, Q20** (medium, p176, (a) fully worked solution)
 
 Show that the right circular cylinder of given surface and maximum volume is such that its height is equal to the diameter of the base.
-
-Solution video: C6-V464 (specification under Video specifications).
 
 Solution:
 1. Let $r$ be the radius, $h$ the height and $S$ the given total surface of the closed cylinder: $S = 2\pi r^2 + 2\pi rh$.
@@ -10093,15 +6538,13 @@ Solution:
 
 Answer: For maximum volume $h = 2r$: the height equals the diameter of the base.
 
-**Exercise 6.3, Q23** (hard, p176, (a) solved in a video)
+**Exercise 6.3, Q23** (hard, p176, (a) fully worked solution)
 
 Prove that the volume of the largest cone that can be inscribed in a sphere of radius $R$ is $\frac{8}{27}$ of the volume of the sphere.
 
 Diagram slot (question side): *A cone inside a sphere*. A right circular cone inscribed in a sphere of radius $R$: its vertex and the whole rim of its base lie on the sphere. Drawing: Sphere drawn as a circle of radius $5$ with a faint equator ellipse, centre O. Cone with vertex at $(0, 5)$ and base ellipse centred at $(0, -0.8)$ with horizontal half axis $4.94$, drawn in blue #0072B2, hidden parts dashed. One radius from O to a point of the circle in ink, labelled R. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
 Diagram slot (solution side): *Cross-section of the largest cone*. Axial section of the largest cone in a sphere of radius $R$: base at distance $\frac{R}{3}$ below the centre, height $\frac{4R}{3}$ and base radius $\frac{2\sqrt{2}R}{3}$. Drawing: Circle of radius $3$ units with centre O. Isosceles triangle with apex $(0, 3)$ and base from $(-2.828, -1)$ to $(2.828, -1)$ in answer green #009E73. Axis from apex to base midpoint dashed grey #6B7280. Radius from O to $(2.828, -1)$ labelled R. Label the segment from O to the base midpoint x = R/3, the half base $r = 2\sqrt{2}R/3$, and a bracket from apex to base $h = 4R/3$. Mark the right angle at the base midpoint. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
-
-Solution video: C6-V467 (specification under Video specifications).
 
 Solution:
 1. Take a cone with its vertex and base circle on the sphere with centre O. Let its base be at distance $x$ from O on the side away from the vertex ($x$ negative if the base is on the vertex side), with $-R < x < R$.
@@ -10114,7 +6557,7 @@ Solution:
 
 Answer: The largest inscribed cone has volume $\frac{32\pi R^3}{81}$, which is $\frac{8}{27}$ of the volume of the sphere.
 
-**Exercise 6.3, Q28** (medium, p177, (a) solved in a video)
+**Exercise 6.3, Q28** (medium, p177, (a) fully worked solution)
 
 Choose the correct answer.  
 For all real values of $x$, the minimum value of $\frac{1 - x + x^2}{1 + x + x^2}$ is  
@@ -10122,8 +6565,6 @@ For all real values of $x$, the minimum value of $\frac{1 - x + x^2}{1 + x + x^2
 (B) $1$  
 (C) $3$  
 (D) $\frac{1}{3}$
-
-Solution video: C6-V472 (specification under Video specifications).
 
 Solution:
 1. Let $f(x) = \frac{x^2 - x + 1}{x^2 + x + 1}$. The denominator is positive for all real $x$.
@@ -10708,449 +7149,6 @@ Concept image slot: *Greatest value at an end*. The graph of $y = x^2$ on $[1, 3
 2. Find the absolute minimum value of $f(x) = x^2$ on $[-5, -3]$. Answer: $9$, at $x = -3$
 3. Find the absolute maximum value of $f(x) = 7 - |x - 1|$ on $[-2, 3]$. Answer: $7$, at $x = 1$
 
-#### Video C6-V551: A cubic on a closed interval
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V551 (slot M5.S58.T58.C237.VID1) |
-| 2. Title | A cubic on a closed interval |
-| 3. Covered concept | Example 27 |
-| 4. Book pages | 173 |
-| 5. Learning objective | Find the absolute maximum and minimum values of a cubic on [1, 5]. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 27 |
-| 11. Key takeaway | Both extreme values come from comparing the critical points and the end points; here both are at ends. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the absolute maximum and minimum values of two $x$ cubed minus fifteen $x$ squared plus thirty six $x$ plus one on the interval from one to five. Try it first. | $f(x) = 2x^3 - 15x^2 + 36x + 1$ on $[1, 5]$. |
-| 0:30-1:20 | Differentiate and factorise to find the critical points. | $f'(x) = 6x^2 - 30x + 36 = 6(x - 3)(x - 2)$. |
-| 1:20-2:20 | The critical points two and three lie inside the interval. Add the end points one and five, and evaluate at all four. | $f(1) = 24$, $f(2) = 29$, $f(3) = 28$, $f(5) = 56$. |
-| 2:20-3:00 | Compare. The absolute maximum value is fifty six, at five, and the absolute minimum value is twenty four, at one. | $56$ circled, $24$ boxed. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 6(x - 3)(x - 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Find the critical points of $f$. | $x = 2$ and $x = 3$ |
-| 1:20 | Which points must be evaluated, and what are the values? | $x = 1, 2, 3, 5$ with values $24$, $29$, $28$, $56$ |
-
-**13. Post-video check**
-
-1. Find the absolute maximum value of $f(x) = x^3 - 3x + 2$ on $[0, 3]$. Answer: $20$, at $x = 3$
-2. Find the absolute minimum value of $f(x) = x^3 - 3x + 2$ on $[0, 3]$. Answer: $0$, at $x = 1$
-
-#### Video C6-V552: A function with a vertical tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V552 (slot M5.S58.T58.C239.VID1) |
-| 2. Title | A function with a vertical tangent |
-| 3. Covered concept | Example 28 |
-| 4. Book pages | 173 to 174 |
-| 5. Learning objective | Find absolute values of a function with fractional powers on [-1, 1]. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 28 |
-| 11. Key takeaway | A point where the derivative does not exist joins the search list. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the absolute maximum and minimum values of twelve $x$ to the four thirds minus six $x$ to the one third on minus one to one. Try it first. | $f(x) = 12x^{\frac{4}{3}} - 6x^{\frac{1}{3}}$, $x \in [-1, 1]$. |
-| 0:35-1:30 | Differentiate each power and put the result over one denominator. | $f'(x) = 16x^{\frac{1}{3}} - \frac{2}{x^{\frac{2}{3}}} = \frac{2(8x - 1)}{x^{\frac{2}{3}}}$. |
-| 1:30-2:10 | The numerator vanishes at one eighth. The denominator vanishes at zero, where the derivative does not exist although the function does. Both are critical points. | Critical points $x = \frac{1}{8}$ and $x = 0$. |
-| 2:10-3:10 | Evaluate at the end points and the critical points. Remember that the cube root of minus one is minus one. | $f(-1) = 18$, $f(0) = 0$, $f\left(\frac{1}{8}\right) = -\frac{9}{4}$, $f(1) = 6$. |
-| 3:10-4:00 | The greatest of these is eighteen, at minus one. The least is minus nine over four, at one eighth. | Absolute maximum $18$ at $x = -1$; absolute minimum $-\frac{9}{4}$ at $x = \frac{1}{8}$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{2(8x - 1)}{x^{\frac{2}{3}}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Differentiate $f$ and write $f'(x)$ as one fraction. | $\frac{2(8x - 1)}{x^{\frac{2}{3}}}$ |
-| 2:10 | Find $f(-1)$ and $f\left(\frac{1}{8}\right)$. | $18$ and $-\frac{9}{4}$ |
-
-**13. Post-video check**
-
-1. Find the critical points of $f(x) = x^{\frac{4}{3}} - 4x^{\frac{1}{3}}$. Answer: $x = 0$ and $x = 1$
-2. Find the absolute minimum value of $f(x) = x^{\frac{4}{3}} - 4x^{\frac{1}{3}}$ on $[-1, 8]$. Answer: $-3$, at $x = 1$
-
-#### Video C6-V553: The nearest approach of the helicopter
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V553 (slot M5.S61.T61.C247.VID1) |
-| 2. Title | The nearest approach of the helicopter |
-| 3. Covered concept | Example 29 |
-| 4. Book pages | 174 |
-| 5. Learning objective | Find the least distance from the point (3, 7) to the curve y = x squared plus 7. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 29 |
-| 11. Key takeaway | With no end points, one comparison and the sign of the derivative settle the nature of the lone critical point. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | An enemy helicopter flies along $y$ equals $x$ squared plus seven. A soldier at three, seven wants to shoot it down when it is nearest. Find the nearest distance. Try it first. | The curve $y = x^2 + 7$ and the soldier at $(3, 7)$. |
-| 0:35-1:30 | The helicopter is at the point $x$, $x$ squared plus seven. The distance is a square root, so we study the expression inside it. | $d = \sqrt{(x - 3)^2 + x^4}$; $f(x) = (x - 3)^2 + x^4$. |
-| 1:30-2:20 | Differentiate and factorise. One factor is $x$ minus one. | $f'(x) = 2(x - 3) + 4x^3 = 2(x - 1)(2x^2 + 2x + 3)$. |
-| 2:20-3:10 | The quadratic factor has no real roots, so one is the only critical point. There are no end points to add. At one, $f$ equals five. | Discriminant $4 - 24 < 0$; $f(1) = 5$. |
-| 3:10-4:00 | So root five is either the greatest or the least distance. At zero the distance is three, which is larger, so root five is the minimum. The sign of the derivative agrees: it is negative before one and positive after. | $\sqrt{f(0)} = 3 > \sqrt{5}$; nearest distance $\sqrt{5}$. |
-
-**8. Equations and diagrams**
-
-- $f(x) = (x - 3)^2 + x^4$
-- $f'(x) = 2(x - 1)(2x^2 + 2x + 3)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Write the squared distance from $(3, 7)$ to a point of the path. | $(x - 3)^2 + x^4$ |
-| 2:20 | How many real critical points are there? | Only one, $x = 1$ |
-| 3:10 | Compare with the distance at $x = 0$. Is $\sqrt{5}$ a greatest or a least distance? | The least, since the distance at $x = 0$ is $3 > \sqrt{5}$ |
-
-**13. Post-video check**
-
-1. A drone flies along $y = x^2 + 1$ and an observer stands at $(18, 1)$. At which $x$ is the drone nearest? Answer: $x = 2$
-2. For that drone and observer, what is the nearest distance? Answer: $4\sqrt{17}$
-
-#### Video C6-V554: Four searches on four intervals
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V554 (slot M5.S59.T59.C241.VID1) |
-| 2. Title | Four searches on four intervals |
-| 3. Covered concept | Exercise 6.3, question 5 |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find absolute maximum and minimum values of four functions on given closed intervals. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q5 |
-| 11. Key takeaway | The same four steps work for every function; a critical point may coincide with an end point. |
-| 12. Suggested duration | 6 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the absolute maximum and minimum values of four functions, each on its own interval. Try the first one before we start. | (i) $x^3$ on $[-2, 2]$; (ii) $\sin x + \cos x$ on $[0, \pi]$; (iii) $4x - \frac{1}{2}x^2$ on $\left[-2, \frac{9}{2}\right]$; (iv) $(x - 1)^2 + 3$ on $[-3, 1]$. |
-| 0:40-1:40 | Part one. The derivative vanishes only at zero. Evaluate at minus two, zero and two: the greatest value is eight, the least minus eight. | $f'(x) = 3x^2$; $f(-2) = -8$, $f(0) = 0$, $f(2) = 8$. |
-| 1:40-2:20 | Part two. The derivative is cos $x$ minus sin $x$. Stop and find where it vanishes. | $f'(x) = \cos x - \sin x$ on $[0, \pi]$. |
-| 2:20-3:20 | It vanishes at pi over four. The values at zero, pi over four and pi are one, root two and minus one. Greatest root two, least minus one. | $f(0) = 1$, $f\left(\frac{\pi}{4}\right) = \sqrt{2}$, $f(\pi) = -1$. |
-| 3:20-4:30 | Part three. The derivative is four minus $x$, zero at four. The values are minus ten, eight and sixty three over eight. Greatest eight, least minus ten. | $f(-2) = -10$, $f(4) = 8$, $f\left(\frac{9}{2}\right) = \frac{63}{8}$. |
-| 4:30-5:10 | Part four. The derivative vanishes at one. Where is one in this interval? | $f'(x) = 2(x - 1)$ on $[-3, 1]$. |
-| 5:10-6:00 | It is the right end point. So only two values matter: nineteen at minus three and three at one. Greatest nineteen, least three. | $f(-3) = 19$, $f(1) = 3$; four answers listed. |
-
-**8. Equations and diagrams**
-
-- Working rule: critical points, end points, values, comparison
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Pause and try part (i). Which points do you evaluate? | $-2$, $0$ and $2$ |
-| 2:20 | Where in $[0, \pi]$ is $\cos x = \sin x$? | $x = \frac{\pi}{4}$ |
-| 3:20 | For part (iii), where is the derivative zero? | At $x = 4$ |
-| 5:10 | For part (iv), how many different points are there to evaluate? | Two, $x = -3$ and $x = 1$ |
-
-**13. Post-video check**
-
-1. Find the absolute maximum value of $f(x) = \sin x - \cos x$ on $[0, \pi]$. Answer: $\sqrt{2}$, at $x = \frac{3\pi}{4}$
-2. Find the absolute minimum value of $f(x) = 6x - x^2$ on $[-1, 5]$. Answer: $-7$, at $x = -1$
-3. Find the absolute maximum value of $f(x) = (x + 2)^2 - 1$ on $[-2, 1]$. Answer: $8$, at $x = 1$
-
-#### Video C6-V555: Greatest and least values of a quartic
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V555 (slot M5.S59.T59.C243.VID1) |
-| 2. Title | Greatest and least values of a quartic |
-| 3. Covered concept | Exercise 6.3, question 7 |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find the maximum and minimum values of a quartic on [0, 3]. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q7 |
-| 11. Key takeaway | Factorise the derivative by grouping; factors that never vanish give no critical points. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find both the maximum and the minimum value of three $x$ to the fourth minus eight $x$ cubed plus twelve $x$ squared minus forty eight $x$ plus twenty five on zero to three. Try it first. | $f(x) = 3x^4 - 8x^3 + 12x^2 - 48x + 25$ on $[0, 3]$. |
-| 0:30-1:20 | Differentiate. Twelve is a common factor. | $f'(x) = 12x^3 - 24x^2 + 24x - 48 = 12(x^3 - 2x^2 + 2x - 4)$. |
-| 1:20-2:10 | Group the terms in pairs. Each pair contains $x$ minus two. | $f'(x) = 12(x - 2)(x^2 + 2)$. |
-| 2:10-3:10 | Since $x$ squared plus two is never zero, the only critical point is two. Evaluate at zero, two and three. | $f(0) = 25$, $f(2) = -39$, $f(3) = 16$. |
-| 3:10-4:00 | The maximum value is twenty five, at zero, and the minimum value is minus thirty nine, at two. | $25$ circled, $-39$ boxed. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 12(x - 2)(x^2 + 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Differentiate and factorise $f'(x)$. | $12(x - 2)(x^2 + 2)$ |
-| 2:10 | Which points must be evaluated? | $0$, $2$ and $3$ |
-
-**13. Post-video check**
-
-1. Find the minimum value of $3x^4 - 4x^3 + 2$ on $[-1, 2]$. Answer: $1$, at $x = 1$
-2. Find the maximum value of $3x^4 - 4x^3 + 2$ on $[-1, 2]$. Answer: $18$, at $x = 2$
-
-#### Video C6-V556: Where sine of twice x is greatest
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V556 (slot M5.S62.T62.C249.VID1) |
-| 2. Title | Where sine of twice x is greatest |
-| 3. Covered concept | Exercise 6.3, question 8 |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find the points of [0, 2 pi] at which sin 2x attains its maximum value. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q8 |
-| 11. Key takeaway | A maximum value can be attained at several points; list them all. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | At what points in the interval from zero to two pi does sine of two $x$ attain its maximum value? Try it first. | $f(x) = \sin 2x$, $x \in [0, 2\pi]$. |
-| 0:30-1:20 | Differentiate. The derivative vanishes when cos two $x$ is zero. As $x$ runs to two pi, two $x$ runs to four pi. | $f'(x) = 2\cos 2x$; $2x = \frac{\pi}{2}, \frac{3\pi}{2}, \frac{5\pi}{2}, \frac{7\pi}{2}$. |
-| 1:20-2:10 | So there are four critical points. Evaluate there and at the two ends. | $x = \frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}$ and the ends $0$, $2\pi$. |
-| 2:10-3:00 | The values are one, minus one, one and minus one, with zero at both ends. The maximum value one is attained at pi over four and at five pi over four. | Graph of $\sin 2x$ with the two peaks circled. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 2\cos 2x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Find all critical points in the interval. | $\frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}$ |
-| 2:10 | At which of these points is the value largest? | At $\frac{\pi}{4}$ and $\frac{5\pi}{4}$ |
-
-**13. Post-video check**
-
-1. At which points of $[0, 2\pi]$ does $\cos 2x$ attain its maximum value? Answer: $x = 0$, $\pi$ and $2\pi$
-2. At which points of $[0, \pi]$ does $\sin 3x$ attain its maximum value? Answer: $x = \frac{\pi}{6}$ and $x = \frac{5\pi}{6}$
-
-#### Video C6-V557: The peak of sine plus cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V557 (slot M5.S62.T62.C251.VID1) |
-| 2. Title | The peak of sine plus cosine |
-| 3. Covered concept | Exercise 6.3, question 9 |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find the maximum value of sin x + cos x over all real x. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q9 |
-| 11. Key takeaway | For a periodic function one period, taken as a closed interval, contains every value. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | What is the maximum value of the function sine $x$ plus cos $x$? No interval is given. Try it first. | $f(x) = \sin x + \cos x$. |
-| 0:30-1:20 | The function repeats every two pi, so every value it takes is already taken on zero to two pi. That gives us a closed interval. | $f(x + 2\pi) = f(x)$; study $[0, 2\pi]$. |
-| 1:20-2:10 | Differentiate. The derivative vanishes where tan $x$ equals one. | $f'(x) = \cos x - \sin x = 0$, $x = \frac{\pi}{4}, \frac{5\pi}{4}$. |
-| 2:10-3:00 | The values are one, root two, minus root two and one. So the maximum value is root two. | $f(0) = 1$, $f\left(\frac{\pi}{4}\right) = \sqrt{2}$, $f\left(\frac{5\pi}{4}\right) = -\sqrt{2}$, $f(2\pi) = 1$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \cos x - \sin x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Which closed interval is enough to study, and why? | $[0, 2\pi]$, because the function repeats with period $2\pi$ |
-| 2:10 | Evaluate $f$ at $0$, $\frac{\pi}{4}$ and $\frac{5\pi}{4}$. | $1$, $\sqrt{2}$ and $-\sqrt{2}$ |
-
-**13. Post-video check**
-
-1. What is the maximum value of $3\sin x + 4\cos x$? Answer: $5$
-2. What is the maximum value of $2\sin x\cos x$? Answer: $1$
-
-#### Video C6-V558: One function, two intervals
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V558 (slot M5.S62.T62.C253.VID1) |
-| 2. Title | One function, two intervals |
-| 3. Covered concept | Exercise 6.3, question 10 |
-| 4. Book pages | 175 |
-| 5. Learning objective | Find the maximum value of a cubic on [1, 3] and on [-3, -1]. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q10 |
-| 11. Key takeaway | The interval decides which critical points enter the search. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the maximum value of two $x$ cubed minus twenty four $x$ plus one hundred and seven on one to three, and then on minus three to minus one. Try it first. | $f(x) = 2x^3 - 24x + 107$. |
-| 0:30-1:10 | The derivative factorises, with zeros at two and minus two. Each interval keeps only one of them. | $f'(x) = 6(x - 2)(x + 2)$. |
-| 1:10-2:00 | On one to three, evaluate at one, two and three: eighty five, seventy five and eighty nine. The maximum is eighty nine, at three. | $f(1) = 85$, $f(2) = 75$, $f(3) = 89$. |
-| 2:00-3:00 | On minus three to minus one, evaluate at minus three, minus two and minus one: one hundred and twenty five, one hundred and thirty nine and one hundred and twenty nine. The maximum is one hundred and thirty nine, at minus two. | $f(-3) = 125$, $f(-2) = 139$, $f(-1) = 129$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 6(x - 2)(x + 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. Find the critical points of $f$. | $x = 2$ and $x = -2$ |
-| 1:10 | Work out the maximum value on $[1, 3]$. | $89$, from $f(1) = 85$, $f(2) = 75$ and $f(3) = 89$ |
-| 2:00 | On $[-3, -1]$, which three points do you evaluate? | $-3$, $-2$ and $-1$ |
-
-**13. Post-video check**
-
-1. Find the maximum value of $x^3 - 27x + 60$ on $[2, 4]$. Answer: $16$, at $x = 4$
-2. Find the maximum value of $x^3 - 27x + 60$ on $[-4, -2]$. Answer: $114$, at $x = -3$
-
-#### Video C6-V559: Finding the constant from the maximum
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V559 (slot M5.S62.T62.C255.VID1) |
-| 2. Title | Finding the constant from the maximum |
-| 3. Covered concept | Exercise 6.3, question 11 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find a from the fact that a quartic attains its maximum on [0, 2] at x = 1. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q11 |
-| 11. Key takeaway | An interior maximum gives an equation for the constant; checking values confirms it. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | At $x$ equal to one, the function $x$ to the fourth minus sixty two $x$ squared plus $a$ $x$ plus nine attains its maximum value on zero to two. Find $a$. Try it first. | $f(x) = x^4 - 62x^2 + ax + 9$ on $[0, 2]$. |
-| 0:30-1:20 | One is an interior point and $f$ is a polynomial. At an interior point of absolute maximum, the derivative vanishes. | $f'(x) = 4x^3 - 124x + a$ and $f'(1) = 0$. |
-| 1:20-2:10 | This gives four minus one hundred and twenty four plus $a$ equals zero, so $a$ equals one hundred and twenty. | $a = 120$. |
-| 2:10-3:00 | Check it. The derivative factorises, and only one of its roots lies in the interval. The values are nine, sixty eight and seventeen, so the maximum is indeed at one. | $f'(x) = 4(x - 1)(x - 5)(x + 6)$; $f(0) = 9$, $f(1) = 68$, $f(2) = 17$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 4x^3 - 124x + a$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Pause and try. What must be true of $f'(1)$? | $f'(1) = 0$ |
-| 1:20 | Solve $f'(1) = 0$ for $a$. | $a = 120$ |
-
-**13. Post-video check**
-
-1. $ax - x^3$ attains its maximum value on $[0, 2]$ at $x = 1$. Find $a$. Answer: $a = 3$
-2. $x^4 + cx$ attains its minimum value on $[-2, 2]$ at $x = -1$. Find $c$. Answer: $c = 4$
-
-#### Video C6-V560: A line with a wave on it
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V560 (slot M5.S62.T62.C257.VID1) |
-| 2. Title | A line with a wave on it |
-| 3. Covered concept | Exercise 6.3, question 12 |
-| 4. Book pages | 176 |
-| 5. Learning objective | Find the maximum and minimum values of x + sin 2x on [0, 2 pi]. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q12 |
-| 11. Key takeaway | List every critical point in the interval and do not forget the ends, where here both extreme values lie. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Find the maximum and minimum values of $x$ plus sine two $x$ on zero to two pi. Try it first. | $f(x) = x + \sin 2x$, $x \in [0, 2\pi]$. |
-| 0:40-1:20 | Differentiate. We need cos two $x$ equal to minus a half, and two $x$ runs from zero to four pi. | $f'(x) = 1 + 2\cos 2x = 0$, so $\cos 2x = -\frac{1}{2}$. |
-| 1:20-2:00 | There are four values of two $x$, hence four critical points. | $x = \frac{\pi}{3}, \frac{2\pi}{3}, \frac{4\pi}{3}, \frac{5\pi}{3}$. |
-| 2:00-3:10 | Evaluate at each of them. In every case the sine term is plus or minus root three over two. | $f\left(\frac{\pi}{3}\right) = \frac{\pi}{3} + \frac{\sqrt{3}}{2}$, $f\left(\frac{2\pi}{3}\right) = \frac{2\pi}{3} - \frac{\sqrt{3}}{2}$, $f\left(\frac{4\pi}{3}\right) = \frac{4\pi}{3} + \frac{\sqrt{3}}{2}$, $f\left(\frac{5\pi}{3}\right) = \frac{5\pi}{3} - \frac{\sqrt{3}}{2}$. |
-| 3:10-4:00 | The end values are zero and two pi. The four others are about one point nine, one point two, five point one and four point four, all between them. So the maximum value is two pi and the minimum value is zero. | $f(0) = 0$, $f(2\pi) = 2\pi \approx 6.28$; maximum $2\pi$, minimum $0$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = 1 + 2\cos 2x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Pause and try. Write the equation that gives the critical points. | $\cos 2x = -\frac{1}{2}$ |
-| 1:20 | List all solutions with $x$ in $[0, 2\pi]$. | $\frac{\pi}{3}, \frac{2\pi}{3}, \frac{4\pi}{3}, \frac{5\pi}{3}$ |
-| 3:10 | What are $f(0)$ and $f(2\pi)$, and how do the other four values compare? | $0$ and $2\pi$; the other four lie between them |
-
-**13. Post-video check**
-
-1. Find the maximum value of $x - \sin 2x$ on $[0, \pi]$. Answer: $\frac{5\pi}{6} + \frac{\sqrt{3}}{2}$
-2. Find the critical points of $x + 2\cos x$ in $[0, \pi]$. Answer: $x = \frac{\pi}{6}$ and $x = \frac{5\pi}{6}$
-
-#### Video C6-V561: The greatest value of a cube root
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V561 (slot M5.S62.T62.C259.VID1) |
-| 2. Title | The greatest value of a cube root |
-| 3. Covered concept | Exercise 6.3, question 29 |
-| 4. Book pages | 177 |
-| 5. Learning objective | Find the maximum value of a cube root of a quadratic on [0, 1]. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 6.3 Q29 |
-| 11. Key takeaway | An increasing outer function lets us search the inner expression. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Choose the correct answer: the maximum value of the cube root of $x$ times $x$ minus one, plus one, for $x$ from zero to one, is which of the four options? Try it first. | $f(x) = [x(x - 1) + 1]^{\frac{1}{3}}$, $0 \le x \le 1$; options $\left(\frac{1}{3}\right)^{\frac{1}{3}}$, $\frac{1}{2}$, $1$, $0$. |
-| 0:35-1:20 | The cube root is an increasing function. So $f$ is greatest where the expression inside is greatest. | $g(x) = x^2 - x + 1$. |
-| 1:20-2:10 | The expression has one critical point, at one half. Add the two end points. | $g'(x) = 2x - 1 = 0$ at $x = \frac{1}{2}$. |
-| 2:10-3:00 | The values of $g$ are one, three quarters and one. The greatest value of $f$ is the cube root of one, that is one. The correct option is C. | $g(0) = 1$, $g\left(\frac{1}{2}\right) = \frac{3}{4}$, $g(1) = 1$; option (C) circled. |
-
-**8. Equations and diagrams**
-
-- $g(x) = x^2 - x + 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Pause and try. Which simpler function can you study instead of $f$, and why? | $g(x) = x^2 - x + 1$, because the cube root is increasing |
-| 2:10 | Evaluate $g$ at $0$, $\frac{1}{2}$ and $1$. | $1$, $\frac{3}{4}$ and $1$ |
-
-**13. Post-video check**
-
-1. Find the maximum value of $[x(x - 2) + 9]^{\frac{1}{2}}$ on $0 \le x \le 3$. Answer: $2\sqrt{3}$
-2. Find the minimum value of $[x(x - 4) + 12]^{\frac{1}{3}}$ on $0 \le x \le 4$. Answer: $2$
-
 ### Tool specifications
 
 #### Tool M12-CH06-T05: Interval Ends and Extreme Values
@@ -11396,8 +7394,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: one 200 ms puls
 Find the absolute maximum and minimum values of a function $f$ given by  
 $f(x) = 2x^3 - 15x^2 + 36x + 1$ on the interval $[1, 5]$.
 
-Solution video: C6-V551 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = 6x^2 - 30x + 36 = 6(x - 3)(x - 2)$.
 2. $f'(x) = 0$ gives $x = 2$ and $x = 3$, both in the interval.
@@ -11410,8 +7406,6 @@ Answer: The absolute maximum value is $56$, at $x = 5$, and the absolute minimum
 
 Find absolute maximum and minimum values of a function $f$ given by  
 $f(x) = 12x^{\frac{4}{3}} - 6x^{\frac{1}{3}}$, $x \in [-1, 1]$
-
-Solution video: C6-V552 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 16x^{\frac{1}{3}} - \frac{2}{x^{\frac{2}{3}}} = \frac{2(8x - 1)}{x^{\frac{2}{3}}}$.
@@ -11429,8 +7423,6 @@ Diagram slot (question side): *Helicopter path and soldier*. The path $y = x^2 +
 
 Diagram slot (solution side): *The nearest point of the path*. The path $y = x^2 + 7$, the soldier at $(3, 7)$ and the nearest point $(1, 8)$ joined by a segment of length $\sqrt{5}$. Drawing: Same axes and scales as the question figure: x from $-1.5$ to $3.5$, y from $6$ to $13$. Plot $y = x^2 + 7$ in blue #0072B2 and mark the soldier at $(3, 7)$. Mark $(1, 8)$ with an answer green #009E73 dot labelled (1, 8), join it to $(3, 7)$ in green and write $\sqrt{5}$ beside the segment. White background, 16:9, ink #2B2B2B for all lines and text unless a colour is named, flat 2D.
 
-Solution video: C6-V553 (specification under Video specifications).
-
 Solution:
 1. For each value of $x$ the helicopter is at $(x, x^2 + 7)$. Its distance from the soldier at $(3, 7)$ is $\sqrt{(x - 3)^2 + (x^2 + 7 - 7)^2} = \sqrt{(x - 3)^2 + x^4}$.
 2. Let $f(x) = (x - 3)^2 + x^4$. The distance is least when $f$ is least.
@@ -11447,8 +7439,6 @@ Answer: The nearest distance between the soldier and the helicopter is $\sqrt{5}
 
 Find both the maximum value and the minimum value of  
 $3x^4 - 8x^3 + 12x^2 - 48x + 25$ on the interval $[0, 3]$.
-
-Solution video: C6-V555 (specification under Video specifications).
 
 Hints:
 1. Differentiate and take out the common numerical factor.
@@ -11471,8 +7461,6 @@ Common wrong responses:
 **Exercise 6.3, Q11** (medium, p176, (b) guided practice with hints)
 
 It is given that at $x = 1$, the function $x^4 - 62x^2 + ax + 9$ attains its maximum value, on the interval $[0, 2]$. Find the value of $a$.
-
-Solution video: C6-V559 (specification under Video specifications).
 
 Hints:
 1. Is $x = 1$ an end point or an interior point of $[0, 2]$?
@@ -11501,8 +7489,6 @@ The maximum value of $[x(x - 1) + 1]^{\frac{1}{3}}$, $0 \le x \le 1$ is
 (C) $1$  
 (D) $0$
 
-Solution video: C6-V561 (specification under Video specifications).
-
 Hints:
 1. The cube root is an increasing function. What does that let you study instead?
 2. Find the critical point of the expression inside the brackets.
@@ -11526,8 +7512,6 @@ Common wrong responses:
 
 At what points in the interval $[0, 2\pi]$, does the function $\sin 2x$ attain its maximum value?
 
-Solution video: C6-V556 (specification under Video specifications).
-
 Solution:
 1. Let $f(x) = \sin 2x$. Then $f'(x) = 2\cos 2x$.
 2. $f'(x) = 0$ gives $2x = \frac{\pi}{2}, \frac{3\pi}{2}, \frac{5\pi}{2}, \frac{7\pi}{2}$, so $x = \frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}$.
@@ -11539,8 +7523,6 @@ Answer: The maximum value $1$ is attained at $x = \frac{\pi}{4}$ and $x = \frac{
 **Exercise 6.3, Q9** (medium, p175, (c) independent practice)
 
 What is the maximum value of the function $\sin x + \cos x$?
-
-Solution video: C6-V557 (specification under Video specifications).
 
 Solution:
 1. Let $f(x) = \sin x + \cos x$. It is defined for all real $x$ and repeats with period $2\pi$, so every value it takes is taken on $[0, 2\pi]$.
@@ -11554,8 +7536,6 @@ Answer: The maximum value is $\sqrt{2}$, attained at $x = \frac{\pi}{4} + 2n\pi$
 
 Find the maximum value of $2x^3 - 24x + 107$ in the interval $[1, 3]$. Find the maximum value of the same function in $[-3, -1]$.
 
-Solution video: C6-V558 (specification under Video specifications).
-
 Solution:
 1. Let $f(x) = 2x^3 - 24x + 107$. Then $f'(x) = 6x^2 - 24 = 6(x - 2)(x + 2)$.
 2. In $[1, 3]$ the critical point is $x = 2$: $f(1) = 85$, $f(2) = 75$, $f(3) = 89$.
@@ -11565,17 +7545,15 @@ Solution:
 
 Answer: On $[1, 3]$ the maximum value is $89$ (at $x = 3$); on $[-3, -1]$ it is $139$ (at $x = -2$).
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 6.3, Q5** (medium, p175, (a) solved in a video)
+**Exercise 6.3, Q5** (medium, p175, (a) fully worked solution)
 
 Find the absolute maximum value and the absolute minimum value of the following functions in the given intervals:  
 (i) $f(x) = x^3$, $x \in [-2, 2]$  
 (ii) $f(x) = \sin x + \cos x$, $x \in [0, \pi]$  
 (iii) $f(x) = 4x - \frac{1}{2}x^2$, $x \in \left[-2, \frac{9}{2}\right]$  
 (iv) $f(x) = (x - 1)^2 + 3$, $x \in [-3, 1]$
-
-Solution video: C6-V554 (specification under Video specifications).
 
 Solution:
 1. (i) $f'(x) = 3x^2 = 0$ at $x = 0$. $f(-2) = -8$, $f(0) = 0$, $f(2) = 8$. Absolute maximum $8$ at $x = 2$; absolute minimum $-8$ at $x = -2$.
@@ -11589,11 +7567,9 @@ Answer: (i) maximum $8$ at $x = 2$, minimum $-8$ at $x = -2$.
 (iii) maximum $8$ at $x = 4$, minimum $-10$ at $x = -2$.
 (iv) maximum $19$ at $x = -3$, minimum $3$ at $x = 1$.
 
-**Exercise 6.3, Q12** (hard, p176, (a) solved in a video)
+**Exercise 6.3, Q12** (hard, p176, (a) fully worked solution)
 
 Find the maximum and minimum values of $x + \sin 2x$ on $[0, 2\pi]$.
-
-Solution video: C6-V560 (specification under Video specifications).
 
 Solution:
 1. Let $f(x) = x + \sin 2x$. Then $f'(x) = 1 + 2\cos 2x$.
@@ -11965,975 +7941,6 @@ Concept image slot: *How the uses of the derivative connect*. A concept map of s
 1. What is the greatest value of $10\sin 2\theta$ on $\left(0, \frac{\pi}{2}\right)$, and where is it taken? Answer: $10$, at $\theta = \frac{\pi}{4}$
 2. A rectangle has one corner at the origin and the opposite corner on $x + y = 10$ in the first quadrant. Find its greatest area. Answer: $25$
 
-#### Video C6-V651: When does the car stop, and how far is it?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V651 (slot M6.S65.T65.C266.VID1) |
-| 2. Title | When does the car stop, and how far is it? |
-| 3. Covered concept | Example 30 |
-| 4. Book pages | 177 |
-| 5. Learning objective | Use the velocity as a rate of change to find when a car stops and how far it has gone. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 30 |
-| 11. Key takeaway | A body at rest has zero velocity; the root other than the start gives the stopping time. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A car starts from P at time zero and stops at Q. The distance covered in t seconds is given. Find the time taken to reach Q and the distance from P to Q. Pause and try it. | $x = t^2\left(2 - \frac{t}{3}\right)$, $x$ in metres, $t$ in seconds; start P, stop Q. |
-| 0:30-1:20 | Velocity is the rate of change of distance with respect to time. Multiply out first, then differentiate, and factorise. | After the pause: $x = 2t^2 - \frac{t^3}{3}$, $v = \frac{dx}{dt} = 4t - t^2 = t(4 - t)$. |
-| 1:20-2:10 | The car is at rest when it starts and again when it stops. So both moments satisfy v equals zero. One of the two roots is the start. | After the pause: $v = 0$ gives $t = 0$ (at P) or $t = 4$ (at Q). |
-| 2:10-3:00 | Between zero and four the velocity is positive, so the car only moves forward. The distance from P to Q is just the value of x at four seconds. | After the pause: $x(4) = 16\left(2 - \frac{4}{3}\right) = \frac{32}{3}$ m. |
-
-**8. Equations and diagrams**
-
-- $v = \frac{dx}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which quantity must vanish at the point where the car stops, and how do you get it? | The velocity $\frac{dx}{dt}$ |
-| 1:20 | Solve $t(4 - t) = 0$ and say which root belongs to Q. | $t = 4$ |
-| 2:10 | Find the distance between P and Q. | $\frac{32}{3}$ m |
-
-**13. Post-video check**
-
-1. A body moves with $x = t^2\left(3 - \frac{t}{3}\right)$ metres. After starting at $t = 0$, when is it next at rest? Answer: At $t = 6$ seconds
-2. How far is it from the start at that moment? Answer: $36$ m
-
-#### Video C6-V652: Water rising in a conical tank
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V652 (slot M6.S65.T65.C268.VID1) |
-| 2. Title | Water rising in a conical tank |
-| 3. Covered concept | Example 31 |
-| 4. Book pages | 178 |
-| 5. Learning objective | Relate the volume and the depth of water in a cone and find the rate at which the level rises. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 31 |
-| 11. Key takeaway | Use the fixed angle to remove one variable before differentiating. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | An inverted cone, vertex down, has semi vertical angle tan inverse of zero point five. Water enters at five cubic metres per hour. How fast is the level rising when the water is four metres deep? Pause and try it. | Inverted cone; $\alpha = \tan^{-1}(0.5)$; $\frac{dV}{dt} = 5$ cubic metres per hour; depth $h = 4$ m. |
-| 0:30-1:20 | The water itself is a smaller cone of radius r and depth h. The angle at the vertex ties the two together, so the volume can be written with h alone. | After the pause: $\tan\alpha = \frac{r}{h} = 0.5$, $r = \frac{h}{2}$, $V = \frac{1}{3}\pi r^2 h = \frac{\pi h^3}{12}$. |
-| 1:20-2:10 | Differentiate with respect to time. The chain rule gives the rate of the depth as a factor. | After the pause: $\frac{dV}{dt} = \frac{\pi}{4} h^2 \frac{dh}{dt}$. |
-| 2:10-3:00 | Now put in the rate of flow and the depth of this instant. Taking pi as twenty two over seven gives a neat fraction. | After the pause: $5 = \frac{\pi}{4}(4)^2\frac{dh}{dt}$, $\frac{dh}{dt} = \frac{5}{4\pi} = \frac{35}{88}$ m per hour with $\pi = \frac{22}{7}$. |
-
-**8. Equations and diagrams**
-
-- $V = \frac{\pi h^3}{12}$
-- $\frac{dV}{dt} = \frac{\pi}{4} h^2 \frac{dh}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How are the radius $r$ and the depth $h$ of the water related? | $r = \frac{h}{2}$ |
-| 1:20 | Differentiate $V = \frac{\pi h^3}{12}$ with respect to $t$. | $\frac{dV}{dt} = \frac{\pi h^2}{4}\frac{dh}{dt}$ |
-| 2:10 | Find $\frac{dh}{dt}$ when $h = 4$, using $\pi = \frac{22}{7}$. | $\frac{35}{88}$ m per hour |
-
-**13. Post-video check**
-
-1. In a conical vessel with vertex down the water surface radius is always $r = \frac{h}{3}$. Write $V$ in terms of $h$. Answer: $V = \frac{\pi h^3}{27}$
-2. Water enters that vessel at $2$ cubic metres per hour. Find $\frac{dh}{dt}$ when $h = 3$ m. Answer: $\frac{2}{\pi}$ m per hour
-
-#### Video C6-V653: The lengthening shadow
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V653 (slot M6.S65.T65.C270.VID1) |
-| 2. Title | The lengthening shadow |
-| 3. Covered concept | Example 32 |
-| 4. Book pages | 178 to 179 |
-| 5. Learning objective | Use similar triangles to link the walking distance and the shadow, then find the rate of the shadow. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 32 |
-| 11. Key takeaway | Similar triangles give a linear link, so the two rates stay in a fixed ratio. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A man two metres tall walks at five kilometres per hour away from a lamp post six metres high. At what rate does his shadow lengthen? Pause and try it. | Lamp post AB $= 6$ m, man MN $= 2$ m, speed $5$ km per hour away from A. |
-| 0:30-1:20 | Draw the ray of light from the lamp past the top of his head to the ground at S. Call AM equal to l and the shadow MS equal to s. The two right triangles share the angle at S. | After the pause: $\triangle MSN \sim \triangle ASB$, so $\frac{MS}{AS} = \frac{MN}{AB} = \frac{2}{6}$. |
-| 1:20-2:00 | So the whole length AS is three times the shadow. Take away the shadow and you are left with the walking distance. | After the pause: $AS = 3s$, $l = AS - MS = 2s$. |
-| 2:00-3:00 | This relation holds at every instant, so we may differentiate it. The walking speed is the rate of l. | After the pause: $\frac{dl}{dt} = 2\frac{ds}{dt}$, so $\frac{ds}{dt} = \frac{5}{2}$ km per hour. |
-
-**8. Equations and diagrams**
-
-- $\frac{MS}{AS} = \frac{MN}{AB}$
-- $l = 2s$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which two triangles in your sketch are similar? | $\triangle MSN$ and $\triangle ASB$ |
-| 1:20 | Express the distance $l$ of the man from the post in terms of the shadow $s$. | $l = 2s$ |
-| 2:00 | Find the rate at which the shadow lengthens. | $\frac{5}{2}$ km per hour |
-
-**13. Post-video check**
-
-1. A woman $1.5$ m tall walks away from a lamp $6$ m high at $6$ km per hour. At what rate does her shadow lengthen? Answer: $2$ km per hour
-2. In that situation, at what rate does the tip of her shadow move away from the lamp post? Answer: $8$ km per hour
-
-#### Video C6-V654: Intervals for a quartic
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V654 (slot M6.S65.T65.C272.VID1) |
-| 2. Title | Intervals for a quartic |
-| 3. Covered concept | Example 33 |
-| 4. Book pages | 179 to 180 |
-| 5. Learning objective | Factorise the derivative of a quartic and read the sign on each of four intervals. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 33 |
-| 11. Key takeaway | Factorise the derivative completely; its sign alternates across simple zeros. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the intervals in which this quartic is increasing, and those in which it is decreasing. Pause and try it. | $f(x) = \frac{3}{10}x^4 - \frac{4}{5}x^3 - 3x^2 + \frac{36}{5}x + 11$; (a) increasing, (b) decreasing. |
-| 0:30-1:30 | Differentiate and take out the common factor six fifths. The cubic that remains vanishes at one, so it factorises completely. | After the pause: $f'(x) = \frac{6}{5}(x^3 - 2x^2 - 5x + 6) = \frac{6}{5}(x - 1)(x + 2)(x - 3)$. |
-| 1:30-2:10 | The three zeros cut the number line into four open intervals. On each one the sign of every factor is fixed. | Number line with $-2$, $1$, $3$; intervals $(-\infty, -2)$, $(-2, 1)$, $(1, 3)$, $(3, \infty)$. |
-| 2:10-3:15 | Count the negative factors. Three negatives give a negative product, two give a positive one, and so on. | After the pause: signs of $f'$: $-$, $+$, $-$, $+$. |
-| 3:15-4:00 | State each interval on its own: two where the function rises and two where it falls. | Increasing on $(-2, 1)$ and on $(3, \infty)$; decreasing on $(-\infty, -2)$ and on $(1, 3)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{6}{5}(x - 1)(x + 2)(x - 3)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Differentiate and factorise $f'(x)$. | $\frac{6}{5}(x - 1)(x + 2)(x - 3)$ |
-| 2:10 | Find the sign of $f'$ on each of the four intervals and list where $f$ increases. | $-$, $+$, $-$, $+$; increasing on $(-2, 1)$ and on $(3, \infty)$ |
-
-**13. Post-video check**
-
-1. If $f'(x) = (x - 2)(x - 5)$, on which interval is $f$ decreasing? Answer: $(2, 5)$
-2. On which interval is $\frac{x^3}{3} - 4x + 1$ decreasing? Answer: $(-2, 2)$
-
-#### Video C6-V655: An increasing inverse tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V655 (slot M6.S65.T65.C274.VID1) |
-| 2. Title | An increasing inverse tangent |
-| 3. Covered concept | Example 34 |
-| 4. Book pages | 180 to 181 |
-| 5. Learning objective | Prove that a composite inverse tangent function increases by fixing the sign of its derivative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 34 |
-| 11. Key takeaway | Split the derivative into a factor of fixed sign and a factor that decides. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that tan inverse of sine x plus cos x is increasing on the interval from zero to pi by four. Pause and try it. | $f(x) = \tan^{-1}(\sin x + \cos x)$, $x > 0$; to show: increasing on $\left(0, \frac{\pi}{4}\right)$. |
-| 0:30-1:30 | Use the chain rule. In the denominator, expand the square: the squares of sine and cosine add to one and the cross term is sine two x. | After the pause: $f'(x) = \frac{\cos x - \sin x}{1 + (\sin x + \cos x)^2} = \frac{\cos x - \sin x}{2 + \sin 2x}$. |
-| 1:30-2:10 | The denominator can never fall below one, so it is always positive. Only the numerator decides the sign. | After the pause: $2 + \sin 2x \ge 1 > 0$. |
-| 2:10-3:00 | On this interval sine x is positive, so cos x exceeds sine x exactly when cot x exceeds one, that is when tan x is less than one. That is true throughout. | After the pause: $\cos x > \sin x \Leftrightarrow \cot x > 1 \Leftrightarrow \tan x < 1$, true for $0 < x < \frac{\pi}{4}$. So $f'(x) > 0$ and $f$ is increasing. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{\cos x - \sin x}{2 + \sin 2x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Differentiate $f$ and simplify the denominator. | $\frac{\cos x - \sin x}{2 + \sin 2x}$ |
-| 1:30 | What is the sign of the denominator, and why? | Positive, since $\sin 2x \ge -1$ |
-| 2:10 | Why is $\cos x - \sin x > 0$ on $\left(0, \frac{\pi}{4}\right)$? | Because $\tan x < 1$ there |
-
-**13. Post-video check**
-
-1. Differentiate $\tan^{-1}(\sin x)$. Answer: $\frac{\cos x}{1 + \sin^2 x}$
-2. What is the sign of $\cos x - \sin x$ for $\frac{\pi}{4} < x < \frac{\pi}{2}$? Answer: Negative
-
-#### Video C6-V656: The expanding disc
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V656 (slot M6.S65.T65.C276.VID1) |
-| 2. Title | The expanding disc |
-| 3. Covered concept | Example 35 |
-| 4. Book pages | 181 |
-| 5. Learning objective | Find the rate of increase of the area of a disc from the rate of increase of its radius. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 35 |
-| 11. Key takeaway | Substitute the radius of the instant asked about, after differentiating. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A circular disc of radius three centimetres is heated. Its radius increases at zero point zero five centimetres per second. Find how fast the area increases when the radius is three point two centimetres. Pause and try it. | Disc: starting radius $3$ cm, $\frac{dr}{dt} = 0.05$ cm per second, required at $r = 3.2$ cm. |
-| 0:30-1:20 | The area depends on the radius, and the radius depends on time. The chain rule links the two rates. | After the pause: $A = \pi r^2$, $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$. |
-| 1:20-2:00 | Use the radius of the instant that is asked about. The starting radius of three centimetres only sets the scene and is not used. | After the pause: $\frac{dA}{dt} = 2\pi(3.2)(0.05) = 0.32\pi$ square cm per second. |
-
-**8. Equations and diagrams**
-
-- $\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write $\frac{dA}{dt}$ in terms of $r$ and $\frac{dr}{dt}$. | $2\pi r\frac{dr}{dt}$ |
-| 1:20 | Which radius do you substitute, and what is the rate of the area? | $r = 3.2$; $0.32\pi$ square cm per second |
-
-**13. Post-video check**
-
-1. A circular plate expands with its radius growing at $0.02$ cm per second. Find the rate of increase of its area when the radius is $5$ cm. Answer: $0.2\pi$ square cm per second
-2. A square plate has side $6$ cm growing at $0.01$ cm per second. Find the rate of increase of its area. Answer: $0.12$ square cm per second
-
-#### Video C6-V657: The largest open box from a sheet
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V657 (slot M6.S65.T65.C278.VID1) |
-| 2. Title | The largest open box from a sheet |
-| 3. Covered concept | Example 36 |
-| 4. Book pages | 181 to 182 |
-| 5. Learning objective | Model the volume of an open box cut from a sheet and find the largest volume on its domain. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 36 |
-| 11. Key takeaway | Write the domain first; a root of the derivative outside it is not an answer. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Equal squares are cut from the corners of a three metre by eight metre sheet of aluminium and the sides are folded up. Find the volume of the largest open box. Pause and try it. | Sheet $8$ m by $3$ m with four equal corner squares marked. |
-| 0:30-1:20 | Let each square have side x. Then x is the height, and each side of the sheet loses two x. Every edge must be positive, which fixes the domain. | After the pause: $V(x) = x(3 - 2x)(8 - 2x) = 4x^3 - 22x^2 + 24x$, $0 < x < \frac{3}{2}$. |
-| 1:20-2:20 | Differentiate and factorise. There are two roots, but ask of each: is there a box at all? | After the pause: $V'(x) = 4(x - 3)(3x - 2) = 0$ gives $x = 3$ or $\frac{2}{3}$; $x = 3$ would make the width $3 - 6 = -3$, so it is rejected. |
-| 2:20-3:10 | Test the remaining point with the second derivative. | After the pause: $V''(x) = 24x - 44$, $V''\left(\frac{2}{3}\right) = -28 < 0$: a maximum. |
-| 3:10-4:00 | It is the only critical point in the domain, so it gives the largest box. Work out the volume. | $V\left(\frac{2}{3}\right) = \frac{2}{3} \cdot \frac{5}{3} \cdot \frac{20}{3} = \frac{200}{27}$ cubic metres. |
-
-**8. Equations and diagrams**
-
-- $V(x) = x(3 - 2x)(8 - 2x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | With squares of side $x$, write the volume and the domain. | $x(3 - 2x)(8 - 2x)$ with $0 < x < \frac{3}{2}$ |
-| 1:20 | Solve $V'(x) = 0$. Why must one root be rejected? | $x = 3$ or $\frac{2}{3}$; $x = 3$ gives a negative width |
-| 2:20 | Test $x = \frac{2}{3}$ and find the largest volume. | A maximum; $\frac{200}{27}$ cubic metres |
-
-**13. Post-video check**
-
-1. Squares of side $x$ metres are cut from a $5$ m by $8$ m sheet to make an open box. What is the domain of $x$? Answer: $0 < x < \frac{5}{2}$
-2. For $V(x) = x(5 - 2x)(8 - 2x)$ on that domain, which $x$ gives the largest volume? Answer: $x = 1$
-
-#### Video C6-V658: How many items give the most profit?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V658 (slot M6.S65.T65.C280.VID1) |
-| 2. Title | How many items give the most profit? |
-| 3. Covered concept | Example 37 |
-| 4. Book pages | 182 to 183 |
-| 5. Learning objective | Build a profit function from price and cost and find the number of items that maximises it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 37 |
-| 11. Key takeaway | Price per item times number gives revenue; maximise revenue minus cost. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A manufacturer sells x items at a price of five minus x over hundred rupees each. The cost price of x items is x over five plus five hundred rupees. How many items give the most profit? Pause and try it. | Price each: $5 - \frac{x}{100}$; cost of $x$ items: $\frac{x}{5} + 500$. |
-| 0:30-1:20 | The selling price of all the items is the price of one multiplied by the number. Profit is selling price minus cost price. | After the pause: $S(x) = 5x - \frac{x^2}{100}$, $P(x) = \frac{24}{5}x - \frac{x^2}{100} - 500$. |
-| 1:20-2:10 | Differentiate and set the derivative equal to zero. | After the pause: $P'(x) = \frac{24}{5} - \frac{x}{50} = 0$, so $x = 240$. |
-| 2:10-3:00 | The second derivative is a negative constant, so this is a maximum. | $P''(x) = -\frac{1}{50} < 0$; he should sell $240$ items. |
-
-**8. Equations and diagrams**
-
-- $P(x) = S(x) - C(x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the profit as a function of $x$. | $\frac{24}{5}x - \frac{x^2}{100} - 500$ |
-| 1:20 | Find the number of items that gives the largest profit, and justify it. | $240$ items, since $P'(240) = 0$ and $P''(240) < 0$ |
-
-**13. Post-video check**
-
-1. $x$ items are sold at $10 - \frac{x}{50}$ rupees each and cost $2x + 100$ rupees in all. Which $x$ gives the largest profit? Answer: $x = 200$
-2. What is that largest profit in rupees? Answer: ₹$700$
-
-#### Video C6-V659: The peak of log x over x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V659 (slot M6.S66.T66.C282.VID1) |
-| 2. Title | The peak of log x over x |
-| 3. Covered concept | Miscellaneous Exercise, question 1 |
-| 4. Book pages | 183 |
-| 5. Learning objective | Show that a quotient with a logarithm has a maximum at the number e. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q1 |
-| 11. Key takeaway | A change of the derivative from positive to negative proves a maximum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that log x over x has a maximum at x equal to e. Pause and try it. | $f(x) = \frac{\log x}{x}$; to show: maximum at $x = e$. |
-| 0:30-1:20 | The logarithm needs x positive, and that is the domain. Use the quotient rule. | After the pause: $x > 0$, $f'(x) = \frac{1 - \log x}{x^2}$. |
-| 1:20-2:10 | The denominator is positive, so the sign is that of one minus log x. It vanishes only when log x equals one. | After the pause: $f'(x) = 0$ at $x = e$; $f' > 0$ for $0 < x < e$ and $f' < 0$ for $x > e$. |
-| 2:10-3:00 | The derivative changes from positive to negative, so e is a point of maximum. The function climbs up to e and falls afterwards, so this is its greatest value anywhere. | After the pause: maximum at $x = e$ with $f(e) = \frac{1}{e}$; check: $f''(x) = \frac{2\log x - 3}{x^3}$, $f''(e) = -\frac{1}{e^3} < 0$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{1 - \log x}{x^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | State the domain and find $f'(x)$. | $x > 0$, $\frac{1 - \log x}{x^2}$ |
-| 1:20 | For which $x$ is $f'(x) = 0$, and what is its sign on each side? | $x = e$; positive before, negative after |
-| 2:10 | What do you conclude, and what is the value there? | A maximum at $x = e$, value $\frac{1}{e}$ |
-
-**13. Post-video check**
-
-1. At which $x$ does $\frac{\log x}{x^2}$ take its greatest value? Answer: $x = \sqrt{e}$
-2. What is that greatest value? Answer: $\frac{1}{2e}$
-
-#### Video C6-V660: A shrinking isosceles triangle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V660 (slot M6.S66.T66.C284.VID1) |
-| 2. Title | A shrinking isosceles triangle |
-| 3. Covered concept | Miscellaneous Exercise, question 2 |
-| 4. Book pages | 183 |
-| 5. Learning objective | Find the rate of change of the area of an isosceles triangle whose equal sides are shrinking. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q2 |
-| 11. Key takeaway | Keep the fixed base as a constant, differentiate, then put the instant in. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | An isosceles triangle keeps its base b fixed while its two equal sides decrease at three centimetres per second. How fast is the area decreasing when the equal sides are equal to the base? Pause and try it. | Isosceles triangle with fixed base $b$, equal sides $x$, $\frac{dx}{dt} = -3$ cm per second; instant $x = b$. |
-| 0:30-1:20 | The altitude to the base cuts it in half. Pythagoras gives the height, and then the area in terms of x alone. | After the pause: height $\sqrt{x^2 - \frac{b^2}{4}}$, $A = \frac{b}{4}\sqrt{4x^2 - b^2}$. |
-| 1:20-2:10 | Differentiate with respect to time. The base is a constant, only x changes. | After the pause: $\frac{dA}{dt} = \frac{bx}{\sqrt{4x^2 - b^2}}\frac{dx}{dt}$. |
-| 2:10-3:00 | At the required instant x equals b. The negative sign tells us the area is falling, so we state the rate of decrease as a positive number. | After the pause: $\frac{dA}{dt} = \frac{b^2}{\sqrt{3}\,b}(-3) = -\sqrt{3}\,b$; the area decreases at $\sqrt{3}\,b$ square cm per second. |
-
-**8. Equations and diagrams**
-
-- $A = \frac{b}{4}\sqrt{4x^2 - b^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the area in terms of $b$ and the equal side $x$. | $\frac{b}{4}\sqrt{4x^2 - b^2}$ |
-| 1:20 | Find $\frac{dA}{dt}$. | $\frac{bx}{\sqrt{4x^2 - b^2}}\frac{dx}{dt}$ |
-| 2:10 | Evaluate it when $x = b$. | $-\sqrt{3}\,b$; decreasing at $\sqrt{3}\,b$ square cm per second |
-
-**13. Post-video check**
-
-1. What is the area of an isosceles triangle with base $6$ and equal sides $5$? Answer: $12$
-2. The side of an equilateral triangle decreases at $2$ cm per second. Find the rate of change of its area when the side is $4$ cm. Answer: $-4\sqrt{3}$ square cm per second
-
-#### Video C6-V661: A trigonometric quotient: rise and fall
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V661 (slot M6.S66.T66.C286.VID1) |
-| 2. Title | A trigonometric quotient: rise and fall |
-| 3. Covered concept | Miscellaneous Exercise, question 3 |
-| 4. Book pages | 183 |
-| 5. Learning objective | Simplify the derivative of a trigonometric quotient until its sign can be read. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q3 |
-| 11. Key takeaway | Simplify before differentiating and factorise afterwards: only one factor changes sign. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find where this function is increasing and where it is decreasing. No interval is named, so we answer for all real x. Pause and try it. | $f(x) = \frac{4\sin x - 2x - x\cos x}{2 + \cos x}$; (i) increasing, (ii) decreasing. |
-| 0:35-1:25 | Look before differentiating. Two of the terms carry the factor two plus cos x. Taking them out makes the function much lighter. The denominator is at least one, so every real x is allowed. | After the pause: $f(x) = \frac{4\sin x}{2 + \cos x} - x$. |
-| 1:25-2:40 | Use the quotient rule on the first term, replace sine squared plus cos squared by one, and bring everything over one denominator. | After the pause: $f'(x) = \frac{8\cos x + 4}{(2 + \cos x)^2} - 1 = \frac{\cos x(4 - \cos x)}{(2 + \cos x)^2}$. |
-| 2:40-3:30 | Four minus cos x is positive and so is the square. Everything depends on the sign of cos x. | After the pause: increasing on $\left(2n\pi - \frac{\pi}{2}, 2n\pi + \frac{\pi}{2}\right)$, decreasing on $\left(2n\pi + \frac{\pi}{2}, 2n\pi + \frac{3\pi}{2}\right)$, $n \in \mathbf{Z}$. |
-| 3:30-4:00 | On one full turn from zero to two pi this reads as follows. | On $(0, 2\pi)$: increasing on $\left(0, \frac{\pi}{2}\right)$ and on $\left(\frac{3\pi}{2}, 2\pi\right)$; decreasing on $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{\cos x(4 - \cos x)}{(2 + \cos x)^2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Can the expression for the function be split into a simpler quotient and one more term? | $\frac{4\sin x}{2 + \cos x} - x$ |
-| 1:25 | Find $f'(x)$ as a single fraction. | $\frac{\cos x(4 - \cos x)}{(2 + \cos x)^2}$ |
-| 2:40 | Which factor decides the sign, and where does $f$ increase on $(0, 2\pi)$? | $\cos x$; on $\left(0, \frac{\pi}{2}\right)$ and on $\left(\frac{3\pi}{2}, 2\pi\right)$ |
-
-**13. Post-video check**
-
-1. On which interval inside $(0, \pi)$ is $x - 2\sin x$ increasing? Answer: $\left(\frac{\pi}{3}, \pi\right)$
-2. What is the sign of $\frac{\cos x(5 + \cos x)}{(3 - \cos x)^2}$ on $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$? Answer: Negative
-
-#### Video C6-V662: Cube plus reciprocal cube
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V662 (slot M6.S66.T66.C288.VID1) |
-| 2. Title | Cube plus reciprocal cube |
-| 3. Covered concept | Miscellaneous Exercise, question 4 |
-| 4. Book pages | 183 |
-| 5. Learning objective | Find intervals of increase and decrease for a function with a gap in its domain. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q4 |
-| 11. Key takeaway | A point outside the domain splits the intervals, and the two pieces are reported separately. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the intervals in which x cubed plus one over x cubed is increasing and decreasing, x not zero. Pause and try it. | $f(x) = x^3 + \frac{1}{x^3}$, $x \ne 0$; (i) increasing, (ii) decreasing. |
-| 0:30-1:20 | Differentiate and put everything over x to the fourth, which is positive. | After the pause: $f'(x) = 3x^2 - \frac{3}{x^4} = \frac{3(x^6 - 1)}{x^4}$. |
-| 1:20-2:10 | The sign is that of x squared minus one. The derivative vanishes at plus and minus one, and zero is missing from the domain. That gives four intervals. | After the pause: signs on $(-\infty, -1)$, $(-1, 0)$, $(0, 1)$, $(1, \infty)$: $+$, $-$, $-$, $+$. |
-| 2:10-3:00 | Can the two falling pieces be merged into one? A pair of points settles it, because the function jumps from large negative to large positive values across zero. | After the pause: $f\left(-\frac{1}{2}\right) = -\frac{65}{8}$ and $f\left(\frac{1}{2}\right) = \frac{65}{8}$, so $f$ is not decreasing on $(-1, 0) \cup (0, 1)$. |
-| 3:00-4:00 | So we state the intervals one at a time: two where the function rises and two where it falls. | Increasing on $(-\infty, -1)$ and on $(1, \infty)$; decreasing on $(-1, 0)$ and on $(0, 1)$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \frac{3(x^6 - 1)}{x^4}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Find $f'(x)$ and mark every point where the sign may change or $f$ is undefined. | $x = -1, 0, 1$ |
-| 1:20 | Give the sign of the derivative on each of the four intervals. | $+$, $-$, $-$, $+$ |
-| 2:10 | Compare $f\left(-\frac{1}{2}\right)$ with $f\left(\frac{1}{2}\right)$. What does it show? | $-\frac{65}{8} < \frac{65}{8}$, so the two decreasing intervals cannot be joined |
-
-**13. Post-video check**
-
-1. On which intervals is $x + \frac{4}{x}$ decreasing? Answer: $(-2, 0)$ and $(0, 2)$
-2. Compare the values of $x + \frac{4}{x}$ at $-1$ and at $1$. Answer: $-5 < 5$
-
-#### Video C6-V663: The largest isosceles triangle in an ellipse
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V663 (slot M6.S66.T66.C290.VID1) |
-| 2. Title | The largest isosceles triangle in an ellipse |
-| 3. Covered concept | Miscellaneous Exercise, question 5 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Use an angle parameter to maximise the area of an isosceles triangle inscribed in an ellipse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q5 |
-| 11. Key takeaway | A parametric point on the ellipse turns the area into a function of one angle. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the maximum area of an isosceles triangle inscribed in this ellipse with its vertex at one end of the major axis. Pause, draw it and try. | Ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, $a > b$; vertex $A(a, 0)$. |
-| 0:35-1:30 | The equal sides start at A. Distance from A grows steadily as a point moves along the upper half towards the far end, so equal sides force the other two corners to be mirror images. One angle describes both. | After the pause: $P(a\cos\theta, b\sin\theta)$, $Q(a\cos\theta, -b\sin\theta)$, $0 < \theta < \pi$. |
-| 1:30-2:20 | The base is the vertical chord PQ and the height runs from that chord to A. | After the pause: $\Delta(\theta) = \frac{1}{2}(2b\sin\theta)(a - a\cos\theta) = ab\sin\theta(1 - \cos\theta)$. |
-| 2:20-3:10 | Differentiate and write the result as a product. Only one factor can vanish inside the interval. | After the pause: $\Delta'(\theta) = ab(1 - \cos\theta)(1 + 2\cos\theta) = 0$ at $\theta = \frac{2\pi}{3}$; sign $+$ then $-$. |
-| 3:10-4:00 | So the area is greatest there. Put the angle back. | After the pause: $\Delta = ab \cdot \frac{\sqrt{3}}{2} \cdot \frac{3}{2} = \frac{3\sqrt{3}}{4}ab$. |
-
-**8. Equations and diagrams**
-
-- $\Delta(\theta) = ab\sin\theta(1 - \cos\theta)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | How can both remaining corners be described with one angle? | $(a\cos\theta, \pm b\sin\theta)$ |
-| 1:30 | Write the area as a function of $\theta$. | $ab\sin\theta(1 - \cos\theta)$ |
-| 2:20 | Find the critical angle in $(0, \pi)$. | $\theta = \frac{2\pi}{3}$ |
-| 3:10 | Find the maximum area. | $\frac{3\sqrt{3}}{4}ab$ |
-
-**13. Post-video check**
-
-1. What is the greatest value of $6\sin\theta(1 - \cos\theta)$ on $(0, \pi)$? Answer: $\frac{9\sqrt{3}}{2}$
-2. For the greatest such triangle in $\frac{x^2}{25} + \frac{y^2}{4} = 1$ with a vertex at $(5, 0)$, what is the $x$ coordinate of the other two corners? Answer: $-\frac{5}{2}$
-
-#### Video C6-V664: The cheapest open tank
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V664 (slot M6.S66.T66.C292.VID1) |
-| 2. Title | The cheapest open tank |
-| 3. Covered concept | Miscellaneous Exercise, question 6 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Minimise the building cost of an open rectangular tank of fixed depth and volume. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q6 |
-| 11. Key takeaway | Count each face with its own rate; the fixed base cost does not move the minimum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | An open tank with rectangular base and sides is two metres deep and holds eight cubic metres. The base costs seventy rupees per square metre and the sides forty five. What does the cheapest tank cost? Pause and try it. | Open tank: depth $2$ m, volume $8$ cubic metres; base ₹$70$ and sides ₹$45$ per square metre. |
-| 0:30-1:20 | Name the length x and the breadth y. The volume ties them together. There is a base but no lid, and four side walls. | After the pause: $2xy = 8$, $y = \frac{4}{x}$; base area $4$, side area $4x + 4y$. |
-| 1:20-2:10 | Multiply each area by its own rate and write the cost with x alone. | After the pause: $C(x) = 280 + 180x + \frac{720}{x}$, $x > 0$. |
-| 2:10-3:00 | Differentiate, solve and test. | After the pause: $C'(x) = 180 - \frac{720}{x^2} = 0$ gives $x = 2$; $C''(x) = \frac{1440}{x^3} > 0$; least cost $C(2) = $ ₹$1000$. |
-
-**8. Equations and diagrams**
-
-- $C(x) = 280 + 180\left(x + \frac{4}{x}\right)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | If the base is $x$ by $y$ metres, what does the volume tell you? | $xy = 4$ |
-| 1:20 | Write the cost as a function of $x$. | $280 + 180x + \frac{720}{x}$ |
-| 2:10 | Find the least cost. | ₹$1000$ |
-
-**13. Post-video check**
-
-1. An open tank of depth $1$ m and volume $9$ cubic metres costs ₹$100$ per square metre for the base and ₹$50$ per square metre for the sides. Find the least cost. Answer: ₹$1500$
-2. What is the least value of $x + \frac{16}{x}$ for $x > 0$? Answer: $8$
-
-#### Video C6-V665: Circle and square sharing a total perimeter
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V665 (slot M6.S66.T66.C294.VID1) |
-| 2. Title | Circle and square sharing a total perimeter |
-| 3. Covered concept | Miscellaneous Exercise, question 7 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Prove a relation between the side of a square and the radius of a circle at the least total area. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q7 |
-| 11. Key takeaway | Eliminate with the constraint, then read the required relation from the critical equation. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The perimeters of a circle and a square add to a constant k. Prove that the total area is least when the side of the square is double the radius. Pause and try it. | Circle radius $r$, square side $a$, $2\pi r + 4a = k$. |
-| 0:35-1:20 | Use the constraint to remove one variable, then add the two areas. | After the pause: $a = \frac{k - 2\pi r}{4}$, $S(r) = \pi r^2 + \frac{(k - 2\pi r)^2}{16}$, $0 < r < \frac{k}{2\pi}$. |
-| 1:20-2:20 | Differentiate. Keep k as a constant throughout. | After the pause: $S'(r) = 2\pi r - \frac{\pi(k - 2\pi r)}{4} = 0$ gives $r = \frac{k}{2\pi + 8}$. |
-| 2:20-3:00 | The second derivative is a positive constant, so this is the least total area. | $S''(r) = 2\pi + \frac{\pi^2}{2} > 0$. |
-| 3:00-4:00 | Now compare the side with the radius. At the critical point k equals two pi r plus eight r. | After the pause: $a = \frac{k - 2\pi r}{4} = \frac{8r}{4} = 2r$. |
-
-**8. Equations and diagrams**
-
-- $S(r) = \pi r^2 + \frac{(k - 2\pi r)^2}{16}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write the total area in terms of $r$ alone. | $\pi r^2 + \frac{(k - 2\pi r)^2}{16}$ |
-| 1:20 | Find the critical value of $r$. | $r = \frac{k}{2\pi + 8}$ |
-| 3:00 | Use $k = (2\pi + 8)r$ to find the side of the square. | $a = 2r$ |
-
-**13. Post-video check**
-
-1. If $2\pi r + 4a = 12$, express $a$ in terms of $r$. Answer: $a = 3 - \frac{\pi r}{2}$
-2. Two squares have perimeters adding to $40$. What side lengths make the total area least? Answer: $5$ and $5$
-
-#### Video C6-V666: The window that lets in most light
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V666 (slot M6.S66.T66.C296.VID1) |
-| 2. Title | The window that lets in most light |
-| 3. Covered concept | Miscellaneous Exercise, question 8 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Maximise the area of a rectangle topped by a semicircle with a fixed total perimeter. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q8 |
-| 11. Key takeaway | Only the outer boundary counts in the perimeter; the light depends on the whole area. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A window is a rectangle with a semicircle on top. Its total perimeter is ten metres. Find the dimensions that let in the most light. Pause and try it. | Window: rectangle with a semicircular top; total perimeter $10$ m. |
-| 0:35-1:30 | Let the width be x and the height of the rectangle y. The perimeter is the bottom, two sides and the curved arc. The line between the two parts is not part of the boundary. | After the pause: $x + 2y + \frac{\pi x}{2} = 10$, $y = 5 - \frac{x}{2} - \frac{\pi x}{4}$. |
-| 1:30-2:20 | Most light means most area. Add the rectangle and the half disc, then replace y. | After the pause: $A(x) = xy + \frac{\pi x^2}{8} = 5x - \frac{x^2}{2} - \frac{\pi x^2}{8}$, $0 < x < \frac{20}{\pi + 2}$. |
-| 2:20-3:10 | Differentiate, solve and test. | After the pause: $A'(x) = 5 - x - \frac{\pi x}{4} = 0$ gives $x = \frac{20}{\pi + 4}$; $A''(x) = -1 - \frac{\pi}{4} < 0$. |
-| 3:10-4:00 | Find the other dimension and state all the lengths. | After the pause: width $\frac{20}{\pi + 4}$ m, rectangle height $\frac{10}{\pi + 4}$ m, radius $\frac{10}{\pi + 4}$ m. |
-
-**8. Equations and diagrams**
-
-- $A(x) = 5x - \frac{x^2}{2} - \frac{\pi x^2}{8}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Write the perimeter equation for a window of width x and rectangle height y. | $x + 2y + \frac{\pi x}{2} = 10$ |
-| 1:30 | Write the area as a function of $x$. | $5x - \frac{x^2}{2} - \frac{\pi x^2}{8}$ |
-| 2:20 | Find the width that maximises the area. | $\frac{20}{\pi + 4}$ m |
-| 3:10 | Find the height of the rectangle. | $\frac{10}{\pi + 4}$ m |
-
-**13. Post-video check**
-
-1. A window of the same shape has width $x$ and total perimeter $6$ m. Express the rectangle height $y$. Answer: $y = 3 - \frac{x}{2} - \frac{\pi x}{4}$
-2. If the total perimeter of such a window is $20$ m, what width admits the most light? Answer: $\frac{40}{\pi + 4}$ m
-
-#### Video C6-V667: The shortest hypotenuse through a point
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V667 (slot M6.S66.T66.C298.VID1) |
-| 2. Title | The shortest hypotenuse through a point |
-| 3. Covered concept | Miscellaneous Exercise, question 9 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Use an angle as variable to find the least length of a hypotenuse through a given point. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q9 |
-| 11. Key takeaway | Split the hypotenuse at the point and use the angle as the single variable. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A point on the hypotenuse of a right angled triangle is at distances a and b from the sides. Show that the least possible length of the hypotenuse is a to the two thirds plus b to the two thirds, all to the three halves. Pause and try it. | Right triangle ABC, right angle at B, point P on AC; distances $a$ from BC and $b$ from AB. |
-| 0:35-1:30 | An angle is the natural variable. Call the angle at C theta. Two small right triangles give the two pieces of the hypotenuse. | After the pause: $PC = a\,\operatorname{cosec}\theta$, $AP = b\sec\theta$, $L = a\,\operatorname{cosec}\theta + b\sec\theta$, $0 < \theta < \frac{\pi}{2}$. |
-| 1:30-2:30 | Differentiate and write over a common denominator. The numerator decides the sign. | After the pause: $L'(\theta) = \frac{b\sin^3\theta - a\cos^3\theta}{\sin^2\theta\cos^2\theta} = 0$ gives $\tan\theta = \left(\frac{a}{b}\right)^{1/3}$. |
-| 2:30-3:10 | The tangent increases with theta, so the derivative goes from negative to positive. We have a minimum, and the only one. | Sign line: $L' < 0$ before, $L' > 0$ after. |
-| 3:10-4:00 | Read sine and cosine from a right triangle with legs a to the one third and b to the one third, and substitute. | After the pause: $\sin\theta = \frac{a^{1/3}}{\sqrt{a^{2/3} + b^{2/3}}}$, $\cos\theta = \frac{b^{1/3}}{\sqrt{a^{2/3} + b^{2/3}}}$, $L = (a^{2/3} + b^{2/3})^{3/2}$. |
-
-**8. Equations and diagrams**
-
-- $L(\theta) = a\,\operatorname{cosec}\theta + b\sec\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Express the hypotenuse in terms of the angle $\theta$ at C. | $a\,\operatorname{cosec}\theta + b\sec\theta$ |
-| 1:30 | Solve $L'(\theta) = 0$ for $\tan\theta$. | $\tan\theta = \left(\frac{a}{b}\right)^{1/3}$ |
-| 3:10 | Substitute this angle and simplify the length. | $(a^{2/3} + b^{2/3})^{3/2}$ |
-
-**13. Post-video check**
-
-1. What is the least hypotenuse when $a = b = 1$? Answer: $2\sqrt{2}$
-2. When $a = 1$ and $b = 8$, what is $\tan\theta$ for the least hypotenuse? Answer: $\frac{1}{2}$
-
-#### Video C6-V668: Maximum, minimum or inflexion?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V668 (slot M6.S66.T66.C300.VID1) |
-| 2. Title | Maximum, minimum or inflexion? |
-| 3. Covered concept | Miscellaneous Exercise, question 10 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Classify three critical points of a product of powers by the first derivative test. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q10 |
-| 11. Key takeaway | Factorise the derivative and watch the powers: an even power keeps the sign. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the points of local maximum, local minimum and inflexion of this product of powers. Pause and try it. | $f(x) = (x - 2)^4 (x + 1)^3$; (i) local maxima, (ii) local minima, (iii) point of inflexion. |
-| 0:30-1:30 | Use the product rule, and take out the highest common powers. Do not expand anything. | After the pause: $f'(x) = (x - 2)^3 (x + 1)^2 (7x - 2)$. |
-| 1:30-2:10 | Three points make the derivative zero. The second derivative would be heavy work and would vanish at two of them, so we use the signs of the first derivative. | Critical points $x = -1$, $\frac{2}{7}$, $2$. |
-| 2:10-3:20 | The squared factor never changes sign. Follow the other two factors from left to right. | After the pause: signs of $f'$ on the four intervals: $+$, $+$, $-$, $+$. |
-| 3:20-4:00 | Plus to minus gives a maximum, minus to plus a minimum, and no change gives a point of inflexion. | Local maximum at $x = \frac{2}{7}$, local minimum at $x = 2$, point of inflexion at $x = -1$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = (x - 2)^3 (x + 1)^2 (7x - 2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Differentiate and factorise $f'(x)$. | $(x - 2)^3 (x + 1)^2 (7x - 2)$ |
-| 2:10 | Find the sign of the derivative on each interval and classify each point. | $+$, $+$, $-$, $+$; inflexion at $-1$, maximum at $\frac{2}{7}$, minimum at $2$ |
-
-**13. Post-video check**
-
-1. For $g(x) = (x - 1)^2 (x + 2)^3$, where is the local maximum? Answer: At $x = -\frac{1}{5}$
-2. For the same $g$, what happens at $x = -2$? Answer: A point of inflexion
-
-#### Video C6-V669: Greatest and least on zero to pi
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V669 (slot M6.S66.T66.C302.VID1) |
-| 2. Title | Greatest and least on zero to pi |
-| 3. Covered concept | Miscellaneous Exercise, question 11 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Apply the working rule on a closed interval to a trigonometric function. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q11 |
-| 11. Key takeaway | List all critical points and both end points, then compare values only. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the absolute maximum and minimum of cos squared x plus sine x on zero to pi. Pause and try it. | $f(x) = \cos^2 x + \sin x$, $x \in [0, \pi]$. |
-| 0:30-1:20 | Differentiate and factorise. | After the pause: $f'(x) = -2\cos x\sin x + \cos x = \cos x(1 - 2\sin x)$. |
-| 1:20-2:00 | Each factor gives critical points. Add the two end points to the list. | After the pause: critical points $\frac{\pi}{6}$, $\frac{\pi}{2}$, $\frac{5\pi}{6}$; end points $0$, $\pi$. |
-| 2:00-3:00 | Evaluate at all five points and compare. | After the pause: values $f(0) = 1$, $f\left(\frac{\pi}{6}\right) = \frac{5}{4}$, $f\left(\frac{\pi}{2}\right) = 1$, $f\left(\frac{5\pi}{6}\right) = \frac{5}{4}$, $f(\pi) = 1$. Maximum $\frac{5}{4}$, minimum $1$. |
-
-**8. Equations and diagrams**
-
-- $f'(x) = \cos x(1 - 2\sin x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Find and factorise $f'(x)$. | $\cos x(1 - 2\sin x)$ |
-| 1:20 | Which points of $[0, \pi]$ go on your list? | $0$, $\frac{\pi}{6}$, $\frac{\pi}{2}$, $\frac{5\pi}{6}$, $\pi$ |
-| 2:00 | State the absolute maximum and minimum values. | $\frac{5}{4}$ and $1$ |
-
-**13. Post-video check**
-
-1. Find the absolute maximum value of $\sin^2 x + \cos x$ on $[0, \pi]$. Answer: $\frac{5}{4}$
-2. Find the absolute minimum value of the same function on $[0, \pi]$. Answer: $-1$
-
-#### Video C6-V670: The largest cone inside a sphere
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V670 (slot M6.S66.T66.C304.VID1) |
-| 2. Title | The largest cone inside a sphere |
-| 3. Covered concept | Miscellaneous Exercise, question 12 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Show that the cone of greatest volume in a sphere has a particular altitude. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q12 |
-| 11. Key takeaway | Eliminate the base radius with Pythagoras and maximise in the altitude. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that the right circular cone of maximum volume inscribed in a sphere of radius r has altitude four r over three. Pause and try it. | Sphere of radius $r$ with an inscribed right circular cone; to show altitude $\frac{4r}{3}$. |
-| 0:30-1:30 | Slice through the axis. If h is the altitude and x the base radius, the base lies at distance h minus r from the centre. Pythagoras links them. | After the pause: $x^2 = r^2 - (h - r)^2 = 2rh - h^2$, $0 < h < 2r$. |
-| 1:30-2:20 | Now the volume depends on h alone. | After the pause: $V(h) = \frac{\pi}{3}(2rh^2 - h^3)$, $V'(h) = \frac{\pi}{3}h(4r - 3h)$. |
-| 2:20-3:00 | The root h equal to zero gives no cone. Test the other root. | After the pause: $h = \frac{4r}{3}$; $V''(h) = \frac{\pi}{3}(4r - 6h) = -\frac{4\pi r}{3} < 0$: a maximum. |
-
-**8. Equations and diagrams**
-
-- $x^2 = 2rh - h^2$
-- $V(h) = \frac{\pi}{3}(2rh^2 - h^3)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Relate the base radius $x$ of the cone to its altitude $h$. | $x^2 = 2rh - h^2$ |
-| 1:30 | Write $V(h)$ and differentiate it. | $\frac{\pi}{3}h(4r - 3h)$ |
-| 2:20 | Which root gives a maximum, and why? | $h = \frac{4r}{3}$, because $V'' < 0$ there |
-
-**13. Post-video check**
-
-1. For a sphere of radius $3$, what is the altitude of the inscribed cone of greatest volume? Answer: $4$
-2. What is the volume of that cone? Answer: $\frac{32\pi}{3}$
-
-#### Video C6-V671: A positive derivative forces an increase
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V671 (slot M6.S66.T66.C306.VID1) |
-| 2. Title | A positive derivative forces an increase |
-| 3. Covered concept | Miscellaneous Exercise, question 13 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Prove from the Mean Value Theorem that a function with positive derivative is increasing. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q13 |
-| 11. Key takeaway | Take two arbitrary points and let the Mean Value Theorem turn the sign of the derivative into an inequality of values. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A function on a closed interval has a positive derivative at every inner point. Prove that it is increasing on the open interval. Pause and try to write a proof. | $f$ on $[a, b]$, $f'(x) > 0$ for all $x \in (a, b)$; to prove: $f$ increasing on $(a, b)$. |
-| 0:30-1:20 | Increasing is a statement about pairs of points. So start with any two points of the open interval, the smaller first. A graph or a few values would not be a proof. | After the pause: take $x_1 < x_2$ in $(a, b)$; to show $f(x_1) < f(x_2)$. |
-| 1:20-2:10 | We use the Mean Value Theorem without proving it. If a function is continuous on a closed interval and differentiable inside it, then at some inside point c the change in value equals the derivative at c times the length of the interval. Between our two points the function is differentiable, hence continuous. | After the pause: Mean Value Theorem, used without proof: $f(q) - f(p) = f'(c)(q - p)$ for some $c \in (p, q)$, if $f$ is continuous on $[p, q]$ and differentiable on $(p, q)$. So some $c \in (x_1, x_2)$ has $f(x_2) - f(x_1) = f'(c)(x_2 - x_1)$. |
-| 2:10-3:00 | Look at the two factors on the right. Both are positive, and the pair of points was arbitrary. | After the pause: $f'(c) > 0$ and $x_2 - x_1 > 0$, so $f(x_2) > f(x_1)$. Hence $f$ is increasing on $(a, b)$. |
-
-**8. Equations and diagrams**
-
-- $f(x_2) - f(x_1) = f'(c)(x_2 - x_1)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What must the first line of the proof say? | Take any $x_1 < x_2$ in $(a, b)$. |
-| 1:20 | Which result links the difference of two values to a derivative? | The Mean Value Theorem |
-| 2:10 | Finish the proof. | Both factors are positive, so $f(x_2) > f(x_1)$. |
-
-**13. Post-video check**
-
-1. If $f'(x) < 0$ for all $x$ in $(a, b)$ and $x_1 < x_2$ lie in $(a, b)$, compare $f(x_1)$ and $f(x_2)$. Answer: $f(x_1) > f(x_2)$
-2. Is $x^3 + 5x$ increasing on $(-1, 1)$? Answer: Yes, since its derivative $3x^2 + 5$ is positive.
-
-#### Video C6-V672: The largest cylinder inside a sphere
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V672 (slot M6.S66.T66.C308.VID1) |
-| 2. Title | The largest cylinder inside a sphere |
-| 3. Covered concept | Miscellaneous Exercise, question 14 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Find the height and volume of the cylinder of greatest volume inside a sphere. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q14 |
-| 11. Key takeaway | In a sphere, half the height and the radius of the cylinder are the legs of a right triangle. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Show that the cylinder of maximum volume inscribed in a sphere of radius R has height two R over root three, and find that volume. Pause and try it. | Sphere of radius $R$ with an inscribed cylinder; to show height $\frac{2R}{\sqrt{3}}$ and to find the volume. |
-| 0:30-1:20 | The centre of the sphere is halfway up the cylinder. A right triangle joins the centre, the middle of the top face and a point of its rim. | After the pause: $x^2 + \left(\frac{h}{2}\right)^2 = R^2$. |
-| 1:20-2:10 | Remove x squared from the volume and differentiate with respect to h. | After the pause: $V(h) = \pi\left(R^2 h - \frac{h^3}{4}\right)$, $V'(h) = \pi\left(R^2 - \frac{3h^2}{4}\right)$, $0 < h < 2R$. |
-| 2:10-3:00 | Solve, test with the second derivative, and substitute back. | After the pause: $h = \frac{2R}{\sqrt{3}}$; $V''(h) = -\frac{3\pi h}{2} < 0$; maximum volume $\frac{4\pi R^3}{3\sqrt{3}}$. |
-
-**8. Equations and diagrams**
-
-- $V(h) = \pi h\left(R^2 - \frac{h^2}{4}\right)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Relate the radius $x$ and height $h$ of the cylinder to $R$. | $x^2 + \frac{h^2}{4} = R^2$ |
-| 1:20 | Write $V(h)$ and find $V'(h)$. | $\pi\left(R^2 - \frac{3h^2}{4}\right)$ |
-| 2:10 | Find the best height and the maximum volume. | $\frac{2R}{\sqrt{3}}$ and $\frac{4\pi R^3}{3\sqrt{3}}$ |
-
-**13. Post-video check**
-
-1. For a sphere of radius $\sqrt{3}$, what is the height of the largest inscribed cylinder? Answer: $2$
-2. What is the volume of that cylinder? Answer: $4\pi$
-
-#### Video C6-V673: The largest cylinder inside a cone
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V673 (slot M6.S66.T66.C310.VID1) |
-| 2. Title | The largest cylinder inside a cone |
-| 3. Covered concept | Miscellaneous Exercise, question 15 |
-| 4. Book pages | 184 |
-| 5. Learning objective | Find the height and volume of the cylinder of greatest volume inside a given cone. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q15 |
-| 11. Key takeaway | Similar triangles give the cylinder radius; the best height is a third of the cone. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A cylinder stands inside a right circular cone of height h and semi vertical angle alpha. Show that the largest one is one third as high as the cone, and find its volume. Pause and try it. | Cone: height $h$, semi vertical angle $\alpha$; inscribed cylinder. |
-| 0:35-1:30 | Slice through the axis. Above the cylinder sits a small cone of height h minus y with the same angle, which gives the radius of the cylinder. | After the pause: $x = (h - y)\tan\alpha$ for cylinder radius $x$ and height $y$. |
-| 1:30-2:20 | Write the volume with y alone and differentiate by the product rule. Factorise. | After the pause: $V(y) = \pi\tan^2\alpha\; y(h - y)^2$, $V'(y) = \pi\tan^2\alpha\,(h - y)(h - 3y)$, $0 < y < h$. |
-| 2:20-3:10 | One root leaves no cylinder. At the other the derivative goes from positive to negative. | After the pause: $y = \frac{h}{3}$ is a maximum. |
-| 3:10-4:00 | Substitute to get the greatest volume. | After the pause: $V = \pi\tan^2\alpha \cdot \frac{h}{3} \cdot \frac{4h^2}{9} = \frac{4}{27}\pi h^3\tan^2\alpha$. |
-
-**8. Equations and diagrams**
-
-- $V(y) = \pi\tan^2\alpha\; y(h - y)^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Find the radius of the cylinder of height $y$ in terms of $h$, $y$ and $\alpha$. | $(h - y)\tan\alpha$ |
-| 1:30 | Write $V(y)$ and factorise $V'(y)$. | $\pi\tan^2\alpha\,(h - y)(h - 3y)$ |
-| 2:20 | Which height gives the maximum? | $y = \frac{h}{3}$ |
-| 3:10 | Put $y = \frac{h}{3}$ into $V(y)$ and simplify it to the stated volume. | $\pi\tan^2\alpha \cdot \frac{h}{3} \cdot \frac{4h^2}{9} = \frac{4}{27}\pi h^3\tan^2\alpha$ |
-
-**13. Post-video check**
-
-1. A cone has height $9$ and semi vertical angle $\frac{\pi}{4}$. What is the height of the largest inscribed cylinder? Answer: $3$
-2. What is the volume of that cylinder? Answer: $108\pi$
-
-#### Video C6-V674: How fast does the wheat rise?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C6-V674 (slot M6.S66.T66.C312.VID1) |
-| 2. Title | How fast does the wheat rise? |
-| 3. Covered concept | Miscellaneous Exercise, question 16 |
-| 4. Book pages | 185 |
-| 5. Learning objective | Find the rate of rise of the depth in a cylinder filled at a known rate. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q16 |
-| 11. Key takeaway | In a cylinder the depth rises at the filling rate divided by the area of the base. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A cylindrical tank of radius ten metres is filled with wheat at three hundred and fourteen cubic metres per hour. At what rate does the depth increase? Pause and choose an option. | Radius $10$ m, inflow $314$ cubic metres per hour. Options: (A) $1$ m/h, (B) $0.1$ m/h, (C) $1.1$ m/h, (D) $0.5$ m/h. |
-| 0:30-1:15 | The radius of a cylinder does not change with the depth. So the volume is a constant multiple of the depth. | After the pause: $V = \pi(10)^2 h = 100\pi h$. |
-| 1:15-2:00 | Differentiate, put in the rate of filling and take pi as three point one four. | After the pause: $314 = 100\pi\frac{dh}{dt}$, so $\frac{dh}{dt} = 1$ m/h with $\pi = 3.14$: option (A). |
-
-**8. Equations and diagrams**
-
-- $\frac{dV}{dt} = 100\pi\frac{dh}{dt}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the volume of wheat of depth $h$. | $100\pi h$ |
-| 1:15 | Find $\frac{dh}{dt}$ and name the option. | $1$ m/h, option (A) |
-
-**13. Post-video check**
-
-1. A cylindrical tank of radius $5$ m is filled at $157$ cubic metres per hour. Taking $\pi = 3.14$, find the rate of rise of the depth. Answer: $2$ m/h
-2. In a cylinder of base area $20$ square metres the depth rises at $0.5$ m/h. What is the filling rate? Answer: $10$ cubic metres per hour
-
 ### Tool specifications
 
 None in this module.
@@ -12947,8 +7954,6 @@ None in this module.
 A car starts from a point P at time $t = 0$ seconds and stops at point Q. The distance $x$, in metres, covered by it, in $t$ seconds is given by  
 $x = t^2 \left(2 - \frac{t}{3}\right)$  
 Find the time taken by it to reach Q and also find distance between P and Q.
-
-Solution video: C6-V651 (specification under Video specifications).
 
 Solution:
 1. Let $v$ be the velocity of the car at $t$ seconds. Now $x = t^2\left(2 - \frac{t}{3}\right) = 2t^2 - \frac{t^3}{3}$.
@@ -12967,8 +7972,6 @@ Diagram slot (question side): *Water in a conical tank*. An inverted right circu
 
 Diagram slot (solution side): *Radius and depth of the water cone*. The inverted cone with the water surface radius r, the depth h and the semi vertical angle alpha. Drawing: The same cone as in the question figure. Water surface radius drawn from the axis to the rim of the water surface and labelled r; depth from the vertex to the water surface labelled h; arc at the vertex labelled α. In green #009E73 beside the cone: tan α = r/h = 0.5, and under it r = h/2. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V652 (specification under Video specifications).
-
 Solution:
 1. Let $r$ be the radius of the water surface, $h$ the depth of the water and $\alpha$ the semi-vertical angle. Then $\tan\alpha = \frac{r}{h}$.
 2. Given $\alpha = \tan^{-1}(0.5)$, so $\frac{r}{h} = 0.5$, that is $r = \frac{h}{2}$.
@@ -12986,8 +7989,6 @@ A man of height $2$ metres walks at a uniform speed of $5$ km/h away from a lamp
 Diagram slot (question side): *Man walking away from a lamp post*. A vertical lamp post, a man standing some distance away and the shadow cast by the lamp. Drawing: Horizontal ground line. At the left a vertical segment AB of height 6 units with A on the ground and the lamp at B, labelled 6 m. Further right a vertical segment MN of height 2 units with M on the ground, labelled 2 m. A straight ray from B through N meets the ground at S; the part MS of the ground is shaded grey #6B7280 and labelled shadow. An arrow beside M pointing right labelled 5 km per hour. Take AM = 6 units and MS = 3 units. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
 Diagram slot (solution side): *Similar triangles of the shadow*. The lamp post, the man and the shadow with the lengths l and s and the two similar triangles. Drawing: The same layout as the question figure. A dashed arrow under the ground from A to M labelled l and another from M to S labelled s. Outline triangle ASB in blue #0072B2 and triangle MSN in orange #E69F00. In green #009E73 near the top right: AS = 3s, and under it l = 2s. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
-
-Solution video: C6-V653 (specification under Video specifications).
 
 Solution:
 1. Let AB be the lamp post with the lamp at B, and MN the man at a time $t$. Let AM $= l$ metres and let MS $= s$ metres be his shadow.
@@ -13008,8 +8009,6 @@ is
 
 Diagram slot (solution side): *Sign line of the derivative of the quartic*. A number line cut at minus two, one and three with the sign of the derivative and the behaviour of f on each part. Drawing: Horizontal number line with arrows at both ends and ticks at −2, 1 and 3, drawn at proportional positions between −4 and 5. Above the four parts write the signs −, +, −, + in this order: negative signs in #D55E00, positive signs in #009E73. Below the parts write falls, rises, falls, rises. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V654 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = \frac{3}{10}(4x^3) - \frac{4}{5}(3x^2) - 3(2x) + \frac{36}{5}$.
 2. On simplification, $f'(x) = \frac{6}{5}(x^3 - 2x^2 - 5x + 6) = \frac{6}{5}(x - 1)(x + 2)(x - 3)$.
@@ -13027,8 +8026,6 @@ Show that the function $f$ given by
 $f(x) = \tan^{-1}(\sin x + \cos x)$, $x > 0$  
 is always an increasing function in $\left(0, \frac{\pi}{4}\right)$.
 
-Solution video: C6-V655 (specification under Video specifications).
-
 Solution:
 1. By the chain rule, $f'(x) = \frac{1}{1 + (\sin x + \cos x)^2}(\cos x - \sin x)$.
 2. Since $(\sin x + \cos x)^2 = 1 + \sin 2x$, this simplifies to $f'(x) = \frac{\cos x - \sin x}{2 + \sin 2x}$.
@@ -13042,8 +8039,6 @@ Answer: $f'(x) = \frac{\cos x - \sin x}{2 + \sin 2x} > 0$ on $\left(0, \frac{\pi
 **Example 35** (easy, p181)
 
 A circular disc of radius $3$ cm is being heated. Due to expansion, its radius increases at the rate of $0.05$ cm/s. Find the rate at which its area is increasing when radius is $3.2$ cm.
-
-Solution video: C6-V656 (specification under Video specifications).
 
 Solution:
 1. Let $r$ be the radius of the disc and $A$ its area. Then $A = \pi r^2$.
@@ -13062,8 +8057,6 @@ Diagram slot (question side): *Sheet with corner squares*. A rectangular sheet 8
 
 Diagram slot (solution side): *The sheet and the open box*. The cut sheet with side x of each square and the folded open box with its three edges. Drawing: Left: the rectangle of the question figure with x marked on both sides of each corner square, the inner width labelled 8 − 2x and the inner height labelled 3 − 2x. Right: an open box in oblique view with height x, length 8 − 2x and breadth 3 − 2x, edges in blue #0072B2. Under the box in green #009E73: 0 < x < 3/2. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V657 (specification under Video specifications).
-
 Solution:
 1. Let $x$ metre be the side of each removed square. Then the box has height $x$, length $8 - 2x$ and breadth $3 - 2x$. All three are positive, so $0 < x < \frac{3}{2}$.
 2. The volume is $V(x) = x(3 - 2x)(8 - 2x) = 4x^3 - 22x^2 + 24x$.
@@ -13077,8 +8070,6 @@ Answer: The largest box is obtained by removing squares of side $\frac{2}{3}$ m,
 **Example 37** (easy, p182, competency based)
 
 Manufacturer can sell $x$ items at a price of rupees $\left(5 - \frac{x}{100}\right)$ each. The cost price of $x$ items is Rs $\left(\frac{x}{5} + 500\right)$. Find the number of items he should sell to earn maximum profit.
-
-Solution video: C6-V658 (specification under Video specifications).
 
 Solution:
 1. Let $S(x)$ be the selling price of $x$ items and $C(x)$ their cost price. Then $S(x) = \left(5 - \frac{x}{100}\right)x = 5x - \frac{x^2}{100}$ and $C(x) = \frac{x}{5} + 500$.
@@ -13096,8 +8087,6 @@ Answer: He should sell $240$ items.
 The two equal sides of an isosceles triangle with fixed base $b$ are decreasing at the rate of $3$ cm per second. How fast is the area decreasing when the two equal sides are equal to the base?
 
 Diagram slot (solution side): *Isosceles triangle with its altitude*. An isosceles triangle with base b, equal sides x and the altitude to the base. Drawing: Isosceles triangle with a horizontal base labelled b and both slant sides labelled x. A dashed altitude in focus colour #CC79A7 from the top vertex to the midpoint of the base, with a right angle mark; half the base labelled b/2. Beside the altitude in green #009E73: √(x² − b²/4). A small inward arrow on each slant side. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
-
-Solution video: C6-V660 (specification under Video specifications).
 
 Hints:
 1. Call each equal side $x$. Which line from the top vertex gives the height?
@@ -13127,8 +8116,6 @@ Find the intervals in which the function $f$ given by $f(x) = x^3 + \frac{1}{x^3
 
 Diagram slot (solution side): *Sign line with a gap at zero*. A number line cut at minus one, zero and one, with zero left out of the domain. Drawing: Horizontal number line with ticks at −1, 0 and 1, equally spaced. At 0 draw an open circle in focus colour #CC79A7. Above the four parts write +, −, −, +: plus in #009E73, minus in #D55E00. Below write rises, falls, falls, rises. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V662 (specification under Video specifications).
-
 Hints:
 1. Differentiate and write $f'(x)$ as a single fraction.
 2. Which factor of the fraction can change sign?
@@ -13157,8 +8144,6 @@ Diagram slot (question side): *Isosceles triangle in an ellipse*. An ellipse wit
 
 Diagram slot (solution side): *Base and height of the inscribed triangle*. The ellipse with the triangle described by one angle, its base and its height. Drawing: As the question figure, with P labelled P(a cos θ, b sin θ) and Q labelled Q(a cos θ, −b sin θ), A labelled A(a, 0). Mark the base PQ with a bracket labelled 2b sin θ in orange #E69F00. Draw the height along the x axis from the midpoint of PQ to A as a dashed segment in focus colour #CC79A7 labelled a(1 − cos θ). White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V663 (specification under Video specifications).
-
 Hints:
 1. Take $a > b$ and put the vertex at $(a, 0)$. Where must the other two corners be, if the two sides from this vertex are equal?
 2. Describe a point of the ellipse as $(a\cos\theta, b\sin\theta)$.
@@ -13185,8 +8170,6 @@ Common wrong responses:
 **Miscellaneous Exercise, Q7** (medium, p184, (b) guided practice with hints)
 
 The sum of the perimeter of a circle and square is $k$, where $k$ is some constant. Prove that the sum of their areas is least when the side of square is double the radius of the circle.
-
-Solution video: C6-V665 (specification under Video specifications).
 
 Hints:
 1. Name the radius and the side. Write the condition on the two perimeters.
@@ -13215,8 +8198,6 @@ A window is in the form of a rectangle surmounted by a semicircular opening. The
 Diagram slot (question side): *Window with a semicircular top*. A rectangle surmounted by a semicircle, with the total perimeter noted. Drawing: A rectangle with a semicircle on its top side, the diameter equal to the width of the rectangle. The outer boundary is drawn thick in ink; the line between rectangle and semicircle is dashed grey #6B7280. Below the window write total perimeter 10 m. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
 Diagram slot (solution side): *Dimensions of the window*. The window with width x, rectangle height y and semicircle radius x over two. Drawing: The same window. Width at the bottom labelled x, the two vertical sides labelled y, a radius of the semicircle drawn from the midpoint of the dashed line and labelled x/2, the arc labelled πx/2. In green #009E73 under the window: x + 2y + πx/2 = 10. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
-
-Solution video: C6-V666 (specification under Video specifications).
 
 Hints:
 1. Let the width of the rectangle be $x$. What is the radius of the semicircle?
@@ -13247,8 +8228,6 @@ Diagram slot (question side): *Cone inscribed in a sphere*. A shaded sphere with
 
 Diagram slot (solution side): *Axial section of sphere and cone*. A circle with an inscribed isosceles triangle, the cross section through the axis. Drawing: Circle with centre O. Isosceles triangle with the apex at the top of the circle and a horizontal base chord below the centre. Dashed axis from the apex through O to the midpoint D of the base, labelled h along its whole length at the left. Segment OD labelled h − r. Half base from D to the right end E labelled x. Radius OE labelled r. Right angle mark at D. In green #009E73 below: x² = r² − (h − r)². White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V670 (specification under Video specifications).
-
 Hints:
 1. Draw the section of sphere and cone through the axis of the cone.
 2. If the altitude is $h$, how far is the centre of the sphere from the base of the cone?
@@ -13277,8 +8256,6 @@ Diagram slot (question side): *Cylinder inscribed in a cone*. A right circular c
 
 Diagram slot (solution side): *Axial section of cone and cylinder*. An isosceles triangle with an inscribed rectangle and the small triangle above it. Drawing: Isosceles triangle with apex V at the top and horizontal base. Rectangle standing on the base with its top corners on the slant sides. Dashed axis from V to the base. Rectangle height labelled y, the part of the axis from V to the top of the rectangle labelled h − y, half the top side labelled x, arc at V labelled α, total height labelled h. The small right triangle above the rectangle outlined in focus colour #CC79A7. In green #009E73: x = (h − y) tan α. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V673 (specification under Video specifications).
-
 Hints:
 1. Draw the section through the common axis. Call the radius of the cylinder $x$ and its height $y$.
 2. The part of the cone above the cylinder is a smaller cone with the same semi vertical angle. What is its height?
@@ -13306,8 +8283,6 @@ Common wrong responses:
 
 Show that the function given by $f(x) = \frac{\log x}{x}$ has maximum at $x = e$.
 
-Solution video: C6-V659 (specification under Video specifications).
-
 Solution:
 1. $f$ is defined for $x > 0$. By the quotient rule, $f'(x) = \frac{\frac{1}{x} \cdot x - \log x}{x^2} = \frac{1 - \log x}{x^2}$.
 2. $f'(x) = 0$ gives $\log x = 1$, that is $x = e$.
@@ -13323,8 +8298,6 @@ A tank with rectangular base and rectangular sides, open at the top is to be con
 
 Diagram slot (solution side): *Open tank of depth two metres*. An open rectangular tank with base sides x and four over x and depth two metres. Drawing: Open box in oblique view without a lid. Base edges labelled x and 4/x, vertical edge labelled 2 m. Base face tinted blue #0072B2, side faces tinted orange #E69F00. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V664 (specification under Video specifications).
-
 Solution:
 1. Let the base be $x$ m by $y$ m. Volume: $2xy = 8$, so $y = \frac{4}{x}$ with $x > 0$.
 2. Area of the base $= xy = 4$ square metres. Area of the four sides $= 2(2x) + 2(2y) = 4x + \frac{16}{x}$ square metres.
@@ -13339,8 +8312,6 @@ Answer: The least expensive tank costs Rs $1000$ (base $2$ m by $2$ m).
 
 Find the absolute maximum and minimum values of the function $f$ given by $f(x) = \cos^2 x + \sin x$, $x \in [0, \pi]$
 
-Solution video: C6-V669 (specification under Video specifications).
-
 Solution:
 1. $f'(x) = -2\cos x\sin x + \cos x = \cos x(1 - 2\sin x)$.
 2. In $[0, \pi]$, $f'(x) = 0$ gives $\cos x = 0$, that is $x = \frac{\pi}{2}$, or $\sin x = \frac{1}{2}$, that is $x = \frac{\pi}{6}, \frac{5\pi}{6}$.
@@ -13353,8 +8324,6 @@ Answer: Absolute maximum value $\frac{5}{4}$ at $x = \frac{\pi}{6}$ and $\frac{5
 **Miscellaneous Exercise, Q13** (medium, p184, (c) independent practice)
 
 Let $f$ be a function defined on $[a, b]$ such that $f'(x) > 0$, for all $x \in (a, b)$. Then prove that $f$ is an increasing function on $(a, b)$.
-
-Solution video: C6-V671 (specification under Video specifications).
 
 Solution:
 1. A result used without proof: the Mean Value Theorem. If $f$ is continuous on $[p, q]$ and differentiable on $(p, q)$, then there is a point $c$ in $(p, q)$ with $f(q) - f(p) = f'(c)(q - p)$.
@@ -13375,8 +8344,6 @@ Diagram slot (question side): *Cylinder inscribed in a sphere*. A shaded sphere 
 
 Diagram slot (solution side): *Axial section of sphere and cylinder*. A circle with an inscribed rectangle and the right triangle linking radius and half height. Drawing: Circle with centre O. Inscribed rectangle with horizontal and vertical sides, centred at O. From O a dashed vertical segment to the midpoint T of the top side labelled h/2, from T to the top right corner U labelled x, and the radius OU labelled R. Right angle mark at T. Height of the rectangle labelled h at the left. In green #009E73 below: x² + (h/2)² = R². White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
-Solution video: C6-V672 (specification under Video specifications).
-
 Solution:
 1. Let the cylinder have height $h$ and base radius $x$. The centre of the sphere is the midpoint of the axis, so $x^2 + \left(\frac{h}{2}\right)^2 = R^2$.
 2. Thus $x^2 = R^2 - \frac{h^2}{4}$, where $0 < h < 2R$.
@@ -13395,8 +8362,6 @@ A cylindrical tank of radius $10$ m is being filled with wheat at the rate of $3
 (C) $1.1$ m/h  
 (D) $0.5$ m/h
 
-Solution video: C6-V674 (specification under Video specifications).
-
 Solution:
 1. Let $h$ m be the depth of the wheat. The volume is $V = \pi(10)^2 h = 100\pi h$.
 2. Differentiating with respect to $t$: $\frac{dV}{dt} = 100\pi\frac{dh}{dt}$.
@@ -13405,9 +8370,9 @@ Solution:
 
 Answer: (A) $1$ m/h
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Miscellaneous Exercise, Q3** (hard, p183, (a) solved in a video)
+**Miscellaneous Exercise, Q3** (hard, p183, (a) fully worked solution)
 
 Find the intervals in which the function $f$ given by  
 $f(x) = \frac{4\sin x - 2x - x\cos x}{2 + \cos x}$  
@@ -13416,8 +8381,6 @@ is
 (ii) decreasing.
 
 Diagram slot (solution side): *Sign of the derivative over one turn*. A number line from zero to two pi with the sign of the derivative on three parts. Drawing: Horizontal segment from 0 to 2π with ticks at 0, π/2, 3π/2 and 2π at proportional positions. Above the parts write +, −, +: plus in #009E73, minus in #D55E00. Below the parts write rises, falls, rises. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
-
-Solution video: C6-V661 (specification under Video specifications).
 
 Solution:
 1. $2 + \cos x \ge 1 > 0$, so $f$ is defined for every real $x$. Since $-2x - x\cos x = -x(2 + \cos x)$, we have $f(x) = \frac{4\sin x}{2 + \cos x} - x$.
@@ -13430,7 +8393,7 @@ Solution:
 Answer: For $n \in \mathbf{Z}$: (i) increasing on each interval $\left(2n\pi - \frac{\pi}{2}, 2n\pi + \frac{\pi}{2}\right)$; (ii) decreasing on each interval $\left(2n\pi + \frac{\pi}{2}, 2n\pi + \frac{3\pi}{2}\right)$.
 On $(0, 2\pi)$: increasing on $\left(0, \frac{\pi}{2}\right)$ and on $\left(\frac{3\pi}{2}, 2\pi\right)$, decreasing on $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$.
 
-**Miscellaneous Exercise, Q9** (hard, p184, (a) solved in a video)
+**Miscellaneous Exercise, Q9** (hard, p184, (a) fully worked solution)
 
 A point on the hypotenuse of a right angled triangle is at distance $a$ and $b$ from the sides of the triangle.  
 Show that the minimum length of the hypotenuse is $\left(a^{\frac{2}{3}} + b^{\frac{2}{3}}\right)^{\frac{3}{2}}$.
@@ -13438,8 +8401,6 @@ Show that the minimum length of the hypotenuse is $\left(a^{\frac{2}{3}} + b^{\f
 Diagram slot (question side): *A point on the hypotenuse*. A right angled triangle with a point on its hypotenuse and its perpendicular distances from the two legs. Drawing: Right triangle ABC with the right angle at B at the lower left, A above B and C to the right of B. Point P on AC. Dashed perpendicular from P down to BC, meeting it at M, labelled a. Dashed perpendicular from P left to AB, meeting it at N, labelled b. Right angle marks at B, M and N. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
 
 Diagram slot (solution side): *The hypotenuse in two pieces*. The triangle with the angle theta marked twice and the two pieces of the hypotenuse. Drawing: As the question figure. Mark angle θ at C between CB and CA, and the equal angle θ at P between PN and PA. Label segment PC as a cosec θ in blue #0072B2 and segment AP as b sec θ in orange #E69F00. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
-
-Solution video: C6-V667 (specification under Video specifications).
 
 Solution:
 1. Let triangle $ABC$ have its right angle at $B$, and let $P$ on the hypotenuse $AC$ be at distance $PM = a$ from $BC$ and $PN = b$ from $AB$. Let $\angle ACB = \theta$, $0 < \theta < \frac{\pi}{2}$.
@@ -13453,7 +8414,7 @@ Solution:
 
 Answer: The minimum length of the hypotenuse is $\left(a^{2/3} + b^{2/3}\right)^{3/2}$, attained when $\tan\theta = \left(\frac{a}{b}\right)^{1/3}$.
 
-**Miscellaneous Exercise, Q10** (medium, p184, (a) solved in a video)
+**Miscellaneous Exercise, Q10** (medium, p184, (a) fully worked solution)
 
 Find the points at which the function $f$ given by $f(x) = (x - 2)^4 (x + 1)^3$ has  
 (i) local maxima  
@@ -13461,8 +8422,6 @@ Find the points at which the function $f$ given by $f(x) = (x - 2)^4 (x + 1)^3$ 
 (iii) point of inflexion
 
 Diagram slot (solution side): *Sign line of the derivative of the product*. A number line cut at minus one, two sevenths and two, with the sign of the derivative on each part. Drawing: Horizontal number line with ticks at −1, 2/7 and 2 at proportional positions between −2 and 3. Above the four parts write +, +, −, +: plus in #009E73, minus in #D55E00. Under the ticks write inflexion at −1, maximum at 2/7 and minimum at 2. White background, 16:9, ink #2B2B2B for all text and lines unless a colour is named. No people and no decoration.
-
-Solution video: C6-V668 (specification under Video specifications).
 
 Solution:
 1. $f'(x) = 4(x - 2)^3 (x + 1)^3 + 3(x - 2)^4 (x + 1)^2 = (x - 2)^3 (x + 1)^2 (7x - 2)$.
@@ -13485,14 +8444,14 @@ Answer: (i) local maximum at $x = \frac{2}{7}$; (ii) local minimum at $x = 2$; (
 |---|---|---|---|
 | Misc Q1 | (c) independent practice | easy | M6 |
 | Misc Q2 | (b) guided practice with hints | medium | M6 |
-| Misc Q3 | (a) solved in a video | hard | M6 |
+| Misc Q3 | (a) fully worked solution | hard | M6 |
 | Misc Q4 | (b) guided practice with hints | medium | M6 |
 | Misc Q5 | (b) guided practice with hints | hard | M6 |
 | Misc Q6 | (c) independent practice | medium | M6 |
 | Misc Q7 | (b) guided practice with hints | medium | M6 |
 | Misc Q8 | (b) guided practice with hints | medium | M6 |
-| Misc Q9 | (a) solved in a video | hard | M6 |
-| Misc Q10 | (a) solved in a video | medium | M6 |
+| Misc Q9 | (a) fully worked solution | hard | M6 |
+| Misc Q10 | (a) fully worked solution | medium | M6 |
 | Misc Q11 | (c) independent practice | medium | M6 |
 | Misc Q12 | (b) guided practice with hints | medium | M6 |
 | Misc Q13 | (c) independent practice | medium | M6 |
@@ -13569,13 +8528,13 @@ Answer: (i) local maximum at $x = \frac{2}{7}$; (ii) local minimum at $x = 2$; (
 | 6.1 Q5 | (c) independent practice | M1 |
 | 6.1 Q6 | (c) independent practice | M1 |
 | 6.1 Q7 | (b) guided practice with hints | M1 |
-| 6.1 Q8 | (a) solved in a video | M1 |
+| 6.1 Q8 | (a) fully worked solution | M1 |
 | 6.1 Q9 | (b) guided practice with hints | M1 |
-| 6.1 Q10 | (a) solved in a video | M1 |
-| 6.1 Q11 | (a) solved in a video | M1 |
+| 6.1 Q10 | (a) fully worked solution | M1 |
+| 6.1 Q11 | (a) fully worked solution | M1 |
 | 6.1 Q12 | (b) guided practice with hints | M1 |
 | 6.1 Q13 | (b) guided practice with hints | M1 |
-| 6.1 Q14 | (a) solved in a video | M1 |
+| 6.1 Q14 | (a) fully worked solution | M1 |
 | 6.1 Q15 | (b) guided practice with hints | M1 |
 | 6.1 Q16 | (c) independent practice | M1 |
 | 6.1 Q17 | (b) guided practice with hints | M1 |
@@ -13585,15 +8544,15 @@ Answer: (i) local maximum at $x = \frac{2}{7}$; (ii) local minimum at $x = 2$; (
 | 6.2 Q3 | (b) guided practice with hints | M2 |
 | 6.2 Q4 | (c) independent practice | M2 |
 | 6.2 Q5 | (b) guided practice with hints | M2 |
-| 6.2 Q6 | (a) solved in a video | M2 |
+| 6.2 Q6 | (a) fully worked solution | M2 |
 | 6.2 Q7 | (b) guided practice with hints | M2 |
 | 6.2 Q8 | (b) guided practice with hints | M2 |
-| 6.2 Q9 | (a) solved in a video | M2 |
+| 6.2 Q9 | (a) fully worked solution | M2 |
 | 6.2 Q10 | (c) independent practice | M2 |
 | 6.2 Q11 | (b) guided practice with hints | M2 |
 | 6.2 Q12 | (b) guided practice with hints | M2 |
-| 6.2 Q13 | (a) solved in a video | M2 |
-| 6.2 Q14 | (a) solved in a video | M2 |
+| 6.2 Q13 | (a) fully worked solution | M2 |
+| 6.2 Q14 | (a) fully worked solution | M2 |
 | 6.2 Q15 | (b) guided practice with hints | M2 |
 | 6.2 Q16 | (c) independent practice | M2 |
 | 6.2 Q17 | (b) guided practice with hints | M2 |
@@ -13601,43 +8560,43 @@ Answer: (i) local maximum at $x = \frac{2}{7}$; (ii) local minimum at $x = 2$; (
 | 6.2 Q19 | (b) guided practice with hints | M2 |
 | 6.3 Q1 | (b) guided practice with hints | M3 |
 | 6.3 Q2 | (c) independent practice | M3 |
-| 6.3 Q3 | (a) solved in a video | M3 |
+| 6.3 Q3 | (a) fully worked solution | M3 |
 | 6.3 Q4 | (b) guided practice with hints | M3 |
 | 6.3 Q6 | (b) guided practice with hints | M4 |
 | 6.3 Q13 | (c) independent practice | M4 |
 | 6.3 Q14 | (c) independent practice | M4 |
 | 6.3 Q15 | (b) guided practice with hints | M4 |
 | 6.3 Q16 | (c) independent practice | M4 |
-| 6.3 Q17 | (a) solved in a video | M4 |
+| 6.3 Q17 | (a) fully worked solution | M4 |
 | 6.3 Q18 | (b) guided practice with hints | M4 |
 | 6.3 Q19 | (b) guided practice with hints | M4 |
-| 6.3 Q20 | (a) solved in a video | M4 |
+| 6.3 Q20 | (a) fully worked solution | M4 |
 | 6.3 Q21 | (b) guided practice with hints | M4 |
 | 6.3 Q22 | (c) independent practice | M4 |
-| 6.3 Q23 | (a) solved in a video | M4 |
+| 6.3 Q23 | (a) fully worked solution | M4 |
 | 6.3 Q24 | (b) guided practice with hints | M4 |
 | 6.3 Q25 | (b) guided practice with hints | M4 |
 | 6.3 Q26 | (c) independent practice | M4 |
 | 6.3 Q27 | (b) guided practice with hints | M4 |
-| 6.3 Q28 | (a) solved in a video | M4 |
-| 6.3 Q5 | (a) solved in a video | M5 |
+| 6.3 Q28 | (a) fully worked solution | M4 |
+| 6.3 Q5 | (a) fully worked solution | M5 |
 | 6.3 Q7 | (b) guided practice with hints | M5 |
 | 6.3 Q8 | (c) independent practice | M5 |
 | 6.3 Q9 | (c) independent practice | M5 |
 | 6.3 Q10 | (c) independent practice | M5 |
 | 6.3 Q11 | (b) guided practice with hints | M5 |
-| 6.3 Q12 | (a) solved in a video | M5 |
+| 6.3 Q12 | (a) fully worked solution | M5 |
 | 6.3 Q29 | (b) guided practice with hints | M5 |
 | Misc Q1 | (c) independent practice | M6 |
 | Misc Q2 | (b) guided practice with hints | M6 |
-| Misc Q3 | (a) solved in a video | M6 |
+| Misc Q3 | (a) fully worked solution | M6 |
 | Misc Q4 | (b) guided practice with hints | M6 |
 | Misc Q5 | (b) guided practice with hints | M6 |
 | Misc Q6 | (c) independent practice | M6 |
 | Misc Q7 | (b) guided practice with hints | M6 |
 | Misc Q8 | (b) guided practice with hints | M6 |
-| Misc Q9 | (a) solved in a video | M6 |
-| Misc Q10 | (a) solved in a video | M6 |
+| Misc Q9 | (a) fully worked solution | M6 |
+| Misc Q10 | (a) fully worked solution | M6 |
 | Misc Q11 | (c) independent practice | M6 |
 | Misc Q12 | (b) guided practice with hints | M6 |
 | Misc Q13 | (c) independent practice | M6 |

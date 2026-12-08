@@ -3,6 +3,7 @@
 > **Kaise use karein:** `=== PROMPT START ===` se `=== PROMPT END ===` tak copy karo. Section 0 ke `{ }` blanks bharo. Chapter ka NCERT PDF attach karo. Ek chat mein ek chapter.
 
 > **v3 (3 December 2026):** Section 5 (tools) rebuilt from `Interactive Math Tool Design Framework_11&12.pdf`. Tool count is now two per teaching module.
+> **7 December 2026:** no videos on textbook questions or their solutions (Sections 2 and 4).
 
 === PROMPT START ===
 
@@ -82,8 +83,9 @@ Create a textbook coverage matrix with these columns:
 10. Coverage status.
 
 Exercise question rule: list every exercise and Miscellaneous Exercise question individually by number and assign each one to exactly one of:
-(a) solved in a video, (b) guided practice with hints and step-wise feedback, (c) independent practice / assessment.
+(a) fully worked model solution, (b) guided practice with hints and step-wise feedback, (c) independent practice / assessment.
 No question may be left unassigned.
+Textbook questions carry NO video: never specify a video for a solved example, an exercise question or a Miscellaneous Exercise question, or for its solution. Every solution is written out in full.
 
 Identify the conceptual dependencies (prerequisites from earlier classes and chapters, and the order inside this chapter) and group related sub-concepts into meaningful learning modules.
 
@@ -143,13 +145,15 @@ SECTION 4: VIDEO DESIGN
 
 Create videos according to the learning requirements of each concept.
 
+Videos belong to teaching content only (the concept cards). Never create a video specification for a textbook question or its solution (solved example, exercise or Miscellaneous Exercise question).
+
 Possible video categories:
 
 - Chapter introduction and mathematical motivation.
 - Concept explanation.
 - Graphical or geometrical visualisation.
 - Mathematical derivations and proofs.
-- NCERT solved examples and problem-solving methods.
+- Problem-solving methods (taught on a concept card, not as the solution of a textbook question).
 - Applications and mathematical modelling.
 - Concept recap and misconception correction.
 

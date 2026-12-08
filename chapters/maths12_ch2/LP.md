@@ -819,286 +819,6 @@ Concept image slot: *Two principal ranges on the unit circle*. Two unit circles:
 2. Evaluate $\cos\left(\cos^{-1}0.3\right)$. Answer: $0.3$
 3. Find $\cos^{-1}1 + \sin^{-1}1$. Answer: $\frac{\pi}{2}$
 
-#### Video C2-V151: Solved: Principal Value of an Inverse Sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V151 (slot M1.S5.T5.C9.VID1) |
-| 2. Title | Solved: Principal Value of an Inverse Sine |
-| 3. Covered concept | Principal value of inverse sine at a positive input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find the principal value of an inverse sine by naming the angle and using the principal range. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 1 |
-| 11. Key takeaway | Name the angle, write the trigonometric equation, state the principal range, then choose the one angle inside it. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of sine inverse of one over root two. Pause and try it before watching. | $\sin^{-1}\left(\frac{1}{\sqrt{2}}\right)$ |
-| 0:30-1:10 | Give the angle a name, y. The statement turns round into an equation in sine. Next fix where y is allowed to live: the principal range, with both ends included. | $y = \sin^{-1}\left(\frac{1}{\sqrt{2}}\right)$, $\sin y = \frac{1}{\sqrt{2}}$, $y \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ |
-| 1:10-1:45 | Look at the right half of the unit circle. Pause and find the angle there with this sine. | Right half circle with the horizontal line at height $\frac{1}{\sqrt{2}}$, angle not labelled. |
-| 1:45-2:30 | Sine of pi by four is one over root two, and pi by four lies inside the interval. So the principal value is pi by four. Three pi by four has the same sine but lies outside. | $\sin\frac{\pi}{4} = \frac{1}{\sqrt{2}}$; principal value $\frac{\pi}{4}$; $\frac{3\pi}{4}$ crossed out. |
-
-**8. Equations and diagrams**
-
-- $\sin y = \frac{1}{\sqrt{2}}$, $y \in [-\frac{\pi}{2}, \frac{\pi}{2}]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. If $y = \sin^{-1}\left(\frac{1}{\sqrt{2}}\right)$, what equation does $y$ satisfy? | $\sin y = \frac{1}{\sqrt{2}}$ |
-| 1:40 | Which angle in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ has sine $\frac{1}{\sqrt{2}}$? | $\frac{\pi}{4}$ |
-
-**13. Post-video check**
-
-1. On the branch with range $[\frac{3\pi}{2}, \frac{5\pi}{2}]$, find $\sin^{-1}\left(\frac{\sqrt{3}}{2}\right)$. Answer: $\frac{7\pi}{3}$
-2. On the principal value branch, $\sin^{-1}x = -\frac{\pi}{2}$. Find $x$. Answer: $-1$
-
-#### Video C2-V152: Solved: Inverse Sine of a Negative Number
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V152 (slot M1.S6.T6.C11.VID1) |
-| 2. Title | Solved: Inverse Sine of a Negative Number |
-| 3. Covered concept | Principal value of inverse sine at a negative input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find the principal value of an inverse sine whose input is negative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q1 |
-| 11. Key takeaway | For a negative input, inverse sine returns a negative angle in the right half of the circle. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of sine inverse of minus one half. Pause and try it. | $\sin^{-1}\left(-\frac{1}{2}\right)$ |
-| 0:30-1:10 | Call it y. Then sine y is minus one half, and y must lie in the principal range of sine inverse. | $\sin y = -\frac{1}{2}$, $y \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ |
-| 1:10-1:45 | Sine of pi by six is plus one half. We need the same size with a negative sign, on the right half of the circle. Pause and name the angle. | $\sin\frac{\pi}{6} = \frac{1}{2}$; unit circle with the line at height $-\frac{1}{2}$. |
-| 1:45-2:30 | Sine of minus pi by six is minus one half, and minus pi by six is inside the range. That is the principal value. Seven pi by six also has this sine, yet it lies outside. | $\sin\left(-\frac{\pi}{6}\right) = -\frac{1}{2}$; principal value $-\frac{\pi}{6}$. |
-
-**8. Equations and diagrams**
-
-- $\sin(-t) = -\sin t$
-- $\sin y = -\frac{1}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. In which interval must the principal value of $\sin^{-1}$ lie? | $[-\frac{\pi}{2}, \frac{\pi}{2}]$ |
-| 1:40 | Which angle in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ has sine $-\frac{1}{2}$? | $-\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\sin^{-1}x = -\frac{\pi}{3}$. Find $x$. Answer: $-\frac{\sqrt{3}}{2}$
-2. Which of $\frac{11\pi}{6}$ and $-\frac{\pi}{4}$ can be a principal value of $\sin^{-1}$? Answer: $-\frac{\pi}{4}$
-
-#### Video C2-V153: Solved: Where Can the Inverse Sine Lie?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V153 (slot M1.S6.T6.C13.VID1) |
-| 2. Title | Solved: Where Can the Inverse Sine Lie? |
-| 3. Covered concept | Range of the principal value branch of inverse sine, including its end points |
-| 4. Book pages | 27 |
-| 5. Learning objective | Choose the correct range of inverse sine and justify why the end points belong to it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q13 |
-| 11. Key takeaway | The principal range of inverse sine is a closed interval: both end angles are actually taken. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If sine inverse x equals y, then which holds: A, zero to pi inclusive; B, minus pi by two to pi by two inclusive; C, zero to pi, ends excluded; D, minus pi by two to pi by two, ends excluded. Pause and try. | (A) $0 \le y \le \pi$ (B) $-\frac{\pi}{2} \le y \le \frac{\pi}{2}$ (C) $0 < y < \pi$ (D) $-\frac{\pi}{2} < y < \frac{\pi}{2}$ |
-| 0:35-1:20 | No branch is named, so the principal value branch is meant. Negative inputs are allowed, and they must give negative angles, since the range has to reach every sine from minus one to one on the right half circle. Options A and C allow no negative y. | (A) and (C) struck out. |
-| 1:20-1:50 | B and D differ only at the two ends. Pause: is there an input whose angle is exactly pi by two? | (B) and (D) side by side with their end points circled. |
-| 1:50-2:30 | Sine inverse of one is pi by two and sine inverse of minus one is minus pi by two. Both inputs are in the domain, so both ends belong. The answer is B. | $\sin^{-1}1 = \frac{\pi}{2}$, $\sin^{-1}(-1) = -\frac{\pi}{2}$; (B) boxed. |
-
-**8. Equations and diagrams**
-
-- $\sin^{-1} : [-1, 1] \to [-\frac{\pi}{2}, \frac{\pi}{2}]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. Which two options can be rejected because they allow no negative value of y? | (A) and (C). |
-| 1:45 | For which input $x$ is $\sin^{-1}x = \frac{\pi}{2}$? | $x = 1$ |
-
-**13. Post-video check**
-
-1. True or false: $\frac{5\pi}{6}$ is a possible value of $\sin^{-1}x$ on the principal value branch. Answer: False.
-2. As $x$ runs over $[0, 1]$, which interval does $\sin^{-1}x$ run over? Answer: $[0, \frac{\pi}{2}]$
-
-#### Video C2-V154: Solved: Principal Value of an Inverse Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V154 (slot M1.S8.T8.C17.VID1) |
-| 2. Title | Solved: Principal Value of an Inverse Cosine |
-| 3. Covered concept | Principal value of inverse cosine at a positive input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find the principal value of an inverse cosine with a positive input. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q2 |
-| 11. Key takeaway | For inverse cosine, always search for the angle between zero and pi. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cos inverse of root three by two. Pause and try it. | $\cos^{-1}\left(\frac{\sqrt{3}}{2}\right)$ |
-| 0:30-1:10 | Let it be y. Then cos y is root three by two, and now y belongs to the principal range of cos inverse, which is not the range used for sine inverse. | $\cos y = \frac{\sqrt{3}}{2}$ |
-| 1:10-1:45 | On the upper half of the circle, find the vertical line at root three by two. Pause and name the angle. | Upper half circle with the line $x = \frac{\sqrt{3}}{2}$, angle not labelled. |
-| 1:45-2:30 | Cos of pi by six is root three by two, and pi by six lies between zero and pi. So the principal value is pi by six. | $\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$, $\frac{\pi}{6} \in [0, \pi]$. |
-
-**8. Equations and diagrams**
-
-- $\cos y = \frac{\sqrt{3}}{2}$, $y \in [0, \pi]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Which interval holds the principal value of $\cos^{-1}$? | $[0, \pi]$ |
-| 1:40 | Which angle in $[0, \pi]$ has cosine $\frac{\sqrt{3}}{2}$? | $\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\cos^{-1}x = \frac{2\pi}{5}$. Is $x$ positive or negative? Answer: Positive.
-2. On the branch with range $[-\pi, 0]$, find $\cos^{-1}\left(\frac{1}{\sqrt{2}}\right)$. Answer: $-\frac{\pi}{4}$
-
-#### Video C2-V155: Solved: Inverse Cosine of a Negative Number
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V155 (slot M1.S8.T8.C19.VID1) |
-| 2. Title | Solved: Inverse Cosine of a Negative Number |
-| 3. Covered concept | Principal value of inverse cosine at a negative input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find an obtuse principal value of inverse cosine using the related angle result for pi minus an angle. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q5 |
-| 11. Key takeaway | A negative input to inverse cosine gives an angle between pi by two and pi, found by subtracting the acute angle from pi. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cos inverse of minus one half. Pause and try it. | $\cos^{-1}\left(-\frac{1}{2}\right)$ |
-| 0:30-1:05 | Set it equal to y. Then cos y is minus one half, with y from zero to pi. | $\cos y = -\frac{1}{2}$, $y \in [0, \pi]$ |
-| 1:05-1:40 | Cosine is negative here only in the second quadrant. First find the acute angle with cosine plus one half. Pause. | Upper half circle with the second quadrant shaded. |
-| 1:40-2:20 | It is pi by three. We know that cos of pi minus t equals minus cos t. Pause and build y from this. | $\cos\frac{\pi}{3} = \frac{1}{2}$; $\cos(\pi - t) = -\cos t$. |
-| 2:20-3:00 | y is pi minus pi by three, that is two pi by three. It lies in the range. A negative angle or four pi by three would fall outside. | $\cos\left(\pi - \frac{\pi}{3}\right) = -\frac{1}{2}$; principal value $\frac{2\pi}{3}$. |
-
-**8. Equations and diagrams**
-
-- $\cos(\pi - t) = -\cos t$
-- $\cos y = -\frac{1}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Which equation and which interval must $y$ satisfy? | $\cos y = -\frac{1}{2}$ with $y \in [0, \pi]$. |
-| 1:35 | Which acute angle has cosine $\frac{1}{2}$? | $\frac{\pi}{3}$ |
-| 2:15 | Using $\cos(\pi - t) = -\cos t$, which $y \in [0, \pi]$ has $\cos y = -\frac{1}{2}$? | $\frac{2\pi}{3}$ |
-
-**13. Post-video check**
-
-1. Is the principal value of $\cos^{-1}(-0.9)$ acute or obtuse? Answer: Obtuse.
-2. On the branch with range $[-\pi, 0]$, find $\cos^{-1}(-1)$. Answer: $-\pi$
-
-#### Video C2-V156: Solved: An Obtuse Inverse Cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V156 (slot M1.S8.T8.C21.VID1) |
-| 2. Title | Solved: An Obtuse Inverse Cosine |
-| 3. Covered concept | Principal value of inverse cosine of a negative surd |
-| 4. Book pages | 27 |
-| 5. Learning objective | Find the principal value of inverse cosine of a negative surd. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q9 |
-| 11. Key takeaway | Decide the quadrant from the sign, then adjust the acute angle. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cos inverse of minus one over root two. Pause and try it. | $\cos^{-1}\left(-\frac{1}{\sqrt{2}}\right)$ |
-| 0:30-1:15 | Let y be this value. Cos y is negative, and y runs from zero to pi, so y sits in the second quadrant. The acute angle with cosine one over root two is pi by four. | $\cos y = -\frac{1}{\sqrt{2}}$, $y \in [0, \pi]$, $\cos\frac{\pi}{4} = \frac{1}{\sqrt{2}}$ |
-| 1:15-1:45 | Move that acute angle into the second quadrant. Pause and write y. | $\cos(\pi - t) = -\cos t$ |
-| 1:45-2:30 | y is pi minus pi by four, three pi by four. It lies between zero and pi, so it is the principal value. Five pi by four has the same cosine but lies outside. | $\cos\frac{3\pi}{4} = -\frac{1}{\sqrt{2}}$; principal value $\frac{3\pi}{4}$; $\frac{5\pi}{4}$ crossed out. |
-
-**8. Equations and diagrams**
-
-- $\cos\left(\pi - \frac{\pi}{4}\right) = -\cos\frac{\pi}{4}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. In which quadrant must the answer lie? | The second quadrant. |
-| 1:40 | Which angle in $[0, \pi]$ has cosine $-\frac{1}{\sqrt{2}}$? | $\frac{3\pi}{4}$ |
-
-**13. Post-video check**
-
-1. On the branch with range $[\pi, 2\pi]$, find $\cos^{-1}\left(-\frac{\sqrt{3}}{2}\right)$. Answer: $\frac{7\pi}{6}$
-2. On the branch with range $[-\pi, 0]$, find $\cos^{-1}0$. Answer: $-\frac{\pi}{2}$
-
-#### Video C2-V157: Solved: Adding Two Principal Values
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V157 (slot M1.S8.T8.C23.VID1) |
-| 2. Title | Solved: Adding Two Principal Values |
-| 3. Covered concept | Evaluating a sum of an inverse cosine and twice an inverse sine |
-| 4. Book pages | 27 |
-| 5. Learning objective | Evaluate an expression by finding each principal value in its own range. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q12 |
-| 11. Key takeaway | Evaluate every inverse term in its own principal range before doing any arithmetic. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the value of cos inverse of one half plus two times sine inverse of one half. Pause and try it. | $\cos^{-1}\frac{1}{2} + 2\sin^{-1}\frac{1}{2}$ |
-| 0:30-1:05 | Treat the two terms separately. First, which angle from zero to pi has cosine one half? Pause. | $\cos y = \frac{1}{2}$, $y \in [0, \pi]$ |
-| 1:05-1:45 | It is pi by three. Second, which angle from minus pi by two to pi by two has sine one half? Pause. | $\cos^{-1}\frac{1}{2} = \frac{\pi}{3}$; $\sin z = \frac{1}{2}$, $z \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ |
-| 1:45-2:20 | It is pi by six. Remember the factor two multiplies this angle. Pause and finish. | $\sin^{-1}\frac{1}{2} = \frac{\pi}{6}$; $\frac{\pi}{3} + 2 \times \frac{\pi}{6}$ |
-| 2:20-3:00 | Twice pi by six is pi by three, and the total is two pi by three. | $\frac{\pi}{3} + \frac{\pi}{3} = \frac{2\pi}{3}$ |
-
-**8. Equations and diagrams**
-
-- $\cos^{-1}\frac{1}{2} + 2\sin^{-1}\frac{1}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Which two principal ranges are needed? | $[0, \pi]$ for $\cos^{-1}$ and $[-\frac{\pi}{2}, \frac{\pi}{2}]$ for $\sin^{-1}$. |
-| 1:00 | Which angle in $[0, \pi]$ has cosine $\frac{1}{2}$? | $\frac{\pi}{3}$ |
-| 1:40 | Which angle in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ has sine $\frac{1}{2}$? | $\frac{\pi}{6}$ |
-| 2:15 | What is $\frac{\pi}{3} + 2 \times \frac{\pi}{6}$? | $\frac{2\pi}{3}$ |
-
-**13. Post-video check**
-
-1. Find the value of $\cos^{-1}0 + 2\sin^{-1}\left(\frac{\sqrt{3}}{2}\right)$. Answer: $\frac{7\pi}{6}$
-2. Find the value of $\cos^{-1}(-1) - \sin^{-1}1$. Answer: $\frac{\pi}{2}$
-
 ### Tool specifications
 
 #### Tool M12-CH02-T01: Invertible Windows on the Wave
@@ -1345,8 +1065,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight: in Discover it 
 
 Find the principal value of $\sin^{-1}\left(\frac{1}{\sqrt{2}}\right)$.
 
-Solution video: C2-V151 (specification under Video specifications).
-
 Solution:
 1. Let $\sin^{-1}\left(\frac{1}{\sqrt{2}}\right) = y$. Then $\sin y = \frac{1}{\sqrt{2}}$.
 2. The range of the principal value branch of $\sin^{-1}$ is $[-\frac{\pi}{2}, \frac{\pi}{2}]$.
@@ -1363,8 +1081,6 @@ Find the principal values of the following:
 $\sin^{-1}\left(-\frac{1}{2}\right)$
 
 Diagram slot (solution side): *Which angle with this sine is principal*. A unit circle with the principal range of the inverse function highlighted. Two angles, $-\frac{\pi}{6}$ and $\frac{7\pi}{6}$, give sine $-\frac{1}{2}$; only $-\frac{\pi}{6}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The right half of the circle, from the bottom point to the top point, as a thick blue (#0072B2) arc, with solid dots at both ends. The horizontal line at height −1/2 as a dashed orange (#E69F00) line tagged 'y = −1/2'. A solid green (#009E73) radius to the point at angle −π/6 (below the positive x axis, in the fourth quadrant), tagged '−π/6', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle 7π/6 (in the third quadrant), tagged '7π/6'.
-
-Solution video: C2-V152 (specification under Video specifications).
 
 Hints:
 1. Give the value a name $y$ and rewrite the statement using $\sin y$.
@@ -1393,8 +1109,6 @@ If $\sin^{-1}x = y$, then
 
 Diagram slot (solution side): *End points of the inverse sine branch*. The graph of the principal value branch $y = \sin^{-1}x$ with solid end points $(-1, -\frac{\pi}{2})$ and $(1, \frac{\pi}{2})$, showing that both end values of $y$ are taken. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', x from −2 to 2 and y from −2.2 to 2.2, same unit length. Tick labels '1' and '−1' on the x axis, 'π/2' and '−π/2' on the y axis. Draw y = sin⁻¹ x for x from −1 to 1 as a thick blue (#0072B2) curve with solid green (#009E73) dots at both ends tagged '(1, π/2)' and '(−1, −π/2)'. Dashed grey (#6B7280) horizontal lines at y = π/2 and y = −π/2.
 
-Solution video: C2-V153 (specification under Video specifications).
-
 Hints:
 1. No branch is mentioned. Which branch is then meant?
 2. Can $x$ be negative? What must that mean for the sign of $y$?
@@ -1416,8 +1130,6 @@ Common wrong responses:
 
 Find the values of the following:  
 $\cos^{-1}\left(\frac{1}{2}\right) + 2\sin^{-1}\left(\frac{1}{2}\right)$
-
-Solution video: C2-V157 (specification under Video specifications).
 
 Hints:
 1. Work out the two inverse values separately before you add anything.
@@ -1442,8 +1154,6 @@ Common wrong responses:
 Find the principal values of the following:  
 $\cos^{-1}\left(\frac{\sqrt{3}}{2}\right)$
 
-Solution video: C2-V154 (specification under Video specifications).
-
 Solution:
 1. Let $\cos^{-1}\left(\frac{\sqrt{3}}{2}\right) = y$. Then $\cos y = \frac{\sqrt{3}}{2}$.
 2. The range of the principal value branch of $\cos^{-1}$ is $[0, \pi]$.
@@ -1458,8 +1168,6 @@ $\cos^{-1}\left(-\frac{1}{\sqrt{2}}\right)$
 
 Diagram slot (solution side): *The obtuse angle with a negative cosine*. A unit circle with the principal range of the inverse function highlighted. Two angles, $\frac{3\pi}{4}$ and $\frac{5\pi}{4}$, give cosine $-\frac{1}{\sqrt{2}}$; only $\frac{3\pi}{4}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The upper half of the circle, from the right point to the left point, as a thick blue (#0072B2) arc, with solid dots at both ends. The vertical line at x = −1/√2 as a dashed orange (#E69F00) line tagged 'x = −1/√2'. A solid green (#009E73) radius to the point at angle 3π/4 (in the second quadrant), tagged '3π/4', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle 5π/4 (in the third quadrant), tagged '5π/4'.
 
-Solution video: C2-V156 (specification under Video specifications).
-
 Solution:
 1. Let $\cos^{-1}\left(-\frac{1}{\sqrt{2}}\right) = y$. Then $\cos y = -\frac{1}{\sqrt{2}}$ with $y \in [0, \pi]$.
 2. $\cos y = -\cos\frac{\pi}{4} = \cos\left(\pi - \frac{\pi}{4}\right) = \cos\frac{3\pi}{4}$.
@@ -1467,16 +1175,14 @@ Solution:
 
 Answer: $\frac{3\pi}{4}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 2.1, Q5** (medium, p26, (a) solved in a video)
+**Exercise 2.1, Q5** (medium, p26, (a) fully worked solution)
 
 Find the principal values of the following:  
 $\cos^{-1}\left(-\frac{1}{2}\right)$
 
 Diagram slot (solution side): *Which angle with this cosine is principal*. A unit circle with the principal range of the inverse function highlighted. Two angles, $\frac{2\pi}{3}$ and $\frac{4\pi}{3}$, give cosine $-\frac{1}{2}$; only $\frac{2\pi}{3}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The upper half of the circle, from the right point to the left point, as a thick blue (#0072B2) arc, with solid dots at both ends. The vertical line at x = −1/2 as a dashed orange (#E69F00) line tagged 'x = −1/2'. A solid green (#009E73) radius to the point at angle 2π/3 (in the second quadrant), tagged '2π/3', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle 4π/3 (in the third quadrant), tagged '4π/3'.
-
-Solution video: C2-V155 (specification under Video specifications).
 
 Solution:
 1. Let $\cos^{-1}\left(-\frac{1}{2}\right) = y$. Then $\cos y = -\frac{1}{2}$ with $y \in [0, \pi]$.
@@ -2049,371 +1755,6 @@ Concept image slot: *Check the inputs, then check the ranges*. Left: a number li
 1. Find $\cot^{-1}0 + \tan^{-1}0$. Answer: $\frac{\pi}{2}$
 2. True or false: on the principal value branch, $\tan^{-1}x = \frac{3\pi}{4}$ for some real $x$. Answer: False.
 
-#### Video C2-V254: Solved: Inverse Cotangent of a Negative Surd
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V254 (slot M2.S13.T13.C37.VID1) |
-| 2. Title | Solved: Inverse Cotangent of a Negative Surd |
-| 3. Covered concept | Principal value of inverse cotangent at a negative input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find an obtuse principal value of inverse cotangent using the related angle result for pi minus an angle. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 2 |
-| 11. Key takeaway | A negative input to inverse cotangent gives an angle between pi by two and pi. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cot inverse of minus one over root three. Pause and try it. | $\cot^{-1}\left(\frac{-1}{\sqrt{3}}\right)$ |
-| 0:30-1:05 | Let y be the value, so cot y is minus one over root three, with y strictly between zero and pi. First ignore the sign. Pause: which acute angle has cotangent one over root three? | $\cot y = \frac{-1}{\sqrt{3}}$, $y \in (0, \pi)$ |
-| 1:05-1:55 | It is pi by three, so cot y is minus cot of pi by three. Remember that cot of pi minus t is minus cot t. Pause and find y. | $\cot y = -\cot\frac{\pi}{3}$; $\cot(\pi - t) = -\cot t$ |
-| 1:55-2:30 | y is pi minus pi by three, two pi by three. Check: it lies between zero and pi, and its cotangent is minus one over root three. | $\cot\left(\pi - \frac{\pi}{3}\right) = \cot\frac{2\pi}{3} = \frac{-1}{\sqrt{3}}$ |
-| 2:30-3:00 | So the principal value is two pi by three. Minus pi by three has the same cotangent, but it is outside the range. | Principal value $\frac{2\pi}{3}$; $-\frac{\pi}{3}$ crossed out. |
-
-**8. Equations and diagrams**
-
-- $\cot(\pi - t) = -\cot t$
-- $\cot y = \frac{-1}{\sqrt{3}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Which interval holds the principal value of $\cot^{-1}$? | $(0, \pi)$ |
-| 1:00 | Which acute angle has cotangent $\frac{1}{\sqrt{3}}$? | $\frac{\pi}{3}$ |
-| 1:50 | Using $\cot(\pi - t) = -\cot t$, which $y \in (0, \pi)$ has $\cot y = \frac{-1}{\sqrt{3}}$? | $\frac{2\pi}{3}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\cot^{-1}x = \frac{\pi}{2}$. Find $x$. Answer: $0$
-2. Is $\frac{5\pi}{4}$ a possible principal value of $\cot^{-1}$? Answer yes or no. Answer: No.
-
-#### Video C2-V251: Solved: Principal Value of an Inverse Cosecant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V251 (slot M2.S11.T11.C29.VID1) |
-| 2. Title | Solved: Principal Value of an Inverse Cosecant |
-| 3. Covered concept | Principal value of inverse cosecant at a positive input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find the principal value of an inverse cosecant by turning it into a sine equation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q3 |
-| 11. Key takeaway | Turn a cosecant equation into a sine equation and keep to the principal range of cosecant inverse. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cosecant inverse of two. Pause and try it. | $\operatorname{cosec}^{-1}(2)$ |
-| 0:30-1:10 | Call it y, so cosecant y is two. Rewrite this using sine, and keep y in the principal range of cosecant inverse. | $\operatorname{cosec} y = 2$, $\sin y = \frac{1}{2}$, $y \in [-\frac{\pi}{2}, \frac{\pi}{2}] - \{0\}$ |
-| 1:10-1:45 | On the right half of the circle, which angle has this sine? Pause. | Right half circle with the line at height $\frac{1}{2}$, angle not labelled. |
-| 1:45-2:30 | It is pi by six. It is in the range, so the principal value is pi by six. | $\operatorname{cosec}\frac{\pi}{6} = 2$; principal value $\frac{\pi}{6}$. |
-
-**8. Equations and diagrams**
-
-- $\operatorname{cosec} y = 2 \Rightarrow \sin y = \frac{1}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. If $\operatorname{cosec} y = 2$, what is $\sin y$? | $\frac{1}{2}$ |
-| 1:40 | Which angle in $[-\frac{\pi}{2}, \frac{\pi}{2}] - \{0\}$ has sine $\frac{1}{2}$? | $\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\operatorname{cosec}^{-1}x = \frac{\pi}{2}$. Find $x$. Answer: $1$
-2. Which of $\frac{\pi}{2}$, $0$ and $-\frac{\pi}{6}$ cannot be a principal value of $\operatorname{cosec}^{-1}$? Answer: $0$
-
-#### Video C2-V252: Solved: Principal Value of an Inverse Secant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V252 (slot M2.S11.T11.C31.VID1) |
-| 2. Title | Solved: Principal Value of an Inverse Secant |
-| 3. Covered concept | Principal value of inverse secant at a positive input |
-| 4. Book pages | 27 |
-| 5. Learning objective | Find the principal value of an inverse secant by turning it into a cosine equation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q7 |
-| 11. Key takeaway | Turn a secant equation into a cosine equation and search from zero to pi. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of secant inverse of two over root three. Pause and try it. | $\sec^{-1}\left(\frac{2}{\sqrt{3}}\right)$ |
-| 0:30-1:10 | Let it be y. Then secant y is two over root three, which says something about cosine. The range runs from zero to pi, with pi by two removed. | $\sec y = \frac{2}{\sqrt{3}}$, $\cos y = \frac{\sqrt{3}}{2}$ |
-| 1:10-1:45 | Cosine is positive, so look in the first quadrant. Pause and name the angle. | Upper half circle with the line $x = \frac{\sqrt{3}}{2}$, angle not labelled. |
-| 1:45-2:30 | It is pi by six. It lies in the range, so it is the principal value. | $\sec\frac{\pi}{6} = \frac{2}{\sqrt{3}}$; principal value $\frac{\pi}{6}$. |
-
-**8. Equations and diagrams**
-
-- $\sec y = \frac{2}{\sqrt{3}} \Rightarrow \cos y = \frac{\sqrt{3}}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. If $\sec y = \frac{2}{\sqrt{3}}$, what is $\cos y$? | $\frac{\sqrt{3}}{2}$ |
-| 1:40 | Which angle in $[0, \pi] - \{\frac{\pi}{2}\}$ has cosine $\frac{\sqrt{3}}{2}$? | $\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. Find the principal value of $\sec^{-1}2$. Answer: $\frac{\pi}{3}$
-2. On the principal value branch, $\sec^{-1}x = \frac{3\pi}{4}$. Find $x$. Answer: $-\sqrt{2}$
-
-#### Video C2-V253: Solved: Inverse Cosecant of a Negative Surd
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V253 (slot M2.S11.T11.C33.VID1) |
-| 2. Title | Solved: Inverse Cosecant of a Negative Surd |
-| 3. Covered concept | Principal value of inverse cosecant at a negative input |
-| 4. Book pages | 27 |
-| 5. Learning objective | Find the principal value of an inverse cosecant whose input is negative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q10 |
-| 11. Key takeaway | A negative input to inverse cosecant gives a negative angle. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cosecant inverse of minus root two. Pause and try it. | $\operatorname{cosec}^{-1}(-\sqrt{2})$ |
-| 0:30-1:05 | Let it be y. Cosecant y is minus root two, so sine y is minus one over root two. | $\operatorname{cosec} y = -\sqrt{2}$, $\sin y = -\frac{1}{\sqrt{2}}$ |
-| 1:05-1:40 | y lies from minus pi by two to pi by two, without zero. Pause: is y positive or negative? | $y \in [-\frac{\pi}{2}, \frac{\pi}{2}] - \{0\}$ |
-| 1:40-2:20 | Negative, since its sine is negative. The acute angle with sine one over root two is pi by four. Pause and write y. | $\sin\frac{\pi}{4} = \frac{1}{\sqrt{2}}$ |
-| 2:20-3:00 | y is minus pi by four, inside the range. Five pi by four has the same cosecant but lies outside. | $\operatorname{cosec}\left(-\frac{\pi}{4}\right) = -\sqrt{2}$; principal value $-\frac{\pi}{4}$. |
-
-**8. Equations and diagrams**
-
-- $\operatorname{cosec}(-t) = -\operatorname{cosec} t$
-- $\sin y = -\frac{1}{\sqrt{2}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. If $\operatorname{cosec} y = -\sqrt{2}$, what is $\sin y$? | $-\frac{1}{\sqrt{2}}$ |
-| 1:35 | Within $[-\frac{\pi}{2}, \frac{\pi}{2}] - \{0\}$, is $y$ positive or negative? | Negative. |
-| 2:15 | Which $y$ in the principal range has $\sin y = -\frac{1}{\sqrt{2}}$? | $-\frac{\pi}{4}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\operatorname{cosec}^{-1}x = -\frac{\pi}{6}$. Find $x$. Answer: $-2$
-2. Which of $\frac{7\pi}{6}$ and $-\frac{\pi}{3}$ can be a principal value of $\operatorname{cosec}^{-1}$? Answer: $-\frac{\pi}{3}$
-
-#### Video C2-V255: Solved: Inverse Tangent of a Negative Surd
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V255 (slot M2.S14.T14.C39.VID1) |
-| 2. Title | Solved: Inverse Tangent of a Negative Surd |
-| 3. Covered concept | Principal value of inverse tangent at a negative input |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find the principal value of an inverse tangent whose input is negative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q4 |
-| 11. Key takeaway | A negative input to inverse tangent gives a negative angle. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of tan inverse of minus root three. Pause and try it. | $\tan^{-1}(-\sqrt{3})$ |
-| 0:30-1:10 | Name it y. Then tan y is minus root three, and y lies strictly between minus pi by two and pi by two. | $\tan y = -\sqrt{3}$, $y \in (-\frac{\pi}{2}, \frac{\pi}{2})$ |
-| 1:10-1:45 | The acute angle with tangent root three is pi by three. Tangent changes sign when the angle changes sign. Pause and write y. | $\tan\frac{\pi}{3} = \sqrt{3}$, $\tan(-t) = -\tan t$ |
-| 1:45-2:30 | y is minus pi by three. It is in the open interval, so it is the principal value. Two pi by three has the same tangent, but it is outside. | $\tan\left(-\frac{\pi}{3}\right) = -\sqrt{3}$; principal value $-\frac{\pi}{3}$. |
-
-**8. Equations and diagrams**
-
-- $\tan(-t) = -\tan t$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Which interval holds the principal value of $\tan^{-1}$? | $(-\frac{\pi}{2}, \frac{\pi}{2})$ |
-| 1:40 | Which angle in $(-\frac{\pi}{2}, \frac{\pi}{2})$ has tangent $-\sqrt{3}$? | $-\frac{\pi}{3}$ |
-
-**13. Post-video check**
-
-1. Is the principal value of $\tan^{-1}(-100)$ positive or negative? Answer: Negative.
-2. True or false: $\frac{4\pi}{3}$ is the principal value of $\tan^{-1}x$ for some real $x$. Answer: False.
-
-#### Video C2-V256: Solved: Inverse Tangent of Minus One
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V256 (slot M2.S14.T14.C41.VID1) |
-| 2. Title | Solved: Inverse Tangent of Minus One |
-| 3. Covered concept | Principal value of inverse tangent at the input minus one |
-| 4. Book pages | 26 |
-| 5. Learning objective | Find the principal value of inverse tangent at minus one and reject an angle outside the range. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q6 |
-| 11. Key takeaway | Choose the angle inside the principal interval, not just any angle with the right tangent. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of tan inverse of minus one. Pause and try it. | $\tan^{-1}(-1)$ |
-| 0:30-1:10 | Call it y, so tan y is minus one. The principal range is the open interval around zero, so within it a negative tangent means a negative angle. | $\tan y = -1$, $y \in (-\frac{\pi}{2}, \frac{\pi}{2})$ |
-| 1:10-1:45 | Recall the acute angle whose tangent is one, and pause to write y. | The line of slope minus one through the origin, angle not labelled. |
-| 1:45-2:30 | The acute angle is pi by four, so y is minus pi by four. Three pi by four also has tangent minus one, but it is not in the range. | $\tan\left(-\frac{\pi}{4}\right) = -1$; principal value $-\frac{\pi}{4}$. |
-
-**8. Equations and diagrams**
-
-- $\tan y = -1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Is the answer a positive or a negative angle? | Negative. |
-| 1:40 | Which angle in $(-\frac{\pi}{2}, \frac{\pi}{2})$ has tangent $-1$? | $-\frac{\pi}{4}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\tan^{-1}x = \frac{\pi}{6}$. Find $x$. Answer: $\frac{1}{\sqrt{3}}$
-2. On the branch with range $\left(-\frac{3\pi}{2}, -\frac{\pi}{2}\right)$, find $\tan^{-1}0$. Answer: $-\pi$
-
-#### Video C2-V257: Solved: Principal Value of an Inverse Cotangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V257 (slot M2.S14.T14.C43.VID1) |
-| 2. Title | Solved: Principal Value of an Inverse Cotangent |
-| 3. Covered concept | Principal value of inverse cotangent at a positive surd |
-| 4. Book pages | 27 |
-| 5. Learning objective | Find the principal value of an inverse cotangent with a positive input. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q8 |
-| 11. Key takeaway | Use tangent to recognise the angle, but take the range from inverse cotangent. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the principal value of cot inverse of root three. Pause and try it. | $\cot^{-1}(\sqrt{3})$ |
-| 0:30-1:10 | Let it be y. Then cot y is root three, which means tan y is its reciprocal. | $\cot y = \sqrt{3}$, $\tan y = \frac{1}{\sqrt{3}}$ |
-| 1:10-1:45 | y lies strictly between zero and pi, and its cotangent is positive. Pause and name it. | $y \in (0, \pi)$ |
-| 1:45-2:30 | It is pi by six, since cot of pi by six is root three. That is the principal value. | $\cot\frac{\pi}{6} = \sqrt{3}$; principal value $\frac{\pi}{6}$. |
-
-**8. Equations and diagrams**
-
-- $\cot y = \sqrt{3} \Rightarrow \tan y = \frac{1}{\sqrt{3}}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. If $\cot y = \sqrt{3}$, what is $\tan y$? | $\frac{1}{\sqrt{3}}$ |
-| 1:40 | Which angle in $(0, \pi)$ has cotangent $\sqrt{3}$? | $\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. On the principal value branch, $\cot^{-1}x = \frac{\pi}{4}$. Find $x$. Answer: $1$
-2. On the branch with range $(-\pi, 0)$, find $\cot^{-1}1$. Answer: $-\frac{3\pi}{4}$
-
-#### Video C2-V258: Solved: A Sum of Three Principal Values
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V258 (slot M2.S16.T16.C47.VID1) |
-| 2. Title | Solved: A Sum of Three Principal Values |
-| 3. Covered concept | Evaluating a sum of inverse tangent, inverse cosine and inverse sine |
-| 4. Book pages | 27 |
-| 5. Learning objective | Evaluate a sum of three inverse trigonometric terms, each in its own principal range. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q11 |
-| 11. Key takeaway | Find each angle in its own range and only then add with a common denominator. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the value of tan inverse of one, plus cos inverse of minus one half, plus sine inverse of minus one half. Pause and try it. | $\tan^{-1}(1) + \cos^{-1}\left(-\frac{1}{2}\right) + \sin^{-1}\left(-\frac{1}{2}\right)$ |
-| 0:30-1:10 | Three terms, three ranges. Start with tan inverse of one, between minus pi by two and pi by two. Pause. | $\tan x = 1$, $x \in (-\frac{\pi}{2}, \frac{\pi}{2})$ |
-| 1:10-2:00 | It is pi by four. Next, cos inverse of minus one half, between zero and pi. Pause. | $\tan^{-1}(1) = \frac{\pi}{4}$; $\cos y = -\frac{1}{2}$, $y \in [0, \pi]$ |
-| 2:00-2:45 | It is two pi by three. Last, sine inverse of minus one half, between minus pi by two and pi by two. Pause. | $\cos^{-1}\left(-\frac{1}{2}\right) = \frac{2\pi}{3}$; $\sin z = -\frac{1}{2}$, $z \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ |
-| 2:45-3:25 | It is minus pi by six. Now write all three with denominator twelve, and pause to add. | $\sin^{-1}\left(-\frac{1}{2}\right) = -\frac{\pi}{6}$; $\frac{\pi}{4} + \frac{2\pi}{3} - \frac{\pi}{6}$ |
-| 3:25-4:00 | Three pi plus eight pi minus two pi, over twelve, is nine pi by twelve, that is three pi by four. | $\frac{3\pi + 8\pi - 2\pi}{12} = \frac{3\pi}{4}$ |
-
-**8. Equations and diagrams**
-
-- $\tan^{-1}(1) + \cos^{-1}\left(-\frac{1}{2}\right) + \sin^{-1}\left(-\frac{1}{2}\right)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. Which three functions' principal ranges are needed? | Those of $\tan^{-1}$, $\cos^{-1}$ and $\sin^{-1}$: $(-\frac{\pi}{2}, \frac{\pi}{2})$, $[0, \pi]$ and $[-\frac{\pi}{2}, \frac{\pi}{2}]$. |
-| 1:05 | What is the principal value of $\tan^{-1}(1)$? | $\frac{\pi}{4}$ |
-| 1:55 | What is the principal value of $\cos^{-1}\left(-\frac{1}{2}\right)$? | $\frac{2\pi}{3}$ |
-| 2:40 | What is the principal value of $\sin^{-1}\left(-\frac{1}{2}\right)$? | $-\frac{\pi}{6}$ |
-| 3:20 | What is $\frac{\pi}{4} + \frac{2\pi}{3} - \frac{\pi}{6}$? | $\frac{3\pi}{4}$ |
-
-**13. Post-video check**
-
-1. Find $\tan^{-1}0 + \cos^{-1}(-1) + \sin^{-1}(-1)$. Answer: $\frac{\pi}{2}$
-2. Find $\cos^{-1}\left(-\frac{\sqrt{3}}{2}\right) - \sin^{-1}\left(-\frac{\sqrt{3}}{2}\right)$. Answer: $\frac{7\pi}{6}$
-
-#### Video C2-V259: Solved: A Tangent Term Minus a Secant Term
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V259 (slot M2.S16.T16.C49.VID1) |
-| 2. Title | Solved: A Tangent Term Minus a Secant Term |
-| 3. Covered concept | Evaluating a difference of inverse tangent and inverse secant |
-| 4. Book pages | 27 |
-| 5. Learning objective | Evaluate a difference of two principal values and choose the correct option. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.1 Q14 |
-| 11. Key takeaway | A negative input to inverse secant gives an angle between pi by two and pi. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Tan inverse of root three, minus secant inverse of minus two, equals which of these: A, pi; B, minus pi by three; C, pi by three; D, two pi by three. Pause and try. | $\tan^{-1}\sqrt{3} - \sec^{-1}(-2)$ with (A) $\pi$ (B) $-\frac{\pi}{3}$ (C) $\frac{\pi}{3}$ (D) $\frac{2\pi}{3}$ |
-| 0:35-1:15 | Take the first term, in the open interval from minus pi by two to pi by two. Pause. | $\tan x = \sqrt{3}$ |
-| 1:15-2:05 | It is pi by three. For the second, turn secant into cosine: cos z is minus one half, with z from zero to pi and not pi by two. Pause. | $\tan^{-1}\sqrt{3} = \frac{\pi}{3}$; $\sec z = -2$, $\cos z = -\frac{1}{2}$ |
-| 2:05-2:35 | z is two pi by three, an obtuse angle and not a negative one. Pause and subtract in the right order. | $\sec^{-1}(-2) = \frac{2\pi}{3}$ |
-| 2:35-3:00 | Pi by three minus two pi by three is minus pi by three, option B. Option A is what you get if the secant term is wrongly taken as a negative angle. | $\frac{\pi}{3} - \frac{2\pi}{3} = -\frac{\pi}{3}$; (B) boxed. |
-
-**8. Equations and diagrams**
-
-- $\tan^{-1}\sqrt{3} - \sec^{-1}(-2)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. Which two principal ranges are needed? | $(-\frac{\pi}{2}, \frac{\pi}{2})$ for $\tan^{-1}$ and $[0, \pi] - \{\frac{\pi}{2}\}$ for $\sec^{-1}$. |
-| 1:10 | What is the principal value of $\tan^{-1}\sqrt{3}$? | $\frac{\pi}{3}$ |
-| 2:00 | What is the principal value of $\sec^{-1}(-2)$? | $\frac{2\pi}{3}$ |
-| 2:30 | What is $\frac{\pi}{3} - \frac{2\pi}{3}$? | $-\frac{\pi}{3}$ |
-
-**13. Post-video check**
-
-1. Find $\tan^{-1}\left(\frac{1}{\sqrt{3}}\right) - \sec^{-1}(-1)$. Answer: $-\frac{5\pi}{6}$
-2. Find $\operatorname{cosec}^{-1}\left(\frac{2}{\sqrt{3}}\right) - \cot^{-1}1$. Answer: $\frac{\pi}{12}$
-
 ### Tool specifications
 
 #### Tool M12-CH02-T02: Four Inverses on One Circle
@@ -2663,8 +2004,6 @@ Find the principal value of $\cot^{-1}\left(\frac{-1}{\sqrt{3}}\right)$.
 
 Diagram slot (solution side): *The cotangent angle inside its range*. A unit circle with the principal range of the inverse function highlighted. Two angles, $\frac{2\pi}{3}$ and $-\frac{\pi}{3}$, give cotangent $-\frac{1}{\sqrt{3}}$; only $\frac{2\pi}{3}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The upper half of the circle, from the right point to the left point, as a thick blue (#0072B2) arc, with hollow dots at both ends. The straight line y = −√3 x through the origin as a dashed orange (#E69F00) line tagged 'y = −√3 x'. A solid green (#009E73) radius to the point at angle 2π/3 (in the second quadrant), tagged '2π/3', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle −π/3 (in the fourth quadrant, measured clockwise), tagged '−π/3'.
 
-Solution video: C2-V254 (specification under Video specifications).
-
 Solution:
 1. Let $\cot^{-1}\left(\frac{-1}{\sqrt{3}}\right) = y$.
 2. Then $\cot y = \frac{-1}{\sqrt{3}} = -\cot\left(\frac{\pi}{3}\right) = \cot\left(\pi - \frac{\pi}{3}\right) = \cot\left(\frac{2\pi}{3}\right)$.
@@ -2679,8 +2018,6 @@ Answer: $\frac{2\pi}{3}$
 
 Find the principal values of the following:  
 $\sec^{-1}\left(\frac{2}{\sqrt{3}}\right)$
-
-Solution video: C2-V252 (specification under Video specifications).
 
 Hints:
 1. Give the value a name $y$ and write the statement using $\sec y$.
@@ -2702,8 +2039,6 @@ Common wrong responses:
 
 Find the principal values of the following:  
 $\cot^{-1}(\sqrt{3})$
-
-Solution video: C2-V257 (specification under Video specifications).
 
 Hints:
 1. Put $y = \cot^{-1}(\sqrt{3})$. What equation does $y$ satisfy?
@@ -2729,8 +2064,6 @@ $\tan^{-1}\sqrt{3} - \sec^{-1}(-2)$ is equal to
 (C) $\frac{\pi}{3}$  
 (D) $\frac{2\pi}{3}$
 
-Solution video: C2-V259 (specification under Video specifications).
-
 Hints:
 1. Evaluate the two terms separately, each in its own principal range.
 2. Change the secant equation into a cosine equation. In which part of $[0, \pi]$ is cosine negative?
@@ -2755,8 +2088,6 @@ Common wrong responses:
 Find the principal values of the following:  
 $\operatorname{cosec}^{-1}(2)$
 
-Solution video: C2-V251 (specification under Video specifications).
-
 Solution:
 1. Let $\operatorname{cosec}^{-1}(2) = y$. Then $\operatorname{cosec} y = 2$, that is $\sin y = \frac{1}{2}$.
 2. The range of the principal value branch of $\operatorname{cosec}^{-1}$ is $[-\frac{\pi}{2}, \frac{\pi}{2}] - \{0\}$.
@@ -2770,8 +2101,6 @@ Find the principal values of the following:
 $\tan^{-1}(-\sqrt{3})$
 
 Diagram slot (solution side): *The tangent angle inside its range*. A unit circle with the principal range of the inverse function highlighted. Two angles, $-\frac{\pi}{3}$ and $\frac{2\pi}{3}$, give tangent $-\sqrt{3}$; only $-\frac{\pi}{3}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The right half of the circle, from the bottom point to the top point, as a thick blue (#0072B2) arc, with hollow dots at both ends. The straight line y = −√3 x through the origin as a dashed orange (#E69F00) line tagged 'y = −√3 x'. A solid green (#009E73) radius to the point at angle −π/3 (in the fourth quadrant, measured clockwise), tagged '−π/3', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle 2π/3 (in the second quadrant), tagged '2π/3'.
-
-Solution video: C2-V255 (specification under Video specifications).
 
 Solution:
 1. Let $\tan^{-1}(-\sqrt{3}) = y$. Then $\tan y = -\sqrt{3}$.
@@ -2787,8 +2116,6 @@ $\tan^{-1}(-1)$
 
 Diagram slot (solution side): *Which angle with tangent minus one*. A unit circle with the principal range of the inverse function highlighted. Two angles, $-\frac{\pi}{4}$ and $\frac{3\pi}{4}$, give tangent $-1$; only $-\frac{\pi}{4}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The right half of the circle, from the bottom point to the top point, as a thick blue (#0072B2) arc, with hollow dots at both ends. The straight line y = −x through the origin as a dashed orange (#E69F00) line tagged 'y = −x'. A solid green (#009E73) radius to the point at angle −π/4 (in the fourth quadrant, measured clockwise), tagged '−π/4', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle 3π/4 (in the second quadrant), tagged '3π/4'.
 
-Solution video: C2-V256 (specification under Video specifications).
-
 Solution:
 1. Let $\tan^{-1}(-1) = y$. Then $\tan y = -1$.
 2. The range of the principal value branch of $\tan^{-1}$ is $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$.
@@ -2796,16 +2123,14 @@ Solution:
 
 Answer: $-\frac{\pi}{4}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 2.1, Q10** (medium, p27, (a) solved in a video)
+**Exercise 2.1, Q10** (medium, p27, (a) fully worked solution)
 
 Find the principal values of the following:  
 $\operatorname{cosec}^{-1}(-\sqrt{2})$
 
 Diagram slot (solution side): *The cosecant angle inside its range*. A unit circle with the principal range of the inverse function highlighted. Two angles, $-\frac{\pi}{4}$ and $\frac{5\pi}{4}$, give cosecant $-\sqrt{2}$; only $-\frac{\pi}{4}$ lies on the highlighted arc. Drawing: White background, 16:9. Axes labelled 'x' and 'y' with origin 'O', equal units, both from −1.4 to 1.4, tick labels '1' and '−1' on both axes. A unit circle in grey (#6B7280). The right half of the circle, from the bottom point to the top point, as a thick blue (#0072B2) arc, with solid dots at both ends and a hollow dot at the rightmost point. The horizontal line at height −1/√2 as a dashed orange (#E69F00) line tagged 'y = −1/√2'. A solid green (#009E73) radius to the point at angle −π/4 (in the fourth quadrant, measured clockwise), tagged '−π/4', with a small arc from the positive x axis showing the direction of the angle. A dashed red orange (#D55E00) radius to the point at angle 5π/4 (in the third quadrant), tagged '5π/4'.
-
-Solution video: C2-V253 (specification under Video specifications).
 
 Solution:
 1. Let $\operatorname{cosec}^{-1}(-\sqrt{2}) = y$. Then $\operatorname{cosec} y = -\sqrt{2}$, that is $\sin y = -\frac{1}{\sqrt{2}}$.
@@ -2815,12 +2140,10 @@ Solution:
 
 Answer: $-\frac{\pi}{4}$
 
-**Exercise 2.1, Q11** (medium, p27, (a) solved in a video)
+**Exercise 2.1, Q11** (medium, p27, (a) fully worked solution)
 
 Find the values of the following:  
 $\tan^{-1}(1) + \cos^{-1}\left(-\frac{1}{2}\right) + \sin^{-1}\left(-\frac{1}{2}\right)$
-
-Solution video: C2-V258 (specification under Video specifications).
 
 Solution:
 1. $\tan^{-1}(1) = \frac{\pi}{4}$, because $\tan\frac{\pi}{4} = 1$ and $\frac{\pi}{4} \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$.
@@ -3611,712 +2934,6 @@ Concept image slot: *Inverse sine of sine equals x only on one stretch*. The zig
 1. Evaluate $\cos^{-1}(\cos(-\frac{\pi}{9}))$. Answer: $\frac{\pi}{9}$
 2. True or false: $\tan^{-1}(\tan x) = x$ for every $x$ at which $\tan x$ is defined. Answer: False
 
-#### Video C2-V351: Two substitutions for the same expression
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V351 (slot M3.S21.T21.C64.VID1) |
-| 2. Title | Two substitutions for the same expression |
-| 3. Covered concept | Example 3 |
-| 4. Book pages | 28 |
-| 5. Learning objective | Prove two identities for one expression on two different intervals by substitution. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 3 |
-| 11. Key takeaway | The interval of the variable tells you which substitution keeps the doubled angle inside the range. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | We must show that inverse sine of $2x\sqrt{1 - x^2}$ equals twice inverse sine of $x$ on one interval, and twice inverse cosine of $x$ on another. Pause and try part (i). | (i) $\sin^{-1}(2x\sqrt{1-x^2}) = 2\sin^{-1}x$, $-\frac{1}{\sqrt{2}} \le x \le \frac{1}{\sqrt{2}}$; (ii) $\sin^{-1}(2x\sqrt{1-x^2}) = 2\cos^{-1}x$, $\frac{1}{\sqrt{2}} \le x \le 1$ |
-| 0:30-1:40 | For part (i) put $x = \sin\theta$. The interval of $x$ puts $\theta$ between $-\frac{\pi}{4}$ and $\frac{\pi}{4}$, where cosine is positive. So the root is cosine $\theta$ and the bracket is sine $2\theta$. | $\theta \in [-\frac{\pi}{4}, \frac{\pi}{4}]$; $2x\sqrt{1-x^2} = 2\sin\theta\cos\theta = \sin 2\theta$ |
-| 1:40-2:20 | Twice $\theta$ lies in the principal range of inverse sine, so we cancel and part (i) is done. Look at the interval in part (ii) before choosing again. | $\sin^{-1}(\sin 2\theta) = 2\theta = 2\sin^{-1}x$ |
-| 2:20-3:20 | Now put $x = \cos\theta$ with $\theta$ from $0$ to $\frac{\pi}{4}$. Sine is not negative there, so the root is sine $\theta$ and the bracket is again sine $2\theta$. | $\theta \in [0, \frac{\pi}{4}]$; $2x\sqrt{1-x^2} = 2\cos\theta\sin\theta = \sin 2\theta$ |
-| 3:20-4:00 | Here twice $\theta$ lies from $0$ to $\frac{\pi}{2}$, inside the range. So the value is $2\theta$, which now means twice inverse cosine of $x$. Both parts are proved. | $\sin^{-1}(\sin 2\theta) = 2\theta = 2\cos^{-1}x$ |
-
-**8. Equations and diagrams**
-
-- $\sin 2\theta = 2\sin\theta\cos\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution would you make in part (i), and in which interval does $\theta$ then lie? | $x = \sin\theta$ with $\theta \in [-\frac{\pi}{4}, \frac{\pi}{4}]$ |
-| 2:20 | For part (ii), which substitution now, and which interval for $\theta$? | $x = \cos\theta$ with $\theta \in [0, \frac{\pi}{4}]$ |
-
-**13. Post-video check**
-
-1. Evaluate $\sin^{-1}(2x\sqrt{1-x^2})$ at $x = \frac{1}{2}$. Answer: $\frac{\pi}{3}$
-2. Evaluate $\sin^{-1}(2x\sqrt{1-x^2})$ at $x = \frac{\sqrt{3}}{2}$. Answer: $\frac{\pi}{3}$
-
-#### Video C2-V352: Half angles reduce a quotient
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V352 (slot M3.S24.T24.C73.VID1) |
-| 2. Title | Half angles reduce a quotient |
-| 3. Covered concept | Example 4 |
-| 4. Book pages | 28 |
-| 5. Learning objective | Express an inverse tangent of a trigonometric quotient in simplest form on a given interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 4 |
-| 11. Key takeaway | Turn the quotient into a single tangent, then show that its angle lies in the principal range. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We must write inverse tangent of $\frac{\cos x}{1 - \sin x}$ in simplest form, for $x$ between $-\frac{3\pi}{2}$ and $\frac{\pi}{2}$. Pause and try it first. | $\tan^{-1}\left(\frac{\cos x}{1 - \sin x}\right)$, $-\frac{3\pi}{2} < x < \frac{\pi}{2}$ |
-| 0:35-1:40 | With half angles, cosine $x$ is a difference of squares and one minus sine $x$ is a perfect square. One factor cancels. It is not zero inside this interval. | $\frac{(\cos\frac{x}{2} - \sin\frac{x}{2})(\cos\frac{x}{2} + \sin\frac{x}{2})}{(\cos\frac{x}{2} - \sin\frac{x}{2})^2}$ |
-| 1:40-2:30 | Divide the top and the bottom of what is left by cosine $\frac{x}{2}$. Look carefully at the shape that appears. | $\tan^{-1}\left(\frac{1 + \tan\frac{x}{2}}{1 - \tan\frac{x}{2}}\right)$ |
-| 2:30-3:20 | This is the tangent of $\frac{\pi}{4} + \frac{x}{2}$. As $x$ runs through its interval, that angle runs from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$. So inverse tangent and tangent cancel. | $\frac{\pi}{4} + \frac{x}{2} \in (-\frac{\pi}{2}, \frac{\pi}{2})$; value $\frac{\pi}{4} + \frac{x}{2}$ |
-| 3:20-4:00 | One loose end: at $x = -\pi$ the tangent of $\frac{x}{2}$ does not exist. Put that value into the original expression. It gives inverse tangent of $-1$, which agrees with the formula. | $x = -\pi$: $\tan^{-1}(-1) = -\frac{\pi}{4} = \frac{\pi}{4} - \frac{\pi}{2}$ |
-
-**8. Equations and diagrams**
-
-- $\cos x = \cos^2\frac{x}{2} - \sin^2\frac{x}{2}$
-- $1 - \sin x = (\cos\frac{x}{2} - \sin\frac{x}{2})^2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Rewrite $\cos x$ and $1 - \sin x$ using the angle $\frac{x}{2}$. | $\cos^2\frac{x}{2} - \sin^2\frac{x}{2}$ and $(\cos\frac{x}{2} - \sin\frac{x}{2})^2$ |
-| 2:30 | Which single tangent equals this quotient, and does its angle lie in $(-\frac{\pi}{2}, \frac{\pi}{2})$? | $\tan(\frac{\pi}{4} + \frac{x}{2})$; yes, for every $x$ in the given interval. |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left(\frac{\cos x}{1 - \sin x}\right)$ at $x = -\frac{\pi}{3}$. Answer: $\frac{\pi}{12}$
-2. Evaluate $\tan^{-1}\left(\frac{\cos x}{1 - \sin x}\right)$ at $x = 0$. Answer: $\frac{\pi}{4}$
-
-#### Video C2-V353: Removing a root inside an inverse cotangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V353 (slot M3.S24.T24.C75.VID1) |
-| 2. Title | Removing a root inside an inverse cotangent |
-| 3. Covered concept | Example 5 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Reduce an inverse cotangent of an algebraic expression with the substitution x equals secant theta. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 5 |
-| 11. Key takeaway | For a root of x squared minus 1, put x equal to secant theta and keep theta in the first quadrant when x exceeds 1. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Write inverse cotangent of one over the square root of $x^2 - 1$ in simplest form, where $x$ is greater than $1$. Pause and choose a substitution. | $\cot^{-1}\left(\frac{1}{\sqrt{x^2-1}}\right)$, $x > 1$ |
-| 0:30-1:30 | Put $x = \sec\theta$. Because $x$ exceeds $1$, the angle lies in the first quadrant. The root becomes the root of tan squared, which is tan $\theta$ there. | $\theta \in (0, \frac{\pi}{2})$; $\sqrt{\sec^2\theta - 1} = \tan\theta$ |
-| 1:30-2:00 | So the expression is inverse cotangent of one over tan $\theta$, and one over tangent is cotangent. | $\cot^{-1}\left(\frac{1}{\tan\theta}\right) = \cot^{-1}(\cot\theta)$ |
-| 2:00-3:00 | The angle lies in the range of inverse cotangent, so we cancel and get $\theta$. In terms of $x$ that is inverse secant of $x$, which is the simplest form. | $\cot^{-1}(\cot\theta) = \theta = \sec^{-1}x$ |
-
-**8. Equations and diagrams**
-
-- $\sec^2\theta - 1 = \tan^2\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution removes $\sqrt{x^2 - 1}$? | $x = \sec\theta$ |
-| 2:00 | What is the value of $\cot^{-1}(\cot\theta)$ here, written in terms of $x$? | $\theta = \sec^{-1}x$ |
-
-**13. Post-video check**
-
-1. Evaluate $\cot^{-1}\left(\frac{1}{\sqrt{x^2-1}}\right)$ at $x = 2$. Answer: $\frac{\pi}{3}$
-2. Evaluate $\cot^{-1}\left(\frac{1}{\sqrt{x^2-1}}\right)$ at $x = \sqrt{2}$. Answer: $\frac{\pi}{4}$
-
-#### Video C2-V354: Three times inverse sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V354 (slot M3.S22.T22.C66.VID1) |
-| 2. Title | Three times inverse sine |
-| 3. Covered concept | Exercise 2.2, question 1 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Prove the triple angle identity for inverse sine and explain the role of its interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q1 |
-| 11. Key takeaway | The interval of x is exactly what keeps three theta inside the principal range of inverse sine. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that three times inverse sine of $x$ equals inverse sine of $3x - 4x^3$, for $x$ from $-\frac{1}{2}$ to $\frac{1}{2}$. Pause and plan the proof. | $3\sin^{-1}x = \sin^{-1}(3x - 4x^3)$, $x \in [-\frac{1}{2}, \frac{1}{2}]$ |
-| 0:30-1:30 | Put $x = \sin\theta$, so $\theta$ is inverse sine of $x$. The interval of $x$ places $\theta$ from $-\frac{\pi}{6}$ to $\frac{\pi}{6}$. | $x = \sin\theta$, $\theta \in [-\frac{\pi}{6}, \frac{\pi}{6}]$ |
-| 1:30-2:10 | Now start from the right side and replace $x$. Inside the bracket we have three sine $\theta$ minus four sine cubed $\theta$. | $\sin^{-1}(3\sin\theta - 4\sin^3\theta)$ |
-| 2:10-3:20 | That is sine of $3\theta$. Three times $\theta$ lies from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$, so the two functions cancel and we get $3\theta$, which is the left side. | $\sin^{-1}(\sin 3\theta) = 3\theta = 3\sin^{-1}x$ |
-| 3:20-4:00 | The interval is not decoration. At $x = 1$ the right side is inverse sine of $-1$, but the left side is $\frac{3\pi}{2}$. | $x = 1$: $\sin^{-1}(-1) = -\frac{\pi}{2} \ne \frac{3\pi}{2}$ |
-
-**8. Equations and diagrams**
-
-- $\sin 3\theta = 3\sin\theta - 4\sin^3\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution will you make, and in which interval will $\theta$ lie? | $x = \sin\theta$ with $\theta \in [-\frac{\pi}{6}, \frac{\pi}{6}]$ |
-| 2:10 | Which single sine is $3\sin\theta - 4\sin^3\theta$, and why may $\sin^{-1}$ cancel it? | $\sin 3\theta$, and $3\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$. |
-
-**13. Post-video check**
-
-1. Evaluate $\sin^{-1}(3x - 4x^3)$ when $x = \sin\frac{\pi}{18}$. Answer: $\frac{\pi}{6}$
-2. Evaluate $\sin^{-1}(\sin 3\theta)$ when $\theta = \frac{\pi}{4}$. Answer: $\frac{\pi}{4}$
-
-#### Video C2-V355: Three times inverse cosine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V355 (slot M3.S22.T22.C68.VID1) |
-| 2. Title | Three times inverse cosine |
-| 3. Covered concept | Exercise 2.2, question 2 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Prove the triple angle identity for inverse cosine on its stated interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q2 |
-| 11. Key takeaway | With x equal to cos theta, the stated interval makes three theta a principal value of inverse cosine. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that three times inverse cosine of $x$ equals inverse cosine of $4x^3 - 3x$, for $x$ from $\frac{1}{2}$ to $1$. Pause and try it. | $3\cos^{-1}x = \cos^{-1}(4x^3 - 3x)$, $x \in [\frac{1}{2}, 1]$ |
-| 0:30-1:30 | Put $x = \cos\theta$ with $\theta$ equal to inverse cosine of $x$. As $x$ goes from $\frac{1}{2}$ to $1$, the angle goes from $\frac{\pi}{3}$ down to $0$. | $x = \cos\theta$, $\theta \in [0, \frac{\pi}{3}]$ |
-| 1:30-3:00 | The bracket becomes four cos cubed minus three cos, which is cosine $3\theta$. Three times $\theta$ lies from $0$ to $\pi$, the range of inverse cosine. So the right side is $3\theta$, equal to the left side. | $\cos^{-1}(4\cos^3\theta - 3\cos\theta) = \cos^{-1}(\cos 3\theta) = 3\theta = 3\cos^{-1}x$ |
-
-**8. Equations and diagrams**
-
-- $\cos 3\theta = 4\cos^3\theta - 3\cos\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution, and which interval for $\theta$? | $x = \cos\theta$ with $\theta \in [0, \frac{\pi}{3}]$ |
-| 1:30 | What is $4\cos^3\theta - 3\cos\theta$, and in which interval does the new angle lie? | $\cos 3\theta$, with $3\theta \in [0, \pi]$. |
-
-**13. Post-video check**
-
-1. Evaluate $\cos^{-1}(4x^3 - 3x)$ at $x = \frac{\sqrt{3}}{2}$. Answer: $\frac{\pi}{2}$
-2. Evaluate $\cos^{-1}(\cos 3\theta)$ when $\theta = \frac{\pi}{2}$. Answer: $\frac{\pi}{2}$
-
-#### Video C2-V356: A root, a substitution and a half angle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V356 (slot M3.S25.T25.C77.VID1) |
-| 2. Title | A root, a substitution and a half angle |
-| 3. Covered concept | Exercise 2.2, question 3 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Combine a tangent substitution with half angle identities to simplify an algebraic expression. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q3 |
-| 11. Key takeaway | Substitute for the root first, then use half angles to reach a single tangent. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Write inverse tangent of the fraction with numerator root of $1 + x^2$ minus $1$ and denominator $x$ in simplest form, for $x$ not zero. Pause and choose a substitution. | $\tan^{-1}\left(\frac{\sqrt{1+x^2} - 1}{x}\right)$, $x \ne 0$ |
-| 0:30-1:30 | Put $x = \tan\theta$ with $\theta$ in the open range of inverse tangent, and not zero. Cosine is positive there, so the root of one plus tan squared is sec $\theta$. | $\theta \in (-\frac{\pi}{2}, \frac{\pi}{2})$, $\theta \ne 0$; $\sqrt{1+\tan^2\theta} = \sec\theta$ |
-| 1:30-2:20 | The fraction is sec $\theta$ minus $1$, over tan $\theta$. Multiply top and bottom by cosine to get a tidier form. | $\frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta}$ |
-| 2:20-3:20 | With half angles the fraction is tangent of $\frac{\theta}{2}$. Half of $\theta$ lies between $-\frac{\pi}{4}$ and $\frac{\pi}{4}$, so we cancel. The simplest form is one half of inverse tangent of $x$. | $\tan^{-1}(\tan\frac{\theta}{2}) = \frac{\theta}{2} = \frac{1}{2}\tan^{-1}x$ |
-| 3:20-4:00 | Test with $x = 1$. The original expression is inverse tangent of root two minus one, and that number is the tangent of $\frac{\pi}{8}$, half of $\frac{\pi}{4}$. | $x = 1$: $\tan^{-1}(\sqrt{2} - 1) = \frac{\pi}{8}$ |
-
-**8. Equations and diagrams**
-
-- $\frac{1 - \cos\theta}{\sin\theta} = \tan\frac{\theta}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution suits $\sqrt{1+x^2}$, and which interval does $\theta$ take? | $x = \tan\theta$ with $\theta \in (-\frac{\pi}{2}, \frac{\pi}{2})$, $\theta \ne 0$ |
-| 2:20 | Use half angles. Which single trigonometric ratio equals $\frac{1 - \cos\theta}{\sin\theta}$? | $\tan\frac{\theta}{2}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left(\frac{\sqrt{1+x^2} - 1}{x}\right)$ at $x = \sqrt{3}$. Answer: $\frac{\pi}{6}$
-2. Simplify $\frac{1 + \cos\theta}{\sin\theta}$ using the angle $\frac{\theta}{2}$. Answer: $\cot\frac{\theta}{2}$
-
-#### Video C2-V357: A root that becomes a tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V357 (slot M3.S25.T25.C79.VID1) |
-| 2. Title | A root that becomes a tangent |
-| 3. Covered concept | Exercise 2.2, question 4 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Remove a square root with half angle identities and justify the sign from the interval. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q4 |
-| 11. Key takeaway | A square root of a square is a modulus; the interval decides its sign. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Write inverse tangent of the square root of $\frac{1 - \cos x}{1 + \cos x}$ in simplest form, for $x$ between $0$ and $\pi$. Pause and try it. | $\tan^{-1}\left(\sqrt{\frac{1 - \cos x}{1 + \cos x}}\right)$, $0 < x < \pi$ |
-| 0:30-1:40 | One minus cosine is twice sine squared of the half angle, and one plus cosine is twice cosine squared of the half angle. The quotient under the root is a perfect square. | $\sqrt{\frac{2\sin^2\frac{x}{2}}{2\cos^2\frac{x}{2}}} = \sqrt{\tan^2\frac{x}{2}} = \vert \tan\frac{x}{2}\vert $ |
-| 1:40-3:00 | The half angle lies between $0$ and $\frac{\pi}{2}$, so the tangent is positive and the modulus can go. The angle is in the range of inverse tangent. The simplest form is $\frac{x}{2}$. | $\tan^{-1}(\tan\frac{x}{2}) = \frac{x}{2}$ |
-
-**8. Equations and diagrams**
-
-- $1 - \cos x = 2\sin^2\frac{x}{2}$
-- $1 + \cos x = 2\cos^2\frac{x}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Rewrite $1 - \cos x$ and $1 + \cos x$ with the angle $\frac{x}{2}$. | $2\sin^2\frac{x}{2}$ and $2\cos^2\frac{x}{2}$ |
-| 1:40 | What sign does $\tan\frac{x}{2}$ have for $0 < x < \pi$, and what is the final form? | Positive; the value is $\frac{x}{2}$. |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left(\sqrt{\frac{1 - \cos x}{1 + \cos x}}\right)$ at $x = \frac{2\pi}{5}$. Answer: $\frac{\pi}{5}$
-2. What is the sign of $\tan\frac{x}{2}$ when $\pi < x < 2\pi$? Answer: Negative
-
-#### Video C2-V358: From cosine and sine to one tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V358 (slot M3.S25.T25.C81.VID1) |
-| 2. Title | From cosine and sine to one tangent |
-| 3. Covered concept | Exercise 2.2, question 5 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Rewrite a quotient of cosine and sine as a single tangent and cover the point where division fails. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q5 |
-| 11. Key takeaway | When a division fails at one point of the interval, test that point separately. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Write inverse tangent of $\frac{\cos x - \sin x}{\cos x + \sin x}$ in simplest form, for $x$ between $-\frac{\pi}{4}$ and $\frac{3\pi}{4}$. Pause and try it. | $\tan^{-1}\left(\frac{\cos x - \sin x}{\cos x + \sin x}\right)$, $-\frac{\pi}{4} < x < \frac{3\pi}{4}$ |
-| 0:30-1:30 | Wherever cosine $x$ is not zero, divide the top and the bottom by it. A quotient in tangent $x$ appears. | $\frac{1 - \tan x}{1 + \tan x}$ |
-| 1:30-2:20 | This is tangent of $\frac{\pi}{4} - x$. That angle lies between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$, so the simplest form is $\frac{\pi}{4} - x$. | $\tan^{-1}\left(\tan(\frac{\pi}{4} - x)\right) = \frac{\pi}{4} - x$ |
-| 2:20-3:00 | At $x = \frac{\pi}{2}$ we could not divide. Substitute directly: the fraction is $-1$, and inverse tangent of $-1$ matches the formula. | $x = \frac{\pi}{2}$: $\tan^{-1}(-1) = -\frac{\pi}{4} = \frac{\pi}{4} - \frac{\pi}{2}$ |
-
-**8. Equations and diagrams**
-
-- $\tan(\frac{\pi}{4} - x) = \frac{1 - \tan x}{1 + \tan x}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. What can you divide by to get an expression in $\tan x$ only, and where is that not allowed? | By $\cos x$; not at $x = \frac{\pi}{2}$. |
-| 1:30 | Which single tangent is $\frac{1 - \tan x}{1 + \tan x}$, and what is the simplest form? | $\tan(\frac{\pi}{4} - x)$; the simplest form is $\frac{\pi}{4} - x$. |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left(\frac{\cos x - \sin x}{\cos x + \sin x}\right)$ at $x = \frac{\pi}{6}$. Answer: $\frac{\pi}{12}$
-2. Write $\frac{1 + \tan A}{1 - \tan A}$ as a single tangent. Answer: $\tan(\frac{\pi}{4} + A)$
-
-#### Video C2-V359: A root with a constant in it
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V359 (slot M3.S25.T25.C83.VID1) |
-| 2. Title | A root with a constant in it |
-| 3. Covered concept | Exercise 2.2, question 6 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Simplify an inverse tangent containing the root of a squared minus x squared by a sine substitution. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q6 |
-| 11. Key takeaway | A root of a squared minus x squared calls for x equal to a sine theta. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Write inverse tangent of $x$ over the square root of $a^2 - x^2$ in simplest form, where the modulus of $x$ is less than $a$. Pause and choose a substitution. | $\tan^{-1}\left(\frac{x}{\sqrt{a^2 - x^2}}\right)$, $\vert x\vert  < a$ |
-| 0:30-1:40 | Since the modulus of $x$ is less than $a$, the number $a$ is positive. Put $x = a\sin\theta$, with $\theta$ strictly between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$. The root becomes $a\cos\theta$. | $\theta = \sin^{-1}\frac{x}{a} \in (-\frac{\pi}{2}, \frac{\pi}{2})$; $\sqrt{a^2 - a^2\sin^2\theta} = a\cos\theta$ |
-| 1:40-3:00 | The factor $a$ cancels and the fraction is tan $\theta$. The angle is already in the range of inverse tangent, so the value is $\theta$, that is inverse sine of $\frac{x}{a}$. | $\tan^{-1}(\tan\theta) = \theta = \sin^{-1}\frac{x}{a}$ |
-
-**8. Equations and diagrams**
-
-- $a^2 - a^2\sin^2\theta = a^2\cos^2\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution removes $\sqrt{a^2 - x^2}$? | $x = a\sin\theta$ |
-| 1:40 | What does the fraction become, and what is the simplest form? | $\tan\theta$; the simplest form is $\sin^{-1}\frac{x}{a}$. |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left(\frac{x}{\sqrt{16 - x^2}}\right)$ at $x = 2\sqrt{2}$. Answer: $\frac{\pi}{4}$
-2. Which substitution suits $\sqrt{49 - x^2}$? Answer: $x = 7\sin\theta$
-
-#### Video C2-V360: A pattern in the coefficients
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V360 (slot M3.S25.T25.C85.VID1) |
-| 2. Title | A pattern in the coefficients |
-| 3. Covered concept | Exercise 2.2, question 7 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Recognise the triple angle formula of tangent inside an algebraic expression and simplify it. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q7 |
-| 11. Key takeaway | Put x equal to a tan theta, cancel the powers of a, and match the triple angle formula. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Write inverse tangent of $\frac{3a^2x - x^3}{a^3 - 3ax^2}$ in simplest form, with $a$ positive and $x$ between $-\frac{a}{\sqrt{3}}$ and $\frac{a}{\sqrt{3}}$. Pause and look at the pattern of the coefficients. | $\tan^{-1}\left(\frac{3a^2x - x^3}{a^3 - 3ax^2}\right)$, $a > 0$, $-\frac{a}{\sqrt{3}} < x < \frac{a}{\sqrt{3}}$ |
-| 0:30-1:30 | The numbers three and one look familiar from a multiple angle formula. Put $x = a\tan\theta$. The interval of $x$ puts $\theta$ between $-\frac{\pi}{6}$ and $\frac{\pi}{6}$. | $x = a\tan\theta$, $\theta \in (-\frac{\pi}{6}, \frac{\pi}{6})$ |
-| 1:30-2:20 | Every term in the top and in the bottom now carries $a^3$, which cancels. Look at what remains. | $\frac{a^3(3\tan\theta - \tan^3\theta)}{a^3(1 - 3\tan^2\theta)}$ |
-| 2:20-3:20 | What remains is tangent of $3\theta$. Three times $\theta$ lies between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$, so the functions cancel. | $\tan^{-1}(\tan 3\theta) = 3\theta$ |
-| 3:20-4:00 | Return to $x$. The simplest form is three times inverse tangent of $\frac{x}{a}$. | $3\tan^{-1}\frac{x}{a}$ |
-
-**8. Equations and diagrams**
-
-- $\tan 3\theta = \frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution would turn this into an expression in one ratio of $\theta$? | $x = a\tan\theta$ |
-| 2:20 | Which single ratio is $\frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}$, and where does its angle lie? | $\tan 3\theta$, with $3\theta \in (-\frac{\pi}{2}, \frac{\pi}{2})$. |
-
-**13. Post-video check**
-
-1. If $\tan\theta = \frac{1}{2}$, find $\tan 3\theta$. Answer: $\frac{11}{2}$
-2. Evaluate $\tan^{-1}(\tan 3\theta)$ when $\theta = \frac{\pi}{4}$. Answer: $-\frac{\pi}{4}$
-
-#### Video C2-V361: Peeling a nested expression
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V361 (slot M3.S27.T27.C89.VID1) |
-| 2. Title | Peeling a nested expression |
-| 3. Covered concept | Exercise 2.2, question 8 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Evaluate a nested expression containing inverse sine, cosine and inverse tangent. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q8 |
-| 11. Key takeaway | Evaluate nested expressions from the centre outwards, using principal values at each inverse. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the value of inverse tangent of twice the cosine of twice inverse sine of $\frac{1}{2}$. Pause and decide where to begin. | $\tan^{-1}\left[2\cos\left(2\sin^{-1}\frac{1}{2}\right)\right]$ |
-| 0:30-1:20 | Begin at the centre. The angle in the principal range whose sine is $\frac{1}{2}$ is $\frac{\pi}{6}$. Double it. | $\sin^{-1}\frac{1}{2} = \frac{\pi}{6}$, $2 \cdot \frac{\pi}{6} = \frac{\pi}{3}$ |
-| 1:20-2:10 | The cosine of that angle is $\frac{1}{2}$, and twice that is $1$. Now only the outermost function is left. | $2\cos\frac{\pi}{3} = 1$, then $\tan^{-1}1$ |
-| 2:10-3:00 | The angle in the open range of inverse tangent whose tangent is $1$ is $\frac{\pi}{4}$. That is the value. | $\tan^{-1}1 = \frac{\pi}{4}$ |
-
-**8. Equations and diagrams**
-
-- $\tan^{-1}\left[2\cos\left(2\sin^{-1}\frac{1}{2}\right)\right]$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which part do you evaluate first, and what is its value? | $\sin^{-1}\frac{1}{2} = \frac{\pi}{6}$ |
-| 2:10 | What is the value of the whole expression? | $\tan^{-1}1 = \frac{\pi}{4}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left[2\sin\left(2\cos^{-1}\frac{\sqrt{3}}{2}\right)\right]$. Answer: $\frac{\pi}{3}$
-2. Evaluate $\cos\left(2\sin^{-1}\frac{\sqrt{3}}{2}\right)$. Answer: $-\frac{1}{2}$
-
-#### Video C2-V362: Two substitutions in one expression
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V362 (slot M3.S27.T27.C91.VID1) |
-| 2. Title | Two substitutions in one expression |
-| 3. Covered concept | Exercise 2.2, question 9 |
-| 4. Book pages | 29 |
-| 5. Learning objective | Evaluate an expression in two variables by substituting a tangent for each. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q9 |
-| 11. Key takeaway | Give each variable its own tangent substitution and check each range separately before adding. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We want the tangent of half the sum of inverse sine of $\frac{2x}{1+x^2}$ and inverse cosine of $\frac{1-y^2}{1+y^2}$. The modulus of $x$ is less than $1$, $y$ is positive and $xy$ is less than $1$. Pause and pick substitutions. | $\tan\frac{1}{2}\left[\sin^{-1}\frac{2x}{1+x^2} + \cos^{-1}\frac{1-y^2}{1+y^2}\right]$, $\vert x\vert  < 1$, $y > 0$, $xy < 1$ |
-| 0:35-1:30 | Both fractions are double angle formulae in tangent. Put $x = \tan\alpha$ and $y = \tan\beta$. The conditions place $\alpha$ between $-\frac{\pi}{4}$ and $\frac{\pi}{4}$, and $\beta$ between $0$ and $\frac{\pi}{2}$. | $x = \tan\alpha$, $\alpha \in (-\frac{\pi}{4}, \frac{\pi}{4})$; $y = \tan\beta$, $\beta \in (0, \frac{\pi}{2})$ |
-| 1:30-2:30 | The first fraction is sine of $2\alpha$, and the second is cosine of $2\beta$. Check each doubled angle against the range of its own inverse function. | $\sin^{-1}(\sin 2\alpha)$, $2\alpha \in (-\frac{\pi}{2}, \frac{\pi}{2})$; $\cos^{-1}(\cos 2\beta)$, $2\beta \in (0, \pi)$ |
-| 2:30-3:10 | Both cancel, giving $2\alpha$ and $2\beta$. Half of their sum is $\alpha + \beta$. | $\frac{1}{2}(2\alpha + 2\beta) = \alpha + \beta$ |
-| 3:10-4:00 | The tangent of the sum uses tan $\alpha$ equal to $x$ and tan $\beta$ equal to $y$. The condition $xy < 1$ keeps the denominator positive. | $\tan(\alpha+\beta) = \frac{x+y}{1-xy}$ |
-
-**8. Equations and diagrams**
-
-- $\sin 2\alpha = \frac{2\tan\alpha}{1+\tan^2\alpha}$
-- $\cos 2\beta = \frac{1-\tan^2\beta}{1+\tan^2\beta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Which substitution suits both fractions? | $x = \tan\alpha$ and $y = \tan\beta$ |
-| 2:30 | What does the whole bracket, halved, become? | $\alpha + \beta$ |
-
-**13. Post-video check**
-
-1. Evaluate $\sin^{-1}\frac{2x}{1+x^2}$ at $x = -\frac{1}{\sqrt{3}}$. Answer: $-\frac{\pi}{3}$
-2. Evaluate $\cos^{-1}\frac{1-y^2}{1+y^2}$ at $y = \sqrt{3}$. Answer: $\frac{2\pi}{3}$
-
-#### Video C2-V363: An angle just past the range
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V363 (slot M3.S19.T19.C56.VID1) |
-| 2. Title | An angle just past the range |
-| 3. Covered concept | Exercise 2.2, question 10 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Evaluate inverse sine of the sine of an angle lying outside the principal range. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q10 |
-| 11. Key takeaway | Check the range first; if the angle is outside it, replace it by its partner inside. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find inverse sine of the sine of $\frac{2\pi}{3}$. Pause and try it. Be careful before cancelling. | $\sin^{-1}\left(\sin\frac{2\pi}{3}\right)$ |
-| 0:30-1:20 | The principal range of inverse sine ends at $\frac{\pi}{2}$. Our angle is larger, so the cancellation rule does not apply to it. | $\frac{2\pi}{3} \notin [-\frac{\pi}{2}, \frac{\pi}{2}]$ |
-| 1:20-2:00 | We need an angle inside the range with the same sine. Think about the relation between an angle and its supplement. | $\sin(\pi - x) = \sin x$ |
-| 2:00-3:00 | The supplement of $\frac{2\pi}{3}$ is $\frac{\pi}{3}$, which is in the range. So the value is $\frac{\pi}{3}$. | $\sin^{-1}\left(\sin\frac{2\pi}{3}\right) = \sin^{-1}\left(\sin\frac{\pi}{3}\right) = \frac{\pi}{3}$ |
-
-**8. Equations and diagrams**
-
-- $\sin(\pi - x) = \sin x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Is $\frac{2\pi}{3}$ in the principal range of $\sin^{-1}$? | No, it is larger than the right end of the range. |
-| 2:00 | Which angle in the range has the same sine as $\frac{2\pi}{3}$, and what is the value? | $\frac{\pi}{3}$, so the value is $\frac{\pi}{3}$. |
-
-**13. Post-video check**
-
-1. Evaluate $\sin^{-1}(\sin\frac{5\pi}{8})$. Answer: $\frac{3\pi}{8}$
-2. Evaluate $\sin^{-1}(\sin(-\frac{4\pi}{5}))$. Answer: $-\frac{\pi}{5}$
-
-#### Video C2-V364: Using the period of tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V364 (slot M3.S19.T19.C58.VID1) |
-| 2. Title | Using the period of tangent |
-| 3. Covered concept | Exercise 2.2, question 11 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Evaluate inverse tangent of the tangent of an angle outside the principal range. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q11 |
-| 11. Key takeaway | For tangent, add or subtract multiples of pi until the angle lies in the open principal range. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find inverse tangent of the tangent of $\frac{3\pi}{4}$. Pause and try it. | $\tan^{-1}\left(\tan\frac{3\pi}{4}\right)$ |
-| 0:30-1:30 | The range of inverse tangent is the open interval from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$, and our angle lies beyond it. Tangent repeats after $\pi$, so we may subtract $\pi$. | $\frac{3\pi}{4} \notin (-\frac{\pi}{2}, \frac{\pi}{2})$; $\tan(x - \pi) = \tan x$ |
-| 1:30-3:00 | Subtracting $\pi$ gives $-\frac{\pi}{4}$. This angle is in the range, so now we may cancel. | $\tan^{-1}\left(\tan\left(-\frac{\pi}{4}\right)\right) = -\frac{\pi}{4}$ |
-
-**8. Equations and diagrams**
-
-- $\tan(x - \pi) = \tan x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. May the two functions be cancelled straight away? | No, the angle is outside the principal range of inverse tangent. |
-| 1:30 | Which angle in the range has the same tangent, and what is the value? | $-\frac{\pi}{4}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}(\tan\frac{4\pi}{5})$. Answer: $-\frac{\pi}{5}$
-2. Evaluate $\tan^{-1}(\tan(-\frac{7\pi}{9}))$. Answer: $\frac{2\pi}{9}$
-
-#### Video C2-V365: Tangent of a mixed sum
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V365 (slot M3.S27.T27.C93.VID1) |
-| 2. Title | Tangent of a mixed sum |
-| 3. Covered concept | Exercise 2.2, question 12 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Find the tangent of the sum of an inverse sine and an inverse cotangent. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q12 |
-| 11. Key takeaway | Convert every inverse value to the ratio that the compound angle formula needs. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the tangent of the sum of inverse sine of $\frac{3}{5}$ and inverse cotangent of $\frac{3}{2}$. Pause and decide what you need to know about each angle. | $\tan\left(\sin^{-1}\frac{3}{5} + \cot^{-1}\frac{3}{2}\right)$ |
-| 0:30-1:30 | Call the angles $\alpha$ and $\beta$. For the tangent of a sum we need the two tangents. Sine $\alpha$ is $\frac{3}{5}$ with $\alpha$ in the first quadrant. Cotangent $\beta$ is positive, so $\beta$ is there too. | $\sin\alpha = \frac{3}{5}$, $\cot\beta = \frac{3}{2}$; $\alpha, \beta \in (0, \frac{\pi}{2})$ |
-| 1:30-2:20 | The third side of the first triangle is $4$, so tan $\alpha$ is $\frac{3}{4}$. Tan $\beta$ is the reciprocal of cotangent, $\frac{2}{3}$. | $\tan\alpha = \frac{3}{4}$, $\tan\beta = \frac{2}{3}$ |
-| 2:20-3:00 | Now the formula for the tangent of a sum, with the numbers placed. | $\tan(\alpha+\beta) = \frac{\frac{3}{4} + \frac{2}{3}}{1 - \frac{3}{4} \cdot \frac{2}{3}}$ |
-| 3:00-4:00 | The top is $\frac{17}{12}$ and the bottom is $\frac{1}{2}$. The value is $\frac{17}{6}$. | $\frac{17/12}{1/2} = \frac{17}{6}$ |
-
-**8. Equations and diagrams**
-
-- $\tan(\alpha+\beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which ratio of each angle does the final formula need? | The tangent of each angle. |
-| 3:00 | Simplify the fraction on the board. What is the value? | $\frac{17}{6}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan(\cos^{-1}\frac{60}{61})$. Answer: $\frac{11}{60}$
-2. Evaluate $\tan(\cot^{-1}\frac{7}{4})$. Answer: $\frac{4}{7}$
-
-#### Video C2-V366: Cosine and its principal range
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V366 (slot M3.S19.T19.C60.VID1) |
-| 2. Title | Cosine and its principal range |
-| 3. Covered concept | Exercise 2.2, question 13 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Choose the value of inverse cosine of the cosine of an angle beyond pi. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q13 |
-| 11. Key takeaway | An option outside the principal range can never be the value of an inverse function. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Inverse cosine of the cosine of $\frac{7\pi}{6}$ is equal to one of four options. Pause and choose one with a reason. | $\cos^{-1}(\cos\frac{7\pi}{6})$: (A) $\frac{7\pi}{6}$, (B) $\frac{5\pi}{6}$, (C) $\frac{\pi}{3}$, (D) $\frac{\pi}{6}$ |
-| 0:30-1:30 | Inverse cosine answers from $0$ to $\pi$. The angle $\frac{7\pi}{6}$ is beyond $\pi$, so the first option cannot be the value. | $\frac{7\pi}{6} \notin [0, \pi]$ |
-| 1:30-3:00 | Cosine of $2\pi$ minus an angle equals cosine of that angle. This gives $\frac{5\pi}{6}$, which lies in the range. The correct option is (B). | $\cos\frac{7\pi}{6} = \cos(2\pi - \frac{7\pi}{6}) = \cos\frac{5\pi}{6}$; answer (B) |
-
-**8. Equations and diagrams**
-
-- $\cos(2\pi - x) = \cos x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which option can you reject at once, and why? | (A), because $\frac{7\pi}{6}$ is outside $[0, \pi]$. |
-| 1:30 | Which angle in $[0, \pi]$ has the same cosine as $\frac{7\pi}{6}$? | $\frac{5\pi}{6}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\cos^{-1}(\cos\frac{5\pi}{4})$. Answer: $\frac{3\pi}{4}$
-2. Evaluate $\cos^{-1}(\cos(-\frac{2\pi}{9}))$. Answer: $\frac{2\pi}{9}$
-
-#### Video C2-V367: A negative input inside sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V367 (slot M3.S27.T27.C95.VID1) |
-| 2. Title | A negative input inside sine |
-| 3. Covered concept | Exercise 2.2, question 14 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Evaluate the sine of a difference that contains inverse sine of a negative number. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q14 |
-| 11. Key takeaway | Find the principal value with its sign before doing the subtraction. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the sine of $\frac{\pi}{3}$ minus inverse sine of $-\frac{1}{2}$, choosing from four options. Pause and try it. | $\sin\left(\frac{\pi}{3} - \sin^{-1}\left(-\frac{1}{2}\right)\right)$: (A) $\frac{1}{2}$, (B) $\frac{1}{3}$, (C) $\frac{1}{4}$, (D) $1$ |
-| 0:30-1:30 | First the inverse value. We need the angle from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$ whose sine is $-\frac{1}{2}$. It is $-\frac{\pi}{6}$. | $\sin^{-1}(-\frac{1}{2}) = -\frac{\pi}{6}$ |
-| 1:30-3:00 | Subtracting a negative angle adds it. The inside angle becomes $\frac{\pi}{2}$, whose sine is $1$. So the option is (D). | $\sin\left(\frac{\pi}{3} + \frac{\pi}{6}\right) = \sin\frac{\pi}{2} = 1$; answer (D) |
-
-**8. Equations and diagrams**
-
-- $\sin^{-1}(-\frac{1}{2}) = -\frac{\pi}{6}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. What is $\sin^{-1}(-\frac{1}{2})$? | $-\frac{\pi}{6}$ |
-| 1:30 | Find the angle inside the outer sine and then the correct option. | $\frac{\pi}{2}$, so the value is $1$, option (D). |
-
-**13. Post-video check**
-
-1. Evaluate $\sin\left(\frac{\pi}{6} - \sin^{-1}\left(-\frac{\sqrt{3}}{2}\right)\right)$. Answer: $1$
-2. Evaluate $\cos\left(\frac{2\pi}{3} + \sin^{-1}\left(-\frac{\sqrt{3}}{2}\right)\right)$. Answer: $\frac{1}{2}$
-
-#### Video C2-V368: Two ranges in one subtraction
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V368 (slot M3.S27.T27.C97.VID1) |
-| 2. Title | Two ranges in one subtraction |
-| 3. Covered concept | Exercise 2.2, question 15 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Subtract an inverse cotangent of a negative number from an inverse tangent using the correct ranges. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 2.2 Q15 |
-| 11. Key takeaway | Inverse cotangent of a negative number lies in the second quadrant. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find inverse tangent of root three minus inverse cotangent of negative root three, choosing from four options. Pause and try it. | $\tan^{-1}\sqrt{3} - \cot^{-1}(-\sqrt{3})$: (A) $\pi$, (B) $-\frac{\pi}{2}$, (C) $0$, (D) $2\sqrt{3}$ |
-| 0:30-1:30 | The first value is $\frac{\pi}{3}$. The second needs care, because inverse cotangent answers from the open interval between $0$ and $\pi$. | $\tan^{-1}\sqrt{3} = \frac{\pi}{3}$; $\cot^{-1}(-\sqrt{3}) \in (0, \pi)$ |
-| 1:30-2:30 | The cotangent is negative, so the angle is in the second quadrant. Since cotangent of $\frac{\pi}{6}$ is root three, the angle we need is $\pi - \frac{\pi}{6}$, that is $\frac{5\pi}{6}$. | $\cot\frac{5\pi}{6} = -\sqrt{3}$ |
-| 2:30-3:00 | Subtract. The difference is $-\frac{\pi}{2}$, option (B). | $\frac{\pi}{3} - \frac{5\pi}{6} = -\frac{\pi}{2}$; answer (B) |
-
-**8. Equations and diagrams**
-
-- $\cot(\pi - x) = -\cot x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. From which interval must $\cot^{-1}(-\sqrt{3})$ come? | $(0, \pi)$ |
-| 2:30 | Now subtract. Which option is correct? | $-\frac{\pi}{2}$, option (B). |
-
-**13. Post-video check**
-
-1. Evaluate $\cot^{-1}(-1)$. Answer: $\frac{3\pi}{4}$
-2. Evaluate $\tan^{-1}\frac{1}{\sqrt{3}} - \cot^{-1}(-1)$. Answer: $-\frac{7\pi}{12}$
-
 ### Tool specifications
 
 #### Tool M12-CH02-T03: Which Angle Comes Back?
@@ -4566,8 +3183,6 @@ Show that
 (i) $\sin^{-1}\left(2x\sqrt{1-x^2}\right) = 2\sin^{-1}x$, $-\frac{1}{\sqrt{2}} \le x \le \frac{1}{\sqrt{2}}$  
 (ii) $\sin^{-1}\left(2x\sqrt{1-x^2}\right) = 2\cos^{-1}x$, $\frac{1}{\sqrt{2}} \le x \le 1$
 
-Solution video: C2-V351 (specification under Video specifications).
-
 Solution:
 1. (i) Let $x = \sin\theta$, so that $\theta = \sin^{-1}x$. Since $-\frac{1}{\sqrt{2}} \le x \le \frac{1}{\sqrt{2}}$, we have $\theta \in [-\frac{\pi}{4}, \frac{\pi}{4}]$.
 2. There $\cos\theta > 0$, so $\sqrt{1-x^2} = \sqrt{1-\sin^2\theta} = \cos\theta$.
@@ -4583,8 +3198,6 @@ Answer: Both identities hold on the stated intervals.
 
 Express $\tan^{-1}\left(\frac{\cos x}{1-\sin x}\right)$, $-\frac{3\pi}{2} < x < \frac{\pi}{2}$ in the simplest form.
 
-Solution video: C2-V352 (specification under Video specifications).
-
 Solution:
 1. Write both parts with half angles: $\cos x = \cos^2\frac{x}{2} - \sin^2\frac{x}{2}$ and $1 - \sin x = \cos^2\frac{x}{2} + \sin^2\frac{x}{2} - 2\sin\frac{x}{2}\cos\frac{x}{2}$.
 2. So $\frac{\cos x}{1-\sin x} = \frac{(\cos\frac{x}{2} + \sin\frac{x}{2})(\cos\frac{x}{2} - \sin\frac{x}{2})}{(\cos\frac{x}{2} - \sin\frac{x}{2})^2} = \frac{\cos\frac{x}{2} + \sin\frac{x}{2}}{\cos\frac{x}{2} - \sin\frac{x}{2}}$. The cancelled factor is not zero for $-\frac{3\pi}{2} < x < \frac{\pi}{2}$.
@@ -4598,8 +3211,6 @@ Answer: $\frac{\pi}{4} + \frac{x}{2}$
 **Example 5** (medium, p29)
 
 Write $\cot^{-1}\left(\frac{1}{\sqrt{x^2-1}}\right)$, $x > 1$ in the simplest form.
-
-Solution video: C2-V353 (specification under Video specifications).
 
 Solution:
 1. Let $x = \sec\theta$, so that $\theta = \sec^{-1}x$. Since $x > 1$, $\theta \in (0, \frac{\pi}{2})$.
@@ -4615,8 +3226,6 @@ Answer: $\sec^{-1}x$
 
 Write the following functions in the simplest form:  
 $\tan^{-1}\left(\sqrt{\frac{1-\cos x}{1+\cos x}}\right)$, $0 < x < \pi$
-
-Solution video: C2-V357 (specification under Video specifications).
 
 Hints:
 1. Which half angle identities rewrite $1 - \cos x$ and $1 + \cos x$ as squares?
@@ -4640,8 +3249,6 @@ Common wrong responses:
 Write the following functions in the simplest form:  
 $\tan^{-1}\left(\frac{\cos x - \sin x}{\cos x + \sin x}\right)$, $-\frac{\pi}{4} < x < \frac{3\pi}{4}$
 
-Solution video: C2-V358 (specification under Video specifications).
-
 Hints:
 1. Can you turn the fraction into an expression that contains only $\tan x$?
 2. Compare what you get with the formula for the tangent of a difference, using $\tan\frac{\pi}{4} = 1$.
@@ -4664,8 +3271,6 @@ Common wrong responses:
 
 Write the following functions in the simplest form:  
 $\tan^{-1}\left(\frac{3a^2x - x^3}{a^3 - 3ax^2}\right)$, $a > 0$; $-\frac{a}{\sqrt{3}} < x < \frac{a}{\sqrt{3}}$
-
-Solution video: C2-V360 (specification under Video specifications).
 
 Hints:
 1. Which Class 11 formula has the numbers $3$ and $1$ arranged like this?
@@ -4691,8 +3296,6 @@ $\sin^{-1}\left(\sin\frac{2\pi}{3}\right)$
 
 Diagram slot (solution side): *Same sine, different angle*. A unit circle with the angles $\frac{2\pi}{3}$ and $\frac{\pi}{3}$, which have the same height, and the principal range of inverse sine marked as the right half of the circle. Drawing: Unit circle centre O with x and y axes. Highlight the right half of the circle, the arc from angle $-\frac{\pi}{2}$ to $\frac{\pi}{2}$, as a thick pink #CC79A7 arc, tagged 'principal range'. Ray from O at 120 degrees in ink #2B2B2B ending in a dot, tagged '2π/3'. Ray from O at 60 degrees in green #009E73 ending in a dot, tagged 'π/3'. A dashed grey #6B7280 horizontal segment at height $\frac{\sqrt{3}}{2}$ joining the two dots, tagged 'same height'. Axis names 'x', 'y' and centre 'O'.
 
-Solution video: C2-V363 (specification under Video specifications).
-
 Hints:
 1. Is the angle $\frac{2\pi}{3}$ inside the principal value branch of $\sin^{-1}$?
 2. Look for another angle with the same sine, using the relation between $\sin x$ and $\sin(\pi - x)$.
@@ -4713,8 +3316,6 @@ Common wrong responses:
 
 Find the value of the following expression:  
 $\tan\left(\sin^{-1}\frac{3}{5} + \cot^{-1}\frac{3}{2}\right)$
-
-Solution video: C2-V365 (specification under Video specifications).
 
 Hints:
 1. Name the two angles $\alpha$ and $\beta$. Which ratio of each angle does $\tan(\alpha+\beta)$ need?
@@ -4742,8 +3343,6 @@ $\cos^{-1}\left(\cos\frac{7\pi}{6}\right)$ is equal to
 
 Diagram slot (solution side): *Same cosine, different angle*. A unit circle with the angles $\frac{7\pi}{6}$ and $\frac{5\pi}{6}$, which have the same horizontal coordinate, and the principal range of inverse cosine marked as the upper half. Drawing: Unit circle centre O with x and y axes. Highlight the upper half of the circle, the arc from 0 to $\pi$ including both ends, as a thick pink #CC79A7 arc, tagged 'principal range'. Ray from O at 210 degrees in ink #2B2B2B ending in a dot, tagged '7π/6'. Ray from O at 150 degrees in green #009E73 ending in a dot, tagged '5π/6'. A dashed grey #6B7280 vertical segment at x equal to minus $\frac{\sqrt{3}}{2}$ joining the two dots, tagged 'same cosine'. Axis names 'x', 'y' and centre 'O'.
 
-Solution video: C2-V366 (specification under Video specifications).
-
 Hints:
 1. What is the principal value branch of $\cos^{-1}$?
 2. Find an angle in that branch whose cosine equals $\cos\frac{7\pi}{6}$. Think about $\cos(2\pi - x)$.
@@ -4768,8 +3367,6 @@ $\tan^{-1}\sqrt{3} - \cot^{-1}(-\sqrt{3})$ is equal to
 (C) $0$  
 (D) $2\sqrt{3}$
 
-Solution video: C2-V368 (specification under Video specifications).
-
 Hints:
 1. Write down the principal value branches of $\tan^{-1}$ and of $\cot^{-1}$. Are they the same?
 2. The cotangent is negative. In which quadrant of the branch of $\cot^{-1}$ does the angle lie?
@@ -4793,8 +3390,6 @@ Common wrong responses:
 Prove the following:  
 $3\cos^{-1}x = \cos^{-1}(4x^3 - 3x)$, $x \in \left[\frac{1}{2}, 1\right]$
 
-Solution video: C2-V355 (specification under Video specifications).
-
 Solution:
 1. Let $x = \cos\theta$, so that $\theta = \cos^{-1}x$. Since $x \in [\frac{1}{2}, 1]$, $\theta \in [0, \frac{\pi}{3}]$.
 2. $4x^3 - 3x = 4\cos^3\theta - 3\cos\theta = \cos 3\theta$.
@@ -4807,8 +3402,6 @@ Answer: $\cos^{-1}(4x^3 - 3x) = 3\cos^{-1}x$ for $x \in [\frac{1}{2}, 1]$.
 
 Write the following functions in the simplest form:  
 $\tan^{-1}\left(\frac{x}{\sqrt{a^2 - x^2}}\right)$, $|x| < a$
-
-Solution video: C2-V359 (specification under Video specifications).
 
 Solution:
 1. Here $a > 0$, since $|x| < a$. Let $x = a\sin\theta$, so that $\theta = \sin^{-1}\frac{x}{a} \in (-\frac{\pi}{2}, \frac{\pi}{2})$.
@@ -4823,8 +3416,6 @@ Answer: $\sin^{-1}\frac{x}{a}$
 Find the values of each of the following:  
 $\tan^{-1}\left[2\cos\left(2\sin^{-1}\frac{1}{2}\right)\right]$
 
-Solution video: C2-V361 (specification under Video specifications).
-
 Solution:
 1. $\sin^{-1}\frac{1}{2} = \frac{\pi}{6}$, since $\sin\frac{\pi}{6} = \frac{1}{2}$ and $\frac{\pi}{6} \in [-\frac{\pi}{2}, \frac{\pi}{2}]$.
 2. $2\cos\left(2 \cdot \frac{\pi}{6}\right) = 2\cos\frac{\pi}{3} = 1$.
@@ -4838,8 +3429,6 @@ Find the value of the following expression:
 $\tan^{-1}\left(\tan\frac{3\pi}{4}\right)$
 
 Diagram slot (solution side): *Same tangent, one line through the centre*. A unit circle with the angles $\frac{3\pi}{4}$ and $-\frac{\pi}{4}$ on one straight line through the centre, and the principal range of inverse tangent marked as the open right half. Drawing: Unit circle centre O with x and y axes. Highlight the right half of the circle, the arc strictly between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$ with open circles at its two ends, as a thick pink #CC79A7 arc, tagged 'principal range'. One straight line through O from the dot at 135 degrees to the dot at $-45$ degrees. The part to the upper left in ink #2B2B2B, tagged '3π/4'. The part to the lower right in green #009E73, tagged '−π/4'. A grey #6B7280 tag 'same tangent' beside the line. Axis names 'x', 'y' and centre 'O'.
-
-Solution video: C2-V364 (specification under Video specifications).
 
 Solution:
 1. $\frac{3\pi}{4} \notin (-\frac{\pi}{2}, \frac{\pi}{2})$, the principal value branch of $\tan^{-1}$.
@@ -4856,22 +3445,18 @@ $\sin\left(\frac{\pi}{3} - \sin^{-1}\left(-\frac{1}{2}\right)\right)$ is equal t
 (C) $\frac{1}{4}$  
 (D) $1$
 
-Solution video: C2-V367 (specification under Video specifications).
-
 Solution:
 1. $\sin^{-1}\left(-\frac{1}{2}\right) = -\frac{\pi}{6}$, since $\sin\left(-\frac{\pi}{6}\right) = -\frac{1}{2}$ and $-\frac{\pi}{6} \in [-\frac{\pi}{2}, \frac{\pi}{2}]$.
 2. $\sin\left(\frac{\pi}{3} + \frac{\pi}{6}\right) = \sin\frac{\pi}{2} = 1$.
 
 Answer: (D) $1$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 2.2, Q1** (medium, p29, (a) solved in a video)
+**Exercise 2.2, Q1** (medium, p29, (a) fully worked solution)
 
 Prove the following:  
 $3\sin^{-1}x = \sin^{-1}(3x - 4x^3)$, $x \in \left[-\frac{1}{2}, \frac{1}{2}\right]$
-
-Solution video: C2-V354 (specification under Video specifications).
 
 Solution:
 1. Let $x = \sin\theta$, so that $\theta = \sin^{-1}x$. Since $x \in [-\frac{1}{2}, \frac{1}{2}]$, $\theta \in [-\frac{\pi}{6}, \frac{\pi}{6}]$.
@@ -4881,12 +3466,10 @@ Solution:
 
 Answer: $\sin^{-1}(3x - 4x^3) = 3\sin^{-1}x$ for $x \in [-\frac{1}{2}, \frac{1}{2}]$.
 
-**Exercise 2.2, Q3** (hard, p29, (a) solved in a video)
+**Exercise 2.2, Q3** (hard, p29, (a) fully worked solution)
 
 Write the following functions in the simplest form:  
 $\tan^{-1}\left(\frac{\sqrt{1+x^2} - 1}{x}\right)$, $x \ne 0$
-
-Solution video: C2-V356 (specification under Video specifications).
 
 Solution:
 1. Let $x = \tan\theta$, so that $\theta = \tan^{-1}x \in (-\frac{\pi}{2}, \frac{\pi}{2})$ and $\theta \ne 0$.
@@ -4897,12 +3480,10 @@ Solution:
 
 Answer: $\frac{1}{2}\tan^{-1}x$
 
-**Exercise 2.2, Q9** (hard, p29, (a) solved in a video)
+**Exercise 2.2, Q9** (hard, p29, (a) fully worked solution)
 
 Find the values of each of the following:  
 $\tan\frac{1}{2}\left[\sin^{-1}\frac{2x}{1+x^2} + \cos^{-1}\frac{1-y^2}{1+y^2}\right]$, $|x| < 1$, $y > 0$ and $xy < 1$
-
-Solution video: C2-V362 (specification under Video specifications).
 
 Solution:
 1. Let $x = \tan\alpha$ with $\alpha \in (-\frac{\pi}{4}, \frac{\pi}{4})$, since $|x| < 1$.
@@ -5192,593 +3773,6 @@ Concept image slot: *How the ideas of the chapter connect*. A concept map of sev
 1. Solve $\sin^{-1}x = \cos^{-1}\frac{7}{25}$. Answer: $x = \frac{24}{25}$
 2. Does $x = -\frac{24}{25}$ satisfy $\sin^{-1}x = \cos^{-1}\frac{7}{25}$? Answer yes or no. Answer: No
 
-#### Video C2-V451: A tempting cancellation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V451 (slot M4.S30.T30.C103.VID1) |
-| 2. Title | A tempting cancellation |
-| 3. Covered concept | Example 6 |
-| 4. Book pages | 30 |
-| 5. Learning objective | Reject an invalid cancellation and evaluate inverse sine of the sine of an obtuse angle. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 6 |
-| 11. Key takeaway | Cancel only after the angle is inside the principal branch. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find inverse sine of the sine of $\frac{3\pi}{5}$. Pause and write your answer before watching. | $\sin^{-1}\left(\sin\frac{3\pi}{5}\right)$ |
-| 0:30-1:20 | A tempting move is to cancel the two functions and answer $\frac{3\pi}{5}$. That rule holds only for angles in the principal branch, and $\frac{3\pi}{5}$ is bigger than $\frac{\pi}{2}$. So the move is not valid here. | $\frac{3\pi}{5} \notin [-\frac{\pi}{2}, \frac{\pi}{2}]$; cancelling is not valid |
-| 1:20-2:00 | We look for an angle inside the branch with the same sine. Think of supplementary angles. | $\sin x = \sin(\pi - x)$ |
-| 2:00-3:00 | The supplement is $\frac{2\pi}{5}$, which lies in the branch. Now the cancellation is allowed and the value is $\frac{2\pi}{5}$. | $\sin^{-1}\left(\sin\frac{3\pi}{5}\right) = \sin^{-1}\left(\sin\frac{2\pi}{5}\right) = \frac{2\pi}{5}$ |
-
-**8. Equations and diagrams**
-
-- $\sin(\pi - x) = \sin x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Is it allowed to answer $\frac{3\pi}{5}$ by cancelling? Give a reason. | No, because $\frac{3\pi}{5}$ is outside $[-\frac{\pi}{2}, \frac{\pi}{2}]$. |
-| 2:00 | Which angle in the branch has the same sine as $\frac{3\pi}{5}$, and what is the value? | $\frac{2\pi}{5}$, so the value is $\frac{2\pi}{5}$. |
-
-**13. Post-video check**
-
-1. Evaluate $\sin^{-1}(\sin\frac{4\pi}{7})$. Answer: $\frac{3\pi}{7}$
-2. Evaluate $\sin^{-1}(\sin\frac{6\pi}{5})$. Answer: $-\frac{\pi}{5}$
-
-#### Video C2-V452: An angle beyond one full turn
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V452 (slot M4.S31.T31.C105.VID1) |
-| 2. Title | An angle beyond one full turn |
-| 3. Covered concept | Miscellaneous Exercise, question 1 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Evaluate inverse cosine of the cosine of an angle larger than a full turn. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q1 |
-| 11. Key takeaway | Remove full turns until the angle falls in the principal range. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find inverse cosine of the cosine of $\frac{13\pi}{6}$. Pause and try it. | $\cos^{-1}\left(\cos\frac{13\pi}{6}\right)$ |
-| 0:30-1:30 | The principal range of inverse cosine is from $0$ to $\pi$. This angle is far beyond it, in fact beyond a full turn. Cosine repeats after every full turn. | $\frac{13\pi}{6} \notin [0, \pi]$; $\cos(x - 2\pi) = \cos x$ |
-| 1:30-3:00 | Taking away one full turn leaves $\frac{\pi}{6}$, which is in the range. So the value is $\frac{\pi}{6}$. | $\cos^{-1}\left(\cos\frac{13\pi}{6}\right) = \cos^{-1}\left(\cos\frac{\pi}{6}\right) = \frac{\pi}{6}$ |
-
-**8. Equations and diagrams**
-
-- $\cos(x - 2\pi) = \cos x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. In which interval must the answer lie? | $[0, \pi]$ |
-| 1:30 | Which angle in that interval has the same cosine as $\frac{13\pi}{6}$? | $\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\cos^{-1}(\cos\frac{17\pi}{8})$. Answer: $\frac{\pi}{8}$
-2. Evaluate $\cos^{-1}(\cos\frac{7\pi}{3})$. Answer: $\frac{\pi}{3}$
-
-#### Video C2-V453: A tangent past a half turn
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V453 (slot M4.S31.T31.C107.VID1) |
-| 2. Title | A tangent past a half turn |
-| 3. Covered concept | Miscellaneous Exercise, question 2 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Evaluate inverse tangent of the tangent of an angle just beyond a half turn. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q2 |
-| 11. Key takeaway | The period of tangent is pi, so subtract pi to return to the principal range. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find inverse tangent of the tangent of $\frac{7\pi}{6}$. Pause and try it. | $\tan^{-1}\left(\tan\frac{7\pi}{6}\right)$ |
-| 0:30-1:30 | Inverse tangent answers from the open interval between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$. Our angle is outside it. Tangent repeats after every half turn. | $\frac{7\pi}{6} \notin (-\frac{\pi}{2}, \frac{\pi}{2})$; $\tan(x - \pi) = \tan x$ |
-| 1:30-3:00 | Subtracting $\pi$ leaves $\frac{\pi}{6}$, which is inside the interval. So the value is $\frac{\pi}{6}$. | $\tan^{-1}\left(\tan\frac{7\pi}{6}\right) = \tan^{-1}\left(\tan\frac{\pi}{6}\right) = \frac{\pi}{6}$ |
-
-**8. Equations and diagrams**
-
-- $\tan(x - \pi) = \tan x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. May you cancel straight away? | No, the angle is outside the principal range of inverse tangent. |
-| 1:30 | Which angle in the range has the same tangent? | $\frac{\pi}{6}$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}(\tan\frac{8\pi}{7})$. Answer: $\frac{\pi}{7}$
-2. Evaluate $\tan^{-1}(\tan\frac{11\pi}{6})$. Answer: $-\frac{\pi}{6}$
-
-#### Video C2-V454: Doubling an inverse sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V454 (slot M4.S31.T31.C109.VID1) |
-| 2. Title | Doubling an inverse sine |
-| 3. Covered concept | Miscellaneous Exercise, question 3 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove that twice an inverse sine equals an inverse tangent, including the interval argument. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q3 |
-| 11. Key takeaway | Match the ratio of the right side, then show that the doubled angle lies in the range. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that twice inverse sine of $\frac{3}{5}$ equals inverse tangent of $\frac{24}{7}$. Pause and plan the proof. | $2\sin^{-1}\frac{3}{5} = \tan^{-1}\frac{24}{7}$ |
-| 0:30-1:30 | Let $\theta$ be inverse sine of $\frac{3}{5}$. It is a first quadrant angle. With sides $3$ and $5$ the third side is $4$, so tan $\theta$ is $\frac{3}{4}$. | $\sin\theta = \frac{3}{5}$, $\cos\theta = \frac{4}{5}$, $\tan\theta = \frac{3}{4}$ |
-| 1:30-2:20 | The right side is an inverse tangent, so we want the tangent of $2\theta$. Use the double angle formula. | $\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$ |
-| 2:20-3:10 | The numerator is $\frac{3}{2}$ and the denominator is $\frac{7}{16}$, which gives $\frac{24}{7}$. | $\tan 2\theta = \frac{3/2}{7/16} = \frac{24}{7}$ |
-| 3:10-4:00 | One more step. Since tan $\theta$ is less than $1$, $\theta$ is less than $\frac{\pi}{4}$. So $2\theta$ is in the range of inverse tangent, and $2\theta$ equals inverse tangent of $\frac{24}{7}$. | $2\theta \in (0, \frac{\pi}{2})$, hence $2\theta = \tan^{-1}\frac{24}{7}$ |
-
-**8. Equations and diagrams**
-
-- $\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Put $\theta = \sin^{-1}\frac{3}{5}$. What is $\tan\theta$? | $\frac{3}{4}$ |
-| 2:20 | Compute $\tan 2\theta$. | $\frac{24}{7}$ |
-
-**13. Post-video check**
-
-1. Find $\tan(2\sin^{-1}\frac{20}{29})$. Answer: $\frac{840}{41}$
-2. Find $\cos(2\sin^{-1}\frac{7}{25})$. Answer: $\frac{527}{625}$
-
-#### Video C2-V455: Adding two inverse sines
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V455 (slot M4.S31.T31.C111.VID1) |
-| 2. Title | Adding two inverse sines |
-| 3. Covered concept | Miscellaneous Exercise, question 4 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove that a sum of two inverse sines equals an inverse tangent. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q4 |
-| 11. Key takeaway | Convert both sines to tangents, add with the formula, then place the sum in the range of inverse tangent. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that inverse sine of $\frac{8}{17}$ plus inverse sine of $\frac{3}{5}$ equals inverse tangent of $\frac{77}{36}$. Pause and plan it. | $\sin^{-1}\frac{8}{17} + \sin^{-1}\frac{3}{5} = \tan^{-1}\frac{77}{36}$ |
-| 0:30-1:40 | Call the angles $\alpha$ and $\beta$. Both are in the first quadrant. The triangle $8$, $15$, $17$ gives tan $\alpha$, and the triangle $3$, $4$, $5$ gives tan $\beta$. | $\tan\alpha = \frac{8}{15}$, $\tan\beta = \frac{3}{4}$ |
-| 1:40-2:10 | The target is an inverse tangent, so we use the formula for the tangent of a sum. | $\tan(\alpha+\beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$ |
-| 2:10-3:10 | The numerator is $\frac{77}{60}$ and the denominator is $\frac{36}{60}$. The tangent of the sum is $\frac{77}{36}$. | $\frac{77/60}{36/60} = \frac{77}{36}$ |
-| 3:10-4:00 | The sum lies between $0$ and $\pi$, and its tangent is positive, so it lies between $0$ and $\frac{\pi}{2}$. Therefore it equals inverse tangent of $\frac{77}{36}$. | $\alpha + \beta \in (0, \frac{\pi}{2})$, so $\alpha + \beta = \tan^{-1}\frac{77}{36}$ |
-
-**8. Equations and diagrams**
-
-- $\tan(\alpha+\beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Name the two angles. What is the tangent of each? | $\frac{8}{15}$ and $\frac{3}{4}$ |
-| 2:10 | Compute $\tan(\alpha + \beta)$. | $\frac{77}{36}$ |
-
-**13. Post-video check**
-
-1. Find $\cos(\sin^{-1}\frac{9}{41} + \sin^{-1}\frac{11}{61})$. Answer: $\frac{2301}{2501}$
-2. If $\sin\alpha = \frac{12}{37}$ with $\alpha$ acute, find $\tan\alpha$. Answer: $\frac{12}{35}$
-
-#### Video C2-V456: Adding two inverse cosines
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V456 (slot M4.S31.T31.C113.VID1) |
-| 2. Title | Adding two inverse cosines |
-| 3. Covered concept | Miscellaneous Exercise, question 5 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove that a sum of two inverse cosines equals a single inverse cosine. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q5 |
-| 11. Key takeaway | When the target is an inverse cosine, use the cosine of the sum and check that the sum lies from 0 to pi. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that inverse cosine of $\frac{4}{5}$ plus inverse cosine of $\frac{12}{13}$ equals inverse cosine of $\frac{33}{65}$. Pause and try it. | $\cos^{-1}\frac{4}{5} + \cos^{-1}\frac{12}{13} = \cos^{-1}\frac{33}{65}$ |
-| 0:30-1:30 | Name the angles $\alpha$ and $\beta$. They are acute, and their sines are $\frac{3}{5}$ and $\frac{5}{13}$. | $\sin\alpha = \frac{3}{5}$, $\sin\beta = \frac{5}{13}$ |
-| 1:30-3:00 | The cosine of the sum is $\frac{48}{65}$ minus $\frac{15}{65}$, that is $\frac{33}{65}$. Two acute angles add to an angle between $0$ and $\pi$, the range of inverse cosine. So the proof is complete. | $\cos(\alpha+\beta) = \frac{33}{65}$, $\alpha+\beta \in (0, \pi)$ |
-
-**8. Equations and diagrams**
-
-- $\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. If $\alpha = \cos^{-1}\frac{4}{5}$ and $\beta = \cos^{-1}\frac{12}{13}$, find $\sin\alpha$ and $\sin\beta$. | $\frac{3}{5}$ and $\frac{5}{13}$ |
-| 1:30 | Compute $\cos(\alpha+\beta)$. | $\frac{33}{65}$ |
-
-**13. Post-video check**
-
-1. Find $\cos(\cos^{-1}\frac{24}{25} - \cos^{-1}\frac{21}{29})$. Answer: $\frac{644}{725}$
-2. Find $\sin(\cos^{-1}\frac{24}{25} - \cos^{-1}\frac{21}{29})$. Answer: $-\frac{333}{725}$
-
-#### Video C2-V457: An inverse cosine plus an inverse sine
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V457 (slot M4.S31.T31.C115.VID1) |
-| 2. Title | An inverse cosine plus an inverse sine |
-| 3. Covered concept | Miscellaneous Exercise, question 6 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove a mixed sum identity and justify that the sum is acute. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q6 |
-| 11. Key takeaway | For an inverse sine target, show that the sum is not obtuse, for example by the sign of its cosine. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that inverse cosine of $\frac{12}{13}$ plus inverse sine of $\frac{3}{5}$ equals inverse sine of $\frac{56}{65}$. Pause and try it. | $\cos^{-1}\frac{12}{13} + \sin^{-1}\frac{3}{5} = \sin^{-1}\frac{56}{65}$ |
-| 0:30-1:30 | Name the angles. Both are acute. For the first, the sine is $\frac{5}{13}$. For the second, the cosine is $\frac{4}{5}$. | $\sin\alpha = \frac{5}{13}$, $\cos\beta = \frac{4}{5}$ |
-| 1:30-2:10 | The sine of the sum is $\frac{20}{65}$ plus $\frac{36}{65}$, which is $\frac{56}{65}$. That matches the number on the right. Before concluding, ask whether matching a sine settles the angle. | $\sin(\alpha+\beta) = \frac{56}{65}$ |
-| 2:10-3:00 | It does not, because two angles from $0$ to $\pi$ share each sine. So find the cosine of the sum as well. It is $\frac{33}{65}$, which is positive. Hence the sum is acute, inside the range of inverse sine. | $\cos(\alpha+\beta) = \frac{33}{65} > 0$, so $\alpha+\beta = \sin^{-1}\frac{56}{65}$ |
-
-**8. Equations and diagrams**
-
-- $\sin(\alpha+\beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. For $\alpha = \cos^{-1}\frac{12}{13}$ and $\beta = \sin^{-1}\frac{3}{5}$, find $\sin\alpha$ and $\cos\beta$. | $\frac{5}{13}$ and $\frac{4}{5}$ |
-| 2:10 | Why is $\sin(\alpha+\beta) = \frac{56}{65}$ not yet enough, and what else do you check? | The sum could be obtuse; check that $\cos(\alpha+\beta) > 0$. |
-
-**13. Post-video check**
-
-1. Find $\sin(\cos^{-1}\frac{35}{37} - \sin^{-1}\frac{28}{53})$. Answer: $-\frac{440}{1961}$
-2. An angle $\theta \in (0, \pi)$ has $\sin\theta = \frac{12}{37}$ and $\cos\theta = -\frac{35}{37}$. Is $\theta = \sin^{-1}\frac{12}{37}$? Answer yes or no. Answer: No
-
-#### Video C2-V458: Building an inverse tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V458 (slot M4.S31.T31.C117.VID1) |
-| 2. Title | Building an inverse tangent |
-| 3. Covered concept | Miscellaneous Exercise, question 7 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove that an inverse tangent equals the sum of an inverse sine and an inverse cosine. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q7 |
-| 11. Key takeaway | Work from the side with two angles and finish with the interval of the sum. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that inverse tangent of $\frac{63}{16}$ equals inverse sine of $\frac{5}{13}$ plus inverse cosine of $\frac{3}{5}$. Pause and try it. | $\tan^{-1}\frac{63}{16} = \sin^{-1}\frac{5}{13} + \cos^{-1}\frac{3}{5}$ |
-| 0:30-1:30 | Work from the right side. Both angles are acute. Their tangents are $\frac{5}{12}$ and $\frac{4}{3}$. | $\tan\alpha = \frac{5}{12}$, $\tan\beta = \frac{4}{3}$ |
-| 1:30-3:00 | The tangent of the sum comes to $\frac{63}{16}$. A positive tangent and a sum below $\pi$ mean the sum is acute. So the right side equals the left side. | $\tan(\alpha+\beta) = \frac{21/12}{4/9} = \frac{63}{16}$, $\alpha+\beta \in (0, \frac{\pi}{2})$ |
-
-**8. Equations and diagrams**
-
-- $\tan(\alpha+\beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Find the tangents of $\sin^{-1}\frac{5}{13}$ and of $\cos^{-1}\frac{3}{5}$. | $\frac{5}{12}$ and $\frac{4}{3}$ |
-| 1:30 | Compute the tangent of the sum. | $\frac{63}{16}$ |
-
-**13. Post-video check**
-
-1. Find $\tan(\sin^{-1}\frac{7}{25} + \cos^{-1}\frac{35}{37})$. Answer: $\frac{533}{756}$
-2. Find $\tan(\cos^{-1}\frac{28}{53})$. Answer: $\frac{45}{28}$
-
-#### Video C2-V459: A double angle hiding in a fraction
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V459 (slot M4.S31.T31.C119.VID1) |
-| 2. Title | A double angle hiding in a fraction |
-| 3. Covered concept | Miscellaneous Exercise, question 8 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove an identity linking inverse tangent of a root with an inverse cosine. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q8 |
-| 11. Key takeaway | When a root of x sits beside the quotient of 1 minus x and 1 plus x, put x equal to tan squared theta. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Prove that inverse tangent of root $x$ equals half of inverse cosine of $\frac{1 - x}{1 + x}$, for $x$ from $0$ to $1$. Pause and think of a substitution. | $\tan^{-1}\sqrt{x} = \frac{1}{2}\cos^{-1}\left(\frac{1 - x}{1 + x}\right)$, $x \in [0, 1]$ |
-| 0:30-1:40 | We want both the root and the fraction to become simple, so put $x$ equal to tan squared $\theta$. Then root $x$ is tan $\theta$, and $\theta$ runs from $0$ to $\frac{\pi}{4}$. | $x = \tan^2\theta$, $\sqrt{x} = \tan\theta$, $\theta \in [0, \frac{\pi}{4}]$ |
-| 1:40-2:30 | The fraction becomes cosine $2\theta$, written with tangents. Twice $\theta$ runs from $0$ to $\frac{\pi}{2}$, inside the range of inverse cosine. | $\frac{1 - \tan^2\theta}{1 + \tan^2\theta} = \cos 2\theta$, $2\theta \in [0, \frac{\pi}{2}]$ |
-| 2:30-3:00 | So the right side is half of $2\theta$, which is $\theta$, and $\theta$ is inverse tangent of root $x$. | $\frac{1}{2}\cos^{-1}(\cos 2\theta) = \theta = \tan^{-1}\sqrt{x}$ |
-
-**8. Equations and diagrams**
-
-- $\cos 2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution makes both $\sqrt{x}$ and $\frac{1-x}{1+x}$ simple? | $x = \tan^2\theta$ |
-| 1:40 | What does $\frac{1 - \tan^2\theta}{1 + \tan^2\theta}$ equal, and where does the new angle lie? | $\cos 2\theta$, with $2\theta \in [0, \frac{\pi}{2}]$. |
-
-**13. Post-video check**
-
-1. Evaluate $\cos^{-1}\left(\frac{1 - x}{1 + x}\right)$ at $x = \frac{1}{3}$. Answer: $\frac{\pi}{3}$
-2. Evaluate $\cos^{-1}\left(\frac{1 - x}{1 + x}\right)$ at $x = 3$. Answer: $\frac{2\pi}{3}$
-
-#### Video C2-V460: Perfect squares under both roots
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V460 (slot M4.S31.T31.C121.VID1) |
-| 2. Title | Perfect squares under both roots |
-| 3. Covered concept | Miscellaneous Exercise, question 9 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove that an inverse cotangent of an expression with two roots equals half of the variable. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q9 |
-| 11. Key takeaway | Write one plus or minus sine as a square, then fix the signs of the roots from the interval. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | We must show that inverse cotangent of this quotient equals $\frac{x}{2}$ for $x$ between $0$ and $\frac{\pi}{4}$. The quotient has roots of one plus sine and one minus sine. Pause and think about squares. | $\cot^{-1}\left(\frac{\sqrt{1+\sin x} + \sqrt{1-\sin x}}{\sqrt{1+\sin x} - \sqrt{1-\sin x}}\right) = \frac{x}{2}$, $x \in (0, \frac{\pi}{4})$ |
-| 0:35-1:30 | With half angles, one plus sine $x$ and one minus sine $x$ are both perfect squares. | $1 \pm \sin x = \left(\cos\frac{x}{2} \pm \sin\frac{x}{2}\right)^2$ |
-| 1:30-2:20 | Now take the roots with care. The half angle lies between $0$ and $\frac{\pi}{8}$, where cosine is larger than sine and both are positive. So neither root needs a sign change. | $\sqrt{1+\sin x} = \cos\frac{x}{2} + \sin\frac{x}{2}$, $\sqrt{1-\sin x} = \cos\frac{x}{2} - \sin\frac{x}{2}$ |
-| 2:20-3:10 | Adding the roots leaves twice cosine, and subtracting leaves twice sine. The quotient is cotangent of $\frac{x}{2}$. | $\frac{2\cos\frac{x}{2}}{2\sin\frac{x}{2}} = \cot\frac{x}{2}$ |
-| 3:10-4:00 | The half angle lies inside the range of inverse cotangent, so the left side is $\frac{x}{2}$, as required. | $\cot^{-1}(\cot\frac{x}{2}) = \frac{x}{2}$ |
-
-**8. Equations and diagrams**
-
-- $\cos^2\frac{x}{2} + \sin^2\frac{x}{2} \pm 2\sin\frac{x}{2}\cos\frac{x}{2} = 1 \pm \sin x$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try it. Write $1 + \sin x$ and $1 - \sin x$ as perfect squares. | $(\cos\frac{x}{2} + \sin\frac{x}{2})^2$ and $(\cos\frac{x}{2} - \sin\frac{x}{2})^2$ |
-| 2:20 | Simplify the whole quotient. What single ratio do you get? | $\cot\frac{x}{2}$ |
-
-**13. Post-video check**
-
-1. For $x \in (\frac{3\pi}{4}, \pi)$, which equals $\sqrt{1 - \sin x}$: $\cos\frac{x}{2} - \sin\frac{x}{2}$ or $\sin\frac{x}{2} - \cos\frac{x}{2}$? Answer: $\sin\frac{x}{2} - \cos\frac{x}{2}$
-2. Evaluate $\cot^{-1}(\cot\frac{\pi}{10})$. Answer: $\frac{\pi}{10}$
-
-#### Video C2-V461: Following the hint with care
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V461 (slot M4.S31.T31.C123.VID1) |
-| 2. Title | Following the hint with care |
-| 3. Covered concept | Miscellaneous Exercise, question 10 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Prove an identity with roots by the substitution x equals cosine of twice theta. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q10 |
-| 11. Key takeaway | Translate the interval of x into the interval of theta first; it fixes both the roots and the final cancellation. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | We must prove that inverse tangent of this quotient of roots equals $\frac{\pi}{4}$ minus half of inverse cosine of $x$. The hint says put $x$ equal to cosine $2\theta$. Pause and find the interval of $\theta$. | $\tan^{-1}\left(\frac{\sqrt{1+x} - \sqrt{1-x}}{\sqrt{1+x} + \sqrt{1-x}}\right) = \frac{\pi}{4} - \frac{1}{2}\cos^{-1}x$, $-\frac{1}{\sqrt{2}} \le x \le 1$ |
-| 0:30-1:20 | Twice $\theta$ is inverse cosine of $x$. The interval of $x$ puts it between $0$ and $\frac{3\pi}{4}$, so $\theta$ is between $0$ and $\frac{3\pi}{8}$. | $2\theta = \cos^{-1}x \in [0, \frac{3\pi}{4}]$, $\theta \in [0, \frac{3\pi}{8}]$ |
-| 1:20-2:10 | One plus cosine $2\theta$ is twice cos squared, and one minus is twice sine squared. Cosine and sine are not negative here, so the roots open cleanly and the root two cancels. | $\frac{\sqrt{2}\cos\theta - \sqrt{2}\sin\theta}{\sqrt{2}\cos\theta + \sqrt{2}\sin\theta} = \frac{\cos\theta - \sin\theta}{\cos\theta + \sin\theta}$ |
-| 2:10-3:10 | Dividing by cosine $\theta$, which is not zero here, gives tangent of $\frac{\pi}{4} - \theta$. | $\frac{1 - \tan\theta}{1 + \tan\theta} = \tan\left(\frac{\pi}{4} - \theta\right)$ |
-| 3:10-4:00 | The new angle runs from $-\frac{\pi}{8}$ to $\frac{\pi}{4}$, inside the range of inverse tangent. So the left side is $\frac{\pi}{4} - \theta$, and $\theta$ is half of inverse cosine of $x$. Done. | $\frac{\pi}{4} - \theta = \frac{\pi}{4} - \frac{1}{2}\cos^{-1}x$ |
-
-**8. Equations and diagrams**
-
-- $1 + \cos 2\theta = 2\cos^2\theta$
-- $1 - \cos 2\theta = 2\sin^2\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | With $x = \cos 2\theta$ and $-\frac{1}{\sqrt{2}} \le x \le 1$, in which interval does $\theta$ lie? | $[0, \frac{3\pi}{8}]$ |
-| 2:10 | Which single tangent is $\frac{\cos\theta - \sin\theta}{\cos\theta + \sin\theta}$? | $\tan(\frac{\pi}{4} - \theta)$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\left(\frac{\sqrt{1+x} - \sqrt{1-x}}{\sqrt{1+x} + \sqrt{1-x}}\right)$ at $x = \frac{1}{2}$. Answer: $\frac{\pi}{12}$
-2. If $\cos 2\theta = -\frac{1}{2}$ with $2\theta \in [0, \pi]$, find $\theta$. Answer: $\frac{\pi}{3}$
-
-#### Video C2-V462: Solving with the tangent of a double
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V462 (slot M4.S31.T31.C125.VID1) |
-| 2. Title | Solving with the tangent of a double |
-| 3. Covered concept | Miscellaneous Exercise, question 11 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Solve an equation with inverse tangents of trigonometric expressions and confirm the solutions. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q11 |
-| 11. Key takeaway | After applying tangent, solve completely and then confirm that both sides lie where tangent is one-one. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Solve: twice inverse tangent of cosine $x$ equals inverse tangent of twice cosec $x$. Pause and think about how to remove the inverse functions. | $2\tan^{-1}(\cos x) = \tan^{-1}(2\operatorname{cosec} x)$ |
-| 0:40-1:40 | Take the tangent of both sides. On the left use the double angle formula, and remember that one minus cos squared is sine squared. Cosec requires sine $x$ not zero, so nothing here divides by zero. | $\frac{2\cos x}{1 - \cos^2 x} = 2\operatorname{cosec} x$, that is $\frac{2\cos x}{\sin^2 x} = \frac{2}{\sin x}$ |
-| 1:40-2:20 | Multiply through by sine squared and divide by two. A very short equation remains. | $\cos x = \sin x$ |
-| 2:20-3:10 | So tangent $x$ is $1$, and $x$ is $n\pi + \frac{\pi}{4}$ for any integer $n$. Now check. The modulus of cosine $x$ is then less than $1$, so twice its inverse tangent lies in the open range, where tangent is one-one. | $x = n\pi + \frac{\pi}{4}$; $\vert 2\tan^{-1}(\cos x)\vert  < \frac{\pi}{2}$ |
-| 3:10-4:00 | So every one of these values satisfies the equation. The value usually quoted is $\frac{\pi}{4}$, and the full set is $n\pi + \frac{\pi}{4}$. | $x = \frac{\pi}{4}$; in general $x = n\pi + \frac{\pi}{4}$, $n \in \mathbf{Z}$ |
-
-**8. Equations and diagrams**
-
-- $\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:40 | Try it. Apply tangent to both sides. What equation do you get? | $\frac{2\cos x}{1 - \cos^2 x} = 2\operatorname{cosec} x$ |
-| 2:20 | Solve $\cos x = \sin x$ for all real $x$. | $x = n\pi + \frac{\pi}{4}$, $n \in \mathbf{Z}$ |
-
-**13. Post-video check**
-
-1. Solve $\sin x = \sqrt{3}\cos x$ for $x \in (0, \frac{\pi}{2})$. Answer: $x = \frac{\pi}{3}$
-2. Find $\tan(2\tan^{-1}\frac{1}{3})$. Answer: $\frac{3}{4}$
-
-#### Video C2-V463: An equation that becomes linear
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V463 (slot M4.S31.T31.C127.VID1) |
-| 2. Title | An equation that becomes linear |
-| 3. Covered concept | Miscellaneous Exercise, question 12 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Solve an inverse tangent equation by a tangent substitution. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q12 |
-| 11. Key takeaway | A tangent substitution can turn an inverse tangent equation into a linear equation in the angle. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Solve: inverse tangent of $\frac{1 - x}{1 + x}$ equals half of inverse tangent of $x$, where $x$ is positive. Pause and pick a substitution. | $\tan^{-1}\frac{1 - x}{1 + x} = \frac{1}{2}\tan^{-1}x$, $x > 0$ |
-| 0:30-1:40 | Put $x$ equal to tan $\theta$. Since $x$ is positive, $\theta$ is between $0$ and $\frac{\pi}{2}$. Look at the fraction and think of the tangent of a difference. | $x = \tan\theta$, $\theta \in (0, \frac{\pi}{2})$; $\frac{1 - \tan\theta}{1 + \tan\theta}$ |
-| 1:40-2:30 | The fraction is tangent of $\frac{\pi}{4} - \theta$, and that angle is inside the range of inverse tangent. So the equation is now a simple one in $\theta$. | $\frac{\pi}{4} - \theta = \frac{\theta}{2}$ |
-| 2:30-3:00 | Three halves of $\theta$ equal $\frac{\pi}{4}$, so $\theta$ is $\frac{\pi}{6}$ and $x$ is one over root three. | $\theta = \frac{\pi}{6}$, $x = \frac{1}{\sqrt{3}}$ |
-
-**8. Equations and diagrams**
-
-- $\tan(\frac{\pi}{4} - \theta) = \frac{1 - \tan\theta}{1 + \tan\theta}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. Which substitution will you make, and in which interval is the new angle? | $x = \tan\theta$ with $\theta \in (0, \frac{\pi}{2})$ |
-| 1:40 | Write the left side as an expression in $\theta$ only. | $\frac{\pi}{4} - \theta$ |
-
-**13. Post-video check**
-
-1. Evaluate $\tan^{-1}\frac{1 - x}{1 + x}$ at $x = \sqrt{3}$. Answer: $-\frac{\pi}{12}$
-2. Solve $\frac{\pi}{4} - \theta = \frac{\theta}{3}$ for $\theta$. Answer: $\theta = \frac{3\pi}{16}$
-
-#### Video C2-V464: Sine of an inverse tangent
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V464 (slot M4.S31.T31.C129.VID1) |
-| 2. Title | Sine of an inverse tangent |
-| 3. Covered concept | Miscellaneous Exercise, question 13 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Express the sine of an inverse tangent as an algebraic expression. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q13 |
-| 11. Key takeaway | Name the inverse value as an angle and build the other ratios with the sign fixed by its range. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Which of the four options equals sine of inverse tangent of $x$, when the modulus of $x$ is less than $1$? Pause and try it. | $\sin(\tan^{-1}x)$, $\vert x\vert  < 1$: (A) $\frac{x}{\sqrt{1-x^2}}$, (B) $\frac{1}{\sqrt{1-x^2}}$, (C) $\frac{1}{\sqrt{1+x^2}}$, (D) $\frac{x}{\sqrt{1+x^2}}$ |
-| 0:30-1:30 | Let $\theta$ be inverse tangent of $x$. Then tan $\theta$ is $x$ and cosine $\theta$ is positive. We need sine $\theta$, so we first find sec $\theta$. | $\theta = \tan^{-1}x \in (-\frac{\pi}{4}, \frac{\pi}{4})$, $\tan\theta = x$ |
-| 1:30-3:00 | Sec squared is one plus tan squared, so cosine $\theta$ is one over the root of $1 + x^2$. Sine is tangent times cosine. That is option (D). It also has the sign of $x$, as it should. | $\sin\theta = \tan\theta\cos\theta = \frac{x}{\sqrt{1+x^2}}$; answer (D) |
-
-**8. Equations and diagrams**
-
-- $\sec^2\theta = 1 + \tan^2\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | With $\theta = \tan^{-1}x$, what is $\sec\theta$ in terms of $x$? | $\sqrt{1 + x^2}$ |
-| 1:30 | Now find $\sin\theta$ and choose the option. | $\frac{x}{\sqrt{1+x^2}}$, option (D). |
-
-**13. Post-video check**
-
-1. Write $\operatorname{cosec}(\tan^{-1}x)$, $x \ne 0$, in terms of $x$. Answer: $\frac{\sqrt{1+x^2}}{x}$
-2. Write $\tan(\sin^{-1}x)$ for $|x| < 1$ in terms of $x$. Answer: $\frac{x}{\sqrt{1-x^2}}$
-
-#### Video C2-V465: Test before you choose
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C2-V465 (slot M4.S31.T31.C131.VID1) |
-| 2. Title | Test before you choose |
-| 3. Covered concept | Miscellaneous Exercise, question 14 |
-| 4. Book pages | 31 |
-| 5. Learning objective | Solve an equation in inverse sines and test each root in the original equation. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q14 |
-| 11. Key takeaway | The roots of the algebraic equation are candidates; the original equation chooses among them. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | If inverse sine of $1 - x$ minus twice inverse sine of $x$ equals $\frac{\pi}{2}$, find $x$ from four options. Pause and plan. | $\sin^{-1}(1-x) - 2\sin^{-1}x = \frac{\pi}{2}$: (A) $0, \frac{1}{2}$, (B) $1, \frac{1}{2}$, (C) $0$, (D) $\frac{1}{2}$ |
-| 0:30-1:20 | Move twice inverse sine of $x$ to the right and take the sine of both sides. The left side gives $1 - x$. | $1 - x = \sin\left(\frac{\pi}{2} + 2\sin^{-1}x\right)$ |
-| 1:20-2:20 | The right side is cosine of twice inverse sine of $x$, which is one minus $2x^2$. So we get a quadratic with two candidates. | $1 - x = 1 - 2x^2$, $x(2x - 1) = 0$, $x = 0$ or $\frac{1}{2}$ |
-| 2:20-3:10 | Now test. At $x = 0$ the left side is inverse sine of $1$, which is $\frac{\pi}{2}$. At $x = \frac{1}{2}$ it is $\frac{\pi}{6}$ minus $\frac{\pi}{3}$, which is $-\frac{\pi}{6}$. | $x = 0$: $\frac{\pi}{2}$; $x = \frac{1}{2}$: $-\frac{\pi}{6}$ |
-| 3:10-4:00 | Only $x = 0$ survives, so the option is (C). The other candidate came from taking sines. | $x = 0$; answer (C) |
-
-**8. Equations and diagrams**
-
-- $\sin\left(\frac{\pi}{2} + 2\theta\right) = \cos 2\theta = 1 - 2\sin^2\theta$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. How will you remove the inverse sines? | Write $\sin^{-1}(1-x) = \frac{\pi}{2} + 2\sin^{-1}x$ and take the sine of both sides. |
-| 2:20 | Which of $0$ and $\frac{1}{2}$ satisfy the original equation? | Only $0$. |
-
-**13. Post-video check**
-
-1. Does $x = 1$ satisfy $\sin^{-1}(1-x) + \sin^{-1}x = \frac{\pi}{2}$? Answer yes or no. Answer: Yes
-2. Solve $\sin^{-1}2x = \frac{\pi}{6}$. Answer: $x = \frac{1}{4}$
-
 ### Tool specifications
 
 None in this module.
@@ -5792,8 +3786,6 @@ None in this module.
 Find the value of $\sin^{-1}\left(\sin\frac{3\pi}{5}\right)$.
 
 Diagram slot (solution side): *Same sine, different angle*. A unit circle with the angles $\frac{3\pi}{5}$ and $\frac{2\pi}{5}$, which have the same height, and the principal branch of inverse sine marked as the right half of the circle. Drawing: Unit circle centre O with x and y axes. Highlight the right half of the circle, the arc from angle $-\frac{\pi}{2}$ to $\frac{\pi}{2}$, as a thick pink #CC79A7 arc, tagged 'principal range'. Ray from O at 108 degrees in ink #2B2B2B ending in a dot, tagged '3π/5'. Ray from O at 72 degrees in green #009E73 ending in a dot, tagged '2π/5'. A dashed grey #6B7280 horizontal segment at height sin 72 degrees (about 0.95) joining the two dots, tagged 'same height'. Axis names 'x', 'y' and centre 'O'.
-
-Solution video: C2-V451 (specification under Video specifications).
 
 Solution:
 1. A tempting first line, not valid here: since $\sin^{-1}(\sin x) = x$, one might write $\sin^{-1}\left(\sin\frac{3\pi}{5}\right) = \frac{3\pi}{5}$.
@@ -5811,8 +3803,6 @@ Find the value of the following:
 $\cos^{-1}\left(\cos\frac{13\pi}{6}\right)$
 
 Diagram slot (solution side): *One full turn more, same point*. A unit circle showing that the angle $\frac{13\pi}{6}$ is one full turn followed by $\frac{\pi}{6}$, and the principal range of inverse cosine marked as the upper half. Drawing: Unit circle centre O with x and y axes. Highlight the upper half of the circle, the arc from 0 to $\pi$ including both ends, as a thick pink #CC79A7 arc, tagged 'principal range'. Ray from O at 30 degrees in green #009E73 ending in a dot, tagged 'π/6'. A grey #6B7280 spiral arrow starting on the positive x axis, going once fully round anticlockwise at radius 0.35 to 0.55 and continuing to the 30 degree ray, tagged '13π/6'. A small tag 'one full turn more' beside the spiral. Axis names 'x', 'y' and centre 'O'.
-
-Solution video: C2-V452 (specification under Video specifications).
 
 Hints:
 1. What is the principal value branch of $\cos^{-1}$? Is the given angle inside it?
@@ -5834,8 +3824,6 @@ Common wrong responses:
 
 Prove that  
 $2\sin^{-1}\frac{3}{5} = \tan^{-1}\frac{24}{7}$
-
-Solution video: C2-V454 (specification under Video specifications).
 
 Hints:
 1. Give $\sin^{-1}\frac{3}{5}$ a name, $\theta$. Which ratio of $\theta$ will help with an inverse tangent?
@@ -5859,8 +3847,6 @@ Common wrong responses:
 Prove that  
 $\tan^{-1}\sqrt{x} = \frac{1}{2}\cos^{-1}\left(\frac{1-x}{1+x}\right)$, $x \in [0, 1]$
 
-Solution video: C2-V459 (specification under Video specifications).
-
 Hints:
 1. The right side has $\frac{1-x}{1+x}$. Which double angle formula looks like $\frac{1 - t^2}{1 + t^2}$?
 2. Choose $x$ so that $\sqrt{x}$ is a tangent.
@@ -5882,8 +3868,6 @@ Common wrong responses:
 
 Prove that  
 $\cot^{-1}\left(\frac{\sqrt{1+\sin x} + \sqrt{1-\sin x}}{\sqrt{1+\sin x} - \sqrt{1-\sin x}}\right) = \frac{x}{2}$, $x \in \left(0, \frac{\pi}{4}\right)$
-
-Solution video: C2-V460 (specification under Video specifications).
 
 Hints:
 1. Can $1 + \sin x$ and $1 - \sin x$ be written as squares with the angle $\frac{x}{2}$?
@@ -5907,8 +3891,6 @@ Common wrong responses:
 
 Solve the following equations:  
 $\tan^{-1}\frac{1-x}{1+x} = \frac{1}{2}\tan^{-1}x$, $(x > 0)$
-
-Solution video: C2-V463 (specification under Video specifications).
 
 Hints:
 1. Which substitution makes $\frac{1-x}{1+x}$ look like a compound angle formula?
@@ -5935,8 +3917,6 @@ $\sin^{-1}(1-x) - 2\sin^{-1}x = \frac{\pi}{2}$, then $x$ is equal to
 (B) $1, \frac{1}{2}$  
 (C) $0$  
 (D) $\frac{1}{2}$
-
-Solution video: C2-V465 (specification under Video specifications).
 
 Hints:
 1. Isolate $\sin^{-1}(1-x)$ on one side.
@@ -5965,8 +3945,6 @@ $\tan^{-1}\left(\tan\frac{7\pi}{6}\right)$
 
 Diagram slot (solution side): *Same tangent, a half turn apart*. A unit circle with the angles $\frac{7\pi}{6}$ and $\frac{\pi}{6}$ on one straight line through the centre, and the principal range of inverse tangent marked as the open right half. Drawing: Unit circle centre O with x and y axes. Highlight the right half of the circle, the arc strictly between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$ with open circles at its two ends, as a thick pink #CC79A7 arc, tagged 'principal range'. One straight line through O from the dot at 210 degrees to the dot at 30 degrees. The part to the lower left in ink #2B2B2B, tagged '7π/6'. The part to the upper right in green #009E73, tagged 'π/6'. A grey #6B7280 tag 'same tangent' beside the line. Axis names 'x', 'y' and centre 'O'.
 
-Solution video: C2-V453 (specification under Video specifications).
-
 Solution:
 1. $\frac{7\pi}{6} \notin (-\frac{\pi}{2}, \frac{\pi}{2})$, the principal value branch of $\tan^{-1}$.
 2. $\tan\frac{7\pi}{6} = \tan\left(\pi + \frac{\pi}{6}\right) = \tan\frac{\pi}{6}$, and $\frac{\pi}{6} \in (-\frac{\pi}{2}, \frac{\pi}{2})$.
@@ -5978,8 +3956,6 @@ Answer: $\frac{\pi}{6}$
 
 Prove that  
 $\cos^{-1}\frac{4}{5} + \cos^{-1}\frac{12}{13} = \cos^{-1}\frac{33}{65}$
-
-Solution video: C2-V456 (specification under Video specifications).
 
 Solution:
 1. Let $\alpha = \cos^{-1}\frac{4}{5}$ and $\beta = \cos^{-1}\frac{12}{13}$. Both lie in $(0, \frac{\pi}{2})$.
@@ -5995,8 +3971,6 @@ Answer: $\cos^{-1}\frac{4}{5} + \cos^{-1}\frac{12}{13} = \cos^{-1}\frac{33}{65}$
 Prove that  
 $\cos^{-1}\frac{12}{13} + \sin^{-1}\frac{3}{5} = \sin^{-1}\frac{56}{65}$
 
-Solution video: C2-V457 (specification under Video specifications).
-
 Solution:
 1. Let $\alpha = \cos^{-1}\frac{12}{13}$ and $\beta = \sin^{-1}\frac{3}{5}$. Both lie in $(0, \frac{\pi}{2})$.
 2. $\sin\alpha = \frac{5}{13}$ and $\cos\beta = \frac{4}{5}$.
@@ -6010,8 +3984,6 @@ Answer: $\cos^{-1}\frac{12}{13} + \sin^{-1}\frac{3}{5} = \sin^{-1}\frac{56}{65}$
 
 Prove that  
 $\tan^{-1}\frac{63}{16} = \sin^{-1}\frac{5}{13} + \cos^{-1}\frac{3}{5}$
-
-Solution video: C2-V458 (specification under Video specifications).
 
 Solution:
 1. Let $\alpha = \sin^{-1}\frac{5}{13}$ and $\beta = \cos^{-1}\frac{3}{5}$. Both lie in $(0, \frac{\pi}{2})$.
@@ -6030,8 +4002,6 @@ $\sin(\tan^{-1}x)$, $|x| < 1$ is equal to
 (C) $\frac{1}{\sqrt{1+x^2}}$  
 (D) $\frac{x}{\sqrt{1+x^2}}$
 
-Solution video: C2-V464 (specification under Video specifications).
-
 Solution:
 1. Let $\theta = \tan^{-1}x$. Since $|x| < 1$, $\theta \in (-\frac{\pi}{4}, \frac{\pi}{4})$ and $\tan\theta = x$.
 2. $\cos\theta > 0$, so $\cos\theta = \frac{1}{\sec\theta} = \frac{1}{\sqrt{1+x^2}}$.
@@ -6039,14 +4009,12 @@ Solution:
 
 Answer: (D) $\frac{x}{\sqrt{1+x^2}}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Miscellaneous Exercise, Q4** (medium, p31, (a) solved in a video)
+**Miscellaneous Exercise, Q4** (medium, p31, (a) fully worked solution)
 
 Prove that  
 $\sin^{-1}\frac{8}{17} + \sin^{-1}\frac{3}{5} = \tan^{-1}\frac{77}{36}$
-
-Solution video: C2-V455 (specification under Video specifications).
 
 Solution:
 1. Let $\alpha = \sin^{-1}\frac{8}{17}$ and $\beta = \sin^{-1}\frac{3}{5}$. Both lie in $(0, \frac{\pi}{2})$.
@@ -6057,13 +4025,11 @@ Solution:
 
 Answer: $\sin^{-1}\frac{8}{17} + \sin^{-1}\frac{3}{5} = \tan^{-1}\frac{77}{36}$
 
-**Miscellaneous Exercise, Q10** (hard, p31, (a) solved in a video)
+**Miscellaneous Exercise, Q10** (hard, p31, (a) fully worked solution)
 
 Prove that  
 $\tan^{-1}\left(\frac{\sqrt{1+x} - \sqrt{1-x}}{\sqrt{1+x} + \sqrt{1-x}}\right) = \frac{\pi}{4} - \frac{1}{2}\cos^{-1}x$, $-\frac{1}{\sqrt{2}} \le x \le 1$  
 [Hint: Put $x = \cos 2\theta$]
-
-Solution video: C2-V461 (specification under Video specifications).
 
 Solution:
 1. Let $x = \cos 2\theta$ with $2\theta = \cos^{-1}x$. Since $-\frac{1}{\sqrt{2}} \le x \le 1$, $2\theta \in [0, \frac{3\pi}{4}]$, so $\theta \in [0, \frac{3\pi}{8}]$.
@@ -6074,12 +4040,10 @@ Solution:
 
 Answer: The identity holds for $-\frac{1}{\sqrt{2}} \le x \le 1$.
 
-**Miscellaneous Exercise, Q11** (hard, p31, (a) solved in a video)
+**Miscellaneous Exercise, Q11** (hard, p31, (a) fully worked solution)
 
 Solve the following equations:  
 $2\tan^{-1}(\cos x) = \tan^{-1}(2\operatorname{cosec} x)$
-
-Solution video: C2-V462 (specification under Video specifications).
 
 Solution:
 1. $\operatorname{cosec} x$ is defined only when $\sin x \ne 0$, and then $\cos^2 x \ne 1$.
@@ -6104,14 +4068,14 @@ Answer: $x = \frac{\pi}{4}$; in general $x = n\pi + \frac{\pi}{4}$, $n \in \math
 | Misc Q1 | (b) guided practice with hints | easy | M4 |
 | Misc Q2 | (c) independent practice | easy | M4 |
 | Misc Q3 | (b) guided practice with hints | medium | M4 |
-| Misc Q4 | (a) solved in a video | medium | M4 |
+| Misc Q4 | (a) fully worked solution | medium | M4 |
 | Misc Q5 | (c) independent practice | medium | M4 |
 | Misc Q6 | (c) independent practice | medium | M4 |
 | Misc Q7 | (c) independent practice | medium | M4 |
 | Misc Q8 | (b) guided practice with hints | medium | M4 |
 | Misc Q9 | (b) guided practice with hints | hard | M4 |
-| Misc Q10 | (a) solved in a video | hard | M4 |
-| Misc Q11 | (a) solved in a video | hard | M4 |
+| Misc Q10 | (a) fully worked solution | hard | M4 |
+| Misc Q11 | (a) fully worked solution | hard | M4 |
 | Misc Q12 | (b) guided practice with hints | medium | M4 |
 | Misc Q13 | (c) independent practice | easy | M4 |
 | Misc Q14 | (b) guided practice with hints | medium | M4 |
@@ -6179,26 +4143,26 @@ Answer: $x = \frac{\pi}{4}$; in general $x = n\pi + \frac{\pi}{4}$, $n \in \math
 | 2.1 Q1 | (b) guided practice with hints | M1 |
 | 2.1 Q13 | (b) guided practice with hints | M1 |
 | 2.1 Q2 | (c) independent practice | M1 |
-| 2.1 Q5 | (a) solved in a video | M1 |
+| 2.1 Q5 | (a) fully worked solution | M1 |
 | 2.1 Q9 | (c) independent practice | M1 |
 | 2.1 Q12 | (b) guided practice with hints | M1 |
 | 2.1 Q3 | (c) independent practice | M2 |
 | 2.1 Q7 | (b) guided practice with hints | M2 |
-| 2.1 Q10 | (a) solved in a video | M2 |
+| 2.1 Q10 | (a) fully worked solution | M2 |
 | 2.1 Q4 | (c) independent practice | M2 |
 | 2.1 Q6 | (c) independent practice | M2 |
 | 2.1 Q8 | (b) guided practice with hints | M2 |
-| 2.1 Q11 | (a) solved in a video | M2 |
+| 2.1 Q11 | (a) fully worked solution | M2 |
 | 2.1 Q14 | (b) guided practice with hints | M2 |
-| 2.2 Q1 | (a) solved in a video | M3 |
+| 2.2 Q1 | (a) fully worked solution | M3 |
 | 2.2 Q2 | (c) independent practice | M3 |
-| 2.2 Q3 | (a) solved in a video | M3 |
+| 2.2 Q3 | (a) fully worked solution | M3 |
 | 2.2 Q4 | (b) guided practice with hints | M3 |
 | 2.2 Q5 | (b) guided practice with hints | M3 |
 | 2.2 Q6 | (c) independent practice | M3 |
 | 2.2 Q7 | (b) guided practice with hints | M3 |
 | 2.2 Q8 | (c) independent practice | M3 |
-| 2.2 Q9 | (a) solved in a video | M3 |
+| 2.2 Q9 | (a) fully worked solution | M3 |
 | 2.2 Q10 | (b) guided practice with hints | M3 |
 | 2.2 Q11 | (c) independent practice | M3 |
 | 2.2 Q12 | (b) guided practice with hints | M3 |
@@ -6208,14 +4172,14 @@ Answer: $x = \frac{\pi}{4}$; in general $x = n\pi + \frac{\pi}{4}$, $n \in \math
 | Misc Q1 | (b) guided practice with hints | M4 |
 | Misc Q2 | (c) independent practice | M4 |
 | Misc Q3 | (b) guided practice with hints | M4 |
-| Misc Q4 | (a) solved in a video | M4 |
+| Misc Q4 | (a) fully worked solution | M4 |
 | Misc Q5 | (c) independent practice | M4 |
 | Misc Q6 | (c) independent practice | M4 |
 | Misc Q7 | (c) independent practice | M4 |
 | Misc Q8 | (b) guided practice with hints | M4 |
 | Misc Q9 | (b) guided practice with hints | M4 |
-| Misc Q10 | (a) solved in a video | M4 |
-| Misc Q11 | (a) solved in a video | M4 |
+| Misc Q10 | (a) fully worked solution | M4 |
+| Misc Q11 | (a) fully worked solution | M4 |
 | Misc Q12 | (b) guided practice with hints | M4 |
 | Misc Q13 | (c) independent practice | M4 |
 | Misc Q14 | (b) guided practice with hints | M4 |

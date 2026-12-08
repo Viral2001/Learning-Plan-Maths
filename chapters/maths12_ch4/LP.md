@@ -868,531 +868,6 @@ Concept image slot: *Determinants of orders one, two and three*. A concept map w
 2. $A$ is of order $3$ and $|A| = 5$. Find $|-A|$. Answer: $-5$
 3. For $I$ of order $3$, find $|2I|$. Answer: $8$
 
-#### Video C4-V151: Solved: A Determinant of Order Two
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V151 (slot M1.S5.T5.C7.VID1) |
-| 2. Title | Solved: A Determinant of Order Two |
-| 3. Covered concept | Evaluating a numerical determinant of order two |
-| 4. Book pages | 77 |
-| 5. Learning objective | Evaluate a determinant of order two that contains a negative entry. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 1 |
-| 11. Key takeaway | Subtract the second diagonal product, with its own sign kept inside brackets. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Evaluate the determinant with first row two, four and second row minus one, two. Pause and try it before watching. | $\begin{vmatrix}2 & 4\\-1 & 2\end{vmatrix}$ |
-| 0:30-1:10 | Multiply down the diagonal from the top left, two times two. Then subtract the product on the other diagonal, four times minus one. Pause and finish, watching the double sign. | $= 2(2) - 4(-1)$ |
-| 1:10-2:00 | Subtracting minus four adds four. Four plus four is eight, so the determinant is eight. Bracketing the negative entry keeps the sign safe. | $= 4 + 4 = 8$ |
-
-**8. Equations and diagrams**
-
-- $\begin{vmatrix}2 & 4\\-1 & 2\end{vmatrix} = 2(2) - 4(-1)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which two products will you form, and what do you do with the second one? | $2 \times 2$ and $4 \times (-1)$; the second is subtracted from the first. |
-| 1:05 | Finish the calculation. What is the value? | $8$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}3 & 5\\-2 & 1\end{vmatrix}$. Answer: $13$
-2. Evaluate $\begin{vmatrix}-3 & 2\\-4 & -1\end{vmatrix}$. Answer: $11$
-
-#### Video C4-V152: Solved: A Determinant with x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V152 (slot M1.S5.T5.C9.VID1) |
-| 2. Title | Solved: A Determinant with x |
-| 3. Covered concept | Evaluating a determinant of order two with algebraic entries |
-| 4. Book pages | 77 |
-| 5. Learning objective | Evaluate a determinant of order two whose entries are linear expressions in x. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 2 |
-| 11. Key takeaway | Treat expressions exactly like numbers and bracket the whole product that is subtracted. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Evaluate the determinant with first row x, x plus one and second row x minus one, x. Pause and try it. | $\begin{vmatrix}x & x + 1\\x - 1 & x\end{vmatrix}$ |
-| 0:30-1:15 | Apply the same rule as with numbers. The first product is x times x. The second is x plus one times x minus one, and the whole of it is subtracted, so it stays in a bracket. | $= x(x) - (x + 1)(x - 1)$ |
-| 1:15-1:50 | The second product is a difference of squares. Keep the bracket while you expand it, then pause and simplify. | $= x^2 - (x^2 - 1)$ |
-| 1:50-2:30 | The squares cancel and plus one remains. The determinant equals one for every value of x. | $= x^2 - x^2 + 1 = 1$ |
-
-**8. Equations and diagrams**
-
-- $x(x) - (x + 1)(x - 1) = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Write the two products before they appear on the board. | $x \cdot x$ and $(x + 1)(x - 1)$. |
-| 1:45 | Simplify $x^2 - (x^2 - 1)$. | $1$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}x & x + 2\\x - 2 & x\end{vmatrix}$. Answer: $4$
-2. Evaluate $\begin{vmatrix}a + 1 & a\\a & a - 1\end{vmatrix}$. Answer: $-1$
-
-#### Video C4-V153: Solved: Let the Zeros Work
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V153 (slot M1.S8.T8.C18.VID1) |
-| 2. Title | Solved: Let the Zeros Work |
-| 3. Covered concept | Expanding a determinant of order three along a column with two zeros |
-| 4. Book pages | 80 |
-| 5. Learning objective | Choose a column with zeros and evaluate a determinant of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 3 |
-| 11. Key takeaway | A line with two zeros reduces an expansion of order three to a single determinant of order two. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Evaluate delta, with rows one, two, four; minus one, three, zero; four, one, zero. Pause and decide how you would attack it. | $\Delta = \begin{vmatrix}1 & 2 & 4\\-1 & 3 & 0\\4 & 1 & 0\end{vmatrix}$ |
-| 0:35-1:20 | The third column holds two zeros, so expand along it. The entry four sits in row one, column three, an even position. The other two terms carry a factor zero. | $\Delta = 4\begin{vmatrix}-1 & 3\\4 & 1\end{vmatrix} - 0\begin{vmatrix}1 & 2\\4 & 1\end{vmatrix} + 0\begin{vmatrix}1 & 2\\-1 & 3\end{vmatrix}$ |
-| 1:20-2:00 | Only one small determinant is left to work out. Pause and compute it, then multiply by four. | $4\begin{vmatrix}-1 & 3\\4 & 1\end{vmatrix}$ |
-| 2:00-2:45 | Minus one times one is minus one, and four times three is twelve. Minus one minus twelve is minus thirteen. Four times that is minus fifty two. | $\Delta = 4(-1 - 12) - 0 + 0 = -52$ |
-
-**8. Equations and diagrams**
-
-- $\Delta = 4(-1 - 12) = -52$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Which row or column would you expand along? | The third column, which has two zeros. |
-| 1:55 | Compute $\Delta$ from the one surviving term. | $-52$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}2 & 5 & 1\\0 & 3 & 0\\4 & 1 & 6\end{vmatrix}$. Answer: $24$
-2. Evaluate $\begin{vmatrix}1 & 7 & 2\\4 & 0 & 5\\3 & 0 & 8\end{vmatrix}$. Answer: $-119$
-
-#### Video C4-V154: Solved: A Trigonometric Determinant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V154 (slot M1.S8.T8.C20.VID1) |
-| 2. Title | Solved: A Trigonometric Determinant |
-| 3. Covered concept | Expanding a determinant with sines and cosines |
-| 4. Book pages | 80 to 81 |
-| 5. Learning objective | Evaluate a determinant of order three with trigonometric entries by expansion along a row. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 4 |
-| 11. Key takeaway | Keep the sign of the position and the sign of the entry separate, then look for terms that cancel. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Evaluate delta, with rows zero, sine alpha, minus cos alpha; minus sine alpha, zero, sine beta; cos alpha, minus sine beta, zero. Pause and try it. | $\Delta = \begin{vmatrix}0 & \sin\alpha & -\cos\alpha\\-\sin\alpha & 0 & \sin\beta\\\cos\alpha & -\sin\beta & 0\end{vmatrix}$ |
-| 0:35-1:35 | Expand along the first row. The signs are plus, minus, plus, and the third entry itself is negative, so its term appears with a minus. | $\Delta = 0\begin{vmatrix}0 & \sin\beta\\-\sin\beta & 0\end{vmatrix} - \sin\alpha\begin{vmatrix}-\sin\alpha & \sin\beta\\\cos\alpha & 0\end{vmatrix} - \cos\alpha\begin{vmatrix}-\sin\alpha & 0\\\cos\alpha & -\sin\beta\end{vmatrix}$ |
-| 1:35-2:20 | The first term is killed by its zero. Evaluate the other two small determinants with care. Pause before they are filled in. | $\Delta = 0 - \sin\alpha(\,\ldots) - \cos\alpha(\,\ldots)$ |
-| 2:20-3:00 | We get minus sine alpha times minus sine beta cos alpha, and minus cos alpha times sine alpha sine beta. Pause once more and add them. | $= -\sin\alpha(0 - \sin\beta\cos\alpha) - \cos\alpha(\sin\alpha\sin\beta - 0)$ |
-| 3:00-3:30 | The two products are equal and opposite, so the determinant is zero whatever alpha and beta are. | $= \sin\alpha\sin\beta\cos\alpha - \cos\alpha\sin\alpha\sin\beta = 0$ |
-
-**8. Equations and diagrams**
-
-- $\Delta = \sin\alpha\sin\beta\cos\alpha - \cos\alpha\sin\alpha\sin\beta = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Along which row will you expand, and what are the three signs? | The first row, with signs $+, -, +$. |
-| 1:55 | Evaluate $\begin{vmatrix}-\sin\alpha & \sin\beta\\\cos\alpha & 0\end{vmatrix}$. | $-\sin\beta\cos\alpha$ |
-| 2:55 | Add the two surviving terms. What is $\Delta$? | $0$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}0 & p\\-p & 0\end{vmatrix}$. Answer: $p^2$
-2. Evaluate $\begin{vmatrix}0 & 2 & -3\\-2 & 0 & 4\\3 & -4 & 0\end{vmatrix}$. Answer: $0$
-
-#### Video C4-V155: Solved: Find x from Two Determinants
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V155 (slot M1.S8.T8.C22.VID1) |
-| 2. Title | Solved: Find x from Two Determinants |
-| 3. Covered concept | Solving an equation between two determinants of order two |
-| 4. Book pages | 81 |
-| 5. Learning objective | Form and solve an equation obtained from two equal determinants. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 5 |
-| 11. Key takeaway | Expand both determinants, solve the resulting equation and keep every root. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the values of x for which the determinant with rows three, x and x, one equals the determinant with rows three, two and four, one. Pause and try. | $\begin{vmatrix}3 & x\\x & 1\end{vmatrix} = \begin{vmatrix}3 & 2\\4 & 1\end{vmatrix}$ |
-| 0:30-1:20 | Each side is just a number or an expression. Expand both sides by the rule for order two. Pause and write the equation yourself. | Two empty boxes under the two sides, joined by an equals sign. |
-| 1:20-1:55 | The left side is three minus x squared and the right side is three minus eight. So x squared equals eight. Pause and give all values of x. | $3 - x^2 = 3 - 8$, so $x^2 = 8$. |
-| 1:55-2:30 | A positive square has two roots, so x is plus or minus two root two. Both satisfy the original equation. | $x = \pm 2\sqrt{2}$ |
-
-**8. Equations and diagrams**
-
-- $3 - x^2 = 3 - 8 \Rightarrow x^2 = 8$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Try the whole question. What must be done to each side first? | Expand each determinant by the rule for order two. |
-| 1:15 | Expand both sides. What equation do you get? | $3 - x^2 = 3 - 8$ |
-| 1:50 | Which values of $x$ satisfy it? | $x = \pm 2\sqrt{2}$ |
-
-**13. Post-video check**
-
-1. Find $x$ if $\begin{vmatrix}x & 4\\1 & x\end{vmatrix} = \begin{vmatrix}5 & 1\\9 & 3\end{vmatrix}$. Answer: $x = \pm\sqrt{10}$
-2. Find $x$ if $\begin{vmatrix}2 & x\\x & 5\end{vmatrix} = 1$. Answer: $x = \pm 3$
-
-#### Video C4-V156: Solved: Two Negative Entries
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V156 (slot M1.S6.T6.C11.VID1) |
-| 2. Title | Solved: Two Negative Entries |
-| 3. Covered concept | Evaluating a determinant of order two with negative entries |
-| 4. Book pages | 81 |
-| 5. Learning objective | Evaluate a determinant of order two in which both diagonal products involve negative entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q1 |
-| 11. Key takeaway | Bracket negative entries so that the subtraction in the rule is not lost. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Evaluate the determinant with first row two, four and second row minus five, minus one. Pause and try it. | $\begin{vmatrix}2 & 4\\-5 & -1\end{vmatrix}$ |
-| 0:30-1:10 | Write both products with every negative number in a bracket. Pause and give the sign of each product. | $= (2)(-1) - (-5)(4)$ |
-| 1:10-2:00 | Both products are negative: minus two and minus twenty. Subtracting minus twenty adds twenty, giving eighteen. | $= -2 + 20 = 18$ |
-
-**8. Equations and diagrams**
-
-- $(2)(-1) - (-5)(4) = 18$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Which product comes first, and which is subtracted? | $2 \times (-1)$ comes first and $(-5) \times 4$ is subtracted. |
-| 1:05 | What is the value of the determinant? | $18$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}-3 & -2\\4 & 5\end{vmatrix}$. Answer: $-7$
-2. Evaluate $\begin{vmatrix}6 & -1\\-2 & -4\end{vmatrix}$. Answer: $-26$
-
-#### Video C4-V157: Solved: Rotation and Polynomial Entries
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V157 (slot M1.S6.T6.C13.VID1) |
-| 2. Title | Solved: Rotation and Polynomial Entries |
-| 3. Covered concept | Determinants of order two with trigonometric and polynomial entries |
-| 4. Book pages | 81 |
-| 5. Learning objective | Evaluate determinants of order two with trigonometric and polynomial entries and simplify fully. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q2 |
-| 11. Key takeaway | Apply the order two rule first and only then use identities and expand. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Two determinants to evaluate. The first has rows cos theta, minus sine theta and sine theta, cos theta. The second has rows x squared minus x plus one, x minus one and x plus one, x plus one. Pause and try both. | (i) $\begin{vmatrix}\cos\theta & -\sin\theta\\\sin\theta & \cos\theta\end{vmatrix}$ (ii) $\begin{vmatrix}x^2 - x + 1 & x - 1\\x + 1 & x + 1\end{vmatrix}$ |
-| 0:35-1:35 | In the first, the product of the sines carries a minus from the entry and another minus from the rule. Pause and simplify to a single number. | (i) $= \cos\theta\cos\theta - (\sin\theta)(-\sin\theta) = \cos^2\theta + \sin^2\theta$ |
-| 1:35-2:35 | The identity gives one. In the second, subtract the product of x plus one and x minus one from the product of x squared minus x plus one and x plus one. | (i) $= 1$. (ii) $= (x^2 - x + 1)(x + 1) - (x + 1)(x - 1)$ |
-| 2:35-3:05 | The first product is the factorised form of x cubed plus one. The second is x squared minus one. Pause and subtract. | $= (x^3 + 1) - (x^2 - 1)$ |
-| 3:05-3:30 | The result is x cubed minus x squared plus two. Notice the constant: one minus minus one is two. | $= x^3 - x^2 + 2$ |
-
-**8. Equations and diagrams**
-
-- $\cos^2\theta + \sin^2\theta = 1$
-- $(x^3 + 1) - (x^2 - 1) = x^3 - x^2 + 2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | In part (i), which two products do you form? | $\cos\theta \cdot \cos\theta$ and $\sin\theta \cdot (-\sin\theta)$. |
-| 1:30 | What single number is $\cos^2\theta + \sin^2\theta$ here? | $1$ |
-| 3:00 | Subtract: $(x^3 + 1) - (x^2 - 1)$. | $x^3 - x^2 + 2$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}\sec\theta & \tan\theta\\\tan\theta & \sec\theta\end{vmatrix}$. Answer: $1$
-2. Evaluate $\begin{vmatrix}x + 2 & x\\x & x - 2\end{vmatrix}$. Answer: $-4$
-
-#### Video C4-V158: Solved: Doubling a Matrix of Order Two
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V158 (slot M1.S10.T10.C25.VID1) |
-| 2. Title | Solved: Doubling a Matrix of Order Two |
-| 3. Covered concept | Verifying that the determinant of 2A is four times that of A |
-| 4. Book pages | 81 |
-| 5. Learning objective | Verify $\vert 2A\vert  = 4\vert A\vert $ for a given matrix of order two by computing both sides. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q3 |
-| 11. Key takeaway | To show an equality, evaluate each side on its own and compare. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows one, two and four, two. Show that the determinant of two A is four times the determinant of A. Pause and plan both sides. | $A = \begin{bmatrix}1 & 2\\4 & 2\end{bmatrix}$. Show $\vert 2A\vert  = 4\vert A\vert $. |
-| 0:30-1:15 | Take the two sides separately. For the left side, first build two A, doubling all four entries. Pause and write it. | Left side: $\vert 2A\vert $. Right side: $4\vert A\vert $. |
-| 1:15-2:00 | Here is two A. Now evaluate its determinant, and also four times the determinant of A. Pause and compute both. | $2A = \begin{bmatrix}2 & 4\\8 & 4\end{bmatrix}$ |
-| 2:00-2:45 | The left side is eight minus thirty two, minus twenty four. The determinant of A is two minus eight, minus six, and four times that is also minus twenty four. The sides agree. | $\vert 2A\vert  = 8 - 32 = -24$ and $4\vert A\vert  = 4(2 - 8) = -24$. |
-
-**8. Equations and diagrams**
-
-- $|2A| = -24 = 4(-6) = 4|A|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the proof. What is a safe plan for showing that two sides are equal? | Evaluate each side on its own and compare the results. |
-| 1:05 | Write the matrix $2A$. | $\begin{bmatrix}2 & 4\\8 & 4\end{bmatrix}$ |
-| 1:55 | Compute $\vert 2A\vert $ and $4\vert A\vert $. | Both equal $-24$. |
-
-**13. Post-video check**
-
-1. For $P = \begin{bmatrix}3 & 1\\5 & 2\end{bmatrix}$, find $|2P|$. Answer: $4$
-2. $Q$ is of order $2$ with $|Q| = -5$. Find $|4Q|$. Answer: $-80$
-
-#### Video C4-V159: Solved: Tripling a Matrix of Order Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V159 (slot M1.S10.T10.C27.VID1) |
-| 2. Title | Solved: Tripling a Matrix of Order Three |
-| 3. Covered concept | Verifying that the determinant of 3A is twenty seven times that of A |
-| 4. Book pages | 81 |
-| 5. Learning objective | Verify $\vert 3A\vert  = 27\vert A\vert $ for a given matrix of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q4 |
-| 11. Key takeaway | For order three the scalar $3$ enters the determinant as $3^3$. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A has rows one, zero, one; zero, one, two; zero, zero, four. Show that the determinant of three A is twenty seven times the determinant of A. Pause and try. | $A = \begin{bmatrix}1 & 0 & 1\\0 & 1 & 2\\0 & 0 & 4\end{bmatrix}$. Show $\vert 3A\vert  = 27\vert A\vert $. |
-| 0:35-1:25 | The first column has two zeros, so both determinants are quick along it. First the determinant of A. Pause and find it. | $\vert A\vert  = 1\begin{vmatrix}1 & 2\\0 & 4\end{vmatrix} - 0 + 0$ |
-| 1:25-2:15 | The determinant of A is four. Now triple all nine entries and expand along the first column again. Pause and evaluate. | $\vert A\vert  = 4$; $3A = \begin{bmatrix}3 & 0 & 3\\0 & 3 & 6\\0 & 0 & 12\end{bmatrix}$ and $\vert 3A\vert  = 3\begin{vmatrix}3 & 6\\0 & 12\end{vmatrix}$. |
-| 2:15-3:00 | The determinant of three A is three times thirty six, one hundred and eight. Twenty seven times four is also one hundred and eight. The factor is three cubed because there are three rows. | $\vert 3A\vert  = 108 = 27 \times 4 = 27\vert A\vert $ |
-
-**8. Equations and diagrams**
-
-- $|A| = 4$, $|3A| = 108$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the proof. Which row or column would make both determinants quick to expand? | Any line with two zeros: the first column, the second column or the third row. |
-| 1:15 | Find $\vert A\vert $. | $4$ |
-| 2:10 | Evaluate $\vert 3A\vert $. | $108$ |
-
-**13. Post-video check**
-
-1. For $P = \begin{bmatrix}1 & 2 & 3\\0 & 2 & 5\\0 & 0 & 3\end{bmatrix}$, find $|2P|$. Answer: $48$
-2. $Q$ is of order $3$ with $|Q| = 2$. Find $|3Q|$. Answer: $54$
-
-#### Video C4-V160: Solved: Four Determinants of Order Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V160 (slot M1.S10.T10.C29.VID1) |
-| 2. Title | Solved: Four Determinants of Order Three |
-| 3. Covered concept | Choosing a convenient line in four determinants of order three |
-| 4. Book pages | 81 to 82 |
-| 5. Learning objective | Evaluate determinants of order three, choosing rows or columns with zeros and fixing signs correctly. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q5 |
-| 11. Key takeaway | Pick the line with zeros, fix each sign from its position and bracket negative entries. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Four determinants of order three to evaluate. Part one: rows three, minus one, minus two; zero, zero, minus one; three, minus five, zero. Part two: three, minus four, five; one, one, minus two; two, three, one. Part three: zero, one, two; minus one, zero, minus three; minus two, three, zero. Part four: two, minus one, minus two; zero, two, minus one; three, minus five, zero. Pause and try part one. | (i) $\begin{vmatrix}3 & -1 & -2\\0 & 0 & -1\\3 & -5 & 0\end{vmatrix}$ (ii) $\begin{vmatrix}3 & -4 & 5\\1 & 1 & -2\\2 & 3 & 1\end{vmatrix}$ (iii) $\begin{vmatrix}0 & 1 & 2\\-1 & 0 & -3\\-2 & 3 & 0\end{vmatrix}$ (iv) $\begin{vmatrix}2 & -1 & -2\\0 & 2 & -1\\3 & -5 & 0\end{vmatrix}$ |
-| 0:40-1:25 | In part one the second row has two zeros. The surviving entry, minus one, is in row two, column three, an odd position. Pause and finish. | (i) $= -(-1)\begin{vmatrix}3 & -1\\3 & -5\end{vmatrix}$ |
-| 1:25-2:10 | Part one is minus twelve. Part two has no zeros, so use the first row with signs plus, minus, plus. Pause and finish it. | (i) $= -12$. (ii) $= 3\begin{vmatrix}1 & -2\\3 & 1\end{vmatrix} + 4\begin{vmatrix}1 & -2\\2 & 1\end{vmatrix} + 5\begin{vmatrix}1 & 1\\2 & 3\end{vmatrix}$ |
-| 2:10-2:55 | Part two is twenty one plus twenty plus five, forty six. In part three the first row starts with zero. Pause and complete the two remaining terms. | (ii) $= 46$. (iii) $= -1\begin{vmatrix}-1 & -3\\-2 & 0\end{vmatrix} + 2\begin{vmatrix}-1 & 0\\-2 & 3\end{vmatrix}$ |
-| 2:55-3:30 | Part three is six minus six, zero. For part four expand down the first column, which holds a zero. Pause and finish. | (iii) $= 0$. (iv) $= 2\begin{vmatrix}2 & -1\\-5 & 0\end{vmatrix} + 3\begin{vmatrix}-1 & -2\\2 & -1\end{vmatrix}$ |
-| 3:30-4:00 | Two times minus five plus three times five gives five. | (iv) $= 2(-5) + 3(5) = 5$ |
-
-**8. Equations and diagrams**
-
-- (i) $-12$ (ii) $46$ (iii) $0$ (iv) $5$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | In part (i), which row or column is the quickest? | The second row, which has two zeros. |
-| 1:20 | Complete part (i). What is its value? | $-12$ |
-| 2:05 | Complete part (ii). What is its value? | $46$ |
-| 2:50 | Complete part (iii). What is its value? | $0$ |
-| 3:25 | Complete part (iv). What is its value? | $5$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}2 & 0 & 1\\4 & 3 & -2\\0 & 0 & 5\end{vmatrix}$. Answer: $30$
-2. Evaluate $\begin{vmatrix}1 & 2 & 0\\0 & -1 & 3\\4 & 0 & 2\end{vmatrix}$. Answer: $22$
-
-#### Video C4-V161: Solved: Expansion Without Zeros
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V161 (slot M1.S10.T10.C31.VID1) |
-| 2. Title | Solved: Expansion Without Zeros |
-| 3. Covered concept | Evaluating the determinant of a given matrix of order three |
-| 4. Book pages | 82 |
-| 5. Learning objective | Evaluate the determinant of a matrix of order three by expansion along a row. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q6 |
-| 11. Key takeaway | Write all three signed terms before doing any arithmetic. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A has rows one, one, minus two; two, one, minus three; five, four, minus nine. Find its determinant. Pause and try. | $A = \begin{bmatrix}1 & 1 & -2\\2 & 1 & -3\\5 & 4 & -9\end{bmatrix}$. Find $\vert A\vert $. |
-| 0:35-1:25 | There are no zeros, so expand along the first row. The signs are plus, minus, plus, and the third entry is minus two. | $\vert A\vert  = 1\begin{vmatrix}1 & -3\\4 & -9\end{vmatrix} - 1\begin{vmatrix}2 & -3\\5 & -9\end{vmatrix} - 2\begin{vmatrix}2 & 1\\5 & 4\end{vmatrix}$ |
-| 1:25-2:10 | Work out the three small determinants one at a time. Pause and write their values. | Three small determinants, each with an empty box under it. |
-| 2:10-2:45 | They are three, minus three and three. Pause and combine them with their factors. | $\vert A\vert  = 1(3) - 1(-3) - 2(3)$ |
-| 2:45-3:00 | Three plus three minus six is zero. A matrix with no zero entry can still have determinant zero. | $\vert A\vert  = 0$ |
-
-**8. Equations and diagrams**
-
-- $|A| = 3 + 3 - 6 = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. Which signs go with the three terms of the first row? | $+, -, +$ |
-| 2:00 | What are the values of the three determinants of order two? | $3$, $-3$ and $3$. |
-| 2:40 | Combine them. What is $\vert A\vert $? | $0$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}2 & 1 & 3\\1 & 4 & -1\\3 & -2 & 1\end{vmatrix}$. Answer: $-42$
-2. Evaluate $\begin{vmatrix}4 & 0 & 1\\1 & 3 & 0\\0 & 5 & 2\end{vmatrix}$. Answer: $29$
-
-#### Video C4-V162: Solved: Finding x in Determinant Equations
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V162 (slot M1.S10.T10.C33.VID1) |
-| 2. Title | Solved: Finding x in Determinant Equations |
-| 3. Covered concept | Solving equations between determinants of order two |
-| 4. Book pages | 82 |
-| 5. Learning objective | Solve equations obtained by equating determinants of order two. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q7 |
-| 11. Key takeaway | The type of equation, quadratic or linear, appears only after both sides are expanded. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the values of x. In part one, the determinant with rows two, four and five, one equals that with rows two x, four and six, x. In part two, rows two, three and four, five equal rows x, three and two x, five. Pause and try. | (i) $\begin{vmatrix}2 & 4\\5 & 1\end{vmatrix} = \begin{vmatrix}2x & 4\\6 & x\end{vmatrix}$ (ii) $\begin{vmatrix}2 & 3\\4 & 5\end{vmatrix} = \begin{vmatrix}x & 3\\2x & 5\end{vmatrix}$ |
-| 0:35-1:20 | Expand both sides of part one. Pause and write the equation. | (i) Two empty boxes joined by an equals sign. |
-| 1:20-2:10 | The equation is two minus twenty equals two x squared minus twenty four. Pause and solve it completely. | (i) $2 - 20 = 2x^2 - 24$ |
-| 2:10-2:55 | Two x squared is six, so x squared is three, and x is plus or minus root three. In part two the right side becomes five x minus six x. | (i) $x = \pm\sqrt{3}$. (ii) $10 - 12 = 5x - 6x$ |
-| 2:55-3:30 | So minus two equals minus x. Part two is linear, with the single value x equals two. | (ii) $-2 = -x$, so $x = 2$. |
-
-**8. Equations and diagrams**
-
-- (i) $x^2 = 3$
-- (ii) $-x = -2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try both parts. For which part do you expect a quadratic equation, and why? | Part (i), because its right side multiplies $2x$ by $x$. |
-| 1:10 | Expand both sides of part (i). What equation appears? | $-18 = 2x^2 - 24$ |
-| 2:05 | Solve part (i). | $x = \pm\sqrt{3}$ |
-| 2:50 | Solve part (ii). | $x = 2$ |
-
-**13. Post-video check**
-
-1. Find $x$ if $\begin{vmatrix}x & 2\\3 & x\end{vmatrix} = \begin{vmatrix}4 & 1\\-2 & 1\end{vmatrix}$. Answer: $x = \pm 2\sqrt{3}$
-2. Find $x$ if $\begin{vmatrix}3 & x\\2 & 4\end{vmatrix} = 2$. Answer: $x = 5$
-
-#### Video C4-V163: Solved: Choosing the Values of x
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V163 (slot M1.S10.T10.C35.VID1) |
-| 2. Title | Solved: Choosing the Values of x |
-| 3. Covered concept | A multiple choice equation between determinants |
-| 4. Book pages | 82 |
-| 5. Learning objective | Solve a determinant equation and select the complete set of values. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.1 Q8 |
-| 11. Key takeaway | Solve the equation fully before looking at the options. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | If the determinant with rows x, two and eighteen, x equals the determinant with rows six, two and eighteen, six, then x is: A, six; B, plus or minus six; C, minus six; D, zero. Pause and choose. | $\begin{vmatrix}x & 2\\18 & x\end{vmatrix} = \begin{vmatrix}6 & 2\\18 & 6\end{vmatrix}$. (A) $6$ (B) $\pm 6$ (C) $-6$ (D) $0$ |
-| 0:35-1:15 | Do not test the options one by one. Expand both sides. Pause and write the equation. | Left side and right side boxed separately. |
-| 1:15-1:45 | It reads x squared minus thirty six equals thirty six minus thirty six. Pause and decide which option lists every solution. | $x^2 - 36 = 36 - 36$ |
-| 1:45-2:30 | So x squared is thirty six, and x is plus or minus six. The answer is option B. Option A and option C each keep only one of the two roots. | $x^2 = 36$, $x = \pm 6$: option (B). |
-
-**8. Equations and diagrams**
-
-- $x^2 - 36 = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. What will you do before looking at the options? | Expand both determinants and form an equation. |
-| 1:05 | What equation do you get after expanding both sides? | $x^2 - 36 = 36 - 36$ |
-| 1:40 | Which option is correct? | (B) $\pm 6$ |
-
-**13. Post-video check**
-
-1. Find $x$ if $\begin{vmatrix}x & 5\\20 & x\end{vmatrix} = \begin{vmatrix}10 & 5\\20 & 10\end{vmatrix}$. Answer: $x = \pm 10$
-2. Find $x$ if $\begin{vmatrix}x & 1\\9 & x\end{vmatrix} = 0$. Answer: $x = \pm 3$
-
 ### Tool specifications
 
 #### Tool M12-CH04-T01: Six Lines, One Determinant Value
@@ -1641,8 +1116,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 Evaluate $\begin{vmatrix}2 & 4\\-1 & 2\end{vmatrix}$.
 
-Solution video: C4-V151 (specification under Video specifications).
-
 Solution:
 1. For a determinant of order two, $\begin{vmatrix}a_{11} & a_{12}\\a_{21} & a_{22}\end{vmatrix} = a_{11}a_{22} - a_{21}a_{12}$.
 2. $\begin{vmatrix}2 & 4\\-1 & 2\end{vmatrix} = 2(2) - 4(-1) = 4 + 4 = 8$
@@ -1653,8 +1126,6 @@ Answer: $8$
 
 Evaluate $\begin{vmatrix}x & x + 1\\x - 1 & x\end{vmatrix}$.
 
-Solution video: C4-V152 (specification under Video specifications).
-
 Solution:
 1. Apply the rule for order two, keeping the subtracted product in a bracket: $\begin{vmatrix}x & x + 1\\x - 1 & x\end{vmatrix} = x(x) - (x + 1)(x - 1)$.
 2. $= x^2 - (x^2 - 1) = x^2 - x^2 + 1 = 1$
@@ -1664,8 +1135,6 @@ Answer: $1$
 **Example 3** (easy, p80)
 
 Evaluate the determinant $\Delta = \begin{vmatrix}1 & 2 & 4\\-1 & 3 & 0\\4 & 1 & 0\end{vmatrix}$.
-
-Solution video: C4-V153 (specification under Video specifications).
 
 Solution:
 1. Two entries of the third column are zero, so expand along $C_3$.
@@ -1678,8 +1147,6 @@ Answer: $\Delta = -52$
 
 Evaluate $\Delta = \begin{vmatrix}0 & \sin\alpha & -\cos\alpha\\-\sin\alpha & 0 & \sin\beta\\\cos\alpha & -\sin\beta & 0\end{vmatrix}$.
 
-Solution video: C4-V154 (specification under Video specifications).
-
 Solution:
 1. Expand along $R_1$, with signs $+, -, +$: $\Delta = 0\begin{vmatrix}0 & \sin\beta\\-\sin\beta & 0\end{vmatrix} - \sin\alpha\begin{vmatrix}-\sin\alpha & \sin\beta\\\cos\alpha & 0\end{vmatrix} - \cos\alpha\begin{vmatrix}-\sin\alpha & 0\\\cos\alpha & -\sin\beta\end{vmatrix}$
 2. $= 0 - \sin\alpha(0 - \sin\beta\cos\alpha) - \cos\alpha(\sin\alpha\sin\beta - 0)$
@@ -1690,8 +1157,6 @@ Answer: $\Delta = 0$
 **Example 5** (easy, p81)
 
 Find values of $x$ for which $\begin{vmatrix}3 & x\\x & 1\end{vmatrix} = \begin{vmatrix}3 & 2\\4 & 1\end{vmatrix}$.
-
-Solution video: C4-V155 (specification under Video specifications).
 
 Solution:
 1. Expand both sides by the rule for order two.
@@ -1708,8 +1173,6 @@ Answer: $x = \pm 2\sqrt{2}$
 Evaluate the determinants:  
 (i) $\begin{vmatrix}\cos\theta & -\sin\theta\\\sin\theta & \cos\theta\end{vmatrix}$  
 (ii) $\begin{vmatrix}x^2 - x + 1 & x - 1\\x + 1 & x + 1\end{vmatrix}$
-
-Solution video: C4-V157 (specification under Video specifications).
 
 Hints:
 1. Both are of order two: take the product on the diagonal from the top left and subtract the other diagonal product.
@@ -1732,8 +1195,6 @@ Common wrong responses:
 
 If $A = \begin{bmatrix}1 & 0 & 1\\0 & 1 & 2\\0 & 0 & 4\end{bmatrix}$, then show that $|3A| = 27|A|$.
 
-Solution video: C4-V159 (specification under Video specifications).
-
 Hints:
 1. Work out the two sides separately.
 2. The matrix $3A$ is obtained by multiplying all nine entries by $3$.
@@ -1755,8 +1216,6 @@ Common wrong responses:
 **Exercise 4.1, Q6** (medium, p82, (b) guided practice with hints)
 
 If $A = \begin{bmatrix}1 & 1 & -2\\2 & 1 & -3\\5 & 4 & -9\end{bmatrix}$, find $|A|$.
-
-Solution video: C4-V161 (specification under Video specifications).
 
 Hints:
 1. No row or column has a zero, so any line will do. Try the first row.
@@ -1782,8 +1241,6 @@ If $\begin{vmatrix}x & 2\\18 & x\end{vmatrix} = \begin{vmatrix}6 & 2\\18 & 6\end
 (C) $-6$  
 (D) $0$
 
-Solution video: C4-V163 (specification under Video specifications).
-
 Hints:
 1. Expand each determinant separately.
 2. Compare the two expressions and isolate $x^2$.
@@ -1806,8 +1263,6 @@ Common wrong responses:
 
 Evaluate the determinant $\begin{vmatrix}2 & 4\\-5 & -1\end{vmatrix}$.
 
-Solution video: C4-V156 (specification under Video specifications).
-
 Solution:
 1. $\begin{vmatrix}2 & 4\\-5 & -1\end{vmatrix} = (2)(-1) - (-5)(4)$
 2. $= -2 + 20 = 18$
@@ -1818,8 +1273,6 @@ Answer: $18$
 
 If $A = \begin{bmatrix}1 & 2\\4 & 2\end{bmatrix}$, then show that $|2A| = 4|A|$.
 
-Solution video: C4-V158 (specification under Video specifications).
-
 Solution:
 1. Multiply every entry by $2$: $2A = \begin{bmatrix}2 & 4\\8 & 4\end{bmatrix}$.
 2. Left side: $|2A| = (2)(4) - (8)(4) = 8 - 32 = -24$.
@@ -1829,17 +1282,15 @@ Solution:
 
 Answer: $|2A| = -24 = 4|A|$, hence proved.
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 4.1, Q5** (medium, p81, (a) solved in a video)
+**Exercise 4.1, Q5** (medium, p81, (a) fully worked solution)
 
 Evaluate the determinants:  
 (i) $\begin{vmatrix}3 & -1 & -2\\0 & 0 & -1\\3 & -5 & 0\end{vmatrix}$  
 (ii) $\begin{vmatrix}3 & -4 & 5\\1 & 1 & -2\\2 & 3 & 1\end{vmatrix}$  
 (iii) $\begin{vmatrix}0 & 1 & 2\\-1 & 0 & -3\\-2 & 3 & 0\end{vmatrix}$  
 (iv) $\begin{vmatrix}2 & -1 & -2\\0 & 2 & -1\\3 & -5 & 0\end{vmatrix}$
-
-Solution video: C4-V160 (specification under Video specifications).
 
 Solution:
 1. (i) Expand along $R_2$, which has two zeros: $-(-1)\begin{vmatrix}3 & -1\\3 & -5\end{vmatrix} = 1(-15 + 3) = -12$.
@@ -1849,13 +1300,11 @@ Solution:
 
 Answer: (i) $-12$. (ii) $46$. (iii) $0$. (iv) $5$
 
-**Exercise 4.1, Q7** (medium, p82, (a) solved in a video)
+**Exercise 4.1, Q7** (medium, p82, (a) fully worked solution)
 
 Find values of $x$, if  
 (i) $\begin{vmatrix}2 & 4\\5 & 1\end{vmatrix} = \begin{vmatrix}2x & 4\\6 & x\end{vmatrix}$  
 (ii) $\begin{vmatrix}2 & 3\\4 & 5\end{vmatrix} = \begin{vmatrix}x & 3\\2x & 5\end{vmatrix}$
-
-Solution video: C4-V162 (specification under Video specifications).
 
 Solution:
 1. (i) Expand both sides: $2 - 20 = 2x^2 - 24$.
@@ -2190,292 +1639,6 @@ Concept image slot: *One formula, three uses*. A concept map with the area deter
 1. The determinant in the area formula equals $-18$. What is the area of the triangle? Answer: $9$ square units
 2. Find the area of the triangle with vertices $(-1, 0)$, $(1, 0)$ and $(0, 4)$. Answer: $4$ square units
 
-#### Video C4-V251: Solved: Area from Three Vertices
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V251 (slot M2.S13.T13.C40.VID1) |
-| 2. Title | Solved: Area from Three Vertices |
-| 3. Covered concept | Finding the area of a triangle with given vertices |
-| 4. Book pages | 82 to 83 |
-| 5. Learning objective | Find the area of a triangle from the coordinates of its vertices using a determinant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 6 |
-| 11. Key takeaway | One row per vertex, a column of ones, one half in front. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the area of the triangle whose vertices are three, eight; minus four, two; and five, one. Pause and try it. | Vertices $(3, 8)$, $(-4, 2)$, $(5, 1)$. |
-| 0:30-1:10 | Place one vertex in each row, followed by the number one, and keep the half in front. We expand along the first row. | $\Delta = \frac{1}{2}\begin{vmatrix}3 & 8 & 1\\-4 & 2 & 1\\5 & 1 & 1\end{vmatrix}$ |
-| 1:10-2:05 | Signs plus, minus, plus. Three times one, then minus eight times minus nine, then one times minus fourteen. Pause and total them. | $= \frac{1}{2}[3(2 - 1) - 8(-4 - 5) + 1(-4 - 10)]$ |
-| 2:05-2:45 | Three plus seventy two minus fourteen is sixty one. The area is sixty one halves square units. The value is positive, so it needs no change of sign. | $= \frac{1}{2}(3 + 72 - 14) = \frac{61}{2}$ |
-
-**8. Equations and diagrams**
-
-- $\Delta = \frac{1}{2}(3 + 72 - 14) = \frac{61}{2}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Which determinant will you write, and what factor goes in front? | Rows $(x, y, 1)$ for the three vertices, with the factor $\frac{1}{2}$. |
-| 2:00 | Total the three terms and state the area. | $\frac{61}{2}$ square units |
-
-**13. Post-video check**
-
-1. Find the area of the triangle with vertices $(2, 3)$, $(-1, 0)$ and $(2, -4)$. Answer: $\frac{21}{2}$ square units
-2. Find the area of the triangle with vertices $(0, 0)$, $(5, 2)$ and $(1, 4)$. Answer: $9$ square units
-
-#### Video C4-V252: Solved: A Line and a Third Point
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V252 (slot M2.S15.T15.C43.VID1) |
-| 2. Title | Solved: A Line and a Third Point |
-| 3. Covered concept | Equation of a line by determinants and a point from a given area |
-| 4. Book pages | 83 |
-| 5. Learning objective | Find the equation of a line by determinants and then an unknown coordinate from a given area. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 7 |
-| 11. Key takeaway | Zero area gives the line; a given area gives two values, one for each sign. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the equation of the line joining A, one, three, and B, zero, zero, using determinants. Then find k if D, k, zero, is a point such that the area of triangle ABD is three square units. Pause and plan both parts. | $A(1, 3)$, $B(0, 0)$, $D(k, 0)$; area of $ABD$ is $3$. |
-| 0:35-1:15 | Take any point P, x, y, on the line AB. Pause: what is the area of triangle ABP, and why? | $P(x, y)$ drawn on the line through $A$ and $B$. |
-| 1:15-2:00 | A, B and P are collinear, so the area is zero. Expand along the first row, where two zeros leave one term. | $\frac{1}{2}\begin{vmatrix}0 & 0 & 1\\1 & 3 & 1\\x & y & 1\end{vmatrix} = 0$, so $\frac{1}{2}(y - 3x) = 0$. |
-| 2:00-2:50 | So the line is y equals three x. For the second part the area is three, so half the determinant is plus three or minus three. Pause, expand along the second row and solve. | $y = 3x$; $\frac{1}{2}\begin{vmatrix}1 & 3 & 1\\0 & 0 & 1\\k & 0 & 1\end{vmatrix} = \pm 3$ |
-| 2:50-3:30 | The only non zero entry of row two sits in an odd position, and half the determinant is three k over two. So k is plus or minus two. | $\frac{3k}{2} = \pm 3$, so $k = \pm 2$. |
-
-**8. Equations and diagrams**
-
-- $y = 3x$
-- $\frac{3k}{2} = \pm 3 \Rightarrow k = \pm 2$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. What condition on a moving point will give the equation of the line? | The triangle formed with $A$ and $B$ has area zero. |
-| 1:10 | What is the area of triangle $ABP$, and why? | $0$, because $A$, $B$ and $P$ are collinear. |
-| 2:45 | Solve for $k$. | $k = \pm 2$ |
-
-**13. Post-video check**
-
-1. Use a determinant to find the equation of the line joining $(0, 0)$ and $(2, 5)$. Answer: $5x - 2y = 0$
-2. The area of the triangle with vertices $(0, 0)$, $(1, 4)$ and $(k, 0)$ is $6$ square units. Find $k$. Answer: $k = \pm 3$
-
-#### Video C4-V253: Solved: Three Areas
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V253 (slot M2.S16.T16.C45.VID1) |
-| 2. Title | Solved: Three Areas |
-| 3. Covered concept | Areas of three triangles with given vertices |
-| 4. Book pages | 83 |
-| 5. Learning objective | Find areas of triangles from vertex coordinates, including a case where the determinant is negative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.2 Q1 |
-| 11. Key takeaway | The determinant may be negative; the area is its half taken in absolute value. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the area of each triangle. One: vertices one, zero; six, zero; four, three. Two: two, seven; one, one; ten, eight. Three: minus two, minus three; three, two; minus one, minus eight. Pause and try. | (i) $(1, 0)$, $(6, 0)$, $(4, 3)$ (ii) $(2, 7)$, $(1, 1)$, $(10, 8)$ (iii) $(-2, -3)$, $(3, 2)$, $(-1, -8)$ |
-| 0:35-1:25 | For the first triangle, write the determinant and expand along the first row. Pause and finish. | (i) $\frac{1}{2}\begin{vmatrix}1 & 0 & 1\\6 & 0 & 1\\4 & 3 & 1\end{vmatrix} = \frac{1}{2}[1(0 - 3) - 0 + 1(18 - 0)]$ |
-| 1:25-2:15 | It is fifteen halves. For the second, set up the same way. Pause and finish. | (i) $\frac{15}{2}$. (ii) $\frac{1}{2}[2(1 - 8) - 7(1 - 10) + 1(8 - 10)]$ |
-| 2:15-3:05 | The second is forty seven halves. In the third, watch every double negative. Pause and finish. | (ii) $\frac{47}{2}$. (iii) $\frac{1}{2}[-2(2 + 8) + 3(3 + 1) + 1(-24 + 2)]$ |
-| 3:05-3:45 | The bracket is minus twenty plus twelve minus twenty two, minus thirty, so half of it is minus fifteen. An area is positive, so the area is fifteen square units. | (iii) $\frac{1}{2}(-30) = -15$, area $= 15$. |
-
-**8. Equations and diagrams**
-
-- (i) $\frac{15}{2}$ (ii) $\frac{47}{2}$ (iii) $15$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try all three. What will you do if a value comes out negative? | Take its absolute value. |
-| 1:20 | Finish part (i). | $\frac{15}{2}$ square units |
-| 2:10 | Finish part (ii). | $\frac{47}{2}$ square units |
-| 3:00 | Finish part (iii). What is the area? | $15$ square units |
-
-**13. Post-video check**
-
-1. Find the area of the triangle with vertices $(0, 0)$, $(7, 0)$ and $(2, 6)$. Answer: $21$ square units
-2. Find the area of the triangle with vertices $(1, 1)$, $(3, 4)$ and $(5, 2)$. Answer: $5$ square units
-
-#### Video C4-V254: Solved: Three Points on a Line
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V254 (slot M2.S16.T16.C47.VID1) |
-| 2. Title | Solved: Three Points on a Line |
-| 3. Covered concept | Proving collinearity with the area determinant |
-| 4. Book pages | 83 |
-| 5. Learning objective | Prove that three points with literal coordinates are collinear by showing that the area determinant vanishes. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.2 Q2 |
-| 11. Key takeaway | To prove collinearity, show that the area determinant is identically zero. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Show that the points A, with coordinates a and b plus c; B, with b and c plus a; and C, with c and a plus b, are collinear. Pause and think what has to be shown. | $A(a, b + c)$, $B(b, c + a)$, $C(c, a + b)$. |
-| 0:35-1:15 | Collinear points enclose no area, so we show that the area determinant is zero. Write it with one row for each point. | $\begin{vmatrix}a & b + c & 1\\b & c + a & 1\\c & a + b & 1\end{vmatrix}$ |
-| 1:15-2:15 | The third column is all ones, so expand along it with signs plus, minus, plus. Pause and work out the three small determinants. | $= \begin{vmatrix}b & c + a\\c & a + b\end{vmatrix} - \begin{vmatrix}a & b + c\\c & a + b\end{vmatrix} + \begin{vmatrix}a & b + c\\b & c + a\end{vmatrix}$ |
-| 2:15-3:00 | Here they are, each kept in its own bracket. Pause and add them, cancelling in pairs. | $= (ab + b^2 - c^2 - ac) - (a^2 + ab - bc - c^2) + (ac + a^2 - b^2 - bc)$ |
-| 3:00-3:30 | Every term meets its opposite, so the sum is zero. The area is zero and the three points are collinear for all values of a, b and c. | $= 0$, so $A$, $B$, $C$ are collinear. |
-
-**8. Equations and diagrams**
-
-- $\begin{vmatrix}a & b + c & 1\\b & c + a & 1\\c & a + b & 1\end{vmatrix} = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | What must you show about the triangle $ABC$? | Its area is zero. |
-| 2:10 | Evaluate $\begin{vmatrix}b & c + a\\c & a + b\end{vmatrix}$. | $ab + b^2 - c^2 - ac$ |
-| 2:55 | Add the three brackets. What is the total? | $0$ |
-
-**13. Post-video check**
-
-1. Are the points $(1, 4)$, $(3, 8)$ and $(6, 14)$ collinear? Answer: Yes, their area determinant is $0$.
-2. For which $k$ are the points $(1, 1)$, $(2, 3)$ and $(4, k)$ collinear? Answer: $k = 7$
-
-#### Video C4-V255: Solved: A Given Area, Two Values of k
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V255 (slot M2.S16.T16.C49.VID1) |
-| 2. Title | Solved: A Given Area, Two Values of k |
-| 3. Covered concept | Finding unknown coordinates from a given area |
-| 4. Book pages | 83 |
-| 5. Learning objective | Find all values of an unknown coordinate for which a triangle has a given area. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.2 Q3 |
-| 11. Key takeaway | A given area always leads to two equations, one for each sign. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The area of a triangle is four square units. Find the values of k if the vertices are: part one, k, zero; four, zero; zero, two. Part two, minus two, zero; zero, four; zero, k. Pause and try part one. | Area $4$. (i) $(k, 0)$, $(4, 0)$, $(0, 2)$ (ii) $(-2, 0)$, $(0, 4)$, $(0, k)$ |
-| 0:35-1:25 | Because the area is given, half the determinant is plus four or minus four. The second column has two zeros, so we expand along it. | (i) $\frac{1}{2}\begin{vmatrix}k & 0 & 1\\4 & 0 & 1\\0 & 2 & 1\end{vmatrix} = \pm 4$ |
-| 1:25-2:10 | Half the determinant is four minus k. Pause and solve both cases. | (i) $\frac{1}{2}[-2(k - 4)] = 4 - k = \pm 4$ |
-| 2:10-3:00 | With plus four, k is zero. With minus four, k is eight. Now part two: the first column has two zeros. Pause and finish part two. | (i) $k = 0$ or $k = 8$. (ii) $\frac{1}{2}\begin{vmatrix}-2 & 0 & 1\\0 & 4 & 1\\0 & k & 1\end{vmatrix} = \pm 4$ |
-| 3:00-3:45 | The determinant is minus two times four minus k, so half of it is k minus four. Then k minus four is plus or minus four, and k is eight or zero. | (ii) $\frac{1}{2}[-2(4 - k)] = k - 4 = \pm 4$, so $k = 8$ or $k = 0$. |
-
-**8. Equations and diagrams**
-
-- (i) $4 - k = \pm 4$
-- (ii) $k - 4 = \pm 4$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | The area is given as $4$. What equation will you write? | Half of the determinant equals $\pm 4$. |
-| 2:05 | Solve $4 - k = \pm 4$. | $k = 0$ or $k = 8$ |
-| 2:55 | Find the values of $k$ in part (ii). | $k = 0$ or $k = 8$ |
-
-**13. Post-video check**
-
-1. The area of the triangle with vertices $(k, 0)$, $(3, 0)$ and $(0, 4)$ is $6$ square units. Find $k$. Answer: $k = 0$ or $k = 6$
-2. The area of the triangle with vertices $(0, 0)$, $(0, 5)$ and $(k, 1)$ is $5$ square units. Find $k$. Answer: $k = \pm 2$
-
-#### Video C4-V256: Solved: Two Lines by Determinants
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V256 (slot M2.S16.T16.C51.VID1) |
-| 2. Title | Solved: Two Lines by Determinants |
-| 3. Covered concept | Equations of lines through two points |
-| 4. Book pages | 83 |
-| 5. Learning objective | Find the equations of two lines through given points using determinants. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.2 Q4 |
-| 11. Key takeaway | Put a general point in the first row, set the determinant to zero and expand along that row. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Using determinants, find the equation of the line joining one, two and three, six, and then the line joining three, one and nine, three. Pause and try. | (i) $(1, 2)$, $(3, 6)$ (ii) $(3, 1)$, $(9, 3)$ |
-| 0:30-1:15 | Let x, y be any point on the first line. The three points are collinear, so the determinant is zero. Pause and expand along the first row. | (i) $\begin{vmatrix}x & y & 1\\1 & 2 & 1\\3 & 6 & 1\end{vmatrix} = 0$ |
-| 1:15-2:00 | We get minus four x plus two y equals zero, so y equals two x. Set up the second line in the same way and pause to finish it. | (i) $-4x + 2y = 0$, $y = 2x$. (ii) $\begin{vmatrix}x & y & 1\\3 & 1 & 1\\9 & 3 & 1\end{vmatrix} = 0$ |
-| 2:00-2:45 | Expanding gives minus two x plus six y equals zero, that is x minus three y equals zero. Test the given points to be sure. | (ii) $-2x + 6y = 0$, $x - 3y = 0$. |
-
-**8. Equations and diagrams**
-
-- (i) $y = 2x$
-- (ii) $x - 3y = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | What do you set equal to zero, and why? | The area determinant of a general point with the two given points, because the three are collinear. |
-| 1:10 | Expand the first determinant. What is the line? | $y = 2x$ |
-| 1:55 | Find the second line. | $x - 3y = 0$ |
-
-**13. Post-video check**
-
-1. Use a determinant to find the equation of the line joining $(2, 3)$ and $(4, 7)$. Answer: $y = 2x - 1$
-2. Use a determinant to find the equation of the line joining $(5, 2)$ and $(10, 4)$. Answer: $2x - 5y = 0$
-
-#### Video C4-V257: Solved: Choose the Values of k
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V257 (slot M2.S16.T16.C53.VID1) |
-| 2. Title | Solved: Choose the Values of k |
-| 3. Covered concept | A multiple choice question on a given area |
-| 4. Book pages | 83 |
-| 5. Learning objective | Determine all values of an unknown vertex coordinate for a triangle of given area. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.2 Q5 |
-| 11. Key takeaway | Solve with both signs before comparing with the options. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | The area of a triangle is thirty five square units, with vertices two, minus six; five, four; and k, four. Then k is: A, twelve; B, minus two; C, minus twelve and minus two; D, twelve and minus two. Pause and try. | Area $35$; $(2, -6)$, $(5, 4)$, $(k, 4)$. (A) $12$ (B) $-2$ (C) $-12, -2$ (D) $12, -2$ |
-| 0:35-1:15 | Half the determinant is plus or minus thirty five. We expand along the first row. | $\frac{1}{2}\begin{vmatrix}2 & -6 & 1\\5 & 4 & 1\\k & 4 & 1\end{vmatrix} = \pm 35$ |
-| 1:15-2:05 | The three terms are zero, six times five minus k, and twenty minus four k. Pause, simplify and solve. | $\frac{1}{2}[2(4 - 4) + 6(5 - k) + 1(20 - 4k)] = \pm 35$ |
-| 2:05-3:00 | Half of fifty minus ten k is twenty five minus five k. Plus thirty five gives k equals minus two; minus thirty five gives k equals twelve. The answer is option D. | $25 - 5k = \pm 35$, so $k = -2$ or $12$: option (D). |
-
-**8. Equations and diagrams**
-
-- $25 - 5k = \pm 35$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | How many equations in $k$ do you expect, and why? | Two, because the determinant may be positive or negative. |
-| 2:00 | Solve for $k$ and choose the option. | $k = 12$ or $-2$, option (D) |
-
-**13. Post-video check**
-
-1. The area of the triangle with vertices $(0, 0)$, $(4, 2)$ and $(k, 6)$ is $8$ square units. Find $k$. Answer: $k = 4$ or $k = 20$
-2. The area of the triangle with vertices $(1, 0)$, $(k, 0)$ and $(1, 3)$ is $3$ square units. Find $k$. Answer: $k = 3$ or $k = -1$
-
 ### Tool specifications
 
 #### Tool M12-CH04-T07: Survey a Plot by Triangles
@@ -2716,8 +1879,6 @@ Find the area of the triangle whose vertices are $(3, 8)$, $(-4, 2)$ and $(5, 1)
 
 Diagram slot (solution side): *Triangle with the three given vertices*. Coordinate axes with the triangle whose vertices are $(3, 8)$, $(-4, 2)$ and $(5, 1)$, shaded and tagged with its area. Drawing: White background, 16:9. Axes with equal unit length, x from −5 to 6 and y from −1 to 9, integer tick labels, axis names 'x' and 'y', origin 'O'. Plot solid dots at (3, 8), (−4, 2) and (5, 1). Join them with straight blue (#0072B2) segments and tint the interior light blue. Label the dots '(3, 8)', '(−4, 2)' and '(5, 1)', outside the triangle. Inside the triangle write 'area 61/2' in green #009E73.
 
-Solution video: C4-V251 (specification under Video specifications).
-
 Solution:
 1. The area of the triangle is $\Delta = \frac{1}{2}\begin{vmatrix}3 & 8 & 1\\-4 & 2 & 1\\5 & 1 & 1\end{vmatrix}$.
 2. Expand along $R_1$: $\Delta = \frac{1}{2}[3(2 - 1) - 8(-4 - 5) + 1(-4 - 10)]$
@@ -2730,8 +1891,6 @@ Answer: $\frac{61}{2}$ square units
 Find the equation of the line joining $A(1, 3)$ and $B(0, 0)$ using determinants and find $k$ if $D(k, 0)$ is a point such that area of triangle $ABD$ is $3$ sq units.
 
 Diagram slot (solution side): *Line AB and two positions of D*. Coordinate axes with the line $y = 3x$ through $B(0, 0)$ and $A(1, 3)$, and the two points $D(2, 0)$ and $D(-2, 0)$, each forming with $A$ and $B$ a triangle of area $3$ square units. Drawing: White background, 16:9. Axes with equal unit length, x from −3 to 3 and y from −1 to 4, integer tick labels, axis names 'x' and 'y'. Draw the line y = 3x in blue #0072B2 from (−0.25, −0.75) to (1.25, 3.75), tagged 'y = 3x'. Solid dots 'A(1, 3)' and 'B(0, 0)'. Solid dots at (2, 0) labelled 'D(2, 0)' and at (−2, 0) labelled 'D(−2, 0)'. Triangle with vertices A, B, (2, 0) tinted light orange (#E69F00) and tagged 'area 3'; triangle with vertices A, B, (−2, 0) tinted light green (#009E73) and tagged 'area 3'.
-
-Solution video: C4-V252 (specification under Video specifications).
 
 Solution:
 1. Let $P(x, y)$ be any point on $AB$. Since $A$, $B$ and $P$ are collinear, the area of triangle $ABP$ is zero.
@@ -2749,8 +1908,6 @@ Answer: The line $AB$ is $y = 3x$, and $k = \pm 2$.
 
 Show that points  
 $A(a, b + c)$, $B(b, c + a)$, $C(c, a + b)$ are collinear.
-
-Solution video: C4-V254 (specification under Video specifications).
 
 Hints:
 1. What is the area of a triangle whose three vertices lie on one line?
@@ -2777,8 +1934,6 @@ If area of triangle is $35$ sq units with vertices $(2, -6)$, $(5, 4)$ and $(k, 
 (B) $-2$  
 (C) $-12, -2$  
 (D) $12, -2$
-
-Solution video: C4-V257 (specification under Video specifications).
 
 Hints:
 1. The area is given. What are the two possible values of half the determinant?
@@ -2807,8 +1962,6 @@ Find area of the triangle with vertices at the point given in each of the follow
 (ii) $(2, 7)$, $(1, 1)$, $(10, 8)$  
 (iii) $(-2, -3)$, $(3, 2)$, $(-1, -8)$
 
-Solution video: C4-V253 (specification under Video specifications).
-
 Solution:
 1. (i) $\frac{1}{2}\begin{vmatrix}1 & 0 & 1\\6 & 0 & 1\\4 & 3 & 1\end{vmatrix} = \frac{1}{2}[1(0 - 3) - 0 + 1(18 - 0)] = \frac{15}{2}$.
 2. (ii) $\frac{1}{2}\begin{vmatrix}2 & 7 & 1\\1 & 1 & 1\\10 & 8 & 1\end{vmatrix} = \frac{1}{2}[2(1 - 8) - 7(1 - 10) + 1(8 - 10)] = \frac{1}{2}(-14 + 63 - 2) = \frac{47}{2}$.
@@ -2822,8 +1975,6 @@ Answer: (i) $\frac{15}{2}$ square units. (ii) $\frac{47}{2}$ square units. (iii)
 (i) Find equation of line joining $(1, 2)$ and $(3, 6)$ using determinants.  
 (ii) Find equation of line joining $(3, 1)$ and $(9, 3)$ using determinants.
 
-Solution video: C4-V256 (specification under Video specifications).
-
 Solution:
 1. Let $P(x, y)$ be any point on the line. It is collinear with the two given points, so the area determinant is zero.
 2. (i) $\begin{vmatrix}x & y & 1\\1 & 2 & 1\\3 & 6 & 1\end{vmatrix} = 0$ gives $x(2 - 6) - y(1 - 3) + 1(6 - 6) = 0$, that is $-4x + 2y = 0$ or $y = 2x$.
@@ -2831,17 +1982,15 @@ Solution:
 
 Answer: (i) $y = 2x$. (ii) $x - 3y = 0$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 4.2, Q3** (medium, p83, (a) solved in a video)
+**Exercise 4.2, Q3** (medium, p83, (a) fully worked solution)
 
 Find values of $k$ if area of triangle is $4$ sq. units and vertices are  
 (i) $(k, 0)$, $(4, 0)$, $(0, 2)$  
 (ii) $(-2, 0)$, $(0, 4)$, $(0, k)$
 
 Diagram slot (solution side): *Two values of k in each part*. Two coordinate panels. The first shows the points $(4, 0)$ and $(0, 2)$ with the third vertex at $(0, 0)$ or at $(8, 0)$. The second shows $(-2, 0)$ and $(0, 4)$ with the third vertex at $(0, 0)$ or at $(0, 8)$. Drawing: White background, 16:9, two panels side by side, each with equal unit length on both axes, integer ticks without crowding and axis names 'x' and 'y'. Left panel headed '(i)': x from −1 to 9, y from −1 to 3. Dots at (4, 0), (0, 2), (0, 0) and (8, 0), labelled '(4, 0)', '(0, 2)', '(0, 0)' and '(8, 0)'. Triangle (0, 0), (4, 0), (0, 2) tinted light blue (#0072B2); triangle (8, 0), (4, 0), (0, 2) tinted light orange (#E69F00). Right panel headed '(ii)': x from −3 to 2, y from −1 to 9. Dots at (−2, 0), (0, 4), (0, 0) and (0, 8), labelled '(−2, 0)', '(0, 4)', '(0, 0)' and '(0, 8)'. Triangle (−2, 0), (0, 4), (0, 0) tinted light blue; triangle (−2, 0), (0, 4), (0, 8) tinted light orange. Under each panel 'area 4 each'.
-
-Solution video: C4-V255 (specification under Video specifications).
 
 Solution:
 1. The area is given, so half of the determinant equals $\pm 4$.
@@ -3246,380 +2395,6 @@ Concept image slot: *Minors, cofactors and two sums*. A flow from element to min
 1. In $\begin{vmatrix}1 & 6\\2 & 5\end{vmatrix}$, what is the cofactor of $6$? Answer: $-2$
 2. For $\begin{vmatrix}1 & 6\\2 & 5\end{vmatrix}$, find $a_{21}A_{11} + a_{22}A_{12}$. Answer: $0$
 
-#### Video C4-V351: Solved: One Minor
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V351 (slot M3.S19.T19.C57.VID1) |
-| 2. Title | Solved: One Minor |
-| 3. Covered concept | Finding the minor of a given element |
-| 4. Book pages | 84 |
-| 5. Learning objective | Locate an element and evaluate its minor. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 8 |
-| 11. Key takeaway | Name the position first, then delete that row and column. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the minor of the element six in the determinant with rows one, two, three; four, five, six; seven, eight, nine. Pause and try. | $\Delta = \begin{vmatrix}1 & 2 & 3\\4 & 5 & 6\\7 & 8 & 9\end{vmatrix}$. Minor of $6$. |
-| 0:30-1:05 | First give the element its address. Pause and name the row and column of six. | The element $6$ is circled. |
-| 1:05-1:35 | Row two, column three, so we want M two three. Delete that row and that column. Pause and evaluate what is left. | $M_{23} = \begin{vmatrix}1 & 2\\7 & 8\end{vmatrix}$ |
-| 1:35-2:00 | Eight minus fourteen is minus six. That is the minor of six. | $M_{23} = 8 - 14 = -6$ |
-
-**8. Equations and diagrams**
-
-- $M_{23} = \begin{vmatrix}1 & 2\\7 & 8\end{vmatrix} = -6$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Which parts of the determinant will you delete? | The row and the column that contain $6$. |
-| 1:00 | In which row and column does $6$ lie? | Row $2$, column $3$. |
-| 1:30 | Evaluate $M_{23}$. | $-6$ |
-
-**13. Post-video check**
-
-1. In $\begin{vmatrix}2 & 1 & 3\\5 & 4 & 7\\6 & 9 & 8\end{vmatrix}$, find the minor of the element $7$. Answer: $12$
-2. In $\begin{vmatrix}0 & 2 & 4\\1 & 3 & 5\\6 & 7 & 8\end{vmatrix}$, find $M_{31}$. Answer: $-2$
-
-#### Video C4-V352: Solved: All Minors and Cofactors, Order Two
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V352 (slot M3.S21.T21.C60.VID1) |
-| 2. Title | Solved: All Minors and Cofactors, Order Two |
-| 3. Covered concept | Minors and cofactors of a determinant of order two |
-| 4. Book pages | 84 |
-| 5. Learning objective | Write all minors and cofactors of a determinant of order two. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 9 |
-| 11. Key takeaway | For order two each minor is the opposite entry; only the off diagonal cofactors change sign. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the minors and cofactors of all the elements of the determinant with rows one, minus two and four, three. Pause and try. | $\begin{vmatrix}1 & -2\\4 & 3\end{vmatrix}$ |
-| 0:30-1:10 | In order two, deleting a row and a column leaves a single entry. So each minor is simply the entry diagonally opposite. Pause and list all four. | Four empty boxes $M_{11}$, $M_{12}$, $M_{21}$, $M_{22}$. |
-| 1:10-1:55 | The minors are three, four, minus two and one. Now attach the position signs. Pause and write the four cofactors. | $M_{11} = 3$, $M_{12} = 4$, $M_{21} = -2$, $M_{22} = 1$. |
-| 1:55-2:45 | Positions one, one and two, two are even, so their cofactors equal the minors. The other two change sign. The cofactors are three, minus four, two and one. | $A_{11} = 3$, $A_{12} = -4$, $A_{21} = 2$, $A_{22} = 1$. |
-
-**8. Equations and diagrams**
-
-- $A_{ij} = (-1)^{i+j}M_{ij}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. After deleting one row and one column, how many entries remain? | One. |
-| 1:05 | List the four minors. | $3$, $4$, $-2$, $1$ |
-| 1:50 | List the four cofactors. | $3$, $-4$, $2$, $1$ |
-
-**13. Post-video check**
-
-1. In $\begin{vmatrix}3 & -1\\5 & 2\end{vmatrix}$, what is the cofactor of $-1$? Answer: $-5$
-2. In $\begin{vmatrix}0 & 6\\-7 & 4\end{vmatrix}$, find $A_{21}$. Answer: $-6$
-
-#### Video C4-V353: Solved: Minors with Letters
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V353 (slot M3.S21.T21.C62.VID1) |
-| 2. Title | Solved: Minors with Letters |
-| 3. Covered concept | Minors and cofactors of two elements of a general determinant |
-| 4. Book pages | 85 |
-| 5. Learning objective | Express minors and cofactors of elements of a general determinant of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 10 |
-| 11. Key takeaway | The same two steps, delete and sign, work with letters as with numbers. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the minors and cofactors of the elements a one one and a two one in the general determinant of order three. Pause and try. | $\Delta = \begin{vmatrix}a_{11} & a_{12} & a_{13}\\a_{21} & a_{22} & a_{23}\\a_{31} & a_{32} & a_{33}\end{vmatrix}$ |
-| 0:30-1:10 | For a one one, cross out the first row and first column. Pause, write the minor and expand it. | Row $1$ and column $1$ struck out. |
-| 1:10-1:45 | Here it is. Position one, one is even, so the cofactor equals the minor. | $M_{11} = a_{22}a_{33} - a_{23}a_{32} = A_{11}$ |
-| 1:45-2:15 | Now a two one: cross out the second row and the first column. Pause and give both the minor and the cofactor. | Row $2$ and column $1$ struck out. |
-| 2:15-2:45 | The minor is a one two a three three minus a one three a three two. Position two, one is odd, so the cofactor reverses both signs. | $M_{21} = a_{12}a_{33} - a_{13}a_{32}$, $A_{21} = -a_{12}a_{33} + a_{13}a_{32}$. |
-
-**8. Equations and diagrams**
-
-- $A_{21} = (-1)^{2+1}M_{21}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Which row and column do you delete for $a_{21}$? | Row $2$ and column $1$. |
-| 1:05 | Write $M_{11}$ in expanded form. | $a_{22}a_{33} - a_{23}a_{32}$ |
-| 2:10 | Give $M_{21}$ and $A_{21}$. | $M_{21} = a_{12}a_{33} - a_{13}a_{32}$ and $A_{21} = a_{13}a_{32} - a_{12}a_{33}$. |
-
-**13. Post-video check**
-
-1. For the general determinant of order three, write $A_{12}$. Answer: $a_{23}a_{31} - a_{21}a_{33}$
-2. For the general determinant of order three, write $A_{33}$. Answer: $a_{11}a_{22} - a_{12}a_{21}$
-
-#### Video C4-V354: Solved: Nine Cofactors and a Zero
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V354 (slot M3.S23.T23.C66.VID1) |
-| 2. Title | Solved: Nine Cofactors and a Zero |
-| 3. Covered concept | All minors and cofactors of a determinant and a mismatched sum |
-| 4. Book pages | 86 |
-| 5. Learning objective | Compute all minors and cofactors of a determinant of order three and verify a mismatched sum is zero. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 11 |
-| 11. Key takeaway | Organise the nine minors row by row; a row paired with the cofactors of another row adds to zero. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Find the minors and cofactors of all elements of the determinant with rows two, minus three, five; six, zero, four; one, five, minus seven. Then verify that a one one A three one plus a one two A three two plus a one three A three three equals zero. Pause and try. | $\begin{vmatrix}2 & -3 & 5\\6 & 0 & 4\\1 & 5 & -7\end{vmatrix}$ |
-| 0:35-1:30 | Work row by row. For the first row the minors are minus twenty, minus forty six and thirty. Signs plus, minus, plus give the cofactors minus twenty, forty six, thirty. | $M_{11} = -20$, $M_{12} = -46$, $M_{13} = 30$; $A_{11} = -20$, $A_{12} = 46$, $A_{13} = 30$. |
-| 1:30-2:20 | Pause and do the second row yourself. Its signs are minus, plus, minus. | $M_{21} = \begin{vmatrix}-3 & 5\\5 & -7\end{vmatrix}$, $M_{22} = \begin{vmatrix}2 & 5\\1 & -7\end{vmatrix}$, $M_{23} = \begin{vmatrix}2 & -3\\1 & 5\end{vmatrix}$ |
-| 2:20-3:05 | The minors are minus four, minus nineteen and thirteen, so the cofactors are four, minus nineteen, minus thirteen. Now pause and find the three cofactors of the third row. | $A_{21} = 4$, $A_{22} = -19$, $A_{23} = -13$. |
-| 3:05-3:35 | The third row minors are minus twelve, minus twenty two and eighteen, with cofactors minus twelve, twenty two, eighteen. Pause and form the required sum. | $A_{31} = -12$, $A_{32} = 22$, $A_{33} = 18$. |
-| 3:35-4:00 | Two times minus twelve, minus three times twenty two, five times eighteen: minus twenty four minus sixty six plus ninety, which is zero. | $2(-12) + (-3)(22) + 5(18) = 0$ |
-
-**8. Equations and diagrams**
-
-- $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33} = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. How many minors have to be found? | Nine. |
-| 1:40 | Find the three cofactors of the second row. | $4$, $-19$, $-13$ |
-| 3:00 | Find the three cofactors of the third row. | $-12$, $22$, $18$ |
-| 3:32 | Evaluate $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}$. | $0$ |
-
-**13. Post-video check**
-
-1. In $\begin{vmatrix}1 & 2 & 0\\3 & 1 & 4\\0 & 5 & 2\end{vmatrix}$, find $A_{31}$. Answer: $8$
-2. For the same determinant $\begin{vmatrix}1 & 2 & 0\\3 & 1 & 4\\0 & 5 & 2\end{vmatrix}$, find $a_{21}A_{31} + a_{22}A_{32} + a_{23}A_{33}$. Answer: $0$
-
-#### Video C4-V355: Solved: Minors and Cofactors, Two Cases
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V355 (slot M3.S24.T24.C68.VID1) |
-| 2. Title | Solved: Minors and Cofactors, Two Cases |
-| 3. Covered concept | Minors and cofactors of determinants of order two |
-| 4. Book pages | 87 |
-| 5. Learning objective | Write minors and cofactors for a numerical and a literal determinant of order two. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.3 Q1 |
-| 11. Key takeaway | Read each element by position, not by alphabetical order. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Write the minors and cofactors of the elements of two determinants: rows two, minus four and zero, three; and rows a, c and b, d. Pause and try. | (i) $\begin{vmatrix}2 & -4\\0 & 3\end{vmatrix}$ (ii) $\begin{vmatrix}a & c\\b & d\end{vmatrix}$ |
-| 0:35-1:30 | For the first, each minor is the entry left after deleting a row and a column. Pause and list the minors and then the cofactors. | (i) Boxes for $M_{11}$, $M_{12}$, $M_{21}$, $M_{22}$. |
-| 1:30-2:15 | Minors three, zero, minus four, two. Cofactors three, zero, four, two. Now the second one: look carefully at which letter sits where. Pause and try. | (i) $M$: $3, 0, -4, 2$; $A$: $3, 0, 4, 2$. |
-| 2:15-3:00 | In the second, a one two is c and a two one is b. So the minors are d, b, c, a and the cofactors d, minus b, minus c, a. | (ii) $M_{11} = d$, $M_{12} = b$, $M_{21} = c$, $M_{22} = a$; $A_{11} = d$, $A_{12} = -b$, $A_{21} = -c$, $A_{22} = a$. |
-
-**8. Equations and diagrams**
-
-- $A_{ij} = (-1)^{i+j}M_{ij}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. In part (ii), which letter is the element $a_{12}$? | $c$ |
-| 1:25 | List the minors and cofactors in part (i). | Minors $3, 0, -4, 2$; cofactors $3, 0, 4, 2$. |
-| 2:10 | List the cofactors in part (ii). | $d$, $-b$, $-c$, $a$ |
-
-**13. Post-video check**
-
-1. In $\begin{vmatrix}5 & -2\\1 & 6\end{vmatrix}$, find $A_{12}$. Answer: $-1$
-2. In $\begin{vmatrix}p & q\\r & s\end{vmatrix}$, find $A_{21}$. Answer: $-q$
-
-#### Video C4-V356: Solved: Minors and Cofactors, Order Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V356 (slot M3.S24.T24.C70.VID1) |
-| 2. Title | Solved: Minors and Cofactors, Order Three |
-| 3. Covered concept | All minors and cofactors of two determinants of order three |
-| 4. Book pages | 87 |
-| 5. Learning objective | Write all nine minors and cofactors of determinants of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.3 Q2 |
-| 11. Key takeaway | Find all minors first, then apply the chessboard of signs in one pass. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Write the minors and cofactors of the elements of the identity determinant of order three, and of the determinant with rows one, zero, four; three, five, minus one; zero, one, two. Pause and try. | (i) $\begin{vmatrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{vmatrix}$ (ii) $\begin{vmatrix}1 & 0 & 4\\3 & 5 & -1\\0 & 1 & 2\end{vmatrix}$ |
-| 0:35-1:25 | In the identity, deleting the row and column of a diagonal one leaves a two by two identity. Deleting at an off diagonal place leaves a row or column of zeros. Pause and state all the values. | (i) $M_{11} = \begin{vmatrix}1 & 0\\0 & 1\end{vmatrix}$, $M_{12} = \begin{vmatrix}0 & 0\\0 & 1\end{vmatrix}$ |
-| 1:25-2:20 | Diagonal minors and cofactors are one, all the others zero. Now the second determinant. Pause and find the three minors of its first row. | (i) $M_{11} = M_{22} = M_{33} = 1$, the rest $0$; cofactors the same. |
-| 2:20-3:05 | They are eleven, six and three. For the second row they are minus four, two and one. Pause and find the third row. | (ii) $M_{11} = 11$, $M_{12} = 6$, $M_{13} = 3$; $M_{21} = -4$, $M_{22} = 2$, $M_{23} = 1$. |
-| 3:05-3:35 | The third row gives minus twenty, minus thirteen and five. Pause and apply the sign chart to all nine. | (ii) $M_{31} = -20$, $M_{32} = -13$, $M_{33} = 5$. |
-| 3:35-4:00 | The cofactors change sign exactly in the four odd positions. | $A_{11} = 11$, $A_{12} = -6$, $A_{13} = 3$, $A_{21} = 4$, $A_{22} = 2$, $A_{23} = -1$, $A_{31} = -20$, $A_{32} = 13$, $A_{33} = 5$. |
-
-**8. Equations and diagrams**
-
-- $A_{ij} = (-1)^{i+j}M_{ij}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. In which positions will a cofactor differ in sign from its minor? | Where $i + j$ is odd. |
-| 1:20 | What are the minors of the identity determinant? | $1$ for diagonal positions and $0$ elsewhere. |
-| 2:15 | For part (ii), find $M_{11}$, $M_{12}$, $M_{13}$. | $11$, $6$, $3$ |
-| 3:02 | Find the minors of the third row. | $-20$, $-13$, $5$ |
-| 3:32 | What is the cofactor $A_{32}$? | $13$ |
-
-**13. Post-video check**
-
-1. In $\begin{vmatrix}2 & 0 & 0\\0 & 3 & 0\\0 & 0 & 4\end{vmatrix}$, find $A_{22}$. Answer: $8$
-2. In $\begin{vmatrix}1 & 2 & 0\\0 & 1 & 3\\4 & 0 & 1\end{vmatrix}$, find $A_{31}$. Answer: $6$
-
-#### Video C4-V357: Solved: Expand with the Second Row
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V357 (slot M3.S24.T24.C72.VID1) |
-| 2. Title | Solved: Expand with the Second Row |
-| 3. Covered concept | Evaluating a determinant using cofactors of its second row |
-| 4. Book pages | 87 |
-| 5. Learning objective | Evaluate a determinant of order three using the cofactors of a stated row. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.3 Q3 |
-| 11. Key takeaway | With cofactors the signs are already inside, so the three products are simply added. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Using cofactors of the elements of the second row, evaluate delta with rows five, three, eight; two, zero, one; one, two, three. Pause and try. | $\Delta = \begin{vmatrix}5 & 3 & 8\\2 & 0 & 1\\1 & 2 & 3\end{vmatrix}$ |
-| 0:30-1:10 | The formula is a two one A two one plus a two two A two two plus a two three A two three. The middle element is zero, but its cofactor is easy too. Pause and find A two one. | $\Delta = a_{21}A_{21} + a_{22}A_{22} + a_{23}A_{23}$ |
-| 1:10-1:55 | It is seven. Remember that position two, one is odd. Pause and find the other two cofactors. | $A_{21} = -\begin{vmatrix}3 & 8\\2 & 3\end{vmatrix} = 7$ |
-| 1:55-2:20 | A two two is seven and A two three is minus seven. Pause and form delta. | $A_{22} = \begin{vmatrix}5 & 8\\1 & 3\end{vmatrix} = 7$, $A_{23} = -\begin{vmatrix}5 & 3\\1 & 2\end{vmatrix} = -7$. |
-| 2:20-3:00 | Two times seven plus zero plus one times minus seven gives seven. | $\Delta = 2(7) + 0(7) + 1(-7) = 7$ |
-
-**8. Equations and diagrams**
-
-- $\Delta = a_{21}A_{21} + a_{22}A_{22} + a_{23}A_{23}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Which three products will be added? | Each element of row $2$ times its own cofactor. |
-| 1:05 | Find $A_{21}$. | $7$ |
-| 1:50 | Find $A_{22}$ and $A_{23}$. | $7$ and $-7$ |
-| 2:15 | What is $\Delta$? | $7$ |
-
-**13. Post-video check**
-
-1. Using cofactors of the second row, evaluate $\begin{vmatrix}1 & 2 & 3\\4 & 0 & 5\\6 & 0 & 7\end{vmatrix}$. Answer: $4$
-2. Using cofactors of the third row, evaluate $\begin{vmatrix}2 & 1 & 1\\3 & 4 & 2\\1 & 0 & 5\end{vmatrix}$. Answer: $23$
-
-#### Video C4-V358: Solved: Third Column, Then Factorise
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V358 (slot M3.S24.T24.C74.VID1) |
-| 2. Title | Solved: Third Column, Then Factorise |
-| 3. Covered concept | Evaluating a literal determinant with cofactors of its third column and factorising |
-| 4. Book pages | 87 |
-| 5. Learning objective | Evaluate a determinant with letters using cofactors of the third column and factorise the result. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.3 Q4 |
-| 11. Key takeaway | After the cofactor expansion, group by one letter to bring out a common factor. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Using cofactors of the elements of the third column, evaluate delta with rows one, x, y z; one, y, z x; one, z, x y. Pause and try. | $\Delta = \begin{vmatrix}1 & x & yz\\1 & y & zx\\1 & z & xy\end{vmatrix}$ |
-| 0:30-1:10 | We need A one three, A two three and A three three. Pause and find all three, minding the middle sign. | $\Delta = a_{13}A_{13} + a_{23}A_{23} + a_{33}A_{33}$ |
-| 1:10-1:50 | They are z minus y, x minus z and y minus x. Now multiply each by its element. | $A_{13} = z - y$, $A_{23} = x - z$, $A_{33} = y - x$. |
-| 1:50-2:40 | Open the brackets and collect by powers of x. Every term of the group has z minus y hiding in it. Pause and take it out. | $\Delta = yz(z - y) + zx(x - z) + xy(y - x) = x^2(z - y) - x(z^2 - y^2) + yz(z - y)$ |
-| 2:40-3:15 | Taking z minus y outside leaves a quadratic in x. Pause and factorise it. | $\Delta = (z - y)[x^2 - x(y + z) + yz]$ |
-| 3:15-3:45 | The quadratic is x minus y times x minus z. Rearranging the signs gives the neat form x minus y, y minus z, z minus x. | $\Delta = (z - y)(x - y)(x - z) = (x - y)(y - z)(z - x)$ |
-
-**8. Equations and diagrams**
-
-- $\Delta = yz(z - y) + zx(x - z) + xy(y - x)$
-- $\Delta = (x - y)(y - z)(z - x)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try it. Which elements will you multiply by cofactors? | $yz$, $zx$ and $xy$. |
-| 1:05 | Find $A_{13}$, $A_{23}$, $A_{33}$. | $z - y$, $x - z$, $y - x$ |
-| 2:35 | Take $z - y$ out as a factor. What remains? | $x^2 - x(y + z) + yz$ |
-| 3:10 | Factorise completely. | $(x - y)(y - z)(z - x)$ |
-
-**13. Post-video check**
-
-1. Using cofactors of the third column, evaluate $\begin{vmatrix}1 & 1 & x\\1 & 2 & y\\1 & 3 & z\end{vmatrix}$. Answer: $x - 2y + z$
-2. Using cofactors of the third column, evaluate $\begin{vmatrix}1 & 0 & p\\0 & 1 & q\\1 & 1 & r\end{vmatrix}$. Answer: $r - p - q$
-
-#### Video C4-V359: Solved: Which Sum Is the Determinant?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V359 (slot M3.S24.T24.C76.VID1) |
-| 2. Title | Solved: Which Sum Is the Determinant? |
-| 3. Covered concept | Recognising the correct cofactor expansion |
-| 4. Book pages | 87 |
-| 5. Learning objective | Identify the sum of products that equals a determinant of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.3 Q5 |
-| 11. Key takeaway | Match the suffixes term by term and check that the elements fill one line. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | For the general determinant of order three, with capital A i j the cofactor of a i j, which expression gives delta? Four sums are offered. Pause and choose. | (A) $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}$ (B) $a_{11}A_{11} + a_{12}A_{21} + a_{13}A_{31}$ (C) $a_{21}A_{11} + a_{22}A_{12} + a_{23}A_{13}$ (D) $a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31}$ |
-| 0:35-1:25 | The test is simple: in a correct expansion every element is multiplied by its own cofactor, and the elements come from one line. Pause and check options A and C. | A tick box beside each of the six suffix pairs of options (A) and (C). |
-| 1:25-2:10 | Option A pairs row one with the cofactors of row three, and option C pairs row two with the cofactors of row one. Both sums are zero. Pause and examine B and D. | (A) $= 0$, (C) $= 0$. |
-| 2:10-3:00 | In B the suffixes of element and cofactor disagree in the last two terms. In D each element of the first column carries its own cofactor, so D equals delta. | (D) $a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31} = \Delta$ |
-
-**8. Equations and diagrams**
-
-- $\Delta = a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try it. What must be true of the suffixes in a correct expansion? | Each element and the cofactor beside it have the same suffixes, and the elements fill one row or column. |
-| 1:20 | What are the values of options (A) and (C)? | Both are $0$. |
-| 2:05 | Which option equals the determinant? | Option (D). |
-
-**13. Post-video check**
-
-1. Find the value of $a_{11}A_{12} + a_{21}A_{22} + a_{31}A_{32}$. Answer: $0$
-2. A determinant of order three equals $-8$. Find $a_{13}A_{13} + a_{23}A_{23} + a_{33}A_{33}$. Answer: $-8$
-
 ### Tool specifications
 
 #### Tool M12-CH04-T08: What a Cofactor Measures
@@ -3860,8 +2635,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 Find the minor of element $6$ in the determinant $\Delta = \begin{vmatrix}1 & 2 & 3\\4 & 5 & 6\\7 & 8 & 9\end{vmatrix}$.
 
-Solution video: C4-V351 (specification under Video specifications).
-
 Solution:
 1. Since $6$ lies in the second row and third column, its minor is $M_{23}$.
 2. Delete $R_2$ and $C_3$ in $\Delta$: $M_{23} = \begin{vmatrix}1 & 2\\7 & 8\end{vmatrix}$.
@@ -3872,8 +2645,6 @@ Answer: $M_{23} = -6$
 **Example 9** (easy, p84)
 
 Find minors and cofactors of all the elements of the determinant $\begin{vmatrix}1 & -2\\4 & 3\end{vmatrix}$.
-
-Solution video: C4-V352 (specification under Video specifications).
 
 Solution:
 1. The minor of the element $a_{ij}$ is $M_{ij}$.
@@ -3888,8 +2659,6 @@ Answer: Minors: $M_{11} = 3$, $M_{12} = 4$, $M_{21} = -2$, $M_{22} = 1$. Cofacto
 
 Find minors and cofactors of the elements $a_{11}$, $a_{21}$ in the determinant $\Delta = \begin{vmatrix}a_{11} & a_{12} & a_{13}\\a_{21} & a_{22} & a_{23}\\a_{31} & a_{32} & a_{33}\end{vmatrix}$.
 
-Solution video: C4-V353 (specification under Video specifications).
-
 Solution:
 1. By the definition of a minor, delete $R_1$ and $C_1$: $M_{11} = \begin{vmatrix}a_{22} & a_{23}\\a_{32} & a_{33}\end{vmatrix} = a_{22}a_{33} - a_{23}a_{32}$.
 2. $A_{11} = (-1)^{1+1}M_{11} = a_{22}a_{33} - a_{23}a_{32}$
@@ -3901,8 +2670,6 @@ Answer: $M_{11} = A_{11} = a_{22}a_{33} - a_{23}a_{32}$; $M_{21} = a_{12}a_{33} 
 **Example 11** (medium, p86)
 
 Find minors and cofactors of the elements of the determinant $\begin{vmatrix}2 & -3 & 5\\6 & 0 & 4\\1 & 5 & -7\end{vmatrix}$ and verify that $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33} = 0$.
-
-Solution video: C4-V354 (specification under Video specifications).
 
 Solution:
 1. $M_{11} = \begin{vmatrix}0 & 4\\5 & -7\end{vmatrix} = 0 - 20 = -20$, so $A_{11} = (-1)^{1+1}(-20) = -20$.
@@ -3923,8 +2690,6 @@ Answer: Minors: $M_{11} = -20$, $M_{12} = -46$, $M_{13} = 30$, $M_{21} = -4$, $M
 **Exercise 4.3, Q3** (medium, p87, (b) guided practice with hints)
 
 Using Cofactors of elements of second row, evaluate $\Delta = \begin{vmatrix}5 & 3 & 8\\2 & 0 & 1\\1 & 2 & 3\end{vmatrix}$.
-
-Solution video: C4-V357 (specification under Video specifications).
 
 Hints:
 1. Which three products make up the expansion along $R_2$ in cofactor form?
@@ -3950,8 +2715,6 @@ If $\Delta = \begin{vmatrix}a_{11} & a_{12} & a_{13}\\a_{21} & a_{22} & a_{23}\\
 (B) $a_{11}A_{11} + a_{12}A_{21} + a_{13}A_{31}$  
 (C) $a_{21}A_{11} + a_{22}A_{12} + a_{23}A_{13}$  
 (D) $a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31}$
-
-Solution video: C4-V359 (specification under Video specifications).
 
 Hints:
 1. In a correct expansion, how are the suffixes of each element and its cofactor related?
@@ -3979,8 +2742,6 @@ Write Minors and Cofactors of the elements of following determinants:
 (i) $\begin{vmatrix}2 & -4\\0 & 3\end{vmatrix}$  
 (ii) $\begin{vmatrix}a & c\\b & d\end{vmatrix}$
 
-Solution video: C4-V355 (specification under Video specifications).
-
 Solution:
 1. For order two, deleting the row and column of an element leaves one entry, which is the minor. Then $A_{ij} = (-1)^{i+j}M_{ij}$.
 2. (i) $M_{11} = 3$, $M_{12} = 0$, $M_{21} = -4$, $M_{22} = 2$.
@@ -3996,8 +2757,6 @@ Write Minors and Cofactors of the elements of following determinants:
 (i) $\begin{vmatrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{vmatrix}$  
 (ii) $\begin{vmatrix}1 & 0 & 4\\3 & 5 & -1\\0 & 1 & 2\end{vmatrix}$
 
-Solution video: C4-V356 (specification under Video specifications).
-
 Solution:
 1. (i) Deleting the row and column of a diagonal element leaves the identity determinant of order two, of value $1$. Deleting for any other element leaves a determinant with a row or a column of zeros, of value $0$.
 2. So $M_{11} = M_{22} = M_{33} = 1$ and all other minors are $0$.
@@ -4009,13 +2768,11 @@ Solution:
 
 Answer: (i) $M_{11} = M_{22} = M_{33} = 1$, other minors $0$; the cofactors are the same. (ii) Minors: $M_{11} = 11$, $M_{12} = 6$, $M_{13} = 3$, $M_{21} = -4$, $M_{22} = 2$, $M_{23} = 1$, $M_{31} = -20$, $M_{32} = -13$, $M_{33} = 5$. Cofactors: $A_{11} = 11$, $A_{12} = -6$, $A_{13} = 3$, $A_{21} = 4$, $A_{22} = 2$, $A_{23} = -1$, $A_{31} = -20$, $A_{32} = 13$, $A_{33} = 5$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 4.3, Q4** (hard, p87, (a) solved in a video)
+**Exercise 4.3, Q4** (hard, p87, (a) fully worked solution)
 
 Using Cofactors of elements of third column, evaluate $\Delta = \begin{vmatrix}1 & x & yz\\1 & y & zx\\1 & z & xy\end{vmatrix}$.
-
-Solution video: C4-V358 (specification under Video specifications).
 
 Solution:
 1. $A_{13} = (-1)^{1+3}\begin{vmatrix}1 & y\\1 & z\end{vmatrix} = z - y$
@@ -5041,888 +3798,6 @@ Concept image slot: *Adjoint and inverse on one map*. A concept map from cofacto
 2. $A$ is of order $3$ with $|A| = -5$. Find $|\operatorname{adj} A|$. Answer: $25$
 3. Is $\begin{bmatrix}4 & 2\\6 & 3\end{bmatrix}$ invertible? Answer: No.
 
-#### Video C4-V451: Adjoint of a Two by Two Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V451 (slot M4.S27.T27.C83.VID1) |
-| 2. Title | Adjoint of a Two by Two Matrix |
-| 3. Covered concept | Finding an adjoint from cofactors |
-| 4. Book pages | 88 |
-| 5. Learning objective | Find the adjoint of a matrix of order two from its cofactors. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 12 |
-| 11. Key takeaway | Find the cofactors, then place the cofactors of each row down the column of the same number. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Here is the question: find adj A for the matrix with rows two, three and one, four. Pause and try it. First checkpoint: the four cofactors. | Find $\operatorname{adj} A$ for $A = \begin{bmatrix}2 & 3\\1 & 4\end{bmatrix}$ |
-| 0:30-1:20 | Each minor is the one element left after deleting a row and a column. The signs follow the parity of i plus j. | $A_{11} = 4$, $A_{12} = -1$, $A_{21} = -3$, $A_{22} = 2$ |
-| 1:20-2:00 | Now arrange them for the adjoint. Cofactors of row one go down column one. Complete the matrix yourself. | $\operatorname{adj} A = \begin{bmatrix}A_{11} & A_{21}\\A_{12} & A_{22}\end{bmatrix}$ |
-| 2:00-2:30 | So adj A has rows four, minus three and minus one, two. The shortcut of swapping and changing signs agrees. | $\operatorname{adj} A = \begin{bmatrix}4 & -3\\-1 & 2\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $\operatorname{adj} A = \begin{bmatrix}A_{11} & A_{21}\\A_{12} & A_{22}\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What are the four cofactors? | $A_{11} = 4$, $A_{12} = -1$, $A_{21} = -3$, $A_{22} = 2$ |
-| 1:55 | Put the cofactors into $\operatorname{adj} A$. | $\begin{bmatrix}4 & -3\\-1 & 2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $\operatorname{adj} \begin{bmatrix}5 & 1\\2 & 3\end{bmatrix}$. Answer: $\begin{bmatrix}3 & -1\\-2 & 5\end{bmatrix}$
-2. In $\operatorname{adj} \begin{bmatrix}5 & 6\\7 & 8\end{bmatrix}$, what is the entry in row $1$, column $2$? Answer: $-6$
-
-#### Video C4-V456: Verify the Identity, Then Invert
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V456 (slot M4.S33.T33.C100.VID1) |
-| 2. Title | Verify the Identity, Then Invert |
-| 3. Covered concept | Verification of the adjoint identity and the inverse of a matrix of order three |
-| 4. Book pages | 90 to 91 |
-| 5. Learning objective | Verify the adjoint identity and use it to write the inverse of a matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 13 |
-| 11. Key takeaway | When the determinant is one, the adjoint is the inverse. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For rows one, three, three; one, four, three; one, three, four, verify that A adj A equals the determinant times I, and find the inverse. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}1 & 3 & 3\\1 & 4 & 3\\1 & 3 & 4\end{bmatrix}$ |
-| 0:30-1:10 | Along the first row: seven minus three minus three, which is one. It is not zero, so an inverse exists. | $\vert A\vert  = 1(16 - 9) - 3(4 - 3) + 3(3 - 4) = 1$ |
-| 1:10-2:15 | Next the nine cofactors. Transposing them gives the adjoint. | $A_{11} = 7$, $A_{12} = -1$, $A_{13} = -1$, $A_{21} = -3$, $A_{22} = 1$, $A_{23} = 0$, $A_{31} = -3$, $A_{32} = 0$, $A_{33} = 1$; $\operatorname{adj} A = \begin{bmatrix}7 & -3 & -3\\-1 & 1 & 0\\-1 & 0 & 1\end{bmatrix}$ |
-| 2:15-3:10 | Multiply A by the adjoint. What matrix do you expect before any arithmetic? | $\begin{bmatrix}1 & 3 & 3\\1 & 4 & 3\\1 & 3 & 4\end{bmatrix}\begin{bmatrix}7 & -3 & -3\\-1 & 1 & 0\\-1 & 0 & 1\end{bmatrix}$ |
-| 3:10-4:00 | The arithmetic confirms the identity matrix, which is one times I. Because the determinant is one, the inverse is the adjoint itself. | $A(\operatorname{adj} A) = I = \vert A\vert  I$; $A^{-1} = \begin{bmatrix}7 & -3 & -3\\-1 & 1 & 0\\-1 & 0 & 1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A(\operatorname{adj} A) = |A| I$
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $1$ |
-| 2:35 | Since $\vert A\vert  = 1$, what should $A(\operatorname{adj} A)$ be? | The identity matrix of order $3$. |
-
-**13. Post-video check**
-
-1. $\operatorname{adj} A = \begin{bmatrix}2 & -1\\-3 & 2\end{bmatrix}$ and $|A| = 1$. Write $A^{-1}$. Answer: $\begin{bmatrix}2 & -1\\-3 & 2\end{bmatrix}$
-2. Find the inverse of $\begin{bmatrix}1 & 0 & 0\\2 & 1 & 0\\0 & 0 & 1\end{bmatrix}$. Answer: $\begin{bmatrix}1 & 0 & 0\\-2 & 1 & 0\\0 & 0 & 1\end{bmatrix}$
-
-#### Video C4-V464: Checking the Inverse of a Product
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V464 (slot M4.S36.T36.C117.VID1) |
-| 2. Title | Checking the Inverse of a Product |
-| 3. Covered concept | Verifying the reverse order rule numerically |
-| 4. Book pages | 91 |
-| 5. Learning objective | Verify the rule for the inverse of a product by computing both sides independently. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 14 |
-| 11. Key takeaway | Verify an identity by computing its two sides separately and only then comparing. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | With A having rows two, three and one, minus four, and B having rows one, minus two and minus one, three, verify that the inverse of A B equals B inverse A inverse. Pause and try. First checkpoint: A B. | $A = \begin{bmatrix}2 & 3\\1 & -4\end{bmatrix}$, $B = \begin{bmatrix}1 & -2\\-1 & 3\end{bmatrix}$ |
-| 0:30-1:20 | Multiply to get A B. Its determinant is fourteen minus twenty five, that is minus eleven. So its inverse exists. | $AB = \begin{bmatrix}-1 & 5\\5 & -14\end{bmatrix}$, $\vert AB\vert  = -11$, $(AB)^{-1} = \frac{1}{11}\begin{bmatrix}14 & 5\\5 & 1\end{bmatrix}$ |
-| 1:20-1:45 | Now the other side, built only from A and B. Their determinants are minus eleven and one. Write B inverse yourself. | $\vert A\vert  = -11$, $\vert B\vert  = 1$, an empty grid labelled $B^{-1}$ |
-| 1:45-2:40 | B inverse has rows three, two and one, one. A inverse is minus one eleventh of the matrix with rows minus four, minus three and minus one, two. | $B^{-1} = \begin{bmatrix}3 & 2\\1 & 1\end{bmatrix}$, $A^{-1} = -\frac{1}{11}\begin{bmatrix}-4 & -3\\-1 & 2\end{bmatrix}$ |
-| 2:40-3:30 | Multiply B inverse by A inverse, in that order. We get one eleventh of fourteen, five, five, one, the same matrix as before. The rule is verified. | $B^{-1}A^{-1} = -\frac{1}{11}\begin{bmatrix}3 & 2\\1 & 1\end{bmatrix}\begin{bmatrix}-4 & -3\\-1 & 2\end{bmatrix} = \frac{1}{11}\begin{bmatrix}14 & 5\\5 & 1\end{bmatrix} = (AB)^{-1}$ |
-
-**8. Equations and diagrams**
-
-- $(AB)^{-1} = B^{-1}A^{-1}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $AB$? | $\begin{bmatrix}-1 & 5\\5 & -14\end{bmatrix}$ |
-| 1:45 | Find $B^{-1}$. | $\begin{bmatrix}3 & 2\\1 & 1\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. $A^{-1} = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$ and $B^{-1} = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$. Find $(AB)^{-1}$. Answer: $\begin{bmatrix}2 & 1\\0 & 1\end{bmatrix}$
-2. $A$ and $B$ are invertible of the same order. Write $(BA)^{-1}$ in terms of $A^{-1}$ and $B^{-1}$. Answer: $A^{-1}B^{-1}$
-
-#### Video C4-V466: Inverse from a Quadratic Equation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V466 (slot M4.S39.T39.C123.VID1) |
-| 2. Title | Inverse from a Quadratic Equation |
-| 3. Covered concept | Showing a matrix equation and using it to find the inverse |
-| 4. Book pages | 92 |
-| 5. Learning objective | Show that a matrix satisfies a quadratic equation and deduce its inverse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 15 |
-| 11. Key takeaway | A verified matrix equation can replace the whole cofactor calculation. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows two, three and one, two. Show that A squared minus four A plus I is the zero matrix, and use this to find A inverse. Pause and try. First checkpoint: A squared. | $A = \begin{bmatrix}2 & 3\\1 & 2\end{bmatrix}$, $A^2 - 4A + I = O$ |
-| 0:30-1:20 | A squared has rows seven, twelve and four, seven. Subtract four A and add I: every entry cancels. | $A^2 = \begin{bmatrix}7 & 12\\4 & 7\end{bmatrix}$; $\begin{bmatrix}7 & 12\\4 & 7\end{bmatrix} - \begin{bmatrix}8 & 12\\4 & 8\end{bmatrix} + \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix} = O$ |
-| 1:20-2:20 | The determinant of A is one, so the inverse exists. Write A A minus four A equals minus I, and post-multiply by A inverse. | $\vert A\vert  = 1$; $AA(A^{-1}) - 4AA^{-1} = -IA^{-1}$ |
-| 2:20-2:50 | Since A A inverse is I, this becomes A minus four I equals minus A inverse. What is A inverse? | $A - 4I = -A^{-1}$ |
-| 2:50-3:30 | A inverse is four I minus A, with rows two, minus three and minus one, two. | $A^{-1} = 4I - A = \begin{bmatrix}2 & -3\\-1 & 2\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^2 - 4A + I = O$
-- $A^{-1} = 4I - A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $A^2$? | $\begin{bmatrix}7 & 12\\4 & 7\end{bmatrix}$ |
-| 2:50 | From $A - 4I = -A^{-1}$, write $A^{-1}$ as a matrix. | $\begin{bmatrix}2 & -3\\-1 & 2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. An invertible matrix satisfies $A^2 - 3A + I = O$. Express $A^{-1}$. Answer: $3I - A$
-2. An invertible matrix satisfies $B^2 - 2B - I = O$. Express $B^{-1}$. Answer: $B - 2I$
-
-#### Video C4-V452: Adjoint: Order Two Practice
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V452 (slot M4.S28.T28.C85.VID1) |
-| 2. Title | Adjoint: Order Two Practice |
-| 3. Covered concept | Adjoint of a matrix of order two |
-| 4. Book pages | 92 |
-| 5. Learning objective | Find the adjoint of a two by two matrix and confirm it from cofactors. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q1 |
-| 11. Key takeaway | Interchange the main diagonal entries and change the signs of the other two. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Find the adjoint of the matrix with rows one, two and three, four. Pause and try. First checkpoint: the cofactor of the element two. | $\begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$ |
-| 0:25-1:10 | The element two is in row one, column two. Delete them and three remains. The sign is negative. Collect all four cofactors. | $A_{11} = 4$, $A_{12} = -3$, $A_{21} = -2$, $A_{22} = 1$ |
-| 1:10-1:35 | Now transpose. Write your matrix before we show it. | an empty $2 \times 2$ grid labelled $\operatorname{adj} A$ |
-| 1:35-2:00 | The cofactors of row one go down column one. The shortcut of swapping and changing signs gives the same matrix. | $\operatorname{adj} A = \begin{bmatrix}4 & -2\\-3 & 1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $\operatorname{adj} A = \begin{bmatrix}a_{22} & -a_{12}\\-a_{21} & a_{11}\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. What is the cofactor $A_{12}$? | $-3$ |
-| 1:35 | Write $\operatorname{adj} A$. | $\begin{bmatrix}4 & -2\\-3 & 1\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $\operatorname{adj} \begin{bmatrix}2 & 5\\4 & 7\end{bmatrix}$. Answer: $\begin{bmatrix}7 & -5\\-4 & 2\end{bmatrix}$
-2. Find $\operatorname{adj} \begin{bmatrix}-3 & 2\\1 & 6\end{bmatrix}$. Answer: $\begin{bmatrix}6 & -2\\-1 & -3\end{bmatrix}$
-
-#### Video C4-V453: Adjoint of a Three by Three Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V453 (slot M4.S28.T28.C87.VID1) |
-| 2. Title | Adjoint of a Three by Three Matrix |
-| 3. Covered concept | Adjoint of a matrix of order three |
-| 4. Book pages | 92 |
-| 5. Learning objective | Find the adjoint of a matrix of order three by computing nine cofactors and transposing. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q2 |
-| 11. Key takeaway | Compute the cofactors row by row and then write each row of cofactors as a column. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the adjoint of the matrix with rows one, minus one, two; two, three, five; minus two, zero, one. Pause and try. First checkpoint: the cofactor in row one, column two. | $A = \begin{bmatrix}1 & -1 & 2\\2 & 3 & 5\\-2 & 0 & 1\end{bmatrix}$ |
-| 0:30-1:30 | Row one. Delete row and column, evaluate the small determinant, then apply the sign. We get three, minus twelve and six. | $A_{11} = \begin{vmatrix}3 & 5\\0 & 1\end{vmatrix} = 3$, $A_{12} = -\begin{vmatrix}2 & 5\\-2 & 1\end{vmatrix} = -12$, $A_{13} = \begin{vmatrix}2 & 3\\-2 & 0\end{vmatrix} = 6$ |
-| 1:30-2:30 | Row two gives one, five and two. Row three gives minus eleven, minus one and five. In row two, the signs given to the minors run minus, plus, minus. | $A_{21} = 1$, $A_{22} = 5$, $A_{23} = 2$; $A_{31} = -11$, $A_{32} = -1$, $A_{33} = 5$ |
-| 2:30-3:00 | Now transpose. Which numbers form the first row of the adjoint? Decide before it appears. | blank $\operatorname{adj} A$ |
-| 3:00-3:30 | The first row is three, one, minus eleven: the cofactors of column one. Fill the rest the same way. | $\operatorname{adj} A = \begin{bmatrix}3 & 1 & -11\\-12 & 5 & -1\\6 & 2 & 5\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $\operatorname{adj} A = \begin{bmatrix}A_{11} & A_{21} & A_{31}\\A_{12} & A_{22} & A_{32}\\A_{13} & A_{23} & A_{33}\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is the cofactor $A_{12}$? | $-12$ |
-| 3:00 | Which three numbers form the first row of $\operatorname{adj} A$? | $3, 1, -11$ |
-
-**13. Post-video check**
-
-1. For $\begin{bmatrix}1 & 0 & 2\\0 & 1 & 0\\3 & 0 & 1\end{bmatrix}$, find the cofactor $A_{31}$. Answer: $-2$
-2. In the adjoint of a $3 \times 3$ matrix, in which row and column does the cofactor $A_{31}$ appear? Answer: Row $1$, column $3$.
-
-#### Video C4-V454: Verifying the Identity for a Singular Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V454 (slot M4.S30.T30.C91.VID1) |
-| 2. Title | Verifying the Identity for a Singular Matrix |
-| 3. Covered concept | Product of a matrix and its adjoint when the determinant is zero |
-| 4. Book pages | 92 |
-| 5. Learning objective | Verify the adjoint identity for a two by two matrix with zero determinant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q3 |
-| 11. Key takeaway | The adjoint identity holds for every square matrix, singular ones included. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Verify that A adj A equals adj A A equals the determinant times I, for rows two, three and minus four, minus six. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}2 & 3\\-4 & -6\end{bmatrix}$ |
-| 0:25-1:00 | The determinant is minus twelve plus twelve, which is zero. So the right hand side is the zero matrix. Next write the adjoint. | $\vert A\vert  = -12 + 12 = 0$, $\vert A\vert  I = O$, $\operatorname{adj} A = \begin{bmatrix}-6 & -3\\4 & 2\end{bmatrix}$ |
-| 1:00-1:40 | Now both products. Compute A times adj A yourself before we reveal it. | $\begin{bmatrix}2 & 3\\-4 & -6\end{bmatrix}\begin{bmatrix}-6 & -3\\4 & 2\end{bmatrix}$, result blank |
-| 1:40-2:30 | Every entry cancels. The reverse product also gives only zeros. All three expressions are the zero matrix, so the identity holds, although A has no inverse. | $A(\operatorname{adj} A) = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix} = (\operatorname{adj} A)A = \vert A\vert  I$ |
-
-**8. Equations and diagrams**
-
-- $A(\operatorname{adj} A) = (\operatorname{adj} A)A = |A| I$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. What is $\vert A\vert $? | $0$ |
-| 1:25 | Compute $A(\operatorname{adj} A)$. | $\begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $\operatorname{adj} \begin{bmatrix}1 & 3\\2 & 6\end{bmatrix}$. Answer: $\begin{bmatrix}6 & -3\\-2 & 1\end{bmatrix}$
-2. For $A = \begin{bmatrix}1 & 3\\2 & 6\end{bmatrix}$, what is $A(\operatorname{adj} A)$? Answer: The zero matrix of order $2$.
-
-#### Video C4-V455: Verifying the Identity in Order Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V455 (slot M4.S30.T30.C93.VID1) |
-| 2. Title | Verifying the Identity in Order Three |
-| 3. Covered concept | Checking the product of a matrix and its adjoint for order three |
-| 4. Book pages | 92 |
-| 5. Learning objective | Verify the adjoint identity for a matrix of order three by computing both products. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q4 |
-| 11. Key takeaway | Verification means computing both products separately and comparing each with the determinant times the identity. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Verify the identity for rows one, minus one, two; three, zero, minus two; one, zero, three. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}1 & -1 & 2\\3 & 0 & -2\\1 & 0 & 3\end{bmatrix}$ |
-| 0:30-1:10 | Expand along column two, which has two zeros. Only minus one contributes, and the determinant is eleven. | $\vert A\vert  = -(-1)\begin{vmatrix}3 & -2\\1 & 3\end{vmatrix} = 11$ |
-| 1:10-2:15 | Now the nine cofactors, row by row, and their transpose. | $A_{11} = 0$, $A_{12} = -11$, $A_{13} = 0$, $A_{21} = 3$, $A_{22} = 1$, $A_{23} = -1$, $A_{31} = 2$, $A_{32} = 8$, $A_{33} = 3$; $\operatorname{adj} A = \begin{bmatrix}0 & 3 & 2\\-11 & 1 & 8\\0 & -1 & 3\end{bmatrix}$ |
-| 2:15-3:15 | Multiply A by the adjoint. Predict the first row of the product before it is written. | $A(\operatorname{adj} A)$ with row 1 blank |
-| 3:15-4:00 | Row one gives eleven, zero, zero, and the other rows follow the pattern. The product in the reverse order is the same matrix, eleven times the identity. The identity is verified. | $A(\operatorname{adj} A) = (\operatorname{adj} A)A = \begin{bmatrix}11 & 0 & 0\\0 & 11 & 0\\0 & 0 & 11\end{bmatrix} = \vert A\vert  I$ |
-
-**8. Equations and diagrams**
-
-- $A(\operatorname{adj} A) = (\operatorname{adj} A)A = |A| I$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $11$ |
-| 2:30 | What is the first row of $A(\operatorname{adj} A)$? | $11, 0, 0$ |
-
-**13. Post-video check**
-
-1. $A$ is of order $3$ with $|A| = -7$. Write $A(\operatorname{adj} A)$ in terms of $I$. Answer: $-7I$
-2. Find $\operatorname{adj} K$ for $K = \begin{bmatrix}2 & 0 & 0\\0 & 3 & 0\\0 & 0 & 4\end{bmatrix}$. Answer: $\begin{bmatrix}12 & 0 & 0\\0 & 8 & 0\\0 & 0 & 6\end{bmatrix}$
-
-#### Video C4-V457: Inverse of a Two by Two Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V457 (slot M4.S34.T34.C102.VID1) |
-| 2. Title | Inverse of a Two by Two Matrix |
-| 3. Covered concept | Inverse of a matrix of order two |
-| 4. Book pages | 92 |
-| 5. Learning objective | Test a two by two matrix for invertibility and write its inverse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q5 |
-| 11. Key takeaway | A negative entry changes the sign of a product in the determinant, so write the subtraction carefully. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Find the inverse, if it exists, of rows two, minus two and four, three. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}2 & -2\\4 & 3\end{bmatrix}$ |
-| 0:25-1:10 | Two times three is six. We subtract minus eight, so the determinant is fourteen. Not zero: the inverse exists. Now the adjoint. | $\vert A\vert  = 6 + 8 = 14$ |
-| 1:10-2:00 | Swap the main diagonal and change the other signs. Then divide by fourteen. Write the full inverse before it appears. | $\operatorname{adj} A = \begin{bmatrix}3 & 2\\-4 & 2\end{bmatrix}$ |
-| 2:00-2:30 | Here it is. Multiplying A by the adjoint gives fourteen on the diagonal, which confirms the work. | $A^{-1} = \frac{1}{14}\begin{bmatrix}3 & 2\\-4 & 2\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. What is $\vert A\vert $? | $14$ |
-| 1:50 | Write $A^{-1}$. | $\frac{1}{14}\begin{bmatrix}3 & 2\\-4 & 2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find the inverse of $\begin{bmatrix}3 & -1\\5 & 2\end{bmatrix}$. Answer: $\frac{1}{11}\begin{bmatrix}2 & 1\\-5 & 3\end{bmatrix}$
-2. Evaluate $\begin{vmatrix}4 & -3\\2 & 5\end{vmatrix}$. Answer: $26$
-
-#### Video C4-V458: Inverse with Negative Entries
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V458 (slot M4.S34.T34.C104.VID1) |
-| 2. Title | Inverse with Negative Entries |
-| 3. Covered concept | Inverse of a matrix of order two |
-| 4. Book pages | 92 |
-| 5. Learning objective | Find the inverse of a two by two matrix that has negative entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q6 |
-| 11. Key takeaway | Changing the sign of a negative entry makes it positive. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:25 | Find the inverse, if it exists, of rows minus one, five and minus three, two. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}-1 & 5\\-3 & 2\end{bmatrix}$ |
-| 0:25-1:10 | The main product is minus two, the other product is minus fifteen. Subtracting it gives thirteen, so the inverse exists. | $\vert A\vert  = -2 + 15 = 13$ |
-| 1:10-2:00 | Interchange minus one and two. Change the signs of five and minus three. Write the inverse before we do. | blank $\operatorname{adj} A$ |
-| 2:00-2:30 | The adjoint has rows two, minus five and three, minus one. Divide by thirteen. | $A^{-1} = \frac{1}{13}\begin{bmatrix}2 & -5\\3 & -1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d & -b\\-c & a\end{bmatrix}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:25 | Try the question. What is $\vert A\vert $? | $13$ |
-| 1:50 | Write $A^{-1}$. | $\frac{1}{13}\begin{bmatrix}2 & -5\\3 & -1\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find the inverse of $\begin{bmatrix}-2 & 7\\-1 & 3\end{bmatrix}$. Answer: $\begin{bmatrix}3 & -7\\1 & -2\end{bmatrix}$
-2. Does $\begin{bmatrix}-4 & 2\\6 & -3\end{bmatrix}$ have an inverse? Answer: No, its determinant is $0$.
-
-#### Video C4-V459: Inverting an Upper Triangular Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V459 (slot M4.S34.T34.C106.VID1) |
-| 2. Title | Inverting an Upper Triangular Matrix |
-| 3. Covered concept | Inverse of a matrix of order three with zeros below the diagonal |
-| 4. Book pages | 92 |
-| 5. Learning objective | Find the inverse of an upper triangular matrix of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q7 |
-| 11. Key takeaway | The inverse of this upper triangular matrix is again upper triangular. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the inverse, if it exists, of rows one, two, three; zero, two, four; zero, zero, five. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}1 & 2 & 3\\0 & 2 & 4\\0 & 0 & 5\end{bmatrix}$ |
-| 0:30-1:10 | Expand along column one. Only the first element survives: one times ten. | $\vert A\vert  = 1(10 - 0) = 10$ |
-| 1:10-2:20 | Now the cofactors, row by row. The zeros make many of them vanish. | $A_{11} = 10$, $A_{12} = 0$, $A_{13} = 0$, $A_{21} = -10$, $A_{22} = 5$, $A_{23} = 0$, $A_{31} = 2$, $A_{32} = -4$, $A_{33} = 2$ |
-| 2:20-3:00 | Transpose them. What is the first row of the adjoint? | blank $\operatorname{adj} A$ |
-| 3:00-3:30 | The first row is ten, minus ten, two. Complete the adjoint and divide by ten. | $A^{-1} = \frac{1}{10}\begin{bmatrix}10 & -10 & 2\\0 & 5 & -4\\0 & 0 & 2\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $10$ |
-| 3:00 | What is the first row of $\operatorname{adj} A$? | $10, -10, 2$ |
-
-**13. Post-video check**
-
-1. Find the inverse of $\begin{bmatrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 2\end{bmatrix}$. Answer: $\begin{bmatrix}1 & -1 & 0\\0 & 1 & 0\\0 & 0 & \frac{1}{2}\end{bmatrix}$
-2. Evaluate $\begin{vmatrix}3 & 1 & 4\\0 & 2 & 5\\0 & 0 & 7\end{vmatrix}$. Answer: $42$
-
-#### Video C4-V460: Inverting a Lower Triangular Matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V460 (slot M4.S34.T34.C108.VID1) |
-| 2. Title | Inverting a Lower Triangular Matrix |
-| 3. Covered concept | Inverse of a matrix of order three with zeros above the diagonal |
-| 4. Book pages | 93 |
-| 5. Learning objective | Find the inverse of a lower triangular matrix of order three. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q8 |
-| 11. Key takeaway | Keep a negative determinant as a factor in front of the adjoint until the end. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the inverse, if it exists, of rows one, zero, zero; three, three, zero; five, two, minus one. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}1 & 0 & 0\\3 & 3 & 0\\5 & 2 & -1\end{bmatrix}$ |
-| 0:30-1:10 | Expand along the first row, which has a single non-zero element. The determinant is minus three. | $\vert A\vert  = 1(-3 - 0) = -3$ |
-| 1:10-2:20 | Compute the cofactors row by row. | $A_{11} = -3$, $A_{12} = 3$, $A_{13} = -9$, $A_{21} = 0$, $A_{22} = -1$, $A_{23} = -2$, $A_{31} = 0$, $A_{32} = 0$, $A_{33} = 3$ |
-| 2:20-3:00 | Transpose and divide by minus three. Which row of the adjoint comes last? | blank $\operatorname{adj} A$ |
-| 3:00-3:30 | The last row is minus nine, minus two, three. So we have the inverse, with the factor minus one third outside. | $A^{-1} = -\frac{1}{3}\begin{bmatrix}-3 & 0 & 0\\3 & -1 & 0\\-9 & -2 & 3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $-3$ |
-| 3:00 | What is the third row of $\operatorname{adj} A$? | $-9, -2, 3$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}2 & 0 & 0\\4 & 5 & 0\\1 & 3 & -1\end{vmatrix}$. Answer: $-10$
-2. Find the inverse of $\begin{bmatrix}1 & 0 & 0\\0 & 1 & 0\\3 & 0 & 1\end{bmatrix}$. Answer: $\begin{bmatrix}1 & 0 & 0\\0 & 1 & 0\\-3 & 0 & 1\end{bmatrix}$
-
-#### Video C4-V461: Inverse of a General Three by Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V461 (slot M4.S34.T34.C110.VID1) |
-| 2. Title | Inverse of a General Three by Three |
-| 3. Covered concept | Inverse of a matrix of order three |
-| 4. Book pages | 93 |
-| 5. Learning objective | Find the inverse of a matrix of order three with mixed signs. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q9 |
-| 11. Key takeaway | A check of one row of the matrix against one column of the adjoint catches most sign errors. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the inverse, if it exists, of rows two, one, three; four, minus one, zero; minus seven, two, one. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}2 & 1 & 3\\4 & -1 & 0\\-7 & 2 & 1\end{bmatrix}$ |
-| 0:30-1:10 | Along the first row: minus two, minus four, plus three. The determinant is minus three. | $\vert A\vert  = 2(-1 - 0) - 1(4 - 0) + 3(8 - 7) = -3$ |
-| 1:10-2:30 | Nine cofactors, each with its sign. | $A_{11} = -1$, $A_{12} = -4$, $A_{13} = 1$, $A_{21} = 5$, $A_{22} = 23$, $A_{23} = -11$, $A_{31} = 3$, $A_{32} = 12$, $A_{33} = -6$ |
-| 2:30-3:10 | Transpose them. Before it appears, say what the first row of the adjoint is. | blank $\operatorname{adj} A$ |
-| 3:10-4:00 | The first row is minus one, five, three. Divide the adjoint by minus three and check one row against one column. | $A^{-1} = -\frac{1}{3}\begin{bmatrix}-1 & 5 & 3\\-4 & 23 & 12\\1 & -11 & -6\end{bmatrix}$; $2(-1) + 1(-4) + 3(1) = -3$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $-3$ |
-| 3:05 | What is the first row of $\operatorname{adj} A$? | $-1, 5, 3$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}1 & 2 & 0\\3 & 1 & 1\\0 & 1 & 1\end{vmatrix}$. Answer: $-6$
-2. $|A| = -4$ and the entry in row $1$, column $1$ of $\operatorname{adj} A$ is $8$. Find that entry of $A^{-1}$. Answer: $-2$
-
-#### Video C4-V462: A Determinant of Minus One
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V462 (slot M4.S34.T34.C112.VID1) |
-| 2. Title | A Determinant of Minus One |
-| 3. Covered concept | Inverse of a matrix of order three with determinant minus one |
-| 4. Book pages | 93 |
-| 5. Learning objective | Find the inverse of a matrix of order three whose determinant is minus one. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q10 |
-| 11. Key takeaway | When the determinant is minus one, the inverse is the negative of the adjoint. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the inverse, if it exists, of rows one, minus one, two; zero, two, minus three; three, minus two, four. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}1 & -1 & 2\\0 & 2 & -3\\3 & -2 & 4\end{bmatrix}$ |
-| 0:30-1:10 | Along the first row: two, plus nine, minus twelve. The determinant is minus one. | $\vert A\vert  = 1(8 - 6) - (-1)(0 + 9) + 2(0 - 6) = -1$ |
-| 1:10-2:30 | Now the nine cofactors. Be careful where a minor has two negative entries. | $A_{11} = 2$, $A_{12} = -9$, $A_{13} = -6$, $A_{21} = 0$, $A_{22} = -2$, $A_{23} = -1$, $A_{31} = -1$, $A_{32} = 3$, $A_{33} = 2$ |
-| 2:30-3:10 | Write the adjoint. Dividing by minus one does what to every entry? | $\operatorname{adj} A = \begin{bmatrix}2 & 0 & -1\\-9 & -2 & 3\\-6 & -1 & 2\end{bmatrix}$ |
-| 3:10-4:00 | It changes every sign. That is the inverse. One check: row one of A with column one of the inverse gives one. | $A^{-1} = \begin{bmatrix}-2 & 0 & 1\\9 & 2 & -3\\6 & 1 & -2\end{bmatrix}$; $1(-2) + (-1)(9) + 2(6) = 1$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $-1$ |
-| 3:10 | $\operatorname{adj} A$ is on the board and $\vert A\vert  = -1$. Write the first row of $A^{-1}$. | $-2, 0, 1$ |
-
-**13. Post-video check**
-
-1. $|A| = -5$. Express $A^{-1}$ in terms of $\operatorname{adj} A$. Answer: $A^{-1} = -\frac{1}{5}\operatorname{adj} A$
-2. Evaluate $\begin{vmatrix}1 & 2 & 0\\0 & 1 & 0\\0 & 0 & -1\end{vmatrix}$. Answer: $-1$
-
-#### Video C4-V463: Inverse with Trigonometric Entries
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V463 (slot M4.S34.T34.C114.VID1) |
-| 2. Title | Inverse with Trigonometric Entries |
-| 3. Covered concept | Inverse of a matrix of order three with sine and cosine entries |
-| 4. Book pages | 93 |
-| 5. Learning objective | Find the inverse of a matrix with trigonometric entries using a standard identity. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q11 |
-| 11. Key takeaway | An identity can make the determinant constant, so the inverse exists for every angle. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Find the inverse, if it exists, of the matrix with rows one, zero, zero; zero, cos alpha, sin alpha; zero, sin alpha, minus cos alpha. Pause and try. First checkpoint: the determinant. | $A = \begin{bmatrix}1 & 0 & 0\\0 & \cos\alpha & \sin\alpha\\0 & \sin\alpha & -\cos\alpha\end{bmatrix}$ |
-| 0:30-1:10 | Expand along the first row. We get minus cos squared minus sin squared, which is minus one for every alpha. So the inverse always exists. | $\vert A\vert  = -\cos^2\alpha - \sin^2\alpha = -1$ |
-| 1:10-2:20 | Cofactors next. Those that pair the first row or column with the lower block are zero. | $A_{11} = -1$, $A_{22} = -\cos\alpha$, $A_{23} = -\sin\alpha$, $A_{32} = -\sin\alpha$, $A_{33} = \cos\alpha$, all others $0$ |
-| 2:20-3:00 | Write the adjoint and divide by minus one. What do you get? | $\operatorname{adj} A = \begin{bmatrix}-1 & 0 & 0\\0 & -\cos\alpha & -\sin\alpha\\0 & -\sin\alpha & \cos\alpha\end{bmatrix}$ |
-| 3:00-3:30 | Every sign flips and we recover A itself. This matrix is its own inverse. | $A^{-1} = \begin{bmatrix}1 & 0 & 0\\0 & \cos\alpha & \sin\alpha\\0 & \sin\alpha & -\cos\alpha\end{bmatrix} = A$ |
-
-**8. Equations and diagrams**
-
-- $\sin^2\alpha + \cos^2\alpha = 1$
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $\vert A\vert $? | $-1$ |
-| 3:00 | Divide the adjoint by $-1$. How does the result compare with $A$? | It is equal to $A$. |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}\cos t & -\sin t\\\sin t & \cos t\end{vmatrix}$. Answer: $1$
-2. Find the inverse of $\begin{bmatrix}\cos t & -\sin t\\\sin t & \cos t\end{bmatrix}$. Answer: $\begin{bmatrix}\cos t & \sin t\\-\sin t & \cos t\end{bmatrix}$
-
-#### Video C4-V465: The Reverse Order Rule Again
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V465 (slot M4.S37.T37.C119.VID1) |
-| 2. Title | The Reverse Order Rule Again |
-| 3. Covered concept | Verifying the inverse of a product |
-| 4. Book pages | 93 |
-| 5. Learning objective | Verify the reverse order rule for two matrices of order two. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q12 |
-| 11. Key takeaway | The factor in front of each inverse comes outside the product, so only the integer matrices need multiplying. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows three, seven and two, five. B has rows six, eight and seven, nine. Verify that the inverse of A B is B inverse A inverse. Pause and try. First checkpoint: A B. | $A = \begin{bmatrix}3 & 7\\2 & 5\end{bmatrix}$, $B = \begin{bmatrix}6 & 8\\7 & 9\end{bmatrix}$ |
-| 0:30-1:20 | The product has rows sixty seven, eighty seven and forty seven, sixty one. Its determinant is only minus two. | $AB = \begin{bmatrix}67 & 87\\47 & 61\end{bmatrix}$, $\vert AB\vert  = 4087 - 4089 = -2$, $(AB)^{-1} = -\frac{1}{2}\begin{bmatrix}61 & -87\\-47 & 67\end{bmatrix}$ |
-| 1:20-1:45 | Now invert A and B separately. Start with A: find its determinant and write A inverse. | empty grids labelled $A^{-1}$ and $B^{-1}$ |
-| 1:45-2:30 | The determinant of A is one, so A inverse is its adjoint. B has determinant minus two. | $\vert A\vert  = 1$, $A^{-1} = \begin{bmatrix}5 & -7\\-2 & 3\end{bmatrix}$; $\vert B\vert  = -2$, $B^{-1} = -\frac{1}{2}\begin{bmatrix}9 & -8\\-7 & 6\end{bmatrix}$ |
-| 2:30-3:30 | Multiply in the reverse order, B inverse first. All four entries match those of the inverse of A B. The statement is verified. | $B^{-1}A^{-1} = -\frac{1}{2}\begin{bmatrix}9 & -8\\-7 & 6\end{bmatrix}\begin{bmatrix}5 & -7\\-2 & 3\end{bmatrix} = -\frac{1}{2}\begin{bmatrix}61 & -87\\-47 & 67\end{bmatrix} = (AB)^{-1}$ |
-
-**8. Equations and diagrams**
-
-- $(AB)^{-1} = B^{-1}A^{-1}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $AB$? | $\begin{bmatrix}67 & 87\\47 & 61\end{bmatrix}$ |
-| 1:45 | Find $A^{-1}$. | $\begin{bmatrix}5 & -7\\-2 & 3\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. Find $(AB)^{-1}$ for $A = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$ and $B = \begin{bmatrix}1 & 0\\2 & 1\end{bmatrix}$. Answer: $\begin{bmatrix}1 & -1\\-3 & 4\end{bmatrix}$
-2. $P$ is an invertible matrix. Simplify $(P^{-1})^{-1}$. Answer: $P$
-
-#### Video C4-V467: Show the Equation, Hence Invert
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V467 (slot M4.S40.T40.C125.VID1) |
-| 2. Title | Show the Equation, Hence Invert |
-| 3. Covered concept | Inverse from a quadratic matrix equation |
-| 4. Book pages | 93 |
-| 5. Learning objective | Use a verified quadratic matrix equation to find an inverse with a fractional factor. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q13 |
-| 11. Key takeaway | The constant term of the equation becomes the divisor of the inverse. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows three, one and minus one, two. Show that A squared minus five A plus seven I is zero, and hence find A inverse. Pause and try. First checkpoint: A squared. | $A = \begin{bmatrix}3 & 1\\-1 & 2\end{bmatrix}$, $A^2 - 5A + 7I = O$ |
-| 0:30-1:20 | A squared has rows eight, five and minus five, three. Combine it with minus five A and seven I. | $A^2 = \begin{bmatrix}8 & 5\\-5 & 3\end{bmatrix}$; $A^2 - 5A + 7I = \begin{bmatrix}8 - 15 + 7 & 5 - 5\\-5 + 5 & 3 - 10 + 7\end{bmatrix} = O$ |
-| 1:20-2:00 | The determinant is seven, so A inverse exists. Multiply the equation by A inverse. What equation results? | $\vert A\vert  = 7$; $(A^2 - 5A + 7I)A^{-1} = O$ |
-| 2:00-2:30 | We get A minus five I plus seven A inverse equals zero. So A inverse is one seventh of five I minus A. Work out the matrix. | $A - 5I + 7A^{-1} = O$, $A^{-1} = \frac{1}{7}(5I - A)$ |
-| 2:30-3:00 | Five I minus A has rows two, minus one and one, three. | $A^{-1} = \frac{1}{7}\begin{bmatrix}2 & -1\\1 & 3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^2 - 5A + 7I = O$
-- $A^{-1} = \frac{1}{7}(5I - A)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $A^2$? | $\begin{bmatrix}8 & 5\\-5 & 3\end{bmatrix}$ |
-| 2:30 | Evaluate $\frac{1}{7}(5I - A)$. | $\frac{1}{7}\begin{bmatrix}2 & -1\\1 & 3\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. An invertible matrix satisfies $A^2 - 8A + 3I = O$. Express $A^{-1}$. Answer: $\frac{1}{3}(8I - A)$
-2. $\begin{bmatrix}4 & 3\\-1 & 1\end{bmatrix}$ satisfies $A^2 - kA + 7I = O$. Find $k$. Answer: $k = 5$
-
-#### Video C4-V468: Finding the Unknown Coefficients
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V468 (slot M4.S40.T40.C127.VID1) |
-| 2. Title | Finding the Unknown Coefficients |
-| 3. Covered concept | Determining the coefficients of a matrix equation |
-| 4. Book pages | 93 |
-| 5. Learning objective | Determine unknown coefficients in a matrix equation by comparing entries. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q14 |
-| 11. Key takeaway | Two entries fix the two unknowns, and the other two entries are the check. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows three, two and one, one. Find numbers a and b with A squared plus a A plus b I equal to zero. Pause and try. First checkpoint: A squared. | $A = \begin{bmatrix}3 & 2\\1 & 1\end{bmatrix}$, $A^2 + aA + bI = O$ |
-| 0:30-1:20 | A squared has rows eleven, eight and four, three. Add a times A and b times I, entry by entry. | $\begin{bmatrix}11 + 3a + b & 8 + 2a\\4 + a & 3 + a + b\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix}$ |
-| 1:20-2:00 | A matrix is zero only when every entry is zero. Start with the entry that has a single unknown. Solve for a. | $4 + a = 0$ |
-| 2:00-2:40 | So a is minus four, and the entry above agrees. Now find b from the last entry. | $a = -4$; $8 + 2(-4) = 0$; $3 + (-4) + b = 0$ |
-| 2:40-3:30 | b is one. Test the remaining entry: eleven minus twelve plus one is zero. All four equations hold. | $b = 1$; $11 - 12 + 1 = 0$; $A^2 - 4A + I = O$ |
-
-**8. Equations and diagrams**
-
-- $A^2 + aA + bI = O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is $A^2$? | $\begin{bmatrix}11 & 8\\4 & 3\end{bmatrix}$ |
-| 2:40 | With $a = -4$, solve $3 + a + b = 0$. | $b = 1$ |
-
-**13. Post-video check**
-
-1. Find $a$ and $b$ such that $A^2 + aA + bI = O$ for $A = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$. Answer: $a = -3$, $b = 1$
-2. Find $a$ and $b$ such that $A^2 + aA + bI = O$ for $A = \begin{bmatrix}5 & 1\\0 & 2\end{bmatrix}$. Answer: $a = -7$, $b = 10$
-
-#### Video C4-V469: A Cubic Equation of Order Three
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V469 (slot M4.S40.T40.C129.VID1) |
-| 2. Title | A Cubic Equation of Order Three |
-| 3. Covered concept | Showing a cubic matrix equation and deducing the inverse |
-| 4. Book pages | 93 |
-| 5. Learning objective | Show that a matrix of order three satisfies a cubic equation and use it to find the inverse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q15 |
-| 11. Key takeaway | Once the cubic equation is verified, the inverse needs only the square, the matrix and the identity. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows one, one, one; one, two, minus three; two, minus one, three. Show that A cubed minus six A squared plus five A plus eleven I is zero, and hence find A inverse. Pause and try. First checkpoint: A squared. | $A = \begin{bmatrix}1 & 1 & 1\\1 & 2 & -3\\2 & -1 & 3\end{bmatrix}$, $A^3 - 6A^2 + 5A + 11I = O$ |
-| 0:30-1:20 | Square first, then multiply the square by A to get the cube. | $A^2 = \begin{bmatrix}4 & 2 & 1\\-3 & 8 & -14\\7 & -3 & 14\end{bmatrix}$, $A^3 = \begin{bmatrix}8 & 7 & 1\\-23 & 27 & -69\\32 & -13 & 58\end{bmatrix}$ |
-| 1:20-2:00 | Add the four matrices. The first row gives eight minus twenty four plus five plus eleven, zero. Every other entry also vanishes. | $A^3 - 6A^2 + 5A + 11I = O$ |
-| 2:00-2:40 | The determinant is minus eleven, so the inverse exists. Multiply the equation by A inverse. What do you get? | $\vert A\vert  = -11$ |
-| 2:40-3:20 | A squared minus six A plus five I plus eleven A inverse equals zero. So A inverse is minus one eleventh of A squared minus six A plus five I. Evaluate that bracket. | $A^{-1} = -\frac{1}{11}(A^2 - 6A + 5I)$ |
-| 3:20-4:00 | Combine the bracket and move the minus sign inside. | $A^2 - 6A + 5I = \begin{bmatrix}3 & -4 & -5\\-9 & 1 & 4\\-5 & 3 & 1\end{bmatrix}$, $A^{-1} = \frac{1}{11}\begin{bmatrix}-3 & 4 & 5\\9 & -1 & -4\\5 & -3 & -1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^3 - 6A^2 + 5A + 11I = O$
-- $A^{-1} = -\frac{1}{11}(A^2 - 6A + 5I)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is the first row of $A^2$? | $4, 2, 1$ |
-| 2:40 | What equation do you get on multiplying by $A^{-1}$? | $A^2 - 6A + 5I + 11A^{-1} = O$ |
-| 3:20 | Find the first row of $A^2 - 6A + 5I$. | $3, -4, -5$ |
-
-**13. Post-video check**
-
-1. An invertible matrix satisfies $A^3 - 3A^2 + A + 5I = O$. Express $A^{-1}$. Answer: $-\frac{1}{5}(A^2 - 3A + I)$
-2. To get the entry in row $1$, column $1$ of $A^3 = A^2A$, which column of $A$ is used with row $1$ of $A^2$? Answer: Column $1$.
-
-#### Video C4-V470: Another Cubic, Another Inverse
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V470 (slot M4.S40.T40.C131.VID1) |
-| 2. Title | Another Cubic, Another Inverse |
-| 3. Covered concept | Verifying a cubic matrix equation and finding the inverse |
-| 4. Book pages | 93 |
-| 5. Learning objective | Verify a cubic matrix equation for a symmetric matrix and deduce its inverse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q16 |
-| 11. Key takeaway | A negative constant term changes the signs when you solve for the inverse, so rearrange with care. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A has rows two, minus one, one; minus one, two, minus one; one, minus one, two. Verify that A cubed minus six A squared plus nine A minus four I is zero, and hence find A inverse. Pause and try. First checkpoint: A squared. | $A = \begin{bmatrix}2 & -1 & 1\\-1 & 2 & -1\\1 & -1 & 2\end{bmatrix}$, $A^3 - 6A^2 + 9A - 4I = O$ |
-| 0:30-1:20 | Compute the square, then the cube. | $A^2 = \begin{bmatrix}6 & -5 & 5\\-5 & 6 & -5\\5 & -5 & 6\end{bmatrix}$, $A^3 = \begin{bmatrix}22 & -21 & 21\\-21 & 22 & -21\\21 & -21 & 22\end{bmatrix}$ |
-| 1:20-2:00 | Check the first entry: twenty two minus thirty six plus eighteen minus four is zero. The others work out in the same way. | $A^3 - 6A^2 + 9A - 4I = O$ |
-| 2:00-2:40 | The determinant is four, so the inverse exists. Multiply by A inverse and solve for it. | $\vert A\vert  = 4$ |
-| 2:40-3:20 | We get A inverse equal to one quarter of A squared minus six A plus nine I. Find the first row of that bracket. | $A^2 - 6A + 9I - 4A^{-1} = O$, $A^{-1} = \frac{1}{4}(A^2 - 6A + 9I)$ |
-| 3:20-4:00 | Complete the bracket and write the inverse. | $A^{-1} = \frac{1}{4}\begin{bmatrix}3 & 1 & -1\\1 & 3 & 1\\-1 & 1 & 3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^3 - 6A^2 + 9A - 4I = O$
-- $A^{-1} = \frac{1}{4}(A^2 - 6A + 9I)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. What is the first row of $A^2$? | $6, -5, 5$ |
-| 3:20 | Find the first row of $A^2 - 6A + 9I$. | $3, 1, -1$ |
-
-**13. Post-video check**
-
-1. An invertible matrix satisfies $A^3 - 2A^2 + 4A - 8I = O$. Express $A^{-1}$. Answer: $\frac{1}{8}(A^2 - 2A + 4I)$
-2. $C = 2I$ satisfies $C^3 - 6C^2 + 12C - 8I = O$. Use it to write $C^{-1}$ in terms of $I$. Answer: $\frac{1}{2}I$
-
-#### Video C4-V471: The Adjoint's Determinant: Choose
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V471 (slot M4.S40.T40.C133.VID1) |
-| 2. Title | The Adjoint's Determinant: Choose |
-| 3. Covered concept | Determinant of the adjoint of a nonsingular matrix |
-| 4. Book pages | 93 |
-| 5. Learning objective | Select the correct expression for the determinant of the adjoint and justify the choice. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q17 |
-| 11. Key takeaway | The exponent is one less than the order of the matrix. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | A is a nonsingular square matrix of order three. The determinant of adj A is equal to: the determinant of A, its square, its cube, or three times it. Pause and choose, with a reason. | (A) $\vert A\vert $ (B) $\vert A\vert ^2$ (C) $\vert A\vert ^3$ (D) $3\vert A\vert $ |
-| 0:35-1:20 | Do not rely on memory. Start from adj A times A equals the determinant times I, and take determinants. What does the right side become for order three? | $(\operatorname{adj} A)A = \vert A\vert  I$; $\vert \operatorname{adj} A\vert  \, \vert A\vert  = $ blank |
-| 1:20-1:55 | It is the cube of the determinant. The matrix is nonsingular, so divide by the determinant once. | $\vert \operatorname{adj} A\vert  \, \vert A\vert  = \vert A\vert ^3$ |
-| 1:55-2:30 | The determinant of adj A is the square. The correct option is B. | $\vert \operatorname{adj} A\vert  = \vert A\vert ^2$, option (B) |
-
-**8. Equations and diagrams**
-
-- $|\operatorname{adj} A| = |A|^{n-1}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:35 | Try the question. Which identity links $\operatorname{adj} A$ with $\vert A\vert $? | $(\operatorname{adj} A)A = \vert A\vert  I$ |
-| 1:20 | What is $\vert  \, \vert A\vert  I \, \vert $ when $I$ is of order $3$? | $\vert A\vert ^3$ |
-
-**13. Post-video check**
-
-1. $A$ is of order $3$ with $|A| = -3$. Find $|\operatorname{adj} A|$. Answer: $9$
-2. $A$ is of order $3$ with $|\operatorname{adj} A| = 64$. Find the possible values of $|A|$. Answer: $8$ and $-8$
-
-#### Video C4-V472: The Determinant of an Inverse
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V472 (slot M4.S40.T40.C135.VID1) |
-| 2. Title | The Determinant of an Inverse |
-| 3. Covered concept | Determinant of the inverse of an invertible matrix |
-| 4. Book pages | 93 |
-| 5. Learning objective | Deduce the determinant of an inverse from the product rule. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.4 Q18 |
-| 11. Key takeaway | The determinants of a matrix and its inverse are reciprocals of each other. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | A is an invertible matrix of order two. The determinant of A inverse equals: det A, one over det A, one, or zero. Pause and choose, with a reason. | (A) $\det(A)$ (B) $\frac{1}{\det(A)}$ (C) $1$ (D) $0$ |
-| 0:30-1:10 | Begin with the property that defines the inverse: A times A inverse is the identity. Take the determinant of both sides. What equation appears? | $AA^{-1} = I$ |
-| 1:10-1:45 | The product rule gives det A times det A inverse equals one. Since A is invertible, det A is not zero. Solve for det A inverse. | $\det(A)\det(A^{-1}) = \det(I) = 1$ |
-| 1:45-2:30 | It is the reciprocal of det A, option B. Zero is impossible, since the product must be one. | $\det(A^{-1}) = \frac{1}{\det(A)}$, option (B) |
-
-**8. Equations and diagrams**
-
-- $|AB| = |A| |B|$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Try the question. Which equation connects $A$ and $A^{-1}$? | $AA^{-1} = I$ |
-| 1:45 | Solve $\det(A)\det(A^{-1}) = 1$ for $\det(A^{-1})$. | $\frac{1}{\det(A)}$ |
-
-**13. Post-video check**
-
-1. $A$ is of order $2$ with $|A| = 5$. Find $|A^{-1}|$. Answer: $\frac{1}{5}$
-2. $|A^{-1}| = -4$. Find $|A|$. Answer: $-\frac{1}{4}$
-
 ### Tool specifications
 
 #### Tool M12-CH04-T03: Where Should the Cofactors Go?
@@ -6163,8 +4038,6 @@ Hint ladder: tier 1 (visual spotlight) Tier 1, visual spotlight (one 200 ms puls
 
 Find $\operatorname{adj} A$ for $A = \begin{bmatrix}2 & 3\\1 & 4\end{bmatrix}$
 
-Solution video: C4-V451 (specification under Video specifications).
-
 Solution:
 1. The cofactors are $A_{11} = 4$, $A_{12} = -1$, $A_{21} = -3$ and $A_{22} = 2$.
 2. $\operatorname{adj} A$ is the transpose of the matrix of cofactors: $\operatorname{adj} A = \begin{bmatrix}A_{11} & A_{21}\\A_{12} & A_{22}\end{bmatrix}$
@@ -6175,8 +4048,6 @@ Answer: $\operatorname{adj} A = \begin{bmatrix}4 & -3\\-1 & 2\end{bmatrix}$
 **Example 13** (medium, p90)
 
 If $A = \begin{bmatrix}1 & 3 & 3\\1 & 4 & 3\\1 & 3 & 4\end{bmatrix}$, then verify that $A \operatorname{adj} A = |A| I$. Also find $A^{-1}$.
-
-Solution video: C4-V456 (specification under Video specifications).
 
 Solution:
 1. $|A| = 1(16 - 9) - 3(4 - 3) + 3(3 - 4) = 1 \ne 0$
@@ -6191,8 +4062,6 @@ Answer: $A(\operatorname{adj} A) = I = |A| I$ (verified) and $A^{-1} = \begin{bm
 **Example 14** (medium, p91)
 
 If $A = \begin{bmatrix}2 & 3\\1 & -4\end{bmatrix}$ and $B = \begin{bmatrix}1 & -2\\-1 & 3\end{bmatrix}$, then verify that $(AB)^{-1} = B^{-1}A^{-1}$.
-
-Solution video: C4-V464 (specification under Video specifications).
 
 Solution:
 1. $AB = \begin{bmatrix}2 & 3\\1 & -4\end{bmatrix}\begin{bmatrix}1 & -2\\-1 & 3\end{bmatrix} = \begin{bmatrix}-1 & 5\\5 & -14\end{bmatrix}$
@@ -6209,8 +4078,6 @@ Answer: $(AB)^{-1} = \frac{1}{11}\begin{bmatrix}14 & 5\\5 & 1\end{bmatrix} = B^{
 
 Show that the matrix $A = \begin{bmatrix}2 & 3\\1 & 2\end{bmatrix}$ satisfies the equation $A^2 - 4A + I = O$, where $I$ is $2 \times 2$ identity matrix and $O$ is $2 \times 2$ zero matrix. Using this equation, find $A^{-1}$.
 
-Solution video: C4-V466 (specification under Video specifications).
-
 Solution:
 1. $A^2 = A \cdot A = \begin{bmatrix}2 & 3\\1 & 2\end{bmatrix}\begin{bmatrix}2 & 3\\1 & 2\end{bmatrix} = \begin{bmatrix}7 & 12\\4 & 7\end{bmatrix}$
 2. $A^2 - 4A + I = \begin{bmatrix}7 & 12\\4 & 7\end{bmatrix} - \begin{bmatrix}8 & 12\\4 & 8\end{bmatrix} + \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix} = \begin{bmatrix}0 & 0\\0 & 0\end{bmatrix} = O$
@@ -6226,8 +4093,6 @@ Answer: $A^2 - 4A + I = O$ holds, and $A^{-1} = \begin{bmatrix}2 & -3\\-1 & 2\en
 **Exercise 4.4, Q2** (medium, p92, (b) guided practice with hints)
 
 Find adjoint of the matrix $\begin{bmatrix}1 & -1 & 2\\2 & 3 & 5\\-2 & 0 & 1\end{bmatrix}$.
-
-Solution video: C4-V453 (specification under Video specifications).
 
 Hints:
 1. The adjoint is built from nine cofactors. What is the sign attached to the minor in row $i$, column $j$?
@@ -6250,8 +4115,6 @@ Common wrong responses:
 
 Find the inverse of the matrix $\begin{bmatrix}1 & 2 & 3\\0 & 2 & 4\\0 & 0 & 5\end{bmatrix}$ (if it exists).
 
-Solution video: C4-V459 (specification under Video specifications).
-
 Hints:
 1. What must you check before building any cofactors?
 2. For the determinant, choose a row or column with two zeros.
@@ -6272,8 +4135,6 @@ Common wrong responses:
 **Exercise 4.4, Q8** (medium, p93, (b) guided practice with hints)
 
 Find the inverse of the matrix $\begin{bmatrix}1 & 0 & 0\\3 & 3 & 0\\5 & 2 & -1\end{bmatrix}$ (if it exists).
-
-Solution video: C4-V460 (specification under Video specifications).
 
 Hints:
 1. Which row gives the determinant with the least work?
@@ -6296,8 +4157,6 @@ Common wrong responses:
 
 Find the inverse of the matrix $\begin{bmatrix}1 & 0 & 0\\0 & \cos\alpha & \sin\alpha\\0 & \sin\alpha & -\cos\alpha\end{bmatrix}$ (if it exists).
 
-Solution video: C4-V463 (specification under Video specifications).
-
 Hints:
 1. Expand along the first row. Which identity simplifies what you get?
 2. Is there any value of $\alpha$ for which the determinant becomes zero?
@@ -6318,8 +4177,6 @@ Common wrong responses:
 **Exercise 4.4, Q12** (medium, p93, (b) guided practice with hints)
 
 Let $A = \begin{bmatrix}3 & 7\\2 & 5\end{bmatrix}$ and $B = \begin{bmatrix}6 & 8\\7 & 9\end{bmatrix}$. Verify that $(AB)^{-1} = B^{-1}A^{-1}$.
-
-Solution video: C4-V465 (specification under Video specifications).
 
 Hints:
 1. The two sides are built from different matrices. Which product do you need for the left side?
@@ -6344,8 +4201,6 @@ Common wrong responses:
 
 If $A = \begin{bmatrix}3 & 1\\-1 & 2\end{bmatrix}$, show that $A^2 - 5A + 7I = O$. Hence find $A^{-1}$.
 
-Solution video: C4-V467 (specification under Video specifications).
-
 Hints:
 1. First compute $A^2$ by multiplying rows into columns.
 2. To add $7$ to the equation as a matrix, which matrix does the $7$ multiply?
@@ -6366,8 +4221,6 @@ Common wrong responses:
 **Exercise 4.4, Q16** (hard, p93, (b) guided practice with hints)
 
 If $A = \begin{bmatrix}2 & -1 & 1\\-1 & 2 & -1\\1 & -1 & 2\end{bmatrix}$, verify that $A^3 - 6A^2 + 9A - 4I = O$ and hence find $A^{-1}$.
-
-Solution video: C4-V470 (specification under Video specifications).
 
 Hints:
 1. Compute $A^2$ first and then $A^3$ as $A^2$ multiplied by $A$.
@@ -6396,8 +4249,6 @@ Let $A$ be a nonsingular square matrix of order $3 \times 3$. Then $|\operatorna
 (C) $|A|^3$  
 (D) $3|A|$
 
-Solution video: C4-V471 (specification under Video specifications).
-
 Hints:
 1. Which identity connects $A$, $\operatorname{adj} A$ and $|A|$?
 2. Take the determinant of both sides. Which theorem splits the determinant of a product?
@@ -6420,8 +4271,6 @@ Common wrong responses:
 
 Find adjoint of the matrix $\begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$.
 
-Solution video: C4-V452 (specification under Video specifications).
-
 Solution:
 1. Let $A = \begin{bmatrix}1 & 2\\3 & 4\end{bmatrix}$. The cofactors are $A_{11} = 4$, $A_{12} = -3$, $A_{21} = -2$, $A_{22} = 1$.
 2. $\operatorname{adj} A = \begin{bmatrix}A_{11} & A_{21}\\A_{12} & A_{22}\end{bmatrix} = \begin{bmatrix}4 & -2\\-3 & 1\end{bmatrix}$
@@ -6431,8 +4280,6 @@ Answer: $\begin{bmatrix}4 & -2\\-3 & 1\end{bmatrix}$
 **Exercise 4.4, Q3** (easy, p92, (c) independent practice)
 
 Verify $A(\operatorname{adj} A) = (\operatorname{adj} A)A = |A| I$ for the matrix $\begin{bmatrix}2 & 3\\-4 & -6\end{bmatrix}$.
-
-Solution video: C4-V454 (specification under Video specifications).
 
 Solution:
 1. Let $A = \begin{bmatrix}2 & 3\\-4 & -6\end{bmatrix}$. Then $|A| = (2)(-6) - (3)(-4) = -12 + 12 = 0$, so $|A| I = O$.
@@ -6447,8 +4294,6 @@ Answer: $A(\operatorname{adj} A) = (\operatorname{adj} A)A = |A| I = \begin{bmat
 
 Find the inverse of the matrix $\begin{bmatrix}2 & -2\\4 & 3\end{bmatrix}$ (if it exists).
 
-Solution video: C4-V457 (specification under Video specifications).
-
 Solution:
 1. Let $A = \begin{bmatrix}2 & -2\\4 & 3\end{bmatrix}$. Then $|A| = (2)(3) - (-2)(4) = 6 + 8 = 14 \ne 0$, so $A^{-1}$ exists.
 2. $\operatorname{adj} A = \begin{bmatrix}3 & 2\\-4 & 2\end{bmatrix}$
@@ -6460,8 +4305,6 @@ Answer: $A^{-1} = \frac{1}{14}\begin{bmatrix}3 & 2\\-4 & 2\end{bmatrix}$
 
 Find the inverse of the matrix $\begin{bmatrix}-1 & 5\\-3 & 2\end{bmatrix}$ (if it exists).
 
-Solution video: C4-V458 (specification under Video specifications).
-
 Solution:
 1. Let $A = \begin{bmatrix}-1 & 5\\-3 & 2\end{bmatrix}$. Then $|A| = (-1)(2) - (5)(-3) = -2 + 15 = 13 \ne 0$, so $A^{-1}$ exists.
 2. $\operatorname{adj} A = \begin{bmatrix}2 & -5\\3 & -1\end{bmatrix}$
@@ -6472,8 +4315,6 @@ Answer: $A^{-1} = \frac{1}{13}\begin{bmatrix}2 & -5\\3 & -1\end{bmatrix}$
 **Exercise 4.4, Q9** (medium, p93, (c) independent practice)
 
 Find the inverse of the matrix $\begin{bmatrix}2 & 1 & 3\\4 & -1 & 0\\-7 & 2 & 1\end{bmatrix}$ (if it exists).
-
-Solution video: C4-V461 (specification under Video specifications).
 
 Solution:
 1. Let $A$ be the given matrix. $|A| = 2(-1 - 0) - 1(4 - 0) + 3(8 - 7) = -2 - 4 + 3 = -3 \ne 0$, so $A^{-1}$ exists.
@@ -6491,8 +4332,6 @@ If $A$ is an invertible matrix of order $2$, then $\det(A^{-1})$ is equal to
 (C) $1$  
 (D) $0$
 
-Solution video: C4-V472 (specification under Video specifications).
-
 Solution:
 1. Since $A$ is invertible, $AA^{-1} = I$.
 2. Taking determinants and using $|AB| = |A| |B|$, $\det(A)\det(A^{-1}) = \det(I) = 1$.
@@ -6500,13 +4339,11 @@ Solution:
 
 Answer: (B) $\frac{1}{\det(A)}$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 4.4, Q4** (medium, p92, (a) solved in a video)
+**Exercise 4.4, Q4** (medium, p92, (a) fully worked solution)
 
 Verify $A(\operatorname{adj} A) = (\operatorname{adj} A)A = |A| I$ for the matrix $\begin{bmatrix}1 & -1 & 2\\3 & 0 & -2\\1 & 0 & 3\end{bmatrix}$.
-
-Solution video: C4-V455 (specification under Video specifications).
 
 Solution:
 1. Let $A = \begin{bmatrix}1 & -1 & 2\\3 & 0 & -2\\1 & 0 & 3\end{bmatrix}$. Expanding along column $2$, $|A| = -(-1)\begin{vmatrix}3 & -2\\1 & 3\end{vmatrix} = 9 + 2 = 11$.
@@ -6518,11 +4355,9 @@ Solution:
 
 Answer: $A(\operatorname{adj} A) = (\operatorname{adj} A)A = 11 I = |A| I$ (verified)
 
-**Exercise 4.4, Q10** (medium, p93, (a) solved in a video)
+**Exercise 4.4, Q10** (medium, p93, (a) fully worked solution)
 
 Find the inverse of the matrix $\begin{bmatrix}1 & -1 & 2\\0 & 2 & -3\\3 & -2 & 4\end{bmatrix}$ (if it exists).
-
-Solution video: C4-V462 (specification under Video specifications).
 
 Solution:
 1. Let $A$ be the given matrix. $|A| = 1(8 - 6) - (-1)(0 + 9) + 2(0 - 6) = 2 + 9 - 12 = -1 \ne 0$, so $A^{-1}$ exists.
@@ -6532,11 +4367,9 @@ Solution:
 
 Answer: $A^{-1} = \begin{bmatrix}-2 & 0 & 1\\9 & 2 & -3\\6 & 1 & -2\end{bmatrix}$
 
-**Exercise 4.4, Q14** (medium, p93, (a) solved in a video)
+**Exercise 4.4, Q14** (medium, p93, (a) fully worked solution)
 
 For the matrix $A = \begin{bmatrix}3 & 2\\1 & 1\end{bmatrix}$, find the numbers $a$ and $b$ such that $A^2 + aA + bI = O$.
-
-Solution video: C4-V468 (specification under Video specifications).
 
 Solution:
 1. $A^2 = \begin{bmatrix}3 & 2\\1 & 1\end{bmatrix}\begin{bmatrix}3 & 2\\1 & 1\end{bmatrix} = \begin{bmatrix}11 & 8\\4 & 3\end{bmatrix}$
@@ -6546,11 +4379,9 @@ Solution:
 
 Answer: $a = -4$, $b = 1$
 
-**Exercise 4.4, Q15** (hard, p93, (a) solved in a video)
+**Exercise 4.4, Q15** (hard, p93, (a) fully worked solution)
 
 For the matrix $A = \begin{bmatrix}1 & 1 & 1\\1 & 2 & -3\\2 & -1 & 3\end{bmatrix}$, show that $A^3 - 6A^2 + 5A + 11I = O$. Hence, find $A^{-1}$.
-
-Solution video: C4-V469 (specification under Video specifications).
 
 Solution:
 1. $A^2 = A \cdot A = \begin{bmatrix}4 & 2 & 1\\-3 & 8 & -14\\7 & -3 & 14\end{bmatrix}$
@@ -7243,759 +5074,6 @@ Concept image slot: *Two wrong ideas about linear systems*. Two panels, each put
 1. How many solutions does the system $2x + 2y = 2$, $x + y = 1$ have? Answer: Infinitely many
 2. Is the system $x + y = 1$, $3x + 3y = 4$ consistent? Answer: No
 
-#### Video C4-V551: Example 16: two equations by the inverse
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V551 (slot M5.S44.T44.C143.VID1) |
-| 2. Title | Example 16: two equations by the inverse |
-| 3. Covered concept | Solving a system in two unknowns by the matrix method |
-| 4. Book pages | 95 |
-| 5. Learning objective | Solve a system of two linear equations using the inverse of the coefficient matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 16 |
-| 11. Key takeaway | Check $\vert A\vert  \ne 0$, form $A^{-1}$ and multiply it into $B$ from the left. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve the system $2x + 5y = 1$ and $3x + 2y = 7$. Pause and try it first. | $2x + 5y = 1$, $\;3x + 2y = 7$ |
-| 0:35-1:15 | Write it as $AX = B$ and find the determinant. It is minus eleven, not zero, so there is a unique solution. | $A = \begin{bmatrix}2 & 5\\3 & 2\end{bmatrix}$, $B = \begin{bmatrix}1\\7\end{bmatrix}$, $\vert A\vert  = 4 - 15 = -11 \ne 0$ |
-| 1:15-1:55 | For order two, swap the diagonal entries and change the signs of the other two. Divide by the determinant. | $A^{-1} = -\frac{1}{11}\begin{bmatrix}2 & -5\\-3 & 2\end{bmatrix}$ |
-| 1:55-2:45 | Now multiply the inverse into $B$, on the left of $B$. We get $x = 3$ and $y = -1$. A quick substitution confirms both equations. | $X = -\frac{1}{11}\begin{bmatrix}-33\\11\end{bmatrix} = \begin{bmatrix}3\\-1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write the system as $AX = B$ and find $\vert A\vert $. | $\vert A\vert  = -11$ |
-| 1:55 | Compute $A^{-1}B$. What are $x$ and $y$? | $x = 3$, $y = -1$ |
-
-**13. Post-video check**
-
-1. Solve $x + 2y = 5$, $3x + 5y = 13$. Answer: $x = 1$, $y = 2$
-2. What is $|A|$ for the system $4x + y = 2$, $7x + 2y = 5$? Answer: $1$
-
-#### Video C4-V552: Example 17: three equations by the matrix method
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V552 (slot M5.S44.T44.C145.VID1) |
-| 2. Title | Example 17: three equations by the matrix method |
-| 3. Covered concept | Solving a system in three unknowns by the matrix method |
-| 4. Book pages | 95 to 96 |
-| 5. Learning objective | Solve a system of three linear equations using cofactors, the adjoint and the inverse. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 17 |
-| 11. Key takeaway | Determinant, cofactors, transpose, then one multiplication, with a check at the end. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve by the matrix method: $3x - 2y + 3z = 8$, $2x + y - z = 1$ and $4x - 3y + 2z = 4$. Pause and set it up. | The three equations. |
-| 0:35-1:25 | Here are $A$, $X$ and $B$. Expanding along the first row gives minus seventeen. So the inverse exists. | $A = \begin{bmatrix}3 & -2 & 3\\2 & 1 & -1\\4 & -3 & 2\end{bmatrix}$, $\vert A\vert  = 3(2 - 3) + 2(4 + 4) + 3(-6 - 4) = -17$ |
-| 1:25-2:30 | Now the nine cofactors, row by row, each with its sign. | $A_{11} = -1$, $A_{12} = -8$, $A_{13} = -10$; $A_{21} = -5$, $A_{22} = -6$, $A_{23} = 1$; $A_{31} = -1$, $A_{32} = 9$, $A_{33} = 7$ |
-| 2:30-3:10 | Transpose the cofactors to get the adjoint, and divide by the determinant. | $A^{-1} = -\frac{1}{17}\begin{bmatrix}-1 & -5 & -1\\-8 & -6 & 9\\-10 & 1 & 7\end{bmatrix}$ |
-| 3:10-4:00 | Multiply the adjoint into $B$ first, then divide. We get one, two and three, and the first equation confirms them. | $X = -\frac{1}{17}\begin{bmatrix}-17\\-34\\-51\end{bmatrix} = \begin{bmatrix}1\\2\\3\end{bmatrix}$; $3 - 4 + 9 = 8$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:30 | Write $A$ and find $\vert A\vert $. | $\vert A\vert  = -17$ |
-| 3:10 | Compute $X = A^{-1}B$. What are $x$, $y$ and $z$? | $x = 1$, $y = 2$, $z = 3$ |
-
-**13. Post-video check**
-
-1. Find $|A|$ for $A = \begin{bmatrix}1 & 0 & 2\\0 & 1 & 0\\1 & 0 & 3\end{bmatrix}$. Answer: $1$
-2. Which cofactor stands in row $1$, column $2$ of $\operatorname{adj} A$? Answer: $A_{21}$
-
-#### Video C4-V553: Example 18: three numbers from three clues
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V553 (slot M5.S46.T46.C148.VID1) |
-| 2. Title | Example 18: three numbers from three clues |
-| 3. Covered concept | Representing conditions algebraically and solving by the matrix method |
-| 4. Book pages | 96 to 97 |
-| 5. Learning objective | Form a system from verbal conditions and solve it by the matrix method. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 18 |
-| 11. Key takeaway | Each sentence gives one equation; keep the zero coefficient and the negative one in the matrix. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | The sum of three numbers is six. Three times the third added to the second gives eleven. The first and third together give double the second. Pause and write the equations. | The three sentences, numbers called $x$, $y$, $z$. |
-| 0:40-1:20 | The equations are on the board. Move $2y$ to the left in the last one, then write $A$ and $B$. | $x + y + z = 6$, $y + 3z = 11$, $x - 2y + z = 0$; $A = \begin{bmatrix}1 & 1 & 1\\0 & 1 & 3\\1 & -2 & 1\end{bmatrix}$, $B = \begin{bmatrix}6\\11\\0\end{bmatrix}$ |
-| 1:20-2:30 | The determinant is nine. Next the cofactors, and their transpose gives the adjoint. | $\vert A\vert  = 1(1 + 6) - (0 - 3) + (0 - 1) = 9$; $\operatorname{adj} A = \begin{bmatrix}7 & -3 & 2\\3 & 0 & -3\\-1 & 3 & 1\end{bmatrix}$ |
-| 2:30-3:10 | Now the last step is yours. Multiply the adjoint into $B$ and divide by nine. | $X = \frac{1}{9}(\operatorname{adj} A)B$ with the product left blank. |
-| 3:10-3:45 | We get one, two and three. Read them into the sentences: the sum is six, and one plus three is double of two. | $X = \frac{1}{9}\begin{bmatrix}9\\18\\27\end{bmatrix} = \begin{bmatrix}1\\2\\3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $x + y + z = 6$, $y + 3z = 11$, $x - 2y + z = 0$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Write the three conditions as equations in $x$, $y$, $z$. | $x + y + z = 6$, $y + 3z = 11$, $x - 2y + z = 0$ |
-| 3:05 | Compute $\frac{1}{9}(\operatorname{adj} A)B$ and name the three numbers. | $1$, $2$ and $3$ |
-
-**13. Post-video check**
-
-1. Write as an equation: the first and second numbers together give three times the third. Answer: $x + y - 3z = 0$
-2. If $|A| = 4$ and $(\operatorname{adj} A)B = \begin{bmatrix}8\\4\\-12\end{bmatrix}$, find $X$ with $AX = B$. Answer: $\begin{bmatrix}2\\1\\-3\end{bmatrix}$
-
-#### Video C4-V554: Consistency from one determinant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V554 (slot M5.S48.T48.C152.VID1) |
-| 2. Title | Consistency from one determinant |
-| 3. Covered concept | Examining the consistency of a system in two unknowns |
-| 4. Book pages | 97 |
-| 5. Learning objective | Decide the consistency of a system from the determinant of its coefficients. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q1 |
-| 11. Key takeaway | A non-zero determinant, positive or negative, means the system is consistent. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine the consistency of $x + 2y = 2$ and $2x + 3y = 3$. Pause and decide. | $x + 2y = 2$, $\;2x + 3y = 3$ |
-| 0:30-1:20 | Write the coefficient matrix and expand its determinant. | $A = \begin{bmatrix}1 & 2\\2 & 3\end{bmatrix}$, $\vert A\vert  = 3 - 4 = -1$ |
-| 1:20-2:00 | It is not zero, so the inverse exists and the system has exactly one solution. It is therefore consistent. Indeed $x = 0$ and $y = 1$ satisfy both. | $\vert A\vert  \ne 0$: consistent; $0 + 2 = 2$, $0 + 3 = 3$ |
-
-**8. Equations and diagrams**
-
-- $|A| = -1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find $\vert A\vert $ for this system. | $-1$ |
-| 1:18 | What does $\vert A\vert  \ne 0$ tell you about the system? | It is consistent, with a unique solution. |
-
-**13. Post-video check**
-
-1. Is the system $3x + y = 2$, $5x + 2y = 3$ consistent? Answer: Yes
-2. What is $|A|$ for $x + 4y = 1$, $2x + 5y = 3$? Answer: $-3$
-
-#### Video C4-V555: Another consistency check
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V555 (slot M5.S48.T48.C154.VID1) |
-| 2. Title | Another consistency check |
-| 3. Covered concept | Examining the consistency of a system in two unknowns |
-| 4. Book pages | 97 |
-| 5. Learning objective | Decide the consistency of a system whose coefficients have mixed signs. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q2 |
-| 11. Key takeaway | Carry the signs of the coefficients into the matrix before expanding. |
-| 12. Suggested duration | 2 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine the consistency of $2x - y = 5$ and $x + y = 4$. Pause and decide. | $2x - y = 5$, $\;x + y = 4$ |
-| 0:30-1:20 | The coefficient of $y$ in the first equation is minus one. Keep that sign in the matrix and expand. | $A = \begin{bmatrix}2 & -1\\1 & 1\end{bmatrix}$, $\vert A\vert  = (2)(1) - (-1)(1) = 3$ |
-| 1:20-2:00 | The determinant is not zero, so the system is consistent with a unique solution, namely $x = 3$ and $y = 1$. | $\vert A\vert  = 3 \ne 0$; $6 - 1 = 5$, $3 + 1 = 4$ |
-
-**8. Equations and diagrams**
-
-- $|A| = 3$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find the determinant of the coefficients, minding the sign of $y$. | $3$ |
-| 1:18 | Is the system consistent? | Yes, with a unique solution. |
-
-**13. Post-video check**
-
-1. What is $|A|$ for $4x - y = 1$, $2x + 3y = 2$? Answer: $14$
-2. Is the system $x - 2y = 1$, $3x + y = 10$ consistent? Answer: Yes
-
-#### Video C4-V556: A zero determinant and what comes next
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V556 (slot M5.S48.T48.C156.VID1) |
-| 2. Title | A zero determinant and what comes next |
-| 3. Covered concept | Examining a system with a singular coefficient matrix |
-| 4. Book pages | 97 |
-| 5. Learning objective | Show that a system with a singular coefficient matrix is inconsistent by using the adjoint. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q3 |
-| 11. Key takeaway | After $\vert A\vert  = 0$, finish the test with $(\operatorname{adj} A)B$. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Examine the consistency of $x + 3y = 5$ and $2x + 6y = 8$. Pause and try the whole test. | $x + 3y = 5$, $\;2x + 6y = 8$ |
-| 0:30-1:10 | The determinant is zero. So there is no inverse, and the test is not finished. | $A = \begin{bmatrix}1 & 3\\2 & 6\end{bmatrix}$, $\vert A\vert  = 6 - 6 = 0$ |
-| 1:10-2:00 | Form the adjoint: swap the diagonal entries and change the signs of the others. Now multiply it into $B$. | $\operatorname{adj} A = \begin{bmatrix}6 & -3\\-2 & 1\end{bmatrix}$, $B = \begin{bmatrix}5\\8\end{bmatrix}$ |
-| 2:00-2:45 | The product is not the zero matrix. Hence no solution exists and the system is inconsistent. The two lines are parallel. | $(\operatorname{adj} A)B = \begin{bmatrix}6\\-2\end{bmatrix} \ne O$ |
-
-**8. Equations and diagrams**
-
-- $|A| = 0$
-- $(\operatorname{adj} A)B \ne O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find $\vert A\vert $. Is that enough to decide? | $\vert A\vert  = 0$, which alone does not decide. |
-| 1:55 | Compute $(\operatorname{adj} A)B$ and conclude. | $\begin{bmatrix}6\\-2\end{bmatrix}$, so the system is inconsistent. |
-
-**13. Post-video check**
-
-1. Is the system $x + 4y = 1$, $3x + 12y = 7$ consistent? Answer: No
-2. Find $\operatorname{adj} \begin{bmatrix}3 & 1\\6 & 2\end{bmatrix}$. Answer: $\begin{bmatrix}2 & -1\\-6 & 3\end{bmatrix}$
-
-#### Video C4-V557: Consistency with a letter in one equation
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V557 (slot M5.S48.T48.C158.VID1) |
-| 2. Title | Consistency with a letter in one equation |
-| 3. Covered concept | Examining a system that depends on a parameter |
-| 4. Book pages | 97 |
-| 5. Learning objective | Examine the consistency of a system in three unknowns containing a parameter, case by case. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q4 |
-| 11. Key takeaway | When $\vert A\vert $ depends on a letter, treat the zero value as a case of its own. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Examine the consistency of $x + y + z = 1$, $2x + 3y + 2z = 2$ and $ax + ay + 2az = 4$. The letter $a$ is any real number. Pause and begin. | The three equations. |
-| 0:40-1:35 | Expand the determinant along the first row and simplify carefully. | $\vert A\vert  = 1(6a - 2a) - 1(4a - 2a) + 1(2a - 3a) = a$ |
-| 1:35-2:10 | The determinant equals $a$. So whenever $a$ is not zero there is a unique solution, and the system is consistent. One value remains. | $a \ne 0$: consistent. |
-| 2:10-3:10 | Now put $a = 0$. Look at the third equation and predict the outcome. Then confirm it with the adjoint, multiplied into $B$. | $a = 0$; after the pause $\operatorname{adj} A = \begin{bmatrix}0 & 0 & -1\\0 & 0 & 0\\0 & 0 & 1\end{bmatrix}$ and $B = \begin{bmatrix}1\\2\\4\end{bmatrix}$. |
-| 3:10-4:00 | The product is not zero, so there is no solution. You can see it directly: the third equation reads zero equals four. | $(\operatorname{adj} A)B = \begin{bmatrix}-4\\0\\4\end{bmatrix} \ne O$; $\;0 = 4$ |
-
-**8. Equations and diagrams**
-
-- $|A| = a$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Find $\vert A\vert $ in terms of $a$. | $a$ |
-| 2:15 | For $a = 0$, what happens to the third equation, and is the system consistent? | It becomes $0 = 4$, so the system is inconsistent. |
-
-**13. Post-video check**
-
-1. For which real $k$ is the system $x + y = 2$, $kx + ky = 6$ consistent? Answer: Only $k = 3$
-2. Find $\begin{vmatrix}1 & 1 & 1\\0 & 1 & 0\\0 & 0 & k\end{vmatrix}$. Answer: $k$
-
-#### Video C4-V558: A hidden contradiction in three equations
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V558 (slot M5.S48.T48.C160.VID1) |
-| 2. Title | A hidden contradiction in three equations |
-| 3. Covered concept | Examining a singular system in three unknowns |
-| 4. Book pages | 97 |
-| 5. Learning objective | Show that a three variable system with zero determinant is inconsistent. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q5 |
-| 11. Key takeaway | A single non-zero entry in the product of the adjoint with the constants is enough to rule out every solution. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Examine the consistency of $3x - y - 2z = 2$, $2y - z = -1$ and $3x - 5y = 3$. Pause and write $A$, with zeros where a letter is missing. | The three equations. |
-| 0:35-1:25 | Expanding along the first row gives zero. So we need the adjoint. | $A = \begin{bmatrix}3 & -1 & -2\\0 & 2 & -1\\3 & -5 & 0\end{bmatrix}$, $\vert A\vert  = 3(-5) + 1(3) - 2(-6) = 0$ |
-| 1:25-2:35 | Find the nine cofactors and transpose them. | $\operatorname{adj} A = \begin{bmatrix}-5 & 10 & 5\\-3 & 6 & 3\\-6 & 12 & 6\end{bmatrix}$ |
-| 2:35-3:15 | Now multiply the adjoint into $B$ yourself and decide. | $B = \begin{bmatrix}2\\-1\\3\end{bmatrix}$ |
-| 3:15-3:45 | The product is not the zero matrix. So no solution exists: the system is inconsistent. | $(\operatorname{adj} A)B = \begin{bmatrix}-5\\-3\\-6\end{bmatrix} \ne O$ |
-
-**8. Equations and diagrams**
-
-- $|A| = 0$
-- $(\operatorname{adj} A)B \ne O$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Write the coefficient matrix and find its determinant. | $0$ |
-| 3:10 | Compute $(\operatorname{adj} A)B$. Consistent or not? | $\begin{bmatrix}-5\\-3\\-6\end{bmatrix}$, inconsistent. |
-
-**13. Post-video check**
-
-1. Find $(\operatorname{adj} A)B$ for $\operatorname{adj} A = \begin{bmatrix}1 & -1 & 0\\0 & 0 & 0\\2 & -2 & 0\end{bmatrix}$ and $B = \begin{bmatrix}3\\3\\5\end{bmatrix}$. Answer: $\begin{bmatrix}0\\0\\0\end{bmatrix}$
-2. $|A| = 0$ and $(\operatorname{adj} A)B = \begin{bmatrix}0\\4\\0\end{bmatrix}$. Consistent or inconsistent? Answer: Inconsistent
-
-#### Video C4-V559: Three unknowns, one determinant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V559 (slot M5.S48.T48.C162.VID1) |
-| 2. Title | Three unknowns, one determinant |
-| 3. Covered concept | Examining the consistency of a non-singular system in three unknowns |
-| 4. Book pages | 97 |
-| 5. Learning objective | Decide the consistency of a three variable system from its determinant. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q6 |
-| 11. Key takeaway | If $\vert A\vert  \ne 0$ the examination ends there: the system is consistent. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Examine the consistency of $5x - y + 4z = 5$, $2x + 3y + 5z = 2$ and $5x - 2y + 6z = -1$. Pause and decide. | The three equations. |
-| 0:35-1:35 | Expand along the first row. Watch the sign of the middle term, since the element is already negative. | $\vert A\vert  = 5(18 + 10) + 1(12 - 25) + 4(-4 - 15)$ |
-| 1:35-2:15 | Adding the three terms gives fifty one. | $\vert A\vert  = 140 - 13 - 76 = 51$ |
-| 2:15-2:45 | The determinant is not zero. So the system has a unique solution and is consistent. No adjoint is needed to answer this question. | $\vert A\vert  \ne 0$: consistent. |
-
-**8. Equations and diagrams**
-
-- $|A| = 51$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Find $\vert A\vert $ for this system. | $51$ |
-| 2:12 | Do you need $(\operatorname{adj} A)B$ to decide? Give the conclusion. | No. The system is consistent. |
-
-**13. Post-video check**
-
-1. Find $|A|$ for $x + y + z = 3$, $x - y + z = 1$, $x + y - z = 1$. Answer: $4$
-2. A system of three equations in three unknowns has $|A| = -7$. Is it consistent? Answer: Yes
-
-#### Video C4-V560: Matrix method with determinant one
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V560 (slot M5.S50.T50.C165.VID1) |
-| 2. Title | Matrix method with determinant one |
-| 3. Covered concept | Solving a system in two unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a two variable system by the matrix method. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q7 |
-| 11. Key takeaway | When $\vert A\vert  = 1$, the adjoint itself is the inverse. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Solve by the matrix method: $5x + 2y = 4$ and $7x + 3y = 5$. Pause and try it. | $5x + 2y = 4$, $\;7x + 3y = 5$ |
-| 0:30-1:10 | Write $A$ and $B$. The determinant is one. | $A = \begin{bmatrix}5 & 2\\7 & 3\end{bmatrix}$, $B = \begin{bmatrix}4\\5\end{bmatrix}$, $\vert A\vert  = 15 - 14 = 1$ |
-| 1:10-1:50 | With determinant one, the inverse is just the adjoint. | $A^{-1} = \begin{bmatrix}3 & -2\\-7 & 5\end{bmatrix}$ |
-| 1:50-2:30 | Multiplying into $B$ gives $x = 2$ and $y = -3$. Check: ten minus six is four. | $X = \begin{bmatrix}2\\-3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Write $A$ and find $\vert A\vert $. | $1$ |
-| 1:48 | Compute $A^{-1}B$. | $x = 2$, $y = -3$ |
-
-**13. Post-video check**
-
-1. Solve $3x + 2y = 7$, $4x + 3y = 10$. Answer: $x = 1$, $y = 2$
-2. Find the inverse of $\begin{bmatrix}4 & 1\\7 & 2\end{bmatrix}$. Answer: $\begin{bmatrix}2 & -1\\-7 & 4\end{bmatrix}$
-
-#### Video C4-V561: Matrix method with fractional answers
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V561 (slot M5.S50.T50.C167.VID1) |
-| 2. Title | Matrix method with fractional answers |
-| 3. Covered concept | Solving a system in two unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a two variable system whose solution is not made of whole numbers. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q8 |
-| 11. Key takeaway | Keep $\frac{1}{\vert A\vert }$ outside until the last step, and keep the negative constant in $B$. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Solve by the matrix method: $2x - y = -2$ and $3x + 4y = 3$. Pause and try. | $2x - y = -2$, $\;3x + 4y = 3$ |
-| 0:30-1:10 | The determinant is eight plus three, that is eleven. | $A = \begin{bmatrix}2 & -1\\3 & 4\end{bmatrix}$, $B = \begin{bmatrix}-2\\3\end{bmatrix}$, $\vert A\vert  = 11$ |
-| 1:10-1:50 | Here is the adjoint. Keep one eleventh outside. | $A^{-1} = \frac{1}{11}\begin{bmatrix}4 & 1\\-3 & 2\end{bmatrix}$ |
-| 1:50-2:30 | The product with $B$ is minus five and twelve, each over eleven. Fractions are perfectly good solutions. | $X = \frac{1}{11}\begin{bmatrix}-5\\12\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find $\vert A\vert $. | $11$ |
-| 1:48 | Compute $A^{-1}B$. | $x = -\frac{5}{11}$, $y = \frac{12}{11}$ |
-
-**13. Post-video check**
-
-1. Solve $x - y = 1$, $2x + 3y = 12$. Answer: $x = 3$, $y = 2$
-2. What is $|A|$ for $3x - y = 2$, $x + 2y = 1$? Answer: $7$
-
-#### Video C4-V562: Matrix method with a negative determinant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V562 (slot M5.S50.T50.C169.VID1) |
-| 2. Title | Matrix method with a negative determinant |
-| 3. Covered concept | Solving a system in two unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a two variable system whose coefficient determinant is negative. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q9 |
-| 11. Key takeaway | The sign of the determinant goes into every value of the solution. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Solve by the matrix method: $4x - 3y = 3$ and $3x - 5y = 7$. Pause and try. | $4x - 3y = 3$, $\;3x - 5y = 7$ |
-| 0:30-1:10 | The determinant is minus twenty plus nine, which is minus eleven. | $A = \begin{bmatrix}4 & -3\\3 & -5\end{bmatrix}$, $B = \begin{bmatrix}3\\7\end{bmatrix}$, $\vert A\vert  = -11$ |
-| 1:10-1:50 | Swap the diagonal entries and change the signs of the other two. | $\operatorname{adj} A = \begin{bmatrix}-5 & 3\\-3 & 4\end{bmatrix}$ |
-| 1:50-2:30 | The adjoint times $B$ is six and nineteen. Dividing by minus eleven makes both values negative. | $X = -\frac{1}{11}\begin{bmatrix}6\\19\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = \frac{1}{|A|}(\operatorname{adj} A)B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find $\vert A\vert $. | $-11$ |
-| 1:48 | Compute $\frac{1}{\vert A\vert }(\operatorname{adj} A)B$. | $x = -\frac{6}{11}$, $y = -\frac{19}{11}$ |
-
-**13. Post-video check**
-
-1. Solve $2x - 5y = 1$, $x - 3y = 2$. Answer: $x = -7$, $y = -3$
-2. If $|A| = -8$ and $(\operatorname{adj} A)B = \begin{bmatrix}4\\-16\end{bmatrix}$, find $X$ with $AX = B$. Answer: $\begin{bmatrix}-\frac{1}{2}\\2\end{bmatrix}$
-
-#### Video C4-V563: Matrix method, one more pair
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V563 (slot M5.S50.T50.C171.VID1) |
-| 2. Title | Matrix method, one more pair |
-| 3. Covered concept | Solving a system in two unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a two variable system by the matrix method and verify the solution. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q10 |
-| 11. Key takeaway | Verify by substituting into both original equations. |
-| 12. Suggested duration | 2.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | Solve by the matrix method: $5x + 2y = 3$ and $3x + 2y = 5$. Pause and try. | $5x + 2y = 3$, $\;3x + 2y = 5$ |
-| 0:30-1:10 | The determinant is ten minus six, that is four. | $A = \begin{bmatrix}5 & 2\\3 & 2\end{bmatrix}$, $B = \begin{bmatrix}3\\5\end{bmatrix}$, $\vert A\vert  = 4$ |
-| 1:10-1:50 | The adjoint follows at once. | $\operatorname{adj} A = \begin{bmatrix}2 & -2\\-3 & 5\end{bmatrix}$ |
-| 1:50-2:30 | The product is minus four and sixteen. A quarter of that is minus one and four. Check both equations. | $X = \begin{bmatrix}-1\\4\end{bmatrix}$; $-5 + 8 = 3$, $-3 + 8 = 5$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find $\vert A\vert $. | $4$ |
-| 1:48 | Compute $A^{-1}B$. | $x = -1$, $y = 4$ |
-
-**13. Post-video check**
-
-1. Solve $4x + y = 2$, $2x + y = 4$. Answer: $x = -1$, $y = 6$
-2. Find $\operatorname{adj} \begin{bmatrix}7 & 2\\5 & 2\end{bmatrix}$. Answer: $\begin{bmatrix}2 & -2\\-5 & 7\end{bmatrix}$
-
-#### Video C4-V564: A system with a fraction on the right
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V564 (slot M5.S50.T50.C173.VID1) |
-| 2. Title | A system with a fraction on the right |
-| 3. Covered concept | Solving a system in three unknowns with a fractional constant |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a three variable system with missing terms and a fractional constant by the matrix method. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q11 |
-| 11. Key takeaway | A fraction among the constants changes nothing in the method; carry it into the final multiplication. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve by the matrix method: $2x + y + z = 1$, $x - 2y - z = \frac{3}{2}$ and $3y - 5z = 9$. Pause and write $A$ and $B$. | The three equations. |
-| 0:35-1:25 | The third equation has no $x$, so $A$ gets a zero there. The determinant is thirty four. | $A = \begin{bmatrix}2 & 1 & 1\\1 & -2 & -1\\0 & 3 & -5\end{bmatrix}$, $B = \begin{bmatrix}1\\\frac{3}{2}\\9\end{bmatrix}$, $\vert A\vert  = 2(13) - 1(-5) + 1(3) = 34$ |
-| 1:25-2:40 | Nine cofactors, then the transpose. | $\operatorname{adj} A = \begin{bmatrix}13 & 8 & 1\\5 & -10 & 3\\3 & -6 & -5\end{bmatrix}$ |
-| 2:40-3:15 | Do the multiplication yourself, and divide by thirty four only at the end. | $X = \frac{1}{34}(\operatorname{adj} A)B$ |
-| 3:15-4:00 | The product is thirty four, seventeen and minus fifty one. So $x = 1$, $y = \frac{1}{2}$ and $z = -\frac{3}{2}$. The third equation checks: three halves plus fifteen halves is nine. | $X = \frac{1}{34}\begin{bmatrix}34\\17\\-51\end{bmatrix} = \begin{bmatrix}1\\\frac{1}{2}\\-\frac{3}{2}\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Write $A$ and $B$ and find $\vert A\vert $. | $\vert A\vert  = 34$ |
-| 3:10 | Compute $\frac{1}{34}(\operatorname{adj} A)B$. | $x = 1$, $y = \frac{1}{2}$, $z = -\frac{3}{2}$ |
-
-**13. Post-video check**
-
-1. If $X = \frac{1}{6}\begin{bmatrix}3\\-2\\12\end{bmatrix}$, what is $y$? Answer: $-\frac{1}{3}$
-2. Compute $\begin{bmatrix}13 & 8 & 1\end{bmatrix}\begin{bmatrix}0\\1\\2\end{bmatrix}$. Answer: $\begin{bmatrix}10\end{bmatrix}$
-
-#### Video C4-V565: A zero constant in the middle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V565 (slot M5.S50.T50.C175.VID1) |
-| 2. Title | A zero constant in the middle |
-| 3. Covered concept | Solving a system in three unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a three variable system by the matrix method. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q12 |
-| 11. Key takeaway | A zero among the constants shortens the last multiplication. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve by the matrix method: $x - y + z = 4$, $2x + y - 3z = 0$ and $x + y + z = 2$. Pause and begin. | The three equations. |
-| 0:35-1:20 | Write $A$ and $B$. The determinant is ten. | $A = \begin{bmatrix}1 & -1 & 1\\2 & 1 & -3\\1 & 1 & 1\end{bmatrix}$, $B = \begin{bmatrix}4\\0\\2\end{bmatrix}$, $\vert A\vert  = 4 + 5 + 1 = 10$ |
-| 1:20-2:30 | Cofactors, then transpose. | $\operatorname{adj} A = \begin{bmatrix}4 & 2 & 2\\-5 & 0 & 5\\1 & -2 & 3\end{bmatrix}$ |
-| 2:30-3:05 | The zero in $B$ means the middle column of the adjoint contributes nothing. Finish the product. | $X = \frac{1}{10}(\operatorname{adj} A)B$ |
-| 3:05-3:45 | We get twenty, minus ten and ten, over ten. So the solution is two, minus one, one. | $X = \begin{bmatrix}2\\-1\\1\end{bmatrix}$; $2 + 1 + 1 = 4$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Write $A$ and find $\vert A\vert $. | $10$ |
-| 3:00 | Compute $\frac{1}{10}(\operatorname{adj} A)B$. | $x = 2$, $y = -1$, $z = 1$ |
-
-**13. Post-video check**
-
-1. Find $|A|$ for $A = \begin{bmatrix}1 & 1 & 0\\0 & 1 & 1\\1 & 0 & 1\end{bmatrix}$. Answer: $2$
-2. Solve $x + y = 3$, $y + z = 5$, $x + z = 4$. Answer: $x = 1$, $y = 2$, $z = 3$
-
-#### Video C4-V566: Careful cofactors, large determinant
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V566 (slot M5.S50.T50.C177.VID1) |
-| 2. Title | Careful cofactors, large determinant |
-| 3. Covered concept | Solving a system in three unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a three variable system by the matrix method with accurate cofactors. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q13 |
-| 11. Key takeaway | Each cofactor carries its own sign; check one equation at the end. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve by the matrix method: $2x + 3y + 3z = 5$, $x - 2y + z = -4$ and $3x - y - 2z = 3$. Pause and begin. | The three equations. |
-| 0:35-1:25 | Expand along the first row. The determinant is forty. | $\vert A\vert  = 2(4 + 1) - 3(-2 - 3) + 3(-1 + 6) = 40$ |
-| 1:25-2:35 | Nine cofactors, transposed. | $\operatorname{adj} A = \begin{bmatrix}5 & 3 & 9\\5 & -13 & 1\\5 & 11 & -7\end{bmatrix}$ |
-| 2:35-3:10 | Now multiply into $B$, which has a negative middle entry, and divide by forty. | $B = \begin{bmatrix}5\\-4\\3\end{bmatrix}$ |
-| 3:10-3:45 | The product is forty, eighty and minus forty. So $x = 1$, $y = 2$ and $z = -1$. | $X = \frac{1}{40}\begin{bmatrix}40\\80\\-40\end{bmatrix} = \begin{bmatrix}1\\2\\-1\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Find $\vert A\vert $. | $40$ |
-| 3:05 | Compute $\frac{1}{40}(\operatorname{adj} A)B$. | $x = 1$, $y = 2$, $z = -1$ |
-
-**13. Post-video check**
-
-1. Find $\begin{vmatrix}2 & 3 & 0\\1 & -2 & 0\\0 & 0 & 5\end{vmatrix}$. Answer: $-35$
-2. Find $\begin{vmatrix}1 & 2 & 0\\0 & 1 & 0\\0 & 0 & 4\end{vmatrix}$. Answer: $4$
-
-#### Video C4-V567: Three equations, solved and checked
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V567 (slot M5.S50.T50.C179.VID1) |
-| 2. Title | Three equations, solved and checked |
-| 3. Covered concept | Solving a system in three unknowns by the matrix method |
-| 4. Book pages | 97 |
-| 5. Learning objective | Solve a three variable system by the matrix method and verify the result. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q14 |
-| 11. Key takeaway | Large entries in the adjoint often cancel; do the multiplication before dividing. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Solve by the matrix method: $x - y + 2z = 7$, $3x + 4y - 5z = -5$ and $2x - y + 3z = 12$. Pause and begin. | The three equations. |
-| 0:35-1:20 | The determinant is four. | $\vert A\vert  = 1(12 - 5) + 1(9 + 10) + 2(-3 - 8) = 4$ |
-| 1:20-2:30 | Cofactors, then transpose. | $\operatorname{adj} A = \begin{bmatrix}7 & 1 & -3\\-19 & -1 & 11\\-11 & -1 & 7\end{bmatrix}$ |
-| 2:30-3:05 | Finish the multiplication with $B$ and divide by four. | $B = \begin{bmatrix}7\\-5\\12\end{bmatrix}$ |
-| 3:05-3:45 | The product is eight, four and twelve, so the solution is two, one, three. The third equation gives four minus one plus nine, which is twelve. | $X = \frac{1}{4}\begin{bmatrix}8\\4\\12\end{bmatrix} = \begin{bmatrix}2\\1\\3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Find $\vert A\vert $. | $4$ |
-| 3:00 | Compute $\frac{1}{4}(\operatorname{adj} A)B$. | $x = 2$, $y = 1$, $z = 3$ |
-
-**13. Post-video check**
-
-1. For $A = \begin{bmatrix}2 & 1 & 1\\1 & 0 & 2\\3 & 1 & 0\end{bmatrix}$, find the cofactor $A_{12}$. Answer: $6$
-2. Do the values $x = 1$, $y = 1$, $z = 2$ satisfy both $x + y + z = 4$ and $2x - y + z = 3$? Answer: Yes
-
-#### Video C4-V568: Find the inverse, then solve
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V568 (slot M5.S50.T50.C181.VID1) |
-| 2. Title | Find the inverse, then solve |
-| 3. Covered concept | Using a computed inverse to solve a system with the same coefficients |
-| 4. Book pages | 98 |
-| 5. Learning objective | Find the inverse of a matrix and use it to solve the related system. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q15 |
-| 11. Key takeaway | Recognise the coefficient matrix of the system as $A$ and reuse $A^{-1}$. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Given this matrix $A$, find $A^{-1}$ and use it to solve $2x - 3y + 5z = 11$, $3x + 2y - 4z = -5$ and $x + y - 2z = -3$. Pause and find the inverse. | $A = \begin{bmatrix}2 & -3 & 5\\3 & 2 & -4\\1 & 1 & -2\end{bmatrix}$ and the system. |
-| 0:40-1:20 | The determinant is minus one. | $\vert A\vert  = 2(0) + 3(-2) + 5(1) = -1$ |
-| 1:20-2:20 | Find the cofactors and transpose. Dividing by minus one changes every sign. | $\operatorname{adj} A = \begin{bmatrix}0 & -1 & 2\\2 & -9 & 23\\1 & -5 & 13\end{bmatrix}$, $A^{-1} = \begin{bmatrix}0 & 1 & -2\\-2 & 9 & -23\\-1 & 5 & -13\end{bmatrix}$ |
-| 2:20-3:00 | The system has exactly these coefficients, so it is $AX = B$. Use the inverse and finish. | $B = \begin{bmatrix}11\\-5\\-3\end{bmatrix}$ |
-| 3:00-3:45 | We get $x = 1$, $y = 2$ and $z = 3$. In the first equation, two minus six plus fifteen is eleven. | $X = A^{-1}B = \begin{bmatrix}1\\2\\3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-- $X = A^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Find $\vert A\vert $ and then $A^{-1}$. | $\vert A\vert  = -1$, so $A^{-1} = -\operatorname{adj} A$. |
-| 2:55 | Compute $X = A^{-1}B$. | $x = 1$, $y = 2$, $z = 3$ |
-
-**13. Post-video check**
-
-1. If $A^{-1} = \begin{bmatrix}1 & 0 & 1\\0 & 1 & 0\\1 & 0 & 2\end{bmatrix}$, solve $AX = B$ for $B = \begin{bmatrix}2\\3\\1\end{bmatrix}$. Answer: $\begin{bmatrix}3\\3\\4\end{bmatrix}$
-2. If $|A| = -2$ and $\operatorname{adj} A = \begin{bmatrix}4 & -2\\-3 & 1\end{bmatrix}$, find $A^{-1}$. Answer: $\begin{bmatrix}-2 & 1\\\frac{3}{2} & -\frac{1}{2}\end{bmatrix}$
-
-#### Video C4-V569: Prices from three bills
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V569 (slot M5.S50.T50.C183.VID1) |
-| 2. Title | Prices from three bills |
-| 3. Covered concept | Solving a word problem about costs by the matrix method |
-| 4. Book pages | 98 |
-| 5. Learning objective | Model three purchases by linear equations and find unit prices by the matrix method. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Exercise 4.5 Q16 |
-| 11. Key takeaway | Columns of the coefficient matrix stand for the items, rows for the bills; the answer needs units. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:45 | Four kilograms of onion, three of wheat and two of rice cost sixty rupees. Two, four and six kilograms cost ninety rupees. Six, two and three kilograms cost seventy rupees. Find the price of each per kilogram. Pause and set up the equations. | A three row table of kilograms with the bills ₹$60$, ₹$90$, ₹$70$. |
-| 0:45-1:30 | Let the prices per kilogram be $x$, $y$ and $z$. Each bill is one equation. The determinant is fifty. | $A = \begin{bmatrix}4 & 3 & 2\\2 & 4 & 6\\6 & 2 & 3\end{bmatrix}$, $B = \begin{bmatrix}60\\90\\70\end{bmatrix}$, $\vert A\vert  = 50$ |
-| 1:30-2:35 | Here are the cofactors, transposed into the adjoint. | $\operatorname{adj} A = \begin{bmatrix}0 & -5 & 10\\30 & 0 & -20\\-20 & 10 & 10\end{bmatrix}$ |
-| 2:35-3:10 | Multiply into the bills and divide by fifty. | $X = \frac{1}{50}(\operatorname{adj} A)B$ |
-| 3:10-4:00 | Onion costs five rupees, wheat eight rupees and rice eight rupees a kilogram. The first bill checks: twenty plus twenty four plus sixteen is sixty. | $X = \frac{1}{50}\begin{bmatrix}250\\400\\400\end{bmatrix} = \begin{bmatrix}5\\8\\8\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $4x + 3y + 2z = 60$, $2x + 4y + 6z = 90$, $6x + 2y + 3z = 70$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:43 | Name the unknowns and write the three equations. | $4x + 3y + 2z = 60$, $2x + 4y + 6z = 90$, $6x + 2y + 3z = 70$ |
-| 3:05 | Compute $\frac{1}{50}(\operatorname{adj} A)B$ and state the three prices. | Onion ₹$5$, wheat ₹$8$, rice ₹$8$ per kg. |
-
-**13. Post-video check**
-
-1. $2$ pens and $1$ file cost ₹$30$; $1$ pen and $1$ file cost ₹$22$. What does one file cost? Answer: ₹$14$
-2. $3$ kg sugar and $1$ kg salt cost ₹$150$; $1$ kg sugar and $1$ kg salt cost ₹$60$. What does salt cost per kg? Answer: ₹$15$
-
 ### Tool specifications
 
 #### Tool M12-CH04-T05: Turn, Slide and Count Solutions
@@ -8232,8 +5310,6 @@ Solve the system of equations
 $2x + 5y = 1$  
 $3x + 2y = 7$
 
-Solution video: C4-V551 (specification under Video specifications).
-
 Solution:
 1. The system can be written in the form $AX = B$, where $A = \begin{bmatrix}2 & 5\\3 & 2\end{bmatrix}$, $X = \begin{bmatrix}x\\y\end{bmatrix}$ and $B = \begin{bmatrix}1\\7\end{bmatrix}$.
 2. $|A| = (2)(2) - (5)(3) = -11 \ne 0$. Hence $A$ is a non-singular matrix and the system has a unique solution.
@@ -8250,8 +5326,6 @@ $3x - 2y + 3z = 8$
 $2x + y - z = 1$  
 $4x - 3y + 2z = 4$
 
-Solution video: C4-V552 (specification under Video specifications).
-
 Solution:
 1. The system can be written in the form $AX = B$, where $A = \begin{bmatrix}3 & -2 & 3\\2 & 1 & -1\\4 & -3 & 2\end{bmatrix}$, $X = \begin{bmatrix}x\\y\\z\end{bmatrix}$ and $B = \begin{bmatrix}8\\1\\4\end{bmatrix}$.
 2. $|A| = 3(2 - 3) + 2(4 + 4) + 3(-6 - 4) = -17 \ne 0$. Hence $A$ is non-singular and so its inverse exists.
@@ -8267,8 +5341,6 @@ Answer: $x = 1$, $y = 2$, $z = 3$
 **Example 18** (medium, p96, competency based)
 
 The sum of three numbers is $6$. If we multiply third number by $3$ and add second number to it, we get $11$. By adding first and third numbers, we get double of the second number. Represent it algebraically and find the numbers using matrix method.
-
-Solution video: C4-V553 (specification under Video specifications).
 
 Solution:
 1. Let the first, second and third numbers be $x$, $y$ and $z$. Then $x + y + z = 6$, $\;y + 3z = 11$ and $x + z = 2y$, that is $x - 2y + z = 0$.
@@ -8289,8 +5361,6 @@ Answer: The system is $x + y + z = 6$, $y + 3z = 11$, $x - 2y + z = 0$, and the 
 Examine the consistency of the system of equations  
 $x + 2y = 2$  
 $2x + 3y = 3$
-
-Solution video: C4-V554 (specification under Video specifications).
 
 Hints:
 1. Write the system as $AX = B$.
@@ -8313,8 +5383,6 @@ Common wrong responses:
 Examine the consistency of the system of equations  
 $x + 3y = 5$  
 $2x + 6y = 8$
-
-Solution video: C4-V556 (specification under Video specifications).
 
 Hints:
 1. Find $|A|$ first.
@@ -8341,8 +5409,6 @@ $3x - y - 2z = 2$
 $2y - z = -1$  
 $3x - 5y = 3$
 
-Solution video: C4-V558 (specification under Video specifications).
-
 Hints:
 1. Two equations have a missing unknown. Which entry goes in its place in $A$?
 2. Expand $|A|$ along the first row, minding the sign of the second term.
@@ -8368,8 +5434,6 @@ Solve system of linear equations, using matrix method.
 $5x + 2y = 4$  
 $7x + 3y = 5$
 
-Solution video: C4-V560 (specification under Video specifications).
-
 Hints:
 1. Write $A$, $X$ and $B$, and check that $|A| \ne 0$.
 2. For a matrix of order $2$ the adjoint is found by swapping two entries and changing two signs. Which ones?
@@ -8393,8 +5457,6 @@ Solve system of linear equations, using matrix method.
 $x - y + z = 4$  
 $2x + y - 3z = 0$  
 $x + y + z = 2$
-
-Solution video: C4-V565 (specification under Video specifications).
 
 Hints:
 1. Write $AX = B$. One constant is zero.
@@ -8421,8 +5483,6 @@ $2x + 3y + 3z = 5$
 $x - 2y + z = -4$  
 $3x - y - 2z = 3$
 
-Solution video: C4-V566 (specification under Video specifications).
-
 Hints:
 1. Set up $AX = B$ and expand $|A|$ along the first row.
 2. Write all nine cofactors in a table before you transpose.
@@ -8444,8 +5504,6 @@ Common wrong responses:
 **Exercise 4.5, Q16** (medium, p98, (b) guided practice with hints, competency based)
 
 The cost of $4$ kg onion, $3$ kg wheat and $2$ kg rice is ₹$60$. The cost of $2$ kg onion, $4$ kg wheat and $6$ kg rice is ₹$90$. The cost of $6$ kg onion $2$ kg wheat and $3$ kg rice is ₹$70$. Find cost of each item per kg by matrix method.
-
-Solution video: C4-V569 (specification under Video specifications).
 
 Hints:
 1. What are the three unknowns, and in what unit?
@@ -8474,8 +5532,6 @@ Examine the consistency of the system of equations
 $2x - y = 5$  
 $x + y = 4$
 
-Solution video: C4-V555 (specification under Video specifications).
-
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}2 & -1\\1 & 1\end{bmatrix}$, $X = \begin{bmatrix}x\\y\end{bmatrix}$ and $B = \begin{bmatrix}5\\4\end{bmatrix}$.
 2. $|A| = (2)(1) - (-1)(1) = 3 \ne 0$.
@@ -8490,8 +5546,6 @@ $5x - y + 4z = 5$
 $2x + 3y + 5z = 2$  
 $5x - 2y + 6z = -1$
 
-Solution video: C4-V559 (specification under Video specifications).
-
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}5 & -1 & 4\\2 & 3 & 5\\5 & -2 & 6\end{bmatrix}$, $X = \begin{bmatrix}x\\y\\z\end{bmatrix}$ and $B = \begin{bmatrix}5\\2\\-1\end{bmatrix}$.
 2. $|A| = 5(18 + 10) + 1(12 - 25) + 4(-4 - 15) = 140 - 13 - 76 = 51$.
@@ -8504,8 +5558,6 @@ Answer: The system is consistent; it has a unique solution.
 Solve system of linear equations, using matrix method.  
 $2x - y = -2$  
 $3x + 4y = 3$
-
-Solution video: C4-V561 (specification under Video specifications).
 
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}2 & -1\\3 & 4\end{bmatrix}$, $X = \begin{bmatrix}x\\y\end{bmatrix}$, $B = \begin{bmatrix}-2\\3\end{bmatrix}$.
@@ -8521,8 +5573,6 @@ Solve system of linear equations, using matrix method.
 $4x - 3y = 3$  
 $3x - 5y = 7$
 
-Solution video: C4-V562 (specification under Video specifications).
-
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}4 & -3\\3 & -5\end{bmatrix}$, $X = \begin{bmatrix}x\\y\end{bmatrix}$, $B = \begin{bmatrix}3\\7\end{bmatrix}$.
 2. $|A| = -20 + 9 = -11 \ne 0$.
@@ -8536,8 +5586,6 @@ Answer: $x = -\frac{6}{11}$, $y = -\frac{19}{11}$
 Solve system of linear equations, using matrix method.  
 $5x + 2y = 3$  
 $3x + 2y = 5$
-
-Solution video: C4-V563 (specification under Video specifications).
 
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}5 & 2\\3 & 2\end{bmatrix}$, $X = \begin{bmatrix}x\\y\end{bmatrix}$, $B = \begin{bmatrix}3\\5\end{bmatrix}$.
@@ -8554,8 +5602,6 @@ $x - y + 2z = 7$
 $3x + 4y - 5z = -5$  
 $2x - y + 3z = 12$
 
-Solution video: C4-V567 (specification under Video specifications).
-
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}1 & -1 & 2\\3 & 4 & -5\\2 & -1 & 3\end{bmatrix}$, $X = \begin{bmatrix}x\\y\\z\end{bmatrix}$, $B = \begin{bmatrix}7\\-5\\12\end{bmatrix}$.
 2. $|A| = 1(12 - 5) + 1(9 + 10) + 2(-3 - 8) = 7 + 19 - 22 = 4 \ne 0$.
@@ -8565,16 +5611,14 @@ Solution:
 
 Answer: $x = 2$, $y = 1$, $z = 3$
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Exercise 4.5, Q4** (hard, p97, (a) solved in a video)
+**Exercise 4.5, Q4** (hard, p97, (a) fully worked solution)
 
 Examine the consistency of the system of equations  
 $x + y + z = 1$  
 $2x + 3y + 2z = 2$  
 $ax + ay + 2az = 4$
-
-Solution video: C4-V557 (specification under Video specifications).
 
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}1 & 1 & 1\\2 & 3 & 2\\a & a & 2a\end{bmatrix}$, $X = \begin{bmatrix}x\\y\\z\end{bmatrix}$ and $B = \begin{bmatrix}1\\2\\4\end{bmatrix}$.
@@ -8585,14 +5629,12 @@ Solution:
 
 Answer: The system is consistent (with a unique solution) when $a \ne 0$, and inconsistent when $a = 0$.
 
-**Exercise 4.5, Q11** (medium, p97, (a) solved in a video)
+**Exercise 4.5, Q11** (medium, p97, (a) fully worked solution)
 
 Solve system of linear equations, using matrix method.  
 $2x + y + z = 1$  
 $x - 2y - z = \frac{3}{2}$  
 $3y - 5z = 9$
-
-Solution video: C4-V564 (specification under Video specifications).
 
 Solution:
 1. $AX = B$ with $A = \begin{bmatrix}2 & 1 & 1\\1 & -2 & -1\\0 & 3 & -5\end{bmatrix}$, $X = \begin{bmatrix}x\\y\\z\end{bmatrix}$, $B = \begin{bmatrix}1\\\frac{3}{2}\\9\end{bmatrix}$.
@@ -8603,14 +5645,12 @@ Solution:
 
 Answer: $x = 1$, $y = \frac{1}{2}$, $z = -\frac{3}{2}$
 
-**Exercise 4.5, Q15** (hard, p98, (a) solved in a video)
+**Exercise 4.5, Q15** (hard, p98, (a) fully worked solution)
 
 If $A = \begin{bmatrix}2 & -3 & 5\\3 & 2 & -4\\1 & 1 & -2\end{bmatrix}$, find $A^{-1}$. Using $A^{-1}$ solve the system of equations  
 $2x - 3y + 5z = 11$  
 $3x + 2y - 4z = -5$  
 $x + y - 2z = -3$
-
-Solution video: C4-V568 (specification under Video specifications).
 
 Solution:
 1. $|A| = 2(-4 + 4) + 3(-6 + 4) + 5(3 - 2) = 0 - 6 + 5 = -1 \ne 0$, so $A^{-1}$ exists.
@@ -8964,409 +6004,6 @@ Concept image slot: *Determinants on one sheet*. Six panels holding the main res
 2. Solve $\frac{1}{x} + \frac{2}{y} = 4$, $\frac{1}{x} - \frac{2}{y} = 0$. Answer: $x = \frac{1}{2}$, $y = 1$
 3. Can the value $u = 0$ of $u = \frac{1}{x}$ give a value of $x$? Answer: No
 
-#### Video C4-V651: Example 19: a product that solves a system
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V651 (slot M6.S53.T53.C190.VID1) |
-| 2. Title | Example 19: a product that solves a system |
-| 3. Covered concept | Using a product of two matrices to solve a linear system |
-| 4. Book pages | 98 to 99 |
-| 5. Learning objective | Recognise an inverse from a product and use it to solve a system of three equations. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Example 19 |
-| 11. Key takeaway | When a given product is the identity, each factor is the inverse of the other. |
-| 12. Suggested duration | 3.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Use the product of these two matrices to solve $x - y + 2z = 1$, $2y - 3z = 1$ and $3x - 2y + 4z = 2$. Pause and multiply the matrices first. | $\begin{bmatrix}1 & -1 & 2\\0 & 2 & -3\\3 & -2 & 4\end{bmatrix}\begin{bmatrix}-2 & 0 & 1\\9 & 2 & -3\\6 & 1 & -2\end{bmatrix}$ and the system. |
-| 0:40-1:40 | Row by column. Every diagonal entry comes to one and every other entry to zero. | $\begin{bmatrix}-2 - 9 + 12 & 0 - 2 + 2 & 1 + 3 - 4\\0 + 18 - 18 & 0 + 4 - 3 & 0 - 6 + 6\\-6 - 18 + 24 & 0 - 4 + 4 & 3 + 6 - 8\end{bmatrix} = I$ |
-| 1:40-2:30 | Call the first matrix $P$ and the second $Q$. For square matrices, $PQ = I$ means that $Q$ is the inverse of $P$. And $P$ is exactly the coefficient matrix of our system. | $Q = P^{-1}$; $PX = \begin{bmatrix}1\\1\\2\end{bmatrix}$ |
-| 2:30-3:00 | So no cofactors are needed. Write the solution and compute it. | $X = QB$ with the product left blank. |
-| 3:00-3:45 | We get zero, five and three. In the first equation, minus five plus six is one. | $X = \begin{bmatrix}-2 + 0 + 2\\9 + 2 - 6\\6 + 1 - 4\end{bmatrix} = \begin{bmatrix}0\\5\\3\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $PQ = I$ gives $Q = P^{-1}$
-- $X = P^{-1}B$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Multiply the two matrices. | The identity matrix of order $3$. |
-| 2:55 | Compute $X = QB$. | $x = 0$, $y = 5$, $z = 3$ |
-
-**13. Post-video check**
-
-1. If $PQ = 2I$ for square matrices of order $3$, write the solution of $PX = B$. Answer: $X = \frac{1}{2}QB$
-2. If $P^{-1} = \begin{bmatrix}1 & 0 & 0\\1 & 1 & 0\\0 & 0 & 1\end{bmatrix}$ and $B = \begin{bmatrix}2\\3\\4\end{bmatrix}$, solve $PX = B$. Answer: $\begin{bmatrix}2\\5\\4\end{bmatrix}$
-
-#### Video C4-V652: A determinant that ignores the angle
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V652 (slot M6.S54.T54.C192.VID1) |
-| 2. Title | A determinant that ignores the angle |
-| 3. Covered concept | Proving that a determinant is independent of an angle |
-| 4. Book pages | 99 |
-| 5. Learning objective | Expand a determinant with trigonometric entries and show that its value does not depend on the angle. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q1 |
-| 11. Key takeaway | A determinant is independent of $\theta$ when full expansion leaves no $\theta$. |
-| 12. Suggested duration | 3.25 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Prove that this determinant is independent of $\theta$. Pause and expand along the first row. | $\begin{vmatrix}x & \sin\theta & \cos\theta\\-\sin\theta & -x & 1\\\cos\theta & 1 & x\end{vmatrix}$ |
-| 0:40-1:40 | Three terms, with signs plus, minus, plus. Each multiplies a determinant of order two. | $x(-x^2 - 1) - \sin\theta(-x\sin\theta - \cos\theta) + \cos\theta(-\sin\theta + x\cos\theta)$ |
-| 1:40-2:30 | Now open the brackets. Watch for the two products of sine and cosine, and for the two squares. | $-x^3 - x + x\sin^2\theta + \sin\theta\cos\theta - \sin\theta\cos\theta + x\cos^2\theta$ |
-| 2:30-3:15 | The mixed products cancel and the squares add up to one, so the two terms in $x$ cancel too. What remains is minus $x$ cubed. There is no $\theta$ in it, which is what we had to prove. | $= -x^3 - x + x(\sin^2\theta + \cos^2\theta) = -x^3$ |
-
-**8. Equations and diagrams**
-
-- $\sin^2\theta + \cos^2\theta = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Write the three terms of the expansion along the first row. | $x(-x^2 - 1) - \sin\theta(-x\sin\theta - \cos\theta) + \cos\theta(-\sin\theta + x\cos\theta)$ |
-| 2:25 | Simplify the expression. What is left? | $-x^3$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}x & \sin\theta\\\sin\theta & x\end{vmatrix} + \sin^2\theta$. Answer: $x^2$
-2. Evaluate $\begin{vmatrix}1 & 0 & 0\\0 & \sin\theta & \cos\theta\\0 & -\cos\theta & \sin\theta\end{vmatrix}$. Answer: $1$
-
-#### Video C4-V653: Two angles, one simple value
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V653 (slot M6.S54.T54.C194.VID1) |
-| 2. Title | Two angles, one simple value |
-| 3. Covered concept | Evaluating a determinant with two angles |
-| 4. Book pages | 99 |
-| 5. Learning objective | Evaluate a determinant with two angles by expanding along a well chosen line. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q2 |
-| 11. Key takeaway | A single zero saves one third of the work; the identity can then be used twice. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Evaluate this determinant with two angles. Pause: which row or column would you expand along, and why? | $\begin{vmatrix}\cos\alpha\cos\beta & \cos\alpha\sin\beta & -\sin\alpha\\-\sin\beta & \cos\beta & 0\\\sin\alpha\cos\beta & \sin\alpha\sin\beta & \cos\alpha\end{vmatrix}$ |
-| 0:40-1:50 | The third column contains a zero, so only two cofactors are needed. Find the cofactor of the first entry of that column and the cofactor of the last. | $A_{13} = \begin{vmatrix}-\sin\beta & \cos\beta\\\sin\alpha\cos\beta & \sin\alpha\sin\beta\end{vmatrix}$, $A_{33} = \begin{vmatrix}\cos\alpha\cos\beta & \cos\alpha\sin\beta\\-\sin\beta & \cos\beta\end{vmatrix}$ |
-| 1:50-2:40 | Each one collapses with the identity in beta. The first is minus sine alpha and the second is cosine alpha. | $A_{13} = -\sin\alpha(\sin^2\beta + \cos^2\beta) = -\sin\alpha$, $A_{33} = \cos\alpha(\cos^2\beta + \sin^2\beta) = \cos\alpha$ |
-| 2:40-3:30 | Multiply each cofactor by its element and add. The identity in alpha finishes it: the value is one. | $(-\sin\alpha)(-\sin\alpha) + (\cos\alpha)(\cos\alpha) = 1$ |
-
-**8. Equations and diagrams**
-
-- $\sin^2\beta + \cos^2\beta = 1$
-- $\sin^2\alpha + \cos^2\alpha = 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Which row or column is the most convenient, and why? | The third column, or the second row, because it contains a zero. |
-| 2:40 | Combine the two cofactors with their elements. What is the value? | $1$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}\cos\alpha & 0 & -\sin\alpha\\0 & 1 & 0\\\sin\alpha & 0 & \cos\alpha\end{vmatrix}$. Answer: $1$
-2. Evaluate $\begin{vmatrix}\cos\beta & \sin\beta & 0\\-\sin\beta & \cos\beta & 0\\0 & 0 & 5\end{vmatrix}$. Answer: $5$
-
-#### Video C4-V654: The inverse of a product, given one inverse
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V654 (slot M6.S54.T54.C196.VID1) |
-| 2. Title | The inverse of a product, given one inverse |
-| 3. Covered concept | Finding the inverse of a product of matrices |
-| 4. Book pages | 99 |
-| 5. Learning objective | Find the inverse of a product when the inverse of one factor is given. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q3 |
-| 11. Key takeaway | Use the reversal law and invert only what you do not already have. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | The inverse of $A$ is given, together with the matrix $B$. Find the inverse of $AB$. Pause: do you need $A$ itself? | $A^{-1} = \begin{bmatrix}3 & -1 & 1\\-15 & 6 & -5\\5 & -2 & 2\end{bmatrix}$, $B = \begin{bmatrix}1 & 2 & -2\\-1 & 3 & 0\\0 & -2 & 1\end{bmatrix}$ |
-| 0:40-1:15 | No. The inverse of a product is the inverse of $B$ times the inverse of $A$. So only $B$ has to be inverted. | $(AB)^{-1} = B^{-1}A^{-1}$ |
-| 1:15-2:30 | The determinant of $B$ is one. Its cofactors, transposed, give the adjoint, which here is already the inverse. | $\vert B\vert  = 1(3) - 2(-1) + (-2)(2) = 1$; $B^{-1} = \begin{bmatrix}3 & 2 & 6\\1 & 1 & 2\\2 & 2 & 5\end{bmatrix}$ |
-| 2:30-3:15 | Now multiply in the right order: inverse of $B$ first, inverse of $A$ second. | $B^{-1}A^{-1}$ set up, entries blank. |
-| 3:15-4:00 | Row by column gives this matrix. | $(AB)^{-1} = \begin{bmatrix}9 & -3 & 5\\-2 & 1 & 0\\1 & 0 & 2\end{bmatrix}$ |
-
-**8. Equations and diagrams**
-
-- $(AB)^{-1} = B^{-1}A^{-1}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Write $(AB)^{-1}$ in terms of the inverses of the factors. | $B^{-1}A^{-1}$ |
-| 3:10 | Multiply $B^{-1}A^{-1}$. | $\begin{bmatrix}9 & -3 & 5\\-2 & 1 & 0\\1 & 0 & 2\end{bmatrix}$ |
-
-**13. Post-video check**
-
-1. If $|P| = -1$ and $\operatorname{adj} P = \begin{bmatrix}3 & -2\\-2 & 1\end{bmatrix}$, find $P^{-1}$. Answer: $\begin{bmatrix}-3 & 2\\2 & -1\end{bmatrix}$
-2. Find the inverse of $\begin{bmatrix}5 & 3\\8 & 5\end{bmatrix}$. Answer: $\begin{bmatrix}5 & -3\\-8 & 5\end{bmatrix}$
-
-#### Video C4-V655: Two identities, checked on one matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V655 (slot M6.S54.T54.C198.VID1) |
-| 2. Title | Two identities, checked on one matrix |
-| 3. Covered concept | Verifying identities about the adjoint and the inverse |
-| 4. Book pages | 99 |
-| 5. Learning objective | Verify two identities involving the adjoint and the inverse for a given matrix. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q4 |
-| 11. Key takeaway | Verify an identity by computing the two sides independently, taking care with the scalar factor in each cofactor. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:30 | For this matrix, verify that the inverse of the adjoint equals the adjoint of the inverse, and that the inverse of the inverse is $A$. Pause and find $\vert A\vert $ and the adjoint. | $A = \begin{bmatrix}1 & -2 & 1\\-2 & 3 & 1\\1 & 1 & 5\end{bmatrix}$ |
-| 0:30-1:10 | The determinant is minus thirteen. Here are the adjoint and the inverse. | $\operatorname{adj} A = \begin{bmatrix}14 & 11 & -5\\11 & 4 & -3\\-5 & -3 & -1\end{bmatrix}$, $A^{-1} = -\frac{1}{13}\operatorname{adj} A$ |
-| 1:10-2:00 | Left side of the first identity: invert the adjoint. Its determinant is one hundred and sixty nine, the square of $\vert A\vert $. | $[\operatorname{adj} A]^{-1} = \frac{1}{169}\begin{bmatrix}-13 & 26 & -13\\26 & -39 & -13\\-13 & -13 & -65\end{bmatrix} = \frac{1}{13}\begin{bmatrix}-1 & 2 & -1\\2 & -3 & -1\\-1 & -1 & -5\end{bmatrix}$ |
-| 2:00-2:50 | Right side: take cofactors of the inverse itself. Each is a determinant of order two, so one over thirteen appears twice. Here is the first. Now find the one in row one, column two. | First cofactor: $\frac{1}{169}\begin{vmatrix}-4 & 3\\3 & 1\end{vmatrix} = -\frac{1}{13}$; the rest to follow. |
-| 2:50-3:30 | It is two over thirteen. With all nine found and transposed, the two sides agree. For the second identity, the determinant of the inverse is minus one over thirteen. Now divide the adjoint of the inverse by this number. | $\operatorname{adj}(A^{-1}) = \frac{1}{13}\begin{bmatrix}-1 & 2 & -1\\2 & -3 & -1\\-1 & -1 & -5\end{bmatrix}$, $\vert A^{-1}\vert  = -\frac{1}{13}$ |
-| 3:30-4:00 | It gives back $A$ exactly. Both identities are verified. | $(A^{-1})^{-1} = \frac{\operatorname{adj}(A^{-1})}{\vert A^{-1}\vert } = \begin{bmatrix}1 & -2 & 1\\-2 & 3 & 1\\1 & 1 & 5\end{bmatrix} = A$ |
-
-**8. Equations and diagrams**
-
-- $[\operatorname{adj} A]^{-1} = \operatorname{adj}(A^{-1})$
-- $(A^{-1})^{-1} = A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:28 | Find $\vert A\vert $. | $-13$ |
-| 2:45 | Find the cofactor of the entry in row $1$, column $2$ of $A^{-1}$. | $\frac{2}{13}$ |
-| 3:25 | Find the first row of $\operatorname{adj}(A^{-1})$ divided by $\vert A^{-1}\vert $. | $1, -2, 1$ |
-
-**13. Post-video check**
-
-1. For a matrix of order $3$ with $|A| = 5$, what is $|\operatorname{adj} A|$? Answer: $25$
-2. For $A = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$, find $\operatorname{adj}(A^{-1})$. Answer: $\begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$
-3. For a number $k$ and a matrix $A$ of order $3$, is $\operatorname{adj}(kA) = k^2 \operatorname{adj} A$? Answer: Yes
-
-#### Video C4-V656: A cyclic determinant in x and y
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V656 (slot M6.S54.T54.C200.VID1) |
-| 2. Title | A cyclic determinant in x and y |
-| 3. Covered concept | Evaluating a determinant with literal entries |
-| 4. Book pages | 99 |
-| 5. Learning objective | Evaluate a determinant of order three with literal entries and factorise the result. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q5 |
-| 11. Key takeaway | Expand term by term and collect only at the end; mixed terms cancel in pairs. |
-| 12. Suggested duration | 3.5 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Evaluate this determinant in $x$ and $y$. Pause and expand along the first row. | $\begin{vmatrix}x & y & x+y\\y & x+y & x\\x+y & x & y\end{vmatrix}$ |
-| 0:35-1:25 | Three terms with their two by two determinants. | $x[(x+y)y - x^2] - y[y^2 - x(x+y)] + (x+y)[xy - (x+y)^2]$ |
-| 1:25-2:30 | Expand each product separately, so that no sign is lost. | $(x^2y + xy^2 - x^3) + (x^2y + xy^2 - y^3) - (x^3 + 2x^2y + 2xy^2 + y^3)$ |
-| 2:30-3:00 | Now collect like terms yourself. | The same line with the like terms underlined. |
-| 3:00-3:30 | All mixed terms cancel. We are left with minus two times the sum of the cubes. | $= -2(x^3 + y^3)$ |
-
-**8. Equations and diagrams**
-
-- $-2(x^3 + y^3)$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Write the three terms of the expansion along the first row. | $x[(x+y)y - x^2] - y[y^2 - x(x+y)] + (x+y)[xy - (x+y)^2]$ |
-| 2:55 | Collect like terms. What is the value? | $-2(x^3 + y^3)$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}a & b\\b & a\end{vmatrix}$ in factorised form. Answer: $(a - b)(a + b)$
-2. Factorise $x^3 + 8$. Answer: $(x + 2)(x^2 - 2x + 4)$
-
-#### Video C4-V657: A column of ones
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V657 (slot M6.S54.T54.C202.VID1) |
-| 2. Title | A column of ones |
-| 3. Covered concept | Evaluating a determinant with literal entries by expanding along a column |
-| 4. Book pages | 99 |
-| 5. Learning objective | Evaluate a determinant of order three by expanding along a column of ones. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q6 |
-| 11. Key takeaway | A column of ones turns the determinant into a signed sum of three small ones. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:35 | Evaluate this determinant whose first column is all ones. Pause and choose your line of expansion. | $\begin{vmatrix}1 & x & y\\1 & x+y & y\\1 & x & x+y\end{vmatrix}$ |
-| 0:35-1:30 | Along the first column every element is one, so we only combine its three minors, with the signs plus, minus, plus. | $\begin{vmatrix}x+y & y\\x & x+y\end{vmatrix} - \begin{vmatrix}x & y\\x & x+y\end{vmatrix} + \begin{vmatrix}x & y\\x+y & y\end{vmatrix}$ |
-| 1:30-2:20 | Evaluate the three small determinants one at a time. | $(x^2 + xy + y^2) - x^2 + (-y^2)$ |
-| 2:20-3:00 | The squares cancel, and only the product of $x$ and $y$ survives. | $= xy$ |
-
-**8. Equations and diagrams**
-
-- $A_{11} + A_{21} + A_{31}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:33 | Write the expansion along the first column. | $\begin{vmatrix}x+y & y\\x & x+y\end{vmatrix} - \begin{vmatrix}x & y\\x & x+y\end{vmatrix} + \begin{vmatrix}x & y\\x+y & y\end{vmatrix}$ |
-| 2:15 | Add the three results. What is the value? | $xy$ |
-
-**13. Post-video check**
-
-1. Evaluate $\begin{vmatrix}1 & p & q\\0 & r & 0\\0 & 0 & s\end{vmatrix}$. Answer: $rs$
-2. Evaluate $\begin{vmatrix}1 & 1 & 1\\1 & 2 & 1\\1 & 1 & 3\end{vmatrix}$. Answer: $2$
-
-#### Video C4-V658: Unknowns in the denominators
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V658 (slot M6.S54.T54.C204.VID1) |
-| 2. Title | Unknowns in the denominators |
-| 3. Covered concept | Solving a system in the reciprocals of the unknowns |
-| 4. Book pages | 100 |
-| 5. Learning objective | Reduce a system in reciprocals to a linear system, solve it by the matrix method and return to the unknowns. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q7 |
-| 11. Key takeaway | Solve for the reciprocals, then invert each value. |
-| 12. Suggested duration | 4 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:40 | Solve $\frac{2}{x} + \frac{3}{y} + \frac{10}{z} = 4$, $\frac{4}{x} - \frac{6}{y} + \frac{5}{z} = 1$ and $\frac{6}{x} + \frac{9}{y} - \frac{20}{z} = 2$. Pause: how can this become linear? | The three equations. |
-| 0:40-1:25 | Rename the reciprocals $u$, $v$ and $w$. The determinant of the new coefficient matrix is one thousand two hundred. | $A = \begin{bmatrix}2 & 3 & 10\\4 & -6 & 5\\6 & 9 & -20\end{bmatrix}$, $B = \begin{bmatrix}4\\1\\2\end{bmatrix}$, $\vert A\vert  = 150 + 330 + 720 = 1200$ |
-| 1:25-2:35 | The cofactors, transposed, give the adjoint. | $\operatorname{adj} A = \begin{bmatrix}75 & 150 & 75\\110 & -100 & 30\\72 & 0 & -24\end{bmatrix}$ |
-| 2:35-3:20 | Multiply into $B$ and divide by the determinant. Then remember what the letters stand for. | $\begin{bmatrix}u\\v\\w\end{bmatrix} = \frac{1}{1200}(\operatorname{adj} A)B$ |
-| 3:20-4:00 | We get $u$ one half, $v$ one third and $w$ one fifth. Taking reciprocals, $x = 2$, $y = 3$ and $z = 5$. In the first equation, one plus one plus two is four. | $\frac{1}{1200}\begin{bmatrix}600\\400\\240\end{bmatrix} = \begin{bmatrix}\frac{1}{2}\\\frac{1}{3}\\\frac{1}{5}\end{bmatrix}$, so $x = 2$, $y = 3$, $z = 5$. |
-
-**8. Equations and diagrams**
-
-- $u = \frac{1}{x}$, $v = \frac{1}{y}$, $w = \frac{1}{z}$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:38 | Which substitution makes the system linear? | $u = \frac{1}{x}$, $v = \frac{1}{y}$, $w = \frac{1}{z}$ |
-| 3:15 | Compute $u$, $v$, $w$ and then $x$, $y$, $z$. | $u = \frac{1}{2}$, $v = \frac{1}{3}$, $w = \frac{1}{5}$, so $x = 2$, $y = 3$, $z = 5$ |
-
-**13. Post-video check**
-
-1. Solve $\frac{2}{x} + \frac{1}{y} = 5$, $\frac{1}{x} + \frac{1}{y} = 3$. Answer: $x = \frac{1}{2}$, $y = 1$
-2. For $\frac{5}{x} - \frac{1}{y} = 3$, $\frac{2}{x} + \frac{3}{y} = 8$, what is the coefficient matrix of the system in $\frac{1}{x}$ and $\frac{1}{y}$? Answer: $\begin{bmatrix}5 & -1\\2 & 3\end{bmatrix}$
-
-#### Video C4-V659: Inverting a diagonal matrix
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V659 (slot M6.S54.T54.C206.VID1) |
-| 2. Title | Inverting a diagonal matrix |
-| 3. Covered concept | The inverse of a diagonal matrix with non-zero diagonal entries |
-| 4. Book pages | 100 |
-| 5. Learning objective | Find the inverse of a diagonal matrix of order three and choose the matching option. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q8 |
-| 11. Key takeaway | The inverse of a diagonal matrix with non-zero entries has the reciprocals on its diagonal. |
-| 12. Suggested duration | 2.75 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:45 | The numbers $x$, $y$, $z$ are not zero. Which of four matrices is the inverse of this diagonal matrix? Pause and decide. | $A = \begin{bmatrix}x & 0 & 0\\0 & y & 0\\0 & 0 & z\end{bmatrix}$; options (A) diagonal of $x^{-1}, y^{-1}, z^{-1}$; (B) $xyz$ times that matrix; (C) $\frac{1}{xyz}A$; (D) $\frac{1}{xyz}I$. |
-| 0:45-1:30 | The determinant is the product of the three entries, and it is not zero. Only the diagonal cofactors survive. | $\vert A\vert  = xyz$; $A_{11} = yz$, $A_{22} = xz$, $A_{33} = xy$ |
-| 1:30-2:05 | Divide the adjoint by the determinant yourself. | $A^{-1} = \frac{1}{xyz}\begin{bmatrix}yz & 0 & 0\\0 & xz & 0\\0 & 0 & xy\end{bmatrix}$ |
-| 2:05-2:45 | Each diagonal entry reduces to a reciprocal. The correct choice is (A). Multiplying $A$ by it gives the identity at once. | $A^{-1} = \begin{bmatrix}x^{-1} & 0 & 0\\0 & y^{-1} & 0\\0 & 0 & z^{-1}\end{bmatrix}$: option (A). |
-
-**8. Equations and diagrams**
-
-- $|A| = xyz$
-- $A^{-1} = \frac{1}{|A|}\operatorname{adj} A$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:43 | Find $\vert A\vert $ and the three diagonal cofactors. | $\vert A\vert  = xyz$; the cofactors are $yz$, $xz$, $xy$. |
-| 2:00 | Simplify each diagonal entry. Which option is correct? | The entries are $x^{-1}$, $y^{-1}$, $z^{-1}$: option (A). |
-
-**13. Post-video check**
-
-1. Find the inverse of $\begin{bmatrix}2 & 0\\0 & 5\end{bmatrix}$. Answer: $\begin{bmatrix}\frac{1}{2} & 0\\0 & \frac{1}{5}\end{bmatrix}$
-2. Is the diagonal matrix of order $3$ with diagonal entries $3$, $0$, $5$ invertible? Answer: No
-
-#### Video C4-V660: How large can this determinant be?
-
-| Field | Detail |
-|---|---|
-| 1. Video ID | C4-V660 (slot M6.S54.T54.C208.VID1) |
-| 2. Title | How large can this determinant be? |
-| 3. Covered concept | The range of a determinant with a trigonometric entry |
-| 4. Book pages | 100 |
-| 5. Learning objective | Express a determinant as a function of an angle and find the set of values it takes. |
-| 6. Category | Solved examples and problem-solving methods |
-| 9. Examples demonstrated | Miscellaneous Exercise Q9 |
-| 11. Key takeaway | First find the determinant as an expression, then ask which values it really attains. |
-| 12. Suggested duration | 3 minutes |
-
-**7. Explanation sequence**
-
-| Time | What is said | What is shown |
-|---|---|---|
-| 0:00-0:45 | Here $\theta$ runs from zero to two pi. Is the determinant zero, in an interval open at both ends, in an unbounded interval, or in a closed interval? Pause and expand first. | $A = \begin{bmatrix}1 & \sin\theta & 1\\-\sin\theta & 1 & \sin\theta\\-1 & -\sin\theta & 1\end{bmatrix}$; options (A) $\operatorname{Det}(A) = 0$, (B) $(2, \infty)$, (C) $(2, 4)$, (D) $[2, 4]$. |
-| 0:45-1:40 | Expanding along the first row, the middle term vanishes, and the other two are equal. | $(1 + \sin^2\theta) - \sin\theta(-\sin\theta + \sin\theta) + (\sin^2\theta + 1) = 2 + 2\sin^2\theta$ |
-| 1:40-2:15 | Now think about the values of the square of sine on the whole interval, and whether the end values are reached. | $\operatorname{Det}(A) = 2(1 + \sin^2\theta)$ |
-| 2:15-3:00 | The square runs from zero to one, and both ends occur, for example at zero and at half pi. So the determinant fills the closed interval from two to four: option (D). | $0 \le \sin^2\theta \le 1$, so $2 \le \operatorname{Det}(A) \le 4$: option (D). |
-
-**8. Equations and diagrams**
-
-- $\operatorname{Det}(A) = 2 + 2\sin^2\theta$
-- $0 \le \sin^2\theta \le 1$
-
-**10. Pause and think**
-
-| Time | Prompt | Expected answer |
-|---|---|---|
-| 0:43 | Expand the determinant. What expression in $\theta$ do you get? | $2 + 2\sin^2\theta$ |
-| 2:10 | Which values does this expression take, and are the end values included? | All values in $[2, 4]$, ends included. |
-
-**13. Post-video check**
-
-1. What is the set of values of $3 - \sin^2\theta$ for real $\theta$? Answer: $[2, 3]$
-2. What is the greatest value of $\begin{vmatrix}1 & \cos\theta\\-\cos\theta & 1\end{vmatrix}$? Answer: $2$
-
 ### Tool specifications
 
 None in this module.
@@ -9382,8 +6019,6 @@ $x - y + 2z = 1$
 $2y - 3z = 1$  
 $3x - 2y + 4z = 2$
 
-Solution video: C4-V651 (specification under Video specifications).
-
 Solution:
 1. Consider the product $\begin{bmatrix}1 & -1 & 2\\0 & 2 & -3\\3 & -2 & 4\end{bmatrix}\begin{bmatrix}-2 & 0 & 1\\9 & 2 & -3\\6 & 1 & -2\end{bmatrix} = \begin{bmatrix}-2 - 9 + 12 & 0 - 2 + 2 & 1 + 3 - 4\\0 + 18 - 18 & 0 + 4 - 3 & 0 - 6 + 6\\-6 - 18 + 24 & 0 - 4 + 4 & 3 + 6 - 8\end{bmatrix} = \begin{bmatrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{bmatrix}$.
 2. Both matrices are square and their product is $I$. Taking determinants shows that neither is singular, and multiplying on the left by the inverse of the first gives $\begin{bmatrix}1 & -1 & 2\\0 & 2 & -3\\3 & -2 & 4\end{bmatrix}^{-1} = \begin{bmatrix}-2 & 0 & 1\\9 & 2 & -3\\6 & 1 & -2\end{bmatrix}$.
@@ -9397,8 +6032,6 @@ Answer: $x = 0$, $y = 5$, $z = 3$
 **Miscellaneous Exercise, Q1** (medium, p99, (b) guided practice with hints)
 
 Prove that the determinant $\begin{vmatrix}x & \sin\theta & \cos\theta\\-\sin\theta & -x & 1\\\cos\theta & 1 & x\end{vmatrix}$ is independent of $\theta$.
-
-Solution video: C4-V652 (specification under Video specifications).
 
 Hints:
 1. Expand along the first row with $\theta$ kept general, minding the sign of the middle term.
@@ -9423,8 +6056,6 @@ Common wrong responses:
 Let $A = \begin{bmatrix}1 & -2 & 1\\-2 & 3 & 1\\1 & 1 & 5\end{bmatrix}$. Verify that  
 (i) $[\operatorname{adj} A]^{-1} = \operatorname{adj}(A^{-1})$  
 (ii) $(A^{-1})^{-1} = A$
-
-Solution video: C4-V655 (specification under Video specifications).
 
 Hints:
 1. Begin with $|A|$ and the nine cofactors of $A$. The matrix is symmetric, which shortens the work.
@@ -9451,8 +6082,6 @@ Common wrong responses:
 **Miscellaneous Exercise, Q5** (medium, p99, (b) guided practice with hints)
 
 Evaluate $\begin{vmatrix}x & y & x+y\\y & x+y & x\\x+y & x & y\end{vmatrix}$
-
-Solution video: C4-V656 (specification under Video specifications).
 
 Hints:
 1. Expand along the first row, with signs plus, minus, plus.
@@ -9481,8 +6110,6 @@ Choose the correct answer. Let $A = \begin{bmatrix}1 & \sin\theta & 1\\-\sin\the
 
 Diagram slot (solution side): *Values of the determinant over a full turn*. The graph of Det(A) = 2 + 2 sin² θ for θ from 0 to 2π, oscillating between the heights 2 and 4, with the points where each of these heights is reached. Drawing: 16:9, white background. Horizontal axis θ from 0 to 2π with ticks labelled '0', 'π/2', 'π', '3π/2', '2π'; vertical axis from 0 to 5 with ticks labelled '2' and '4' only. Smooth curve y = 2 + 2 sin² θ in #0072B2 from (0, 2) through (π/4, 3), (π/2, 4), (3π/4, 3), (π, 2), (5π/4, 3), (3π/2, 4), (7π/4, 3) to (2π, 2). Dashed horizontal lines at heights 2 and 4 in #6B7280. Filled dots in #009E73 at (0, 2), (π/2, 4), (π, 2), (3π/2, 4) and (2π, 2). The vertical axis between heights 2 and 4 is thickened in #009E73. Curve tag 'Det(A) = 2 + 2 sin² θ'.
 
-Solution video: C4-V660 (specification under Video specifications).
-
 Hints:
 1. Expand the determinant and simplify it to an expression in $\sin\theta$.
 2. Which values can $\sin^2\theta$ take when $0 \le \theta \le 2\pi$?
@@ -9506,8 +6133,6 @@ Common wrong responses:
 
 Evaluate $\begin{vmatrix}\cos\alpha\cos\beta & \cos\alpha\sin\beta & -\sin\alpha\\-\sin\beta & \cos\beta & 0\\\sin\alpha\cos\beta & \sin\alpha\sin\beta & \cos\alpha\end{vmatrix}$.
 
-Solution video: C4-V653 (specification under Video specifications).
-
 Solution:
 1. The third column contains a zero, so expand along it: $\Delta = (-\sin\alpha)A_{13} + 0 \cdot A_{23} + (\cos\alpha)A_{33}$.
 2. $A_{13} = \begin{vmatrix}-\sin\beta & \cos\beta\\\sin\alpha\cos\beta & \sin\alpha\sin\beta\end{vmatrix} = -\sin\alpha(\sin^2\beta + \cos^2\beta) = -\sin\alpha$.
@@ -9519,8 +6144,6 @@ Answer: $1$
 **Miscellaneous Exercise, Q6** (easy, p99, (c) independent practice)
 
 Evaluate $\begin{vmatrix}1 & x & y\\1 & x+y & y\\1 & x & x+y\end{vmatrix}$
-
-Solution video: C4-V657 (specification under Video specifications).
 
 Solution:
 1. Expand along the first column, whose entries are all $1$.
@@ -9538,8 +6161,6 @@ Choose the correct answer. If $x$, $y$, $z$ are nonzero real numbers, then the i
 (C) $\frac{1}{xyz}\begin{bmatrix}x & 0 & 0\\0 & y & 0\\0 & 0 & z\end{bmatrix}$  
 (D) $\frac{1}{xyz}\begin{bmatrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{bmatrix}$
 
-Solution video: C4-V659 (specification under Video specifications).
-
 Solution:
 1. $|A| = xyz \ne 0$ because $x$, $y$, $z$ are nonzero.
 2. The cofactors off the diagonal are $0$, and $A_{11} = yz$, $A_{22} = xz$, $A_{33} = xy$.
@@ -9547,13 +6168,11 @@ Solution:
 
 Answer: (A)
 
-#### Exercise questions solved in a video (a)
+#### Exercise questions with a fully worked solution (a)
 
-**Miscellaneous Exercise, Q3** (medium, p99, (a) solved in a video)
+**Miscellaneous Exercise, Q3** (medium, p99, (a) fully worked solution)
 
 If $A^{-1} = \begin{bmatrix}3 & -1 & 1\\-15 & 6 & -5\\5 & -2 & 2\end{bmatrix}$ and $B = \begin{bmatrix}1 & 2 & -2\\-1 & 3 & 0\\0 & -2 & 1\end{bmatrix}$, find $(AB)^{-1}$
-
-Solution video: C4-V654 (specification under Video specifications).
 
 Solution:
 1. We have $(AB)^{-1} = B^{-1}A^{-1}$, and $A^{-1}$ is given. So we need $B^{-1}$.
@@ -9564,14 +6183,12 @@ Solution:
 
 Answer: $(AB)^{-1} = \begin{bmatrix}9 & -3 & 5\\-2 & 1 & 0\\1 & 0 & 2\end{bmatrix}$
 
-**Miscellaneous Exercise, Q7** (hard, p100, (a) solved in a video)
+**Miscellaneous Exercise, Q7** (hard, p100, (a) fully worked solution)
 
 Solve the system of equations  
 $\frac{2}{x} + \frac{3}{y} + \frac{10}{z} = 4$  
 $\frac{4}{x} - \frac{6}{y} + \frac{5}{z} = 1$  
 $\frac{6}{x} + \frac{9}{y} - \frac{20}{z} = 2$
-
-Solution video: C4-V658 (specification under Video specifications).
 
 Solution:
 1. Put $u = \frac{1}{x}$, $v = \frac{1}{y}$, $w = \frac{1}{z}$. Then $2u + 3v + 10w = 4$, $\;4u - 6v + 5w = 1$, $\;6u + 9v - 20w = 2$.
@@ -9596,11 +6213,11 @@ Answer: $x = 2$, $y = 3$, $z = 5$
 |---|---|---|---|
 | Misc Q1 | (b) guided practice with hints | medium | M6 |
 | Misc Q2 | (c) independent practice | medium | M6 |
-| Misc Q3 | (a) solved in a video | medium | M6 |
+| Misc Q3 | (a) fully worked solution | medium | M6 |
 | Misc Q4 | (b) guided practice with hints | hard | M6 |
 | Misc Q5 | (b) guided practice with hints | medium | M6 |
 | Misc Q6 | (c) independent practice | easy | M6 |
-| Misc Q7 | (a) solved in a video | hard | M6 |
+| Misc Q7 | (a) fully worked solution | hard | M6 |
 | Misc Q8 | (c) independent practice | easy | M6 |
 | Misc Q9 | (b) guided practice with hints | medium | M6 |
 
@@ -9681,61 +6298,61 @@ Answer: $x = 2$, $y = 3$, $z = 5$
 | 4.1 Q2 | (b) guided practice with hints | M1 |
 | 4.1 Q3 | (c) independent practice | M1 |
 | 4.1 Q4 | (b) guided practice with hints | M1 |
-| 4.1 Q5 | (a) solved in a video | M1 |
+| 4.1 Q5 | (a) fully worked solution | M1 |
 | 4.1 Q6 | (b) guided practice with hints | M1 |
-| 4.1 Q7 | (a) solved in a video | M1 |
+| 4.1 Q7 | (a) fully worked solution | M1 |
 | 4.1 Q8 | (b) guided practice with hints | M1 |
 | 4.2 Q1 | (c) independent practice | M2 |
 | 4.2 Q2 | (b) guided practice with hints | M2 |
-| 4.2 Q3 | (a) solved in a video | M2 |
+| 4.2 Q3 | (a) fully worked solution | M2 |
 | 4.2 Q4 | (c) independent practice | M2 |
 | 4.2 Q5 | (b) guided practice with hints | M2 |
 | 4.3 Q1 | (c) independent practice | M3 |
 | 4.3 Q2 | (c) independent practice | M3 |
 | 4.3 Q3 | (b) guided practice with hints | M3 |
-| 4.3 Q4 | (a) solved in a video | M3 |
+| 4.3 Q4 | (a) fully worked solution | M3 |
 | 4.3 Q5 | (b) guided practice with hints | M3 |
 | 4.4 Q1 | (c) independent practice | M4 |
 | 4.4 Q2 | (b) guided practice with hints | M4 |
 | 4.4 Q3 | (c) independent practice | M4 |
-| 4.4 Q4 | (a) solved in a video | M4 |
+| 4.4 Q4 | (a) fully worked solution | M4 |
 | 4.4 Q5 | (c) independent practice | M4 |
 | 4.4 Q6 | (c) independent practice | M4 |
 | 4.4 Q7 | (b) guided practice with hints | M4 |
 | 4.4 Q8 | (b) guided practice with hints | M4 |
 | 4.4 Q9 | (c) independent practice | M4 |
-| 4.4 Q10 | (a) solved in a video | M4 |
+| 4.4 Q10 | (a) fully worked solution | M4 |
 | 4.4 Q11 | (b) guided practice with hints | M4 |
 | 4.4 Q12 | (b) guided practice with hints | M4 |
 | 4.4 Q13 | (b) guided practice with hints | M4 |
-| 4.4 Q14 | (a) solved in a video | M4 |
-| 4.4 Q15 | (a) solved in a video | M4 |
+| 4.4 Q14 | (a) fully worked solution | M4 |
+| 4.4 Q15 | (a) fully worked solution | M4 |
 | 4.4 Q16 | (b) guided practice with hints | M4 |
 | 4.4 Q17 | (b) guided practice with hints | M4 |
 | 4.4 Q18 | (c) independent practice | M4 |
 | 4.5 Q1 | (b) guided practice with hints | M5 |
 | 4.5 Q2 | (c) independent practice | M5 |
 | 4.5 Q3 | (b) guided practice with hints | M5 |
-| 4.5 Q4 | (a) solved in a video | M5 |
+| 4.5 Q4 | (a) fully worked solution | M5 |
 | 4.5 Q5 | (b) guided practice with hints | M5 |
 | 4.5 Q6 | (c) independent practice | M5 |
 | 4.5 Q7 | (b) guided practice with hints | M5 |
 | 4.5 Q8 | (c) independent practice | M5 |
 | 4.5 Q9 | (c) independent practice | M5 |
 | 4.5 Q10 | (c) independent practice | M5 |
-| 4.5 Q11 | (a) solved in a video | M5 |
+| 4.5 Q11 | (a) fully worked solution | M5 |
 | 4.5 Q12 | (b) guided practice with hints | M5 |
 | 4.5 Q13 | (b) guided practice with hints | M5 |
 | 4.5 Q14 | (c) independent practice | M5 |
-| 4.5 Q15 | (a) solved in a video | M5 |
+| 4.5 Q15 | (a) fully worked solution | M5 |
 | 4.5 Q16 | (b) guided practice with hints | M5 |
 | Misc Q1 | (b) guided practice with hints | M6 |
 | Misc Q2 | (c) independent practice | M6 |
-| Misc Q3 | (a) solved in a video | M6 |
+| Misc Q3 | (a) fully worked solution | M6 |
 | Misc Q4 | (b) guided practice with hints | M6 |
 | Misc Q5 | (b) guided practice with hints | M6 |
 | Misc Q6 | (c) independent practice | M6 |
-| Misc Q7 | (a) solved in a video | M6 |
+| Misc Q7 | (a) fully worked solution | M6 |
 | Misc Q8 | (c) independent practice | M6 |
 | Misc Q9 | (b) guided practice with hints | M6 |
 

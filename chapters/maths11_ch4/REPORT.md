@@ -51,7 +51,7 @@ The 4 earlier tools are exactly as they were (same ids and specs). Each new tool
 - 147 sympy checks on the answers, all passing; structure, upload preflight and LaTeX checks clean.
 - A second, independent review compared every book question with the page images and re-solved everything: no transcription errors and no wrong final answers. It fixed slips in tool specs, feedback text and video pause times.
 - There is no printed answer key in the supplied PDF, so answers were not compared with one.
-- Server read-back: identical to the file except `grade`. The upload stores 84 (the internal grade id); it was changed to 11 in the database on 30 November (`_db_fixes/2026-11-30_grade_maths11_ch4_before.json` has the undo). A later upload will store 84 again.
+- Server read-back: identical to the file apart from `grade` and an activation flag the server adds. The stored grade is 84, the internal grade id. It was shown as 11 for a while through a database edit; on 8 December it was put back to 84 on the owner's instruction so the chapter can be fetched on staging (`_db_fixes/2026-12-08_grade_back_to_internal_ids_before.json` has the undo). Do not change it to 11 again.
 
 ## Please confirm
 

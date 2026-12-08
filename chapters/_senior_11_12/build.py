@@ -898,7 +898,7 @@ def structure_problems(ch, modules, partial):
         if placed.get(qid, 0) != 1:
             problems.append("question %s is placed in %d Questions topics (must be 1)" % (qid, placed.get(qid, 0)))
 
-    problems += media_problems(modules)
+    problems += media_problems(modules, bool(ch.get("question_videos")))
     problems += tool_problems(ch, modules, partial)
     for mod in modules:
         for item in mod["questions"]:
@@ -1049,7 +1049,7 @@ def two_per_module_problems(ch, modules, tools):
     return problems
 
 
-def media_problems(modules):
+def media_problems(modules, question_videos=False):
     """The media counts of the live Class 6-8 chapters: every teaching card has a concept image and a video (the
     closing summary card an image only), every book question has a solution video, and every question item has a
     recorded diagram decision (docs/karan-MD/diagram_identification_prompt) that matches its diagrams."""
@@ -1065,7 +1065,7 @@ def media_problems(modules):
                     problems.append("%s: card %r has no video" % (mod["mid"], c["name"]))
         decisions = mod.get("diagram_decisions") or {}
         for item in mod["questions"]:
-            if item["kind"] in ("example", "exercise", "misc") and not item["video"]:
+            if question_videos and item["kind"] in ("example", "exercise", "misc") and not item["video"]:
                 problems.append("%s: book question %s has no video" % (mod["mid"], item["qid"]))
             row = decisions.get(item["qid"])
             if not row or len(row) != 3:
@@ -1354,10 +1354,57 @@ def design_document(ch, modules, builder, verify_count, verify_items, warnings):
             % (verify_count, verify_items),
             "- Example and exercise numbers match the chapter inventory; the build fails on a missing or unlisted number.",
             "", "### Items the author is unsure about", "", bullets(ch["unsure"]) or "- none", ""]
-    return "\n".join(out)
+    text = "\n".join(out)
+    if not ch.get("question_videos"):
+        text = text.replace(ASSIGN_LONG["a"], "(a) fully worked solution").replace(
+            "Exercise questions solved in a video (a)", "Exercise questions with a fully worked solution (a)")
+    return text
 
 
 # ---------------------------------------------------------------------------- main
+def strip_question_videos(plan):
+    """Owner's rule of 7 December 2026: textbook questions and their solutions carry no video. Takes the solution
+    videos (video_role "exercise") out of a plan and out of everything that points at them: topic media and content
+    types, card media ids, the "video" practice tag, video_coverage and source_metadata.videos. Teaching-card videos,
+    text, images, tools and times stay as they are. Returns the removed media ids."""
+    removed = set()
+    for module in plan["modules"]:
+        for segment in module["segments"]:
+            for topic in segment["topics"]:
+                drop = {m["id"] for m in topic["media"] if m["type"] == "video" and m.get("video_role") == "exercise"}
+                for card in topic["concepts"]:
+                    for block in card.get("content") or []:
+                        if block.get("practice_mode") == "video":
+                            del block["practice_mode"]
+                if not drop:
+                    continue
+                removed |= drop
+                topic["media"] = [m for m in topic["media"] if m["id"] not in drop]
+                types = sorted({m["type"] for m in topic["media"]})
+                order = [t for t in ("2d_tool", "video", "image") if t in types]
+                topic["available_content_types"] = types
+                for i, key in enumerate(("primary_content_type", "secondary_content_type", "tertiary_content_type")):
+                    topic[key] = order[i] if len(order) > i else None
+                kind_of = {m["id"]: m["type"] for m in topic["media"]}
+                for card in topic["concepts"]:
+                    if not drop & set(card.get("media_ids") or []):
+                        continue
+                    card["media_ids"] = [i for i in card["media_ids"] if i not in drop]
+                    card["video_media_ids"] = [i for i in card.get("video_media_ids") or [] if i not in drop]
+                    kinds = {kind_of[i] for i in card["media_ids"] if i in kind_of}
+                    card["source_media"] = ("video" if card["video_media_ids"] else "2d_tool" if "2d_tool" in kinds
+                                            else "image" if kinds else None)
+    plan["video_coverage"] = [x for x in plan.get("video_coverage") or [] if x.get("video_id") not in removed]
+    meta = plan.get("source_metadata") or {}
+    if "videos" in meta:
+        meta["videos"] = {k: v for k, v in meta["videos"].items() if v.get("media_id") not in removed}
+    text = json.dumps(plan, ensure_ascii=False)
+    left = [i for i in removed if re.search(re.escape(i) + r"(?![0-9])", text)]
+    if left:
+        raise SystemExit("solution videos are still referenced: %s" % sorted(left)[:5])
+    return removed
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -1376,6 +1423,13 @@ def main():
     problems += vproblems
     builder = Builder(ch, modules)
     plan = builder.build()
+    if not ch.get("question_videos"):
+        dropped = strip_question_videos(plan)
+        for key in [k for k, v in builder.video_summary.items() if v["media_id"] in dropped]:
+            del builder.video_summary[key]
+        for m in modules:                   # after the checks and the build: the design document lists none either
+            for item in m["questions"]:
+                item["video"] = None
     pproblems, warnings = plan_problems(plan)
     if partial:
         pproblems = [p for p in pproblems if "preflight: no objectives" not in p]

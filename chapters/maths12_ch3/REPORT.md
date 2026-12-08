@@ -1,6 +1,6 @@
 # Class 12, Chapter 3: Matrices
 
-On **staging** as `cbse_eng_maths12_ch3_v2`, chapter id 1442, active since 30 November 2026 (version 1 is archived).
+On **staging** as `cbse_eng_maths12_ch3_v3`, chapter id 1442, active since 7 December 2026 (earlier versions are archived).
 Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md`, with media counts matched to the latest Class 6-8 chapters.
 
 ## What is in the plan
@@ -9,9 +9,9 @@ Built to `docs/karan-MD/NCERT_Maths_11-12_LP_Master_Prompt.md`, with media count
 |---|---|
 | Modules / topics / cards | 7 / 63 / 223 |
 | Solved examples | 25 of 25 |
-| Exercise 3.1 to 3.4 and Miscellaneous questions | 56 of 56 (video 12, guided 25, independent 19) |
+| Exercise 3.1 to 3.4 and Miscellaneous questions | 56 of 56 (worked solution 12, guided 25, independent 19) |
 | Concept image slots (every teaching card) | 61 |
-| Video slots: teaching cards / book question solutions | 59 / 81 |
+| Video slots (teaching cards only) | 59 |
 | Tool specs / question diagram slots | 11 / 0 |
 
 Files: `LP.md` (full design document), `cbse_eng_maths12_ch3.json` (uploaded plan), `content/` (source).
@@ -19,12 +19,12 @@ Files: `LP.md` (full design document), `cbse_eng_maths12_ch3.json` (uploaded pla
 ## Media added in version 2
 
 - Every teaching card has a concept image and a video; the closing summary has an image only.
-- Every solved example, exercise and Miscellaneous question has a solution video. The plan holds textbook questions only, so there are no other question items.
+- The plan holds textbook questions only, so there are no other question items.
 - Diagram slots follow the Class 5-8 identification rules: only where a figure is needed; every textbook question has a recorded decision (`content/media_m*.py`).
 - Videos use the master prompt's 13 fields, not the Class 6-8 Keeko scripts, so the Class 6-8 video pipeline cannot render them as they are.
 - The new media were reviewed separately: no maths errors; answers revealed before pauses and incomplete older solution videos were fixed.
 - Version 2 also fixes a case study in module 3 that showed a literal backslash-n, and the concept map, which wrongly said scalar multiples need matrices of the same order.
-- About 472 minutes of video are specified. The plan's estimated learning time was not recalculated for it.
+- About 214 minutes of video are specified. Estimated learning time in the plan is unchanged at 19.7 hours; it was not recalculated after the solution videos were removed.
 
 ## Tools: 11 in all = 8 earlier tools kept + 3 new tools from the Interactive Math Tool Design Framework (2 December)
 
@@ -41,6 +41,10 @@ Left out on purpose: the framework's unit-square composition panel inside Tool 1
 
 The 8 earlier tools are exactly as they were (same ids and specs). Each new tool sits on a card that has no other tool, because no live plan carries two tools on one card. Where an earlier tool and a new one cover similar ground (for example the earlier Transpose Builder and the new Transpose, Reversal and Symmetric Split lab) they are on different, neighbouring cards.
 
+## Solution videos removed (7 December)
+
+On the owner's instruction, textbook questions and their solutions carry no video: all 81 solution videos of this chapter were taken out. Nothing else changed: question and answer text, images, diagrams, tools and teaching-card videos are as before. The removed video specifications are still in `content/` (`question_videos=False` in `content/chapter.py` leaves them out of the plan).
+
 ## Not done yet
 
 - No video, tool or diagram has been made. All are written specs with empty slots. Tool urls are reserved paths that do not exist yet.
@@ -52,7 +56,7 @@ The 8 earlier tools are exactly as they were (same ids and specs). Each new tool
 - 308 sympy checks on the answers, all passing; structure, upload preflight and LaTeX checks clean (the only warnings are the option label "(B)" beside a matrix named B).
 - Two independent reviews compared the book questions with the page images and re-solved them: no wrong numbers and no wrong final answers. They fixed slips in tool specs, one overstated claim about inverses, a diagram that gave away an exercise answer, and video pause times.
 - There is no printed answer key in the supplied PDF, so answers were not compared with one.
-- Server read-back: identical to the file except `grade`. The upload stores 85 (the internal grade id); it was changed to 12 in the database on 30 November (`_db_fixes/2026-11-30_grade_maths12_ch3_before.json` has the undo). A later upload will store 85 again.
+- Server read-back: identical to the file apart from `grade` and an activation flag the server adds. The stored grade is 85, the internal grade id. It was shown as 12 for a while through a database edit; on 8 December it was put back to 85 on the owner's instruction so the chapter can be fetched on staging (`_db_fixes/2026-12-08_grade_back_to_internal_ids_before.json` has the undo). Do not change it to 12 again.
 
 ## Please confirm
 
