@@ -1,0 +1,2688 @@
+{
+  "id": "M2.S12.T12.C75.2D1",
+  "type": "2d_tool",
+  "title": "Prime Factor Pairing",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Square Numbers and Square Roots). Pair up the prime tiles. Is the number a perfect square? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_prime_factor_pairing",
+  "tool_name": "Prime Factor Pairing",
+  "concept_id": "M2.S12.T12.C75",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Prime Factor Pairing. Pair up the prime tiles. Is the number a perfect square? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with 180 broken into prime tiles, unpaired, and asks the class to decide whether it is a perfect square before anything is moved. Beat 2 pairs what pairs and leaves the single leftover tile red, so the obstruction is one visible object. Beat 3 multiplies by that leftover, rebuilds the factorisation, and the new number pairs completely. The agent advances with next() / prev() / gotoStep and can compose a beat with setNumber, autoPair, multiplyBy and say. No drag: the agent cannot drag a tile with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the number from its own value, shows the question, then reveals the pairing, the leftover and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student types any number, pairs and unpairs tiles freely, shows or hides the factor tree, and multiplies by anything to see what it does to the pairing. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own tile set. Judge whether a number is a perfect square, give its square root from the pairing, or give the smallest multiplier or divisor that makes it a square. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the tile set that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A number is claimed not to be a perfect square, and the class is asked to say exactly what is stopping it",
+      "setting": "A plain working ground with a loose rail of prime factor tiles above a rebuild area",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the pairing that explains it."
+      },
+      "whatYouLearned": [
+        "A number is a perfect square exactly when every prime appears an even number of times",
+        "The smallest multiplier is the product of the odd exponent primes",
+        "The smallest divisor that gives a square is that same number"
+      ]
+    },
+    "inputs": [
+      "the number to factorise, up to 10 to the power 6",
+      "which tiles the student has paired",
+      "an optional multiplier, applied to rebuild the factorisation"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict square or not",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict square or not",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a verdict against loose tiles, before anything pairs",
+        "onScreen": "Prime factor tiles laid out on a loose rail, each carrying its prime. A paired tile locks to its partner as a single green capsule; an unpaired tile stays outlined in the warning tone. A rebuilt factorisation after a multiply drops in as a fresh rail beneath the old one so the two can be compared. Predict: 180 is shown as loose prime tiles with nothing paired and no verdict. The class commits square or not a square out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The number and its factorisation as a product of primes, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Pair them"
+        ],
+        "title": "Pair them",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch everything that can pair lock green and the obstruction stand alone",
+        "onScreen": "The prime tile surface, the pairing rail, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Pair: everything that pairs locks green and the single 5 is left red and alone, so the obstruction is one object rather than a feeling.",
+        "animation": "Refused pair: unlike tiles shake once over 200 ms and spring apart, and the reason is stated, so an illegal move is answered rather than undone.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many tiles are paired and how many are still loose, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Repair it"
+        ],
+        "title": "Repair it",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Multiply by the leftover and read the root off the rebuilt pairs",
+        "onScreen": "The prime tile surface, the pairing rail, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Repair: multiplying by 5 rebuilds the factorisation as 900, every tile pairs, and the root 30 is read off as one tile from each pair.",
+        "animation": "Rebuild after multiply: the new prime tile drops onto the rail and the whole set relays into pairs, which is the moment the repair becomes visible as a repair.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The root, or the smallest multiplier, once the pairing is complete; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The number 1 is loaded. How many prime tiles appear, and is 1 a perfect square?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An empty factorisation is an answer, not a failure.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the question, then the full solution and answer together.",
+        "animation": "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 1 has no prime factors, so the tray is empty. | Every prime appears zero times, and zero is even. | So the pairing rule is satisfied, and 1 times 1 is 1. Answer: No tiles at all, and yes, 1 is a perfect square"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The number 2 is loaded. Is it a square, and what is the smallest multiplier that makes one?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A single prime is the smallest leftover there is.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the question, then the full solution and answer together.",
+        "animation": "Refused pair: unlike tiles shake once over 200 ms and spring apart, and the reason is stated, so an illegal move is answered rather than undone.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2 is prime, so the tray holds one tile and there is nothing to pair it with. | One unpaired tile means 2 is not a perfect square. | Multiplying by 2 gives 4, and 2 times 2 is 4. Answer: Not a square; the smallest multiplier is 2, giving 4"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Is 180 a perfect square, and what is the smallest multiplier that makes one?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The leftover names exactly what is missing.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the question, then the full solution and answer together.",
+        "animation": "Rebuild after multiply: the new prime tile drops onto the rail and the whole set relays into pairs, which is the moment the repair becomes visible as a repair.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 180 is 2 to the power 2 times 3 to the power 2 times 5. | The two 2s pair and the two 3s pair, but the 5 stands alone. | So 180 is not a square, and the smallest multiplier is 5. | 180 times 5 is 900. | 30 times 30 is 900, so the product is a perfect square. Answer: Not a square; multiply by 5 to reach 900, which is 30 squared"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "What is the smallest multiplier that turns 2400 into a perfect square?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The multiplier is a product over all the odd exponents, not a single prime.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the question, then the full solution and answer together.",
+        "animation": "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2400 is 2 to the power 5 times 3 times 5 to the power 2. | The odd exponents sit on 2 and on 3, and the 5s already pair. | So the multiplier is 2 times 3, which is 6. | 2400 times 6 is 14400. | 120 times 120 is 14400, so the product is a perfect square. Answer: 6, giving 14400, which is 120 squared"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Is the smallest number to multiply by ever different from the smallest number to divide by?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "One structural fact answers two questions that look opposite.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the question, then the full solution and answer together.",
+        "animation": "Refused pair: unlike tiles shake once over 200 ms and spring apart, and the reason is stated, so an illegal move is answered rather than undone.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Both are the product of the primes with an odd exponent, because that product is what stops the exponents being even. | Take 180, whose odd exponent product is 5. | 180 times 5 is 900, which is 30 squared. | 180 divided by 5 is 36, which is 6 squared. | Now take 2400, whose odd exponent product is 6. | 2400 times 6 is 14400, which is 120 squared. | 2400 divided by 6 is 400, which is 20 squared. Answer: No: they are always the same number, the product of the odd exponent primes"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the smallest multiplier that makes a number a perfect square. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refused pair: unlike tiles shake once over 200 ms and spring apart, and the reason is stated, so an illegal move is answered rather than undone.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge squareness against a claim about size or appearance. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rebuild after multiply: the new prime tile drops onto the rail and the whole set relays into pairs, which is the moment the repair becomes visible as a repair.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the smallest multiplier for a three digit number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide squareness from the exponent map alone. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refused pair: unlike tiles shake once over 200 ms and spring apart, and the reason is stated, so an illegal move is answered rather than undone.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the smallest multiplier for a four digit number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rebuild after multiply: the new prime tile drops onto the rail and the whole set relays into pairs, which is the moment the repair becomes visible as a repair.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the even exponent rule and the odd exponent product. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag a prime tile onto another to pair",
+            "action": "locks two identical primes together and turns them green"
+          },
+          {
+            "label": "Tap a pair to split it",
+            "action": "returns the two tiles to the loose rail"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Show factor tree on or off",
+            "action": "reveals or hides the tree beside the tiles"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The tile surface, the number box, every control, no score and no question. The prime tiles of 180, loose and unpaired, with every control live.",
+        "animation": "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write the factorisation as a product of primes with exponents, for example 180 as 2 squared times 3 squared times 5. An exponent counts how many copies of that prime the number holds.",
+      "statement": "A number is a perfect square exactly when every prime in its factorisation appears an even number of times, because the tiles can then be split into two identical halves and each half is the square root. A prime with an odd exponent leaves one tile unpaired, and the smallest multiplier that fixes it is the product of exactly those unpaired primes.",
+      "prerequisites": [
+        "prime factorisation and factor trees from Class 7",
+        "square numbers as n times n"
+      ],
+      "misconceptions": [
+        "Perfect square judged by appearance or by size rather than by the structure of its factors.",
+        "Square root treated as an operation with no factor meaning, so the pairing is copied as a procedure without the exponent link."
+      ],
+      "why_it_is_true": "If every prime appears an even number of times, the tiles split into two identical groups whose product is the same number s, so the original is s times s. If some prime appears an odd number of times, no such split exists, because one group would have to hold more copies of that prime than the other. The multiplier that repairs it must supply exactly one more copy of each odd prime, and nothing else, which is why it is the smallest.",
+      "worked_numbers": [
+        "180 is 2 squared times 3 squared times 5: the 5 is alone, so 180 is not a square and multiplying by 5 gives 900, which is 30 squared.",
+        "1225 is 5 squared times 7 squared: everything pairs, so it is a square and its root is 5 times 7, that is 35.",
+        "72 is 2 cubed times 3 squared: one 2 is alone, so multiplying by 2 gives 144, which is 12 squared."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Making a square floor from a stock of rectangular tiles",
+        "Squaring off a rectangular plot by buying the least extra land",
+        "Grouping identical items into equal rows with none left over"
+      ],
+      "textbook": [
+        "Prime factorisation as the test for a perfect square",
+        "Pairing the prime factors of a number",
+        "The smallest multiplier that turns a number into a perfect square"
+      ]
+    },
+    "toolName": "Prime Factor Pairing",
+    "placement": {
+      "beat": "Structure",
+      "where": "Follows the root as a side length. The student can find a root by search and now needs a method that tells them, without searching, whether a root exists at all."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict square or not",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Pair them",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Repair it",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "An empty factorisation is an answer, not a failure.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "A single prime is the smallest leftover there is.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The leftover names exactly what is missing.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The multiplier is a product over all the odd exponents, not a single prime.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "One structural fact answers two questions that look opposite.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setNumber": [
+        "1",
+        "2",
+        "180",
+        "2400"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setNumber": {
+          "max": 1000000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setMultiplier": {
+          "max": 1000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "tileTray",
+        "pairedTiles",
+        "unpairedTiles",
+        "factorTree",
+        "multiplierBox",
+        "rebuiltSquare"
+      ],
+      "setNumberOutcomes": {
+        "1": "no tiles at all, and 1 is still a perfect square",
+        "2": "one tile with nothing to pair with; the multiplier is 2",
+        "180": "the 2s and 3s pair and the 5 stands alone; the multiplier is 5, reaching 900",
+        "2400": "odd exponents on 2 and on 3; the multiplier is 6, reaching 14400"
+      }
+    },
+    "answer_key": {
+      "worked": "A number is a perfect square exactly when every prime appears an even number of times. The smallest multiplier that makes it one is the product of the primes with odd exponents.",
+      "practice": "Computed per item at runtime from the drawn tile set: whether every exponent is even, the root read off as one tile from each pair, or the product of the odd exponent primes.",
+      "precision": "Integer arithmetic only, with factorisation by trial division up to the integer square root. Exponents are held as a map from prime to count, never inferred from a decimal.",
+      "ground_truth": "factorise(k) = trial division by d from 2 while d*d <= k, returning a Map from prime to exponent. isSquare(k) = every exponent in factorise(k) is even. root(k) = product of p to the power e/2 over the map, computed only when isSquare(k). smallestMultiplier(k) = product of every prime whose exponent is odd."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "The number 1",
+        "tool_behaviour": "The tile set is empty and every exponent is vacuously even, so 1 is a perfect square with root 1. The tool says so rather than treating an empty set as an error."
+      },
+      {
+        "case": "A prime number",
+        "tool_behaviour": "One tile, always unpaired, so it is never a square and the smallest multiplier is the prime itself. Worth showing because students expect primes to behave specially and here they behave in the simplest possible way."
+      },
+      {
+        "case": "Two different leftover factors",
+        "tool_behaviour": "The multiplier is the product of both, not either one alone. The tool refuses a multiplier that only fixes half the problem and shows which tile is still red."
+      },
+      {
+        "case": "A number that is already a perfect square",
+        "tool_behaviour": "The smallest multiplier is 1. The tool states that explicitly rather than leaving the box empty, because 1 is an answer and not an absence."
+      },
+      {
+        "case": "A number above the cap",
+        "tool_behaviour": "Blocked before factorising, with the cap of 10 to the power 6 and its reason stated on screen, so the trial division stays instant on a phone."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 1000000,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'is_square', k:number} | {kind:'find_root', k:number} | {kind:'smallest_multiplier', k:number} | {kind:'smallest_divisor', k:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showFactorTree": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the factor tree beside the tiles. Off by default so the tiles are read as a multiset rather than as a route through a tree."
+        },
+        "startingNumber": {
+          "type": "number",
+          "default": "180",
+          "description": "The number the tile set opens on, clamped 1 to 10 to the power 6."
+        }
+      }
+    },
+    "constraints": [
+      "The multiset of prime tiles always multiplies back to the original number. A pairing move can never change the product, and a move that would is refused with the reason on screen.",
+      "Factorisation is by trial division up to the integer square root, with exponents stored as a map from prime to count.",
+      "The number is capped at 10 to the power 6 and the cap and its reason are stated on screen, so factorisation stays instant.",
+      "A pair may only contain two identical primes. A drag that would pair unlike tiles is refused and the tiles separate rather than being silently corrected.",
+      "The square root is announced only as the product of one tile from each pair, never computed by a floating point root, so the method and the answer stay the same object."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The prime tile surface, the pairing rail, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: 180 is shown as loose prime tiles with nothing paired and no verdict. The class commits square or not a square out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Pair: everything that pairs locks green and the single 5 is left red and alone, so the obstruction is one object rather than a feeling.",
+          "Repair: multiplying by 5 rebuilds the factorisation as 900, every tile pairs, and the root 30 is read off as one tile from each pair."
+        ],
+        "done_when": "Beat 3 has been reached and the repaired factorisation is fully paired on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The prime tiles of 180 loose and unpaired, no verdict shown, the predict pad open on 'Is 180 a perfect square? Decide before you pair anything.'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "An empty factorisation is an answer, not a failure.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing 1 is too small to count as a square."
+            },
+            {
+              "slot": "ML2",
+              "tests": "A single prime is the smallest leftover there is.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a number with only one factor cannot be repaired."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The leftover names exactly what is missing.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Judging a perfect square by appearance or by size rather than by structure."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The multiplier is a product over all the odd exponents, not a single prime.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the multiplier is always the one leftover prime you happen to see."
+            },
+            {
+              "slot": "ML5",
+              "tests": "One structural fact answers two questions that look opposite.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing multiplying up and dividing down are unrelated repairs."
+            }
+          ]
+        },
+        "shows": "One worked item: the tile set, the question, then the full solution and answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 1225 which pairs cleanly, 180 with one leftover, 2352 with two different leftovers, a prime, and the number 1.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its tiles already laid out from the question's own number."
+      },
+      "normal": {
+        "shows": "The tile surface, the number box, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "The prime tiles of 180, loose and unpaired, with every control live.",
+        "play_modes": [
+          "ONE TILE SHORT: find three numbers under 200 that need exactly one extra prime.",
+          "SAME NUMBER TWICE: find a number whose smallest multiplier equals its smallest divisor, then say why that always happens.",
+          "ALREADY SQUARE: find the smallest number above 100 that needs no multiplier at all.",
+          "MAKE YOUR OWN: type any number in range, pair its tiles, then predict its multiplier before the tool shows it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Give the smallest multiplier that makes a number a perfect square"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge squareness against a claim about size or appearance"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Give the smallest multiplier for a three digit number"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide squareness from the exponent map alone"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Give the smallest multiplier for a four digit number"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the even exponent rule and the odd exponent product"
+            }
+          ]
+        },
+        "shows": "The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the pairing that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, tiles laid out unpaired, verdict hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a prime tile onto another",
+        "feedback": "A refused pair states that a pair must be two copies of the same prime, so the rule is learnt from the refusal rather than from a red cross.",
+        "response": "Two identical primes lock together and turn green; unlike primes refuse to join and separate."
+      },
+      {
+        "trigger": "Tap a locked pair",
+        "feedback": "The running count of paired and unpaired tiles updates, so the student can undo without losing track of the verdict.",
+        "response": "The pair splits back into two loose tiles."
+      },
+      {
+        "trigger": "Pair everything that can be paired",
+        "feedback": "The verdict states not a square and names the red tiles as the reason, rather than only reporting the verdict.",
+        "response": "Any prime with an odd exponent is left as a single red tile on the rail."
+      },
+      {
+        "trigger": "Enter a multiplier",
+        "feedback": "A multiplier that leaves any tile red is named as fixing only part of the problem, and the still red tile is pointed at.",
+        "response": "The factorisation is rebuilt for the new product and the tiles are laid out again."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the pairing open as the explanation; wrong replays the pairing with the student's answer shown alongside the true one.",
+        "response": "The verdict, the root or the multiplier is checked against the tool's own ground truth on the drawn tile set."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "number",
+        "factorMap",
+        "tiles",
+        "pairs",
+        "unpairedTiles",
+        "isSquare",
+        "root",
+        "smallestMultiplier",
+        "multiplierEntered",
+        "showFactorTree",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setNumber(k)",
+          "autoPair()",
+          "unpairAll()",
+          "multiplyBy(m)",
+          "showFactorTree(on)",
+          "revealVerdict()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example factorising a number a child names and letting the class see which tile is left over."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setNumber(k)",
+        "autoPair()",
+        "unpairAll()",
+        "pairTiles(i,j)",
+        "splitPair(i)",
+        "multiplyBy(m)",
+        "showFactorTree(on)",
+        "revealVerdict()",
+        "predict(isSquare)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Prime Factor Pairing",
+      "learn": "Learn · Prime Factor Pairing",
+      "normal": "Free Play · Prime Factor Pairing",
+      "practice": "Practice · Prime Factor Pairing"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S12.T12.C75.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student decides whether a number is a perfect square by pairing its prime factors, and states the smallest multiplier that makes it one.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "1 has no prime factors, so the tray is empty.",
+              "Every prime appears zero times, and zero is even.",
+              "So the pairing rule is satisfied, and 1 times 1 is 1."
+            ],
+            "answer": "No tiles at all, and yes, 1 is a perfect square",
+            "method": "Read an empty factorisation as an answer",
+            "category": "Edge Case",
+            "question": "The number 1 is loaded. How many prime tiles appear, and is 1 a perfect square?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Read an empty factorisation as an answer",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An empty factorisation is an answer, not a failure.",
+            "difficulty": "Easy",
+            "misconception": "Believing 1 is too small to count as a square.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "2 is prime, so the tray holds one tile and there is nothing to pair it with.",
+              "One unpaired tile means 2 is not a perfect square.",
+              "Multiplying by 2 gives 4, and 2 times 2 is 4."
+            ],
+            "answer": "Not a square; the smallest multiplier is 2, giving 4",
+            "method": "Handle the smallest possible leftover",
+            "category": "Edge Case",
+            "question": "The number 2 is loaded. Is it a square, and what is the smallest multiplier that makes one?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Handle the smallest possible leftover",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A single prime is the smallest leftover there is.",
+            "difficulty": "Medium",
+            "misconception": "Believing a number with only one factor cannot be repaired.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "180 is 2 to the power 2 times 3 to the power 2 times 5.",
+              "The two 2s pair and the two 3s pair, but the 5 stands alone.",
+              "So 180 is not a square, and the smallest multiplier is 5.",
+              "180 times 5 is 900.",
+              "30 times 30 is 900, so the product is a perfect square."
+            ],
+            "answer": "Not a square; multiply by 5 to reach 900, which is 30 squared",
+            "method": "Name the leftover that says exactly what is missing",
+            "category": "Edge Case",
+            "question": "Is 180 a perfect square, and what is the smallest multiplier that makes one?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Name the leftover that says exactly what is missing",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The leftover names exactly what is missing.",
+            "difficulty": "Medium",
+            "misconception": "Judging a perfect square by appearance or by size rather than by structure.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "2400 is 2 to the power 5 times 3 times 5 to the power 2.",
+              "The odd exponents sit on 2 and on 3, and the 5s already pair.",
+              "So the multiplier is 2 times 3, which is 6.",
+              "2400 times 6 is 14400.",
+              "120 times 120 is 14400, so the product is a perfect square."
+            ],
+            "answer": "6, giving 14400, which is 120 squared",
+            "method": "Combine several odd exponents into one multiplier",
+            "category": "Edge Case",
+            "question": "What is the smallest multiplier that turns 2400 into a perfect square?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Combine several odd exponents into one multiplier",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The multiplier is a product over all the odd exponents, not a single prime.",
+            "difficulty": "Hard",
+            "misconception": "Believing the multiplier is always the one leftover prime you happen to see.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Both are the product of the primes with an odd exponent, because that product is what stops the exponents being even.",
+              "Take 180, whose odd exponent product is 5.",
+              "180 times 5 is 900, which is 30 squared.",
+              "180 divided by 5 is 36, which is 6 squared.",
+              "Now take 2400, whose odd exponent product is 6.",
+              "2400 times 6 is 14400, which is 120 squared.",
+              "2400 divided by 6 is 400, which is 20 squared."
+            ],
+            "answer": "No: they are always the same number, the product of the odd exponent primes",
+            "method": "Compare the smallest multiplier with the smallest divisor",
+            "category": "Conceptual",
+            "question": "Is the smallest number to multiply by ever different from the smallest number to divide by?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Compare the smallest multiplier with the smallest divisor",
+              "mandatory_learn": true
+            },
+            "checkpoint": "One structural fact answers two questions that look opposite.",
+            "difficulty": "Hard",
+            "misconception": "Believing multiplying up and dividing down are unrelated repairs.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "12 is 2 to the power 2 times 3.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 3.",
+              "12 times 3 is 36.",
+              "6 times 6 is 36, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 12 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the smallest multiplier that makes a number a perfect square"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 36, which is 6 squared"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "18 is 2 times 3 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 2.",
+              "18 times 2 is 36.",
+              "6 times 6 is 36, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 18 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the smallest multiplier that makes a number a perfect square"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2, giving 36, which is 6 squared"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "45 is 3 to the power 2 times 5.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 5.",
+              "45 times 5 is 225.",
+              "15 times 15 is 225, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 45 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the smallest multiplier that makes a number a perfect square"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5, giving 225, which is 15 squared"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "50 is 2 times 5 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 2.",
+              "50 times 2 is 100.",
+              "10 times 10 is 100, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 50 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the smallest multiplier that makes a number a perfect square"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2, giving 100, which is 10 squared"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "75 is 3 times 5 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 3.",
+              "75 times 3 is 225.",
+              "15 times 15 is 225, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 75 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the smallest multiplier that makes a number a perfect square"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 20,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 225, which is 15 squared"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "30 is 2 times 3 times 5.",
+              "A number is a perfect square exactly when every prime appears an even number of times."
+            ],
+            "question": "Is 30 a perfect square, and what decides it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge squareness against a claim about size or appearance"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No: in 2 times 3 times 5 at least one prime appears an odd number of times."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because 30 is large enough to be a square.",
+                  "misconception": "Judging squareness by size rather than by structure."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because 30 is not in the times table on screen.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because 30 has an even number of digits.",
+                  "misconception": "Judging squareness by the look of the number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No: in 2 times 3 times 5 at least one prime appears an odd number of times."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "64 is 2 to the power 6.",
+              "A number is a perfect square exactly when every prime appears an even number of times."
+            ],
+            "question": "Is 64 a perfect square, and what decides it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge squareness against a claim about size or appearance"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because 64 is not in the times table on screen.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes: in 2 to the power 6 every prime appears an even number of times."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because 64 has an even number of digits.",
+                  "misconception": "Judging squareness by the look of the number."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because it has more than two prime factors.",
+                  "misconception": "Believing a square may only be built from one prime."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "Yes: in 2 to the power 6 every prime appears an even number of times."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "90 is 2 times 3 to the power 2 times 5.",
+              "A number is a perfect square exactly when every prime appears an even number of times."
+            ],
+            "question": "Is 90 a perfect square, and what decides it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge squareness against a claim about size or appearance"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because 90 is large enough to be a square.",
+                  "misconception": "Judging squareness by size rather than by structure."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 90 is not in the times table on screen.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "C",
+                  "text": "No: in 2 times 3 to the power 2 times 5 at least one prime appears an odd number of times."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because 90 has an even number of digits.",
+                  "misconception": "Judging squareness by the look of the number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "No: in 2 times 3 to the power 2 times 5 at least one prime appears an odd number of times."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "121 is 11 to the power 2.",
+              "A number is a perfect square exactly when every prime appears an even number of times."
+            ],
+            "question": "Is 121 a perfect square, and what decides it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge squareness against a claim about size or appearance"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because 121 is not in the times table on screen.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because 121 has an even number of digits.",
+                  "misconception": "Judging squareness by the look of the number."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it has more than two prime factors.",
+                  "misconception": "Believing a square may only be built from one prime."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes: in 11 to the power 2 every prime appears an even number of times."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes: in 11 to the power 2 every prime appears an even number of times."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "200 is 2 to the power 3 times 5 to the power 2.",
+              "A number is a perfect square exactly when every prime appears an even number of times."
+            ],
+            "question": "200 is a perfect square, and its prime factorisation shows why.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge squareness against a claim about size or appearance"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "252 is 2 to the power 2 times 3 to the power 2 times 7.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 7.",
+              "252 times 7 is 1764.",
+              "42 times 42 is 1764, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 252 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the smallest multiplier for a three digit number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7, giving 1764, which is 42 squared"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "300 is 2 to the power 2 times 3 times 5 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 3.",
+              "300 times 3 is 900.",
+              "30 times 30 is 900, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 300 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the smallest multiplier for a three digit number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 900, which is 30 squared"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "448 is 2 to the power 6 times 7.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 7.",
+              "448 times 7 is 3136.",
+              "56 times 56 is 3136, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 448 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the smallest multiplier for a three digit number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7, giving 3136, which is 56 squared"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "588 is 2 to the power 2 times 3 times 7 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 3.",
+              "588 times 3 is 1764.",
+              "42 times 42 is 1764, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 588 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the smallest multiplier for a three digit number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 1764, which is 42 squared"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "720 is 2 to the power 4 times 3 to the power 2 times 5.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 5.",
+              "720 times 5 is 3600.",
+              "60 times 60 is 3600, so the product is a perfect square."
+            ],
+            "question": "Multiplying 720 by ___ gives 3600, which is 60 squared.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the smallest multiplier for a three digit number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "5"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "441 is 3 to the power 2 times 7 to the power 2.",
+              "Every prime appears an even number of times only when the number is a perfect square.",
+              "21 times 21 is 441."
+            ],
+            "question": "Every prime in the factorisation of 441 appears an even number of times.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide squareness from the exponent map alone"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: 441 is 21 squared"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "500 is 2 to the power 2 times 5 to the power 3.",
+              "Every prime appears an even number of times only when the number is a perfect square."
+            ],
+            "question": "Every prime in the factorisation of 500 appears an even number of times.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide squareness from the exponent map alone"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "676 is 2 to the power 2 times 13 to the power 2.",
+              "Every prime appears an even number of times only when the number is a perfect square.",
+              "26 times 26 is 676."
+            ],
+            "question": "Every prime in the factorisation of 676 appears an even number of times.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide squareness from the exponent map alone"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: 676 is 26 squared"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "800 is 2 to the power 5 times 5 to the power 2.",
+              "Every prime appears an even number of times only when the number is a perfect square."
+            ],
+            "question": "Reading only its prime factorisation, is 800 a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide squareness from the exponent map alone"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because it is divisible by a square number.",
+                  "misconception": "Confusing having a square factor with being a square."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because it has a prime factor above 10.",
+                  "misconception": "Believing large primes cannot appear in a square."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because all its exponents are prime.",
+                  "misconception": "Testing the exponents for primeness instead of for evenness."
+                },
+                {
+                  "id": "D",
+                  "text": "No, at least one exponent is odd."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "No, at least one exponent is odd."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "1225 is 5 to the power 2 times 7 to the power 2.",
+              "Every prime appears an even number of times only when the number is a perfect square.",
+              "35 times 35 is 1225."
+            ],
+            "question": "Reading only its prime factorisation, is 1225 a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide squareness from the exponent map alone"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, it is 35 squared."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because it is divisible by a square number.",
+                  "misconception": "Confusing having a square factor with being a square."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it has a prime factor above 10.",
+                  "misconception": "Believing large primes cannot appear in a square."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because it ends in an odd digit.",
+                  "misconception": "Judging squareness by parity of the last digit."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Yes, it is 35 squared."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "2352 is 2 to the power 4 times 3 times 7 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 3.",
+              "2352 times 3 is 7056.",
+              "84 times 84 is 7056, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 2352 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier for a four digit number"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 7056, which is 84 squared"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "3675 is 3 times 5 to the power 2 times 7 to the power 2.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 3.",
+              "3675 times 3 is 11025.",
+              "105 times 105 is 11025, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 3675 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier for a four digit number"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 11025, which is 105 squared"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "5000 is 2 to the power 3 times 5 to the power 4.",
+              "The primes with an odd exponent are what stop every tile pairing.",
+              "Their product is 2.",
+              "5000 times 2 is 10000.",
+              "100 times 100 is 10000, so the product is a perfect square."
+            ],
+            "question": "What is the smallest whole number that 5000 must be multiplied by to give a perfect square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier for a four digit number"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2, giving 10000, which is 100 squared"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The multipliers are 2 for 50, 3 for 12, 5 for 45, 7 for 700.",
+              "Each one is the product of the primes with an odd exponent."
+            ],
+            "question": "Put these numbers in order of the smallest multiplier that makes each a perfect square, smallest multiplier first: 50, 12, 45, 700.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier for a four digit number"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "50",
+                  "12",
+                  "45",
+                  "700"
+                ]
+              }
+            },
+            "final_answer": "50, 12, 45, 700"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The squares reached are 1764 for 252, 900 for 300, 3136 for 448, 3600 for 720.",
+              "Their roots are 42 for 252, 30 for 300, 56 for 448, 60 for 720."
+            ],
+            "question": "Each of these numbers reaches a perfect square once it is multiplied up. Put them in order of the square they reach, smallest first: 252, 300, 448, 720.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier for a four digit number"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "300",
+                  "252",
+                  "448",
+                  "720"
+                ]
+              }
+            },
+            "final_answer": "300, 252, 448, 720"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Pair the tiles of each prime.",
+              "Every prime pairs exactly when its exponent is even.",
+              "So the number is a square exactly when every exponent is even."
+            ],
+            "question": "State the rule that decides whether a number is a perfect square from its prime factorisation.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the even exponent rule and the odd exponent product"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "every prime appears an even number of times",
+                  "all the exponents are even",
+                  "every prime factor pairs up with no tile left over"
+                ]
+              }
+            },
+            "final_answer": "A number is a perfect square exactly when every prime appears an even number of times"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Pair the tiles of each prime.",
+              "Every prime pairs exactly when its exponent is even.",
+              "So the number is a square exactly when every exponent is even."
+            ],
+            "question": "A classmate says a number is a perfect square when it has an even number of prime factors. State the rule that actually decides it.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the even exponent rule and the odd exponent product"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "every prime appears an even number of times",
+                  "all the exponents are even",
+                  "every prime factor pairs up with no tile left over"
+                ]
+              }
+            },
+            "final_answer": "A number is a perfect square exactly when every prime appears an even number of times"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Pair the tiles of each prime.",
+              "Every prime pairs exactly when its exponent is even.",
+              "So the number is a square exactly when every exponent is even."
+            ],
+            "question": "Complete the sentence: a number is a perfect square exactly when ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the even exponent rule and the odd exponent product"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "every prime appears an even number of times",
+                  "all the exponents are even",
+                  "every prime factor pairs up with no tile left over"
+                ]
+              }
+            },
+            "final_answer": "A number is a perfect square exactly when every prime appears an even number of times"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Pair the tiles of each prime.",
+              "Every prime pairs exactly when its exponent is even.",
+              "So the number is a square exactly when every exponent is even."
+            ],
+            "question": "Which statements about perfect squares and prime factors are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the even exponent rule and the odd exponent product"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a number is a square when it has an even number of prime factors",
+                  "misconception": "Counting the primes instead of testing each exponent."
+                },
+                {
+                  "id": "B",
+                  "text": "the smallest multiplier is always the largest leftover prime",
+                  "misconception": "Taking one visible leftover instead of the product of all of them."
+                },
+                {
+                  "id": "C",
+                  "text": "a number is a square exactly when every exponent is even"
+                },
+                {
+                  "id": "D",
+                  "text": "the smallest multiplier is the product of the odd exponent primes"
+                },
+                {
+                  "id": "E",
+                  "text": "the smallest divisor that gives a square is that same product"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "a number is a square exactly when every exponent is even; the smallest multiplier is the product of the odd exponent primes; the smallest divisor that gives a square is that same product"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Pair the tiles of each prime.",
+              "Every prime pairs exactly when its exponent is even.",
+              "So the number is a square exactly when every exponent is even."
+            ],
+            "question": "Which of these statements about pairing prime tiles are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the even exponent rule and the odd exponent product"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the multiplier is always a single prime",
+                  "misconception": "Taking one visible leftover instead of the product of all of them."
+                },
+                {
+                  "id": "B",
+                  "text": "1 is a perfect square, because every prime appears zero times"
+                },
+                {
+                  "id": "C",
+                  "text": "a single prime tile has nothing to pair with"
+                },
+                {
+                  "id": "D",
+                  "text": "the multiplier is the product of every prime with an odd exponent"
+                },
+                {
+                  "id": "E",
+                  "text": "a bigger number is more likely to be a perfect square",
+                  "misconception": "Judging squareness by size rather than by structure."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "1 is a perfect square, because every prime appears zero times; a single prime tile has nothing to pair with; the multiplier is the product of every prime with an odd exponent"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "locks two identical primes together and turns them green",
+        "control": "Drag a prime tile onto another to pair"
+      },
+      {
+        "effect": "returns the two tiles to the loose rail",
+        "control": "Tap a pair to split it"
+      },
+      {
+        "effect": "rebuilds the factorisation for the new product and lays the tiles out again",
+        "control": "Multiply by box"
+      },
+      {
+        "effect": "reveals or hides the tree beside the tiles",
+        "control": "Show factor tree on or off"
+      },
+      {
+        "effect": "sets the number to factorise, up to 10 to the power 6",
+        "control": "Number box"
+      },
+      {
+        "effect": "checks the verdict, the root or the multiplier and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the verdict, the root or the smallest multiplier while a prediction is still open. The leftover tile IS the answer.",
+      "scene": "Prime factor tiles laid out on a loose rail, each carrying its prime. A paired tile locks to its partner as a single green capsule; an unpaired tile stays outlined in the warning tone. A rebuilt factorisation after a multiply drops in as a fresh rail beneath the old one so the two can be compared.",
+      "layout": "Tile rail fills the main panel with the verdict strip beneath it and the multiply box under that. The factor tree, when shown, sits to the right on a wide frame and collapses above the rail on a 390 px frame. Draggable tiles are never placed closer than 60 px apart.",
+      "readouts": [
+        "The number and its factorisation as a product of primes, always on screen",
+        "How many tiles are paired and how many are still loose, live",
+        "The root, or the smallest multiplier, once the pairing is complete"
+      ],
+      "animations": [
+        "Pair lock: two identical tiles slide together over 180 ms and fuse into one green capsule, so a pair reads as a single object rather than two adjacent ones.",
+        "Refused pair: unlike tiles shake once over 200 ms and spring apart, and the reason is stated, so an illegal move is answered rather than undone.",
+        "Rebuild after multiply: the new prime tile drops onto the rail and the whole set relays into pairs, which is the moment the repair becomes visible as a repair."
+      ],
+      "scale_rule": "Tile size is derived from the panel width and the tile count so every prime stays at least 16 px and every tile keeps a 44 px hit target; above 24 tiles the rail wraps to a second row rather than shrinking the tiles."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The single unpaired tile has to be seen before the even exponent rule is stated, or the rule is a test to apply rather than an obstruction to name"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A number is a perfect square exactly when every prime appears an even number of times",
+      "The smallest multiplier that makes a square is the product of the primes with an odd exponent",
+      "That same product is also the smallest divisor that makes a square"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the number out of the question text (the first integer described as a number, a value or the thing being tested) and set number to it, refusing anything above 10 to the power 6. If the question names a multiplier or a divisor, apply it only after the base factorisation is on screen. The tile set drawn must account for every prime the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "number, the value being factorised",
+        "the multiplier, when the question states one",
+        "showFactorTree, on when the question refers to the tree"
+      ],
+      "sceneless_rule": "A general claim with no number in it ('why must every prime appear an even number of times in a perfect square?') has nothing to factorise. Render an authored, self consistent case that exhibits the claim, in this tool 180 with its single red 5 beside 900 with everything paired, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "number",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 10 to the power 6",
+        "affects": "which prime tiles are laid out on the rail",
+        "default": 180
+      },
+      {
+        "name": "multiplier",
+        "type": "number|null",
+        "range": "1 to 1000",
+        "affects": "the rebuilt factorisation shown beneath the original",
+        "default": null
+      },
+      {
+        "name": "showFactorTree",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the factor tree is drawn beside the tiles",
+        "default": false
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast an auto pair works through the rail",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C75",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Tap two tiles that carry the same prime and they lock together as a pair; tap a locked pair to split it again. A tile with nobody left to pair with turns red, and those red tiles multiplied together are the smallest number you need to multiply by. When every tile is paired, the tiles split into two equal groups and each group multiplies to the square root.",
+  "toolId": "M2.S12.T12.C75.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C75.2D1', toolKey: 'prime_factor_pairing' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C75.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

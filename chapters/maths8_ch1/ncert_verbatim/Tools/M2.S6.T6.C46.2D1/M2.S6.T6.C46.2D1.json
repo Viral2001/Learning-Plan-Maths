@@ -1,0 +1,167 @@
+{
+  "id": "M2.S6.T6.C46.2D1",
+  "type": "2d_tool",
+  "title": "Odd Number Corners",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Square Numbers and Square Roots). Wrap odd corners round a dot. Squares grow! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_odd_corner_builder",
+  "tool_name": "Odd Number Corners",
+  "concept_id": "M2.S6.T6.C46",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Odd Number Corners. Wrap odd corners round a dot. Squares grow! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A square grows to the next square by wrapping an inverted L of the next odd number of dots, so the first n odd numbers add to n squared, and taking the corners off one by one tests whether a number is a square.",
+    "title": "Odd Number Corners",
+    "screen": "A square grid of dots, an add corner button that wraps the next inverted L in a new colour, a take off button that removes the outer corner, and a running sum beside the odd number list.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_odd_corner_builder",
+    "feedback": [
+      "Each added corner shows its dot count and the new sum.",
+      "A sum that is not a square number is shown with a gap in the grid.",
+      "Taking off corners that end at zero shows the square, and a stop above zero shows the number is not one."
+    ],
+    "done_when": "All six cards are done with the corners counted and each sum matched to a square.",
+    "challenges": [
+      "Build 5 by 5 by adding corners and name the odd numbers added.",
+      "Find 1 + 3 + 5 + 7 + 9 + 11 + 13 from the square it builds.",
+      "Add one corner to a 6 by 6 square and say how many dots the corner holds.",
+      "Take corners off 38 and say where it stops.",
+      "Take corners off 49 and read the root from the number of corners.",
+      "Use 35 squared is 1225 to find 36 squared by adding one corner."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many dots does the next corner hold?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each corner is the next odd number, and the sum of the corners is a square."
+      },
+      {
+        "rung": "specific",
+        "text": "Corners 1, 3, 5, 7, 9 make 5 by 5, so the sum is 25."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The corners are shown with the sum and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "corners",
+      "sum",
+      "side",
+      "remainder",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the square the next corner will make.",
+      "Wrap the corners on one at a time and read the sum.",
+      "Take corners off a number and watch the remainder.",
+      "Say whether the number reached zero exactly."
+    ],
+    "misconceptions": [
+      "M_SQUARE_DOUBLE",
+      "M_DIGIT_ENOUGH"
+    ],
+    "tool_questions": [
+      "Build 5 by 5 by adding corners and name the odd numbers added.",
+      "Find 1 + 3 + 5 + 7 + 9 + 11 + 13 from the square it builds.",
+      "Add one corner to a 6 by 6 square and say how many dots the corner holds.",
+      "Take corners off 38 and say where it stops.",
+      "Take corners off 49 and read the root from the number of corners.",
+      "Use 35 squared is 1225 to find 36 squared by adding one corner."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S6.T6.C46",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A square grows to the next square by wrapping an inverted L of the next odd number of dots, so the first n odd numbers add to n squared, and taking the corners off one by one tests whether a number is a square.",
+  "toolId": "M2.S6.T6.C46.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S6.T6.C46.2D1', toolKey: 'odd_number_corners' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S6.T6.C46.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

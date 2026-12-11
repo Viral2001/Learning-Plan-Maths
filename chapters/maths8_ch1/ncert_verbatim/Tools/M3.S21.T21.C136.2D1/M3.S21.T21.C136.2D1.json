@@ -1,0 +1,2696 @@
+{
+  "id": "M3.S21.T21.C136.2D1",
+  "type": "2d_tool",
+  "title": "Cube Root Tripler",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Cubic Numbers and Cube Roots). Ring prime tiles in threes. Find the cube root. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_cube_root_tripler",
+  "tool_name": "Cube Root Tripler",
+  "concept_id": "M3.S21.T21.C136",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Cube Root Tripler. Ring prime tiles in threes. Find the cube root. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the prime tiles of a perfect cube loose and asks the class why these would be grouped in threes rather than in twos. Beat 2 rings the tiles in threes and the oblique cube rebuilds beside them as the grouping completes. Beat 3 puts up a near cube with a leftover tile, so the repair question appears in the same shape the square case had. The agent advances with next() / prev() / gotoStep and can compose a beat with setNumber, autoGroup, multiplyBy and say. No drag: the agent cannot drag a tile with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the number from its own value, shows the question, then reveals the grouping, the rebuilt cube and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student types any number, groups and ungroups tiles freely, shows or hides the cube picture, and multiplies by anything to see what it does to the grouping. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own tile set. Give the cube root of a perfect cube, judge whether a number is a perfect cube, or give the smallest multiplier that makes it one. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the grouping that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "The pairing method has just worked for squares, and the class is asked what has to change for cubes",
+      "setting": "The same loose rail of prime factor tiles as the pairing mount, with a small oblique cube rebuilding beside it",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the grouping that explains it."
+      },
+      "whatYouLearned": [
+        "A number is a perfect cube exactly when every exponent is a multiple of three",
+        "The cube root is one tile from each ring, multiplied together",
+        "A leftover prime can cost two more copies, so the cube repair differs from the square repair"
+      ]
+    },
+    "inputs": [
+      "the number to factorise, up to 10 to the power 6",
+      "which tiles the student has grouped in threes",
+      "an optional multiplier, applied to rebuild the factorisation"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict why threes",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict why threes",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a reason before a single ring is formed",
+        "onScreen": "Prime factor tiles on a loose rail, identical in form to the pairing tool so the transfer is visible. A completed group is drawn as one ring of three tiles in the primary accent; loose tiles stay outlined. A small oblique unit cube sits beside the rail and rebuilds as the grouping completes. Predict: the tiles of 216 lie loose with no rings and no verdict. The class commits an answer to 'why would we group these in threes rather than in twos?' out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The number and its factorisation as a product of primes, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Ring them in threes"
+        ],
+        "title": "Ring them in threes",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the solid rebuild as each group of three closes",
+        "onScreen": "The prime tile surface, the grouping rings, the small oblique cube, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Group: the tiles ring up in threes and the oblique cube rebuilds beside them as each group closes, so the grouping and the solid move together.",
+        "animation": "Refused ring: a group of the wrong size shakes over 200 ms and springs apart with the reason stated, so an illegal move is answered rather than silently undone.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many tiles are grouped and how many are loose, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Price a leftover"
+        ],
+        "title": "Price a leftover",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Find that one leftover tile can cost two more copies, not one",
+        "onScreen": "The prime tile surface, the grouping rings, the small oblique cube, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Repair: a near cube is set, one tile is left outside a full group, and the smallest multiplier that completes it is found.",
+        "animation": "Cube rebuild: as each group closes, one more layer of the small oblique cube appears, so the grouping and the solid finish at the same instant.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The cube root, or the smallest multiplier, once every group is complete; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The number 1 is loaded. How many tiles are there to group, and what is the cube root?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An empty grouping is a complete answer.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the cube picture, the question, then the full solution and answer together.",
+        "animation": "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 1 has no prime factors, so there is nothing to group. | Every prime appears zero times, and zero is a multiple of three. | 1 times 1 times 1 is 1, so the cube root is 1. Answer: No tiles at all, and the cube root is 1"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The number 8 is loaded. What is its cube root, and what would a third of the number give?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The third of the number method breaks at the very smallest real cube.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the cube picture, the question, then the full solution and answer together.",
+        "animation": "Refused ring: a group of the wrong size shakes over 200 ms and springs apart with the reason stated, so an illegal move is answered rather than silently undone.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 8 is 2 to the power 3, so the three 2s make one complete ring. | The cube root is the product of one tile from that ring, which is 2. | A third of 8 is about 2.67, which is not even a whole number. Answer: The cube root is 2; a third of 8 is not a whole number at all"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Is there any whole side where the cube equals three times the side?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The error has no successful case anywhere to shelter behind.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the cube picture, the question, then the full solution and answer together.",
+        "animation": "Cube rebuild: as each group closes, one more layer of the small oblique cube appears, so the grouping and the solid finish at the same instant.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Cubing equals tripling would need n times n times n to equal 3 times n. | That would need n times n to equal 3, and no whole number squares to 3. | So there is no whole side at all where the two agree. | For 27, a third gives 9 while the true cube root is 3. Answer: No: cubing and tripling never agree at any whole side"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The number 216 is loaded. What is its cube root?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The root is the product of one tile from each ring, not a single prime.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the cube picture, the question, then the full solution and answer together.",
+        "animation": "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 216 is 2 to the power 3 times 3 to the power 3. | That makes two complete rings, one of three 2s and one of three 3s. | The cube root is one tile from each ring multiplied together, which is 2 times 3. | 6 times 6 times 6 is 216. Answer: 6, which is 2 times 3"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "128 is 2 to the power 7: two complete rings and one 2 left over. What is the smallest multiplier that makes a cube?"
+        ],
+        "title": "ML5 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The cube repair is not the square repair with a different word.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the tile set, the cube picture, the question, then the full solution and answer together.",
+        "animation": "Refused ring: a group of the wrong size shakes over 200 ms and springs apart with the reason stated, so an illegal move is answered rather than silently undone.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A ring needs three copies of the prime, and only one copy is left over. | So two more 2s are needed, which is 2 times 2, that is 4. | 128 times 4 is 512. | 8 times 8 times 8 is 512, so the product is a perfect cube. | For a square one leftover costs one more copy; for a cube it can cost two. Answer: 4, not 2, giving 512, which is 8 cubed"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the cube root of a clean perfect cube. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refused ring: a group of the wrong size shakes over 200 ms and springs apart with the reason stated, so an illegal move is answered rather than silently undone.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge the third of the number claim on a stated cube. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cube rebuild: as each group closes, one more layer of the small oblique cube appears, so the grouping and the solid finish at the same instant.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the cube root of a four digit cube by grouping. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether a stated number is a perfect cube. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refused ring: a group of the wrong size shakes over 200 ms and springs apart with the reason stated, so an illegal move is answered rather than silently undone.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the smallest multiplier that makes a number a perfect cube. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cube rebuild: as each group closes, one more layer of the small oblique cube appears, so the grouping and the solid finish at the same instant.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Contrast the square case with the cube case. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag three tiles into a ring to group",
+            "action": "locks three identical primes into one group; any other size is refused"
+          },
+          {
+            "label": "Tap a group to break it",
+            "action": "returns the three tiles to the loose rail"
+          },
+          {
+            "label": "Show cube picture on or off",
+            "action": "reveals or hides the small oblique cube that rebuilds beside the tiles"
+          },
+          {
+            "label": "Multiply by box",
+            "action": "rebuilds the factorisation for the new product and lays the tiles out again"
+          },
+          {
+            "label": "Number box",
+            "action": "sets the number to factorise, up to 10 to the power 6"
+          },
+          {
+            "label": "Say what changed from the square case",
+            "action": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdict, the cube root or the multiplier and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The tile surface, the cube picture, the number box, every control, no score and no question. The prime tiles of 216, loose and ungrouped, with every control live.",
+        "animation": "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write the factorisation with exponents, for example 216 as 2 cubed times 3 cubed. The cube root is written as the product of one prime from each group of three.",
+      "statement": "A number is a perfect cube exactly when every prime in its factorisation appears a number of times that is a multiple of three, because the tiles can then be split into three identical groups and each group multiplies to the cube root. The square case needed twos because a square is two equal factors; the cube case needs threes because a cube is three.",
+      "prerequisites": [
+        "prime factorisation and pairing for square roots",
+        "cube numbers as n times n times n"
+      ],
+      "misconceptions": [
+        "Cube root treated as one third of the number, so the cube root of 27 is taken as 9.",
+        "The pairing method copied across without understanding the exponent link, so tiles are grouped in twos out of habit."
+      ],
+      "why_it_is_true": "If every exponent is a multiple of three, the tiles split into three identical groups whose common product is some s, so the original number is s times s times s. If some exponent is not a multiple of three, no such split exists, because one group would have to hold more copies of that prime than another. The multiplier that repairs it supplies exactly enough copies to bring each exponent up to the next multiple of three, and nothing more.",
+      "worked_numbers": [
+        "216 is 2 cubed times 3 cubed, so it groups cleanly and its cube root is 2 times 3, that is 6.",
+        "1728 is 2 to the sixth times 3 cubed, giving two groups of 2 and one of 3, so its cube root is 4 times 3, that is 12.",
+        "108 is 2 squared times 3 cubed: the two 2s are short of a group, so multiplying by 2 gives 216 and a cube root of 6."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Packing identical boxes into a cubical carton with none left over",
+        "Building a cubical stack of bricks from a stock of equal bricks",
+        "Splitting a quantity into equal equal equal parts three ways over"
+      ],
+      "textbook": [
+        "Prime factorisation as the test for a perfect cube",
+        "Grouping prime factors in threes to read a cube root",
+        "The smallest multiplier that turns a number into a perfect cube"
+      ]
+    },
+    "toolName": "Cube Root Tripler",
+    "placement": {
+      "beat": "Transfer",
+      "where": "Follows the pairing method. The surface is deliberately the same, so what the student has to supply is the change from two to three, not a new procedure."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict why threes",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Ring them in threes",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Price a leftover",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "An empty grouping is a complete answer.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The third of the number method breaks at the very smallest real cube.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The error has no successful case anywhere to shelter behind.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The root is the product of one tile from each ring, not a single prime.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The cube repair is not the square repair with a different word.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setNumber": [
+        "1",
+        "8",
+        "128",
+        "216"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setNumber": {
+          "max": 1000000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setMultiplier": {
+          "max": 1000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "tileTray",
+        "completeGroups",
+        "leftoverTiles",
+        "cubePicture",
+        "rootReadout",
+        "multiplierBox"
+      ],
+      "setNumberOutcomes": {
+        "1": "no tiles to group, and the cube root is 1",
+        "8": "one ring of three 2s; the cube root is 2",
+        "128": "two rings and one 2 left over; the multiplier is 4, reaching 512",
+        "216": "two complete rings; the cube root is 2 times 3, that is 6"
+      }
+    },
+    "answer_key": {
+      "worked": "A number is a perfect cube exactly when every prime appears a number of times that is a multiple of three, and the cube root is the product of one prime from each group.",
+      "practice": "Computed per item at runtime from the drawn tile set: whether every exponent is a multiple of three, the cube root read off as one tile from each group, or the smallest multiplier that completes every group.",
+      "precision": "Integer arithmetic only, with factorisation by trial division up to the integer square root. No floating point cube root decides any graded value.",
+      "ground_truth": "factorise(k) = trial division by d from 2 while d*d <= k, returning a Map from prime to exponent. isCube(k) = every exponent is a multiple of 3. cubeRoot(k) = product of p to the power e/3 over the map, computed only when isCube(k). smallestMultiplier(k) = product over primes of p to the power ((3 - e mod 3) mod 3)."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "The number 1",
+        "tool_behaviour": "The tile set is empty and every exponent is vacuously a multiple of three, so 1 is a perfect cube with cube root 1. The tool states this rather than treating an empty set as an error."
+      },
+      {
+        "case": "The number 0",
+        "tool_behaviour": "Blocked before factorising, with the reason on screen. Zero has no prime factorisation to group, so the tool refuses rather than drawing an empty rail and calling it a cube."
+      },
+      {
+        "case": "A group of the wrong size",
+        "tool_behaviour": "A ring holding two or four tiles shakes and separates, with the reason stated. A group must hold exactly three identical primes, and the refusal is where the rule is taught."
+      },
+      {
+        "case": "A prime number",
+        "tool_behaviour": "One tile, never a full group, so it is never a cube and the smallest multiplier is the prime squared. This is the case that most clearly separates the cube rule from the square rule."
+      },
+      {
+        "case": "An exponent that is a multiple of six",
+        "tool_behaviour": "The number is both a square and a cube. The tool says so, which is the link forward to the sorting tool rather than a coincidence to be passed over."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 1000000,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'is_cube', k:number} | {kind:'find_cube_root', k:number} | {kind:'smallest_multiplier', k:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingNumber": {
+          "type": "number",
+          "default": "216",
+          "description": "The number the tile set opens on, clamped 1 to 10 to the power 6."
+        },
+        "showCubePicture": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the small oblique cube that rebuilds beside the tiles whenever the grouping is complete."
+        }
+      }
+    },
+    "constraints": [
+      "The multiset of prime tiles always multiplies back to the original number. A grouping move can never change the product.",
+      "A group must contain exactly three identical primes. A ring of any other size is refused, shakes and separates, with the reason stated on screen.",
+      "The factorisation module is shared with the pairing tool, so the two tools cannot disagree about the factors of the same number.",
+      "The number is capped at 10 to the power 6 and 0 is blocked outright, both with their reasons stated on screen.",
+      "The cube root is announced only as the product of one tile from each group, never computed by a floating point cube root."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The prime tile surface, the grouping rings, the small oblique cube, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the tiles of 216 lie loose with no rings and no verdict. The class commits an answer to 'why would we group these in threes rather than in twos?' out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Group: the tiles ring up in threes and the oblique cube rebuilds beside them as each group closes, so the grouping and the solid move together.",
+          "Repair: a near cube is set, one tile is left outside a full group, and the smallest multiplier that completes it is found."
+        ],
+        "done_when": "Beat 3 has been reached and the repaired grouping is complete on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The prime tiles of 216 loose and ungrouped, the cube picture empty, the predict pad open on 'Why would we group these in threes rather than in twos?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "An empty grouping is a complete answer.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing there must be something to group before there is a root."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The third of the number method breaks at the very smallest real cube.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing the cube root is one third of the number."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The error has no successful case anywhere to shelter behind.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Cubing read as multiplying by three."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The root is the product of one tile from each ring, not a single prime.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the cube root is whichever prime you see most of."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The cube repair is not the square repair with a different word.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Copying the pairing method across, so one leftover is assumed to cost one more copy."
+            }
+          ]
+        },
+        "shows": "One worked item: the tile set, the cube picture, the question, then the full solution and answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 216 which groups cleanly, 1728 with two groups of one prime, 108 with a leftover, a prime, and the number 1.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its tiles already laid out from the question's own number."
+      },
+      "normal": {
+        "shows": "The tile surface, the cube picture, the number box, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "The prime tiles of 216, loose and ungrouped, with every control live.",
+        "play_modes": [
+          "TWO RINGS: find the smallest number whose tiles make exactly two complete rings.",
+          "PAIRS AND TRIPLES: find a number that pairs cleanly and rings cleanly at the same time.",
+          "LEFTOVER COST: find a number where one leftover prime costs a multiplier of that prime squared, and say why.",
+          "MAKE YOUR OWN: type any number in range, group its tiles, then predict its cube root before the stack rebuilds."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Give the cube root of a clean perfect cube"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge the third of the number claim on a stated cube"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Give the cube root of a four digit cube by grouping"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether a stated number is a perfect cube"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Give the smallest multiplier that makes a number a perfect cube"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "Contrast the square case with the cube case"
+            }
+          ]
+        },
+        "shows": "The item's own tile set, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the grouping that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, tiles laid out ungrouped, verdict hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag three tiles into a ring",
+        "feedback": "A refused ring states that a group must hold exactly three copies of the same prime, so the difference from the square case is taught by the refusal.",
+        "response": "Three identical primes lock into one ring; a ring of any other size shakes and separates."
+      },
+      {
+        "trigger": "Tap a group to break it",
+        "feedback": "The running count of grouped and loose tiles updates, so undoing does not lose the verdict.",
+        "response": "The ring opens and the three tiles return to the loose rail."
+      },
+      {
+        "trigger": "Complete every group",
+        "feedback": "The cube root is announced as the product of one tile from each group, so the number and the picture arrive as the same fact.",
+        "response": "The small oblique cube rebuilds beside the tiles at the side given by the cube root."
+      },
+      {
+        "trigger": "State what changes between the square case and the cube case",
+        "feedback": "The tool does not mark the sentence. It is the transfer of the structural idea that the agent reviews, not a new procedure to be scored.",
+        "response": "The typed sentence is stored verbatim and passed to the agent, unrepaired and ungraded by the tool."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the grouping and the rebuilt cube open as the explanation; wrong replays the grouping with the student's answer shown alongside the true one.",
+        "response": "The verdict, the cube root or the multiplier is checked against the tool's own ground truth on the drawn tile set."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "number",
+        "factorMap",
+        "tiles",
+        "groups",
+        "looseTiles",
+        "isCube",
+        "cubeRoot",
+        "smallestMultiplier",
+        "studentSentence",
+        "showCubePicture",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setNumber(k)",
+          "autoGroup()",
+          "ungroupAll()",
+          "multiplyBy(m)",
+          "showCubePicture(on)",
+          "revealVerdict()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example grouping a number a child names and showing how many tiles are short of a full three."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setNumber(k)",
+        "autoGroup()",
+        "ungroupAll()",
+        "groupTiles(i,j,k)",
+        "breakGroup(i)",
+        "multiplyBy(m)",
+        "showCubePicture(on)",
+        "revealVerdict()",
+        "predict(text)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Cube Root Tripler",
+      "learn": "Learn · Cube Root Tripler",
+      "normal": "Free Play · Cube Root Tripler",
+      "practice": "Practice · Cube Root Tripler"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S21.T21.C136.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student groups prime factors in threes to find a cube root, and explains why the groups are threes and not twos.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "1 has no prime factors, so there is nothing to group.",
+              "Every prime appears zero times, and zero is a multiple of three.",
+              "1 times 1 times 1 is 1, so the cube root is 1."
+            ],
+            "answer": "No tiles at all, and the cube root is 1",
+            "method": "Read an empty grouping as an answer",
+            "category": "Edge Case",
+            "question": "The number 1 is loaded. How many tiles are there to group, and what is the cube root?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Read an empty grouping as an answer",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An empty grouping is a complete answer.",
+            "difficulty": "Easy",
+            "misconception": "Believing there must be something to group before there is a root.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "8 is 2 to the power 3, so the three 2s make one complete ring.",
+              "The cube root is the product of one tile from that ring, which is 2.",
+              "A third of 8 is about 2.67, which is not even a whole number."
+            ],
+            "answer": "The cube root is 2; a third of 8 is not a whole number at all",
+            "method": "Test the third of the number method at the smallest real cube",
+            "category": "Edge Case",
+            "question": "The number 8 is loaded. What is its cube root, and what would a third of the number give?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Test the third of the number method at the smallest real cube",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The third of the number method breaks at the very smallest real cube.",
+            "difficulty": "Medium",
+            "misconception": "Believing the cube root is one third of the number.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Cubing equals tripling would need n times n times n to equal 3 times n.",
+              "That would need n times n to equal 3, and no whole number squares to 3.",
+              "So there is no whole side at all where the two agree.",
+              "For 27, a third gives 9 while the true cube root is 3."
+            ],
+            "answer": "No: cubing and tripling never agree at any whole side",
+            "method": "Search for any side where cubing and tripling agree",
+            "category": "Conceptual",
+            "question": "Is there any whole side where the cube equals three times the side?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Search for any side where cubing and tripling agree",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The error has no successful case anywhere to shelter behind.",
+            "difficulty": "Medium",
+            "misconception": "Cubing read as multiplying by three.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "216 is 2 to the power 3 times 3 to the power 3.",
+              "That makes two complete rings, one of three 2s and one of three 3s.",
+              "The cube root is one tile from each ring multiplied together, which is 2 times 3.",
+              "6 times 6 times 6 is 216."
+            ],
+            "answer": "6, which is 2 times 3",
+            "method": "Build a cube root from more than one ring",
+            "category": "Edge Case",
+            "question": "The number 216 is loaded. What is its cube root?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Build a cube root from more than one ring",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The root is the product of one tile from each ring, not a single prime.",
+            "difficulty": "Hard",
+            "misconception": "Believing the cube root is whichever prime you see most of.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "A ring needs three copies of the prime, and only one copy is left over.",
+              "So two more 2s are needed, which is 2 times 2, that is 4.",
+              "128 times 4 is 512.",
+              "8 times 8 times 8 is 512, so the product is a perfect cube.",
+              "For a square one leftover costs one more copy; for a cube it can cost two."
+            ],
+            "answer": "4, not 2, giving 512, which is 8 cubed",
+            "method": "Price a leftover for a cube rather than for a square",
+            "category": "Edge Case",
+            "question": "128 is 2 to the power 7: two complete rings and one 2 left over. What is the smallest multiplier that makes a cube?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Price a leftover for a cube rather than for a square",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The cube repair is not the square repair with a different word.",
+            "difficulty": "Hard",
+            "misconception": "Copying the pairing method across, so one leftover is assumed to cost one more copy.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "64 is 2 to the power 6.",
+              "Every prime appears a multiple of three times, so the tiles form complete rings.",
+              "Taking one tile from each ring gives 4, and 4 times 4 times 4 is 64."
+            ],
+            "question": "A tray holds the prime tiles of 64. What is its cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the cube root of a clean perfect cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "125 is 5 to the power 3.",
+              "Every prime appears a multiple of three times, so the tiles form complete rings.",
+              "Taking one tile from each ring gives 5, and 5 times 5 times 5 is 125."
+            ],
+            "question": "A tray holds the prime tiles of 125. What is its cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the cube root of a clean perfect cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "343 is 7 to the power 3.",
+              "Every prime appears a multiple of three times, so the tiles form complete rings.",
+              "Taking one tile from each ring gives 7, and 7 times 7 times 7 is 343."
+            ],
+            "question": "A tray holds the prime tiles of 343. What is its cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the cube root of a clean perfect cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "729 is 3 to the power 6.",
+              "Every prime appears a multiple of three times, so the tiles form complete rings.",
+              "Taking one tile from each ring gives 9, and 9 times 9 times 9 is 729."
+            ],
+            "question": "A tray holds the prime tiles of 729. What is its cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the cube root of a clean perfect cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "1000 is 2 to the power 3 times 5 to the power 3.",
+              "Every prime appears a multiple of three times, so the tiles form complete rings.",
+              "Taking one tile from each ring gives 10, and 10 times 10 times 10 is 1000."
+            ],
+            "question": "A tray holds the prime tiles of 1000. What is its cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the cube root of a clean perfect cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 30,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "27 is 3 to the power 3, so its cube root is 3.",
+              "A third of 27 is 9, which is not the cube root."
+            ],
+            "question": "A student says the cube root of 27 is one third of it. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the third of the number claim on a stated cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The cube root is 3, because 3 times 3 times 3 is 27."
+                },
+                {
+                  "id": "B",
+                  "text": "The cube root is one third of 27, because the raised 3 means divide by three.",
+                  "misconception": "Reading the raised 3 as a multiplier or divisor rather than as a count of equal factors."
+                },
+                {
+                  "id": "C",
+                  "text": "The cube root is 13, because that is roughly half.",
+                  "misconception": "Reaching for a different root, or for a division, instead of grouping in threes."
+                },
+                {
+                  "id": "D",
+                  "text": "The cube root cannot be found without a calculator.",
+                  "misconception": "Believing the factor tiles cannot settle a cube root."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The cube root is 3, because 3 times 3 times 3 is 27."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "64 is 2 to the power 6, so its cube root is 4.",
+              "A third of 64 is not a whole number, which is not the cube root."
+            ],
+            "question": "A student says the cube root of 64 is one third of it. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the third of the number claim on a stated cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The cube root is one third of 64, because the raised 3 means divide by three.",
+                  "misconception": "Reading the raised 3 as a multiplier or divisor rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "The cube root is 4, because 4 times 4 times 4 is 64."
+                },
+                {
+                  "id": "C",
+                  "text": "The cube root is 8, because that is the square root.",
+                  "misconception": "Reaching for a different root, or for a division, instead of grouping in threes."
+                },
+                {
+                  "id": "D",
+                  "text": "The cube root cannot be found without a calculator.",
+                  "misconception": "Believing the factor tiles cannot settle a cube root."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The cube root is 4, because 4 times 4 times 4 is 64."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "125 is 5 to the power 3, so its cube root is 5.",
+              "A third of 125 is not a whole number, which is not the cube root."
+            ],
+            "question": "A student says the cube root of 125 is one third of it. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the third of the number claim on a stated cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The cube root is one third of 125, because the raised 3 means divide by three.",
+                  "misconception": "Reading the raised 3 as a multiplier or divisor rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "The cube root is 62, because that is roughly half.",
+                  "misconception": "Reaching for a different root, or for a division, instead of grouping in threes."
+                },
+                {
+                  "id": "C",
+                  "text": "The cube root is 5, because 5 times 5 times 5 is 125."
+                },
+                {
+                  "id": "D",
+                  "text": "The cube root cannot be found without a calculator.",
+                  "misconception": "Believing the factor tiles cannot settle a cube root."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The cube root is 5, because 5 times 5 times 5 is 125."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "216 is 2 to the power 3 times 3 to the power 3, so its cube root is 6.",
+              "A third of 216 is 72, which is not the cube root."
+            ],
+            "question": "A student says the cube root of 216 is one third of it. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the third of the number claim on a stated cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The cube root is one third of 216, because the raised 3 means divide by three.",
+                  "misconception": "Reading the raised 3 as a multiplier or divisor rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "The cube root is 108, because that is roughly half.",
+                  "misconception": "Reaching for a different root, or for a division, instead of grouping in threes."
+                },
+                {
+                  "id": "C",
+                  "text": "The cube root cannot be found without a calculator.",
+                  "misconception": "Believing the factor tiles cannot settle a cube root."
+                },
+                {
+                  "id": "D",
+                  "text": "The cube root is 6, because 6 times 6 times 6 is 216."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The cube root is 6, because 6 times 6 times 6 is 216."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "343 is 7 to the power 3, so its cube root is 7.",
+              "A third of 343 is not a whole number, which is not the cube root."
+            ],
+            "question": "The cube root of 343 is one third of 343.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the third of the number claim on a stated cube"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: the cube root is 7"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "1728 is 2 to the power 6 times 3 to the power 3.",
+              "Each prime's exponent is a multiple of three, so every tile joins a complete ring.",
+              "One tile from each ring gives 12, and 12 cubed is 1728."
+            ],
+            "question": "Group the prime tiles of 1728 in threes. What is the cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the cube root of a four digit cube by grouping"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "2744 is 2 to the power 3 times 7 to the power 3.",
+              "Each prime's exponent is a multiple of three, so every tile joins a complete ring.",
+              "One tile from each ring gives 14, and 14 cubed is 2744."
+            ],
+            "question": "Group the prime tiles of 2744 in threes. What is the cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the cube root of a four digit cube by grouping"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "3375 is 3 to the power 3 times 5 to the power 3.",
+              "Each prime's exponent is a multiple of three, so every tile joins a complete ring.",
+              "One tile from each ring gives 15, and 15 cubed is 3375."
+            ],
+            "question": "Group the prime tiles of 3375 in threes. What is the cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the cube root of a four digit cube by grouping"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "5832 is 2 to the power 3 times 3 to the power 6.",
+              "Each prime's exponent is a multiple of three, so every tile joins a complete ring.",
+              "One tile from each ring gives 18, and 18 cubed is 5832."
+            ],
+            "question": "Group the prime tiles of 5832 in threes. What is the cube root?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the cube root of a four digit cube by grouping"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 18,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "18"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "9261 is 3 to the power 3 times 7 to the power 3.",
+              "Each prime's exponent is a multiple of three, so every tile joins a complete ring.",
+              "One tile from each ring gives 21, and 21 cubed is 9261."
+            ],
+            "question": "The cube root of 9261 is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the cube root of a four digit cube by grouping"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "21"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "21"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "500 is 2 to the power 2 times 5 to the power 3, and at least one exponent is not a multiple of three.",
+              "7 cubed is 343.",
+              "8 cubed is 512, so 500 falls between them."
+            ],
+            "question": "500 is a perfect cube.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated number is a perfect cube"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 500 lies between 343 and 512"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "512 is 2 to the power 9, and every exponent is a multiple of three.",
+              "8 times 8 times 8 is 512."
+            ],
+            "question": "512 is a perfect cube.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated number is a perfect cube"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "Yes, cube root 8"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "600 is 2 to the power 3 times 3 times 5 to the power 2, and at least one exponent is not a multiple of three.",
+              "8 cubed is 512.",
+              "9 cubed is 729, so 600 falls between them."
+            ],
+            "question": "600 is a perfect cube.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated number is a perfect cube"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 600 lies between 512 and 729"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "1000 is 2 to the power 3 times 5 to the power 3, and every exponent is a multiple of three.",
+              "10 times 10 times 10 is 1000."
+            ],
+            "question": "Is 1000 a perfect cube, and what decides it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated number is a perfect cube"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because 1000 divides by 3.",
+                  "misconception": "Cubing read as multiplying by three, so divisibility by 3 is taken as the test."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because it is a round number.",
+                  "misconception": "Judging cubeness by the look of the number."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because its cube root is not prime.",
+                  "misconception": "Requiring the cube root itself to be a single prime."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes: every exponent is a multiple of three."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes: every exponent is a multiple of three."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "2200 is 2 to the power 3 times 5 to the power 2 times 11, and at least one exponent is not a multiple of three.",
+              "13 cubed is 2197.",
+              "14 cubed is 2744, so 2200 falls between them."
+            ],
+            "question": "Is 2200 a perfect cube, and what decides it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated number is a perfect cube"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No: at least one exponent is not a multiple of three."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because 2200 divides by 3.",
+                  "misconception": "Cubing read as multiplying by three, so divisibility by 3 is taken as the test."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it has more than one prime factor.",
+                  "misconception": "Believing a cube may only be built from one prime."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because it is a round number.",
+                  "misconception": "Judging cubeness by the look of the number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No: at least one exponent is not a multiple of three."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "72 is 2 to the power 3 times 3 to the power 2.",
+              "Each prime needs enough extra copies to reach a multiple of three.",
+              "That gives a multiplier of 3.",
+              "72 times 3 is 216.",
+              "6 cubed is 216, so the product is a perfect cube."
+            ],
+            "question": "What is the smallest whole number that 72 must be multiplied by to give a perfect cube?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier that makes a number a perfect cube"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3, giving 216, which is 6 cubed"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "108 is 2 to the power 2 times 3 to the power 3.",
+              "Each prime needs enough extra copies to reach a multiple of three.",
+              "That gives a multiplier of 2.",
+              "108 times 2 is 216.",
+              "6 cubed is 216, so the product is a perfect cube."
+            ],
+            "question": "What is the smallest whole number that 108 must be multiplied by to give a perfect cube?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier that makes a number a perfect cube"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2, giving 216, which is 6 cubed"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "200 is 2 to the power 3 times 5 to the power 2.",
+              "Each prime needs enough extra copies to reach a multiple of three.",
+              "That gives a multiplier of 5.",
+              "200 times 5 is 1000.",
+              "10 cubed is 1000, so the product is a perfect cube."
+            ],
+            "question": "What is the smallest whole number that 200 must be multiplied by to give a perfect cube?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier that makes a number a perfect cube"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5, giving 1000, which is 10 cubed"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The multipliers are 2 for 108, 3 for 72, 4 for 128, 9 for 375.",
+              "Each prime needs whatever it still lacks to reach a multiple of three."
+            ],
+            "question": "Put these numbers in order of the smallest multiplier that makes each a perfect cube, smallest multiplier first: 108, 72, 128, 375.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier that makes a number a perfect cube"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "108",
+                  "72",
+                  "128",
+                  "375"
+                ]
+              }
+            },
+            "final_answer": "108, 72, 128, 375"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The cube roots are 14 for 2744, 12 for 1728, 21 for 9261, 18 for 5832.",
+              "A bigger cube root always gives a bigger cube."
+            ],
+            "question": "These are all perfect cubes. Put them in order of their cube roots, smallest first: 2744, 1728, 9261, 5832.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the smallest multiplier that makes a number a perfect cube"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "1728",
+                  "2744",
+                  "5832",
+                  "9261"
+                ]
+              }
+            },
+            "final_answer": "1728, 2744, 5832, 9261"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A square pairs its primes, so every exponent must be even.",
+              "A cube rings its primes in threes, so every exponent must be a multiple of three.",
+              "That also changes the repair: a leftover prime can cost two more copies rather than one."
+            ],
+            "question": "Say what changes between finding a square root by pairing and finding a cube root by grouping in threes.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Contrast the square case with the cube case"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "groups of two become groups of three",
+                  "even exponents become multiples of three",
+                  "pairing becomes grouping in threes"
+                ]
+              }
+            },
+            "final_answer": "Groups of two become groups of three, so even exponents become multiples of three"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A square pairs its primes, so every exponent must be even.",
+              "A cube rings its primes in threes, so every exponent must be a multiple of three.",
+              "That also changes the repair: a leftover prime can cost two more copies rather than one."
+            ],
+            "question": "A classmate pairs the prime tiles to look for a cube root. Say what they must change and why.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Contrast the square case with the cube case"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "groups of two become groups of three",
+                  "even exponents become multiples of three",
+                  "pairing becomes grouping in threes"
+                ]
+              }
+            },
+            "final_answer": "Groups of two become groups of three, so even exponents become multiples of three"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A square pairs its primes, so every exponent must be even.",
+              "A cube rings its primes in threes, so every exponent must be a multiple of three.",
+              "That also changes the repair: a leftover prime can cost two more copies rather than one."
+            ],
+            "question": "Complete the sentence: a square needs every exponent even, and a cube needs every exponent ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Contrast the square case with the cube case"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "groups of two become groups of three",
+                  "even exponents become multiples of three",
+                  "pairing becomes grouping in threes"
+                ]
+              }
+            },
+            "final_answer": "Groups of two become groups of three, so even exponents become multiples of three"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A square pairs its primes, so every exponent must be even.",
+              "A cube rings its primes in threes, so every exponent must be a multiple of three.",
+              "That also changes the repair: a leftover prime can cost two more copies rather than one."
+            ],
+            "question": "Which statements correctly contrast the square case with the cube case? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Contrast the square case with the cube case"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a cube needs every exponent even, like a square",
+                  "misconception": "Copying the pairing rule across without changing the group size."
+                },
+                {
+                  "id": "B",
+                  "text": "the cube root is a third of the number",
+                  "misconception": "Reading the raised 3 as a divisor."
+                },
+                {
+                  "id": "C",
+                  "text": "a square needs every exponent even"
+                },
+                {
+                  "id": "D",
+                  "text": "a cube needs every exponent a multiple of three"
+                },
+                {
+                  "id": "E",
+                  "text": "one leftover prime can cost two more copies for a cube"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "a square needs every exponent even; a cube needs every exponent a multiple of three; one leftover prime can cost two more copies for a cube"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A square pairs its primes, so every exponent must be even.",
+              "A cube rings its primes in threes, so every exponent must be a multiple of three.",
+              "That also changes the repair: a leftover prime can cost two more copies rather than one."
+            ],
+            "question": "Which of these statements about grouping prime tiles in threes are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Contrast the square case with the cube case"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a leftover prime always needs exactly one more copy",
+                  "misconception": "Copying the pairing repair across to the cube case."
+                },
+                {
+                  "id": "B",
+                  "text": "the cube root is one tile from each complete ring, multiplied together"
+                },
+                {
+                  "id": "C",
+                  "text": "a leftover prime can need two more copies before its ring closes"
+                },
+                {
+                  "id": "D",
+                  "text": "cubing and tripling agree at no whole side at all"
+                },
+                {
+                  "id": "E",
+                  "text": "the cube root is one third of the number",
+                  "misconception": "Reading the raised 3 as a divisor rather than as a count of equal factors."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "the cube root is one tile from each complete ring, multiplied together; a leftover prime can need two more copies before its ring closes; cubing and tripling agree at no whole side at all"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "locks three identical primes into one group; any other size is refused",
+        "control": "Drag three tiles into a ring to group"
+      },
+      {
+        "effect": "returns the three tiles to the loose rail",
+        "control": "Tap a group to break it"
+      },
+      {
+        "effect": "reveals or hides the small oblique cube that rebuilds beside the tiles",
+        "control": "Show cube picture on or off"
+      },
+      {
+        "effect": "rebuilds the factorisation for the new product and lays the tiles out again",
+        "control": "Multiply by box"
+      },
+      {
+        "effect": "sets the number to factorise, up to 10 to the power 6",
+        "control": "Number box"
+      },
+      {
+        "effect": "stores the sentence verbatim for the agent, ungraded and unrepaired by the tool",
+        "control": "Say what changed from the square case"
+      },
+      {
+        "effect": "checks the verdict, the cube root or the multiplier and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the verdict, the cube root or the rebuilt cube while a prediction is still open, and never draw a ring of two tiles. A ring of two is the misconception, not a stage on the way.",
+      "scene": "Prime factor tiles on a loose rail, identical in form to the pairing tool so the transfer is visible. A completed group is drawn as one ring of three tiles in the primary accent; loose tiles stay outlined. A small oblique unit cube sits beside the rail and rebuilds as the grouping completes.",
+      "layout": "Tile rail fills the main panel with the cube picture to its right on a wide frame and directly beneath it on a 390 px frame. The verdict strip and the multiply box sit under the rail. Draggable tiles are never placed closer than 60 px apart.",
+      "readouts": [
+        "The number and its factorisation as a product of primes, always on screen",
+        "How many tiles are grouped and how many are loose, live",
+        "The cube root, or the smallest multiplier, once every group is complete"
+      ],
+      "animations": [
+        "Group close: three identical tiles rotate into a ring over 220 ms, which reads as one object of three rather than as a chain of two joins.",
+        "Refused ring: a group of the wrong size shakes over 200 ms and springs apart with the reason stated, so an illegal move is answered rather than silently undone.",
+        "Cube rebuild: as each group closes, one more layer of the small oblique cube appears, so the grouping and the solid finish at the same instant."
+      ],
+      "scale_rule": "Tile size is derived from the panel width and the tile count so every prime stays at least 16 px and every tile keeps a 44 px hit target; above 24 tiles the rail wraps rather than shrinking the tiles, and the cube picture caps at 216 unit faces."
+    },
+    "teaching_sequence": {
+      "order": "concept_first",
+      "rationale": "The student already owns pairing from the previous mount, so the cube case is best met as a stated change to a method they have, then tested on the tiles"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A number is a perfect cube exactly when every prime appears a multiple of three times",
+      "The cube root is the product of one tile from each complete group of three",
+      "A single leftover prime needs two more copies before its group closes, so the multiplier is that prime squared"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the number out of the question text (the first integer described as a number, a value or the thing being tested) and set number to it, refusing 0 and anything above 10 to the power 6. If the question names a multiplier, apply it only after the base factorisation is on screen. The tile set drawn must account for every prime the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "number, the value being factorised",
+        "the multiplier, when the question states one",
+        "showCubePicture, on when the question refers to the solid"
+      ],
+      "sceneless_rule": "A general claim with no number in it ('why threes and not twos?') has nothing to group. Render an authored, self consistent case that exhibits the claim, in this tool 216 grouped in threes beside the same tiles paired in twos and visibly failing, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "number",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 10 to the power 6",
+        "affects": "which prime tiles are laid out on the rail",
+        "default": 216
+      },
+      {
+        "name": "multiplier",
+        "type": "number|null",
+        "range": "1 to 1000",
+        "affects": "the rebuilt factorisation shown beneath the original",
+        "default": null
+      },
+      {
+        "name": "showCubePicture",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the small oblique cube rebuilds beside the tiles",
+        "default": true
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast an auto group works through the rail",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S21.T21.C136",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A ring holds three tiles of the same prime, because a cube is three equal factors. Tap three matching tiles to close a ring; tap a closed ring to open it again. When every tile is in a ring, the cube root is one tile from each ring, multiplied together. If tiles are left over the number is not a cube yet - work out how many more copies each short prime needs to reach a multiple of three, and that product is the smallest multiplier.",
+  "toolId": "M3.S21.T21.C136.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S21.T21.C136.2D1', toolKey: 'cube_root_tripler' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S21.T21.C136.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,2624 @@
+{
+  "id": "M2.S11.T11.C48.2D1",
+  "type": "2d_tool",
+  "title": "Root As Side Length",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Square Numbers and Square Roots). The side of a square is its root. Drag the corner to find it. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_root_as_side_length",
+  "tool_name": "Root As Side Length",
+  "concept_id": "M2.S11.T11.C48",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Root As Side Length. The side of a square is its root. Drag the corner to find it. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with a square of area 64 and the side HIDDEN and asks whether the side is closer to 8 or to 32. Beat 2 drags the side until the area readout matches, and the two markers on the number line separate so the halving answer is seen to be far away. Beat 3 sets an area of 40, where no whole side works, and the tool names the two whole sides it falls between. The agent advances with next() / prev() / gotoStep and can compose a beat with setArea, setSide, showHalfMarker and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the target area from its own numbers, shows the question, then reveals the matching side, the number line and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags the side freely, sets any target area, switches snapping to whole numbers on and off, and watches the two number line markers move apart. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own square. Give the side for a stated area, say between which two whole numbers the side lies, or judge whether a square of a stated area has a side at all. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the square that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says the side of a square of area 64 is 32, and the number line is asked to separate the two answers",
+      "setting": "A plain working ground with one square above a number line, the way a figure sits over a ruler",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the square and number line that explain it."
+      },
+      "whatYouLearned": [
+        "The side of a square is the number that multiplies by itself to give the area",
+        "Halving the area gives the side only for area 4",
+        "An area with no whole side still has a side, between two whole numbers"
+      ]
+    },
+    "inputs": [
+      "the target area of the square",
+      "the side, dragged continuously from 1 to 20",
+      "whether snapping to whole number sides is on"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the side",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the side",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit closer to 8 or closer to 32, before the side is shown",
+        "onScreen": "A square with its area printed inside it and one drag handle on the corner. A number line runs beneath from 0 to the area, carrying a marker at half the area in a neutral tone and a marker at the true side in the primary accent. A green fill marks the moment the area readout matches the target exactly. Predict: the square shows area 64 with the side HIDDEN and the number line empty. The class commits closer to 8 or closer to 32 out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Target area and current area, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Separate the two markers"
+        ],
+        "title": "Separate the two markers",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the true side and the halved answer sit far apart on one line",
+        "onScreen": "The square with its area printed inside, the number line beneath with both markers, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Separate them: the side is dragged until the area readout reaches 64, the square turns green at side 8, and the half marker at 32 sits far off down the line.",
+        "animation": "Snap and confirm: on a perfect square the handle settles over 160 ms and the square fills green once, which is the terminal moment of the search.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Current side, live, to three decimals with an ellipsis when it is not whole; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Refuse a whole side"
+        ],
+        "title": "Refuse a whole side",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Meet an area with no whole side and name the pair it falls between",
+        "onScreen": "The square with its area printed inside, the number line beneath with both markers, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. No whole side: the area is set to 40, the handle refuses to snap, and the two whole sides 6 and 7 are named as the pair the true side lies between.",
+        "animation": "Marker separation: the half marker and the true side marker travel apart as the area is raised, and the growing gap is drawn as a labelled span rather than left to be noticed.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The two whole sides the true side lies between, whenever there is no whole side; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A square has area 4. What is its side, and what is half its area?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The halving method has exactly one success, and it is a coincidence.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the number line, the question, then the full solution and answer together.",
+        "animation": "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2 times 2 is 4, so the side is 2. | Half of 4 is also 2, so halving happens to be right here. | Across every area from 1 to 400, area 4 is the only one where half the area equals the side. Answer: Both are 2, and area 4 is the only area where halving works"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A square has area 1. What is its side, and what would halving give?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Halving already fails at the smallest square there is.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the number line, the question, then the full solution and answer together.",
+        "animation": "Snap and confirm: on a perfect square the handle settles over 160 ms and the square fills green once, which is the terminal moment of the search.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 1 times 1 is 1, so the side is 1. | Half of 1 is 0.5. | A square of side 0.5 has area 0.25, not 1. Answer: The side is 1; halving gives 0.5, whose square is 0.25"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A square has area 40. What is its side, and what would halving give?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The tool must refuse to draw rather than round a side to make the picture work.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the number line, the question, then the full solution and answer together.",
+        "animation": "Marker separation: the half marker and the true side marker travel apart as the area is raised, and the growing gap is drawn as a labelled span rather than left to be noticed.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 6 times 6 is 36. | 7 times 7 is 49. | 40 falls between them, so there is no whole number side. | Halving would say 20, and 20 times 20 is 400, ten times the area asked for. Answer: No whole side: it lies between 6 and 7, while halving would say 20"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A square has area 400, the top of the range. What is its side, and how far out is halving?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The halving error does not stay small, it grows with the area.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the number line, the question, then the full solution and answer together.",
+        "animation": "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 20 times 20 is 400, so the side is 20. | Halving would say 200. | 200 times 200 is 40000, a hundred times the area asked for. Answer: The side is 20; halving gives 200, whose square is 40000"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Does a square of area 40 have a side at all?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Not a whole number is a different statement from no answer.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the number line, the question, then the full solution and answer together.",
+        "animation": "Snap and confirm: on a perfect square the handle settles over 160 ms and the square fills green once, which is the terminal moment of the search.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The square exists and can be drawn, so it has a side. | 6 times 6 is 36. | 7 times 7 is 49, so the side lies between 6 and 7. | The side is close to 6.325, and that decimal never ends. | The tool shows it with an approximation marker and never claims the expansion terminates. Answer: Yes: a real length between 6 and 7, close to 6.325, whose decimal never ends"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the side of a square from a perfect square area. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Snap and confirm: on a perfect square the handle settles over 160 ms and the square fills green once, which is the terminal moment of the search.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge the halving claim on a stated area. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Marker separation: the half marker and the true side marker travel apart as the area is raised, and the growing gap is drawn as a labelled span rather than left to be noticed.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the side of a square from a larger perfect square area. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether a stated area has a whole number side. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Snap and confirm: on a perfect square the handle settles over 160 ms and the square fills green once, which is the terminal moment of the search.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Name the bounding pair for a non perfect square area. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Marker separation: the half marker and the true side marker travel apart as the area is raised, and the growing gap is drawn as a labelled span rather than left to be noticed.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Justify both bounds by naming the two multiplications. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Side drag handle, 1 to 20 continuous",
+            "action": "resizes the square with both sides locked together and updates the area readout"
+          },
+          {
+            "label": "Target area selector",
+            "action": "sets the area the student is trying to match"
+          },
+          {
+            "label": "Snap to whole numbers",
+            "action": "makes the handle settle on whole sides, on by default"
+          },
+          {
+            "label": "Show half of the area marker",
+            "action": "draws the halving answer on the number line beside the true side"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the side or the bounding pair and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The square, the number line, every control, no score and no question. A square of area 64 with the handle free, snapping on, and both markers live.",
+        "animation": "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write the square root of a as root a. The root of a is the side of a square whose area is a, not half of a.",
+      "statement": "The square root of a number a is the side length of a square whose area is a. Halving gives a different number entirely, and the two only ever coincide at a equal to 4. When a is not a perfect square the side still exists, it simply is not a whole number, and it lies between the two nearest whole sides.",
+      "prerequisites": [
+        "area of a square as side times side",
+        "perfect square from Class 7"
+      ],
+      "misconceptions": [
+        "Square root estimated as half of the number, so root 64 is taken as 32.",
+        "Believing a non perfect area has no side at all, rather than a side that is not whole."
+      ],
+      "why_it_is_true": "Area is side times side, so recovering the side means undoing a multiplication by the same number, not undoing a doubling. Halving inverts adding a number to itself; rooting inverts multiplying a number by itself. The number line makes the difference concrete: at area 64 the half marker sits at 32 while the true side sits at 8, and the gap between them widens as the area grows.",
+      "worked_numbers": [
+        "Area 64: the side is 8, while half the area is 32, which is four times too big.",
+        "Area 40: no whole side works, and the side lies between 6 and 7 because 36 is 40 and 49 is not.",
+        "Area 4: the side is 2 and half the area is also 2, which is the single case where halving accidentally agrees."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Fencing a square plot when only its area is recorded",
+        "Cutting a square cloth patch of a stated area",
+        "Sizing a square tile so a given area is covered exactly"
+      ],
+      "textbook": [
+        "The side of a square read back from its area",
+        "Perfect square areas and their whole sides",
+        "An area with no whole side, named by the pair it falls between"
+      ]
+    },
+    "toolName": "Root As Side Length",
+    "placement": {
+      "beat": "Undo",
+      "where": "Opens the square root. The student has built squares forwards and now has to run the same picture backwards from the area to the side."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the side",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Separate the two markers",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Refuse a whole side",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The halving method has exactly one success, and it is a coincidence.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Halving already fails at the smallest square there is.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The tool must refuse to draw rather than round a side to make the picture work.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The halving error does not stay small, it grows with the area.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Not a whole number is a different statement from no answer.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setArea": [
+        "1",
+        "4",
+        "40",
+        "64",
+        "400"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setArea": {
+          "max": 400,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setSide": {
+          "max": 20,
+          "min": 1,
+          "step": 0.001,
+          "integer": false
+        },
+        "commitPrediction": {
+          "max": 400,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setAreaOutcomes": {
+        "1": "side 1; halving would say 0.5, whose square is 0.25",
+        "4": "side 2; halving also says 2, the one area where it works",
+        "40": "no whole side; the handle refuses to snap and 6 and 7 are named",
+        "64": "side 8; the half marker sits at 32, far up the line",
+        "400": "side 20; halving would say 200, whose square is 40000"
+      },
+      "highlightTargets": [
+        "square",
+        "sideHandle",
+        "areaReadout",
+        "numberLine",
+        "halfMarker",
+        "trueMarker",
+        "boundLow",
+        "boundHigh"
+      ]
+    },
+    "answer_key": {
+      "worked": "The square root of an area is the side of the square that has that area. Halving the area gives a different number, and only area 4 makes the two agree.",
+      "practice": "Computed per item at runtime from the drawn square: the exact side when the area is a perfect square, otherwise the pair of whole sides the true side lies between.",
+      "precision": "The side is held as a rational drag value and areas are compared with a tolerance of 0.001, but every graded value comes from exact integer work. A non integral root is shown to three decimals with a trailing ellipsis and the tool never claims the decimal ends.",
+      "ground_truth": "exactSide(a) = the integer s with s*s === a, found by integer search, or null. boundingPair(a) = [floor, floor+1] where floor is the largest integer f with f*f <= a, found by integer search. halfMarker(a) = a / 2, drawn only as the contrast marker and never graded as an answer."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Area 4",
+        "tool_behaviour": "The true side and the half marker land on the same point, which is the one case where halving is accidentally right. The tool says so plainly rather than hiding the case, because a rule that fails everywhere except one point is worth meeting."
+      },
+      {
+        "case": "A non perfect area",
+        "tool_behaviour": "The handle does not snap and the square does not turn green. The tool states that there is no whole number side and shows the nearest two whole sides, and it never rounds the side to make the picture close."
+      },
+      {
+        "case": "Area 1",
+        "tool_behaviour": "The side is 1 and the square is a single tile. Half the area is 0.5, which is drawn on the line below the smallest legal side, so the halving answer is not even a possible side."
+      },
+      {
+        "case": "Area 0 or a negative area",
+        "tool_behaviour": "Blocked before the operation with a stated reason on screen. A square of zero area is degenerate and a negative area is not a region, so the tool refuses rather than rendering a zero area figure."
+      },
+      {
+        "case": "A side dragged past the drawn range",
+        "tool_behaviour": "The drag clamps at 20 and the area readout stops with it. The tool says the handle has reached the end of the board rather than silently continuing to compute off screen."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 400,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'find_side', area:number} | {kind:'bounding_pair', area:number} | {kind:'has_whole_side', area:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "snapToWhole": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Snap the side handle to whole numbers. On by default so a perfect square lands cleanly; turned off to explore areas between them."
+        },
+        "startingArea": {
+          "type": "number",
+          "default": "64",
+          "description": "The target area the square opens on, clamped 1 to 400."
+        },
+        "showHalfMarker": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Draw the half of the area marker on the number line beside the true side. This is the contrast that makes the halving error visible."
+        }
+      }
+    },
+    "constraints": [
+      "The area readout always equals side times side to the shown precision, so the figure and the number can never disagree on screen.",
+      "The figure stays a square while the handle is dragged; the two sides are one value and cannot be separated.",
+      "Whether an area is a perfect square is decided by integer search, never by rounding a floating point root, so exact squares do not fall to the wrong side.",
+      "A non integral root is displayed to three decimals with a trailing ellipsis and an explicit approximation marker. The tool never states or implies that the expansion terminates.",
+      "Area 0 and negative areas are blocked before the operation with the reason on screen; no zero area figure is ever rendered as a result."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The square with its area printed inside, the number line beneath with both markers, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the square shows area 64 with the side HIDDEN and the number line empty. The class commits closer to 8 or closer to 32 out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Separate them: the side is dragged until the area readout reaches 64, the square turns green at side 8, and the half marker at 32 sits far off down the line.",
+          "No whole side: the area is set to 40, the handle refuses to snap, and the two whole sides 6 and 7 are named as the pair the true side lies between."
+        ],
+        "done_when": "Beat 3 has been reached and the bounding pair is on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A square labelled area 64 with no side shown, an empty number line beneath, the predict pad open on 'This square has area 64. Is its side closer to 8 or to 32?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The halving method has exactly one success, and it is a coincidence.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "The square root taken as half the number, which survives because area 4 keeps confirming it."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Halving already fails at the smallest square there is.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "The square root taken as half the number."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The tool must refuse to draw rather than round a side to make the picture work.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing every area has a whole number side."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The halving error does not stay small, it grows with the area.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating root as half as a rough estimate rather than as wrong."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Not a whole number is a different statement from no answer.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing that if there is no whole answer then there is no answer."
+            }
+          ]
+        },
+        "shows": "One worked item: the square, the number line, the question, then the full solution and answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: area 64, area 40, area 4, area 144, and the question of whether a square of area 40 has a side at all.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its square already built from the question's own area."
+      },
+      "normal": {
+        "shows": "The square, the number line, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A square of area 64 with the handle free, snapping on, and both markers live.",
+        "play_modes": [
+          "HALVING HUNT: find every area from 1 to 400 where halving gives the true side, then say why the list is one long.",
+          "NO WHOLE SIDE: find three areas between 30 and 60 with no whole side and name the pair each falls between.",
+          "GROWING ERROR: pick two areas and show that the halving error grows as the area grows.",
+          "MAKE YOUR OWN: set any area in range, predict the side, then drag to check it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Give the side of a square from a perfect square area"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge the halving claim on a stated area"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Give the side of a square from a larger perfect square area"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether a stated area has a whole number side"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Name the bounding pair for a non perfect square area"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "Justify both bounds by naming the two multiplications"
+            }
+          ]
+        },
+        "shows": "The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the square and number line that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, square drawn with its area, side hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag the side handle",
+        "feedback": "The distance between the area readout and the target area is shown, so the student is steering towards a number rather than guessing.",
+        "response": "The square resizes with both sides locked together and the area readout follows continuously."
+      },
+      {
+        "trigger": "Reach the target area on a perfect square",
+        "feedback": "The true side is placed on the number line beside the half marker, and the gap between the two is stated in words.",
+        "response": "The handle snaps to the whole side and the square turns green."
+      },
+      {
+        "trigger": "Reach a target area that is not a perfect square",
+        "feedback": "The tool states that there is no whole number side, names the two whole sides it lies between, and shows the root to three decimals with a trailing ellipsis.",
+        "response": "The handle does not snap and the square does not turn green."
+      },
+      {
+        "trigger": "Toggle the half of the area marker",
+        "feedback": "With both markers on screen the halving answer is seen to drift further from the true side as the area grows, which is the argument against it.",
+        "response": "The marker at half the area appears or disappears from the number line."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the square and both markers open as the explanation; wrong replays the drag with the student's side shown alongside the true one.",
+        "response": "The item's side or bounding pair is checked against the tool's own ground truth on the drawn square."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "targetArea",
+        "side",
+        "areaReadout",
+        "isPerfectSquare",
+        "exactSide",
+        "boundingPair",
+        "halfMarker",
+        "snapToWhole",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setArea(a)",
+          "setSide(s)",
+          "dragToArea(a)",
+          "showHalfMarker(on)",
+          "setSnap(on)",
+          "revealBounds()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example setting an area a child offers and letting the class watch whether the handle snaps."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setArea(a)",
+        "setSide(s)",
+        "dragToArea(a)",
+        "showHalfMarker(on)",
+        "setSnap(on)",
+        "revealBounds()",
+        "predict(choice)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Root As Side Length",
+      "learn": "Learn · Root As Side Length",
+      "normal": "Free Play · Root As Side Length",
+      "practice": "Practice · Root As Side Length"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S5.T5.C25.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student finds the side length of a square given its area, rejects halving as a method, and says that a non perfect area still has a side but not a whole number one.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "2 times 2 is 4, so the side is 2.",
+              "Half of 4 is also 2, so halving happens to be right here.",
+              "Across every area from 1 to 400, area 4 is the only one where half the area equals the side."
+            ],
+            "answer": "Both are 2, and area 4 is the only area where halving works",
+            "method": "Find the one area where halving happens to give the true side",
+            "category": "Edge Case",
+            "question": "A square has area 4. What is its side, and what is half its area?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Find the one area where halving happens to give the true side",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The halving method has exactly one success, and it is a coincidence.",
+            "difficulty": "Easy",
+            "misconception": "The square root taken as half the number, which survives because area 4 keeps confirming it.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "1 times 1 is 1, so the side is 1.",
+              "Half of 1 is 0.5.",
+              "A square of side 0.5 has area 0.25, not 1."
+            ],
+            "answer": "The side is 1; halving gives 0.5, whose square is 0.25",
+            "method": "Test the halving method at the smallest possible square",
+            "category": "Edge Case",
+            "question": "A square has area 1. What is its side, and what would halving give?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Test the halving method at the smallest possible square",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Halving already fails at the smallest square there is.",
+            "difficulty": "Medium",
+            "misconception": "The square root taken as half the number.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "6 times 6 is 36.",
+              "7 times 7 is 49.",
+              "40 falls between them, so there is no whole number side.",
+              "Halving would say 20, and 20 times 20 is 400, ten times the area asked for."
+            ],
+            "answer": "No whole side: it lies between 6 and 7, while halving would say 20",
+            "method": "Reject a whole number side and name the pair the side falls between",
+            "category": "Edge Case",
+            "question": "A square has area 40. What is its side, and what would halving give?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Reject a whole number side and name the pair the side falls between",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The tool must refuse to draw rather than round a side to make the picture work.",
+            "difficulty": "Medium",
+            "misconception": "Believing every area has a whole number side.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "20 times 20 is 400, so the side is 20.",
+              "Halving would say 200.",
+              "200 times 200 is 40000, a hundred times the area asked for."
+            ],
+            "answer": "The side is 20; halving gives 200, whose square is 40000",
+            "method": "Show that the halving error grows with the area",
+            "category": "Edge Case",
+            "question": "A square has area 400, the top of the range. What is its side, and how far out is halving?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Show that the halving error grows with the area",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The halving error does not stay small, it grows with the area.",
+            "difficulty": "Hard",
+            "misconception": "Treating root as half as a rough estimate rather than as wrong.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The square exists and can be drawn, so it has a side.",
+              "6 times 6 is 36.",
+              "7 times 7 is 49, so the side lies between 6 and 7.",
+              "The side is close to 6.325, and that decimal never ends.",
+              "The tool shows it with an approximation marker and never claims the expansion terminates."
+            ],
+            "answer": "Yes: a real length between 6 and 7, close to 6.325, whose decimal never ends",
+            "method": "Distinguish having no whole answer from having no answer",
+            "category": "Conceptual",
+            "question": "Does a square of area 40 have a side at all?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Distinguish having no whole answer from having no answer",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Not a whole number is a different statement from no answer.",
+            "difficulty": "Hard",
+            "misconception": "Believing that if there is no whole answer then there is no answer.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 9.",
+              "3 times 3 is 9."
+            ],
+            "question": "A square has area 9. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the side of a square from a perfect square area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 25.",
+              "5 times 5 is 25."
+            ],
+            "question": "A square has area 25. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the side of a square from a perfect square area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 49.",
+              "7 times 7 is 49."
+            ],
+            "question": "A square has area 49. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the side of a square from a perfect square area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 81.",
+              "9 times 9 is 81."
+            ],
+            "question": "A square has area 81. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the side of a square from a perfect square area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 121.",
+              "11 times 11 is 121."
+            ],
+            "question": "A square has area 121. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Give the side of a square from a perfect square area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 20,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 11,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "11"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "4 times 4 is 16, so the side is 4.",
+              "Half of 16 is 8, and 8 times 8 is 64, not 16."
+            ],
+            "question": "A square has area 16. A student says its side is 8, half the area. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the halving claim on a stated area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The side is 4, because 4 times 4 is 16."
+                },
+                {
+                  "id": "B",
+                  "text": "The side is 8, because the side is half the area.",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "C",
+                  "text": "The side is 4, because the side is a quarter of the area.",
+                  "misconception": "Keeping the root as a division and only changing which divisor is used."
+                },
+                {
+                  "id": "D",
+                  "text": "The side is 5, the next whole number up.",
+                  "misconception": "Guessing a nearby whole number without checking the multiplication."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The side is 4, because 4 times 4 is 16."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "6 times 6 is 36, so the side is 6.",
+              "Half of 36 is 18, and 18 times 18 is 324, not 36."
+            ],
+            "question": "A square has area 36. A student says its side is 18, half the area. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the halving claim on a stated area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The side is 18, because the side is half the area.",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "The side is 6, because 6 times 6 is 36."
+                },
+                {
+                  "id": "C",
+                  "text": "The side is 9, because the side is a quarter of the area.",
+                  "misconception": "Keeping the root as a division and only changing which divisor is used."
+                },
+                {
+                  "id": "D",
+                  "text": "The side is 7, the next whole number up.",
+                  "misconception": "Guessing a nearby whole number without checking the multiplication."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The side is 6, because 6 times 6 is 36."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "8 times 8 is 64, so the side is 8.",
+              "Half of 64 is 32, and 32 times 32 is 1024, not 64."
+            ],
+            "question": "A square has area 64. A student says its side is 32, half the area. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the halving claim on a stated area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The side is 32, because the side is half the area.",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "The side is 16, because the side is a quarter of the area.",
+                  "misconception": "Keeping the root as a division and only changing which divisor is used."
+                },
+                {
+                  "id": "C",
+                  "text": "The side is 8, because 8 times 8 is 64."
+                },
+                {
+                  "id": "D",
+                  "text": "The side is 9, the next whole number up.",
+                  "misconception": "Guessing a nearby whole number without checking the multiplication."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The side is 8, because 8 times 8 is 64."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "10 times 10 is 100, so the side is 10.",
+              "Half of 100 is 50, and 50 times 50 is 2500, not 100."
+            ],
+            "question": "A square has area 100. A student says its side is 50, half the area. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the halving claim on a stated area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The side is 50, because the side is half the area.",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "The side is 25, because the side is a quarter of the area.",
+                  "misconception": "Keeping the root as a division and only changing which divisor is used."
+                },
+                {
+                  "id": "C",
+                  "text": "The side is 11, the next whole number up.",
+                  "misconception": "Guessing a nearby whole number without checking the multiplication."
+                },
+                {
+                  "id": "D",
+                  "text": "The side is 10, because 10 times 10 is 100."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The side is 10, because 10 times 10 is 100."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "12 times 12 is 144, so the side is 12.",
+              "Half of 144 is 72, and 72 times 72 is 5184, not 144."
+            ],
+            "question": "A square of area 144 has a side of 72, because the side is half the area.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the halving claim on a stated area"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: the side is 12"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 144.",
+              "12 times 12 is 144."
+            ],
+            "question": "A square has area 144. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square from a larger perfect square area"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 169.",
+              "13 times 13 is 169."
+            ],
+            "question": "A square has area 169. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square from a larger perfect square area"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "13"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 196.",
+              "14 times 14 is 196."
+            ],
+            "question": "A square has area 196. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square from a larger perfect square area"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 256.",
+              "16 times 16 is 256."
+            ],
+            "question": "A square has area 256. What is the length of its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square from a larger perfect square area"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 16,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "16"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 324.",
+              "18 times 18 is 324."
+            ],
+            "question": "A square of side ___ has area 324.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square from a larger perfect square area"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "18"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "18"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "7 times 7 is 49.",
+              "8 times 8 is 64.",
+              "50 falls between them, so the side is not a whole number."
+            ],
+            "question": "A square of area 50 has a whole number side.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated area has a whole number side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: the side lies between 7 and 8"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "10 times 10 is 100."
+            ],
+            "question": "A square of area 100 has a whole number side.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated area has a whole number side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "Yes, side 10"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "10 times 10 is 100.",
+              "11 times 11 is 121.",
+              "120 falls between them, so the side is not a whole number."
+            ],
+            "question": "A square of area 120 has a whole number side.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated area has a whole number side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: the side lies between 10 and 11"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "15 times 15 is 225."
+            ],
+            "question": "Does a square of area 225 have a whole number side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated area has a whole number side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, side 112, which is half the area.",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because the area is a whole number.",
+                  "misconception": "Assuming a whole area forces a whole side."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because 225 is too large for a whole side.",
+                  "misconception": "Judging by size rather than by the multiplication."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, side 15"
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, side 15"
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "17 times 17 is 289.",
+              "18 times 18 is 324.",
+              "300 falls between them, so the side is not a whole number."
+            ],
+            "question": "Does a square of area 300 have a whole number side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated area has a whole number side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, the side lies between 17 and 18"
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, side 150, which is half the area.",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because a square of that area cannot be drawn at all.",
+                  "misconception": "Confusing having no whole side with having no side."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because the area is a whole number.",
+                  "misconception": "Assuming a whole area forces a whole side."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No, the side lies between 17 and 18"
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "7 times 7 is 49, which is below 55.",
+              "8 times 8 is 64, which is above 55.",
+              "So the side lies between 7 and 8."
+            ],
+            "question": "A square has area 55. Between which two consecutive whole numbers does its side lie? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair for a non perfect square area"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 7 and 8"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "8 times 8 is 64, which is below 72.",
+              "9 times 9 is 81, which is above 72.",
+              "So the side lies between 8 and 9."
+            ],
+            "question": "A square has area 72. Between which two consecutive whole numbers does its side lie? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair for a non perfect square area"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 8 and 9"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "9 times 9 is 81, which is below 90.",
+              "10 times 10 is 100, which is above 90.",
+              "So the side lies between 9 and 10."
+            ],
+            "question": "A square has area 90. Between which two consecutive whole numbers does its side lie? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair for a non perfect square area"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "units",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 9 and 10"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Each side lies between 11 and 12 for area 130, 12 and 13 for area 150, 13 and 14 for area 180, 14 and 15 for area 210.",
+              "A bigger area always gives a bigger side, so ordering the areas orders the sides."
+            ],
+            "question": "Put these areas in order of side length, smallest first: area 180, area 130, area 210, area 150.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair for a non perfect square area"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "area 130",
+                  "area 150",
+                  "area 180",
+                  "area 210"
+                ]
+              }
+            },
+            "final_answer": "area 130, area 150, area 180, area 210"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "Each side lies between 13 and 14 for area 180, 14 and 15 for area 200, 15 and 16 for area 230, 16 and 17 for area 260.",
+              "A bigger area always gives a bigger side, so ordering the areas orders the sides."
+            ],
+            "question": "Put these areas in order of side length, smallest first: area 230, area 180, area 260, area 200.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair for a non perfect square area"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "area 180",
+                  "area 200",
+                  "area 230",
+                  "area 260"
+                ]
+              }
+            },
+            "final_answer": "area 180, area 200, area 230, area 260"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Find the largest whole number whose square is below the area.",
+              "Find the next whole number, whose square is above the area.",
+              "Those two multiplications are the proof of the lower and the upper bound."
+            ],
+            "question": "For a square whose area is not a perfect square, name the two multiplications that prove where its side lies.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify both bounds by naming the two multiplications"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the two consecutive whole numbers whose squares bracket the area",
+                  "the square below and the square above",
+                  "s times s below the area and the next s times s above it"
+                ]
+              }
+            },
+            "final_answer": "The squares of the two consecutive whole numbers that bracket the area"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Find the largest whole number whose square is below the area.",
+              "Find the next whole number, whose square is above the area.",
+              "Those two multiplications are the proof of the lower and the upper bound."
+            ],
+            "question": "A classmate finds the side of a square by halving its area. Name the two multiplications that actually prove where the side lies.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify both bounds by naming the two multiplications"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the two consecutive whole numbers whose squares bracket the area",
+                  "the square below and the square above",
+                  "s times s below the area and the next s times s above it"
+                ]
+              }
+            },
+            "final_answer": "The squares of the two consecutive whole numbers that bracket the area"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Find the largest whole number whose square is below the area.",
+              "Find the next whole number, whose square is above the area.",
+              "Those two multiplications are the proof of the lower and the upper bound."
+            ],
+            "question": "Complete the sentence: the side of a square whose area is not a perfect square lies between ___. Name what fills the gap and how you prove it.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify both bounds by naming the two multiplications"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the two consecutive whole numbers whose squares bracket the area",
+                  "the square below and the square above",
+                  "s times s below the area and the next s times s above it"
+                ]
+              }
+            },
+            "final_answer": "The squares of the two consecutive whole numbers that bracket the area"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "9 times 9 is 81, which is below 90.",
+              "10 times 10 is 100, which is above 90.",
+              "So the side lies between 9 and 10."
+            ],
+            "question": "A square has area 90. Which statements correctly justify where its side lies? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify both bounds by naming the two multiplications"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the side is 45, half of 90",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "the side is 10, because 90 rounds up to 100",
+                  "misconception": "Rounding the area and reporting the rounded root as exact."
+                },
+                {
+                  "id": "C",
+                  "text": "9 times 9 is 81, which is less than 90"
+                },
+                {
+                  "id": "D",
+                  "text": "10 times 10 is 100, which is more than 90"
+                },
+                {
+                  "id": "E",
+                  "text": "the side lies between 9 and 10"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "9 times 9 is 81, which is less than 90; 10 times 10 is 100, which is more than 90; the side lies between 9 and 10"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Find the largest whole number whose square is below the area.",
+              "Find the next whole number, whose square is above the area.",
+              "Those two multiplications are the proof of the lower and the upper bound."
+            ],
+            "question": "Which of these statements about the side of a square are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify both bounds by naming the two multiplications"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the side of a square is always half its area",
+                  "misconception": "Taking the square root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "a square of area 40 has a side, but not a whole number one"
+                },
+                {
+                  "id": "C",
+                  "text": "halving gives the true side for area 4 and for no other area"
+                },
+                {
+                  "id": "D",
+                  "text": "the side lies between the two whole numbers whose squares bracket the area"
+                },
+                {
+                  "id": "E",
+                  "text": "if there is no whole side then there is no side at all",
+                  "misconception": "Confusing not being a whole number with not existing."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a square of area 40 has a side, but not a whole number one; halving gives the true side for area 4 and for no other area; the side lies between the two whole numbers whose squares bracket the area"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "resizes the square with both sides locked together and updates the area readout",
+        "control": "Side drag handle, 1 to 20 continuous"
+      },
+      {
+        "effect": "sets the area the student is trying to match",
+        "control": "Target area selector"
+      },
+      {
+        "effect": "makes the handle settle on whole sides, on by default",
+        "control": "Snap to whole numbers"
+      },
+      {
+        "effect": "draws the halving answer on the number line beside the true side",
+        "control": "Show half of the area marker"
+      },
+      {
+        "effect": "checks the side or the bounding pair and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not place the true side marker on the number line while a prediction is still open. The marker IS the answer.",
+      "scene": "A square with its area printed inside it and one drag handle on the corner. A number line runs beneath from 0 to the area, carrying a marker at half the area in a neutral tone and a marker at the true side in the primary accent. A green fill marks the moment the area readout matches the target exactly.",
+      "layout": "Square fills the upper main panel, number line directly beneath it at full width, readouts to the right on a wide frame and collapsed into one strip under the line on a 390 px frame. The two markers are never drawn closer than 60 px apart; the line rescales instead.",
+      "readouts": [
+        "Target area and current area, always on screen",
+        "Current side, live, to three decimals with an ellipsis when it is not whole",
+        "The two whole sides the true side lies between, whenever there is no whole side"
+      ],
+      "animations": [
+        "Handle drag: the square resizes continuously and the area readout counts with it, so area is felt as a consequence of the side rather than an independent number.",
+        "Snap and confirm: on a perfect square the handle settles over 160 ms and the square fills green once, which is the terminal moment of the search.",
+        "Marker separation: the half marker and the true side marker travel apart as the area is raised, and the growing gap is drawn as a labelled span rather than left to be noticed."
+      ],
+      "scale_rule": "The square is scaled to the panel so a side of 20 still fits with its area label legible inside; the number line rescales so the two markers stay at least 60 px apart on a 390 px frame."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "Halving has to be seen failing on the line beside the true side, or root as half is corrected by assertion and returns the next lesson"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "The side of a square of area A is the number s with s times s equal to A",
+      "Halving the area gives the side only for area 4, and for no other area from 1 to 400",
+      "An area that is not a perfect square still has a side; it is simply not a whole number"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the area out of the question text (the first integer described as an area, a number of tiles or a square measure) and set targetArea to it. If the question names a side instead, read that and set targetArea to its square. The square drawn must carry every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "targetArea, the area printed inside the square",
+        "side, when the question states one",
+        "snapToWhole, off when the question is about a non perfect area"
+      ],
+      "sceneless_rule": "A general claim with no area in it ('why is the square root of a number not half of it?') has nothing to drag. Render an authored, self consistent case that exhibits the claim, in this tool the area 64 square with both markers on the line at 8 and at 32, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "targetArea",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 400",
+        "affects": "the area printed inside the square and the target the handle is dragged to",
+        "default": 64
+      },
+      {
+        "name": "side",
+        "type": "number",
+        "range": "1 to 20 continuous",
+        "affects": "the drawn side of the square and the area readout that follows it",
+        "default": 4
+      },
+      {
+        "name": "snapToWhole",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the handle settles on whole number sides",
+        "default": true
+      },
+      {
+        "name": "showHalfMarker",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the halving answer is drawn on the number line",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C48",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the area printed inside the square and predict whether the side is near its half or far from it. 2. Set the side until the area readout matches the target. 3. Compare the true side marker with the half marker on the line. 4. Try an area that is not a perfect square and watch the handle refuse to snap. 5. Name the two whole numbers the side falls between. 6. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M2.S11.T11.C48.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C48.2D1', toolKey: 'root_as_side_length' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C48.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

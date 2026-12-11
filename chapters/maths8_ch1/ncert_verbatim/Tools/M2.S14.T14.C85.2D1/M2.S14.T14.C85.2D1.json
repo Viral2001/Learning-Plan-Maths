@@ -1,0 +1,2658 @@
+{
+  "id": "M2.S14.T14.C85.2D1",
+  "type": "2d_tool",
+  "title": "Root Between Which Numbers",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Square Numbers and Square Roots). Drop the flag. Trap the root between two squares. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_root_between_which_numbers",
+  "tool_name": "Root Between Which Numbers",
+  "concept_id": "M2.S14.T14.C85",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Root Between Which Numbers. Drop the flag. Trap the root between two squares. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the flag off the line and asks the class between which two whole numbers root 55 sits. Beat 2 drops the flag and shades the interval between the two nearest perfect squares. Beat 3 shows both squarings, 7 squared is 49 and 8 squared is 64, so the trap is closed from below and from above rather than asserted. The agent advances with next() / prev() / gotoStep and can compose a beat with setRadicand, placeFlag, showBounds and say. No drag: the agent cannot sweep a continuous control with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the radicand from its own number, shows the question, then reveals the shaded interval, both squarings and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags the flag anywhere, types any radicand, zooms into the shaded interval, and shows or hides the perfect square labels. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own line. Give the bounding pair for a radicand, give a one decimal estimate, or name the two multiplications that prove the bounds. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the interval that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A root that is not a whole number still has to live somewhere, and the class is asked to say exactly where",
+      "setting": "A plain working ground carrying a single horizontal number line with the perfect squares labelled beneath it",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the shaded interval with both squarings that explain it."
+      },
+      "whatYouLearned": [
+        "A root that is not whole lies between two consecutive whole numbers",
+        "Both bounds need a multiplication; one is never enough",
+        "A perfect square radicand needs no interval at all"
+      ]
+    },
+    "inputs": [
+      "the radicand whose root is being trapped",
+      "the flag position along the line",
+      "whether the perfect square labels are shown"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the pair",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the pair",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit two whole numbers before the flag is placed",
+        "onScreen": "A horizontal number line from 0 to 15 with whole number ticks above and the perfect squares 1, 4, 9, 16 labelled beneath the values they root to. A draggable flag rides the line in the primary accent; the trapped interval shades in the second accent with both squarings printed under it. Predict: the line is drawn with the flag OFF it and no shading. The class commits the two whole numbers out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The radicand, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Trap it"
+        ],
+        "title": "Trap it",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the interval shade between the two nearest perfect squares",
+        "onScreen": "The number line with the perfect square markers, the flag, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Trap it: the flag drops onto the line and the interval between the two nearest perfect squares shades, with the committed guess held beside it.",
+        "animation": "Both squarings: 7 squared is 49 slides in from the left and 8 squared is 64 from the right, meeting under the shading, which makes the two sided proof a single visual gesture.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The two whole numbers the flag currently sits between, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Prove it"
+        ],
+        "title": "Prove it",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See both multiplications close the trap from below and from above",
+        "onScreen": "The number line with the perfect square markers, the flag, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Prove it: 7 squared is 49 and 8 squared is 64 appear together beneath the shading, closing the trap from below and from above.",
+        "animation": "Zoom: the line rescales over 300 ms with the one decimal ticks growing in, and the approximation marker appears at the same moment as the decimal.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both squarings once the answer is confirmed, and a one decimal estimate when zoomed, marked as approximate; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "Where does the root of 49 sit on the line?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The between two whole numbers question does not always have a between.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the line, the question, then the full solution with both squarings and the answer together.",
+        "animation": "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 7 times 7 is 49. | So the root is exactly 7 and lands on a labelled marker. | There is no interval to shade, because the answer is not between anything. Answer: Exactly on 7"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Between which two whole numbers does the root of 2 sit?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The lower bound is the nearest perfect square below, which for every radicand from 2 to 3 is 1.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the line, the question, then the full solution with both squarings and the answer together.",
+        "animation": "Both squarings: 7 squared is 49 slides in from the left and 8 squared is 64 from the right, meeting under the shading, which makes the two sided proof a single visual gesture.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 1 times 1 is 1, which is below 2. | 2 times 2 is 4, which is above 2. | So the root lies between 1 and 2, and the lower bound is 1 rather than 0. Answer: Between 1 and 2"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Between which two whole numbers does the root of 50 sit, and where in that interval?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Between two whole numbers says nothing about where in the interval the root sits.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the line, the question, then the full solution with both squarings and the answer together.",
+        "animation": "Zoom: the line rescales over 300 ms with the one decimal ticks growing in, and the approximation marker appears at the same moment as the decimal.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 7 times 7 is 49. | 8 times 8 is 64. | 50 is only one more than 49, so the root is just above 7. | The root is close to 7.07, which is nowhere near the middle of the interval. Answer: Between 7 and 8, and very close to 7 at about 7.07"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "Between which two whole numbers does the root of 224 sit?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Rounding the radicand and rounding the root are different moves.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the line, the question, then the full solution with both squarings and the answer together.",
+        "animation": "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 14 times 14 is 196. | 15 times 15 is 225. | 224 is one below 225, so it sits just under the upper bound. | The root is about 14.97, which is close to 15 but is not 15. | Rounding 224 up to 225 would report an exact answer that is wrong. Answer: Between 14 and 15, at about 14.97"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "How many whole numbers have a root strictly between 3 and 4?"
+        ],
+        "title": "ML5 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "One interval of length 1 on the root covers a widening run of radicands.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the line, the question, then the full solution with both squarings and the answer together.",
+        "animation": "Both squarings: 7 squared is 49 slides in from the left and 8 squared is 64 from the right, meeting under the shading, which makes the two sided proof a single visual gesture.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 3 times 3 is 9. | 4 times 4 is 16. | The whole numbers strictly between 9 and 16 are 10, 11, 12, 13, 14 and 15. | That is six of them. Answer: Six: 10, 11, 12, 13, 14 and 15"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Name the bounding pair for a small radicand. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Both squarings: 7 squared is 49 slides in from the left and 8 squared is 64 from the right, meeting under the shading, which makes the two sided proof a single visual gesture.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge whether a stated root is a whole number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Zoom: the line rescales over 300 ms with the one decimal ticks growing in, and the approximation marker appears at the same moment as the decimal.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Name the bounding pair for a middle radicand. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide which bound a radicand sits nearer and say why. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Both squarings: 7 squared is 49 slides in from the left and 8 squared is 64 from the right, meeting under the shading, which makes the two sided proof a single visual gesture.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Name the bounding pair near the top of the line. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Zoom: the line rescales over 300 ms with the one decimal ticks growing in, and the approximation marker appears at the same moment as the decimal.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Name the two multiplications that prove both bounds. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag the flag along the line",
+            "action": "places the estimate for the root and names the pair it currently sits between"
+          },
+          {
+            "label": "Zoom into the shaded interval",
+            "action": "rescales the line to the interval and shows one decimal ticks"
+          },
+          {
+            "label": "Show squares of whole numbers on or off",
+            "action": "reveals or hides the perfect square labels beneath the line"
+          },
+          {
+            "label": "Radicand box",
+            "action": "sets the number whose root is being trapped"
+          },
+          {
+            "label": "Name the two multiplications",
+            "action": "commits both bounds as the justification, graded separately from the interval"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the bounding pair, the estimate or the squarings and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The line, the flag, every control, no score and no question. A number line from 0 to 15 with the square labels on and the flag free to drag.",
+        "animation": "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write root 55 for the square root of 55. Saying it lies between 7 and 8 means 7 is below it and 8 is above it, both strictly.",
+      "statement": "The square root of a number that is not a perfect square still exists and sits between the roots of the two nearest perfect squares. To prove root 55 lies between 7 and 8, both bounds are needed: 7 squared is 49 which is below 55, and 8 squared is 64 which is above it. One squaring alone traps nothing.",
+      "prerequisites": [
+        "square root as the side of a square of known area",
+        "reading and marking a number line"
+      ],
+      "misconceptions": [
+        "Roots must be whole numbers, so a non perfect radicand is treated as having no root.",
+        "Roots of non squares estimated by halving, or by rounding the radicand to the nearest square before rooting."
+      ],
+      "why_it_is_true": "Squaring keeps order for positive numbers: if a is less than b then a squared is less than b squared. So from 49 less than 55 less than 64 it follows that 7 is less than root 55 which is less than 8. The argument runs in both directions at once, which is why both squarings have to be named and not just the nearer one.",
+      "worked_numbers": [
+        "Root 55 lies between 7 and 8, because 7 squared is 49 and 8 squared is 64.",
+        "Root 90 lies between 9 and 10, because 9 squared is 81 and 10 squared is 100.",
+        "Root 49 is exactly 7, so there is no interval to shade and the tool says so instead of shading a false one."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Judging the side of a square field from a recorded area",
+        "Estimating a square room's side before measuring it",
+        "Deciding between two whole tile counts for a square patch"
+      ],
+      "textbook": [
+        "Placing a non perfect square root between two whole numbers",
+        "The perfect squares 1, 4, 9, 16 as the markers on the line",
+        "The two multiplications that prove the pair"
+      ]
+    },
+    "toolName": "Root Between Which Numbers",
+    "placement": {
+      "beat": "Trap",
+      "where": "Follows the pairing method. The student now knows when a whole root exists, and needs a way to say something exact about the cases where one does not."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the pair",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Trap it",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Prove it",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The between two whole numbers question does not always have a between.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The lower bound is the nearest perfect square below, which for every radicand from 2 to 3 is 1.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Between two whole numbers says nothing about where in the interval the root sits.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "Rounding the radicand and rounding the root are different moves.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "One interval of length 1 on the root covers a widening run of radicands.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "setRadicand": [
+        "2",
+        "49",
+        "50",
+        "55",
+        "224"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "placeFlag": {
+          "max": 15,
+          "min": 0,
+          "step": 0.001,
+          "integer": false
+        },
+        "setRadicand": {
+          "max": 225,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "commitBounds": {
+          "max": 15,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "numberLine",
+        "flag",
+        "shadedInterval",
+        "lowerMarker",
+        "upperMarker",
+        "squareLabels",
+        "proofPanel"
+      ],
+      "setRadicandOutcomes": {
+        "2": "between 1 and 2; the lower bound is 1, not 0",
+        "49": "exactly 7; the flag lands on a marker and nothing shades",
+        "50": "between 7 and 8, and very close to 7 at about 7.07",
+        "55": "between 7 and 8, the opening example",
+        "224": "between 14 and 15, at about 14.97, one below a perfect square"
+      }
+    },
+    "answer_key": {
+      "worked": "Root 55 lies between 7 and 8, and the proof is the pair 7 squared is 49 and 8 squared is 64. Both squarings are part of the answer.",
+      "practice": "Computed per item at runtime from the drawn line: the bounding pair for the radicand, the one decimal estimate within tolerance, or the two multiplications that prove the bounds.",
+      "precision": "Bounds are found by integer search, never by rounding a floating point root, so exact squares such as 10000 do not fall to the wrong side. A one decimal estimate is graded with a stated tolerance.",
+      "ground_truth": "lower(a) = the largest integer f with f*f <= a, found by integer search. upper(a) = lower(a) + 1 when a is not a perfect square, otherwise lower(a) itself. isExact(a) = lower(a)*lower(a) === a. estimate(a) = the one decimal value nearest root a, graded within a tolerance of 0.05."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A radicand that is a perfect square",
+        "tool_behaviour": "There is no interval. The flag lands exactly on the labelled marker and the tool states that the root is whole rather than shading a one wide interval around it."
+      },
+      {
+        "case": "Radicand 1 and radicand 0",
+        "tool_behaviour": "Both are exact and both are drawn. They are legal starting values, not empty cases, and the tool does not skip to the first interesting radicand."
+      },
+      {
+        "case": "A radicand just below a perfect square",
+        "tool_behaviour": "The interval is still the full width between two whole numbers and the flag sits near its top. The tool never narrows the shading to suggest the root is almost whole."
+      },
+      {
+        "case": "A student naming only one bound",
+        "tool_behaviour": "The stage stays open. One squaring traps nothing, so the tool asks for the second multiplication rather than accepting a half proof."
+      },
+      {
+        "case": "A very large radicand",
+        "tool_behaviour": "Bounds are found by integer search so the answer stays exact past the point where a floating point root would round the wrong way. The line rescales to the interval rather than the whole range."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 225,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'bounding_pair', a:number} | {kind:'one_decimal', a:number, tolerance:number} | {kind:'name_squarings', a:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showSquareLabels": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Label the perfect squares 1, 4, 9, 16 and so on beneath the line. Turned off in the stage that asks for the bounds without them."
+        },
+        "startingRadicand": {
+          "type": "number",
+          "default": "55",
+          "description": "The radicand the line opens on, clamped 0 to 225."
+        }
+      }
+    },
+    "constraints": [
+      "Bounds are computed by integer search, never by rounding Math.sqrt, so a perfect square never falls to the wrong side of its own bound through floating point.",
+      "Once the answer is confirmed the flag cannot leave the interval implied by the correct bounds; a drag out of it is refused with the reason on screen.",
+      "A one decimal estimate is displayed with an explicit approximation marker and the tool never claims the expansion terminates.",
+      "The shaded interval is always the full span between two consecutive whole numbers, never narrowed towards the true root, because narrowing would give the answer away.",
+      "Both squarings are required to close the justification stage; naming one bound leaves the stage open with the missing side named."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The number line with the perfect square markers, the flag, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the line is drawn with the flag OFF it and no shading. The class commits the two whole numbers out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Trap it: the flag drops onto the line and the interval between the two nearest perfect squares shades, with the committed guess held beside it.",
+          "Prove it: 7 squared is 49 and 8 squared is 64 appear together beneath the shading, closing the trap from below and from above."
+        ],
+        "done_when": "Beat 3 has been reached and both squarings are on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A number line from 0 to 15 with the perfect squares labelled beneath, no flag placed and nothing shaded, the predict pad open on 'Root 55 sits between which two whole numbers?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The between two whole numbers question does not always have a between.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing every root needs two bounds."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The lower bound is the nearest perfect square below, which for every radicand from 2 to 3 is 1.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Starting a small radicand's interval at 0."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Between two whole numbers says nothing about where in the interval the root sits.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Reading between two numbers as roughly halfway between them."
+            },
+            {
+              "slot": "ML4",
+              "tests": "Rounding the radicand and rounding the root are different moves.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating a number that is nearly a perfect square as if it were one."
+            },
+            {
+              "slot": "ML5",
+              "tests": "One interval of length 1 on the root covers a widening run of radicands.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing each pair of bounds belongs to a single radicand."
+            }
+          ]
+        },
+        "shows": "One worked item: the line, the question, then the full solution with both squarings and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 55, 90, 49 which is exact, 2 which sits between 1 and 2, and 200.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its line already scaled to contain the question's own radicand."
+      },
+      "normal": {
+        "shows": "The line, the flag, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A number line from 0 to 15 with the square labels on and the flag free to drag.",
+        "play_modes": [
+          "EXACT HUNT: find every radicand on the line whose root needs no interval at all.",
+          "OFF BY ONE: find a radicand one below a perfect square and say which bound it takes.",
+          "WIDEST RUN: find the pair of whole bounds that holds the most radicands on this line.",
+          "MAKE YOUR OWN: type any radicand in range, place the flag, then let the tool prove both bounds."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Name the bounding pair for a small radicand"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge whether a stated root is a whole number"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Name the bounding pair for a middle radicand"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide which bound a radicand sits nearer and say why"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Name the bounding pair near the top of the line"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "Name the two multiplications that prove both bounds"
+            }
+          ]
+        },
+        "shows": "The item's own line, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the shaded interval with both squarings that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, line drawn, nothing shaded, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag the flag along the line",
+        "feedback": "The readout states the current pair without saying whether it is right, so the student is aiming rather than being marked as they move.",
+        "response": "The flag moves continuously and the two whole numbers it currently sits between are named live."
+      },
+      {
+        "trigger": "Release the flag",
+        "feedback": "The proof is shown as a pair, 7 squared is 49 and 8 squared is 64, so the answer arrives with its two sided justification attached.",
+        "response": "The interval between the two nearest perfect squares shades and both squarings appear beneath it."
+      },
+      {
+        "trigger": "Zoom into the shaded interval",
+        "feedback": "A one decimal estimate becomes readable, marked explicitly as an approximation rather than as the root itself.",
+        "response": "The line rescales to the interval and one decimal ticks appear."
+      },
+      {
+        "trigger": "Toggle the perfect square labels",
+        "feedback": "With the labels off the student has to generate the squares themselves, which is the point of the second stage.",
+        "response": "The labels 1, 4, 9, 16 and so on appear or disappear beneath the line."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the shading and both squarings open as the explanation; wrong replays the trap with the student's interval shown alongside the true one.",
+        "response": "The bounding pair, the estimate or the pair of squarings is checked against the tool's own ground truth on the drawn line."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "radicand",
+        "flagPosition",
+        "lowerBound",
+        "upperBound",
+        "isExact",
+        "shadedInterval",
+        "squaringsShown",
+        "oneDecimalEstimate",
+        "zoomed",
+        "showSquareLabels",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setRadicand(a)",
+          "placeFlag(x)",
+          "showBounds()",
+          "showSquarings()",
+          "zoomToInterval(on)",
+          "showSquareLabels(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example trapping a radicand a child names and showing the two squarings that prove it."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setRadicand(a)",
+        "placeFlag(x)",
+        "showBounds()",
+        "showSquarings()",
+        "zoomToInterval(on)",
+        "showSquareLabels(on)",
+        "predict(pair)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Root Between Which Numbers",
+      "learn": "Learn · Root Between Which Numbers",
+      "normal": "Free Play · Root Between Which Numbers",
+      "practice": "Practice · Root Between Which Numbers"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S14.T14.C85.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student places a non perfect square root between two consecutive whole numbers and names the two multiplications that prove both bounds.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "7 times 7 is 49.",
+              "So the root is exactly 7 and lands on a labelled marker.",
+              "There is no interval to shade, because the answer is not between anything."
+            ],
+            "answer": "Exactly on 7",
+            "method": "Recognise a radicand whose root needs no interval",
+            "category": "Edge Case",
+            "question": "Where does the root of 49 sit on the line?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Recognise a radicand whose root needs no interval",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The between two whole numbers question does not always have a between.",
+            "difficulty": "Easy",
+            "misconception": "Believing every root needs two bounds.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "1 times 1 is 1, which is below 2.",
+              "2 times 2 is 4, which is above 2.",
+              "So the root lies between 1 and 2, and the lower bound is 1 rather than 0."
+            ],
+            "answer": "Between 1 and 2",
+            "method": "Find the lower bound when the radicand is below 4",
+            "category": "Edge Case",
+            "question": "Between which two whole numbers does the root of 2 sit?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Find the lower bound when the radicand is below 4",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The lower bound is the nearest perfect square below, which for every radicand from 2 to 3 is 1.",
+            "difficulty": "Medium",
+            "misconception": "Starting a small radicand's interval at 0.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "7 times 7 is 49.",
+              "8 times 8 is 64.",
+              "50 is only one more than 49, so the root is just above 7.",
+              "The root is close to 7.07, which is nowhere near the middle of the interval."
+            ],
+            "answer": "Between 7 and 8, and very close to 7 at about 7.07",
+            "method": "Locate a root inside its interval rather than only naming the interval",
+            "category": "Conceptual",
+            "question": "Between which two whole numbers does the root of 50 sit, and where in that interval?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Locate a root inside its interval rather than only naming the interval",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Between two whole numbers says nothing about where in the interval the root sits.",
+            "difficulty": "Medium",
+            "misconception": "Reading between two numbers as roughly halfway between them.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "14 times 14 is 196.",
+              "15 times 15 is 225.",
+              "224 is one below 225, so it sits just under the upper bound.",
+              "The root is about 14.97, which is close to 15 but is not 15.",
+              "Rounding 224 up to 225 would report an exact answer that is wrong."
+            ],
+            "answer": "Between 14 and 15, at about 14.97",
+            "method": "Handle a radicand one below a perfect square",
+            "category": "Edge Case",
+            "question": "Between which two whole numbers does the root of 224 sit?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Handle a radicand one below a perfect square",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Rounding the radicand and rounding the root are different moves.",
+            "difficulty": "Hard",
+            "misconception": "Treating a number that is nearly a perfect square as if it were one.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "3 times 3 is 9.",
+              "4 times 4 is 16.",
+              "The whole numbers strictly between 9 and 16 are 10, 11, 12, 13, 14 and 15.",
+              "That is six of them."
+            ],
+            "answer": "Six: 10, 11, 12, 13, 14 and 15",
+            "method": "Count the radicands that share one pair of bounds",
+            "category": "Edge Case",
+            "question": "How many whole numbers have a root strictly between 3 and 4?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Count the radicands that share one pair of bounds",
+              "mandatory_learn": true
+            },
+            "checkpoint": "One interval of length 1 on the root covers a widening run of radicands.",
+            "difficulty": "Hard",
+            "misconception": "Believing each pair of bounds belongs to a single radicand.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "2 times 2 is 4, which is below 5.",
+              "3 times 3 is 9, which is above 5."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 5 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Name the bounding pair for a small radicand"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 2 and 3"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "3 times 3 is 9, which is below 12.",
+              "4 times 4 is 16, which is above 12."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 12 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Name the bounding pair for a small radicand"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 3 and 4"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "4 times 4 is 16, which is below 20.",
+              "5 times 5 is 25, which is above 20."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 20 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Name the bounding pair for a small radicand"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 4 and 5"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "5 times 5 is 25, which is below 30.",
+              "6 times 6 is 36, which is above 30."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 30 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Name the bounding pair for a small radicand"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 5 and 6"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "6 times 6 is 36, which is below 45.",
+              "7 times 7 is 49, which is above 45."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 45 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Name the bounding pair for a small radicand"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 15,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 6 and 7"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "6 times 6 is 36."
+            ],
+            "question": "Is the root of 36 a whole number, and how can you tell without a calculator?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a stated root is a whole number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, it is 6, because 6 times 6 is 36."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, it is 18, half of 36.",
+                  "misconception": "Taking the root as half the number."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because 36 is not an even number.",
+                  "misconception": "Judging by parity rather than by the bracketing squares."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because it is not on the labelled markers.",
+                  "misconception": "Trusting the drawn labels rather than the multiplication."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Yes, it is 6, because 6 times 6 is 36."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "6 times 6 is 36.",
+              "7 times 7 is 49.",
+              "44 falls between them, so its root is not a whole number."
+            ],
+            "question": "Is the root of 44 a whole number, and how can you tell without a calculator?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a stated root is a whole number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, it is 22, half of 44.",
+                  "misconception": "Taking the root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 44 falls between 36 and 49."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because 44 is not an even number.",
+                  "misconception": "Judging by parity rather than by the bracketing squares."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because every whole number has a whole root.",
+                  "misconception": "Believing the roots of whole numbers are always whole."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "No, because 44 falls between 36 and 49."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "8 times 8 is 64."
+            ],
+            "question": "Is the root of 64 a whole number, and how can you tell without a calculator?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a stated root is a whole number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, it is 32, half of 64.",
+                  "misconception": "Taking the root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 64 is not an even number.",
+                  "misconception": "Judging by parity rather than by the bracketing squares."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, it is 8, because 8 times 8 is 64."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because it is not on the labelled markers.",
+                  "misconception": "Trusting the drawn labels rather than the multiplication."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "Yes, it is 8, because 8 times 8 is 64."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "8 times 8 is 64.",
+              "9 times 9 is 81.",
+              "80 falls between them, so its root is not a whole number."
+            ],
+            "question": "Is the root of 80 a whole number, and how can you tell without a calculator?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a stated root is a whole number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, it is 40, half of 80.",
+                  "misconception": "Taking the root as half the number."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 80 is not an even number.",
+                  "misconception": "Judging by parity rather than by the bracketing squares."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because every whole number has a whole root.",
+                  "misconception": "Believing the roots of whole numbers are always whole."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because 80 falls between 64 and 81."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "No, because 80 falls between 64 and 81."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "10 times 10 is 100."
+            ],
+            "question": "The root of 100 is a whole number.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a stated root is a whole number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: it is 10"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "7 times 7 is 49, which is below 55.",
+              "8 times 8 is 64, which is above 55."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 55 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Name the bounding pair for a middle radicand"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 7 and 8"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "8 times 8 is 64, which is below 70.",
+              "9 times 9 is 81, which is above 70."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 70 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Name the bounding pair for a middle radicand"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 8 and 9"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "9 times 9 is 81, which is below 88.",
+              "10 times 10 is 100, which is above 88."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 88 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Name the bounding pair for a middle radicand"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 9 and 10"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "10 times 10 is 100, which is below 110.",
+              "11 times 11 is 121, which is above 110."
+            ],
+            "question": "Between which two consecutive whole numbers does the root of 110 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Name the bounding pair for a middle radicand"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 10 and 11"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "11 times 11 is 121, which is below 130.",
+              "12 times 12 is 144, which is above 130."
+            ],
+            "question": "The root of 130 sits between ___ and the next whole number up.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Name the bounding pair for a middle radicand"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "11"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "11"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "8 times 8 is 64.",
+              "9 times 9 is 81.",
+              "65 is 1 above 64 and 16 below 81.",
+              "So the root sits nearer 8."
+            ],
+            "question": "The root of 65 sits nearer 8 than 9.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide which bound a radicand sits nearer and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "8 times 8 is 64.",
+              "9 times 9 is 81.",
+              "80 is 16 above 64 and 1 below 81.",
+              "So the root sits nearer 9."
+            ],
+            "question": "The root of 80 sits nearer 8 than 9.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide which bound a radicand sits nearer and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it sits nearer 9"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "9 times 9 is 81.",
+              "10 times 10 is 100.",
+              "99 is 18 above 81 and 1 below 100.",
+              "So the root sits nearer 10."
+            ],
+            "question": "The root of 99 sits nearer 9 than 10.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide which bound a radicand sits nearer and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it sits nearer 10"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "11 times 11 is 121.",
+              "12 times 12 is 144.",
+              "122 is 1 above 121 and 22 below 144.",
+              "So the root sits nearer 11."
+            ],
+            "question": "Between which two whole numbers does the root of 122 sit, and which of the two is it nearer?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide which bound a radicand sits nearer and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Between 11 and 12, exactly halfway.",
+                  "misconception": "Assuming a root always sits in the middle of its interval."
+                },
+                {
+                  "id": "B",
+                  "text": "Between 11 and 12, nearer 12.",
+                  "misconception": "Comparing the radicand with the bounds instead of with the two squares."
+                },
+                {
+                  "id": "C",
+                  "text": "Between 10 and 11.",
+                  "misconception": "Reading the lower bound off the radicand's digits rather than off the squares."
+                },
+                {
+                  "id": "D",
+                  "text": "Between 11 and 12, nearer 11."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Between 11 and 12, nearer 11."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "11 times 11 is 121.",
+              "12 times 12 is 144.",
+              "143 is 22 above 121 and 1 below 144.",
+              "So the root sits nearer 12."
+            ],
+            "question": "Between which two whole numbers does the root of 143 sit, and which of the two is it nearer?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide which bound a radicand sits nearer and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Between 11 and 12, nearer 12."
+                },
+                {
+                  "id": "B",
+                  "text": "Between 11 and 12, exactly halfway.",
+                  "misconception": "Assuming a root always sits in the middle of its interval."
+                },
+                {
+                  "id": "C",
+                  "text": "Between 11 and 12, nearer 11.",
+                  "misconception": "Comparing the radicand with the bounds instead of with the two squares."
+                },
+                {
+                  "id": "D",
+                  "text": "Between 10 and 11.",
+                  "misconception": "Reading the lower bound off the radicand's digits rather than off the squares."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Between 11 and 12, nearer 12."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "12 times 12 is 144, which is below 150.",
+              "13 times 13 is 169, which is above 150."
+            ],
+            "question": "Near the top of the line, between which two consecutive whole numbers does the root of 150 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair near the top of the line"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 12 and 13"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "13 times 13 is 169, which is below 170.",
+              "14 times 14 is 196, which is above 170."
+            ],
+            "question": "Near the top of the line, between which two consecutive whole numbers does the root of 170 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair near the top of the line"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 13 and 14"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "13 times 13 is 169, which is below 190.",
+              "14 times 14 is 196, which is above 190."
+            ],
+            "question": "Near the top of the line, between which two consecutive whole numbers does the root of 190 sit? Give the smaller one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair near the top of the line"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "between 13 and 14"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The bounds are 12 to 13 for 165, 14 to 15 for 205, 15 to 16 for 230, 16 to 17 for 260.",
+              "A bigger radicand always has a bigger root, so ordering the radicands orders the roots."
+            ],
+            "question": "Put these roots in order, smallest first: root 260, root 165, root 230, root 205.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair near the top of the line"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "root 165",
+                  "root 205",
+                  "root 230",
+                  "root 260"
+                ]
+              }
+            },
+            "final_answer": "root 165, root 205, root 230, root 260"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The bounds are 13 to 14 for 180, 14 to 15 for 220, 15 to 16 for 245, 16 to 17 for 275.",
+              "A bigger radicand always has a bigger root, so ordering the radicands orders the roots."
+            ],
+            "question": "Put these roots in order, smallest first: root 275, root 180, root 245, root 220.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Name the bounding pair near the top of the line"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "root 180",
+                  "root 220",
+                  "root 245",
+                  "root 275"
+                ]
+              }
+            },
+            "final_answer": "root 180, root 220, root 245, root 275"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "One multiplication gives a square below the radicand, proving the lower bound.",
+              "The other gives a square above it, proving the upper bound.",
+              "With only one, the root could sit anywhere on that side, so the interval is not fixed."
+            ],
+            "question": "Name the two multiplications that prove where the root of a non perfect square sits, and say why one of them is not enough.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two multiplications that prove both bounds"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the square below and the square above",
+                  "the two consecutive whole numbers whose squares bracket the radicand",
+                  "one multiplication under the radicand and one over it"
+                ]
+              }
+            },
+            "final_answer": "The square just below and the square just above the radicand"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "One multiplication gives a square below the radicand, proving the lower bound.",
+              "The other gives a square above it, proving the upper bound.",
+              "With only one, the root could sit anywhere on that side, so the interval is not fixed."
+            ],
+            "question": "A classmate names only the square below the radicand. Say what second multiplication is still needed and why.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two multiplications that prove both bounds"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the square below and the square above",
+                  "the two consecutive whole numbers whose squares bracket the radicand",
+                  "one multiplication under the radicand and one over it"
+                ]
+              }
+            },
+            "final_answer": "The square just below and the square just above the radicand"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "One multiplication gives a square below the radicand, proving the lower bound.",
+              "The other gives a square above it, proving the upper bound.",
+              "With only one, the root could sit anywhere on that side, so the interval is not fixed."
+            ],
+            "question": "Complete the sentence: the root of a non perfect square is proved to lie between two whole numbers by ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two multiplications that prove both bounds"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the square below and the square above",
+                  "the two consecutive whole numbers whose squares bracket the radicand",
+                  "one multiplication under the radicand and one over it"
+                ]
+              }
+            },
+            "final_answer": "The square just below and the square just above the radicand"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "13 times 13 is 169, which is below 190.",
+              "14 times 14 is 196, which is above 190.",
+              "So the root lies between 13 and 14."
+            ],
+            "question": "For the root of 190, which statements are part of a complete two sided justification? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two multiplications that prove both bounds"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "190 is close to 196, so the root is 14",
+                  "misconception": "Rounding the radicand to the nearest square and reporting that root as exact."
+                },
+                {
+                  "id": "B",
+                  "text": "the root is 95, half of 190",
+                  "misconception": "Taking the root as half the number."
+                },
+                {
+                  "id": "C",
+                  "text": "13 times 13 is 169, which is less than 190"
+                },
+                {
+                  "id": "D",
+                  "text": "14 times 14 is 196, which is more than 190"
+                },
+                {
+                  "id": "E",
+                  "text": "the root therefore lies between 13 and 14"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "13 times 13 is 169, which is less than 190; 14 times 14 is 196, which is more than 190; the root therefore lies between 13 and 14"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "One multiplication gives a square below the radicand, proving the lower bound.",
+              "The other gives a square above it, proving the upper bound.",
+              "With only one, the root could sit anywhere on that side, so the interval is not fixed."
+            ],
+            "question": "Which of these statements about placing a root on the line are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two multiplications that prove both bounds"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "rounding the radicand up to the next square gives the exact root",
+                  "misconception": "Treating rounding the radicand and rounding the root as the same move."
+                },
+                {
+                  "id": "B",
+                  "text": "a perfect square radicand needs no interval at all"
+                },
+                {
+                  "id": "C",
+                  "text": "the lower bound is the largest whole number whose square is below the radicand"
+                },
+                {
+                  "id": "D",
+                  "text": "one pair of bounds can hold many radicands"
+                },
+                {
+                  "id": "E",
+                  "text": "every root sits halfway between its two bounds",
+                  "misconception": "Assuming a root always sits in the middle of its interval."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a perfect square radicand needs no interval at all; the lower bound is the largest whole number whose square is below the radicand; one pair of bounds can hold many radicands"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "places the estimate for the root and names the pair it currently sits between",
+        "control": "Drag the flag along the line"
+      },
+      {
+        "effect": "rescales the line to the interval and shows one decimal ticks",
+        "control": "Zoom into the shaded interval"
+      },
+      {
+        "effect": "reveals or hides the perfect square labels beneath the line",
+        "control": "Show squares of whole numbers on or off"
+      },
+      {
+        "effect": "sets the number whose root is being trapped",
+        "control": "Radicand box"
+      },
+      {
+        "effect": "commits both bounds as the justification, graded separately from the interval",
+        "control": "Name the two multiplications"
+      },
+      {
+        "effect": "checks the bounding pair, the estimate or the squarings and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not shade the interval or show either squaring while a prediction is still open. The shading IS the answer.",
+      "scene": "A horizontal number line from 0 to 15 with whole number ticks above and the perfect squares 1, 4, 9, 16 labelled beneath the values they root to. A draggable flag rides the line in the primary accent; the trapped interval shades in the second accent with both squarings printed under it.",
+      "layout": "The line runs the full width of the main panel with the flag above it and the labels beneath. Readouts sit to the right on a wide frame and collapse to one strip under the line on a 390 px frame. The line never scrolls; it rescales.",
+      "readouts": [
+        "The radicand, always on screen",
+        "The two whole numbers the flag currently sits between, live",
+        "Both squarings once the answer is confirmed, and a one decimal estimate when zoomed, marked as approximate"
+      ],
+      "animations": [
+        "Flag drop: the flag falls onto the line over 200 ms and the interval shades outward from it, so the trap closes around the estimate rather than appearing beneath it.",
+        "Both squarings: 7 squared is 49 slides in from the left and 8 squared is 64 from the right, meeting under the shading, which makes the two sided proof a single visual gesture.",
+        "Zoom: the line rescales over 300 ms with the one decimal ticks growing in, and the approximation marker appears at the same moment as the decimal."
+      ],
+      "scale_rule": "The line is scaled so consecutive whole number ticks stay at least 24 px apart on a 390 px frame; when the radicand is large the line rescales to the neighbourhood of the interval rather than compressing the whole range."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The interval has to be trapped on the line before the two multiplications are written, or bounding becomes a recipe rather than a proof"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "The root of a number that is not a perfect square lies between two consecutive whole numbers",
+      "The lower bound is the largest whole number whose square is below the radicand",
+      "A perfect square radicand needs no interval at all; its root lands on a whole number"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the radicand out of the question text (the first integer described as being under a root, or as the number whose root is wanted) and set radicand to it. Scale the line so both bounding whole numbers and their perfect squares are on screen. The line drawn must contain every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "radicand, the number whose root is trapped",
+        "the bounding pair, when the question states one",
+        "showSquareLabels, off when the question asks for the bounds unaided"
+      ],
+      "sceneless_rule": "A general claim with no radicand in it ('why do you need two multiplications and not one to trap a root?') has nothing to place. Render an authored, self consistent case that exhibits the claim, in this tool root 55 with 49 marked below it and 64 above it, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "radicand",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 225",
+        "affects": "which interval the flag is trying to find",
+        "default": 55
+      },
+      {
+        "name": "flagPosition",
+        "type": "number",
+        "range": "0 to 15 continuous",
+        "affects": "where the estimate sits on the line",
+        "default": 0
+      },
+      {
+        "name": "showSquareLabels",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the perfect squares are labelled beneath the line",
+        "default": true
+      },
+      {
+        "name": "zoomed",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the line is rescaled to the shaded interval with one decimal ticks",
+        "default": false
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S14.T14.C85",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A root that is not a whole number still lives somewhere on the line. Find the whole number whose square is just below your number, take the next one up, and the root sits between them. Say both multiplications - one alone proves nothing, because it leaves the root free on the other side. To judge which of the two it is nearer, compare your number with the two SQUARES, not with the two whole numbers. And if your number IS a perfect square, there is nothing to sit between: the root lands on a whole number.",
+  "toolId": "M2.S14.T14.C85.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S14.T14.C85.2D1', toolKey: 'root_between_which_numbers' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S14.T14.C85.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

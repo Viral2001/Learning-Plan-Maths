@@ -1,0 +1,2650 @@
+{
+  "id": "M3.S17.T17.C111.2D1",
+  "type": "2d_tool",
+  "title": "Cube Stacker",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Cubic Numbers and Cube Roots). Stack layers. Count the cubes. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_cube_stacker",
+  "tool_name": "Cube Stacker",
+  "concept_id": "M3.S17.T17.C111",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Cube Stacker. Stack layers. Count the cubes. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the ghost outline of a side 4 cube, nothing built and the total HIDDEN, and asks the class how many small cubes it will need. Beat 2 adds the layers one at a time, each completed layer flashing, with the layer count and the cubes per layer moving separately. Beat 3 hides the total and asks why it is side times side times side rather than side times three, pointing at the layer readout as the evidence. The agent advances with next() / prev() / gotoStep and can compose a beat with setSide, addLayer, highlightLayer and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the side from its own numbers, shows the question, then reveals the built stack, the three readouts and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets the side, adds and removes layers freely, shows or hides the ghost outline, and reads the three counts at any point in the build. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own stack. Give the cube count for a stated side, judge whether a number is a perfect cube, or give the side for a stated count. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the stack that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says a cube of side four needs twelve small cubes, and the stack itself is asked to settle it",
+      "setting": "A flat working surface drawn in a fixed oblique view, the way a stack of dice sits on a table",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the layered stack that explains it."
+      },
+      "whatYouLearned": [
+        "A cube of side n holds n times n times n unit cubes",
+        "Each layer holds n squared, and there are n layers",
+        "Cubing is never multiplying by three, at any whole side"
+      ]
+    },
+    "inputs": [
+      "n: the side length of the cube, 1 to 6",
+      "how many layers have been built so far",
+      "an optional predicted total, committed before the build starts"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the total",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the total",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a number against a ghost outline, before a single layer is built",
+        "onScreen": "Unit cubes in a fixed oblique projection, drawn back to front so overlap reads correctly. Built cubes carry the primary accent, the layer that has just completed flashes in the second accent, and the ghost outline of the finished cube stays a thin neutral stroke. Predict: the ghost outline of a side 4 cube is drawn with nothing built and the total HIDDEN. The class commits a cube count out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Layers built, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Build it layer by layer"
+        ],
+        "title": "Build it layer by layer",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the layer count, the cubes per layer and the total move together",
+        "onScreen": "The oblique stack with its ghost outline, the three readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Build: the four layers go in one at a time, each flashing as it completes, with the layer count, the cubes per layer and the total moving in three separate readouts.",
+        "animation": "Layer removal: the top layer lifts and fades over 180 ms, and the total counts down by n squared rather than jumping, so the size of a layer is felt.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Cubes per layer, which is n squared and does not move while layers are added; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Ask why not three"
+        ],
+        "title": "Ask why not three",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Tie the total to the layer readout, so the exponent is a count of factors",
+        "onScreen": "The oblique stack with its ghost outline, the three readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Why not three: the total is hidden again and the class is asked why it is side times side times side, with the layer readout tapped as the evidence.",
+        "animation": "Side change: the ghost outline morphs to the new side over 260 ms while the stack empties, which makes plain that layers of the old size do not carry over.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Total cubes on screen, live once the prediction has been committed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The side selector is set to 1. How many unit cubes does the stack hold?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The smallest cube is one unit, not an empty scene.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the stack, the three readouts, the question, then the full solution and answer together.",
+        "animation": "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A cube of side 1 is one layer holding one cube. | 1 times 1 times 1 is 1. | The stack is still a cube: every layer is 1 by 1. Answer: 1 unit cube"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Is there any side from 1 to 6 where the total equals three times the side?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Cubing never agrees with tripling anywhere, unlike squaring, which agrees with doubling at side 2.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the stack, the three readouts, the question, then the full solution and answer together.",
+        "animation": "Layer removal: the top layer lifts and fades over 180 ms, and the total counts down by n squared rather than jumping, so the size of a layer is felt.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The totals are 1, 8, 27, 64, 125 and 216. | Three times the side gives 3, 6, 9, 12, 15 and 18. | No row matches: the totals overtake the triples at side 2 and never come back. Answer: No: cubing and tripling never agree at any whole side"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A tray holds 12 unit cubes. Can they ever be stacked into a cube?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Falling between two cubes settles the question on its own.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the stack, the three readouts, the question, then the full solution and answer together.",
+        "animation": "Side change: the ghost outline morphs to the new side over 260 ms while the stack empties, which makes plain that layers of the old size do not carry over.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2 cubed is 8. | 3 cubed is 27. | 12 falls between 8 and 27, so no whole side gives 12. | Every layer is n by n, so 12 would have to split into n layers of n squared, and it does not. Answer: No: 12 lies between 8 and 27"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The selector stops at side 6. Why does it stop there, and what is the total for side 7?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The rule outlives the picture.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the stack, the three readouts, the question, then the full solution and answer together.",
+        "animation": "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 6 cubed is 216, which is the tool's face cap. | 7 cubed is 343, which is above the cap, so the stack is not drawn. | The total therefore has to be stated from the rule. Answer: 216 is the cap, and side 7 gives 343"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Which holds more units, a cube of side 4 or a square of side 8?"
+        ],
+        "title": "ML5 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "One number can be a square and a cube at the same time.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the stack, the three readouts, the question, then the full solution and answer together.",
+        "animation": "Layer removal: the top layer lifts and fades over 180 ms, and the total counts down by n squared rather than jumping, so the size of a layer is felt.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 4 times 4 times 4 is 64. | 8 times 8 is 64. | The two counts are equal, so 64 is both a cube number and a square number. Answer: Neither: both hold 64"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count the unit cubes in a cube of stated side. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Layer removal: the top layer lifts and fades over 180 ms, and the total counts down by n squared rather than jumping, so the size of a layer is felt.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge a claim that cubing means multiplying by three. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Side change: the ghost outline morphs to the new side over 260 ms while the stack empties, which makes plain that layers of the old size do not carry over.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the side of a cube from its unit cube total. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether a stated total can be a cube at all. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Layer removal: the top layer lifts and fades over 180 ms, and the total counts down by n squared rather than jumping, so the size of a layer is felt.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Use the rule for a cube far above the build cap. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Side change: the ghost outline morphs to the new side over 260 ms while the stack empties, which makes plain that layers of the old size do not carry over.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Justify why layers times cubes per layer gives the total. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Add layer",
+            "action": "drops one n by n layer of unit cubes onto the stack and flashes it"
+          },
+          {
+            "label": "Remove layer",
+            "action": "lifts the top layer away and lowers the total by n squared"
+          },
+          {
+            "label": "Side length selector, 1 to 6",
+            "action": "sets the side of the target cube and redraws the ghost outline"
+          },
+          {
+            "label": "Show the ghost outline",
+            "action": "reveals or hides the finished cube the student is building towards"
+          },
+          {
+            "label": "Reset",
+            "action": "empties the stack, leaving the ghost outline in place"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the total, the side or the cube verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The stack, the ghost outline, all three readouts, every control, no score and no question. An empty side 3 ghost outline with the add layer and remove layer buttons live.",
+        "animation": "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write n cubed, read as 'n cubed' or 'n to the power 3'. The raised 3 counts how many factors of n are multiplied, it is not a multiplier.",
+      "statement": "A cube of side n is built from n layers, each of which is an n by n square holding n squared unit cubes. The total is therefore n squared taken n times, that is n times n times n, written n cubed. Multiplying by three would give three copies of a length, which is not a solid at all.",
+      "prerequisites": [
+        "square numbers as an n by n array",
+        "volume as a count of unit cubes from Class 7"
+      ],
+      "misconceptions": [
+        "Cubing read as multiplying by three, so 4 cubed is taken as 12.",
+        "Confusion of the exponent with a multiplier, so the raised 3 is read as 'times 3'."
+      ],
+      "why_it_is_true": "Each layer is a square of side n and so holds n squared cubes, and there are n such layers stacked to make the height n. Adding n squared to itself n times is n times n squared, which is n cubed. The three readouts are kept separate precisely so that the layer count and the cubes per layer never blur into one number.",
+      "worked_numbers": [
+        "Side 3: three layers of nine, so 27 cubes; multiplying by three would have said 9.",
+        "Side 4: four layers of sixteen, so 64 cubes, and the doubling of the side from 2 to 4 multiplies the total by eight, not by two.",
+        "Side 6: six layers of thirty six, so 216 cubes, which is the largest stack the tool draws."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Sugar cubes packed into a small square box",
+        "A stack of identical crates in a godown, as deep as it is wide",
+        "A Rubik style puzzle with the same count along every edge"
+      ],
+      "textbook": [
+        "The n by n by n stack as the picture of a cube number",
+        "The cube numbers 1, 8, 27, 64 read off the stack",
+        "The layer as the bridge from n squared to n cubed"
+      ]
+    },
+    "toolName": "Cube Stacker",
+    "placement": {
+      "beat": "Build",
+      "where": "Opens the cube. The student has the square array in hand and now watches the same idea gain a third direction, one layer at a time."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the total",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Build it layer by layer",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Ask why not three",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The smallest cube is one unit, not an empty scene.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Cubing never agrees with tripling anywhere, unlike squaring, which agrees with doubling at side 2.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Falling between two cubes settles the question on its own.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The rule outlives the picture.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "One number can be a square and a cube at the same time.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setSide": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setSide": {
+          "max": 6,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "commitPrediction": {
+          "max": 400,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setSideOutcomes": {
+        "1": "one cube, the smallest legal stack",
+        "3": "27 cubes, the opening stack",
+        "4": "64 cubes, four layers of 16",
+        "6": "216 cubes, the tool's face cap"
+      },
+      "highlightTargets": [
+        "stack",
+        "topLayer",
+        "ghostOutline",
+        "layerReadout",
+        "perLayerReadout",
+        "totalReadout",
+        "sideSelector"
+      ]
+    },
+    "answer_key": {
+      "worked": "A cube of side n is n layers of n squared unit cubes, so it holds n times n times n, written n cubed.",
+      "practice": "Computed per item at runtime from the drawn stack: the total for the stated side, whether the stated number is a perfect cube, or the side for a stated total.",
+      "precision": "Integer arithmetic only. Totals are exact integer products and cube tests are done by integer search, never by a floating point cube root.",
+      "ground_truth": "total(n) = n * n * n, computed as an integer product. cubesPerLayer(n) = n * n. isPerfectCube(k) = integer search for r in 0..k with r*r*r === k. cubeRoot(k) = that r, or null when none exists."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Side 1",
+        "tool_behaviour": "One layer of one cube. It is a legal cube and the smallest one, and the three readouts all read 1, which shows the student that cubing leaves 1 unmoved."
+      },
+      {
+        "case": "A partly built stack",
+        "tool_behaviour": "The three readouts stay honest: the layer count is what has been built, the cubes per layer is n squared, and the total is what is on screen, not the finished total. The ghost outline shows the target separately."
+      },
+      {
+        "case": "Removing the last layer",
+        "tool_behaviour": "The stack returns to empty with the ghost outline still present. Empty is a legal state and the tool renders it rather than snapping back to one layer."
+      },
+      {
+        "case": "A number that is not a perfect cube",
+        "tool_behaviour": "The tool refuses to build it as a cube and says why, naming the two whole sides it falls between. It never adds a partial layer to make the total work."
+      },
+      {
+        "case": "Side above 6",
+        "tool_behaviour": "Blocked, with the cap and its reason stated on screen. Above 216 unit faces the oblique drawing stops being readable, so the tool switches to a labelled outline rather than shrinking the cubes."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 6,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'count_cubes', n:number} | {kind:'is_cube', k:number} | {kind:'find_side', total:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingSide": {
+          "type": "number",
+          "default": "3",
+          "description": "The side the stack opens on, clamped 1 to 6."
+        },
+        "showGhostOutline": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Draw the finished n by n by n cube as a ghost outline before the student builds it, so the target is visible."
+        }
+      }
+    },
+    "constraints": [
+      "Layers are always n by n. The stack can never become a cuboid, and a move that would make one is refused with the reason on screen.",
+      "The drawing is a fixed two dimensional oblique projection. There is no 3D engine and no free rotation.",
+      "The oblique offset per depth level is precomputed and the faces are drawn back to front so overlap is correct; the depth ordering is recomputed only when n changes.",
+      "At most 216 unit faces are rendered. Above that the stack is drawn as a labelled outline rather than as individual cubes.",
+      "The three readouts are separate state fields and are never derived from one another at render time, so a partly built stack cannot report a finished total."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The oblique stack with its ghost outline, the three readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the ghost outline of a side 4 cube is drawn with nothing built and the total HIDDEN. The class commits a cube count out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Build: the four layers go in one at a time, each flashing as it completes, with the layer count, the cubes per layer and the total moving in three separate readouts.",
+          "Why not three: the total is hidden again and the class is asked why it is side times side times side, with the layer readout tapped as the evidence."
+        ],
+        "done_when": "Beat 3 has been reached and the layer readout has been tapped as evidence. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The ghost outline of a side 4 cube, nothing built, the total hidden, the predict pad open on 'This cube has side 4. Before you build it, how many small cubes will it need?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The smallest cube is one unit, not an empty scene.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a cube needs a visible stack before it counts as one."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Cubing never agrees with tripling anywhere, unlike squaring, which agrees with doubling at side 2.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Cubing read as multiplying by three."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Falling between two cubes settles the question on its own.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing any total can be stacked into a cube if it is arranged well enough."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The rule outlives the picture.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the total is always something you get by building."
+            },
+            {
+              "slot": "ML5",
+              "tests": "One number can be a square and a cube at the same time.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing squares and cubes are separate kinds of number that never coincide."
+            }
+          ]
+        },
+        "shows": "One worked item: the stack, the three readouts, the question, then the full solution and answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: side 3, side 4, the total 125 read backwards to its side, side 1, and a number that is not a perfect cube.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its ghost outline already built from the question's own side."
+      },
+      "normal": {
+        "shows": "The stack, the ghost outline, all three readouts, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "An empty side 3 ghost outline with the add layer and remove layer buttons live.",
+        "play_modes": [
+          "EQUAL COUNT HUNT: find a square and a cube that hold the same number of units.",
+          "TRIPLING HUNT: look for a side where cubing and tripling agree, and say why the search ends empty.",
+          "BETWEEN CUBES: pick a total that is not a cube and name the two sides it falls between.",
+          "BUILD YOUR OWN: choose any side, predict the total, then build it layer by layer and check."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Count the unit cubes in a cube of stated side"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge a claim that cubing means multiplying by three"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Give the side of a cube from its unit cube total"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether a stated total can be a cube at all"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Use the rule for a cube far above the build cap"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "Justify why layers times cubes per layer gives the total"
+            }
+          ]
+        },
+        "shows": "The item's own stack, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the layered stack that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, ghost outline drawn, total hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Add a layer",
+        "feedback": "The layer count, the cubes per layer and the total update in three separate readouts, so the student sees which number changed and which stayed fixed.",
+        "response": "One n by n layer of unit cubes drops into place and flashes once as it completes."
+      },
+      {
+        "trigger": "Remove a layer",
+        "feedback": "The total falls by exactly n squared, which makes the size of one layer concrete rather than nominal.",
+        "response": "The top layer lifts away and the stack redraws with the depth ordering intact."
+      },
+      {
+        "trigger": "Change the side length",
+        "feedback": "The cubes per layer readout jumps to the new n squared before any layer is built, so the two factors stay distinguishable.",
+        "response": "The ghost outline redraws at the new side and the stack empties, because layers of the old size are not layers of the new one."
+      },
+      {
+        "trigger": "Tap the layer readout as evidence",
+        "feedback": "Only tapping the readout that shows n squared closes the reasoning stage, because the argument is that the layer is a square and not that the answer is 64.",
+        "response": "The layer currently holding n squared cubes lights in the stack."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the built stack open as the explanation; wrong replays the build with the student's number shown alongside the true one.",
+        "response": "The total, the side or the cube verdict is checked against the tool's own ground truth on the drawn stack."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "n",
+        "layersBuilt",
+        "cubesPerLayer",
+        "totalBuilt",
+        "targetTotal",
+        "ghostOutline",
+        "isPerfectCube",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setSide(n)",
+          "addLayer()",
+          "removeLayer()",
+          "buildAll()",
+          "clearStack()",
+          "highlightLayer(k)",
+          "showGhostOutline(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example building a side a child names one layer at a time to settle an argument about the exponent."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setSide(n)",
+        "addLayer()",
+        "removeLayer()",
+        "buildAll()",
+        "clearStack()",
+        "highlightLayer(k)",
+        "showGhostOutline(on)",
+        "predict(total)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Cube Stacker",
+      "learn": "Learn · Cube Stacker",
+      "normal": "Free Play · Cube Stacker",
+      "practice": "Practice · Cube Stacker"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S17.T17.C111.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student builds an n cubed stack in a flat drawing and states the number of unit cubes without counting them one by one.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "A cube of side 1 is one layer holding one cube.",
+              "1 times 1 times 1 is 1.",
+              "The stack is still a cube: every layer is 1 by 1."
+            ],
+            "answer": "1 unit cube",
+            "method": "Reason about the smallest cube the tool can build",
+            "category": "Edge Case",
+            "question": "The side selector is set to 1. How many unit cubes does the stack hold?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Reason about the smallest cube the tool can build",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The smallest cube is one unit, not an empty scene.",
+            "difficulty": "Easy",
+            "misconception": "Believing a cube needs a visible stack before it counts as one.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The totals are 1, 8, 27, 64, 125 and 216.",
+              "Three times the side gives 3, 6, 9, 12, 15 and 18.",
+              "No row matches: the totals overtake the triples at side 2 and never come back."
+            ],
+            "answer": "No: cubing and tripling never agree at any whole side",
+            "method": "Search a bounded range for a side where cubing and tripling agree",
+            "category": "Edge Case",
+            "question": "Is there any side from 1 to 6 where the total equals three times the side?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Search a bounded range for a side where cubing and tripling agree",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Cubing never agrees with tripling anywhere, unlike squaring, which agrees with doubling at side 2.",
+            "difficulty": "Medium",
+            "misconception": "Cubing read as multiplying by three.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "2 cubed is 8.",
+              "3 cubed is 27.",
+              "12 falls between 8 and 27, so no whole side gives 12.",
+              "Every layer is n by n, so 12 would have to split into n layers of n squared, and it does not."
+            ],
+            "answer": "No: 12 lies between 8 and 27",
+            "method": "Decide whether a stated total can be stacked as a cube",
+            "category": "Edge Case",
+            "question": "A tray holds 12 unit cubes. Can they ever be stacked into a cube?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated total can be stacked as a cube",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Falling between two cubes settles the question on its own.",
+            "difficulty": "Medium",
+            "misconception": "Believing any total can be stacked into a cube if it is arranged well enough.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "6 cubed is 216, which is the tool's face cap.",
+              "7 cubed is 343, which is above the cap, so the stack is not drawn.",
+              "The total therefore has to be stated from the rule."
+            ],
+            "answer": "216 is the cap, and side 7 gives 343",
+            "method": "Use the rule where the picture stops being drawn",
+            "category": "Edge Case",
+            "question": "The selector stops at side 6. Why does it stop there, and what is the total for side 7?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Use the rule where the picture stops being drawn",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The rule outlives the picture.",
+            "difficulty": "Hard",
+            "misconception": "Believing the total is always something you get by building.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "4 times 4 times 4 is 64.",
+              "8 times 8 is 64.",
+              "The two counts are equal, so 64 is both a cube number and a square number."
+            ],
+            "answer": "Neither: both hold 64",
+            "method": "Compare a cube count with a square count at different sides",
+            "category": "Edge Case",
+            "question": "Which holds more units, a cube of side 4 or a square of side 8?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Compare a cube count with a square count at different sides",
+              "mandatory_learn": true
+            },
+            "checkpoint": "One number can be a square and a cube at the same time.",
+            "difficulty": "Hard",
+            "misconception": "Believing squares and cubes are separate kinds of number that never coincide.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The stack is 2 layers of 2 by 2.",
+              "2 times 2 is 4 cubes per layer.",
+              "2 layers of 4 is 8."
+            ],
+            "question": "A cube is built with side 2. How many unit cubes does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the unit cubes in a cube of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8 unit cubes"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The stack is 3 layers of 3 by 3.",
+              "3 times 3 is 9 cubes per layer.",
+              "3 layers of 9 is 27."
+            ],
+            "question": "A cube is built with side 3. How many unit cubes does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the unit cubes in a cube of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 27,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "27 unit cubes"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The stack is 5 layers of 5 by 5.",
+              "5 times 5 is 25 cubes per layer.",
+              "5 layers of 25 is 125."
+            ],
+            "question": "A cube is built with side 5. How many unit cubes does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the unit cubes in a cube of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 125,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "125 unit cubes"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The stack is 9 layers of 9 by 9.",
+              "9 times 9 is 81 cubes per layer.",
+              "9 layers of 81 is 729."
+            ],
+            "question": "A cube is built with side 9. How many unit cubes does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the unit cubes in a cube of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 729,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "729 unit cubes"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The stack is 10 layers of 10 by 10.",
+              "10 times 10 is 100 cubes per layer.",
+              "10 layers of 100 is 1000."
+            ],
+            "question": "A cube is built with side 10. How many unit cubes does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the unit cubes in a cube of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 1200,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 1000,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1000 unit cubes"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The stack is 2 layers of 2 by 2.",
+              "2 times 2 times 2 is 8."
+            ],
+            "question": "A student says a cube of side 2 needs 6 unit cubes, because the raised 3 means multiply by three. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim that cubing means multiplying by three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It needs 8, that is 2 layers of 4."
+                },
+                {
+                  "id": "B",
+                  "text": "It needs 6, because the 3 means times three.",
+                  "misconception": "Reading the raised 3 as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "C",
+                  "text": "It needs 4, because that is one full layer.",
+                  "misconception": "Counting a single layer and stopping, so the depth is never used."
+                },
+                {
+                  "id": "D",
+                  "text": "It needs 24, because a cube has six faces.",
+                  "misconception": "Counting the surface of the cube instead of the solid it encloses."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It needs 8, that is 2 layers of 4."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The stack is 3 layers of 3 by 3.",
+              "3 times 3 times 3 is 27."
+            ],
+            "question": "A student says a cube of side 3 needs 9 unit cubes, because the raised 3 means multiply by three. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim that cubing means multiplying by three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It needs 9, because the 3 means times three.",
+                  "misconception": "Reading the raised 3 as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It needs 27, that is 3 layers of 9."
+                },
+                {
+                  "id": "C",
+                  "text": "It needs 9, because that is one full layer.",
+                  "misconception": "Counting a single layer and stopping, so the depth is never used."
+                },
+                {
+                  "id": "D",
+                  "text": "It needs 54, because a cube has six faces.",
+                  "misconception": "Counting the surface of the cube instead of the solid it encloses."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "It needs 27, that is 3 layers of 9."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The stack is 4 layers of 4 by 4.",
+              "4 times 4 times 4 is 64."
+            ],
+            "question": "A student says a cube of side 4 needs 12 unit cubes, because the raised 3 means multiply by three. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim that cubing means multiplying by three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It needs 12, because the 3 means times three.",
+                  "misconception": "Reading the raised 3 as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It needs 16, because that is one full layer.",
+                  "misconception": "Counting a single layer and stopping, so the depth is never used."
+                },
+                {
+                  "id": "C",
+                  "text": "It needs 64, that is 4 layers of 16."
+                },
+                {
+                  "id": "D",
+                  "text": "It needs 96, because a cube has six faces.",
+                  "misconception": "Counting the surface of the cube instead of the solid it encloses."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It needs 64, that is 4 layers of 16."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The stack is 5 layers of 5 by 5.",
+              "5 times 5 times 5 is 125."
+            ],
+            "question": "A student says a cube of side 5 needs 15 unit cubes, because the raised 3 means multiply by three. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim that cubing means multiplying by three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It needs 15, because the 3 means times three.",
+                  "misconception": "Reading the raised 3 as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It needs 25, because that is one full layer.",
+                  "misconception": "Counting a single layer and stopping, so the depth is never used."
+                },
+                {
+                  "id": "C",
+                  "text": "It needs 150, because a cube has six faces.",
+                  "misconception": "Counting the surface of the cube instead of the solid it encloses."
+                },
+                {
+                  "id": "D",
+                  "text": "It needs 125, that is 5 layers of 25."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It needs 125, that is 5 layers of 25."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The stack is 6 layers of 6 by 6.",
+              "6 times 6 times 6 is 216."
+            ],
+            "question": "A cube of side 6 needs 18 unit cubes, because cubing means multiplying by three.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim that cubing means multiplying by three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it needs 216"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s times s equal to 512.",
+              "8 times 8 times 8 is 512."
+            ],
+            "question": "A cube stack holds 512 unit cubes. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a cube from its unit cube total"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes per side",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s times s equal to 4096.",
+              "16 times 16 times 16 is 4096."
+            ],
+            "question": "A cube stack holds 4096 unit cubes. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a cube from its unit cube total"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes per side",
+                "value": 16,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "16"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s times s equal to 1728.",
+              "12 times 12 times 12 is 1728."
+            ],
+            "question": "A cube stack holds 1728 unit cubes. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a cube from its unit cube total"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes per side",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s times s equal to 2744.",
+              "14 times 14 times 14 is 2744."
+            ],
+            "question": "A cube stack holds 2744 unit cubes. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a cube from its unit cube total"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes per side",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s times s equal to 3375.",
+              "15 times 15 times 15 is 3375."
+            ],
+            "question": "A cube of side ___ holds 3375 unit cubes.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a cube from its unit cube total"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "15"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "4 cubed is 64.",
+              "5 cubed is 125.",
+              "100 falls between them, so no whole side gives it."
+            ],
+            "question": "100 unit cubes can be stacked into a cube with none left over.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated total can be a cube at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 100 lies between 64 and 125"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "5 cubed is 125.",
+              "6 cubed is 216.",
+              "150 falls between them, so no whole side gives it."
+            ],
+            "question": "150 unit cubes can be stacked into a cube with none left over.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated total can be a cube at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 150 lies between 125 and 216"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "9 cubed is 729.",
+              "10 cubed is 1000.",
+              "900 falls between them, so no whole side gives it."
+            ],
+            "question": "900 unit cubes can be stacked into a cube with none left over.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated total can be a cube at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 900 lies between 729 and 1000"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "10 times 10 times 10 is 1000."
+            ],
+            "question": "Can 1000 unit cubes be stacked into a cube with none left over?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated total can be a cube at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because 1000 is a round number.",
+                  "misconception": "Judging cubeness by the look of the number."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 1000 is not in the times table shown.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it is too large to build here.",
+                  "misconception": "Confusing what the tool can draw with what the mathematics allows."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, side 10"
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, side 10"
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "13 times 13 times 13 is 2197."
+            ],
+            "question": "Can 2197 unit cubes be stacked into a cube with none left over?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated total can be a cube at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, side 13"
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because 2197 is a round number.",
+                  "misconception": "Judging cubeness by the look of the number."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because 2197 is not in the times table shown.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because it is too large to build here.",
+                  "misconception": "Confusing what the tool can draw with what the mathematics allows."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Yes, side 13"
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The stack cannot be built, so the rule has to be used.",
+              "16 times 16 times 16 is 4096."
+            ],
+            "question": "The selector stops at side 6, so a cube of side 16 cannot be built. How many unit cubes would it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a cube far above the build cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 4096,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4096 unit cubes"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The stack cannot be built, so the rule has to be used.",
+              "18 times 18 times 18 is 5832."
+            ],
+            "question": "The selector stops at side 6, so a cube of side 18 cannot be built. How many unit cubes would it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a cube far above the build cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 5832,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5832 unit cubes"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The stack cannot be built, so the rule has to be used.",
+              "20 times 20 times 20 is 8000."
+            ],
+            "question": "The selector stops at side 6, so a cube of side 20 cannot be built. How many unit cubes would it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a cube far above the build cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "unit cubes",
+                "value": 8000,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8000 unit cubes"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The totals are 5832 for side 18, 13824 for side 24, 21952 for side 28, 35937 for side 33.",
+              "A bigger side always gives a bigger total, so ordering the totals orders the sides."
+            ],
+            "question": "None of these cubes can be built here. Put them in order of unit cube count, smallest first: side 33, side 24, side 18, side 28.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a cube far above the build cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "side 18",
+                  "side 24",
+                  "side 28",
+                  "side 33"
+                ]
+              }
+            },
+            "final_answer": "side 18, side 24, side 28, side 33"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The totals are 13824 for side 24, 27000 for side 30, 39304 for side 34, 59319 for side 39.",
+              "A bigger side always gives a bigger total, so ordering the totals orders the sides."
+            ],
+            "question": "None of these cubes can be built here. Put them in order of unit cube count, smallest first: side 39, side 30, side 24, side 34.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a cube far above the build cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "side 24",
+                  "side 30",
+                  "side 34",
+                  "side 39"
+                ]
+              }
+            },
+            "final_answer": "side 24, side 30, side 34, side 39"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Each layer is n by n, so it holds n squared cubes.",
+              "There are n layers, so the total is n squared times n, that is n times n times n."
+            ],
+            "question": "Write, in words or in symbols, the rule for the number of unit cubes in a cube of side n, and say why the layers explain it.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify why layers times cubes per layer gives the total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "n cubed",
+                  "n times n times n",
+                  "n x n x n",
+                  "n*n*n",
+                  "n^3",
+                  "n3"
+                ]
+              }
+            },
+            "final_answer": "n cubed, that is n times n times n"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Each layer is n by n, so it holds n squared cubes.",
+              "There are n layers, so the total is n squared times n, that is n times n times n."
+            ],
+            "question": "A classmate says a cube of side n needs 3 times n unit cubes. Write the rule that actually gives the total.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify why layers times cubes per layer gives the total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "n cubed",
+                  "n times n times n",
+                  "n x n x n",
+                  "n*n*n",
+                  "n^3",
+                  "n3"
+                ]
+              }
+            },
+            "final_answer": "n cubed, that is n times n times n"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Each layer is n by n, so it holds n squared cubes.",
+              "There are n layers, so the total is n squared times n, that is n times n times n."
+            ],
+            "question": "Complete the sentence: a cube of side n holds ___ unit cubes. Write the rule that fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify why layers times cubes per layer gives the total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "n cubed",
+                  "n times n times n",
+                  "n x n x n",
+                  "n*n*n",
+                  "n^3",
+                  "n3"
+                ]
+              }
+            },
+            "final_answer": "n cubed, that is n times n times n"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Each layer is n by n, so it holds n squared cubes.",
+              "There are n layers, so the total is n squared times n, that is n times n times n."
+            ],
+            "question": "Which of these rules give the correct unit cube count for a cube of every side n? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify why layers times cubes per layer gives the total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "3 times n",
+                  "misconception": "Reading the raised 3 as a multiplier."
+                },
+                {
+                  "id": "B",
+                  "text": "n plus n plus n",
+                  "misconception": "Reading cubing as repeated addition of the side."
+                },
+                {
+                  "id": "C",
+                  "text": "n times n times n"
+                },
+                {
+                  "id": "D",
+                  "text": "n cubed"
+                },
+                {
+                  "id": "E",
+                  "text": "n squared times n"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "n times n times n; n cubed; n squared times n"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Each layer is n by n, so it holds n squared cubes.",
+              "There are n layers, so the total is n squared times n, that is n times n times n."
+            ],
+            "question": "Which of these statements about a cube of side n are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Justify why layers times cubes per layer gives the total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the total is the number of faces on the outside",
+                  "misconception": "Counting the surface of the cube instead of the solid it encloses."
+                },
+                {
+                  "id": "B",
+                  "text": "each layer holds n squared unit cubes"
+                },
+                {
+                  "id": "C",
+                  "text": "there are n layers in the stack"
+                },
+                {
+                  "id": "D",
+                  "text": "cubing and tripling never agree at a whole side"
+                },
+                {
+                  "id": "E",
+                  "text": "the total is three times the side",
+                  "misconception": "Reading the raised 3 as a multiplier."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "each layer holds n squared unit cubes; there are n layers in the stack; cubing and tripling never agree at a whole side"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "drops one n by n layer of unit cubes onto the stack and flashes it",
+        "control": "Add layer"
+      },
+      {
+        "effect": "lifts the top layer away and lowers the total by n squared",
+        "control": "Remove layer"
+      },
+      {
+        "effect": "sets the side of the target cube and redraws the ghost outline",
+        "control": "Side length selector, 1 to 6"
+      },
+      {
+        "effect": "reveals or hides the finished cube the student is building towards",
+        "control": "Show the ghost outline"
+      },
+      {
+        "effect": "empties the stack, leaving the ghost outline in place",
+        "control": "Reset"
+      },
+      {
+        "effect": "checks the total, the side or the cube verdict and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the total while a prediction is still open, and never draw a layer that is not n by n. The total IS the answer and a non square layer is a lie about the solid.",
+      "scene": "Unit cubes in a fixed oblique projection, drawn back to front so overlap reads correctly. Built cubes carry the primary accent, the layer that has just completed flashes in the second accent, and the ghost outline of the finished cube stays a thin neutral stroke.",
+      "layout": "The stack fills the main panel with the three readouts in a single row directly beneath it. Add layer and remove layer sit as large buttons below the readouts on a 390 px frame and to the right on a wide frame. Every button keeps a 44 px hit target.",
+      "readouts": [
+        "Layers built, always on screen",
+        "Cubes per layer, which is n squared and does not move while layers are added",
+        "Total cubes on screen, live once the prediction has been committed"
+      ],
+      "animations": [
+        "Layer drop: a layer descends into place over 220 ms and flashes once on landing, so each layer is registered as one object of n squared cubes.",
+        "Layer removal: the top layer lifts and fades over 180 ms, and the total counts down by n squared rather than jumping, so the size of a layer is felt.",
+        "Side change: the ghost outline morphs to the new side over 260 ms while the stack empties, which makes plain that layers of the old size do not carry over."
+      ],
+      "scale_rule": "Unit cube size is derived from the panel width and n so the whole ghost outline fits with its labels legible; above 216 unit faces the individual cubes are dropped and the stack is drawn as a labelled outline."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The three readouts have to be watched moving together before the rule is stated, or side times side times side reads as three numbers multiplied for no reason"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A cube of side n holds n times n times n unit cubes, written n cubed",
+      "Each layer is n by n, so it holds n squared cubes, and there are n layers",
+      "Cubing and tripling agree at no whole side at all"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the side out of the question text (the first integer described as a side, an edge or a length) and set n to it. If the question states a total number of cubes or a volume instead, read that and set n to its integer cube root, building the stack only when the root is whole. The stack drawn must contain every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "n, the side of the cube",
+        "the total, when the question states one",
+        "layersBuilt, when the question freezes a partly built stack"
+      ],
+      "sceneless_rule": "A general claim with no side in it ('why is cubing not the same as multiplying by three?') has nothing to build. Render an authored, self consistent case that exhibits the claim, in this tool a side 4 stack at 64 cubes with the answer 12 drawn beside it as three separate edges, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "n",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 6",
+        "affects": "the side of the target cube and the size of every layer",
+        "default": 3
+      },
+      {
+        "name": "layersBuilt",
+        "step": 1,
+        "type": "number",
+        "range": "0 to n",
+        "affects": "how much of the stack is on screen and the running total",
+        "default": 0
+      },
+      {
+        "name": "showGhostOutline",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the finished cube is outlined before it is built",
+        "default": true
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast an auto build drops layer after layer",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S17.T17.C111",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the side on the selector and predict the total number of unit cubes. 2. Add one layer at a time and watch the three readouts move together. 3. Compare your prediction with the total that lands. 4. Hide the total and state it yourself for a new side. 5. For a side above 6, state the total from the rule, because the stack is not drawn. 6. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S17.T17.C111.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S17.T17.C111.2D1', toolKey: 'cube_stacker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S17.T17.C111.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

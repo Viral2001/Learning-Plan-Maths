@@ -1,0 +1,2677 @@
+{
+  "id": "M2.S4.T4.C22.2D1",
+  "type": "2d_tool",
+  "title": "Square Builder",
+  "context": "Class 8 NCERT Ganita Prakash ch 1 A Square and A Cube (Square Numbers and Square Roots). Build a square of tiles. Count it. Find the rule. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_square_builder",
+  "tool_name": "Square Builder",
+  "concept_id": "M2.S4.T4.C22",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Square Builder. Build a square of tiles. Count it. Find the rule. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens on a 4 by 4 grid with the tile count HIDDEN and asks the class to predict how many small tiles a side of 7 will hold. Beat 2 fills the square one row at a time and the count lands beside the guess. Beat 3 steps the side up once and lights the added L shaped border in the second colour, so what each step adds is watchable before anyone writes a rule. The agent advances with next() / prev() / gotoStep and can compose a beat with setSide, fillRows, highlightLShape and say. No drag: the agent cannot sweep a continuous control with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the side from its own numbers, shows the question, then reveals the filled square, the running n and n squared table and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags the side from 1 to 12, fills and empties the square, shows or hides the n and n squared table, and tests any rule they like against fresh values of n. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own square. Give the tile count for a stated side, give the side for a stated count, or type a rule for any side n. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the square that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class argues that seven squared is fourteen, and the square itself is asked to settle it",
+      "setting": "A plain working ground, the way squared paper sits on a desk, with the tile array as the only object on it",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the filled square or the rule test table that explains it."
+      },
+      "whatYouLearned": [
+        "A square of side n holds n times n tiles, written n squared",
+        "Squaring is not doubling; the two agree only at side 2",
+        "Stepping the side up by one adds 2n plus 1 tiles, so the growth is never fixed"
+      ]
+    },
+    "inputs": [
+      "n: the side of the square, 1 to 12",
+      "an optional predicted tile count, committed before the square redraws",
+      "an optional rule string in words or symbols, tested against fresh values of n"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the count",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the count",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a number before any tile is drawn, so the guess is the thing being tested",
+        "onScreen": "A square array of unit tiles on a plain ground, one drag handle on the right side and one on the bottom moving together. Filled tiles carry the primary accent; the L shaped border added by the last step carries the second accent; the outline stays a thin uniform stroke. Predict: the grid is drawn at side 7 as an empty outline with the count hidden. The class commits a tile count out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Side n, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Fill it row by row"
+        ],
+        "title": "Fill it row by row",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the count arrive as n rows of n, not as a block appearing",
+        "onScreen": "The square, the teacher caption, the prediction pad, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Fill: the square fills one row at a time, the count climbing with each row, and the true total lands beside the committed guess.",
+        "animation": "L shaped border: on a step up the two arms sweep out from the corner and the single corner tile lands last with one pulse, which is the moment 2n plus 1 becomes visible.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Tile count, live once the prediction has been committed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Step the side up"
+        ],
+        "title": "Step the side up",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the L shaped border, so the growth is watchable and doubling is ruled out by the picture",
+        "onScreen": "The square, the teacher caption, the prediction pad, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Step: the side moves from 7 to 8 and the added L shaped border lights in the second colour, two arms of 7 and one corner, so the step of 15 is seen rather than stated.",
+        "animation": "Prediction compare: the committed guess slides in beside the true count and the difference between them is drawn as a short bar rather than announced as right or wrong.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Tiles added by the last step, whenever the side has just changed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The side of the square is taken all the way down to 1. How many tiles does the square hold?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A single tile is a legal square, and 1 is the one side whose count does not grow.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the full solution and answer together.",
+        "animation": "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A square of side 1 is 1 row holding 1 tile. | 1 times 1 is 1, so squaring leaves 1 unmoved. | The figure is still a square: its width equals its height. Answer: 1 tile"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Is there any side from 1 to 12 whose tile count is exactly double the side?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Doubling agrees with squaring at one side and nowhere else.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the full solution and answer together.",
+        "animation": "L shaped border: on a step up the two arms sweep out from the corner and the single corner tile lands last with one pulse, which is the moment 2n plus 1 becomes visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The count is n times n and double the side is 2 times n. | n times n equals 2 times n only when n equals 2. | Side 2 holds 4 tiles, and double 2 is also 4. | Checking every side from 1 to 12 finds no other: side 3 holds 9 against 6, side 4 holds 16 against 8. Answer: Yes, exactly one: side 2, which holds 4 tiles"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A student says the square of side 7 holds 14 tiles. Can 14 tiles be arranged as a square?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The doubling answer is not merely wrong, it is not drawable.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the full solution and answer together.",
+        "animation": "Prediction compare: the committed guess slides in beside the true count and the difference between them is drawn as a short bar rather than announced as right or wrong.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A square of side 3 holds 9 tiles and a square of side 4 holds 16 tiles. | 14 falls between 9 and 16, so no whole side gives 14. | The true count for side 7 is 7 times 7, which is 49. Answer: No: 14 lies between 9 and 16, so it cannot be drawn as a square; side 7 holds 49"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "Above side 12 the tool draws the outline only. For side 25, how many tiles, and why can you not count them?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The rule outlives the picture.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the full solution and answer together.",
+        "animation": "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The render cap is 144 tiles, which is side 12, so above that no individual tiles are drawn. | 25 times 25 is 625. | 625 is far above the cap, so the count has to come from the rule rather than from counting. Answer: 625 tiles, and the tiles are not drawn above the 144 tile cap"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "The typed rule n plus n is run at n equal to 5, 9 and 25. What does the table show?"
+        ],
+        "title": "ML5 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Agreement at a single value is not a rule.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the full solution and answer together.",
+        "animation": "L shaped border: on a step up the two arms sweep out from the corner and the single corner tile lands last with one pulse, which is the moment 2n plus 1 becomes visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: At n equal to 5 the rule gives 10 while the true count is 25. | At n equal to 9 the rule gives 18 while the true count is 81. | At n equal to 25 the rule gives 50 while the true count is 625. | All three rows disagree, even though the rule is right at n equal to 2. Answer: All three rows disagree: 10 against 25, 18 against 81, and 50 against 625"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count the tiles of a square of stated side. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "L shaped border: on a step up the two arms sweep out from the corner and the single corner tile lands last with one pulse, which is the moment 2n plus 1 becomes visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge a claim about how the tile count changes when the side changes. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Prediction compare: the committed guess slides in beside the true count and the difference between them is drawn as a short bar rather than announced as right or wrong.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the side of a square holding a stated tile count. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether a stated tile count can be a square at all. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "L shaped border: on a step up the two arms sweep out from the corner and the single corner tile lands last with one pulse, which is the moment 2n plus 1 becomes visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Use the rule for a square above the render cap. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Prediction compare: the committed guess slides in beside the true count and the difference between them is drawn as a short bar rather than announced as right or wrong.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State and defend the rule for the tile count of any side n. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Side handle drag, 1 to 12",
+            "action": "sets the side of the square; width and height move together so the figure stays square"
+          },
+          {
+            "label": "Prediction number box, 1 to 400",
+            "action": "commits a tile count before the square fills, and locks once committed"
+          },
+          {
+            "label": "Fill / Clear",
+            "action": "fills the square one row at a time, or empties it to count again"
+          },
+          {
+            "label": "Show the n and n squared table",
+            "action": "reveals or hides the running table beside the square"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the count, the side or the rule and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The square, every control, the n and n squared table, no score and no question. A square of side 4, filled, with the table visible and every control live.",
+        "animation": "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write n squared, read as 'n squared' or 'n to the power 2'. The raised 2 counts how many factors of n are multiplied, it is not a multiplier.",
+      "statement": "A square of side n is an n by n array of unit tiles, so it holds n times n tiles. That count is written n squared. Because the figure is a square, width always equals height, so one number n fixes the whole picture and the tile count follows from it.",
+      "prerequisites": [
+        "multiplication as an array",
+        "area of a rectangle as length times breadth from Class 7"
+      ],
+      "misconceptions": [
+        "Squaring read as doubling, so 7 squared is taken as 14. The array makes 14 impossible to draw as a square.",
+        "Reading the raised 2 as 'times 2' rather than as a count of equal factors."
+      ],
+      "why_it_is_true": "Filling the square row by row gives n rows of n tiles, which is n added to itself n times, that is n times n. Stepping the side from n to n plus 1 adds an L shaped border of two arms of n and one corner tile, so the count grows by 2n plus 1 and never by a fixed amount, which is exactly why doubling cannot be the rule.",
+      "worked_numbers": [
+        "side 4 gives 4 rows of 4, so 16 tiles; doubling would have said 8.",
+        "side 7 gives 49 tiles; the doubling answer 14 is smaller than one row of the square plus its neighbour.",
+        "side 12 gives 144 tiles, the largest square the grid draws before it switches to an outline."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Floor tiles laid in a square patch of a courtyard",
+        "A carrom board's squared playing area",
+        "Seats arranged in equal rows and columns for a school assembly"
+      ],
+      "textbook": [
+        "The n by n array as the picture of a square number",
+        "The running table of n against n squared",
+        "The square numbers 1, 4, 9, 16 read off the array"
+      ]
+    },
+    "toolName": "Square Builder",
+    "placement": {
+      "beat": "Observe",
+      "where": "Opens the square. The student watches the array fill and commits a tile count before the rule n squared is written down anywhere."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the count",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Fill it row by row",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Step the side up",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A single tile is a legal square, and 1 is the one side whose count does not grow.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Doubling agrees with squaring at one side and nowhere else.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The doubling answer is not merely wrong, it is not drawable.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The rule outlives the picture.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Agreement at a single value is not a rule.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setSide": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "testRule": [
+        "n squared",
+        "n times n",
+        "n plus n",
+        "2 times n"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setSide": {
+          "max": 12,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "fillRows": {
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "commitPrediction": {
+          "max": 400,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setSideOutcomes": {
+        "1": "a single tile, count 1",
+        "4": "16 tiles, the opening square",
+        "7": "49 tiles, the side the doubling error is argued on",
+        "8": "64 tiles, one step up from 7, adding an L of 15",
+        "12": "144 tiles, the largest square drawn with tiles"
+      },
+      "highlightTargets": [
+        "square",
+        "lastRow",
+        "lShape",
+        "sideHandle",
+        "countReadout",
+        "ruleTable",
+        "predictionPad"
+      ],
+      "testRuleOutcomes": {
+        "n plus n": "gives 10, 18 and 50 against 25, 81 and 625, so all three rows disagree",
+        "2 times n": "the same three disagreements as n plus n",
+        "n squared": "agrees at n equal to 5, 9 and 25",
+        "n times n": "agrees at n equal to 5, 9 and 25"
+      }
+    },
+    "answer_key": {
+      "worked": "A square of side n holds n times n tiles, written n squared. The count is the area of the square in unit tiles.",
+      "practice": "Computed per item at runtime from the drawn square: the tile count for the stated side, the side for the stated count, or whether the typed rule agrees with n squared at every tested n.",
+      "precision": "Integer arithmetic only. No floating point value decides a tile count or a side, and no rule is graded by string comparison.",
+      "ground_truth": "tiles(n) = n * n, computed as an integer product. side(t) = the integer s with s*s === t, found by integer search, or null when no such s exists. ruleAgrees(text) = parse the typed rule to a small expression tree and evaluate it at n = 5, 9 and 25, comparing each value with n*n."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Side 1",
+        "tool_behaviour": "A single tile. It is a legal square and the smallest one, and the table starts at 1 and 1 so the student sees that squaring leaves 1 unmoved. Never treat it as an empty scene."
+      },
+      {
+        "case": "A tile count that is not a perfect square",
+        "tool_behaviour": "The tool refuses to draw it as a square and says why, showing the two whole sides it falls between. It never rounds a side to make the picture work."
+      },
+      {
+        "case": "Side above 12",
+        "tool_behaviour": "The grid is drawn as an outline with the side labelled and no individual tiles, so counting is impossible and the rule has to be used. The tool says on screen that the tiles are not drawn."
+      },
+      {
+        "case": "A rule that happens to agree at one n",
+        "tool_behaviour": "Agreement at a single value never closes the stage. The rule is run at n equal to 5, 9 and 25 and the first row that disagrees is named, because one case is not a proof."
+      },
+      {
+        "case": "A prediction typed before any side is chosen",
+        "tool_behaviour": "The prediction box stays locked until a side is set, so a guess is always a guess about a stated square rather than about nothing."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 12,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'count_tiles', n:number} | {kind:'find_side', tiles:number} | {kind:'state_rule', testAt:number[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showTable": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the running table of n against n squared beside the square. Hidden in Stage 3 so the rule has to be used rather than read off."
+        },
+        "startingSide": {
+          "type": "number",
+          "default": "4",
+          "description": "The side the square opens on, clamped 1 to 12."
+        }
+      }
+    },
+    "constraints": [
+      "The figure stays a square at every moment: width always equals height, and a drag that would separate them is refused rather than corrected silently.",
+      "Tiles stay whole and non overlapping. No partial tile is ever drawn to make a count come out.",
+      "The tile count is computed as an integer product n * n, never accumulated by counting rendered rects, so a redraw cannot drift.",
+      "Render is capped at 144 tiles. Above a side of 12 the square switches to a labelled outline and the tool says the tiles are not drawn.",
+      "A typed rule is parsed to a small expression tree and evaluated numerically, never passed to eval, so 2n plus 1 style input is safe and n times n and n squared both pass."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The square, the teacher caption, the prediction pad, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the grid is drawn at side 7 as an empty outline with the count hidden. The class commits a tile count out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Fill: the square fills one row at a time, the count climbing with each row, and the true total lands beside the committed guess.",
+          "Step: the side moves from 7 to 8 and the added L shaped border lights in the second colour, two arms of 7 and one corner, so the step of 15 is seen rather than stated."
+        ],
+        "done_when": "Beat 3 has been reached and the L shaped border is on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A square of side 7 drawn as an empty outline, the count hidden, the table hidden, the predict pad open on 'Slide the side to 7. How many small tiles will the square hold?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A single tile is a legal square, and 1 is the one side whose count does not grow.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a square must hold more than one tile before it counts as a square."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Doubling agrees with squaring at one side and nowhere else.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Squaring read as doubling, which survives precisely because side 2 keeps confirming it."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The doubling answer is not merely wrong, it is not drawable.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Squaring read as doubling, that is 7 squared taken as 14."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The rule outlives the picture.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the count is always something you can get by counting."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Agreement at a single value is not a rule.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "The empirical proof scheme: treating a few checked cases as a proof."
+            }
+          ]
+        },
+        "shows": "One worked item: the square, the question, then the full solution and answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: side 4, side 7, the count 81 read backwards to its side, side 25 in outline mode, and the rule for any side n.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its square already built from the question's own numbers."
+      },
+      "normal": {
+        "shows": "The square, every control, the n and n squared table, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A square of side 4, filled, with the table visible and every control live.",
+        "play_modes": [
+          "DOUBLING HUNT: find every side from 1 to 12 whose tile count is double the side, then say why the list cannot be longer.",
+          "L SHAPE HUNT: step the side up three times and name the size of each new border before it lights.",
+          "RULE BREAKER: find a rule that survives n equal to 5 and fails by n equal to 25.",
+          "BUILD YOUR OWN: set any side in range, predict the count, then let the tool check the prediction."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Count the tiles of a square of stated side"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge a claim about how the tile count changes when the side changes"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Give the side of a square holding a stated tile count"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether a stated tile count can be a square at all"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Use the rule for a square above the render cap"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State and defend the rule for the tile count of any side n"
+            }
+          ]
+        },
+        "shows": "The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the filled square or the rule test table that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, square built, count hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag the side handle",
+        "feedback": "The side readout and the tile count update together, so the student sees which number they changed and which one followed.",
+        "response": "The square redraws at the new side with width and height locked together, and the table gains a row for the new n."
+      },
+      {
+        "trigger": "Commit a predicted tile count",
+        "feedback": "prediction_made fires; the true count animates in next to the guess and the gap between them is named, not scored.",
+        "response": "The prediction is stored verbatim and the square then fills row by row beside it."
+      },
+      {
+        "trigger": "Step the side up by one",
+        "feedback": "The readout states how many tiles were added, so the growing step is visible and doubling is ruled out by the picture.",
+        "response": "The added L shaped border draws in the second colour, its two arms and single corner tile counted separately."
+      },
+      {
+        "trigger": "Type a rule for any side n",
+        "feedback": "A table of rule value against true value appears with disagreeing rows marked, and the first disagreement is named in words.",
+        "response": "The rule is parsed and evaluated at n equal to 5, 9 and 25 against the true value."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the filled square open as the explanation; wrong replays the fill with the student's number shown alongside the true one.",
+        "response": "The item's count or side is checked against the tool's own ground truth on the drawn square."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "n",
+        "tiles",
+        "filledRows",
+        "prediction",
+        "predictionMade",
+        "ruleText",
+        "ruleTestRows",
+        "showTable",
+        "outlineMode",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setSide(n)",
+          "fillRows(k)",
+          "fillAll()",
+          "clearFill()",
+          "highlightLShape(on)",
+          "showTable(on)",
+          "testRule(text)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example setting the side a child names and filling it row by row to settle an argument."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setSide(n)",
+        "fillRows(k)",
+        "fillAll()",
+        "clearFill()",
+        "highlightLShape(on)",
+        "showTable(on)",
+        "testRule(text)",
+        "predict(count)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Square Builder",
+      "learn": "Learn · Square Builder",
+      "normal": "Free Play · Square Builder",
+      "practice": "Practice · Square Builder"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S4.T4.C22.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student predicts and then verifies the tile count of an n by n square, and writes n squared as a rule that survives testing at n equal to 5, 9 and 25.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "A square of side 1 is 1 row holding 1 tile.",
+              "1 times 1 is 1, so squaring leaves 1 unmoved.",
+              "The figure is still a square: its width equals its height."
+            ],
+            "answer": "1 tile",
+            "method": "Reason about the smallest square the tool can draw",
+            "category": "Edge Case",
+            "question": "The side of the square is taken all the way down to 1. How many tiles does the square hold?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Reason about the smallest square the tool can draw",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A single tile is a legal square, and 1 is the one side whose count does not grow.",
+            "difficulty": "Easy",
+            "misconception": "Believing a square must hold more than one tile before it counts as a square.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The count is n times n and double the side is 2 times n.",
+              "n times n equals 2 times n only when n equals 2.",
+              "Side 2 holds 4 tiles, and double 2 is also 4.",
+              "Checking every side from 1 to 12 finds no other: side 3 holds 9 against 6, side 4 holds 16 against 8."
+            ],
+            "answer": "Yes, exactly one: side 2, which holds 4 tiles",
+            "method": "Search a bounded range for a side where doubling and squaring agree",
+            "category": "Edge Case",
+            "question": "Is there any side from 1 to 12 whose tile count is exactly double the side?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Search a bounded range for a side where doubling and squaring agree",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Doubling agrees with squaring at one side and nowhere else.",
+            "difficulty": "Medium",
+            "misconception": "Squaring read as doubling, which survives precisely because side 2 keeps confirming it.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "A square of side 3 holds 9 tiles and a square of side 4 holds 16 tiles.",
+              "14 falls between 9 and 16, so no whole side gives 14.",
+              "The true count for side 7 is 7 times 7, which is 49."
+            ],
+            "answer": "No: 14 lies between 9 and 16, so it cannot be drawn as a square; side 7 holds 49",
+            "method": "Decide whether a claimed tile count can be drawn as a square at all",
+            "category": "Edge Case",
+            "question": "A student says the square of side 7 holds 14 tiles. Can 14 tiles be arranged as a square?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a claimed tile count can be drawn as a square at all",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The doubling answer is not merely wrong, it is not drawable.",
+            "difficulty": "Medium",
+            "misconception": "Squaring read as doubling, that is 7 squared taken as 14.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The render cap is 144 tiles, which is side 12, so above that no individual tiles are drawn.",
+              "25 times 25 is 625.",
+              "625 is far above the cap, so the count has to come from the rule rather than from counting."
+            ],
+            "answer": "625 tiles, and the tiles are not drawn above the 144 tile cap",
+            "method": "Use the rule where the picture stops being drawn",
+            "category": "Edge Case",
+            "question": "Above side 12 the tool draws the outline only. For side 25, how many tiles, and why can you not count them?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Use the rule where the picture stops being drawn",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The rule outlives the picture.",
+            "difficulty": "Hard",
+            "misconception": "Believing the count is always something you can get by counting.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "At n equal to 5 the rule gives 10 while the true count is 25.",
+              "At n equal to 9 the rule gives 18 while the true count is 81.",
+              "At n equal to 25 the rule gives 50 while the true count is 625.",
+              "All three rows disagree, even though the rule is right at n equal to 2."
+            ],
+            "answer": "All three rows disagree: 10 against 25, 18 against 81, and 50 against 625",
+            "method": "Test a proposed rule against several values instead of one",
+            "category": "Edge Case",
+            "question": "The typed rule n plus n is run at n equal to 5, 9 and 25. What does the table show?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Test a proposed rule against several values instead of one",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Agreement at a single value is not a rule.",
+            "difficulty": "Hard",
+            "misconception": "The empirical proof scheme: treating a few checked cases as a proof.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "A square of side 3 is 3 rows of 3 tiles.",
+              "3 times 3 is 9."
+            ],
+            "question": "A square is built with side 3. How many small tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the tiles of a square of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9 tiles"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "A square of side 4 is 4 rows of 4 tiles.",
+              "4 times 4 is 16."
+            ],
+            "question": "A square is built with side 4. How many small tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the tiles of a square of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 16,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "16 tiles"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "A square of side 6 is 6 rows of 6 tiles.",
+              "6 times 6 is 36."
+            ],
+            "question": "A square is built with side 6. How many small tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the tiles of a square of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 36,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "36 tiles"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "A square of side 8 is 8 rows of 8 tiles.",
+              "8 times 8 is 64."
+            ],
+            "question": "A square is built with side 8. How many small tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the tiles of a square of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64 tiles"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "A square of side 11 is 11 rows of 11 tiles.",
+              "11 times 11 is 121."
+            ],
+            "question": "A square is built with side 11. How many small tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the tiles of a square of stated side"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 200,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 121,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "121 tiles"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "A square of side 4 holds 16 tiles and a square of side 5 holds 25 tiles.",
+              "25 minus 16 is 9.",
+              "The added strip is a row of 4, a column of 4 and one corner tile."
+            ],
+            "question": "The side of a square grows from 4 to 5. A student says that because the side went up by 1, the tile count also goes up by 1. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about how the tile count changes when the side changes"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It grows by 9, adding a row, a column and one corner tile."
+                },
+                {
+                  "id": "B",
+                  "text": "It grows by 1, because the side grew by 1.",
+                  "misconception": "Reading the tile count as changing at the same rate as the side."
+                },
+                {
+                  "id": "C",
+                  "text": "It doubles, because the square is bigger.",
+                  "misconception": "Treating any increase in size as a doubling of the count."
+                },
+                {
+                  "id": "D",
+                  "text": "It grows by 4, because one new row is added.",
+                  "misconception": "Counting the new row but forgetting the new column and the corner tile."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It grows by 9, adding a row, a column and one corner tile."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "A square of side 6 holds 36 tiles and a square of side 7 holds 49 tiles.",
+              "49 minus 36 is 13.",
+              "The added strip is a row of 6, a column of 6 and one corner tile."
+            ],
+            "question": "The side of a square grows from 6 to 7. A student says that because the side went up by 1, the tile count also goes up by 1. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about how the tile count changes when the side changes"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It grows by 1, because the side grew by 1.",
+                  "misconception": "Reading the tile count as changing at the same rate as the side."
+                },
+                {
+                  "id": "B",
+                  "text": "It grows by 13, adding a row, a column and one corner tile."
+                },
+                {
+                  "id": "C",
+                  "text": "It doubles, because the square is bigger.",
+                  "misconception": "Treating any increase in size as a doubling of the count."
+                },
+                {
+                  "id": "D",
+                  "text": "It grows by 6, because one new row is added.",
+                  "misconception": "Counting the new row but forgetting the new column and the corner tile."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "It grows by 13, adding a row, a column and one corner tile."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "A square of side 2 holds 4 tiles and a square of side 3 holds 9 tiles.",
+              "9 minus 4 is 5.",
+              "The added strip is a row of 2, a column of 2 and one corner tile."
+            ],
+            "question": "The side of a square grows from 2 to 3. A student says that because the side went up by 1, the tile count also goes up by 1. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about how the tile count changes when the side changes"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It grows by 1, because the side grew by 1.",
+                  "misconception": "Reading the tile count as changing at the same rate as the side."
+                },
+                {
+                  "id": "B",
+                  "text": "It doubles, because the square is bigger.",
+                  "misconception": "Treating any increase in size as a doubling of the count."
+                },
+                {
+                  "id": "C",
+                  "text": "It grows by 5, adding a row, a column and one corner tile."
+                },
+                {
+                  "id": "D",
+                  "text": "It grows by 2, because one new row is added.",
+                  "misconception": "Counting the new row but forgetting the new column and the corner tile."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It grows by 5, adding a row, a column and one corner tile."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "A square of side 9 holds 81 tiles and a square of side 10 holds 100 tiles.",
+              "100 minus 81 is 19.",
+              "The added strip is a row of 9, a column of 9 and one corner tile."
+            ],
+            "question": "The side of a square grows from 9 to 10. A student says that because the side went up by 1, the tile count also goes up by 1. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about how the tile count changes when the side changes"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It grows by 1, because the side grew by 1.",
+                  "misconception": "Reading the tile count as changing at the same rate as the side."
+                },
+                {
+                  "id": "B",
+                  "text": "It doubles, because the square is bigger.",
+                  "misconception": "Treating any increase in size as a doubling of the count."
+                },
+                {
+                  "id": "C",
+                  "text": "It grows by 9, because one new row is added.",
+                  "misconception": "Counting the new row but forgetting the new column and the corner tile."
+                },
+                {
+                  "id": "D",
+                  "text": "It grows by 19, adding a row, a column and one corner tile."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It grows by 19, adding a row, a column and one corner tile."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "A square of side 5 holds 25 tiles and a square of side 6 holds 36 tiles.",
+              "36 minus 25 is 11.",
+              "The added strip is a row of 5, a column of 5 and one corner tile."
+            ],
+            "question": "Increasing the side of a square from 5 to 6 increases its tile count by 1.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about how the tile count changes when the side changes"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: the count grows by 11"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 100.",
+              "10 times 10 is 100."
+            ],
+            "question": "A square holds 100 tiles. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square holding a stated tile count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles per side",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 169.",
+              "13 times 13 is 169."
+            ],
+            "question": "A square holds 169 tiles. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square holding a stated tile count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles per side",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "13"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 196.",
+              "14 times 14 is 196."
+            ],
+            "question": "A square holds 196 tiles. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square holding a stated tile count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles per side",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 256.",
+              "16 times 16 is 256."
+            ],
+            "question": "A square holds 256 tiles. What is its side?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square holding a stated tile count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles per side",
+                "value": 16,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "16"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Look for the whole number s with s times s equal to 289.",
+              "17 times 17 is 289."
+            ],
+            "question": "A square of side ___ holds 289 tiles.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Give the side of a square holding a stated tile count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "17"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "17"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "6 times 6 is 36.",
+              "7 times 7 is 49.",
+              "44 falls between 36 and 49, so no whole side gives it."
+            ],
+            "question": "44 tiles can be arranged as a square with none left over.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated tile count can be a square at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 44 lies between 36 and 49"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "9 times 9 is 81.",
+              "So 81 tiles make a square of side 9."
+            ],
+            "question": "81 tiles can be arranged as a square with none left over.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated tile count can be a square at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "Yes, a square of side 9"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "9 times 9 is 81.",
+              "10 times 10 is 100.",
+              "90 falls between 81 and 100, so no whole side gives it."
+            ],
+            "question": "90 tiles can be arranged as a square with none left over.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated tile count can be a square at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "No: 90 lies between 81 and 100"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "12 times 12 is 144.",
+              "So 144 tiles make a square of side 12."
+            ],
+            "question": "Can 144 tiles be arranged as a square, with no tile left over and none split?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated tile count can be a square at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because 144 is large enough to rearrange.",
+                  "misconception": "Judging squareness by size rather than by structure."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 144 does not end in a square looking digit.",
+                  "misconception": "Judging squareness by the look of the number."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it is not in the times table shown.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, side 12"
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, side 12"
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "12 times 12 is 144.",
+              "13 times 13 is 169.",
+              "150 falls between 144 and 169, so no whole side gives it."
+            ],
+            "question": "Can 150 tiles be arranged as a square, with no tile left over and none split?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated tile count can be a square at all"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, it lies between 144 and 169"
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because 150 is an even number.",
+                  "misconception": "Judging squareness by parity rather than by structure."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because 150 is large enough to rearrange.",
+                  "misconception": "Judging squareness by size rather than by structure."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because 150 does not end in a square looking digit.",
+                  "misconception": "Judging squareness by the look of the number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No, it lies between 144 and 169"
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The tiles cannot be counted, so the rule has to be used.",
+              "15 times 15 is 225."
+            ],
+            "question": "Above side 12 the tool draws an outline only. A square is drawn with side 15 and its tiles are not shown. How many tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a square above the render cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 225,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "225 tiles"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The tiles cannot be counted, so the rule has to be used.",
+              "18 times 18 is 324."
+            ],
+            "question": "Above side 12 the tool draws an outline only. A square is drawn with side 18 and its tiles are not shown. How many tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a square above the render cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 324,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "324 tiles"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The tiles cannot be counted, so the rule has to be used.",
+              "20 times 20 is 400."
+            ],
+            "question": "Above side 12 the tool draws an outline only. A square is drawn with side 20 and its tiles are not shown. How many tiles does it hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a square above the render cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "tiles",
+                "value": 400,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "400 tiles"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The counts are 625 for side 25, 900 for side 30, 1024 for side 32, 1521 for side 39.",
+              "Ordering the counts orders the sides, because a bigger side always gives a bigger count."
+            ],
+            "question": "Above side 12 the tiles are not drawn. Put these squares in order of tile count, smallest first: side 32, side 25, side 39, side 30.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a square above the render cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "side 25",
+                  "side 30",
+                  "side 32",
+                  "side 39"
+                ]
+              }
+            },
+            "final_answer": "side 25, side 30, side 32, side 39"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The counts are 1225 for side 35, 1600 for side 40, 1764 for side 42, 2401 for side 49.",
+              "Ordering the counts orders the sides, because a bigger side always gives a bigger count."
+            ],
+            "question": "Above side 12 the tiles are not drawn. Put these squares in order of tile count, smallest first: side 42, side 35, side 49, side 40.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Use the rule for a square above the render cap"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "side 35",
+                  "side 40",
+                  "side 42",
+                  "side 49"
+                ]
+              }
+            },
+            "final_answer": "side 35, side 40, side 42, side 49"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "The square is n rows of n tiles.",
+              "n rows of n is n times n, which is written n squared."
+            ],
+            "question": "Write, in words or in symbols, the rule for the number of tiles in a square of side n.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State and defend the rule for the tile count of any side n"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "n squared",
+                  "n times n",
+                  "n x n",
+                  "n*n",
+                  "n^2",
+                  "n2"
+                ]
+              }
+            },
+            "final_answer": "n squared, that is n times n"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "The square is n rows of n tiles.",
+              "n rows of n is n times n, which is written n squared."
+            ],
+            "question": "A classmate says a square of side n holds 2 times n tiles. Write the rule that actually gives the count.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State and defend the rule for the tile count of any side n"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "n squared",
+                  "n times n",
+                  "n x n",
+                  "n*n",
+                  "n^2",
+                  "n2"
+                ]
+              }
+            },
+            "final_answer": "n squared, that is n times n"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "The square is n rows of n tiles.",
+              "n rows of n is n times n, which is written n squared."
+            ],
+            "question": "Complete the sentence: a square of side n holds ___ tiles. Write the rule that fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State and defend the rule for the tile count of any side n"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "n squared",
+                  "n times n",
+                  "n x n",
+                  "n*n",
+                  "n^2",
+                  "n2"
+                ]
+              }
+            },
+            "final_answer": "n squared, that is n times n"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "The square is n rows of n tiles.",
+              "n rows of n is n times n, which is written n squared."
+            ],
+            "question": "Which of these rules give the correct tile count for a square of every side n? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State and defend the rule for the tile count of any side n"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "n plus n",
+                  "misconception": "Squaring read as doubling."
+                },
+                {
+                  "id": "B",
+                  "text": "2 times n",
+                  "misconception": "Reading the raised 2 as a multiplier rather than as a count of factors."
+                },
+                {
+                  "id": "C",
+                  "text": "n times n"
+                },
+                {
+                  "id": "D",
+                  "text": "n squared"
+                },
+                {
+                  "id": "E",
+                  "text": "n to the power 2"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "n times n; n squared; n to the power 2"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "The square is n rows of n tiles.",
+              "n rows of n is n times n, which is written n squared."
+            ],
+            "question": "Which of these statements about a square of side n are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State and defend the rule for the tile count of any side n"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "doubling and squaring agree for every n",
+                  "misconception": "Squaring read as doubling."
+                },
+                {
+                  "id": "B",
+                  "text": "the count is n rows of n"
+                },
+                {
+                  "id": "C",
+                  "text": "the count grows by 2n plus 1 when the side grows by 1"
+                },
+                {
+                  "id": "D",
+                  "text": "doubling and squaring agree only at n equal to 2"
+                },
+                {
+                  "id": "E",
+                  "text": "the count grows by 1 when the side grows by 1",
+                  "misconception": "Reading the count as changing at the same rate as the side."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "the count is n rows of n; the count grows by 2n plus 1 when the side grows by 1; doubling and squaring agree only at n equal to 2"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "sets the side of the square; width and height move together so the figure stays square",
+        "control": "Side handle drag, 1 to 12"
+      },
+      {
+        "effect": "commits a tile count before the square fills, and locks once committed",
+        "control": "Prediction number box, 1 to 400"
+      },
+      {
+        "effect": "fills the square one row at a time, or empties it to count again",
+        "control": "Fill / Clear"
+      },
+      {
+        "effect": "reveals or hides the running table beside the square",
+        "control": "Show the n and n squared table"
+      },
+      {
+        "effect": "runs the typed rule at n equal to 5, 9 and 25 and marks the rows that disagree",
+        "control": "Rule entry box and Test my rule"
+      },
+      {
+        "effect": "checks the count, the side or the rule and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the tile count, the table or the rule while a prediction is still open. The count IS the answer.",
+      "scene": "A square array of unit tiles on a plain ground, one drag handle on the right side and one on the bottom moving together. Filled tiles carry the primary accent; the L shaped border added by the last step carries the second accent; the outline stays a thin uniform stroke.",
+      "layout": "Square fills the main panel with the side readout above it and the tile count directly beneath. The n and n squared table sits to the right on a wide frame and collapses to a single scrolling strip under the square on a 390 px frame.",
+      "readouts": [
+        "Side n, always on screen",
+        "Tile count, live once the prediction has been committed",
+        "Tiles added by the last step, whenever the side has just changed"
+      ],
+      "animations": [
+        "Row fill: each row of tiles fades in left to right over 180 ms, staggered 60 ms per row, so the count reads as n groups of n rather than as a block appearing.",
+        "L shaped border: on a step up the two arms sweep out from the corner and the single corner tile lands last with one pulse, which is the moment 2n plus 1 becomes visible.",
+        "Prediction compare: the committed guess slides in beside the true count and the difference between them is drawn as a short bar rather than announced as right or wrong."
+      ],
+      "scale_rule": "Tile size is derived from the panel width and n so every tile stays at least 12 px on a side; above a side of 12 the tiles are dropped entirely and the square is drawn as a labelled outline rather than shrunk further."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The array has to be seen filling before n squared is written down, or the rule arrives as a symbol to memorise rather than as a count the student has just made"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A square of side n holds n times n tiles, written n squared",
+      "The raised 2 counts how many equal factors are multiplied; it is not a multiplier",
+      "Stepping the side from n to n plus 1 adds 2n plus 1 tiles, never a fixed amount"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the side out of the question text (the first integer described as a side, an edge or a length) and set n to it. If the question states a tile count or an area instead, read that and set n to its integer square root, drawing the square only when the root is whole. The square drawn must contain every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "n, the side of the square",
+        "the tile count, when the question states one",
+        "outlineMode, when the side is above 12"
+      ],
+      "sceneless_rule": "A general claim with no side in it ('why can a square number never be double its side?') has nothing to draw. Render an authored, self consistent case that exhibits the claim, in this tool a side 7 square with its 49 tiles and the doubling answer 14 marked as a short row beside it, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "n",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 12",
+        "affects": "the side of the square, and so the whole tile count",
+        "default": 4
+      },
+      {
+        "name": "prediction",
+        "type": "number|null",
+        "range": "1 to 400",
+        "affects": "the committed guess shown beside the true count",
+        "default": null
+      },
+      {
+        "name": "showTable",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the running n and n squared table is on screen",
+        "default": true
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast the square fills row by row",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S4.T4.C22",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the side that is set, and type your predicted tile count before anything fills. 2. Fill the square and watch the count climb one row at a time. 3. Compare your prediction with the count that lands beside it. 4. Step the side up by one and name the size of the border that is added. 5. Show the table and read off how the counts grow. 6. Type a rule for any side n and test it; a rule that fails at one value is not a rule. 7. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M2.S4.T4.C22.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S4.T4.C22.2D1', toolKey: 'square_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S4.T4.C22.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}
