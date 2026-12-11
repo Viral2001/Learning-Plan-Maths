@@ -1,0 +1,165 @@
+{
+  "id": "M2.S30.T30.C135.2D1",
+  "type": "2d_tool",
+  "title": "Exterior Angle Explorer",
+  "context": "Class 7 NCERT Ganita Prakash ch 7 A Tale of Three Intersecting Lines (Triangles from Angles). Drag the dot. Slide two angles into the outside angle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_exterior_angle_explorer",
+  "tool_name": "Exterior Angle Explorer",
+  "concept_id": "M2.S30.T30.C135",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Exterior Angle Explorer. Drag the dot. Slide two angles into the outside angle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "An exterior angle and the interior angle next to it make a straight angle, so the exterior angle equals the sum of the two opposite interior angles.",
+    "title": "Exterior Angle Explorer",
+    "screen": "A triangle with one side extended; sliders for two interior angles; the exterior angle marked; a readout of the two opposite angles added and the exterior angle side by side.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_exterior_angle_explorer",
+    "feedback": [
+      "The two opposite angles slide next to the exterior angle to show they fill it.",
+      "A mismatch is flagged with the angle sum.",
+      "The straight angle at the vertex is shown."
+    ],
+    "done_when": "All six cards are done and the match is stated.",
+    "challenges": [
+      "Angles 50 and 60.",
+      "Angles 35 and 45.",
+      "Angles 90 and 30.",
+      "Angles 70 and 20.",
+      "Exterior angle 120 and one opposite angle 80.",
+      "Predict the exterior angle for 25 and 65."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which angle makes a straight angle with the exterior angle?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Use the angle sum to find the third interior angle first."
+      },
+      {
+        "rung": "specific",
+        "text": "Subtract the third interior angle from 180."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The steps are shown and the exterior angle matches the sum of the two opposite angles; a new card follows."
+      }
+    ],
+    "shared_state": [
+      "angleA",
+      "angleB",
+      "exterior",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Set two interior angles.",
+      "Read the exterior angle.",
+      "Add the two opposite angles and compare.",
+      "Try different angles to see whether the match always holds."
+    ],
+    "misconceptions": [
+      "M_EXTERIOR_ANGLE"
+    ],
+    "tool_questions": [
+      "Angles 50 and 60.",
+      "Angles 35 and 45.",
+      "Angles 90 and 30.",
+      "Angles 70 and 20.",
+      "Exterior angle 120 and one opposite angle 80.",
+      "Predict the exterior angle for 25 and 65."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S30.T30.C135",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "An exterior angle and the interior angle next to it make a straight angle, so the exterior angle equals the sum of the two opposite interior angles.",
+  "toolId": "M2.S30.T30.C135.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S30.T30.C135.2D1', toolKey: 'exterior_angle_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S30.T30.C135.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

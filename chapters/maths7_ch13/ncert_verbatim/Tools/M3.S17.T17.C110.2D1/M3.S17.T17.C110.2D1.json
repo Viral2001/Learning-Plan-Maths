@@ -1,0 +1,167 @@
+{
+  "id": "M3.S17.T17.C110.2D1",
+  "type": "2d_tool",
+  "title": "Clustered Bar Graph Reader",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling) (Visualising Data). Read the scale first. Then read the bars. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_bar_reader",
+  "tool_name": "Clustered Bar Graph Reader",
+  "concept_id": "M3.S17.T17.C110",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Clustered Bar Graph Reader. Read the scale first. Then read the bars. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A clustered bar graph is read in two steps: identify the organisation and the scale, then infer. Each bar is read as an estimate against the guidelines, and only what the bars can show is inferred.",
+    "title": "Clustered Bar Graph Reader",
+    "screen": "A clustered bar graph with three bars per category; a movable reading line that snaps to the guidelines and shows the value under it; an Identify panel (what is on each line, the scale, the colours); a statement card with Justified and Not justified buttons.",
+    "same_as": null,
+    "subtype": "exploration",
+    "tool_id": "tool_bar_reader",
+    "feedback": [
+      "A reading far from the bar top flashes the nearest two guidelines and their values.",
+      "A wrong verdict shows the bars that decide the statement, highlighted with their readings.",
+      "A scale entered wrongly shows two guidelines and asks for the gap between them."
+    ],
+    "done_when": "The Identify panel is complete and all six cards are decided with the right readings.",
+    "challenges": [
+      "Rocket graph: what is the scale? (1 unit = 20 rockets)",
+      "Read SpaceX in 2022 (about 61) and say how it compares with 2021 (about twice 31).",
+      "Statement: Arianespace launched fewer rockets every year (justified: 15, 6, 3).",
+      "Statement: Roscosmos launched more than 60 rockets in the three years (not justified: 55).",
+      "Statement: CASC's average is around 40 (justified: 128 ÷ 3 is about 42.67).",
+      "Estimate the 2023 world total and choose its range (about 220, so 200 to 400)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does each guideline stand for? Find the gap between two of them."
+      },
+      {
+        "rung": "strategic",
+        "text": "Which bars does this statement talk about? Read only those."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the readings for a total, or divide the total by the number of years for an average."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The deciding bars are read for you and the verdict is shown. A new card follows."
+      }
+    ],
+    "shared_state": [
+      "scale",
+      "readingLine",
+      "readings",
+      "card",
+      "verdict"
+    ],
+    "student_does": [
+      "Fill the Identify panel: the categories, the years or groups, and the scale.",
+      "Slide the reading line to the top of a bar and record the estimate.",
+      "Read a statement card and gather the bars it needs.",
+      "Press Justified or Not justified and give the reading that decides it."
+    ],
+    "misconceptions": [
+      "M_SCALE_IGNORE",
+      "M_HIGHEST_BEST"
+    ],
+    "tool_questions": [
+      "Rocket graph: what is the scale? (1 unit = 20 rockets)",
+      "Read SpaceX in 2022 (about 61) and say how it compares with 2021 (about twice 31).",
+      "Statement: Arianespace launched fewer rockets every year (justified: 15, 6, 3).",
+      "Statement: Roscosmos launched more than 60 rockets in the three years (not justified: 55).",
+      "Statement: CASC's average is around 40 (justified: 128 ÷ 3 is about 42.67).",
+      "Estimate the 2023 world total and choose its range (about 220, so 200 to 400)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S17.T17.C110",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A clustered bar graph is read in two steps: identify the organisation and the scale, then infer. Each bar is read as an estimate against the guidelines, and only what the bars can show is inferred.",
+  "toolId": "M3.S17.T17.C110.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S17.T17.C110.2D1', toolKey: 'clustered_bar_graph_reader' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S17.T17.C110.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

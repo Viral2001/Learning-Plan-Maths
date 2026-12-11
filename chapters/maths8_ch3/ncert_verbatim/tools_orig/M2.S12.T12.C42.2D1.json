@@ -1,0 +1,167 @@
+{
+  "id": "M2.S12.T12.C42.2D1",
+  "type": "2d_tool",
+  "title": "Egyptian Symbol Board",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Landmarks and Bases). Drop symbols. Trade ten for one. Make the number. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s1t5c3",
+  "tool_name": "Egyptian Symbol Board",
+  "concept_id": "M2.S12.T12.C42",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Egyptian Symbol Board. Drop symbols. Trade ten for one. Make the number. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "An Egyptian numeral is a count of each landmark symbol: stroke 1, heel 10, coil 100, lotus 1000, finger 10000. A symbol keeps its value wherever it is drawn, no symbol is drawn 10 or more times, and ten of one symbol are traded for one of the next.",
+    "title": "Egyptian Symbol Board",
+    "screen": "A tray of landmark symbols with their values, a drawing area where symbols are dropped in any order, a count under each symbol, and a running total. Ten of one symbol in the drawing area glow and offer a trade for the next symbol.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s1t5c3",
+    "feedback": [
+      "Ten or more of one symbol glow until the trade is made.",
+      "Moving the symbols around is shown to leave the total unchanged.",
+      "A wrong total shows each symbol's count times its value added up."
+    ],
+    "done_when": "All seven cards are done with no symbol drawn 10 or more times and every total matching its card.",
+    "challenges": [
+      "Draw 324.",
+      "Draw 2153.",
+      "Draw 1023: which landmark has no symbols?",
+      "Draw 10458.",
+      "Read 2 coils, 7 heels and 6 strokes as a number.",
+      "Read 4 lotuses, 3 coils, 2 heels and 2 strokes as a number.",
+      "Drop 12 heels and trade until no symbol is drawn 10 times. What numeral is left?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which landmark symbols fit inside the number?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Take as many of the largest symbol as fit, then move down to the next."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the values of the symbols to check the total against the card."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The symbols are placed and the total shown, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "symbols",
+      "counts",
+      "total",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the number and split it into thousands, hundreds, tens and ones.",
+      "Drag the right number of each symbol into the drawing area.",
+      "Trade ten of a symbol for one of the next symbol when ten appear.",
+      "Read a drawn numeral back by adding the values of all its symbols."
+    ],
+    "misconceptions": [
+      "M_TEN_SYMBOLS_OK"
+    ],
+    "tool_questions": [
+      "Draw 324.",
+      "Draw 2153.",
+      "Draw 1023: which landmark has no symbols?",
+      "Draw 10458.",
+      "Read 2 coils, 7 heels and 6 strokes as a number.",
+      "Read 4 lotuses, 3 coils, 2 heels and 2 strokes as a number.",
+      "Drop 12 heels and trade until no symbol is drawn 10 times. What numeral is left?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C42",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "An Egyptian numeral is a count of each landmark symbol: stroke 1, heel 10, coil 100, lotus 1000, finger 10000. A symbol keeps its value wherever it is drawn, no symbol is drawn 10 or more times, and ten of one symbol are traded for one of the next.",
+  "toolId": "M2.S12.T12.C42.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C42.2D1', toolKey: 'egyptian_symbol_board' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C42.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "M1.S6.T6.C44.2D1",
+  "type": "2d_tool",
+  "title": "Dot Grid: Pairs of Even Numbers",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Is This a Multiple Of?). Lay even numbers in rows of four. Then join them. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_pairs_dot_grid",
+  "tool_name": "Dot Grid: Pairs of Even Numbers",
+  "concept_id": "M1.S6.T6.C44",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Dot Grid: Pairs of Even Numbers. Lay even numbers in rows of four. Then join them. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Dots laid out in rows of four show every even number is either full rows (4p) or full rows and 2 left over (4p + 2). Two numbers join into full rows when the leftovers add up to 4, so the sum of two even numbers is a multiple of 4 only when both are the same type.",
+    "title": "Dot Grid: Pairs of Even Numbers",
+    "screen": "A dot grid with four columns and two number stacks side by side. Each number fills rows of four and shows its leftover dots; a join button slides the second stack under the first, and a read-out shows the full rows, the leftover dots and the remainder on division by 4.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_pairs_dot_grid",
+    "feedback": [
+      "A prediction of full rows when a leftover pair remains shows the two loose dots at the bottom of the grid.",
+      "Two leftover pairs that join are highlighted as they form one new full row.",
+      "Each number is labelled 4p or 4p + 2 as soon as it is laid out."
+    ],
+    "done_when": "All six cards are done with each prediction made before the join.",
+    "challenges": [
+      "Lay out 12 and 16 and join them: how many full rows and how many leftover dots?",
+      "Lay out 6 and 10: what happens to the two leftover pairs when the stacks join?",
+      "Lay out 4 and 6: how many dots are left after joining?",
+      "Sort 18, 22, 36 and 42 into the forms 4p and 4p + 2.",
+      "Find two even numbers that add to 30: which two types are they?",
+      "Join 6 and 10, then join 14 to the result: how many leftover dots are there, and what remainder does the sum leave?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many dots are left over when each number fills rows of four?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare the leftover dots of the two numbers: do they make a whole row together?"
+      },
+      {
+        "rung": "specific",
+        "text": "Two leftover pairs of 2 make 4 dots, which is one more full row."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The joined stack is shown with its leftover dots and remainder, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "firstNumber",
+      "secondNumber",
+      "leftoverDots",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose two even numbers.",
+      "Lay each number out in rows of four and mark its leftover dots.",
+      "Predict whether the joined stack has full rows only before pressing join.",
+      "Join the stacks and read the leftover dots and the remainder."
+    ],
+    "misconceptions": [
+      "M_EVEN_SUM_4"
+    ],
+    "tool_questions": [
+      "Lay out 12 and 16 and join them: how many full rows and how many leftover dots?",
+      "Lay out 6 and 10: what happens to the two leftover pairs when the stacks join?",
+      "Lay out 4 and 6: how many dots are left after joining?",
+      "Sort 18, 22, 36 and 42 into the forms 4p and 4p + 2.",
+      "Find two even numbers that add to 30: which two types are they?",
+      "Join 6 and 10, then join 14 to the result: how many leftover dots are there, and what remainder does the sum leave?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S6.T6.C44",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Dots laid out in rows of four show every even number is either full rows (4p) or full rows and 2 left over (4p + 2). Two numbers join into full rows when the leftovers add up to 4, so the sum of two even numbers is a multiple of 4 only when both are the same type.",
+  "toolId": "M1.S6.T6.C44.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S6.T6.C44.2D1', toolKey: 'dot_grid_even_pairs' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S6.T6.C44.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "toolId": "M5.S28.T28.C153.2D1",
+  "toolKey": "token-rectangle-splitter",
+  "title": "Token Rectangle Splitter",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M5.S28.T28.C153",
+  "conceptIds": [
+    "M5.S11.T11.C30",
+    "M5.S11.T11.C31",
+    "M5.S28.T28.C153"
+  ],
+  "objectiveIds": [
+    "O29",
+    "O30",
+    "O31"
+  ],
+  "description": "Token Rectangle Splitter. One idea: a token rectangle of a rows and (b + c) columns equals the sum of its two blocks, so a × (b + c) = a × b + a × c for all integers. No modes: an intro (bare mount only), then the session's questions (drawn one step at a time from the bank by difficulty: Easy first, a right answer moves up, a reveal moves down), then Finish and the celebration. Each token question shows |a| rows of green (+1) and red (−1) tokens; a negative a draws every row as its inverse. The student drags (or taps) the divider to split the rectangle into the b block and the c block, reads each block, and types the value on a keypad. The large-number question draws the given product as a big block and the one extra row as a strip that the divider pulls off.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 2, Chapter 2 'Operations with Integers', the distributive property (book file gegp202.pdf, pp.40-41) and Figure it Out 13 (p.44). Plan cbse_eng_maths7_ch10 v58, topic M5.S11.T11 'The Distributive Property', concept M5.S28.T28.C153.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Done when: every question of the session is answered (right or revealed), each read both ways, and Finish is pressed.",
+    "Ask \"What does the whole rectangle stand for?\" before a hint; then \"What are the two blocks?\"."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic The Distributive Property, after the token rectangle"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only; a hosted mount with initialMode opens on step 1)",
+      "play (the session's questions, one step each, drawn from the 4-question bank by an adaptive ladder)",
+      "done (the celebration)"
+    ],
+    "doneWhen": "the last question of the session is closed and Finish is pressed",
+    "finish": "Finish on the last question emits finished once"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. truth, wholeValue and blockValues are null while a question is open.",
+    "fields": {
+      "toolId": "the tool id",
+      "toolKey": "the tool key",
+      "mediaId": "the tool id",
+      "mode": "always 'practice'",
+      "screen": "'intro' | 'play' | 'done'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "step index, 0-based",
+      "questionKind": "'tokens' | 'strip'",
+      "currentQuestionText": "the English question text",
+      "level": "'Easy' | 'Medium' | 'Hard'",
+      "walkthrough": "{active, mode, index, total, complete}",
+      "truth": "the answer once the question is closed, else null",
+      "revealed": "closed by reveal",
+      "checked": "closed",
+      "tries": "0 or 1 misses on the open question",
+      "chosen": "the typed entry as shown (U+2212 minus)",
+      "prediction": "the typed entry as a number, or null",
+      "hintRung": "0, 1 or 2",
+      "a": "tokens: the multiplier a; strip: t (the rows asked for)",
+      "b": "tokens: b; strip: n",
+      "c": "tokens: c; strip: null",
+      "baseRows": "strip: p (the rows of the given product)",
+      "given": "strip: p × n",
+      "expression": "the expression with ASCII minus",
+      "divider": "0 to 1, how far the divider is pulled open",
+      "split": "divider at 0.3 or more",
+      "selectedRow": "the tapped row, or −1",
+      "wholeValue": "null while open",
+      "blockValues": "[block1, block2], null while open",
+      "cardIndex": "step index",
+      "score": "right answers",
+      "firstTry": "right on the first try",
+      "total": "session size",
+      "points": "+100 first try, +50 second, −50 once per question for a hint",
+      "finished": "Finish pressed",
+      "solutionLines": "the worked lines, empty while open",
+      "visibleNumbers": "the numbers printed on screen",
+      "lastAnswerCorrect": "true/false/null",
+      "total_items": "session size"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "ready is emitted once on mount after the listener is attached; every command gets exactly one response carrying getState()."
+    },
+    "operator_note": "The student operates every step; the agent points and asks.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(i) - opens question i; args: 0 to sessionSize minus 1",
+      "next() - next question; args: none",
+      "prev() - previous question; args: none",
+      "select(n) - types the integer n into the entry; args: an integer string or number, up to 7 digits, minus allowed",
+      "submit() - Check; args: none",
+      "reveal() - shows the answer and the working; args: none",
+      "hint() - next hint rung (the first costs 50 points once); args: none",
+      "reset() - back to step 1, re-arms finished; args: none",
+      "start() - leaves the intro; args: none",
+      "finish() - the celebration and finished; args: none",
+      "say(text) - shows text in the bubble; args: a string",
+      "highlight(target) - rings a part for 2.6s; args: one of check, answer, pad, whole, blocks, divider, rectangle, next, none",
+      "setLang(l) - args: 'en' | 'hi' | 'gu'",
+      "setParam(key, value) - args: 'muted' boolean | 'divider' 0 to 1 | 'row' a row index"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student operates every step. Move with gotoStep(index). Point with highlight('divider') or highlight('blocks'); ask \"What does the whole rectangle stand for?\" before any hint. Never submit for the student."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, bare mount only)",
+      "effect": "opens step 1"
+    },
+    {
+      "control": "the divider (drag, tap, or arrow keys)",
+      "effect": "pulls the rectangle apart into its two blocks; the block expressions appear"
+    },
+    {
+      "control": "tap a token row",
+      "effect": "highlights it and shows what one row stands for"
+    },
+    {
+      "control": "keypad digits, +/− and delete",
+      "effect": "types the value"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the value; two tries"
+    },
+    {
+      "control": "? (hint)",
+      "effect": "next hint rung; after closing, shows the working"
+    },
+    {
+      "control": "the step dots",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "next question / the celebration"
+    },
+    {
+      "control": "sound, home",
+      "effect": "mute, back to the intro"
+    },
+    {
+      "control": "Start again (celebration screen)",
+      "effect": "back to step 1"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "integer": "an integer up to 7 digits, minus allowed"
+    },
+    "highlightTargets": [
+      "check",
+      "answer",
+      "pad",
+      "whole",
+      "blocks",
+      "divider",
+      "rectangle",
+      "next",
+      "none"
+    ],
+    "judgedKeys": [
+      "prediction"
+    ],
+    "numericDomains": {
+      "answer": {
+        "min": -9999999,
+        "max": 9999999
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "p.41, the token figure: 4 × (−1) = −4; 4 × 2 + 4 × (−3) = 8 + (−12) = −4; p.41, Try This: −4 × (−1) = 4; (−8) + 12 = 4; p.40: (−2) × 1 = −2; (−8) + 6 = −2; p.44, Figure it Out 13(a): (−547) = (−548) + 1, so −532656 + 972 = −531684",
+    "ground_truth": {
+      "p41.fig": -4,
+      "p41.try": 4,
+      "p40.check": -2,
+      "ex13a": -531684
+    },
+    "practice": "Every answer is computed in code as a × b + a × c (tokens) or p × n + (t − p) × n (strip).",
+    "note": "exact integer equality"
+  },
+  "answerSurface": {
+    "shapes": [
+      "integer"
+    ],
+    "integerRange": {
+      "min": -9999999,
+      "max": 9999999
+    },
+    "needsScene": false,
+    "note": "A keypad with a +/− key; Check grades the typed integer."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "whole numbers; exact equality"
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{index, id, kind, correct, answer, attempt}"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{index, id, kind, firstTry}"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a Check that misses",
+      "detail": "{index, id, kind, attempt}"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "the second miss or reveal()",
+      "detail": "{index, id, answer, steps}"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "{index, id, kind, outcome, firstTry}"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question of the session is closed",
+      "detail": "{score, total, points}"
+    },
+    {
+      "name": "value_changed",
+      "when": "the divider is first pulled open",
+      "detail": "{what:'divider', value:'split'}"
+    },
+    {
+      "name": "reset",
+      "when": "reset() or home",
+      "detail": "{}"
+    },
+    {
+      "name": "finished",
+      "when": "Finish",
+      "detail": "{toolId, doneId, score, firstTry, total, points, stars, results}"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S28.T28.C153.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; only reset() re-arms it. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "a × (b + c) = (a × b) + (a × c) for all integers a, b, c (p.41).",
+    "4 × (2 + (−3)) = 8 + (−12) = −4 = 4 × (−1).",
+    "Multiplying by −4 is adding the inverse 4 times, so −4 × (2 + (−3)) draws four inverse rows: (−8) + 12 = 4.",
+    "(−547) × 972 = (−548) × 972 + 1 × 972 = −532656 + 972 = −531684."
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: the tokens, blocks and strip are maths, so they are SVG.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "p41.fig",
+          "kind": "tokens",
+          "a": 4,
+          "b": 2,
+          "c": -3,
+          "difficulty": "Easy",
+          "tk": "q.1",
+          "q": "The tokens show 4 × (2 + (−3)), the sum of 4 × 2 and 4 × (−3). What is its value?",
+          "answer": -4
+        },
+        {
+          "id": "p41.try",
+          "kind": "tokens",
+          "a": -4,
+          "b": 2,
+          "c": -3,
+          "difficulty": "Medium",
+          "tk": "q.2",
+          "bare": true,
+          "q": "Can you visually show the distributive property for −4 × (2 + (−3))? What is its value?",
+          "answer": 4
+        },
+        {
+          "id": "p40.check",
+          "kind": "tokens",
+          "a": -2,
+          "b": 4,
+          "c": -3,
+          "difficulty": "Medium",
+          "tk": "q.3",
+          "q": "Check if the distributive property holds for (−2) × (4 + (−3)). What is (−2) × 4 + (−2) × (−3)?",
+          "answer": -2
+        },
+        {
+          "id": "ex13a",
+          "kind": "strip",
+          "p": -548,
+          "t": -547,
+          "n": 972,
+          "difficulty": "Hard",
+          "tk": "q.4",
+          "q": "Given that (−548) × 972 = −532656, write the value of (−547) × 972.",
+          "answer": -531684
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "notes": [
+    "Built 2026-10-03 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md on the C3 no-modes Number Play shell.",
+    "Left out: 5 × (4 + (−2)) (p.40; same token interaction as 4 × (2 + (−3))), Ex 13(b) (−548) × 971 = −532108 and 13(c) (−547) × 971 = −531137 (same strip interaction as 13(a)), Ex 14 −207 × (33 − 7) = −5382 (a sign rewrite, not a rectangle reading). The plan's (−5) × (18 + (−3)) is not in the book.",
+    "Both −4 × (2 + (−3)) and (−2) × (4 + (−3)) are kept: both have a negative multiplier, but the first is the book's Try This (inverse rows whose sum is positive from a negative row) and the second is the book's own check-both-ways question, with the larger block positive.",
+    "Plan deviations: the a/b/c steppers are omitted (the book fixes a, b, c per question); the keypad's enter key is a +/− key, and Check is the single submit action.",
+    "Large numbers: the strip question draws (−548) × 972 as one patterned block and the one extra row as a strip, as the plan's feedback asks.",
+    "Question order is adaptive, not fixed: step 1 is the Easy question (p41.fig); later steps pick the unused question closest to the current level (Easy/Medium/Hard), preferring a different kind; the two Medium questions are ordered by a seeded shuffle."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "p.41, the token figure: 4 × (2 + (−3)) is the sum of 4 × 2 and 4 × (−3)",
+      "where": "Easy (opens step 1) (p41.fig)",
+      "answer": "−4"
+    },
+    {
+      "item": "p.41, Try This: −4 × (2 + (−3)), using inverse rows",
+      "where": "Medium (drawn by the ladder) (p41.try)",
+      "answer": "4"
+    },
+    {
+      "item": "p.40: Check if the distributive property holds for (−2) × (4 + (−3))",
+      "where": "Medium (drawn by the ladder) (p40.check)",
+      "answer": "−2"
+    },
+    {
+      "item": "p.44, Figure it Out 13(a): (−547) × 972 given (−548) × 972 = −532656",
+      "where": "Hard (drawn by the ladder) (ex13a)",
+      "answer": "−531684"
+    }
+  ]
+}

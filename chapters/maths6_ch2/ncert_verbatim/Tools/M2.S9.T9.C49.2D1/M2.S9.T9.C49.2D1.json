@@ -1,0 +1,167 @@
+{
+  "id": "M2.S9.T9.C49.2D1",
+  "type": "2d_tool",
+  "title": "Which Angle Is Greater?",
+  "context": "Class 6 NCERT Ganita Prakash ch 2 'Lines and Angles' (Comparing Angles and Special Angles). Lay one angle over the other. See which is greater. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2t5c4",
+  "tool_name": "Which Angle Is Greater?",
+  "concept_id": "M2.S9.T9.C49",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Which Angle Is Greater?. Lay one angle over the other. See which is greater. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two angles are compared by laying one over the other with the vertices and one arm together; the one whose second arm falls outside is greater.",
+    "title": "Which Angle Is Greater?",
+    "screen": "Two angles on a sheet; a drag handle to move and turn one angle onto the other; a ghost copy that stays; buttons Greater, Smaller, Equal.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2t5c4",
+    "feedback": [
+      "A pair laid with the vertices apart shows why the comparison does not yet work.",
+      "Arms of different lengths are shown trimmed to the same length to show the angles unchanged.",
+      "A solved card shows the angles laid together with the outside arm marked."
+    ],
+    "done_when": "All six comparisons are correct.",
+    "challenges": [
+      "Two angles with long and short arms: which is greater.",
+      "Two angles that look equal but one has longer arms.",
+      "Two angles turned in different directions.",
+      "Three angles: order them from smallest to largest.",
+      "Two angles that are equal but drawn differently.",
+      "Two angles very close in size: compare on a transparent circle."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What two things must meet before you compare the angles?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Put the vertices together and one arm on one arm. Then look at the other arms."
+      },
+      {
+        "rung": "specific",
+        "text": "Whichever second arm lies outside the other belongs to the greater angle."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The angles are shown laid together with the greater one marked; a similar pair follows."
+      }
+    ],
+    "shared_state": [
+      "angleA",
+      "angleB",
+      "overlay",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which angle is greater before moving.",
+      "Drag one angle over the other with the vertex and one arm together.",
+      "Choose greater, smaller or equal."
+    ],
+    "misconceptions": [
+      "M_ARM_LENGTH",
+      "M_COMPARE_EYE",
+      "M_ANGLE_AS_GAP"
+    ],
+    "tool_questions": [
+      "Two angles with long and short arms: which is greater.",
+      "Two angles that look equal but one has longer arms.",
+      "Two angles turned in different directions.",
+      "Three angles: order them from smallest to largest.",
+      "Two angles that are equal but drawn differently.",
+      "Two angles very close in size: compare on a transparent circle."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S9.T9.C49",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two angles are compared by laying one over the other with the vertices and one arm together; the one whose second arm falls outside is greater.",
+  "toolId": "M2.S9.T9.C49.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S9.T9.C49.2D1', toolKey: 'which_angle_is_greater' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S9.T9.C49.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "M4.S21.T21.C93.2D1",
+  "type": "2d_tool",
+  "title": "Rounding Line",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (Exact and Approximate Values). Zoom the line. Find the nearest neighbour. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_rounding_line",
+  "tool_name": "Rounding Line",
+  "concept_id": "M4.S21.T21.C93",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rounding Line. Zoom the line. Find the nearest neighbour. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A large number lies between two neighbours at each place; it rounds to the closer neighbour, and a number exactly halfway rounds up. The digit just right of the place decides.",
+    "title": "Rounding Line",
+    "screen": "A number line showing a number between two neighbours, with a zoom control for thousand, ten thousand, lakh, ten lakh and crore; a highlight on the digit to the right of the chosen place; a nearest neighbour box the student fills; a table that collects the five nearest neighbours.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_rounding_line",
+    "feedback": [
+      "A neighbour on the wrong side is marked and the distance to each neighbour is shown.",
+      "A tie at the halfway point states the round up rule.",
+      "A correct answer shows the digit to its right that decided it."
+    ],
+    "done_when": "All six numbers have their neighbours right and the halfway rule used.",
+    "challenges": [
+      "6,72,85,183 (five neighbours).",
+      "3,87,69,957 (five neighbours).",
+      "29,05,32,481 (five neighbours).",
+      "76,068 to the nearest thousand and ten thousand.",
+      "A number halfway between two neighbours.",
+      "A number within 500 of 5,00,00,000 (all five neighbours the same)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which place are you rounding to, and which digit is just to its right?"
+      },
+      {
+        "rung": "strategic",
+        "text": "If that digit is 5 or more, round up; if it is less than 5, round down."
+      },
+      {
+        "rung": "specific",
+        "text": "Keep the digits up to the place and fill the rest with zeros."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The two neighbours are shown with the distances and the nearer one is chosen; a new number follows."
+      }
+    ],
+    "shared_state": [
+      "number",
+      "place",
+      "lowerNeighbour",
+      "upperNeighbour",
+      "chosen",
+      "table",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which neighbour is closer before choosing a place.",
+      "Pick a place and zoom the line to the two neighbours around the number.",
+      "Type the nearest neighbour and check it.",
+      "Fill the table of the five nearest neighbours."
+    ],
+    "misconceptions": [
+      "M_ROUND_PLACE"
+    ],
+    "tool_questions": [
+      "6,72,85,183 (five neighbours).",
+      "3,87,69,957 (five neighbours).",
+      "29,05,32,481 (five neighbours).",
+      "76,068 to the nearest thousand and ten thousand.",
+      "A number halfway between two neighbours.",
+      "A number within 500 of 5,00,00,000 (all five neighbours the same)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S21.T21.C93",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A large number lies between two neighbours at each place; it rounds to the closer neighbour, and a number exactly halfway rounds up. The digit just right of the place decides.",
+  "toolId": "M4.S21.T21.C93.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S21.T21.C93.2D1', toolKey: 'rounding_line' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S21.T21.C93.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

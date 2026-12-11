@@ -1,0 +1,256 @@
+{
+  "toolId": "M5.S30.T30.C161.2D1",
+  "toolKey": "pattern-machine",
+  "title": "Pattern Machine",
+  "titleType": "puzzle",
+  "subtype": "puzzle",
+  "conceptId": "M5.S30.T30.C161",
+  "conceptIds": ["M5.S12.T12.C33", "M5.S12.T12.C34", "M5.S30.T30.C161"],
+  "objectiveIds": ["TO12", "O32", "O33", "O34"],
+  "description": "Pattern Machine. One idea: a rule is only a rule when it fits EVERY row. No modes: an intro (bare mount only), then the session's questions, one step each, then Finish and the celebration. Machine questions show the rows of a, b, c and their outputs, with the last output blank; the student builds a rule from a b c + − × ( ) keys, presses Test to see it run on every known row (a green tick or a coral ring per row), then types the last output on a keypad. The loop question runs the modified Collatz rule (even: take half; odd: × (−3), then + 1) from a tapped start number, drawing the path as chips with the repeating part in orange, and the student picks where both paths end. The build question gives four number cards and three sign cards to use once each, with brackets, and keeps the best value so far.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 2, Chapter 2 'Operations with Integers', 2.2 'Pick the Pattern' (book file gegp202.pdf, pp.41-42) and Figure it Out 5, 7 and 15(a) (pp.42-44). Plan cbse_eng_maths7_ch10 v58, topic M5.S12.T12 'Pick the Pattern: Rule Machines', concept M5.S30.T30.C161.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Done when: every question of the session is answered (right or revealed) and Finish is pressed.",
+    "The misconception to watch: accepting a rule as soon as one row fits. Ask \"Does it fit every row?\" before any hint; the Test key shows the answer row by row."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Pick the Pattern: Rule Machines, after Machine 1 and Machine 2 are taught"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only; a hosted mount with initialMode opens on step 1)",
+      "play (the session's questions, one step each)",
+      "done (the celebration)"
+    ],
+    "doneWhen": "the last question of the session is closed and Finish is pressed",
+    "finish": "Finish on the last question emits finished once"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. truth is null and solutionLines is empty while a question is open; the last machine row's output stays null until it closes.",
+    "fields": {
+      "toolId": "the slot id",
+      "toolKey": "pattern-machine",
+      "mediaId": "the slot id",
+      "mode": "always 'practice'",
+      "screen": "'intro' | 'play' | 'done'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "step index, 0-based",
+      "questionKind": "'mach' | 'loop' | 'build'",
+      "currentQuestionText": "the English question text",
+      "level": "'Easy' | 'Medium' | 'Hard' (the ladder)",
+      "difficulty": "the open question's difficulty",
+      "walkthrough": "{active, mode, index, total, complete}",
+      "truth": "the answer as shown once the question is closed, else null",
+      "revealed": "closed by reveal",
+      "checked": "closed",
+      "tries": "0 or 1 misses on the open question",
+      "chosen": "the entry as shown: the typed number, the picked option, or the built expression",
+      "hintRung": "0, 1 or 2",
+      "score": "right answers",
+      "firstTry": "right on the first try",
+      "total": "session size",
+      "points": "+100 first try, +50 second, −50 once per question for a hint",
+      "finished": "Finish pressed",
+      "solutionLines": "the worked lines, empty while open",
+      "rows": "machine: [a, b, c, output] per row; the last output null while open",
+      "expression": "machine: the student's rule; build: the built expression (U+2212 minus, ×)",
+      "fits": "machine: one boolean per known row after Test, else null",
+      "prediction": "machine: the typed last output as a number, or null",
+      "buildValue": "build: the value of the expression so far, or null",
+      "bestSoFar": "build: the best complete value the student has made, or null",
+      "loopStart": "loop: the tapped start number, or null",
+      "loopPath": "loop: the path from loopStart until a number repeats",
+      "loopBack": "loop: the number the path comes back to",
+      "cardIndex": "step index",
+      "lastAnswerCorrect": "true/false/null",
+      "total_items": "session size",
+      "options": "loop: the option labels in screen order",
+      "visibleNumbers": "the start chips (loop) or the number cards (build)"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "ready is emitted once on mount after the listener is attached; every command gets exactly one response carrying getState()."
+    },
+    "operator_note": "The student operates every step; the agent points and asks.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(i) - opens question i; args: 0 to sessionSize minus 1",
+      "next() - next question; args: none",
+      "prev() - previous question; args: none",
+      "reveal() - shows the answer and the working; args: none",
+      "select(x) - sets the answer; args: machine an integer; loop an option index or a label in validIds.select.loop; build an expression string using each card once",
+      "submit() - Check; args: none",
+      "reset() - back to step 1, re-arms finished; args: none",
+      "start() - leaves the intro; args: none",
+      "hint() - next hint rung (the first costs 50 points once); after closing, shows the working; args: none",
+      "say(text) - shows text in the bubble; args: a string",
+      "highlight(target) - rings a part for 2.6s; args: one of validIds.highlightTargets",
+      "finish() - the celebration and finished; args: none",
+      "setLang(l) - args: 'en' | 'hi' | 'gu'",
+      "setParam(key, value) - args: 'muted' boolean",
+      "setRule(text) - machine: sets the rule in a, b, c (e.g. 'a+b-c'); build: sets the expression; args: a string",
+      "testRule() - machine: runs the rule on every known row; args: none",
+      "setStart(n) - loop: runs the path from start chip n; args: one of the start chips",
+      "padKey(k) - machine keypad; args: a digit '0' to '9', 'sign' or 'back'"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student operates every step. Move with gotoStep(index). On a machine, ask \"Does your rule fit every row?\" and point with highlight('table') or highlight('builder'); on the loop, ask where each path ends; on the build card, ask what two negatives multiply to. Never submit for the student."
+  },
+  "studentControls": [
+    { "control": "Start (intro, bare mount only)", "effect": "opens step 1" },
+    { "control": "rule keys a b c + − × ( ), delete and clear", "effect": "build a rule for the machine" },
+    { "control": "Test", "effect": "runs the rule on every known row: a tick where it fits, a ring where it does not" },
+    { "control": "keypad digits, ± and delete", "effect": "types the last output" },
+    { "control": "start chips", "effect": "draws the loop rule's path from that number; the repeating part turns orange" },
+    { "control": "option rows", "effect": "picks where both paths end" },
+    { "control": "number and sign cards, delete and clear", "effect": "builds the expression; each card once" },
+    { "control": "Check", "effect": "grades the answer; two tries" },
+    { "control": "? (hint)", "effect": "next hint rung; after closing, shows the working" },
+    { "control": "the step dots", "effect": "jump to that question" },
+    { "control": "Next / Finish", "effect": "next question / the celebration" },
+    { "control": "sound, home", "effect": "mute, back to the intro" },
+    { "control": "Play again", "effect": "a fresh session" }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": ["en", "hi", "gu"],
+    "operatorModes": ["ai", "student"],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "mach": "an integer, minus allowed",
+      "loop": ["4, 2, 1, −2, −1", "4, 2, 1", "−2, −1", "No loop"],
+      "build": "an expression string with each number card and each of + − × once, brackets allowed"
+    },
+    "highlightTargets": ["check", "answer", "table", "builder", "path", "tiles", "next", "none"],
+    "judgedKeys": ["prediction", "chosen", "expression"],
+    "numericDomains": {
+      "answer": { "min": -999, "max": 999 }
+    }
+  },
+  "answerKey": {
+    "worked": "Machine 1 (p.41): a + b − c, so (−10) + (−12) − (−9) = −13. Ex 7 (p.43): a − b × c, so (−16) − (−6) × (−9) = −16 − 54 = −70. Machine 2 (p.42): −(a × b) − c, so −((−10) × (−12)) − (−9) = −120 + 9 = −111. Ex 5 (p.42): −21 → 64 → 32 → 16 → 8 → 4 → 2 → 1 → −2 → −1 → 4 and −6 → −3 → 10 → 5 → −14 → −7 → 22 → 11 → −32 → −16 → −8 → −4 → −2 → −1 → 4, so both reach the loop 4, 2, 1, −2, −1. Ex 15(a) (p.44): (−2 − (3 + 5)) × (−6) = 60.",
+    "ground_truth": {
+      "q1": -13,
+      "q2": -70,
+      "q3": -111,
+      "q4": "4, 2, 1, −2, −1",
+      "q5": 60
+    },
+    "practice": "Every answer is computed in code: a machine's rule is run on the last row; the loop's cycle comes from following the rule until a number repeats; the build maximum is a search over every order of the numbers, the signs and the bracket shapes.",
+    "note": "exact integer equality; the build answer is graded on the VALUE of the student's expression, so any expression worth 60 is right"
+  },
+  "answerSurface": {
+    "shapes": ["integer", "option-label"],
+    "integerRange": { "min": -999, "max": 999 },
+    "needsScene": true,
+    "optionLabels": ["4, 2, 1, −2, −1", "4, 2, 1", "−2, −1", "No loop"],
+    "note": "Machines: a keypad with a ± key, the last output as an integer. Loop: one option row per ending. The build question (Ex 15a) is a built expression graded by its value; it is not a closed surface, so it is undeclared here."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "whole numbers; exact equality"
+  },
+  "events": [
+    { "name": "answer_checked", "when": "Check", "detail": "{index, id, kind, correct, answer, attempt}" },
+    { "name": "answer_correct", "when": "a right Check", "detail": "{index, id, kind, firstTry}" },
+    { "name": "answer_incorrect", "when": "a Check that misses", "detail": "{index, id, kind, attempt}" },
+    { "name": "solution_revealed", "when": "the second miss or reveal()", "detail": "{index, id, answer, steps}" },
+    { "name": "rule_tested", "when": "Test on a machine", "detail": "{index, rule, fits, rows}" },
+    { "name": "step_done", "when": "a question closes", "detail": "{index, id, kind, outcome, firstTry}" },
+    { "name": "bank_done", "when": "every question of the session is closed", "detail": "{score, total, points}" },
+    { "name": "reset", "when": "reset() or home", "detail": "{}" },
+    { "name": "finished", "when": "Finish", "detail": "{toolId, doneId, score, firstTry, total, points, stars, results}" }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S30.T30.C161.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; only reset() re-arms it. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "Machine 1 (p.41): output = a + b − c on all five given rows; the last row (−10, −12, −9) gives −13.",
+    "Ex 7 (p.43): output = a − b × c on all five given rows; the last row (−16, −6, −9) gives −16 − 54 = −70.",
+    "Machine 2 (p.42): output = −(a × b) − c on all five given rows; the last row (−10, −12, −9) gives −111.",
+    "Modified Collatz rule (p.42): even n goes to n ÷ 2; odd n goes to n × (−3) + 1. From −21 and from −6 the path ends in the loop 4, 2, 1, −2, −1.",
+    "Ex 15(a) (p.44): with 3, −2, 5, −6 and +, −, × once each, the largest value is 60, e.g. (−2 − (3 + 5)) × (−6); the search covers every order and bracket shape.",
+    "A product of two negative integers is positive (this chapter)."
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "q1", "kind": "mach", "d": 0, "difficulty": "Easy", "rule": "a+b-c",
+          "rows": [[5, 8, 3, 10], [10, 11, 12, 9], [5, 8, -3, 16], [-3, 10, 2, 5], [-4, -1, -6, 1], [-10, -12, -9, null]],
+          "question": "Find the operations being done by Machine 1. Then fill in the result of the last group.",
+          "q": "Find the operations being done by Machine 1. Then fill in the result of the last group.",
+          "qt": { "hi": "मशीन 1 द्वारा की जा रही संक्रियाएँ खोजें। फिर अंतिम समूह का परिणाम भरें।", "gu": "મશીન 1 દ્વારા થતી ક્રિયાઓ શોધો. પછી છેલ્લા જૂથનું પરિણામ ભરો." },
+          "answer": -13
+        },
+        {
+          "id": "q2", "kind": "mach", "d": 1, "difficulty": "Medium", "rule": "a-b*c",
+          "rows": [[4, 8, -3, 28], [6, 9, 6, -48], [2, 3, -2, 8], [-9, 5, -8, 31], [7, -4, -6, -17], [-16, -6, -9, null]],
+          "question": "Pick the pattern: find the operations done by the machine, and fill in the blank.",
+          "q": "Pick the pattern: find the operations done by the machine, and fill in the blank.",
+          "qt": { "hi": "पैटर्न पहचानें: मशीन द्वारा की गई संक्रियाएँ खोजें और रिक्त स्थान भरें।", "gu": "પેટર્ન ઓળખો: મશીન દ્વારા થતી ક્રિયાઓ શોધો અને ખાલી જગ્યા ભરો." },
+          "answer": -70
+        },
+        {
+          "id": "q3", "kind": "mach", "d": 2, "difficulty": "Hard", "rule": "-(a*b)-c",
+          "rows": [[4, 8, -3, -29], [6, -11, 12, 54], [5, 3, 7, -22], [-3, 9, -8, 35], [-7, 4, 6, 22], [-10, -12, -9, null]],
+          "question": "Find the operations being done by Machine 2 and fill in the blank.",
+          "q": "Find the operations being done by Machine 2 and fill in the blank.",
+          "qt": { "hi": "मशीन 2 द्वारा की जा रही संक्रियाएँ खोजें और रिक्त स्थान भरें।", "gu": "મશીન 2 દ્વારા થતી ક્રિયાઓ શોધો અને ખાલી જગ્યા ભરો." },
+          "answer": -111
+        },
+        {
+          "id": "q4", "kind": "loop", "d": 1, "difficulty": "Medium", "starts": [-21, -6], "chips": [-7, -21, -6, 13],
+          "question": "Try the modified Collatz rule with different starting numbers: (−21), (−6), and so on. Describe the patterns you observe.",
+          "q": "Try the modified Collatz rule with different starting numbers: (−21), (−6), and so on. Describe the patterns you observe.",
+          "qt": { "hi": "अलग अलग आरंभिक संख्याओं से संशोधित कोलाट्ज़ नियम आज़माएँ: (−21), (−6), आदि। आप कौन से पैटर्न देखते हैं?", "gu": "જુદી જુદી શરૂઆતની સંખ્યાઓ સાથે સુધારેલો કોલાટ્ઝ નિયમ અજમાવો: (−21), (−6), વગેરે. તમે કઈ પેટર્ન જુઓ છો?" },
+          "options": ["4, 2, 1, −2, −1", "4, 2, 1", "−2, −1", "No loop"],
+          "answer": "4, 2, 1, −2, −1"
+        },
+        {
+          "id": "q5", "kind": "build", "d": 2, "difficulty": "Hard", "nums": [3, -2, 5, -6], "goal": "max",
+          "question": "Use the numbers 3, −2, 5, −6 and the operations '+', '−', '×' exactly once, with brackets as necessary, so that the result is the maximum possible.",
+          "q": "Use the numbers 3, −2, 5, −6 and the operations '+', '−', '×' exactly once, with brackets as necessary, so that the result is the maximum possible.",
+          "qt": { "hi": "संख्याएँ 3, −2, 5, −6 और संक्रियाएँ '+', '−', '×' ठीक एक बार, आवश्यक कोष्ठकों के साथ, ऐसे लगाएँ कि परिणाम अधिकतम संभव हो।", "gu": "સંખ્યાઓ 3, −2, 5, −6 અને ક્રિયાઓ '+', '−', '×' બરાબર એક વાર, જરૂરી કૌંસ સાથે, એવી રીતે વાપરો કે પરિણામ મહત્તમ શક્ય હોય." },
+          "answer": 60
+        }
+      ],
+      "sessionSize": 5
+    }
+  },
+  "notes": [
+    "Built 2026-10-03 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md on the C3 no-modes Number Play shell.",
+    "Left out: Ex 15(b) the minimum (−60; the same build interaction as 15(a), mirrored), 'make your own machine' (p.42; open-ended, nothing to grade), and the other Figure it Out items (other topics of the chapter). 13 is offered as a loop start chip but is not a graded item.",
+    "Three machines are kept because each adds a case: Machine 1 is the given rule a + b − c tested on rows with negatives, Ex 7 needs the order of operations in a − b × c, and Machine 2 needs a negated product −(a × b) − c.",
+    "Plan deviations: no Loop mode switch (the loop is its own question); the largest/smallest card asks only for the largest (15a)."
+  ],
+  "ncertCoverage": [
+    { "item": "p.41, Pick the Pattern: find the operations done by Machine 1 and fill in the last output", "where": "step q1", "answer": "a + b − c; −13" },
+    { "item": "p.43, Figure it Out 7: pick the pattern, find the operations and fill in the blank", "where": "step q2", "answer": "a − b × c; −70" },
+    { "item": "p.42, find the operations done by Machine 2 and fill in the blank", "where": "step q3", "answer": "−(a × b) − c; −111" },
+    { "item": "p.42, Figure it Out 5: the modified Collatz rule from (−21), (−6)", "where": "step q4", "answer": "both reach the loop 4, 2, 1, −2, −1" },
+    { "item": "p.44, Figure it Out 15(a): 3, −2, 5, −6 with +, −, × once, maximum result", "where": "step q5", "answer": "60, e.g. (−2 − (3 + 5)) × (−6)" }
+  ]
+}

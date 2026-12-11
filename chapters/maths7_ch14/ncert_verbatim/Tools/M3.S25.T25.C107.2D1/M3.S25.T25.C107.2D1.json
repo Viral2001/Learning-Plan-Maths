@@ -1,0 +1,168 @@
+{
+  "id": "M3.S25.T25.C107.2D1",
+  "type": "2d_tool",
+  "title": "Gap Closer",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Regular Hexagons and Special Angles). Add the angles. Find the gap. Fill the full turn. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_gap_closer",
+  "tool_name": "Gap Closer",
+  "concept_id": "M3.S25.T25.C107",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Gap Closer. Add the angles. Find the gap. Fill the full turn. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Angles round a point add up to 360°; the missing angle is 360° minus the angles already there, and only an angle of exactly that size fits.",
+    "title": "Gap Closer",
+    "screen": "A point with several triangles placed round it; their angles shown; a gap in red; a slider for a new triangle's angle at the point; the new triangle snaps in only if it fits.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_gap_closer",
+    "feedback": [
+      "A new angle bigger than the gap is shown overlapping, with the overlap in red.",
+      "A smaller angle leaves a sliver gap, with its size shown.",
+      "The exact angle snaps in and the full turn of 360° is marked."
+    ],
+    "done_when": "Six challenges done with each gap found exactly.",
+    "challenges": [
+      "Angles 60°, 60°, 60°, 60° and 70° placed: find the gap (50°).",
+      "Can a 70° triangle fit that gap?",
+      "Five 60° angles placed: find the gap.",
+      "Angles 90°, 90° and 100° placed: find the gap.",
+      "Place six 60° angles and check the hexagon closes.",
+      "Show that AOD is a straight line in the six-triangle hexagon."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many degrees make a full turn round a point?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Add the angles already there and take the sum away from 360°."
+      },
+      {
+        "rung": "specific",
+        "text": "For 60°, 60°, 60°, 60° and 70° the sum is 310°."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The gap is 50°, so a 70° angle cannot fit; only 50° fits."
+      }
+    ],
+    "shared_state": [
+      "placedAngles",
+      "sum",
+      "gap",
+      "newAngle",
+      "fits",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Add the angles already placed round the point.",
+      "Work out the size of the gap.",
+      "Set the new angle and try to place it.",
+      "See the six-triangle hexagon close up when all six are 60°."
+    ],
+    "misconceptions": [
+      "M_GAP_GUESS",
+      "M_HEX_ANGLE_60"
+    ],
+    "tool_questions": [
+      "Angles 60°, 60°, 60°, 60° and 70° placed: find the gap (50°).",
+      "Can a 70° triangle fit that gap?",
+      "Five 60° angles placed: find the gap.",
+      "Angles 90°, 90° and 100° placed: find the gap.",
+      "Place six 60° angles and check the hexagon closes.",
+      "Show that AOD is a straight line in the six-triangle hexagon."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S25.T25.C107",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Angles round a point add up to 360°; the missing angle is 360° minus the angles already there, and only an angle of exactly that size fits.",
+  "toolId": "M3.S25.T25.C107.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S25.T25.C107.2D1', toolKey: 'gap_closer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S25.T25.C107.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

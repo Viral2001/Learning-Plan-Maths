@@ -1,0 +1,167 @@
+{
+  "id": "M2.S13.T13.C51.2D1",
+  "type": "2d_tool",
+  "title": "Sequence Relations Lab",
+  "context": "Class 6 NCERT Ganita Prakash ch 1 'Patterns in Mathematics' (Pictures and Relations Among Sequences). Turn one sequence into another. Then name it. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s5t8c3",
+  "tool_name": "Sequence Relations Lab",
+  "concept_id": "M2.S13.T13.C51",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Sequence Relations Lab. Turn one sequence into another. Then name it. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Running totals and sums of neighbours turn one sequence into another, and the first terms show which.",
+    "title": "Sequence Relations Lab",
+    "screen": "Two strips of terms, a source above and a result below; a Source picker (All 1s, counting, triangular, powers of 2, hexagonal); an Operation picker (running total, add neighbours, times 6 plus 1); a Name It box.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s5t8c3",
+    "feedback": [
+      "A result with only the first term matching is not accepted; the tool shows the next terms to compare.",
+      "A wrong name puts the result beside Table 1 for matching.",
+      "A solved card shows the first five terms of both strips."
+    ],
+    "done_when": "All six relations are named.",
+    "challenges": [
+      "All 1s, running total (counting numbers).",
+      "Counting numbers, running total (triangular numbers).",
+      "Triangular numbers, add neighbours (square numbers).",
+      "Powers of 2, running total, then add 1 (powers of 2).",
+      "Triangular numbers, times 6 plus 1 (hexagonal numbers).",
+      "Hexagonal numbers, running total (cube numbers)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does the operation do to each term?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare the result strip with the sequences in Table 1."
+      },
+      {
+        "rung": "specific",
+        "text": "Check the first five terms of the result against one sequence."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The result is lined up against the matching sequence; a similar relation follows."
+      }
+    ],
+    "shared_state": [
+      "source",
+      "operation",
+      "result",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the result before pressing Apply.",
+      "Pick a source and an operation and press Apply.",
+      "Name the sequence that appears."
+    ],
+    "misconceptions": [
+      "M_RUNNING_SAME",
+      "M_PAIRS_SAME",
+      "M_CHECK_FEW"
+    ],
+    "tool_questions": [
+      "All 1s, running total (counting numbers).",
+      "Counting numbers, running total (triangular numbers).",
+      "Triangular numbers, add neighbours (square numbers).",
+      "Powers of 2, running total, then add 1 (powers of 2).",
+      "Triangular numbers, times 6 plus 1 (hexagonal numbers).",
+      "Hexagonal numbers, running total (cube numbers)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C51",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Running totals and sums of neighbours turn one sequence into another, and the first terms show which.",
+  "toolId": "M2.S13.T13.C51.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C51.2D1', toolKey: 'sequence_relations_lab' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C51.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

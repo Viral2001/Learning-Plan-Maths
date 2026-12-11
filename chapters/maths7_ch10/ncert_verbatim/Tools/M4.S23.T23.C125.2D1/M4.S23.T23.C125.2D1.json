@@ -1,0 +1,335 @@
+{
+  "toolId": "M4.S23.T23.C125.2D1",
+  "toolKey": "missing-factor-finder",
+  "title": "Missing Factor Finder",
+  "titleType": "tool",
+  "subtype": "manipulative",
+  "conceptId": "M4.S23.T23.C125",
+  "conceptIds": [
+    "M4.S23.T23.C125",
+    "M4.S9.T9.C24",
+    "M4.S9.T9.C25"
+  ],
+  "objectiveIds": [
+    "O23",
+    "O24",
+    "O25"
+  ],
+  "description": "A multiplication sentence b × ? = a with the unknown as an answer box. The student picks the sign of the missing number first, types its size on a keypad, and presses Check. A token bag below replays b equal groups of the chosen number in green (+1) or coral (−1) tokens, so a number with the other sign visibly gives the product with the other sign. Four NCERT questions: two divisions and two fill-the-blank statements.",
+  "context": "NCERT Ganita Prakash Class 7 Part 2, Chapter 2 Operations with Integers, section 2.2 Division of Integers, Figure it Out (p. 16). The book reframes (−100) ÷ 25 as 'what should be multiplied to 25 to get (−100)?', so division of integers follows from the multiplication sign rules.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Ask for the sign before the size: same signs give +, different signs give −.",
+    "Question 2, (−46) ÷ (−23), is the trap: many students write −2. The bag shows that (−23) × (−2) = 46, not −46.",
+    "Done when all four questions are closed and the student has pressed Finish."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic, after the recap and exercises"
+  },
+  "flow": {
+    "screens": [
+      "intro: the reframing (−100) ÷ (−4) as (−4) × ? = (−100), and Start",
+      "the questions, one per step dot: pick a sign, type the size, Check; two tries, then the answer opens",
+      "Finish: Well done, stars for first-try answers, Play again"
+    ],
+    "doneWhen": "Every question is closed (right, or opened after two tries) and the student presses Finish on the last one.",
+    "finish": "The Finish button replaces Next on the last question once it is closed; it emits finished once."
+  },
+  "sharedState": {
+    "note": "getState() returns these fields. truth, solutionLines and (for a ___ ÷ b = c question) dividend stay null/empty while the question is open. mode is always 'practice' (no modes).",
+    "fields": [
+      "toolId",
+      "toolKey",
+      "mediaId",
+      "mode",
+      "screen",
+      "lang",
+      "currentQuestion",
+      "questionKind",
+      "currentQuestionText",
+      "level",
+      "walkthrough",
+      "truth",
+      "revealed",
+      "checked",
+      "tries",
+      "chosen",
+      "hintRung",
+      "score",
+      "firstTry",
+      "correctFirstTry",
+      "itemsAnswered",
+      "results",
+      "total",
+      "points",
+      "finished",
+      "done",
+      "phaseDone",
+      "solutionLines",
+      "dividend",
+      "divisor",
+      "quotient",
+      "missingSign",
+      "missingMagnitude",
+      "check",
+      "cardIndex",
+      "sentence",
+      "visibleNumbers",
+      "printedValues",
+      "names",
+      "lastAnswerCorrect",
+      "total_items"
+    ]
+  },
+  "agentControl": {
+    "postmessage": "window.postMessage({type:'command', method, args, id}, '*'); the tool answers {type:'response', id, result} and emits {type:'state'} and {type:'event'} messages.",
+    "operator_note": "The student operates every step: the sign buttons, the keypad and Check. The agent asks questions and may highlight a part of the screen.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - opens question index; args: index in validIds.stepIndex",
+      "next() - opens the next question; args: none",
+      "prev() - opens the previous question; args: none",
+      "reveal() - opens the answer of the open question; args: none",
+      "select(value) - sets the student's entry to a signed integer; args: value in validIds.select",
+      "submit() - checks the entry, same as Check; args: none",
+      "reset() - starts the session again from question 1; args: none",
+      "start() - leaves the intro and opens question 1; args: none",
+      "hint() - gives the next hint rung, or toggles the working card once the question is closed; args: none",
+      "say(text) - shows text in the footer bubble; args: text, a string",
+      "highlight(target) - rings a part of the screen for 2.6 s; args: target in validIds.highlightTargets (answer and pad ring the keypad panel)",
+      "finish() - ends the session and shows Finish; args: none",
+      "setLang(lang) - switches language; args: lang in validIds.langs",
+      "setParam(key, value) - sets muted (sound off or on); args: key 'muted', value true or false"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives. Ask them to say the sign first (same signs give +, different signs give −), then the size, then press Check. To move to a question use gotoStep(index) with the absolute index. After a first miss, ask what the bag shows before giving a hint. Use highlight('bag') to point at the token bag and highlight('check') at the Check button."
+  },
+  "studentControls": [
+    {
+      "control": "+ and − sign buttons",
+      "effect": "set the sign of the missing number"
+    },
+    {
+      "control": "keypad 0 to 9",
+      "effect": "type the size of the missing number (up to 3 digits)"
+    },
+    {
+      "control": "clear key",
+      "effect": "clears the typed size"
+    },
+    {
+      "control": "Check (top right, and the tick key on the keypad)",
+      "effect": "checks the entry and replays the groups in the token bag"
+    },
+    {
+      "control": "? button",
+      "effect": "gives a hint (the first one costs 50 pts); after the question closes it opens the working"
+    },
+    {
+      "control": "step dots",
+      "effect": "open a question"
+    },
+    {
+      "control": "sound button",
+      "effect": "turns the sound off or on"
+    },
+    {
+      "control": "home button",
+      "effect": "returns to the intro screen"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "go to the next question; Finish on the last one"
+    },
+    {
+      "control": "Play again",
+      "effect": "starts a new session from question 1"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": "a signed integer string of 1 to 3 digits, from −999 to 999, e.g. '-9' or '−56' or '2'",
+    "highlightTargets": [
+      "check",
+      "answer",
+      "pad",
+      "sentence",
+      "bag",
+      "next"
+    ],
+    "judgedKeys": [
+      "chosen",
+      "truth",
+      "check"
+    ],
+    "numericDomains": {
+      "answer": "integer, −999 to 999",
+      "groups": "1 to 30 (the size of the known factor)"
+    }
+  },
+  "answerKey": {
+    "worked": "For a ÷ b the answer is the missing factor in b × ? = a, that is a ÷ b. For k × ___ = t it is t ÷ k. For ___ ÷ b = c it is b × c.",
+    "ground_truth": "answerOf(row): z ÷ (known factor) when a factor is missing, x × y when the dividend is missing; computed in code from the numbers in the question.",
+    "practice": "The entry is right when its sign and size give exactly that integer.",
+    "note": "36 ÷ (−18) = −2; (−46) ÷ (−23) = 2; (−3) × (−9) = 27; (−56) ÷ (−8) = 7."
+  },
+  "answerSurface": {
+    "shapes": [
+      "integer"
+    ],
+    "integerRange": [
+      -999,
+      999
+    ],
+    "needsScene": false,
+    "note": "A sign switch (+ / −) and a size keypad; select(value) sets both."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "Integers only; division rows are exact by construction."
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "toolId, toolKey"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check is pressed with a complete entry",
+      "detail": "index, id, kind, correct, answer, attempt"
+    },
+    {
+      "name": "answer_correct",
+      "when": "the entry is right",
+      "detail": "index, id, kind, firstTry"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "the entry does not fit",
+      "detail": "index, id, kind, attempt"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "the answer opens after two tries or reveal()",
+      "detail": "index, id, answer, truth, steps"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "index, id, kind, outcome, firstTry"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question is closed",
+      "detail": "score, total, points"
+    },
+    {
+      "name": "reset",
+      "when": "the session restarts",
+      "detail": "{}"
+    },
+    {
+      "name": "finished",
+      "when": "the student presses Finish",
+      "detail": "toolId, doneId, score, firstTry, total, points, stars, results"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S23.T23.C125.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Guarded by a ref, so it fires once per session; Play again resets the guard."
+  },
+  "mathFacts": [
+    {
+      "fact": "a ÷ b is the number that multiplied by b gives a.",
+      "source": "NCERT Ganita Prakash 7 Part 2, ch 2, section 2.2, p. 15: (−100) ÷ 25 reframed as 25 × ? = (−100)."
+    },
+    {
+      "fact": "Same signs give a positive product or quotient; different signs give a negative one.",
+      "source": "NCERT Ganita Prakash 7 Part 2, ch 2, p. 16: a ÷ (−b) = −(a ÷ b), (−a) ÷ b = −(a ÷ b), (−a) ÷ (−b) = a ÷ b."
+    },
+    {
+      "fact": "36 ÷ 18 = 2, 46 ÷ 23 = 2, 27 ÷ 3 = 9, 8 × 7 = 56.",
+      "source": "the numbers of Figure it Out Q1 (c), (d) and Q4 (a), (e), p. 16."
+    }
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "fio1c",
+          "question": "Find the value of: 36 ÷ (−18)",
+          "answer": "-2",
+          "difficulty": "easy"
+        },
+        {
+          "id": "fio1d",
+          "question": "Find the value of: (−46) ÷ (−23)",
+          "answer": "2",
+          "difficulty": "medium"
+        },
+        {
+          "id": "fio4a",
+          "question": "Replace the blank with an integer to make a true statement: (−3) × ___ = 27",
+          "answer": "-9",
+          "difficulty": "medium"
+        },
+        {
+          "id": "fio4e",
+          "question": "Replace the blank with an integer to make a true statement: ___ ÷ (−8) = 7",
+          "answer": "-56",
+          "difficulty": "hard"
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "notes": [
+    "Left out: Q1 (a), (b) are multiplication only; Q2 and Q3 are multiplication word problems with no missing factor; Q4 (b), (c), (d) are the same interaction as Q4 (a); Q4 (f) is the same case as Q4 (e). The in-text examples (−100) ÷ 25, (−100) ÷ (−4), 50 ÷ (−25) are worked text, and (−100) ÷ (−4) is drawn on the intro.",
+    "The plan writeup says six cards; the user's rule caps a tool at five questions, so the deck is the four questions that each show a different case."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "Figure it Out Q1 (c): 36 ÷ (−18)",
+      "where": "section 2.2, p. 16",
+      "answer": "−2"
+    },
+    {
+      "item": "Figure it Out Q1 (d): (−46) ÷ (−23)",
+      "where": "section 2.2, p. 16",
+      "answer": "2"
+    },
+    {
+      "item": "Figure it Out Q4 (a): (−3) × ___ = 27",
+      "where": "section 2.2, p. 16",
+      "answer": "−9"
+    },
+    {
+      "item": "Figure it Out Q4 (e): ___ ÷ (−8) = 7",
+      "where": "section 2.2, p. 16",
+      "answer": "−56"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "M2.S13.T13.C52.2D1",
+  "type": "2d_tool",
+  "title": "Zero or Missing Entry Sorter",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling) (Describing Data: Dot Plots, Outliers and the Median). A zero is a real score. A blank is not. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_zero_blank",
+  "tool_name": "Zero or Missing Entry Sorter",
+  "concept_id": "M2.S13.T13.C52",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Zero or Missing Entry Sorter. A zero is a real score. A blank is not. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A zero is a real value and counts in the total and the count; a missing entry, or a value outside what the question asks about, is left out of both. Choosing the data before averaging changes the mean and the median.",
+    "title": "Zero or Missing Entry Sorter",
+    "screen": "A row of data tiles, some showing 0 and some showing no entry; each tile can be tagged Count it or Leave it out; a live panel showing the total, the count, the mean and the sorted list with the median boxed; a question banner saying what the data should describe.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_zero_blank",
+    "feedback": [
+      "A zero tagged Leave it out returns with the note that the player did play and scored 0.",
+      "A no entry tagged Count it shows the count growing wrongly and the mean falling.",
+      "For the mango case, the banner's words in season are highlighted when an off-season zero is counted."
+    ],
+    "done_when": "All six cases are tagged correctly and the mean and median match.",
+    "challenges": [
+      "Runs 57, 13, 0, 84, no entry, 51, 27: divide by 6, mean about 38.67.",
+      "Batters 19, 0, 0, 22, 158, 0, 184, 5, 0, 0, 0: median 0, mean about 35.27.",
+      "Mangoes per month in season from 0, 0, 8, 24, 41, 16, 5, 0, 0, 0, 0, 0: count only the five summer months, mean 18.8, median 16.",
+      "Pets with two absent students marked no entry: 20 values, mean 3.6, median 2.",
+      "Game points 0, 8, 6, 4 where the 0 is a game played: mean 4.5.",
+      "Game points 8, 11, did not play, 13: divide by 3, mean about 10.67."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Did this entry come from something that happened, or from nothing at all?"
+      },
+      {
+        "rung": "strategic",
+        "text": "A zero is a real result; a missing entry has no value to add."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide by the number of tiles tagged Count it, not by the number of tiles."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tiles are tagged for you, and the mean uses only the counted values. A new case follows."
+      }
+    ],
+    "shared_state": [
+      "tiles",
+      "tags",
+      "total",
+      "count",
+      "mean",
+      "median"
+    ],
+    "student_does": [
+      "Read the question banner: what is the data supposed to describe?",
+      "Tag each tile Count it or Leave it out.",
+      "Check the count the panel divides by, then the mean.",
+      "Sort the counted values and find the median."
+    ],
+    "misconceptions": [
+      "M_ZERO_BLANK"
+    ],
+    "tool_questions": [
+      "Runs 57, 13, 0, 84, no entry, 51, 27: divide by 6, mean about 38.67.",
+      "Batters 19, 0, 0, 22, 158, 0, 184, 5, 0, 0, 0: median 0, mean about 35.27.",
+      "Mangoes per month in season from 0, 0, 8, 24, 41, 16, 5, 0, 0, 0, 0, 0: count only the five summer months, mean 18.8, median 16.",
+      "Pets with two absent students marked no entry: 20 values, mean 3.6, median 2.",
+      "Game points 0, 8, 6, 4 where the 0 is a game played: mean 4.5.",
+      "Game points 8, 11, did not play, 13: divide by 3, mean about 10.67."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C52",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A zero is a real value and counts in the total and the count; a missing entry, or a value outside what the question asks about, is left out of both. Choosing the data before averaging changes the mean and the median.",
+  "toolId": "M2.S13.T13.C52.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C52.2D1', toolKey: 'zero_or_missing_entry_sorter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C52.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

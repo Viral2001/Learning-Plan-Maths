@@ -1,0 +1,171 @@
+{
+  "id": "M1.S8.T8.C60.2D1",
+  "type": "2d_tool",
+  "title": "Two Level Carry and Break Bench",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Tenths and Hundredths). Carry ten up. Break one down. Add and subtract exactly. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_carry_and_break_bench",
+  "tool_name": "Two Level Carry and Break Bench",
+  "concept_id": "M1.S8.T8.C60",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Two Level Carry and Break Bench. Carry ten up. Break one down. Add and subtract exactly. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Adding and subtracting amounts in units, tenths and hundredths works place by place: ten hundredths regroup to one tenth and ten tenths to one unit when adding, and one unit breaks into ten tenths and one tenth into ten hundredths when subtracting.",
+    "title": "Two Level Carry and Break Bench",
+    "screen": "A bench with three trays for units, tenths and hundredths holding counters for two amounts; buttons to Combine two trays, Carry ten counters up one tray, and Break one counter down into ten in the tray below; the matching written column beside the bench.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_carry_and_break_bench",
+    "feedback": [
+      "Adding the denominators is shown with the counters: ten hundredths still make one tenth.",
+      "A missed carry shows ten or more counters left in one tray.",
+      "A subtraction that takes the bigger number from the smaller in a tray is blocked until a Break is made."
+    ],
+    "done_when": "Six additions and subtractions are finished with every carry and break shown.",
+    "challenges": [
+      "15 3/10 4/100 + 2 6/10 8/100 (18 2/100).",
+      "25 9/10 − 6 4/10 7/100 (19 4/10 3/100).",
+      "15 3/10 4/100 − 2 6/10 8/100 (12 6/10 6/100).",
+      "9 5/10 7/100 + 2 1/10 3/100 (11 7/10).",
+      "7 7/100 − 4 4/100 (3 3/100).",
+      "12 6/10 2/100 − 9/10 9/100 (11 63/100)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which tray do you work on first?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Ten counters in a tray make one counter in the next tray up."
+      },
+      {
+        "rung": "specific",
+        "text": "If a tray cannot give enough, break one counter from the tray above into ten here."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The bench makes the carry or break and the written column follows; a similar card comes next."
+      }
+    ],
+    "shared_state": [
+      "amountA",
+      "amountB",
+      "hundredthsTray",
+      "tenthsTray",
+      "unitsTray",
+      "carries",
+      "breaks",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Set the two amounts on the bench.",
+      "Combine or take away in the hundredths tray first, then tenths, then units.",
+      "Carry up or break down when a tray has ten or more, or too few.",
+      "Read the answer from the trays and check it against the written column."
+    ],
+    "misconceptions": [
+      "M_ADD_DENOMINATORS",
+      "M_BORROW_ONE",
+      "M_POINT_ALIGN"
+    ],
+    "tool_questions": [
+      "15 3/10 4/100 + 2 6/10 8/100 (18 2/100).",
+      "25 9/10 − 6 4/10 7/100 (19 4/10 3/100).",
+      "15 3/10 4/100 − 2 6/10 8/100 (12 6/10 6/100).",
+      "9 5/10 7/100 + 2 1/10 3/100 (11 7/10).",
+      "7 7/100 − 4 4/100 (3 3/100).",
+      "12 6/10 2/100 − 9/10 9/100 (11 63/100)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S8.T8.C60",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Adding and subtracting amounts in units, tenths and hundredths works place by place: ten hundredths regroup to one tenth and ten tenths to one unit when adding, and one unit breaks into ten tenths and one tenth into ten hundredths when subtracting.",
+  "toolId": "M1.S8.T8.C60.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S8.T8.C60.2D1', toolKey: 'two_level_carry_and_break_bench' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S8.T8.C60.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

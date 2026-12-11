@@ -1,0 +1,166 @@
+{
+  "id": "M2.S20.T20.C79.2D1",
+  "type": "2d_tool",
+  "title": "Rectangle Distance Explorer",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (Squares and Rectangles). Slide X and Y along the sides. Watch the distance XY change. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s9c4",
+  "tool_name": "Rectangle Distance Explorer",
+  "concept_id": "M2.S20.T20.C79",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rectangle Distance Explorer. Slide X and Y along the sides. Watch the distance XY change. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Between two points sliding on opposite sides of a rectangle, the length XY is shortest when the points are level, and longest when they are at opposite corners, where XY is a diagonal.",
+    "title": "Rectangle Distance Explorer",
+    "screen": "A rectangle with side lengths on sliders; a point X on one side and a point Y on the opposite side, each draggable; a live read-out of XY; a table that records each position.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s9c4",
+    "feedback": [
+      "A slanting XY looks shorter to the eye; the table shows it longer than the level one.",
+      "When X and Y are level, the tool shades ABYX and shows it as a rectangle with XY the same as AB.",
+      "A solved card shows the position and the XY read-out."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Rectangle 7 cm by 4 cm, X and Y on the two 4 cm sides: shortest XY? (7 cm)",
+      "The same rectangle: longest XY, to the nearest tenth. (8.1 cm)",
+      "Rectangle 6 cm by 3 cm, points on the two 3 cm sides: shortest XY? (6 cm)",
+      "Rectangle 4 cm by 3 cm, points on the two 3 cm sides: longest XY? (5 cm)",
+      "Rectangle 8 cm by 6 cm, points on the two 6 cm sides: longest XY? (10 cm)",
+      "Rectangle 12 cm by 5 cm, points on the two 5 cm sides: longest XY? (13 cm)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two sides do X and Y slide on?"
+      },
+      {
+        "rung": "strategic",
+        "text": "XY is shortest when X and Y are level and longest when they are at opposite corners."
+      },
+      {
+        "rung": "specific",
+        "text": "Slide the points to the level position and to opposite corners, and read XY."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows both positions with their XY; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "xPosition",
+      "yPosition",
+      "xyLength",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where XY is shortest and where it is longest.",
+      "Drag X and Y and record positions in the table.",
+      "Type the shortest or the longest length."
+    ],
+    "misconceptions": [
+      "M_SLANT_SHORTER",
+      "M_RULER_END"
+    ],
+    "tool_questions": [
+      "Rectangle 7 cm by 4 cm, X and Y on the two 4 cm sides: shortest XY? (7 cm)",
+      "The same rectangle: longest XY, to the nearest tenth. (8.1 cm)",
+      "Rectangle 6 cm by 3 cm, points on the two 3 cm sides: shortest XY? (6 cm)",
+      "Rectangle 4 cm by 3 cm, points on the two 3 cm sides: longest XY? (5 cm)",
+      "Rectangle 8 cm by 6 cm, points on the two 6 cm sides: longest XY? (10 cm)",
+      "Rectangle 12 cm by 5 cm, points on the two 5 cm sides: longest XY? (13 cm)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S20.T20.C79",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Between two points sliding on opposite sides of a rectangle, the length XY is shortest when the points are level, and longest when they are at opposite corners, where XY is a diagonal.",
+  "toolId": "M2.S20.T20.C79.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S20.T20.C79.2D1', toolKey: 'rectangle_distance_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S20.T20.C79.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

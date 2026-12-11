@@ -1,0 +1,187 @@
+{
+  "id": "M1.S4.T4.C19.2D1",
+  "type": "2d_tool",
+  "title": "Stick Rule Builder",
+  "context": "Class 7 NCERT Ganita Prakash Part II ch 7 'Finding the Unknown' (platform chapter 15) (Balancing the Unknown). Build the pattern. Find the rule. Solve for the position. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "manipulative",
+  "tool_id": "tool_stick_rule_builder",
+  "tool_name": "Stick Rule Builder",
+  "concept_id": "M1.S4.T4.C19",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Stick Rule Builder. Build the pattern. Find the rule. Solve for the position. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "flow": [
+      "See",
+      "Predict",
+      "Manipulate",
+      "Observe",
+      "Compare",
+      "Conclude",
+      "Generalise",
+      "Formalise"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "pattern_builder",
+    "screen": "A stick board where the student adds sticks to build the next position; a table of position and sticks that fills as positions are built; a rule box for the rule in words and in symbols; an 'ask a number' box that turns 'can it use N sticks?' into an equation.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_stick_rule_builder",
+    "feedback": [
+      "Each row of the table is checked against the rule the student typed.",
+      "A non-whole solution such as n = 82/3 is shown as 'no such position'.",
+      "The rule in words must be written before the symbols unlock."
+    ],
+    "one_idea": "A growing pattern's rule turns 'which position uses this many?' into an equation to solve.",
+    "done_when": "All four challenges are done, each with the rule in words and in symbols.",
+    "invariant": "Each new position adds the same number of sticks, so the rule has the form (step) × n + start.",
+    "placement": {
+      "beat": "Do",
+      "where": "last concept of the topic, after the recap and questions"
+    },
+    "challenges": [
+      "Triangles in a row: 3, 5, 7 sticks; can 99 or 200 sticks make one?",
+      "Squares with a cap: 6, 9, 12 sticks; positions for 85 and 150 sticks.",
+      "The staircase of squares: 13, 22, 31 sticks; positions for 85 and 150 sticks.",
+      "Blobs hiding equal dots: 3 blobs and 4 dots make 25."
+    ],
+    "sign_marker": "",
+    "shared_state": {
+      "fields": [
+        "pattern",
+        "built",
+        "table",
+        "ruleWords",
+        "ruleSymbols",
+        "askedNumber",
+        "guess"
+      ]
+    },
+    "predict_first": "Before building, type how many sticks you think position 5 needs.",
+    "values_policy": "Textbook values allowed",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the challenges above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "rejects_illegal": "A position built with the wrong number of sticks stays on the board, and the table shows it breaking the step pattern; the rule box will not accept a rule that fails any built row.",
+    "student_controls": [
+      {
+        "effect": "",
+        "control": "Type a guess for position 5."
+      },
+      {
+        "effect": "",
+        "control": "Build the next position stick by stick; a wrong build is kept and compared with the rule."
+      },
+      {
+        "effect": "",
+        "control": "Write the rule in words, then as an expression in n."
+      },
+      {
+        "effect": "",
+        "control": "Enter a number of sticks and solve rule = number for n."
+      }
+    ],
+    "tutor_can_highlight": [
+      "stage_n",
+      "added_elements",
+      "rule_annotation",
+      "table",
+      "ask_box"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S4.T4.C19",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Type a guess for position 5. Build the next position stick by stick; a wrong build is kept and compared with the rule. Write the rule in words, then as an expression in n. Enter a number of sticks and solve rule = number for n.",
+  "toolId": "M1.S4.T4.C19.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S4.T4.C19.2D1', toolKey: 'stick_rule_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S4.T4.C19.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

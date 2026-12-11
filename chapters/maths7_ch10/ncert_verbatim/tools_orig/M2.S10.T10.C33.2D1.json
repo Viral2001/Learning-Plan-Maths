@@ -1,0 +1,356 @@
+{
+  "toolId": "M2.S5.T5.C13.2D1",
+  "toolKey": "token-bag-multiplier",
+  "title": "Token Bag Multiplier",
+  "titleType": "tool",
+  "subtype": "manipulative",
+  "conceptId": "M2.S5.T5.C13",
+  "conceptIds": [
+    "M2.S5.T5.C13",
+    "M2.S5.T5.C10",
+    "M2.S5.T5.C11",
+    "M2.S5.T5.C12"
+  ],
+  "objectiveIds": [
+    "O12",
+    "O9",
+    "O10",
+    "O11"
+  ],
+  "description": "A token bag that starts empty. The question gives a multiplier and a group of green (+1) and red (−1) tokens. A positive multiplier puts the group in that many times; a negative one takes it out that many times, and when the bag is short the student first puts in zero pairs. Zero pairs sit dimmed in pairs and cancel; the unpaired tokens left are the product, which the student types on a keypad and checks. Four NCERT questions.",
+  "context": "NCERT Ganita Prakash Class 7 Part 2, Chapter 2 Operations with Integers, section 2.2 (the token interpretation of multiplication), Figure it Out Q1 and the Math Talk on token sets for −2 (pp. 29 to 32). The one Doer tool of the topic 'The Token Bag: Multiplying Integers', placed on its last concept after the teaching, worked examples and videos; it applies the idea, it does not teach it for the first time.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Ask for the sign of the product before the student works the bag.",
+    "(−7) × 3 and (−5) × (−2) need zero pairs before the first Take out; let the bag say it is short, then ask what can be put in that does not change its value.",
+    "The token-set question has a mixed group (6 reds, 4 greens): the bag ends with 16 zero pairs and 8 reds, so the answer is −8, not the total count.",
+    "Done when all four questions are closed and the student has pressed Finish."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic, after the recap, worked examples and videos"
+  },
+  "flow": {
+    "screens": [
+      "intro: a bag with zero pairs and two red tokens, one line, and Start",
+      "the questions, one per step dot: work the bag with Put group in / Take group out / zero pairs / Empty, type the product, Check; two tries, then the answer opens",
+      "Finish: Well done, stars for first-try answers, Play again"
+    ],
+    "doneWhen": "Every question is closed (right, or opened after two tries) and the student presses Finish on the last one.",
+    "finish": "The Finish button replaces Next on the last question once it is closed; it emits finished once."
+  },
+  "sharedState": {
+    "note": "getState() returns these fields. truth, product and solutionLines stay null/empty while the question is open; the bag fields are the raw token counts the student has made; mode is always 'practice'; options and names are empty arrays.",
+    "fields": [
+      "toolId",
+      "toolKey",
+      "mediaId",
+      "mode",
+      "screen",
+      "lang",
+      "currentQuestion",
+      "questionKind",
+      "currentQuestionText",
+      "level",
+      "walkthrough",
+      "truth",
+      "revealed",
+      "checked",
+      "tries",
+      "chosen",
+      "entry",
+      "hintRung",
+      "score",
+      "firstTry",
+      "total",
+      "points",
+      "finished",
+      "solutionLines",
+      "multiplier",
+      "multiplicand",
+      "groupGreens",
+      "groupReds",
+      "bagGreens",
+      "bagReds",
+      "zeroPairs",
+      "putIns",
+      "takeOuts",
+      "product",
+      "visibleNumbers",
+      "lastAnswerCorrect",
+      "total_items",
+      "options",
+      "names"
+    ]
+  },
+  "agentControl": {
+    "postmessage": "window.postMessage({type:'command', method, args, id}, '*'); the tool answers {type:'response', id, result} and emits {type:'state'} and {type:'event'} messages.",
+    "operator_note": "The student operates every step: the bag buttons, the keypad and Check. The agent asks questions and may highlight a part of the screen.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - opens question index; args: index in validIds.stepIndex",
+      "next() - opens the next question; args: none",
+      "prev() - opens the previous question; args: none",
+      "reveal() - opens the answer of the open question; args: none",
+      "select(value) - sets the student's entry to a signed integer; args: value in validIds.select",
+      "submit() - checks the entry, same as Check; args: none",
+      "reset() - starts the session again from question 1; args: none",
+      "start() - leaves the intro and opens question 1; args: none",
+      "hint() - gives the next hint rung, or toggles the working card once the question is closed; args: none",
+      "say(text) - shows text in the footer bubble; args: text, a string",
+      "highlight(target) - rings a part of the screen for 2.6 s; args: target in validIds.highlightTargets",
+      "finish() - ends the session and shows Finish; args: none",
+      "setLang(lang) - switches language; args: lang in validIds.langs",
+      "setParam(key, value) - sets muted; args: key 'muted', value true or false",
+      "bag(action) - one move on the token bag, same as the four buttons; args: action 'in' | 'out' | 'zero' | 'empty'"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives. Ask them to say the sign of the product first, then to work the bag: put the group in for a positive multiplier, take it out for a negative one, adding zero pairs when the bag is short. Then they count what is left, type it and press Check. To move to a question use gotoStep(index) with the absolute index. After a first miss, ask what is left in the bag once zero pairs cancel before giving a hint. Use highlight('bag') to point at the bag, highlight('controls') at the four bag buttons and highlight('check') at Check."
+  },
+  "studentControls": [
+    {
+      "control": "Put group in",
+      "effect": "adds one copy of the group's tokens to the bag"
+    },
+    {
+      "control": "Take group out",
+      "effect": "removes one copy of the group's tokens; if the bag is short it shakes and asks for zero pairs"
+    },
+    {
+      "control": "+k zero pairs",
+      "effect": "adds k green and k red tokens (k = the group's token count), which leaves the bag's value unchanged"
+    },
+    {
+      "control": "Empty",
+      "effect": "empties the bag to start the working again"
+    },
+    {
+      "control": "keypad 0 to 9, +/− and delete",
+      "effect": "type the product (up to 3 digits) and its sign"
+    },
+    {
+      "control": "Check (in the question card)",
+      "effect": "checks the typed product"
+    },
+    {
+      "control": "? button",
+      "effect": "gives a hint (the first one costs 50 pts); after the question closes it opens the working"
+    },
+    {
+      "control": "sound icon",
+      "effect": "mutes or unmutes the sounds"
+    },
+    {
+      "control": "home icon",
+      "effect": "restarts the tool at the intro"
+    },
+    {
+      "control": "step dots",
+      "effect": "open a question (shown until the open question is closed)"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "go to the next question; Finish on the last one"
+    },
+    {
+      "control": "Play again",
+      "effect": "starts a new session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": "a signed integer string from −999 to 999, e.g. '-6' or '−21' or '10'",
+    "highlightTargets": [
+      "check",
+      "answer",
+      "bag",
+      "controls",
+      "group",
+      "next"
+    ],
+    "judgedKeys": [
+      "chosen",
+      "truth",
+      "product"
+    ],
+    "numericDomains": {
+      "answer": "integer, −999 to 999",
+      "multiplier": "−9 to 9, not 0",
+      "group": "1 to 10 tokens, green and red"
+    }
+  },
+  "answerKey": {
+    "worked": "The multiplier m and the group's value g = greens − reds give the product m × g. For m > 0 the group goes in m times; for m < 0 zero pairs go in and the group comes out |m| times; the tokens left after zero pairs cancel are the product.",
+    "ground_truth": "answerFor(row) = row.m × (row.gG − row.gR), computed in code from the numbers in the question.",
+    "practice": "The entry is right when it equals that integer exactly.",
+    "note": "3 × (−2) = −6; (−7) × 3 = −21; (−5) × (−2) = 10; 4 × (6 reds and 4 greens = −2) = −8."
+  },
+  "answerSurface": {
+    "shapes": [
+      "integer"
+    ],
+    "integerRange": [
+      -999,
+      999
+    ],
+    "needsScene": false,
+    "note": "A keypad with +/− and delete; select(value) sets the entry."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "Integers only."
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "toolId, toolKey"
+    },
+    {
+      "name": "bag_changed",
+      "when": "a bag button changes the bag",
+      "detail": "index, action, greens, reds, putIns, takeOuts"
+    },
+    {
+      "name": "bag_short",
+      "when": "Take group out is pressed and the bag lacks the tokens",
+      "detail": "index, greens, reds, need"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check is pressed with a complete entry",
+      "detail": "index, id, kind, correct, answer, attempt"
+    },
+    {
+      "name": "answer_correct",
+      "when": "the entry is right",
+      "detail": "index, id, kind, firstTry"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "the entry does not match",
+      "detail": "index, id, kind, attempt"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "the answer opens after two tries or reveal()",
+      "detail": "index, id, answer, steps"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "index, id, kind, outcome, firstTry"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question is closed",
+      "detail": "score, total, points"
+    },
+    {
+      "name": "reset",
+      "when": "the session restarts",
+      "detail": "{}"
+    },
+    {
+      "name": "finished",
+      "when": "the student presses Finish",
+      "detail": "toolId, doneId, score, firstTry, total, points, stars, results"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S5.T5.C13.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Guarded by a ref, so it fires once per session; Play again resets the guard."
+  },
+  "mathFacts": [
+    {
+      "fact": "A green token is +1, a red token is −1; a green and a red together are a zero pair.",
+      "source": "NCERT Ganita Prakash 7 Part 2, ch 2, section 2.2 (token model)."
+    },
+    {
+      "fact": "A positive multiplier puts the group in that many times; a negative multiplier takes the group out that many times, putting in zero pairs first when needed.",
+      "source": "NCERT Ganita Prakash 7 Part 2, ch 2, section 2.2, worked examples 4 × (−2), (−4) × 2, (−4) × (−2)."
+    },
+    {
+      "fact": "2 reds, 4 reds and 2 greens, and 6 reds and 4 greens all represent −2.",
+      "source": "NCERT Ganita Prakash 7 Part 2, ch 2, Math Talk in section 2.2."
+    }
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "fio1a",
+          "question": "Using the token interpretation, find the value of 3 × (-2).",
+          "answer": "-6",
+          "difficulty": "easy"
+        },
+        {
+          "id": "fio1d",
+          "question": "Using the token interpretation, find the value of (-7) × 3.",
+          "answer": "-21",
+          "difficulty": "medium"
+        },
+        {
+          "id": "fio1b",
+          "question": "Using the token interpretation, find the value of (-5) × (-2).",
+          "answer": "10",
+          "difficulty": "medium"
+        },
+        {
+          "id": "mt4",
+          "question": "6 reds and 4 greens represent the number (-2). Take 4 times this token set. What integer do we get as the final answer?",
+          "answer": "-8",
+          "difficulty": "hard"
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "notes": [
+    "Left out: Figure it Out Q1 (c) (−4) × (−1) is the same take-out-with-zero-pairs interaction as Q1 (b); the in-text 4 × (−6), 9 × (−7) and worked examples 4 × (−2), (−4) × 2, (−4) × (−2) repeat the chosen cases; Q2 (123 × 456 and its sign variants) is sign reasoning that no bag can hold; Q3 (frame a rule) has no single answer; the other −2 token sets (2 reds; 4 reds and 2 greens) and the 5 × 4 check repeat the chosen token-set interaction.",
+    "The plan writeup asks for seven cards and a multiplier dial; the user's rule caps a tool at five questions, so the multiplier and group come from each question and the deck is the four questions that each show a different case."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "Figure it Out Q1 (a): 3 × (−2)",
+      "where": "section 2.2",
+      "answer": "−6"
+    },
+    {
+      "item": "Figure it Out Q1 (d): (−7) × 3",
+      "where": "section 2.2",
+      "answer": "−21"
+    },
+    {
+      "item": "Figure it Out Q1 (b): (−5) × (−2)",
+      "where": "section 2.2",
+      "answer": "10"
+    },
+    {
+      "item": "Math Talk: 4 times the set of 6 reds and 4 greens (= −2)",
+      "where": "section 2.2",
+      "answer": "−8"
+    }
+  ]
+}

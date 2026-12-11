@@ -1,0 +1,155 @@
+{
+  "id": "M4.S24.T24.C161.2D1",
+  "type": "2d_tool",
+  "title": "Justified Claim Sorter",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling), Data Detective. Decide whether the data supports each claim.",
+  "subtype": "interactive",
+  "tool_id": "tool_claim_bins",
+  "tool_name": "Justified Claim Sorter",
+  "concept_id": "M4.S24.T24.C161",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Justified Claim Sorter. A detective case with eight claims and two files of practice data about girls' heights: file 1 shows average height by age (11 to 15) in 1989 and 2019; file 2 shows every girl as a dot, twelve 11-year-olds and twelve 13-year-olds. The child drags each claim card (or taps a box) into Supported, Not supported or Contradicted. After each choice the values that matter light up on the chart; a correct choice explains why, including why averages alone cannot decide a claim about every girl. Next, Hint and Reset; English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_claim_bins",
+    "title": "Justified Claim Sorter",
+    "idea": "A claim is justified only when the data shows it; averages describe a group, not every member; data says nothing about what was not measured.",
+    "screen": "A chart (averages, then one dot per girl) with a note under it; a side panel with the claim card, the three boxes and Next, Hint, Reset.",
+    "mode": "Eight claims, one at a time (no modes, no question bank)",
+    "challenges": [
+      "Girls' average height went up from 1989 to 2019 at every age shown (Supported).",
+      "In 2019, every 13-year-old girl was taller than every 11-year-old girl (Not supported: averages only).",
+      "In 1989, 12-year-old girls were taller on average than 14-year-old girls (Contradicted: 141 against 149).",
+      "Girls were taller in 2019 because they ate better food (Not supported: no data about food).",
+      "Every 13-year-old girl here is taller than every 11-year-old girl (Contradicted: 150 cm against 144 cm).",
+      "The tallest girl in this data is 13 years old (Supported: 156 cm).",
+      "These 13-year-olds have a greater average height than these 11-year-olds (Supported: 151 against 140).",
+      "These 13-year-old girls are heavier than these 11-year-old girls (Not supported: no data about weight)."
+    ],
+    "student_does": [
+      "Read the claim.",
+      "Look at the values it is about.",
+      "Drag the card into Supported, Not supported or Contradicted.",
+      "Read why, then press Next."
+    ],
+    "hint_ladder": [],
+    "feedback": [
+      "A wrong box lights up the values that matter and asks a question; the card stays.",
+      "A right box keeps the card there and explains which values decide it, or what the data does not measure."
+    ],
+    "misconceptions": [
+      "M_AVERAGE_ALL"
+    ],
+    "done_when": "All eight claims are placed in the right box.",
+    "shared_state": [
+      "index",
+      "lastWrongChoice",
+      "solved",
+      "placed"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "chart and evidence note"
+      },
+      {
+        "id": "panel",
+        "role": "claim card, boxes and controls"
+      }
+    ],
+    "tool_questions": [
+      "Girls' average height went up from 1989 to 2019 at every age shown",
+      "In 2019, every 13-year-old girl was taller than every 11-year-old girl",
+      "In 1989, 12-year-old girls were taller on average than 14-year-old girls",
+      "Girls were taller in 2019 because they ate better food",
+      "Every 13-year-old girl here is taller than every 11-year-old girl",
+      "The tallest girl in this data is 13 years old",
+      "These 13-year-olds have a greater average height than these 11-year-olds",
+      "These 13-year-old girls are heavier than these 11-year-old girls"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The correct box and its explanation are shown only after the child chooses it.",
+    "Claims 2 and 5 are the same statement: with averages only it is Not supported; with every girl's height it is Contradicted.",
+    "The heights are practice data, not a survey.",
+    "Hints appear only when Hint is pressed.",
+    "Next blinks until pressed (the house rule for this tool family)."
+  ],
+  "home_concept_id": "M4.S24.T24.C161",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Read the claim, look at the data, and drag the card into Supported, Not supported or Contradicted.",
+  "toolId": "M4.S24.T24.C161.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S24.T24.C161.2D1', toolKey: 'justified_claim_sorter' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, stage, index, total, claim, claimText, evidence, options, lastWrongChoice, solved, answer (only once solved), placed, hintShown, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "select(v)": "puts the current claim in a box: 'S' Supported, 'N' Not supported, 'C' Contradicted (or 0, 1, 2)",
+      "gotoStep(i)": "0..7; goes only to a claim already reached, otherwise nothing",
+      "next()": "the Next / Finish button (only when the claim is solved)",
+      "prev()": "previous claim",
+      "hint()": "the Hint button",
+      "reset()": "restarts from claim 1; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S24.T24.C161.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Finish after the eighth claim (or the agent's finish() call); New investigation / reset() re-arms it"
+  },
+  "mathFacts": [
+    "File 1 averages (cm), ages 11-15, 1989: 136, 141, 146, 149, 151.",
+    "File 1 averages (cm), ages 11-15, 2019: 140, 145, 151, 152, 153.",
+    "File 2: the tallest 11-year-old is 150 cm and the shortest 13-year-old is 144 cm; the averages are 140 cm and 151 cm; the tallest girl is 156 cm.",
+    "No data about food or weight is shown."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Read the claim, look at the data, and drag the card into Supported, Not supported or Contradicted.",
+  "teachingNotes": [
+    "The correct box and its explanation are shown only after the child chooses it.",
+    "Claims 2 and 5 are the same statement: with averages only it is Not supported; with every girl's height it is Contradicted.",
+    "The heights are practice data, not a survey.",
+    "Hints appear only when Hint is pressed.",
+    "Next blinks until pressed (the house rule for this tool family)."
+  ]
+}

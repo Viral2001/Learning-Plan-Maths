@@ -1,0 +1,168 @@
+{
+  "id": "M3.S23.T23.C86.2D1",
+  "type": "2d_tool",
+  "title": "Square Unit Scaler: Side and Area",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Areas Around Us). Split the side. Count the rows. Find the area factor. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_square_unit_scaler",
+  "tool_name": "Square Unit Scaler: Side and Area",
+  "concept_id": "M3.S23.T23.C86",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Square Unit Scaler: Side and Area. Split the side. Count the rows. Find the area factor. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "When one unit is k times as long as another, a square of the larger unit holds k × k squares of the smaller, so a square unit converts by the length factor multiplied by itself: 1 square foot is 12 × 12 = 144 square inches, and 1 square inch is 2.54 × 2.54 = 6.4516 square centimetres (a factor that is not whole leaves partial squares and strips in the tiling).",
+    "title": "Square Unit Scaler: Side and Area",
+    "screen": "A unit square that can be tiled by smaller squares, a unit pair chosen from metre and centimetre, foot and inch, inch and centimetre, kilometre and metre, a live readout of the length factor and the area factor, and a converter row that turns a given area from one unit to the other.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_square_unit_scaler",
+    "feedback": [
+      "The tiling is shown with the rows and columns counted, so the area factor is seen as rows times columns.",
+      "A student who uses the length factor for the area gets a tiling that visibly does not fit.",
+      "A correct conversion shows the factor used and the converted area."
+    ],
+    "done_when": "All six cards are done and the student has explained why the area factor is the length factor twice.",
+    "challenges": [
+      "1 square foot in square inches.",
+      "1 square metre in square centimetres.",
+      "1 square inch in square centimetres: show why it is not 2.54.",
+      "1 square kilometre in square metres.",
+      "Convert 12.9032 square centimetres into square inches.",
+      "Convert a room of 20 square metres into square centimetres."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many small squares fit along one side, and how many rows are there?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The area factor is the length factor times itself, because the squares fill rows and columns."
+      },
+      {
+        "rung": "specific",
+        "text": "For feet and inches the length factor is 12, so multiply 12 by 12."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "1 square foot is 12 × 12 = 144 square inches, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "unitPair",
+      "lengthFactor",
+      "areaFactor",
+      "givenArea",
+      "convertedArea",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the area factor before the square is tiled.",
+      "Choose a unit pair and watch the side split into equal parts.",
+      "Count the small squares by rows and compare with the length factor.",
+      "Convert a given area using the area factor."
+    ],
+    "misconceptions": [
+      "M_UNIT_SQUARE",
+      "M_SCALE_AREA"
+    ],
+    "tool_questions": [
+      "1 square foot in square inches.",
+      "1 square metre in square centimetres.",
+      "1 square inch in square centimetres: show why it is not 2.54.",
+      "1 square kilometre in square metres.",
+      "Convert 12.9032 square centimetres into square inches.",
+      "Convert a room of 20 square metres into square centimetres."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S23.T23.C86",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "When one unit is k times as long as another, a square of the larger unit holds k × k squares of the smaller, so a square unit converts by the length factor multiplied by itself: 1 square foot is 12 × 12 = 144 square inches, and 1 square inch is 2.54 × 2.54 = 6.4516 square centimetres (a factor that is not whole leaves partial squares and strips in the tiling).",
+  "toolId": "M3.S23.T23.C86.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S23.T23.C86.2D1', toolKey: 'square_unit_scaler' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S23.T23.C86.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

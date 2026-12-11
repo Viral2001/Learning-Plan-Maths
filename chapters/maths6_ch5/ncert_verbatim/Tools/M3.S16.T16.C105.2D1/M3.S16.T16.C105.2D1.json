@@ -1,0 +1,167 @@
+{
+  "id": "M3.S16.T16.C105.2D1",
+  "type": "2d_tool",
+  "title": "Factor Tree Builder",
+  "context": "Class 6 NCERT Ganita Prakash ch 5 'Prime Time' (Prime Factorisation). Split a number again and again until only primes are left. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s1t7c4",
+  "tool_name": "Factor Tree Builder",
+  "concept_id": "M3.S16.T16.C105",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Factor Tree Builder. Split a number again and again until only primes are left. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Breaking a number into two factors again and again ends in the same primes whichever way it is split.",
+    "title": "Factor Tree Builder",
+    "screen": "A number at the top of a tree; a Split button that asks for two factors whose product is the number; prime leaves turn green and composite ones stay open; a bar of the primes found so far written in increasing order.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m3s1t7c4",
+    "feedback": [
+      "A split that does not multiply to the number is turned back with the product shown.",
+      "A composite leaf left open shows its factors waiting.",
+      "A solved card puts two different trees side by side with the same primes."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "72: build a tree and write its prime factorisation (2 × 2 × 2 × 3 × 3).",
+      "72: build a different tree and compare the leaves (same primes).",
+      "64: write the prime factorisation (2 × 2 × 2 × 2 × 2 × 2).",
+      "105: write the prime factorisation (3 × 5 × 7).",
+      "A number with one 2, two 3s and one 11 (198).",
+      "Three primes below 30 whose product is 1955 (5, 17 and 23)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two numbers multiply to the number on this leaf?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Split every composite leaf; stop only when every leaf is prime."
+      },
+      {
+        "rung": "specific",
+        "text": "Start with the smallest prime that divides the number."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tree is finished for you and the primes are read out in order; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "rootNumber",
+      "splits",
+      "leaves",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose a way to split the number.",
+      "Keep splitting every open leaf until all are green.",
+      "Read off the prime factorisation."
+    ],
+    "misconceptions": [
+      "M_TREE_DIFFERENT",
+      "M_STOP_AT_COMPOSITE",
+      "M_ORDER_MATTERS"
+    ],
+    "tool_questions": [
+      "72: build a tree and write its prime factorisation (2 × 2 × 2 × 3 × 3).",
+      "72: build a different tree and compare the leaves (same primes).",
+      "64: write the prime factorisation (2 × 2 × 2 × 2 × 2 × 2).",
+      "105: write the prime factorisation (3 × 5 × 7).",
+      "A number with one 2, two 3s and one 11 (198).",
+      "Three primes below 30 whose product is 1955 (5, 17 and 23)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S16.T16.C105",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Breaking a number into two factors again and again ends in the same primes whichever way it is split.",
+  "toolId": "M3.S16.T16.C105.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S16.T16.C105.2D1', toolKey: 'factor_tree_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S16.T16.C105.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

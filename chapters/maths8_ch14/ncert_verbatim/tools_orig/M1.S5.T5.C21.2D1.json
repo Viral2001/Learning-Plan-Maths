@@ -1,0 +1,171 @@
+{
+  "id": "M1.S5.T5.C21.2D1",
+  "type": "2d_tool",
+  "title": "Triangle Height Finder: Pick a Base",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Rectangles, Squares and Triangles). Pick a base. Drop the height. Find the area. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_triangle_height_finder",
+  "tool_name": "Triangle Height Finder: Pick a Base",
+  "concept_id": "M1.S5.T5.C21",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Triangle Height Finder: Pick a Base. Pick a base. Drop the height. Find the area. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Any side of a triangle can be the base. Its height is the perpendicular distance from the opposite corner to the line of that base, which falls inside an acute triangle and outside an obtuse one, and 1/2 × base × height gives the same area for every choice. The slanting side is never the height.",
+    "title": "Triangle Height Finder: Pick a Base",
+    "screen": "A triangle on a grid with draggable corners, a tap on any side to make it the base, a dashed perpendicular with a right angle marker (the base line is extended when the foot falls outside), live readouts of base, height and half base times height, and a switch that draws the enclosing rectangle.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_triangle_height_finder",
+    "feedback": [
+      "A slanting side used as height shows the larger, wrong area next to the true one.",
+      "When the foot falls outside, the base line is extended with a dotted line and the height stays square to it.",
+      "Two bases on one triangle show the two products side by side and they agree."
+    ],
+    "done_when": "All six cards are done and the student has seen a height outside a triangle and used two bases on one triangle.",
+    "challenges": [
+      "Base 8 and height 5: read the area.",
+      "A triangle with base 5, slanting side 6 and height 4: which number goes in the area?",
+      "A right triangle with sides 6, 8 and 10: use the side 10 as base, where the height is 4.8.",
+      "Make the height fall outside a triangle with base 6 and height 4 and read its area.",
+      "A triangle has area 30 with base 10 and height 6: find the height when the base is 12.",
+      "Build a triangle of area 24 on a base of 8."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which side is the base, and which corner is opposite to it?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The height meets the base line at a right angle; extend the base line if it has to."
+      },
+      {
+        "rung": "specific",
+        "text": "Take 1/2 × 8 × 5 and compare it with the area readout."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The area is 1/2 × 8 × 5 = 20 square units and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "baseChoice",
+      "cornerA",
+      "cornerB",
+      "cornerC",
+      "height",
+      "area",
+      "showRectangle",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which segment is the height before it is drawn.",
+      "Tap a side to make it the base and watch the perpendicular move.",
+      "Drag the top corner until the height falls outside the triangle.",
+      "Choose a second base on the same triangle and compare the two areas."
+    ],
+    "misconceptions": [
+      "M_TRI_FULL",
+      "M_SLANT_HEIGHT",
+      "M_OUTSIDE_HEIGHT"
+    ],
+    "tool_questions": [
+      "Base 8 and height 5: read the area.",
+      "A triangle with base 5, slanting side 6 and height 4: which number goes in the area?",
+      "A right triangle with sides 6, 8 and 10: use the side 10 as base, where the height is 4.8.",
+      "Make the height fall outside a triangle with base 6 and height 4 and read its area.",
+      "A triangle has area 30 with base 10 and height 6: find the height when the base is 12.",
+      "Build a triangle of area 24 on a base of 8."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S5.T5.C21",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Any side of a triangle can be the base. Its height is the perpendicular distance from the opposite corner to the line of that base, which falls inside an acute triangle and outside an obtuse one, and 1/2 × base × height gives the same area for every choice. The slanting side is never the height.",
+  "toolId": "M1.S5.T5.C21.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S5.T5.C21.2D1', toolKey: 'triangle_height_finder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S5.T5.C21.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

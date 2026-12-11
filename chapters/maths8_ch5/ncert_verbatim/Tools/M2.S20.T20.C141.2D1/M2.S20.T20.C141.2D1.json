@@ -1,0 +1,167 @@
+{
+  "id": "M2.S20.T20.C141.2D1",
+  "type": "2d_tool",
+  "title": "Excess and Shortfall Board: Remainders by 11",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Checking Divisibility Quickly). Slide digits into Excess or Shortfall. Find the remainder. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_excess_shortfall_board",
+  "tool_name": "Excess and Shortfall Board: Remainders by 11",
+  "concept_id": "M2.S20.T20.C141",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Excess and Shortfall Board: Remainders by 11. Slide digits into Excess or Shortfall. Find the remainder. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Place values alternate between one more and one less than a multiple of 11, starting with 1 for the units. The digits in the one more places add to the excess, the digits in the one less places add to the shortfall, and excess minus shortfall gives the remainder on division by 11.",
+    "title": "Excess and Shortfall Board: Remainders by 11",
+    "screen": "A number in digit cells with each place marked as one more or one less. Each digit slides into an excess pan or a shortfall pan, the two totals and their difference show live, and a dial shows the remainder from 0 to 10.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_excess_shortfall_board",
+    "feedback": [
+      "A digit in the wrong pan is shown with its place mark of one more or one less.",
+      "A negative difference is shown on the dial as a count back from 11.",
+      "The remainder is checked against the division after each card."
+    ],
+    "done_when": "All six cards are done with each remainder predicted before the dial is revealed.",
+    "challenges": [
+      "462: slide the digits and decide whether 11 divides it.",
+      "481: find excess minus shortfall and the remainder on division by 11.",
+      "5529: find the remainder on division by 11.",
+      "90904: is the number divisible by 11, and what is the difference?",
+      "320185: the difference is negative, so what is the remainder?",
+      "Find the missing tens digit of 4?2 so that 11 divides it."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which places are one more than a multiple of 11 and which are one less?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count the units digit as one more and alternate to the left."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the digits in the one more places, add those in the one less places, and subtract."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The pans are filled, the difference is turned into a remainder, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "number",
+      "excessPan",
+      "shortfallPan",
+      "difference",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Type a number and read the marks on its places.",
+      "Slide each digit into the excess pan or the shortfall pan.",
+      "Predict the remainder from excess minus shortfall.",
+      "Reveal the dial and compare the remainder with the division."
+    ],
+    "misconceptions": [
+      "M_ELEVEN_SUM"
+    ],
+    "tool_questions": [
+      "462: slide the digits and decide whether 11 divides it.",
+      "481: find excess minus shortfall and the remainder on division by 11.",
+      "5529: find the remainder on division by 11.",
+      "90904: is the number divisible by 11, and what is the difference?",
+      "320185: the difference is negative, so what is the remainder?",
+      "Find the missing tens digit of 4?2 so that 11 divides it."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S20.T20.C141",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Place values alternate between one more and one less than a multiple of 11, starting with 1 for the units. The digits in the one more places add to the excess, the digits in the one less places add to the shortfall, and excess minus shortfall gives the remainder on division by 11.",
+  "toolId": "M2.S20.T20.C141.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S20.T20.C141.2D1', toolKey: 'excess_shortfall_board' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S20.T20.C141.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

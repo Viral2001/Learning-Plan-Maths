@@ -1,0 +1,2727 @@
+{
+  "id": "M4.S15.T15.C72.2D1",
+  "type": "2d_tool",
+  "title": "Quotient Law Deriver",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (The Other Side of Powers). Cancel matching blocks across the bar. See what is left. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_quotient_law_deriver",
+  "tool_name": "Quotient Law Deriver",
+  "concept_id": "M4.S15.T15.C72",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Quotient Law Deriver. Cancel matching blocks across the bar. See what is left. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with 5 threes above the bar and 2 below and asks how many threes will be left. Beat 2 cancels the matching pairs one at a time, each pair greying together and each becoming a visible 1. Beat 3 sets m equal to n so everything cancels, and the class has to say what a fully cancelled fraction equals. The agent advances with next() / prev() / gotoStep and can compose a beat with setM, setN, cancelPair and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets m and n from its own numbers, shows the question, then reveals the cancelling, what is left and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets m and n freely, cancels and uncancels any pair, and watches what is left above or below the bar. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own fraction. Simplify a quotient of powers, give the value when everything cancels, or give the exact fraction when the denominator is longer. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the cancelling that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says that when everything cancels nothing is left, and the bar holding one over one is asked to settle it",
+      "setting": "A plain working ground carrying one fraction bar, with a row of factor blocks above it and a row below it",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the cancelling that explains it."
+      },
+      "whatYouLearned": [
+        "a to the m over a to the n is a to the m minus n",
+        "A cancelled pair divides to 1, so cancelling never changes the value",
+        "Everything cancelling leaves 1, and a longer row below leaves an exact fraction"
+      ]
+    },
+    "inputs": [
+      "m: how many factors sit above the bar, 0 to 8",
+      "n: how many factors sit below the bar, 0 to 8",
+      "which pairs the student has cancelled"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict what survives",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict what survives",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit how many factors will be left, before a single pair is cancelled",
+        "onScreen": "A horizontal fraction bar with factor blocks in a row above it and a row below. An uncancelled block takes the primary accent; a cancelled pair greys and each of its two blocks is redrawn carrying a 1. Leftovers below the bar keep the second accent so the fraction form is visible. Predict: 5 threes sit above the bar and 2 below, nothing cancelled and the result HIDDEN. The class commits how many threes will be left out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "m and n, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Cancel the pairs"
+        ],
+        "title": "Cancel the pairs",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See each matched pair divide to one while the value readout refuses to move",
+        "onScreen": "The fraction bar with both factor rows, the value readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Cancel: the matching pairs grey out one at a time, each becoming a visible 1, and three threes are left above the bar.",
+        "animation": "Value hold: the value readout pulses once but does not change when a pair cancels, which is the invariant made watchable.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many pairs have been cancelled and how many factors survive on each side, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Cancel everything"
+        ],
+        "title": "Cancel everything",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Meet the case where nothing survives above the bar and say what one over one is",
+        "onScreen": "The fraction bar with both factor rows, the value readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Everything cancels: m is set equal to n, the bar is left holding 1 over 1, and the class has to say what that equals before the tool writes it.",
+        "animation": "Full cancel: when the last pair goes, the bar is left holding 1 over 1 and pauses there for the question before anything is written.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The value, held on screen through every cancel so it can be seen not to move; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "There are 4 threes above the bar and 4 threes below it. Every pair cancels. What is the fraction worth?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Cancelling divides a pair to one, so a fully cancelled fraction is 1.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the fraction, the question, then the cancelling, what survives and the answer together.",
+        "animation": "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Each three above the bar pairs with a three below it. | A cancelled pair is 3 over 3, and any number divided by itself is 1. | 4 minus 4 is 0, so no factor survives on either side. | The bar is left holding 1 over 1, which is 1. Answer: 1, not nothing and not 0"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "There are 2 twos above the bar and 5 twos below it. What is the value?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "When the denominator is longer the leftovers stay below the bar and the value is an exact fraction.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the fraction, the question, then the cancelling, what survives and the answer together.",
+        "animation": "Value hold: the value readout pulses once but does not change when a pair cancels, which is the invariant made watchable.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Two pairs cancel, one for each two above the bar. | 5 minus 2 is 3, so 3 twos are left below the bar. | 2 times 2 is 4. | 4 times 2 is 8. | So the value is 1 over 8, written exactly. Answer: 1 over 8"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A student writes 3 to the power 6 over 3 to the power 2 as 3 to the power 3, saying the exponents divide. What does the cancelling show?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Cancelling removes pairs one at a time, which is subtraction and not division.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the fraction, the question, then the cancelling, what survives and the answer together.",
+        "animation": "Full cancel: when the last pair goes, the bar is left holding 1 over 1 and pauses there for the question before anything is written.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: There are 6 threes above the bar and 2 threes below it. | Two pairs cancel, and each cancelled pair is a 1. | 6 minus 2 is 4, so 4 threes survive above the bar. | The student's rule gives 6 divided by 2 is 3, which is one three too few. Answer: 3 to the power 4, that is 81, not 3 to the power 3"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "There are 5 twos above the bar and nothing at all below it. How many pairs cancel, and what is the value?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An empty denominator cancels nothing, so dividing by a to the 0 leaves the power alone.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the fraction, the question, then the cancelling, what survives and the answer together.",
+        "animation": "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A cancel needs one factor above the bar and one below it. | There is nothing below the bar, so no pair can be formed. | 5 minus 0 is 5, so all 5 twos survive. | The value is 2 to the power 5, that is 32, unchanged by the empty denominator. Answer: No pairs cancel, and the value stays 2 to the power 5, that is 32"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Before any cancelling, 2 to the power 5 over 2 to the power 2 reads 32 over 4. After every possible cancel it reads 2 to the power 3. Has the value changed?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Cancelling rewrites the fraction without moving its value, because each pair divides to one.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the fraction, the question, then the cancelling, what survives and the answer together.",
+        "animation": "Value hold: the value readout pulses once but does not change when a pair cancels, which is the invariant made watchable.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 32 divided by 4 is 8, so the fraction is worth 8 before anything is cancelled. | Each cancelled pair is 2 over 2, which is 1. | Multiplying by 1 changes nothing, so removing a pair cannot move the value. | 2 to the power 3 is 8, the same number as before. Answer: No: it is 8 before and 8 after"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Subtract the exponents to give the exponent that survives cancelling. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Value hold: the value readout pulses once but does not change when a pair cancels, which is the invariant made watchable.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Say what a fully cancelled fraction is worth. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Full cancel: when the last pair goes, the bar is left holding 1 over 1 and pauses there for the question before anything is written.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Subtract the exponents and evaluate the surviving power. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about what cancelling does to a quotient. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Value hold: the value readout pulses once but does not change when a pair cancels, which is the invariant made watchable.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the denominator left when the bottom count is the larger one. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Full cancel: when the last pair goes, the bar is left holding 1 over 1 and pauses there for the question before anything is written.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State why the exponents subtract in a quotient of like bases. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Tap a numerator factor then a denominator factor",
+            "action": "cancels the matched pair and draws each as a 1"
+          },
+          {
+            "label": "Undo cancel",
+            "action": "returns the last cancelled pair to full colour"
+          },
+          {
+            "label": "Set m, 0 to 8",
+            "action": "sets how many factors sit above the bar"
+          },
+          {
+            "label": "Set n, 0 to 8",
+            "action": "sets how many factors sit below the bar"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the exact fraction and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The fraction, the value readout, every control, no score and no question. 5 threes over 2 threes, nothing cancelled, with every control live.",
+        "animation": "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write a to the m over a to the n. A cancelled pair is written as 1, never crossed out and dropped, because it divides to one rather than disappearing.",
+      "statement": "In a quotient of powers of the same base, each factor above the bar can be matched with one below and each matched pair divides to 1. What is left is the difference in counts, so a to the m over a to the n equals a to the m minus n. When the denominator is longer the leftovers stay below the bar, which is a fraction and is where negative exponents begin.",
+      "prerequisites": [
+        "a power as a count of factors",
+        "equivalent fractions and dividing a number by itself"
+      ],
+      "misconceptions": [
+        "Cancelling treated as deleting rather than as dividing to one, so a fully cancelled fraction is read as nothing rather than as 1.",
+        "Quotient exponents divided rather than subtracted, so a to the 6 over a to the 2 is taken as a cubed."
+      ],
+      "why_it_is_true": "A factor above the bar and a matching factor below make a to the 1 over a to the 1, which is 1, and multiplying by 1 changes nothing. Removing matched pairs therefore never changes the value, only the way it is written. What survives is however many factors could not find a partner, that is m minus n of them, and the sign of that difference says which side of the bar they are on.",
+      "worked_numbers": [
+        "5 threes over 2 threes cancels to 3 threes, so 3 to the 5 over 3 squared is 3 cubed, that is 27.",
+        "3 threes over 3 threes cancels completely and the value is 1, not 0 and not nothing.",
+        "2 threes over 5 threes leaves 3 threes below the bar, so the value is 1 over 27, written exactly and never as 0.037."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A rope halved, then halved again, with the remaining length written as a power",
+        "A sum of money split into ten equal parts and then into ten again",
+        "A picture shrunk by the same factor several times and compared with the original",
+        "A dose halved each day and read off against the starting dose",
+        "A folded sheet unfolded a few times, so layers are removed rather than added",
+        "A grid of squares divided into equal parts twice over",
+        "A bag of counters shared into equal heaps and then shared again"
+      ],
+      "textbook": [
+        "A line of sixteen units halved again and again, written as a quotient of powers of 2",
+        "A power of 2 divided by a smaller power of 2 and rewritten with a single exponent",
+        "A quotient of powers of ten reduced to one power of ten",
+        "The descending list of powers of 2 continued by dividing at each step",
+        "The matched factors above and below a bar cancelled one pair at a time"
+      ]
+    },
+    "toolName": "Quotient Law Deriver",
+    "placement": {
+      "beat": "Undo",
+      "where": "The mirror of the product law. Joining strips added the counts, so matching them across a bar takes the counts apart, and the leftovers open the next two tools."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict what survives",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Cancel the pairs",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Cancel everything",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Cancelling divides a pair to one, so a fully cancelled fraction is 1.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "When the denominator is longer the leftovers stay below the bar and the value is an exact fraction.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Cancelling removes pairs one at a time, which is subtraction and not division.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "An empty denominator cancels nothing, so dividing by a to the 0 leaves the power alone.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Cancelling rewrites the fraction without moving its value, because each pair divides to one.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "setM": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "setN": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setBase": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "cancelPair": [
+        "next",
+        "all",
+        "undo"
+      ],
+      "setMOutcomes": {
+        "0": "nothing above the bar, so every factor below is a leftover",
+        "5": "five factors above the bar, the opening case",
+        "8": "eight factors above the bar, the longest numerator row"
+      },
+      "setNOutcomes": {
+        "0": "nothing below the bar, so nothing cancels and the value is the numerator",
+        "2": "two factors below the bar, the opening case",
+        "5": "five factors below the bar; against five above, everything pairs off and the bar holds 1 over 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setM": {
+          "max": 8,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setN": {
+          "max": 8,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setBase": {
+          "max": 10,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "commitPrediction": {
+          "max": 8,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setBaseOutcomes": {
+        "2": "every block carries a 2 and each cancelled pair is 2 over 2",
+        "3": "every block carries a 3, the opening base",
+        "10": "every block carries a 10, so the leftovers read as a power of ten"
+      },
+      "highlightTargets": [
+        "fractionBar",
+        "numeratorRow",
+        "denominatorRow",
+        "numeratorBlock",
+        "denominatorBlock",
+        "cancelledPair",
+        "leftoverBlock",
+        "valueReadout",
+        "pairCounter",
+        "predictionPad"
+      ],
+      "cancelPairOutcomes": {
+        "all": "every pair that can be matched cancels in turn, leaving only the unpartnered factors",
+        "next": "the leftmost unmatched pair greys and each of its two blocks flips to a 1",
+        "undo": "the last cancelled pair returns to full colour with its base restored"
+      }
+    },
+    "answer_key": {
+      "worked": "a to the m over a to the n is a to the m minus n. Every cancelled pair is a 1, so cancelling changes the writing and not the value.",
+      "practice": "Computed per item at runtime from the drawn fraction: the result exponent from the surviving factors, the value 1 when everything cancels, or the exact fraction when the denominator is longer.",
+      "precision": "Results are kept as exact rationals when the exponent is negative. A value such as 1 over 8 is never shown as 0.125 and no graded value is held as a float.",
+      "ground_truth": "resultExponent(m, n) = m - n. sameBase required for any cancelling. valueAsRational(a, m, n) = {num: a to the max(m-n,0), den: a to the max(n-m,0)}, held as exact integers or BigInt. isNegativeForm(m, n) = n > m."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "m equal to n",
+        "tool_behaviour": "Everything cancels and the bar is left holding 1 over 1. The tool writes 1, not an empty space, and asks the student to say what it equals before showing it. This is the beat that produces the zero exponent by argument."
+      },
+      {
+        "case": "n greater than m",
+        "tool_behaviour": "The leftovers stay below the bar and the result is an exact fraction. The tool never rewrites it as a decimal and never claims the exponent cannot be written."
+      },
+      {
+        "case": "Unlike bases",
+        "tool_behaviour": "The pair refuses to cancel and the refusal is surfaced with the reason. Only matching bases divide to one, and the refusal is where that is taught."
+      },
+      {
+        "case": "n equal to 0",
+        "tool_behaviour": "There is nothing below the bar, so nothing cancels and the value is unchanged. The tool draws the empty denominator rather than removing the bar."
+      },
+      {
+        "case": "A cancel that would change the value",
+        "tool_behaviour": "Impossible by construction. Cancelling only ever removes a matched pair, and the value readout is recomputed after every cancel to show it has not moved."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 8,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'simplify_quotient', base:number, m:number, n:number} | {kind:'full_cancel', base:number, m:number} | {kind:'exact_fraction', base:number, m:number, n:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingM": {
+          "type": "number",
+          "default": "5",
+          "description": "Factors above the bar, clamped 0 to 8."
+        },
+        "startingN": {
+          "type": "number",
+          "default": "2",
+          "description": "Factors below the bar, clamped 0 to 8."
+        },
+        "showValueReadout": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Keep the value on screen through every cancel, so the student sees that cancelling does not move it."
+        }
+      }
+    },
+    "constraints": [
+      "Only matching bases can cancel. A tap pairing unlike bases is refused with the reason on screen rather than silently ignored.",
+      "Cancelling never changes the value shown. The value is recomputed after every cancel from the surviving factors, so the invariant is demonstrated and not merely asserted.",
+      "Results with a negative exponent are kept as exact rationals. 1 over 8 is never presented as 0.125, in any mode.",
+      "A cancelled pair is drawn as a 1, not removed from the scene, so cancelling reads as dividing to one rather than as deleting.",
+      "Values beyond 2 to the 53 use BigInt for both numerator and denominator so an exact fraction is always printable."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The fraction bar with both factor rows, the value readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: 5 threes sit above the bar and 2 below, nothing cancelled and the result HIDDEN. The class commits how many threes will be left out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Cancel: the matching pairs grey out one at a time, each becoming a visible 1, and three threes are left above the bar.",
+          "Everything cancels: m is set equal to n, the bar is left holding 1 over 1, and the class has to say what that equals before the tool writes it."
+        ],
+        "done_when": "Beat 3 has been reached and the fully cancelled fraction has been named. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "5 threes above the bar and 2 below, nothing cancelled, no result shown, the predict pad open on 'There are 5 threes on top and 2 threes below. How many threes will be left after cancelling?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "Cancelling divides a pair to one, so a fully cancelled fraction is 1.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Cancelling treated as deleting, so a fully cancelled fraction is read as nothing or as 0."
+            },
+            {
+              "slot": "ML2",
+              "tests": "When the denominator is longer the leftovers stay below the bar and the value is an exact fraction.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing the subtraction must be taken the larger way round so the answer comes out a whole number."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Cancelling removes pairs one at a time, which is subtraction and not division.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Quotient exponents divided rather than subtracted."
+            },
+            {
+              "slot": "ML4",
+              "tests": "An empty denominator cancels nothing, so dividing by a to the 0 leaves the power alone.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing a bar always removes something, so an empty denominator is read as an error."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Cancelling rewrites the fraction without moving its value, because each pair divides to one.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Cancelling treated as deleting, so the value is expected to shrink as pairs go."
+            }
+          ]
+        },
+        "shows": "One worked item: the fraction, the question, then the cancelling, what survives and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: m 5 over n 2, m 3 over n 3, m 2 over n 5, m 4 over n 0, and a pair with unlike bases.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its fraction already built from the question's own numbers."
+      },
+      "normal": {
+        "shows": "The fraction, the value readout, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "5 threes over 2 threes, nothing cancelled, with every control live.",
+        "play_modes": [
+          "HOLD THE VALUE: cancel every pair in turn and watch the value readout, then say why it never moves.",
+          "EMPTY BAR: set the bottom count to 0 and say how many pairs cancel.",
+          "FLIP THE FRACTION: find three settings where the leftovers end up below the bar rather than above it.",
+          "ONE OVER ONE: cancel a fraction completely and say what the bar is left holding."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Subtract the exponents to give the exponent that survives cancelling"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Say what a fully cancelled fraction is worth"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Subtract the exponents and evaluate the surviving power"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about what cancelling does to a quotient"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Find the denominator left when the bottom count is the larger one"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State why the exponents subtract in a quotient of like bases"
+            }
+          ]
+        },
+        "shows": "The item's own fraction, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the cancelling that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, fraction drawn uncancelled, result hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Tap a numerator factor then a denominator factor",
+        "feedback": "The value readout is recomputed and shown not to have moved, which is what makes cancelling a division to one rather than a deletion.",
+        "response": "Both grey out as a cancelled pair and each is redrawn as a 1."
+      },
+      {
+        "trigger": "Undo a cancel",
+        "feedback": "The value again does not move, so the student sees the invariant hold in both directions.",
+        "response": "The pair returns to full colour above and below the bar."
+      },
+      {
+        "trigger": "Cancel everything",
+        "feedback": "The tool asks what a fully cancelled fraction equals before writing anything, so the value 1 is produced by argument rather than read off.",
+        "response": "The bar is left holding 1 over 1."
+      },
+      {
+        "trigger": "Set n greater than m",
+        "feedback": "The tool names the leftovers as still being below the bar, which is the picture the negative exponent tool will start from.",
+        "response": "The leftovers stay below the bar and the result is written as an exact fraction."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the cancelling open as the explanation; wrong replays the cancelling with the student's answer shown alongside the true one.",
+        "response": "The result exponent or the exact fraction is checked against the tool's own ground truth on the drawn fraction."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "base",
+        "m",
+        "n",
+        "cancelledPairs",
+        "survivingAbove",
+        "survivingBelow",
+        "resultExponent",
+        "valueNumerator",
+        "valueDenominator",
+        "isNegativeForm",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setBase(a)",
+          "setM(m)",
+          "setN(n)",
+          "cancelPair(i,j)",
+          "cancelAll()",
+          "undoCancel()",
+          "showValueReadout(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example setting m equal to n on the spot when a child asks what happens if everything goes."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setBase(a)",
+        "setM(m)",
+        "setN(n)",
+        "cancelPair(i,j)",
+        "cancelAll()",
+        "undoCancel()",
+        "showValueReadout(on)",
+        "predict(count)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Quotient Law Deriver",
+      "learn": "Learn · Quotient Law Deriver",
+      "normal": "Free Play · Quotient Law Deriver",
+      "practice": "Practice · Quotient Law Deriver"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S4.T4.C18.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student derives the quotient law by cancelling matched factors, and says that cancelling means dividing to one rather than deleting.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Each three above the bar pairs with a three below it.",
+              "A cancelled pair is 3 over 3, and any number divided by itself is 1.",
+              "4 minus 4 is 0, so no factor survives on either side.",
+              "The bar is left holding 1 over 1, which is 1."
+            ],
+            "answer": "1, not nothing and not 0",
+            "method": "Cancel every pair across the bar and name what the bar is left holding",
+            "category": "Edge Case",
+            "question": "There are 4 threes above the bar and 4 threes below it. Every pair cancels. What is the fraction worth?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Cancel every pair across the bar and name what the bar is left holding",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Cancelling divides a pair to one, so a fully cancelled fraction is 1.",
+            "difficulty": "Easy",
+            "misconception": "Cancelling treated as deleting, so a fully cancelled fraction is read as nothing or as 0.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Two pairs cancel, one for each two above the bar.",
+              "5 minus 2 is 3, so 3 twos are left below the bar.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "So the value is 1 over 8, written exactly."
+            ],
+            "answer": "1 over 8",
+            "method": "Cancel when the denominator is longer and write the exact fraction that survives",
+            "category": "Edge Case",
+            "question": "There are 2 twos above the bar and 5 twos below it. What is the value?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Cancel when the denominator is longer and write the exact fraction that survives",
+              "mandatory_learn": true
+            },
+            "checkpoint": "When the denominator is longer the leftovers stay below the bar and the value is an exact fraction.",
+            "difficulty": "Medium",
+            "misconception": "Believing the subtraction must be taken the larger way round so the answer comes out a whole number.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "There are 6 threes above the bar and 2 threes below it.",
+              "Two pairs cancel, and each cancelled pair is a 1.",
+              "6 minus 2 is 4, so 4 threes survive above the bar.",
+              "The student's rule gives 6 divided by 2 is 3, which is one three too few."
+            ],
+            "answer": "3 to the power 4, that is 81, not 3 to the power 3",
+            "method": "Compare dividing the exponents with cancelling the factors",
+            "category": "Conceptual",
+            "question": "A student writes 3 to the power 6 over 3 to the power 2 as 3 to the power 3, saying the exponents divide. What does the cancelling show?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Compare dividing the exponents with cancelling the factors",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Cancelling removes pairs one at a time, which is subtraction and not division.",
+            "difficulty": "Medium",
+            "misconception": "Quotient exponents divided rather than subtracted.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "A cancel needs one factor above the bar and one below it.",
+              "There is nothing below the bar, so no pair can be formed.",
+              "5 minus 0 is 5, so all 5 twos survive.",
+              "The value is 2 to the power 5, that is 32, unchanged by the empty denominator."
+            ],
+            "answer": "No pairs cancel, and the value stays 2 to the power 5, that is 32",
+            "method": "Reason about a quotient whose denominator holds no factors",
+            "category": "Edge Case",
+            "question": "There are 5 twos above the bar and nothing at all below it. How many pairs cancel, and what is the value?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reason about a quotient whose denominator holds no factors",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An empty denominator cancels nothing, so dividing by a to the 0 leaves the power alone.",
+            "difficulty": "Hard",
+            "misconception": "Believing a bar always removes something, so an empty denominator is read as an error.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "32 divided by 4 is 8, so the fraction is worth 8 before anything is cancelled.",
+              "Each cancelled pair is 2 over 2, which is 1.",
+              "Multiplying by 1 changes nothing, so removing a pair cannot move the value.",
+              "2 to the power 3 is 8, the same number as before."
+            ],
+            "answer": "No: it is 8 before and 8 after",
+            "method": "Check whether cancelling moves the value of the fraction",
+            "category": "Conceptual",
+            "question": "Before any cancelling, 2 to the power 5 over 2 to the power 2 reads 32 over 4. After every possible cancel it reads 2 to the power 3. Has the value changed?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Check whether cancelling moves the value of the fraction",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Cancelling rewrites the fraction without moving its value, because each pair divides to one.",
+            "difficulty": "Hard",
+            "misconception": "Cancelling treated as deleting, so the value is expected to shrink as pairs go.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Each factor below the bar cancels one above it.",
+              "2 pairs cancel, and each cancelled pair is a 1.",
+              "5 minus 2 is 3, so 3 twos survive above the bar."
+            ],
+            "question": "There are 5 twos above the bar and 2 below it. What is the exponent of the power that survives?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Subtract the exponents to give the exponent that survives cancelling"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Each factor below the bar cancels one above it.",
+              "4 pairs cancel, and each cancelled pair is a 1.",
+              "6 minus 4 is 2, so 2 threes survive above the bar."
+            ],
+            "question": "There are 6 threes above the bar and 4 below it. What is the exponent of the power that survives?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Subtract the exponents to give the exponent that survives cancelling"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Each factor below the bar cancels one above it.",
+              "1 pairs cancel, and each cancelled pair is a 1.",
+              "4 minus 1 is 3, so 3 fives survive above the bar."
+            ],
+            "question": "There are 4 fives above the bar and 1 below it. What is the exponent of the power that survives?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Subtract the exponents to give the exponent that survives cancelling"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Each factor below the bar cancels one above it.",
+              "3 pairs cancel, and each cancelled pair is a 1.",
+              "7 minus 3 is 4, so 4 sevens survive above the bar."
+            ],
+            "question": "There are 7 sevens above the bar and 3 below it. What is the exponent of the power that survives?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Subtract the exponents to give the exponent that survives cancelling"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Each factor below the bar cancels one above it.",
+              "5 pairs cancel, and each cancelled pair is a 1.",
+              "6 minus 5 is 1, so 1 twos survive above the bar."
+            ],
+            "question": "There are 6 twos above the bar and 5 below it. What is the exponent of the power that survives?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Subtract the exponents to give the exponent that survives cancelling"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 12,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Each of the 3 twos above the bar pairs with one below it.",
+              "A cancelled pair is 2 over 2, which is 1.",
+              "3 minus 3 is 0, so nothing survives on either side.",
+              "The bar is left holding 1 over 1, which is 1."
+            ],
+            "question": "There are 3 twos above the bar and 3 below it. Every pair cancels. What is the fraction worth?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what a fully cancelled fraction is worth"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+                },
+                {
+                  "id": "B",
+                  "text": "0, because every factor has been crossed out.",
+                  "misconception": "Cancelling treated as deleting, so a fully cancelled fraction is read as 0."
+                },
+                {
+                  "id": "C",
+                  "text": "Nothing at all, because there is no number left to read.",
+                  "misconception": "Reading an empty looking scene as an absent value rather than as 1."
+                },
+                {
+                  "id": "D",
+                  "text": "2, because the base is what was there to begin with.",
+                  "misconception": "Keeping one copy of the base as though a single factor had escaped the pairing."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Each of the 4 threes above the bar pairs with one below it.",
+              "A cancelled pair is 3 over 3, which is 1.",
+              "4 minus 4 is 0, so nothing survives on either side.",
+              "The bar is left holding 1 over 1, which is 1."
+            ],
+            "question": "There are 4 threes above the bar and 4 below it. Every pair cancels. What is the fraction worth?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what a fully cancelled fraction is worth"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "0, because every factor has been crossed out.",
+                  "misconception": "Cancelling treated as deleting, so a fully cancelled fraction is read as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+                },
+                {
+                  "id": "C",
+                  "text": "Nothing at all, because there is no number left to read.",
+                  "misconception": "Reading an empty looking scene as an absent value rather than as 1."
+                },
+                {
+                  "id": "D",
+                  "text": "3, because the base is what was there to begin with.",
+                  "misconception": "Keeping one copy of the base as though a single factor had escaped the pairing."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "Each of the 2 fives above the bar pairs with one below it.",
+              "A cancelled pair is 5 over 5, which is 1.",
+              "2 minus 2 is 0, so nothing survives on either side.",
+              "The bar is left holding 1 over 1, which is 1."
+            ],
+            "question": "There are 2 fives above the bar and 2 below it. Every pair cancels. What is the fraction worth?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what a fully cancelled fraction is worth"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "0, because every factor has been crossed out.",
+                  "misconception": "Cancelling treated as deleting, so a fully cancelled fraction is read as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "Nothing at all, because there is no number left to read.",
+                  "misconception": "Reading an empty looking scene as an absent value rather than as 1."
+                },
+                {
+                  "id": "C",
+                  "text": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+                },
+                {
+                  "id": "D",
+                  "text": "5, because the base is what was there to begin with.",
+                  "misconception": "Keeping one copy of the base as though a single factor had escaped the pairing."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "Each of the 3 sevens above the bar pairs with one below it.",
+              "A cancelled pair is 7 over 7, which is 1.",
+              "3 minus 3 is 0, so nothing survives on either side.",
+              "The bar is left holding 1 over 1, which is 1."
+            ],
+            "question": "There are 3 sevens above the bar and 3 below it. Every pair cancels. What is the fraction worth?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what a fully cancelled fraction is worth"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "0, because every factor has been crossed out.",
+                  "misconception": "Cancelling treated as deleting, so a fully cancelled fraction is read as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "Nothing at all, because there is no number left to read.",
+                  "misconception": "Reading an empty looking scene as an absent value rather than as 1."
+                },
+                {
+                  "id": "C",
+                  "text": "7, because the base is what was there to begin with.",
+                  "misconception": "Keeping one copy of the base as though a single factor had escaped the pairing."
+                },
+                {
+                  "id": "D",
+                  "text": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "1, because each cancelled pair divides to one and the bar is left holding 1 over 1."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "Each of the 5 sixes above the bar pairs with one below it.",
+              "A cancelled pair is 6 over 6, which is 1.",
+              "5 minus 5 is 0, so nothing survives on either side.",
+              "The bar is left holding 1 over 1, which is 1."
+            ],
+            "question": "There are 5 sixes above the bar and 5 below it. Once every pair has cancelled the fraction is worth nothing at all.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what a fully cancelled fraction is worth"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is worth 1"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "2 pairs cancel across the bar.",
+              "7 minus 2 is 5, so 5 twos survive above the bar.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32."
+            ],
+            "question": "A fraction holds 7 twos above the bar and 2 below it. What is its value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Subtract the exponents and evaluate the surviving power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 32,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "32"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "2 pairs cancel across the bar.",
+              "5 minus 2 is 3, so 3 threes survive above the bar.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27."
+            ],
+            "question": "A fraction holds 5 threes above the bar and 2 below it. What is its value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Subtract the exponents and evaluate the surviving power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 27,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "27"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "2 pairs cancel across the bar.",
+              "4 minus 2 is 2, so 2 fives survive above the bar.",
+              "5 times 5 is 25."
+            ],
+            "question": "A fraction holds 4 fives above the bar and 2 below it. What is its value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Subtract the exponents and evaluate the surviving power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 25,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "25"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "3 pairs cancel across the bar.",
+              "9 minus 3 is 6, so 6 twos survive above the bar.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64."
+            ],
+            "question": "A fraction holds 9 twos above the bar and 3 below it. What is its value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Subtract the exponents and evaluate the surviving power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "2 pairs cancel across the bar.",
+              "5 minus 2 is 3, so 3 tens survive above the bar.",
+              "10 times 10 is 100.",
+              "100 times 10 is 1000."
+            ],
+            "question": "A fraction holds 5 tens above the bar and 2 below it. Its value is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Subtract the exponents and evaluate the surviving power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "1000"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "1000"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "A matched pair is one factor over an equal factor, which is 1.",
+              "Multiplying by 1 changes no value.",
+              "So the fraction is rewritten and not reduced in worth."
+            ],
+            "question": "Cancelling a matched pair leaves the value of the fraction exactly where it was.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what cancelling does to a quotient"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "A pair divides to 1 only when the two factors are equal.",
+              "3 over 5 is not 1, so the pair does not divide to one.",
+              "The tool refuses the pairing and states that only matching bases cancel."
+            ],
+            "question": "A three above the bar cancels a five below it, because each of them is a single factor.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what cancelling does to a quotient"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A cancel needs one factor on each side of the bar.",
+              "An empty denominator offers no partner for any factor above it.",
+              "So the count above the bar is unchanged."
+            ],
+            "question": "When there is nothing below the bar, no pair can be formed and the power above it is left alone.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what cancelling does to a quotient"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Cancelling leaves the top count minus the bottom count.",
+              "With counts 4 and 2, 4 minus 2 is 2.",
+              "With the same pair, 4 divided by 2 is 2, so the two agree.",
+              "Every other pair of counts disagrees."
+            ],
+            "question": "A student divides the exponents on a quotient of like bases. On which pair of counts does that wrong rule happen to agree with cancelling?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what cancelling does to a quotient"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "On every pair, because subtracting and dividing do the same thing to exponents.",
+                  "misconception": "Quotient exponents divided rather than subtracted."
+                },
+                {
+                  "id": "B",
+                  "text": "Whenever the bottom count is 1, because dividing by 1 changes nothing.",
+                  "misconception": "Forgetting that subtracting 1 does change the count even though dividing by 1 does not."
+                },
+                {
+                  "id": "C",
+                  "text": "On no pair at all, because the two rules never agree anywhere.",
+                  "misconception": "Missing the one agreeing pair that keeps the wrong rule alive."
+                },
+                {
+                  "id": "D",
+                  "text": "When the top count is 4 and the bottom count is 2, because subtracting and dividing both give 2 there."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "When the top count is 4 and the bottom count is 2, because subtracting and dividing both give 2 there."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Every factor above the bar finds a partner and cancels.",
+              "The unpartnered factors stay where they are, below the bar.",
+              "So the result is 1 over a power of the base, an exact fraction."
+            ],
+            "question": "The denominator is longer than the numerator, so factors are left below the bar. What is the result?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what cancelling does to a quotient"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "An exact fraction, with the surviving factors still below the bar."
+                },
+                {
+                  "id": "B",
+                  "text": "Zero, because the numerator ran out before the denominator did.",
+                  "misconception": "Cancelling treated as deleting, so an emptied numerator is read as 0."
+                },
+                {
+                  "id": "C",
+                  "text": "A whole number, taken by subtracting the smaller count from the larger one.",
+                  "misconception": "Taking the subtraction the larger way round to avoid a fraction."
+                },
+                {
+                  "id": "D",
+                  "text": "An error, because a quotient of powers must give a power.",
+                  "misconception": "Believing the law fails when the denominator is longer, rather than giving a fraction."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "An exact fraction, with the surviving factors still below the bar."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "2 pairs cancel, one for each factor above the bar.",
+              "5 minus 2 is 3, so 3 twos are left below the bar.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8."
+            ],
+            "question": "There are 2 twos above the bar and 5 below it. The value is 1 over what number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the denominator left when the bottom count is the larger one"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "1 pairs cancel, one for each factor above the bar.",
+              "4 minus 1 is 3, so 3 threes are left below the bar.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27."
+            ],
+            "question": "There are 1 threes above the bar and 4 below it. The value is 1 over what number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the denominator left when the bottom count is the larger one"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 27,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "27"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "2 pairs cancel, one for each factor above the bar.",
+              "5 minus 2 is 3, so 3 fives are left below the bar.",
+              "5 times 5 is 25.",
+              "25 times 5 is 125."
+            ],
+            "question": "There are 2 fives above the bar and 5 below it. The value is 1 over what number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the denominator left when the bottom count is the larger one"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 125,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "125"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Cancelling leaves the top count minus the bottom count.",
+              "The values are 2 for 2 to the power 5 over 2 to the power 4, 4 for 2 to the power 6 over 2 to the power 4, 32 for 2 to the power 7 over 2 to the power 2, 64 for 2 to the power 8 over 2 to the power 2."
+            ],
+            "question": "Put these quotients in order of value, smallest first: 2 to the power 6 over 2 to the power 4; 2 to the power 7 over 2 to the power 2; 2 to the power 5 over 2 to the power 4; 2 to the power 8 over 2 to the power 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the denominator left when the bottom count is the larger one"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "2 to the power 5 over 2 to the power 4",
+                  "2 to the power 6 over 2 to the power 4",
+                  "2 to the power 7 over 2 to the power 2",
+                  "2 to the power 8 over 2 to the power 2"
+                ]
+              }
+            },
+            "final_answer": "2 to the power 5 over 2 to the power 4, 2 to the power 6 over 2 to the power 4, 2 to the power 7 over 2 to the power 2, 2 to the power 8 over 2 to the power 2"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "Cancelling leaves the top count minus the bottom count.",
+              "The values are 3 for 3 to the power 4 over 3 to the power 3, 9 for 3 to the power 6 over 3 to the power 4, 27 for 3 to the power 5 over 3 to the power 2, 81 for 3 to the power 7 over 3 to the power 3."
+            ],
+            "question": "Put these quotients in order of value, smallest first: 3 to the power 4 over 3 to the power 3; 3 to the power 5 over 3 to the power 2; 3 to the power 6 over 3 to the power 4; 3 to the power 7 over 3 to the power 3.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the denominator left when the bottom count is the larger one"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "3 to the power 4 over 3 to the power 3",
+                  "3 to the power 6 over 3 to the power 4",
+                  "3 to the power 5 over 3 to the power 2",
+                  "3 to the power 7 over 3 to the power 3"
+                ]
+              }
+            },
+            "final_answer": "3 to the power 4 over 3 to the power 3, 3 to the power 6 over 3 to the power 4, 3 to the power 5 over 3 to the power 2, 3 to the power 7 over 3 to the power 3"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Each factor above the bar pairs with one below it, and each pair divides to 1.",
+              "What survives is the difference in the two counts, which is why the exponents subtract."
+            ],
+            "question": "In one sentence, say why the exponents subtract in a quotient of powers of the same base.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents subtract in a quotient of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the exponents subtract",
+                  "subtract the exponents",
+                  "the exponents are subtracted",
+                  "the top count minus the bottom count"
+                ]
+              }
+            },
+            "final_answer": "The exponents subtract, because each matched pair divides to one and only the difference survives"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Each factor above the bar pairs with one below it, and each pair divides to 1.",
+              "What survives is the difference in the two counts, which is why the exponents subtract."
+            ],
+            "question": "A classmate says cancelling crosses factors out and throws them away. Say what a cancelled pair really becomes.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents subtract in a quotient of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the exponents subtract",
+                  "subtract the exponents",
+                  "the exponents are subtracted",
+                  "the top count minus the bottom count"
+                ]
+              }
+            },
+            "final_answer": "The exponents subtract, because each matched pair divides to one and only the difference survives"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Each factor above the bar pairs with one below it, and each pair divides to 1.",
+              "What survives is the difference in the two counts, which is why the exponents subtract."
+            ],
+            "question": "Complete the sentence: in a quotient of powers of the same base, the exponent that survives is ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents subtract in a quotient of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the exponents subtract",
+                  "subtract the exponents",
+                  "the exponents are subtracted",
+                  "the top count minus the bottom count"
+                ]
+              }
+            },
+            "final_answer": "The exponents subtract, because each matched pair divides to one and only the difference survives"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Each factor above the bar pairs with one below it, and each pair divides to 1.",
+              "What survives is the difference in the two counts, which is why the exponents subtract."
+            ],
+            "question": "Which of these are true of cancelling across the bar? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents subtract in a quotient of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a cancelled pair disappears from the scene",
+                  "misconception": "Cancelling treated as deleting rather than as dividing to one."
+                },
+                {
+                  "id": "B",
+                  "text": "cancelling makes the fraction smaller each time",
+                  "misconception": "Believing that rewriting a fraction changes its worth."
+                },
+                {
+                  "id": "C",
+                  "text": "a cancelled pair is drawn as a 1 rather than removed"
+                },
+                {
+                  "id": "D",
+                  "text": "the value of the fraction does not move when a pair cancels"
+                },
+                {
+                  "id": "E",
+                  "text": "only factors of the same base can be paired"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "a cancelled pair is drawn as a 1 rather than removed; the value of the fraction does not move when a pair cancels; only factors of the same base can be paired"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Each factor above the bar pairs with one below it, and each pair divides to 1.",
+              "What survives is the difference in the two counts, which is why the exponents subtract."
+            ],
+            "question": "Which of these are true when the denominator holds more factors than the numerator? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents subtract in a quotient of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the value becomes 0 once the numerator is emptied",
+                  "misconception": "Cancelling treated as deleting, so an emptied numerator is read as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "the leftover factors stay below the bar"
+                },
+                {
+                  "id": "C",
+                  "text": "the result is an exact fraction rather than a whole number"
+                },
+                {
+                  "id": "D",
+                  "text": "the difference in the counts gives the size of the denominator"
+                },
+                {
+                  "id": "E",
+                  "text": "the subtraction is taken the larger way round",
+                  "misconception": "Reversing the subtraction to avoid a fraction."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "the leftover factors stay below the bar; the result is an exact fraction rather than a whole number; the difference in the counts gives the size of the denominator"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "cancels the matched pair and draws each as a 1",
+        "control": "Tap a numerator factor then a denominator factor"
+      },
+      {
+        "effect": "returns the last cancelled pair to full colour",
+        "control": "Undo cancel"
+      },
+      {
+        "effect": "sets how many factors sit above the bar",
+        "control": "Set m, 0 to 8"
+      },
+      {
+        "effect": "sets how many factors sit below the bar",
+        "control": "Set n, 0 to 8"
+      },
+      {
+        "effect": "checks the result exponent or the exact fraction and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the result while a prediction is still open, and never draw a cancelled pair as an empty space. An empty space is the deletion misconception rendered.",
+      "scene": "A horizontal fraction bar with factor blocks in a row above it and a row below. An uncancelled block takes the primary accent; a cancelled pair greys and each of its two blocks is redrawn carrying a 1. Leftovers below the bar keep the second accent so the fraction form is visible.",
+      "layout": "The bar sits across the middle of the main panel with both rows centred on it and the value readout directly beneath. On a 390 px frame the rows wrap in pairs so a factor and its partner stay vertically aligned.",
+      "readouts": [
+        "m and n, always on screen",
+        "How many pairs have been cancelled and how many factors survive on each side, live",
+        "The value, held on screen through every cancel so it can be seen not to move"
+      ],
+      "animations": [
+        "Cancel: the two blocks fade to grey together over 180 ms and each flips to a 1, so the pair is seen becoming one rather than vanishing.",
+        "Value hold: the value readout pulses once but does not change when a pair cancels, which is the invariant made watchable.",
+        "Full cancel: when the last pair goes, the bar is left holding 1 over 1 and pauses there for the question before anything is written."
+      ],
+      "scale_rule": "Block size is derived from the panel width and the larger of m and n so every base glyph stays at least 16 px and each block keeps a 44 px tap target; above 8 blocks a row wraps rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "A cancelled pair has to be seen becoming a 1 before m minus n is written, or cancelling is learnt as crossing out and the fully cancelled case gets read as zero"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "a to the m over a to the n is a to the m minus n",
+      "A matched pair divides to 1, so cancelling changes the writing and never the value",
+      "When m equals n every factor pairs off and the value is 1, which is not nothing",
+      "When n is greater than m the leftovers stay below the bar, which is where a negative exponent begins"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the base and both exponents out of the question text (the numerator power and the denominator power). Set m and n from them without cancelling anything. When the bases differ, build the fraction anyway and leave it uncancellable, because that is the item. The fraction drawn must carry every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "base, and the second base when the item is an unlike bases trap",
+        "m and n, the counts above and below the bar",
+        "cancelledPairs, when the question freezes a part cancelled state"
+      ],
+      "sceneless_rule": "A general claim with no exponents in it ('what does cancelling actually do to the value?') has nothing to cancel. Render an authored, self consistent case that exhibits the claim, in this tool 3 threes over 3 threes fully cancelled to 1 over 1 with the value readout unmoved throughout, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "m",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 8",
+        "affects": "how many factors sit above the bar",
+        "default": 5
+      },
+      {
+        "name": "n",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 8",
+        "affects": "how many factors sit below the bar",
+        "default": 2
+      },
+      {
+        "name": "base",
+        "step": 1,
+        "type": "number",
+        "range": "2 to 10",
+        "affects": "the number printed on every factor block",
+        "default": 3
+      },
+      {
+        "name": "showValueReadout",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the value stays on screen through every cancel",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S15.T15.C72",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Tap a factor above the bar, then a factor below it, and watch the pair cancel. Neither block disappears: each is struck through and drawn as a 1, because 3 over 3 is 1 and multiplying by 1 changes nothing. Keep an eye on the value while you cancel, it never moves. When every pair has gone the bar is left holding 1 over 1, which is 1, and when the row below is the longer one the leftovers stay below the bar and the answer is an exact fraction.",
+  "toolId": "M4.S15.T15.C72.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S15.T15.C72.2D1', toolKey: 'quotient_law_deriver' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S15.T15.C72.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "M5.S26.T26.C95.2D1",
+  "type": "2d_tool",
+  "title": "Halve and Double",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (Patterns in Products). Halve one number, double another. The product stays the same. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_halve_double",
+  "tool_name": "Halve and Double",
+  "concept_id": "M5.S26.T26.C95",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Halve and Double. Halve one number, double another. The product stays the same. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Halving one factor and doubling another keeps the product the same, and pairing factors that make 10, 100 or 1000 turns a long product into a single power of ten.",
+    "title": "Halve and Double",
+    "screen": "A product line of factors as cards; a halve button and a double button that act on two chosen cards; a pair button that merges two cards when their product is a power of ten; a running product box that stays equal.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_halve_double",
+    "feedback": [
+      "A halve on an odd card is refused with a note to halve another card.",
+      "A pair that does not make a power of ten is separated again with its product shown.",
+      "The running product box shows the same value after every move so the idea of keeping it equal is seen."
+    ],
+    "done_when": "All six products are found by regrouping and the running product is the same at every step.",
+    "challenges": [
+      "2 × 1768 × 50 (1,76,800).",
+      "72 × 125 (9000).",
+      "125 × 40 × 8 × 25 (10,00,000).",
+      "25 × 12 and 25 × 240 (300 and 6000).",
+      "250 × 120 and 2500 × 12 (30,000 each).",
+      "Find two numbers with the product 12,00,00,000."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two factors make 10, 100 or 1000 when multiplied?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Halve one factor and double another if that helps a pair form."
+      },
+      {
+        "rung": "specific",
+        "text": "Pair the factors and multiply the pairs."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The pairs are joined and the product is read as a number with zeros; a new product follows."
+      }
+    ],
+    "shared_state": [
+      "cards",
+      "pairs",
+      "runningProduct",
+      "moves",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which factors can pair to a power of ten.",
+      "Choose a card and press halve, then choose another and press double.",
+      "Pair cards whose product is 10, 100 or 1000.",
+      "Read the final product when only one card remains."
+    ],
+    "misconceptions": [
+      "M_SHORTCUT_ORDER"
+    ],
+    "tool_questions": [
+      "2 × 1768 × 50 (1,76,800).",
+      "72 × 125 (9000).",
+      "125 × 40 × 8 × 25 (10,00,000).",
+      "25 × 12 and 25 × 240 (300 and 6000).",
+      "250 × 120 and 2500 × 12 (30,000 each).",
+      "Find two numbers with the product 12,00,00,000."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M5.S26.T26.C95",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Halving one factor and doubling another keeps the product the same, and pairing factors that make 10, 100 or 1000 turns a long product into a single power of ten.",
+  "toolId": "M5.S26.T26.C95.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M5.S26.T26.C95.2D1', toolKey: 'halve_and_double' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S26.T26.C95.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

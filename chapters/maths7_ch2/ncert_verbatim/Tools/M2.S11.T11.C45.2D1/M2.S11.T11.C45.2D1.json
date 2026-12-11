@@ -1,0 +1,167 @@
+{
+  "id": "M2.S11.T11.C45.2D1",
+  "type": "2d_tool",
+  "title": "Hop and Reorder",
+  "context": "Class 7 NCERT Ganita Prakash ch 2 'Arithmetic Expressions' (Reading Complex Expressions: Terms, Order and Swapping). Hop along the line. Reorder the cards. Land home. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_hop_reorder_line",
+  "tool_name": "Hop and Reorder",
+  "concept_id": "M2.S11.T11.C45",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Hop and Reorder. Hop along the line. Reorder the cards. Land home. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Terms of a sum can be reordered and regrouped without changing the value as long as each term travels with its sign, and a good order makes the sum easy to add.",
+    "title": "Hop and Reorder",
+    "screen": "A number line with a runner that hops once for each term; term cards in a row below, draggable into any order; bracket handles to group neighbouring cards; a running total that updates after each hop; a home mark showing the final position.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_hop_reorder_line",
+    "feedback": [
+      "A card dragged away from its sign is flagged and snaps back with the sign.",
+      "The final position is shown in a fixed colour so that any reorder visibly lands on it.",
+      "A quick order that groups cancelling or round terms is praised."
+    ],
+    "done_when": "All six cards are rearranged with the final position unchanged and kept to its sign.",
+    "challenges": [
+      "6 + (−4) and (−4) + 6 (final position 2 both ways).",
+      "(−7) + 10 + (−11) (final position −8 in any order).",
+      "47 + 18 + (−47) (group 47 and −47 first, value 18).",
+      "25 + 38 + 75 (group 25 and 75 first, value 138).",
+      "12 − 5 reordered as terms 12 and −5, then the card for 5 dragged without its sign (value jumps to −7 and is flagged).",
+      "Five terms chosen by the student rearranged to a quick order."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where will the runner finish for this order?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Keep each sign with its number and move the whole card."
+      },
+      {
+        "rung": "specific",
+        "text": "Look for two cards that cancel or make a round number and group them first."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The best order is shown with the grouped pair, the running total and the same final position; a new card set follows."
+      }
+    ],
+    "shared_state": [
+      "cards",
+      "order",
+      "groups",
+      "runningTotal",
+      "finalPosition"
+    ],
+    "student_does": [
+      "Predict the final position before moving any card.",
+      "Drag the term cards into a new order and group two with a bracket.",
+      "Watch the runner hop and see that the final position stays put.",
+      "Find an order that is quick to add."
+    ],
+    "misconceptions": [
+      "M_SWAP_ANYTHING",
+      "M_TERM_SIGN"
+    ],
+    "tool_questions": [
+      "6 + (−4) and (−4) + 6 (final position 2 both ways).",
+      "(−7) + 10 + (−11) (final position −8 in any order).",
+      "47 + 18 + (−47) (group 47 and −47 first, value 18).",
+      "25 + 38 + 75 (group 25 and 75 first, value 138).",
+      "12 − 5 reordered as terms 12 and −5, then the card for 5 dragged without its sign (value jumps to −7 and is flagged).",
+      "Five terms chosen by the student rearranged to a quick order."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C45",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Terms of a sum can be reordered and regrouped without changing the value as long as each term travels with its sign, and a good order makes the sum easy to add.",
+  "toolId": "M2.S11.T11.C45.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C45.2D1', toolKey: 'hop_and_reorder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C45.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

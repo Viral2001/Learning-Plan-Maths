@@ -1,0 +1,166 @@
+{
+  "id": "M2.S21.T21.C68.2D1",
+  "type": "2d_tool",
+  "title": "Two Angle Ray Explorer",
+  "context": "Class 7 NCERT Ganita Prakash ch 7 A Tale of Three Intersecting Lines (Triangles from Angles). Set two angles on a base. Do the rays meet? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_two_angle_ray_explorer",
+  "tool_name": "Two Angle Ray Explorer",
+  "concept_id": "M2.S21.T21.C68",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Two Angle Ray Explorer. Set two angles on a base. Do the rays meet? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two rays from the ends of a base meet when the two angles add up to less than 180 degrees, whatever the length of the base.",
+    "title": "Two Angle Ray Explorer",
+    "screen": "A base with two angle sliders at its ends; the two rays drawn upward; a meeting point if it exists; the sum of the two angles shown; a base-length slider.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_two_angle_ray_explorer",
+    "feedback": [
+      "Parallel rays are marked when the sum is exactly 180.",
+      "A meeting point appears when the sum is below 180.",
+      "The base length slider never changes the verdict."
+    ],
+    "done_when": "All six cards are decided and the rule on the sum is stated.",
+    "challenges": [
+      "First angle 40: find where the other angle makes the rays fail.",
+      "First angle 30: find the failing angle.",
+      "First angle 70: find the failing angle.",
+      "Angles 90 and 85: do the rays meet.",
+      "Angles 50 and 150: do the rays meet.",
+      "Change the base length for a failing pair."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What do the two rays do as the angles grow?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Look at the sum of the two angles when the rays stop meeting."
+      },
+      {
+        "rung": "specific",
+        "text": "Find the second angle that makes the sum exactly 180."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The failing angle for this card is shown with the sum, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "angleA",
+      "angleB",
+      "baseLen",
+      "meets",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drag each angle slider and watch the two rays.",
+      "Note when the rays stop meeting.",
+      "Read the sum of the two angles at that point.",
+      "Change the base length and see that the result does not change."
+    ],
+    "misconceptions": [
+      "M_ANGLE_PAIR"
+    ],
+    "tool_questions": [
+      "First angle 40: find where the other angle makes the rays fail.",
+      "First angle 30: find the failing angle.",
+      "First angle 70: find the failing angle.",
+      "Angles 90 and 85: do the rays meet.",
+      "Angles 50 and 150: do the rays meet.",
+      "Change the base length for a failing pair."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S21.T21.C68",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two rays from the ends of a base meet when the two angles add up to less than 180 degrees, whatever the length of the base.",
+  "toolId": "M2.S21.T21.C68.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S21.T21.C68.2D1', toolKey: 'two_angle_ray_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S21.T21.C68.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

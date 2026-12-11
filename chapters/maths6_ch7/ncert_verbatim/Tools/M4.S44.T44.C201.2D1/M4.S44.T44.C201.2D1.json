@@ -1,0 +1,169 @@
+{
+  "id": "M4.S44.T44.C201.2D1",
+  "type": "2d_tool",
+  "title": "Unit Fraction Puzzle",
+  "context": "Class 6 NCERT Ganita Prakash ch 7 'Fractions'. Lay unit fractions on the roti to make one whole! Viral_V3 tool (docs/BRIEF_maths6_ch7_Viral_V3.md), ported from its standalone HTML.",
+  "subtype": "guided practice",
+  "tool_id": "tool_unit_fraction_puzzle",
+  "tool_name": "Unit Fraction Puzzle",
+  "concept_id": "M4.S44.T44.C201",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Unit Fraction Puzzle. Lay unit fractions on the roti to make one whole! Six authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "doer": "predict which units fit; drag unit tiles onto the circle; Check when full",
+    "flow": [
+      "Predict",
+      "Do",
+      "Name"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "viral_v3_fractions",
+    "screen": "A 16:9 stage: header (title, points, hint, sound, home), task card with Check, the board, message pill, step dots, Next / Finish; a finish screen with stars.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_unit_fraction_puzzle",
+    "feedback": [
+      "A wrong answer says what to look at; two misses on a stage reveal the working and the round counts as not solved."
+    ],
+    "one_idea": "Lay unit fractions on the roti to make one whole!",
+    "done_when": "3 cards, or stop after the six-ways card",
+    "invariant": "The board never shows the answer before the child has acted.",
+    "placement": {
+      "beat": "Build",
+      "where": "NCERT Grade 6 chapter 7 Fractions"
+    },
+    "challenges": [
+      "predict which units fit; drag unit tiles onto the circle; Check when full"
+    ],
+    "shared_state": {
+      "fields": [
+        "screen",
+        "currentQuestion",
+        "stage",
+        "score",
+        "points",
+        "revealed",
+        "checked",
+        "finished",
+        "lang"
+      ]
+    },
+    "predict_first": "Each round opens with a prediction or an action before any number is named.",
+    "values_policy": "Authored rounds",
+    "non_right_case": "",
+    "tool_objective": "Lay unit fractions on the roti to make one whole!",
+    "tool_questions": {
+      "note": "Authored rounds inside the tool; there is no separate question bank.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "none",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "student_controls": [
+      {
+        "control": "board",
+        "effect": "predict which units fit; drag unit tiles onto the circle; Check when full"
+      },
+      {
+        "control": "Check / Next / Finish",
+        "effect": "closes the stage, moves on, or ends the session"
+      }
+    ],
+    "tutor_can_highlight": [
+      "board"
+    ],
+    "nonprototypical_figures": false
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S44.T44.C201",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Lay unit fractions on the roti to make one whole! Tap Start, act on the board, then press Check.",
+  "toolId": "M4.S44.T44.C201.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S44.T44.C201.2D1', toolKey: 'unit_fraction_puzzle' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to round 1; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S44.T44.C201.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

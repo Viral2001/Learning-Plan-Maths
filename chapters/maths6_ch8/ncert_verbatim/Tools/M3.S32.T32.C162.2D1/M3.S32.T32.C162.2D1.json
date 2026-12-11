@@ -1,0 +1,166 @@
+{
+  "id": "M3.S32.T32.C162.2D1",
+  "type": "2d_tool",
+  "title": "Side and Diagonal Builder",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (Diagonals of Rectangles). Build a rectangle from one side and its diagonal. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s15c4",
+  "tool_name": "Side and Diagonal Builder",
+  "concept_id": "M3.S32.T32.C162",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Side and Diagonal Builder. Build a rectangle from one side and its diagonal. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A rectangle with a given side and diagonal is built by drawing the base, a perpendicular at one end, and an arc around the other end with the diagonal as radius; the arc meets the perpendicular at the third corner.",
+    "title": "Side and Diagonal Builder",
+    "screen": "A base line with a ruler; a perpendicular at one end; a compass whose opening is set to the diagonal; an arc around the far end; a button that completes the rectangle and shows the second side.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m3s15c4",
+    "feedback": [
+      "Putting the compass tip on the wrong end leaves the arc far from the perpendicular, and the tool shows the miss.",
+      "A diagonal shorter than the side cannot make an arc that reaches the perpendicular; the tool shows the arc falling short.",
+      "A solved card shows the base, the arc, the third corner and the finished rectangle."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Side 5 cm, diagonal 7 cm: second side, to the nearest tenth. (4.9 cm)",
+      "Side 4 cm, diagonal 8 cm: second side, to the nearest tenth. (6.9 cm)",
+      "Side 3 cm, diagonal 7 cm: second side, to the nearest tenth. (6.3 cm)",
+      "Side 3 cm, diagonal 5 cm: second side? (4 cm)",
+      "Side 6 cm, diagonal 10 cm: second side? (8 cm)",
+      "Side 5 cm, diagonal 13 cm: second side? (12 cm)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which line is drawn first?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The third corner is on the perpendicular and is as far from the other end of the base as the diagonal."
+      },
+      {
+        "rung": "specific",
+        "text": "Set the compass to the diagonal in the card and put the tip at the far end of the base."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows the arc meeting the perpendicular; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "side",
+      "diagonal",
+      "arcPlaced",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the second side is shorter or longer than the diagonal.",
+      "Draw the base, the perpendicular and the arc.",
+      "Complete the rectangle and read the second side."
+    ],
+    "misconceptions": [
+      "M_ARC_FROM_ONE_POINT",
+      "M_NAME_ANY_ORDER"
+    ],
+    "tool_questions": [
+      "Side 5 cm, diagonal 7 cm: second side, to the nearest tenth. (4.9 cm)",
+      "Side 4 cm, diagonal 8 cm: second side, to the nearest tenth. (6.9 cm)",
+      "Side 3 cm, diagonal 7 cm: second side, to the nearest tenth. (6.3 cm)",
+      "Side 3 cm, diagonal 5 cm: second side? (4 cm)",
+      "Side 6 cm, diagonal 10 cm: second side? (8 cm)",
+      "Side 5 cm, diagonal 13 cm: second side? (12 cm)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S32.T32.C162",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A rectangle with a given side and diagonal is built by drawing the base, a perpendicular at one end, and an arc around the other end with the diagonal as radius; the arc meets the perpendicular at the third corner.",
+  "toolId": "M3.S32.T32.C162.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S32.T32.C162.2D1', toolKey: 'side_and_diagonal_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S32.T32.C162.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

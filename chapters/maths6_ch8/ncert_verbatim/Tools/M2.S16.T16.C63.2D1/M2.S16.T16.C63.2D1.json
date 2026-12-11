@@ -1,0 +1,166 @@
+{
+  "id": "M2.S16.T16.C63.2D1",
+  "type": "2d_tool",
+  "title": "Construction Stepper",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (Squares and Rectangles). Pick the right instrument. Build a square step by step. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s7c3",
+  "tool_name": "Construction Stepper",
+  "concept_id": "M2.S16.T16.C63",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Construction Stepper. Pick the right instrument. Build a square step by step. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A square or a rectangle is built in order: one side, perpendiculars at both ends, the other corners at the right length, then the last side; the properties fix the lengths and angles that are not measured.",
+    "title": "Construction Stepper",
+    "screen": "A drawing sheet with a ruler, a protractor and a compass; a list of steps that unlock one at a time; a measuring read-out for every side and angle; a Check button.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s7c3",
+    "feedback": [
+      "Measuring from the end of the ruler instead of the zero mark gives a side that is too short, and the Check button shows the actual length.",
+      "Marking an equal length on only one perpendicular leaves the figure open, and the tool shows the gap.",
+      "A solved card shows every step in order with the final sides and angles."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "A square of side 5 cm: how long is the fourth side? (5 cm)",
+      "A rectangle 6 cm by 4 cm: how long is the side opposite the 6 cm side? (6 cm)",
+      "A square of side 3 cm: what is each angle? (90°)",
+      "A rectangle 8 cm by 3 cm: how many lengths must you mark by compass or ruler? (two, one on each perpendicular)",
+      "A rectangle 5 cm by 2 cm: how long is the side opposite the 2 cm side? (2 cm)",
+      "A rectangle 7 cm by 4 cm: what is each angle? (90°)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which side is drawn first?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Perpendiculars at the two ends of the first side stay the same distance apart, so the opposite side matches it."
+      },
+      {
+        "rung": "specific",
+        "text": "Mark the length from the card on each perpendicular, then join the two marks."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows each step done in order; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "step",
+      "sideLength",
+      "angle",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the length of the fourth side before drawing it.",
+      "Choose the right tool for each step and carry it out.",
+      "Press Check and read the sides and angles."
+    ],
+    "misconceptions": [
+      "M_RULER_END",
+      "M_EQUAL_SIDES_SQUARE"
+    ],
+    "tool_questions": [
+      "A square of side 5 cm: how long is the fourth side? (5 cm)",
+      "A rectangle 6 cm by 4 cm: how long is the side opposite the 6 cm side? (6 cm)",
+      "A square of side 3 cm: what is each angle? (90°)",
+      "A rectangle 8 cm by 3 cm: how many lengths must you mark by compass or ruler? (two, one on each perpendicular)",
+      "A rectangle 5 cm by 2 cm: how long is the side opposite the 2 cm side? (2 cm)",
+      "A rectangle 7 cm by 4 cm: what is each angle? (90°)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S16.T16.C63",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A square or a rectangle is built in order: one side, perpendiculars at both ends, the other corners at the right length, then the last side; the properties fix the lengths and angles that are not measured.",
+  "toolId": "M2.S16.T16.C63.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S16.T16.C63.2D1', toolKey: 'construction_stepper' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S16.T16.C63.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "toolId": "M4.S22.T22.C163.2D1",
+  "toolKey": "tool_parity_tracker",
+  "title": "Parity Tracker",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M4.S22.T22.C163",
+  "conceptIds": [
+    "M4.S10.T10.C30",
+    "M4.S22.T22.C163"
+  ],
+  "objectiveIds": [
+    "O29",
+    "O30"
+  ],
+  "description": "Parity Tracker. One idea: the parities of the Virahanka numbers repeat odd, even, odd because odd + even, even + odd and odd + odd follow fixed rules, so a term's position tells its parity. A string of beads, one per term (position under each, its number inside once shown), odd beads orange and even beads blue, odd and even colour buttons, a position counter over the bead in focus, and a Jump box for far terms. No modes: an intro, then the session's questions one step each, then Finish. The authored questions are the brief's challenges: colour the first 15 terms without adding (each bead graded as it is coloured, the blocks of three outlined once nine are right, the numbers revealed only after grading), the book's 'one more number' after 377, the book's pattern question (which block repeats), and the 20th and 30th terms reached through the Jump box.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.4 'Nature's Favourite Sequence', the parity questions on p.142, and Figure it Out (end) Q9 on p.144 (book file gegp106.pdf). Plan cbse_eng_maths7_ch6 v51, topic M4.S10.T10 'Parity in the Virahanka Sequence', the one Doer tool of the topic, placed at its end after the concept has been taught, worked and watched.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: fifteen beads are coloured correctly and the 20th and 30th terms are answered correctly (one sitting of 4 serves all four default items), then Finish is pressed.",
+    "Every position uses the book's indexing: term 1 = 1, term 2 = 2 (1, 2, 3, 5, 8, ...). With 1, 1, 2, 3 the 20th and 30th answers would flip."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Parity in the Virahanka Sequence, after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (only without initialMode)",
+      "walk (the session's questions, one step each)",
+      "finish (the celebration)"
+    ],
+    "session": "sessionSize questions (props.defaults: 4) drawn with a seeded deck on the Easy / Medium / Hard ladder, unseen rows first; the injected bank wins, the authored rows (AUTHORED_BANK) are the fallback when none is sent. A hosted mount (initialMode present, value ignored) starts on step 1, with no intro.",
+    "surface": "colour item: Odd / Even taps colour and grade the next bead (sequence); next-term, far-term and parity rows: Odd / Even chips then Check; pattern item: three block buttons then Check; far terms are first brought into view with the Jump box; an injected yes/no row draws Yes / No, an integer row a keypad (0 to 999).",
+    "tries": "two tries per question: 100 points right first time, 50 on the second; a wrong odd/even shows its reason and that choice is switched off; the first hint on a question costs 50 points.",
+    "doneWhen": "the last question is answered and Finish is pressed",
+    "finish": "Finish opens the celebration: confetti, the Well done card with three stars and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The brief's fields are colours, revealed, jumpPosition; 'revealed' keeps the maths contract's meaning (the asked answer is open), and the brief's 'reveal the numbers' is numbersShown plus visibleNumbers.",
+    "fields": {
+      "mode": "always 'practice' (there are no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index, 0 to sessionSize - 1",
+      "questionKind": "'sequence' (colour item) | 'option-label' (odd/even, the pattern blocks) | 'yes-no' | 'integer' (injected rows); 'none' on the intro and the celebration",
+      "currentQuestionText": "the question exactly as drawn",
+      "walkthrough": "{active, mode: 'practice', index, total, complete}",
+      "truth": "the tool-computed answer for the current question ('odd' | 'even', 'oeo' for the pattern item, or the parities of the 15 beads); null while the answer is unchecked",
+      "solutionLines": "the worked lines of the current question; [] while it is unchecked",
+      "colours": "the parity drawn on each bead in view, in order of termsInView ('odd' | 'even' | null): only given or graded beads, never the asked one before Check",
+      "termsInView": "{from, to}: the positions of the beads on screen",
+      "numbersShown": "colour item: the 'Show numbers' toggle; elsewhere: whether any number is drawn",
+      "revealed": "false while the current answer is unchecked",
+      "jumpPosition": "the position the Jump box brought into view (null before a jump)",
+      "askedTerm": "the position the question asks (the next bead in the colour item; null while a far term is out of view)",
+      "counter": "the position counter (the bead the chip points at)",
+      "blocksOutlined": "the blocks of three are outlined",
+      "visibleNumbers": "every number drawn on screen",
+      "printedValues": "the same as visibleNumbers",
+      "numbers": "per bead in view, its number if drawn, else null",
+      "highlighted": "pattern item: the bead highlight(k) ringed, or null",
+      "chosen": "the answer selected, not yet checked",
+      "jumpTyped": "far-term item: the digits in the Jump box",
+      "coloured": "colour item: beads coloured so far",
+      "misses": "colour item: wrong colours so far",
+      "checked": "the question has been graded",
+      "phaseDone": "the step is answered (its slot is closed)",
+      "score": "questions answered right (either try)",
+      "points": "session points",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: there are no modes and no teacher-only screen. The agent may move steps, give a hint, highlight or say a line; it never answers for the student.",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: step index, walkthrough, questionKind, truth (masked until Check), colours, termsInView, numbers, jumpPosition, chosen; args: none",
+      "gotoStep(index) - the ABSOLUTE step (question) of the session, clamped; leaves the intro, clears the celebration, draws that question fresh; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1); args: none",
+      "prev() - gotoStep(index - 1); args: none",
+      "reveal() - opens the current question: closes it with 'The answer: ...'; in the colour item it only names the next bead's parity in the pill and the child colours it; emits solution_revealed; args: none",
+      "select(value) - chooses an answer without committing it; args: value in validIds.select (parity 'odd'|'even', colourRun for the colour item, pattern 'oeo'|'oe'|'oee', yesNo, integer); a far-term item needs the asked term in view first (jump)",
+      "submit() - grades the chosen answer; the same code path as Check, the keypad's enter and a colour tap (colour item: grades the picked colours in order to the first miss); args: none",
+      "reset() - restarts the tool, re-arms the finished event and emits reset; args: none",
+      "jump(n) - far-term item only: the Jump box, brings term n into view (a window of four blocks ending with its block) and emits value_changed; args: n in validIds.jump",
+      "showNumbers(on) - colour item only: shows or hides the numbers of the beads already coloured (never the next one); toggles when on is omitted; args: on in validIds.showNumbers",
+      "start() - leaves the intro (bare mount only) for step 1; args: none",
+      "hint() - the next hint rung, then toggles the working card; the first hint on a question costs 50 points; args: none",
+      "say(line) - prints one line in the message pill; args: line, a short string",
+      "highlight(target) - pattern item only: a focus ring on bead k (no colour, no rule, never the answer); 'none' or '' clears; args: target in validIds.highlightTargets",
+      "finish() - the same code path as the Finish button: only on the last step once it is answered; args: none",
+      "setLang(lang) - host chrome: switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - host chrome: only 'muted' (bool); args: key 'muted', value true|false"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool. To move to a question use the absolute gotoStep(index) (index 0 to sessionSize - 1), never next() where an index works. Do not answer for the student: ask a question, or give one hint with hint(). On the pattern question you may highlight(k) a bead (k = 1 to 12) to point at it. Speak numbers only from getState() or answerKey. Never call setLang or setParam."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, bare mount only)",
+      "effect": "opens step 1"
+    },
+    {
+      "control": "the step dots",
+      "effect": "show which question of the session is open (Step k of n)"
+    },
+    {
+      "control": "Odd / Even (colour item)",
+      "effect": "colours the next bead and grades it at once; a wrong colour shows the two beads before it and their rule, and is switched off for that bead"
+    },
+    {
+      "control": "Show numbers / Hide numbers (colour item)",
+      "effect": "shows the numbers of the beads already coloured, to check them"
+    },
+    {
+      "control": "Odd / Even (next-term and far-term questions)",
+      "effect": "chooses the parity of the asked term"
+    },
+    {
+      "control": "the three block buttons 'odd, even, odd' / 'odd, even' / 'odd, even, even' (pattern question)",
+      "effect": "chooses the block that repeats"
+    },
+    {
+      "control": "the Jump box: keypad digits, delete and Go, or the keyboard (far-term questions)",
+      "effect": "brings that term into view; the position counter moves to it"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the chosen answer: two tries"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use costs 50 points"
+    },
+    {
+      "control": "the sound toggle",
+      "effect": "mutes or unmutes the tool's sounds"
+    },
+    {
+      "control": "home",
+      "effect": "back to the start of the tool"
+    },
+    {
+      "control": "Next / Finish (after a question is answered)",
+      "effect": "the next question; Finish on the last opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "colourRun": "an array of 'odd' / 'even' for the next beads of the colour item, graded in order to the first miss",
+      "pattern": [
+        "oeo",
+        "oe",
+        "oee"
+      ],
+      "patternLabels": {
+        "oeo": "odd, even, odd",
+        "oe": "odd, even",
+        "oee": "odd, even, even"
+      },
+      "yesNo": [
+        "yes",
+        "no"
+      ],
+      "integer": "0 to 999 (an injected bank row)"
+    },
+    "jump": {
+      "min": 1,
+      "max": 99,
+      "integer": true
+    },
+    "showNumbers": [
+      true,
+      false
+    ],
+    "highlightTargets": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "none"
+    ],
+    "judgedKeys": [
+      "chosen",
+      "colours"
+    ],
+    "numericDomains": {
+      "position": {
+        "min": 1,
+        "max": 99,
+        "step": 1,
+        "integer": true,
+        "note": "a term's position, book indexing (term 1 = 1, term 2 = 2)"
+      }
+    },
+    "highlightNote": "pattern item only (beads 1 to 12); a 'term:' prefix is accepted; '' also clears"
+  },
+  "answerKey": {
+    "worked": "Each term is the sum of the two before it, so its parity is fixed: odd + even = odd, even + odd = odd, odd + odd = even. From 1 (odd), 2 (even) the parities run odd, even, odd and repeat in blocks of three, so a term is even exactly at positions 2, 5, 8, 11, ... (position = 2 + 3 × k).",
+    "ground_truth": "parityAt(n): the book's recurrence from 1, 2 taken mod 2 (exact for every n); termAt(n): the same recurrence in whole numbers. Both re-derived with exact big integers for terms 1 to 120 by ops/gates/check_maths7_ch6_parity_tracker.py.",
+    "practice": "Colour item: each bead is right when its colour is the parity of its term (odd, even, odd, odd, even, ... for terms 1 to 15); the item is right first time when no bead was missed. Next-term item: the 14th term, after 377, is even (233 + 377 = 610). Pattern item: the block odd, even, odd (id 'oeo') repeats. Far terms: the 20th is even (10,946; 20 = 2 + 3 × 6), the 30th is odd (13,46,269; 30 = 3 × 10). An injected bank row is graded by its answer's shape.",
+    "items": [
+      {
+        "id": "P.colour_15",
+        "source": "Brief challenge 1, on NCERT 6.4 p.142 'What is the parity of each number in the sequence?'",
+        "question": "Colour the first 15 terms without adding.",
+        "answer": "odd, even, odd, odd, even, odd, odd, even, odd, odd, even, odd, odd, even, odd"
+      },
+      {
+        "id": "P.pattern",
+        "source": "NCERT 6.4 p.142 'Do you notice any pattern in the sequence of parities?' (AUTHORED_BANK fallback only; not in props.defaults)",
+        "question": "Do you notice any pattern in the sequence of parities? Which block repeats?",
+        "answer": "oeo (odd, even, odd)"
+      },
+      {
+        "id": "P.after_377",
+        "source": "NCERT 6.4 p.142 (after \"Write the next 3 numbers\": the sequence up to 377)",
+        "question": "If you have to write one more number in the sequence above, can you tell whether it will be an odd number or an even number (without adding the two previous numbers)?",
+        "answer": "even"
+      },
+      {
+        "id": "P.term_20",
+        "source": "NCERT Figure it Out (end) Q9, p.144",
+        "question": "What is the parity of the 20th term of the Virahāṅka sequence?",
+        "answer": "even"
+      },
+      {
+        "id": "P.term_30",
+        "source": "Brief challenge 3 ('Predict the 20th and 30th terms'), in Q9's words",
+        "question": "What is the parity of the 30th term of the Virahāṅka sequence?",
+        "answer": "odd"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_parity_tracker.py from the DATA block of the slot tsx (exact integers, terms 1 to 120)."
+  },
+  "answerSurface": {
+    "shapes": [
+      "option-label",
+      "sequence",
+      "yes-no",
+      "integer"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "Odd",
+      "Even",
+      "odd, even, odd",
+      "odd, even",
+      "odd, even, even",
+      "Yes",
+      "No"
+    ],
+    "note": "The book items use 'option-label' (Odd / Even chips, or the pattern item's three block buttons, then Check) and 'sequence' (the colour item: Odd / Even taps colour the beads in order). The far-term items also need the Jump box (a keypad typing a POSITION; its enter key is Go, aria-label 'Go'), which is navigation, not the answer. 'yes-no' and 'integer' (keypad, enter = Check) exist only for an injected bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "positions and terms are whole numbers; a parity is a word; exact equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current question",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check, or each colour tap in the colour item",
+      "detail": "{ id, index, correct, answer } (colour item: answer = { term, colour })"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check or colour",
+      "detail": "{ id, index } (colour item: + term)"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check or colour",
+      "detail": "{ id, index } (colour item: + term)"
+    },
+    {
+      "name": "step_done",
+      "when": "a question is answered",
+      "detail": "{ index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last question is answered (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "the Jump box brings a term into view",
+      "detail": "{ jumpPosition }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what: 'tool' }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last question (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S22.T22.C163.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; play again does not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "The Virahanka sequence starts 1, 2 and each next number is the sum of the two before it: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, ... (NCERT 6.4 p.141-142 and its key).",
+    "odd + even = odd, even + odd = odd, odd + odd = even (the parity of sums, 6.2); even + even never occurs in this sequence.",
+    "The parities repeat odd, even, odd from term 1 (the key, PDF p.29: 'The group odd, even, odd repeats'), because terms 4 and 5 are odd, even again: even exactly at positions 2, 5, 8, 11, ... (checked for terms 1 to 120).",
+    "377 is term 13; the next term is 610, even (the key, PDF p.29: 'The next number will be an even number').",
+    "Term 20 = 10,946, even (Figure it Out Q9; the key, PDF p.32: even). Term 30 = 13,46,269, odd.",
+    "With the 1, 1, 2, 3 indexing the 20th term would be 6765 (odd) and the 30th 832040 (even): the tool and the key use the book's 1, 2 start."
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: every bead carries a number or a parity, so it is SVG (section 16).",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.colour_15",
+          "kind": "colour",
+          "count": 15,
+          "qk": "q.colour",
+          "qv": {
+            "n": 15
+          },
+          "difficulty": "Easy",
+          "source": "Brief challenge 1, on NCERT 6.4 p.142 'What is the parity of each number in the sequence?'",
+          "question": "Colour the first 15 terms without adding.",
+          "answer": "odd, even, odd, odd, even, odd, odd, even, odd, odd, even, odd, odd, even, odd",
+          "hints": [
+            {
+              "k": "h.colour1"
+            },
+            {
+              "k": "h.colour2"
+            }
+          ],
+          "steps": [
+            "Term 1 is 1: odd. Term 2 is 2: even",
+            "Term 3: odd + even = odd",
+            "Term 4: even + odd = odd",
+            "Term 5: odd + odd = even",
+            "Terms 4 and 5 are odd, even again, so odd, even, odd repeats to term 15"
+          ]
+        },
+        {
+          "id": "P.after_377",
+          "kind": "next",
+          "from": 1,
+          "upto": 13,
+          "ask": 14,
+          "qk": "q.oneMore",
+          "qv": {},
+          "book": true,
+          "difficulty": "Easy",
+          "source": "NCERT 6.4 p.142 (after \"Write the next 3 numbers\": the sequence up to 377)",
+          "question": "If you have to write one more number in the sequence above, can you tell whether it will be an odd number or an even number (without adding the two previous numbers)?",
+          "answer": "even",
+          "hints": [
+            {
+              "k": "h.next1",
+              "v": {
+                "a": 233,
+                "b": 377
+              }
+            },
+            {
+              "k": "h.next2"
+            }
+          ],
+          "steps": [
+            "The next number = 233 + 377",
+            "233 is odd and 377 is odd",
+            "odd + odd = even",
+            "So the next number is even: 233 + 377 = 610"
+          ]
+        },
+        {
+          "id": "P.term_20",
+          "kind": "jump",
+          "ask": 20,
+          "qk": "q.parity",
+          "qv": {
+            "o": "20th",
+            "n": 20
+          },
+          "book": true,
+          "difficulty": "Medium",
+          "source": "NCERT Figure it Out (end) Q9, p.144",
+          "question": "What is the parity of the 20th term of the Virahāṅka sequence?",
+          "answer": "even",
+          "hints": [
+            {
+              "k": "h.jump1"
+            },
+            {
+              "k": "h.jump2"
+            }
+          ],
+          "steps": [
+            "The parities repeat in blocks of three: odd, even, odd, so even terms sit at 2, 5, 8, 11, …",
+            "20 = 2 + 3 × 6: after 6 full blocks, term 20 is bead 2 of the next block",
+            "Bead 2 of a block is even, so the 20th term is even (it is 10,946)"
+          ]
+        },
+        {
+          "id": "P.term_30",
+          "kind": "jump",
+          "ask": 30,
+          "qk": "q.parity",
+          "qv": {
+            "o": "30th",
+            "n": 30
+          },
+          "difficulty": "Hard",
+          "source": "Brief challenge 3 ('Predict the 20th and 30th terms'), in Q9's words",
+          "question": "What is the parity of the 30th term of the Virahāṅka sequence?",
+          "answer": "odd",
+          "hints": [
+            {
+              "k": "h.jump1"
+            },
+            {
+              "k": "h.jump2"
+            }
+          ],
+          "steps": [
+            "The parities repeat in blocks of three: odd, even, odd, so even terms sit at 2, 5, 8, 11, …",
+            "30 = 3 × 10: term 30 is the last bead of block 10",
+            "Bead 3 of a block is odd, so the 30th term is odd (it is 13,46,269)"
+          ]
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md, on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries, Finish into confetti). Converted to the no-modes contract 2026-10-03: intro, the questions, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.4 p.142 and Figure it Out Q9 p.144, and its appended key. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows), so the book items and the brief's challenges are authored as the bank (props.defaults, 4 items; AUTHORED_BANK, 5 items, adds the pattern question). One sitting of 4 serves all four default items through the unseen-first draw.",
+    "Authored, not printed in the book: the 30th-term item (the brief's challenge, in Q9's words), every value re-derived by the check script.",
+    "props.defaults still carries learnQuestions (left untouched); the no-modes tool never reads it.",
+    "The book's indexing (term 1 = 1, term 2 = 2) is used everywhere; with 1, 1, 2, 3 the 20th and 30th answers would flip (6765 odd, 832040 even).",
+    "Answer key typo, reported not changed: the key for p.142 prints '144 + 233 = 3779'; the sum is 377 (its 'even' for the next number, 610, is right).",
+    "Two tries on a binary choice: a wrong odd/even shows its reason (the two beads before and their rule, or the bead's place in its block) and that colour is switched off, so the second try is the child's own and is never revealed; 'The answer: …' appears only through reveal() or an injected integer row.",
+    "The colour item colours terms 1 to 15: the brief's challenge.",
+    "No injected bank today: tool_questions_all/ has no row set for this slot id. The old 'Virahanka Parity Strip' rows (gegp106__tool_m4s11t11c13.json) are keyed to M4.S11.T11.C41.2D1; if they were ever re-keyed to this slot they would WIN: their odd/even rows draw as Odd / Even chips, their numeric and slider rows on the keypad, and the free-text 'odd, even, odd, …' strip rows are skipped (no gradable shape).",
+    "A tap focuses the tool's own window (onDown calls preventDefault), so the physical keyboard (digits into the Jump box, Enter for Go / Check / Next) works right after a tap.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.4 p.142 'If you have to write one more number in the sequence above, can you tell whether it will be an odd number or an even number (without adding the two previous numbers)?' (the sequence up to 377)",
+      "where": "AUTHORED_BANK / props.defaults row P.after_377 (Easy), the book sentence verbatim with the 13 numbers on beads and the 14th masked",
+      "answer": "even (233 + 377 = 610)"
+    },
+    {
+      "item": "6.4 p.142 'What is the parity of each number in the sequence?'",
+      "where": "AUTHORED_BANK / props.defaults row P.colour_15 (Easy): colour the first 15 terms",
+      "answer": "odd, even, odd, odd, even, odd, odd, even, odd, odd, even, odd, odd, even, odd"
+    },
+    {
+      "item": "6.4 p.142 'Do you notice any pattern in the sequence of parities?'",
+      "where": "AUTHORED_BANK row P.pattern (Easy, three block buttons): authored fallback ONLY, not in props.defaults, so it is drawn only when no bank is injected; the colour item P.colour_15 also outlines the blocks of three once nine beads are right",
+      "answer": "oeo: the group odd, even, odd repeats (even at 2, 5, 8, 11, ...)"
+    },
+    {
+      "item": "Figure it Out (end) Q9 p.144 'What is the parity of the 20th term of the Virahāṅka sequence?'",
+      "where": "AUTHORED_BANK / props.defaults row P.term_20 (Medium), the book sentence verbatim, reached through the Jump box",
+      "answer": "even (10,946)"
+    },
+    {
+      "item": "Brief challenge: predict the 30th term (not in the book)",
+      "where": "AUTHORED_BANK / props.defaults row P.term_30 (Hard), in Q9's words, reached through the Jump box",
+      "answer": "odd (13,46,269)"
+    },
+    {
+      "item": "6.4 p.142 'Write the next number in the sequence, after 55.' / 'Write the next 3 numbers in the sequence', the daisy petals, Figure it Out Q7 and Q8",
+      "where": "Not this tool: the Rhythm Builder slot (M4.S9.T9.C29.2D1) covers them (its lp_slot claims Q7, Q8 and the daisy); this tool uses the sequence up to 377 and Q7's 987, 1597 as givens",
+      "answer": "see Rhythm Builder"
+    }
+  ]
+}

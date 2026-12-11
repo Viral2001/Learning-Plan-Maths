@@ -1,0 +1,167 @@
+{
+  "id": "M2.S17.T17.C80.2D1",
+  "type": "2d_tool",
+  "title": "Parallel Line Builder",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Bisecting and Copying Angles). Copy an angle with a compass. Draw a parallel line. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_parallel_builder",
+  "tool_name": "Parallel Line Builder",
+  "concept_id": "M2.S17.T17.C80",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Parallel Line Builder. Copy an angle with a compass. Draw a parallel line. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Copying the angle that a slanting line makes with l, at a point on the slanting line through P, makes equal corresponding angles, so the new line through P is parallel to l.",
+    "title": "Parallel Line Builder",
+    "screen": "A line l and a point P; a ruler to draw a transversal through P; the angle copier steps at P; a slider that slides the copied line along the transversal; a check that measures the gap between the lines at both ends.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_parallel_builder",
+    "feedback": [
+      "Copying the angle on the other side gives a line that meets l, shown with its crossing point.",
+      "A correct line shows equal gaps at both ends and equal corresponding angles marked.",
+      "Two different transversals give the same parallel line, shown overlapping."
+    ],
+    "done_when": "Five challenges done with equal gaps at both ends.",
+    "challenges": [
+      "Draw a line through P parallel to a horizontal l.",
+      "l slanting: draw the parallel through P.",
+      "P far from l: draw the parallel.",
+      "Copy the angle on the wrong side and see what happens.",
+      "Use a steeper transversal and check you get the same line."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which angle at the cutting point should appear again at P?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Copy the angle between the transversal and l, on the same side, at P."
+      },
+      {
+        "rung": "specific",
+        "text": "Arc at the cutting point, the same arc at P, then carry the chord."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Equal corresponding angles make the line through P parallel to l."
+      }
+    ],
+    "shared_state": [
+      "l",
+      "P",
+      "transversal",
+      "copiedAngle",
+      "newLine",
+      "gapLeft",
+      "gapRight",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Draw a line through P that cuts l.",
+      "Copy the angle at the cutting point to P, on the same side.",
+      "Draw the line through P and check the gap at both ends.",
+      "Repeat with a different transversal."
+    ],
+    "misconceptions": [
+      "M_ARC_RADIUS_CHANGE"
+    ],
+    "tool_questions": [
+      "Draw a line through P parallel to a horizontal l.",
+      "l slanting: draw the parallel through P.",
+      "P far from l: draw the parallel.",
+      "Copy the angle on the wrong side and see what happens.",
+      "Use a steeper transversal and check you get the same line."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S17.T17.C80",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Copying the angle that a slanting line makes with l, at a point on the slanting line through P, makes equal corresponding angles, so the new line through P is parallel to l.",
+  "toolId": "M2.S17.T17.C80.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S17.T17.C80.2D1', toolKey: 'parallel_line_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S17.T17.C80.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

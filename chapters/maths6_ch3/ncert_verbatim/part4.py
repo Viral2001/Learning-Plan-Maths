@@ -1,0 +1,256 @@
+# Class 6 Chapter 3, Number Play. Part 4: 3.11, 3.12, the end-of-chapter Figure it Out and the Summary (pages 69-73).
+import sys; sys.path.insert(0, "/root/maths-learning-plan/Learning-Plan-Maths/chapters/_ncert_rollout"); from engine import L, Q, W
+
+SUM1 = r"Numbers can be used for many different purposes including, to convey information, make and discover patterns, estimate magnitudes, pose and solve puzzles, and play and win games."
+SUM2 = r"Thinking about and formulating set procedures to use numbers for these purposes is a useful skill and capacity (called 'computational thinking')."
+SUM3 = r"Many problems about numbers can be very easy to pose, but very difficult to solve. Indeed, numerous such problems are still unsolved (for example, Collatz's Conjecture)."
+
+AT_TIMES = r"At times, we may not know or need an exact count of things and an estimate is sufficient for the purpose at hand."
+SIMPLE = r"We shall do some simple estimates. It is a fun exercise, and you may find it amusing to know the various numbers around us. Remember, we are not interested in the exact numbers for the following questions. Share your methods of estimation with the class."
+ETA = r"Estimate the answer"
+GUESS = r"Try to guess within $30$ seconds. Check your guess with your friends."
+
+GAME1 = r"Rules for Game #$1$: The first player says $1$, $2$ or $3$. Then the two players take turns adding $1$, $2$, or $3$ to the previous number said. The first player to reach $21$ wins!"
+GAME2 = r"Rules for Game #$2$: The first player says a number between $1$ and $10$. Then the two players take turns adding a number between $1$ and $10$ to the previous number said. The first player to reach $99$ wins!"
+
+CONTENT = {
+    # ================================================================ 3.11 estimation
+    "M4.S32.T32": [
+        L("C185", [
+            r"3.11 Simple Estimation",
+            AT_TIMES + r" For example, your school headmaster might know the exact number of students enrolled in your school, but you may only know an estimated count. How many students are in your school? About $150$? $400$? A thousand?",
+            r"Paromita's class section has $32$ children. The other $2$ sections of her class have $29$ and $35$ children. So, she estimated the number of children in her class to be about $100$. Along with Class $6$, her school also has Classes $7$-$10$ and each class has $3$ sections each. She assumed a similar number in each class and estimated the number of students in her school to be around $500$.",
+        ], absorb=["C188", "C189"]),
+        L("C186", [
+            SIMPLE,
+        ]),
+        L("C187", [
+            AT_TIMES,
+            SUM1,
+        ]),
+    ],
+    "M4.S33.T33": [
+        W(label="Figure it Out 3.11, Q1", cov="3.11.FiO.Q1", figure_it_out=True,
+          q=[SIMPLE,
+             r"Steps you would take to walk:",
+             r"a. From the place you are sitting to the classroom door",
+             r"b. Across the school ground from start to end",
+             r"c. From your classroom door to the school gate",
+             r"d. From your school to your home"],
+          steps=[
+              r"Walk a short distance and count your steps. Suppose $10$ of your steps cover about $5$ m, so $2$ steps cover about $1$ m.",
+              r"From your seat to the classroom door is about $5$ m: $5 \times 2 = 10$ steps.",
+              r"Across a school ground is about $80$ m: $80 \times 2 = 160$ steps.",
+              r"From the classroom door to the school gate is about $50$ m: $50 \times 2 = 100$ steps.",
+              r"From school to home, if it is about $1$ km, that is $1000$ m: $1000 \times 2 = 2000$ steps.",
+          ],
+          answer=r"Sample answer: a. about $10$ steps, b. about $160$ steps, c. about $100$ steps, d. about $2000$ steps. Your numbers will depend on your school, your home and the length of your steps."),
+        W(label="Figure it Out 3.11, Q2", cov="3.11.FiO.Q2", figure_it_out=True,
+          q=[r"Number of times you blink your eyes or number of breaths you take:",
+             r"a. In a minute",
+             r"b. In an hour",
+             r"c. In a day"],
+          steps=[
+              r"Count your breaths for one minute. Suppose you count about $18$.",
+              r"An hour has $60$ minutes: $18 \times 60 = 1080$, which is about $1000$.",
+              r"A day has $24$ hours: $1080 \times 24 = 25920$, which is about $26,000$.",
+          ],
+          answer=r"Sample answer: a. about $18$ breaths in a minute, b. about $1000$ in an hour, c. about $26,000$ in a day."),
+        Q(label="Figure it Out 3.11, Q3", cov="3.11.FiO.Q3", figure_it_out=True,
+          q=[r"Name some objects around you that are:",
+             r"a. a few thousand in number",
+             r"b. more than ten thousand in number"],
+          a=[r"A few thousands: car numbers, $4$ digit pin",
+             r"More than ten thousands: Salary, Mobile numbers."]),
+    ],
+    "M4.S34.T34": [
+        W(old=("C194", "C195"), label="Estimate the answer, Q1", cov="3.11.estimate.Q1",
+          q=[ETA, GUESS,
+             r"Number of words in your maths textbook:",
+             r"a. More than $5000$",
+             r"b. Less than $5000$"],
+          steps=[
+              r"A full page has a few hundred words, but pictures and blank space take room, so take a low guess of $100$ words on a page.",
+              r"The book has well over $100$ pages, so take $100$ pages.",
+              r"$100 \times 100 = 10,000$ words.",
+              r"Even this low guess is more than $5000$.",
+          ],
+          answer=r"Sample answer: a. More than $5000$."),
+        W(old=("C196", "C197"), label="Estimate the answer, Q2", cov="3.11.estimate.Q2",
+          q=[r"Number of students in your school who travel to school by bus:",
+             r"a. More than $200$",
+             r"b. Less than $200$"],
+          steps=[
+              r"This depends on your school, so here is one way to estimate.",
+              r"One school bus carries about $40$ students.",
+              r"Count the buses that come to the school. Suppose there are $6$.",
+              r"$6 \times 40 = 240$ students, which is more than $200$.",
+              r"With only $4$ buses it would be $4 \times 40 = 160$, which is less than $200$.",
+          ],
+          answer=r"Sample answer: a. More than $200$, for a school with $6$ buses."),
+        Q(old=("C198", "C199"), label="Estimate the answer, Q3", cov="3.11.estimate.Q3",
+          q=[r"Roshan wants to buy milk and $3$ types of fruit to make fruit custard for $5$ people. He estimates the cost to be ₹$100$. Do you agree with him? Why or why not?"],
+          a=[r"Yes, it is possible with less quantity of serving and with purchase of $1$-$1$-$1$ fruit of each type.",
+             r"However, it is not possible with costly fruits and more quantity of serving."]),
+        Q(old=("C200", "C201"), label="Estimate the answer, Q4", cov="3.11.estimate.Q4",
+          q=[r"Estimate the distance between Gandhinagar (in Gujarat) to Kohima (in Nagaland).",
+             r"Hint: Look at the map of India to locate these cities."],
+          a=[r"$2500$ kilometer"]),
+        Q(old=("C202", "C203"), label="Estimate the answer, Q5", cov="3.11.estimate.Q5",
+          q=[r"Sheetal is in Grade $6$ and says she has spent around $13,000$ hours in school till date. Do you agree with her? Why or why not?"],
+          a=[r"No, I do not agree with her.",
+             r"There are $6$ school hours in a day and around $200$ working days in a year.",
+             r"$\frac{13,000}{6 \times 200} = 10.8$ years",
+             r"(Nursery, KG, $1,2,3,4,5,6$) $8$ years",
+             r"She is in school for $8$ years, $13,000$ hours is way too high."]),
+        W(old=("C204", "C205"), label="Estimate the answer, Q6", cov="3.11.estimate.Q6",
+          q=[r"Earlier, people used to walk long distances as they had no other means of transport. Suppose you walk at your normal pace. Approximately, how long would it take you to go from:",
+             r"a. Your current location to one of your favourite places nearby.",
+             r"b. Your current location to any neighbouring state's capital city.",
+             r"c. The southernmost point in India to the northernmost point in India."],
+          steps=[
+              r"At a normal pace we walk about $5$ km in an hour.",
+              r"a. Suppose a favourite place is $1$ km away: $60 \div 5 = 12$, so it takes about $12$ minutes.",
+              r"b. Suppose the neighbouring state's capital is $300$ km away: $300 \div 5 = 60$ hours. Walking $8$ hours a day, $60 \div 8 = 7.5$, so about $8$ days.",
+              r"c. From the south of India to the north is over $3000$ km: $3000 \div 5 = 600$ hours. Walking $8$ hours a day, $600 \div 8 = 75$ days.",
+          ],
+          answer=r"Sample answer: a. about $12$ minutes, b. about $8$ days, c. about $75$ days, which is around $3$ months with rest days."),
+        Q(label="Estimate the answer, Q7", cov="3.11.estimate.Q7",
+          q=[r"Make some estimation questions and challenge your classmates!"],
+          a=[r"Some such are",
+             r"How many students are there in your school?",
+             r"How many hours does a person sleep in his lifetime on an average?",
+             r"(More such questions can be made)"]),
+    ],
+
+    # ================================================================ 3.12 games
+    "M4.S35.T35": [
+        L("C206", [
+            r"3.12 Games and Winning Strategies",
+            r"Numbers can also be used to play games and develop winning strategies.",
+            r"Here is a famous game called $21$. Play it with a classmate. Then try it at home with your family!",
+            GAME1,
+        ]),
+        L("C207", [
+            r"There are many variations of this game. Here is another common variation:",
+            GAME2,
+        ]),
+        L("C208", [
+            r"Numbers can also be used to play games and develop winning strategies.",
+            SUM2,
+        ]),
+    ],
+    "M4.S36.T36": [
+        W(old=("C209", "C210"), label="Section 3.12, Game #1", cov="3.12.game1",
+          q=[GAME1,
+             r"Play this game several times with your classmate. Are you starting to see the winning strategy?",
+             r"Which player can always win if they play correctly? What is the pattern of numbers that the winning player should say?"],
+          steps=[
+              r"Work backwards from $21$. If you say $17$, the other player can only reach $18$, $19$ or $20$, and then you can say $21$.",
+              r"In the same way, if you say $13$, you can always reach $17$ on your next turn.",
+              r"Keep going back $4$ at a time: $21, 17, 13, 9, 5, 1$.",
+              r"The first player can say $1$. After that, whatever the other player adds ($1$, $2$ or $3$), the first player adds the rest of $4$.",
+          ],
+          answer=r"The first player can always win, by saying $1, 5, 9, 13, 17$ and $21$."),
+        W(label="Section 3.12, Game #2", cov="3.12.game2",
+          q=[GAME2,
+             r"Play this game several times with your classmate. See if you can figure out the corresponding winning strategy in this case! Which player can always win? What is the pattern of numbers that the winning player should say this time?"],
+          steps=[
+              r"Work backwards from $99$. If you say $88$, the other player can only reach a number from $89$ to $98$, and then you can say $99$.",
+              r"So the winning numbers are $11$ apart: $99, 88, 77, 66, 55, 44, 33, 22, 11$.",
+              r"The first player can only say a number from $1$ to $10$, so cannot say $11$.",
+              r"The second player can say $11$. After that, whatever the first player adds, the second player adds the rest of $11$.",
+          ],
+          answer=r"The second player can always win, by saying $11, 22, 33, 44, 55, 66, 77, 88$ and $99$."),
+        W(label="Section 3.12, your own variation of the game", cov="3.12.own_game",
+          q=[r"Make your own variations of this game - decide how much one can add at each turn, and what number is the winning number. Then play your game several times, and figure out the winning strategy and which player can always win!"],
+          steps=[
+              r"Let each player add $1$ to $5$ at a turn, and let the winning number be $50$. The first player says a number from $1$ to $5$.",
+              r"The winning numbers are $5 + 1 = 6$ apart, counting back from $50$: $50, 44, 38, 32, 26, 20, 14, 8, 2$.",
+              r"The first player can say $2$ at the start.",
+              r"After that, whatever the other player adds, add the rest of $6$.",
+          ],
+          answer=r"Sample answer: In the race to $50$, adding $1$ to $5$, the first player can always win by saying $2, 8, 14, 20, 26, 32, 38, 44$ and $50$."),
+    ],
+
+    # ================================================================ end of chapter
+    "M4.S37.T37": [
+        Q(old=("C41", "C42"), label="Figure it Out (end of chapter), Q1", cov="3.end.FiO.Q1", figure_it_out=True,
+          q=[r"There is only one supercell (number greater than all its neighbours) in this grid. If you exchange two digits of one of the numbers, there will be $4$ supercells. Figure out which digits to swap."],
+          a=[r"If I exchange the digits $1$ and $6$ in the number $62,871$ then there will be $4$ Super cells.",
+             r"$16,200$, $39,344$, $29,765$",
+             r"$23,609$, $12,876$, $45,306$",
+             r"$19,381$, $50,319$, $38,408$"]),
+        Q(old=("C113", "C114"), label="Figure it Out (end of chapter), Q2", cov="3.end.FiO.Q2", figure_it_out=True,
+          q=[r"How many rounds does your year of birth take to reach the Kaprekar constant?"],
+          a=[r"Suppose the birth year is $1980$, then, -",
+             r"$9810 - 0189 = 9621$",
+             r"$9621 - 1269 = 8352$",
+             r"$8532 - 2358 = 6174$",
+             r"It takes $3$ rounds. (Try now for your year of birth.)"]),
+        Q(old=("C58", "C59"), label="Figure it Out (end of chapter), Q3", cov="3.end.FiO.Q3", figure_it_out=True,
+          q=[r"We are the group of $5$-digit numbers between $35,000$ and $75,000$ such that all of our digits are odd. Who is the largest number in our group? Who is the smallest number in our group? Who among us is the closest to $50,000$?"],
+          a=[r"With repeating digit:",
+             r"Largest number $\rightarrow$ $73,999$",
+             r"Smallest number $\rightarrow$ $35,111$",
+             r"Closest to $50000$: $51,111$",
+             r"With non repeating digit:",
+             r"Largest number $\rightarrow$ $73,951$",
+             r"Smallest number $\rightarrow$ $35,179$",
+             r"Closest to $50000$: $51,379$"]),
+        W(old=("C190", "C191"), label="Figure it Out (end of chapter), Q4", cov="3.end.FiO.Q4", figure_it_out=True,
+          q=[r"Estimate the number of holidays you get in a year including weekends, festivals and vacation. Then, try to get an exact number and see how close your estimate is."],
+          steps=[
+              r"Weekends: a year has about $52$ weeks, so there are about $52$ Sundays.",
+              r"Festival and national holidays: about $15$ days.",
+              r"Vacations: about $50$ days.",
+              r"Estimate: $52 + 15 + 50 = 117$, so about $110$ to $120$ days.",
+              r"Now count the holidays in your school calendar and compare the exact number with your estimate.",
+          ],
+          answer=r"Sample answer: About $110$ to $120$ holidays in a year. The exact number depends on your school calendar."),
+        W(old=("C192", "C193"), label="Figure it Out (end of chapter), Q5", cov="3.end.FiO.Q5", figure_it_out=True,
+          q=[r"Estimate the number of liters a mug, a bucket and an overhead tank can hold."],
+          steps=[
+              r"A mug holds about as much as a $1$ litre water bottle.",
+              r"A bucket is filled by about $15$ to $20$ mugs, so it holds about $15$ to $20$ litres.",
+              r"An overhead tank fills many buckets, often $25$ to $50$ buckets of $20$ litres: $25 \times 20 = 500$ and $50 \times 20 = 1000$ litres.",
+          ],
+          answer=r"Sample answer: A mug holds about $1$ litre, a bucket about $20$ litres and an overhead tank about $500$ to $1000$ litres."),
+        Q(old=("C163", "C164"), label="Figure it Out (end of chapter), Q6", cov="3.end.FiO.Q6", figure_it_out=True,
+          q=[r"Write one $5$-digit number and two $3$-digit numbers such that their sum is $18,670$."],
+          a=[r"$18000 + 300 + 370 = 18670$. Try for more."]),
+        Q(old=("C176", "C177"), label="Figure it Out (end of chapter), Q7", cov="3.end.FiO.Q7", figure_it_out=True,
+          q=[r"Choose a number between $210$ and $390$. Create a number pattern similar to those shown in Section 3.9 that will sum up to this number."],
+          a=[r"Number Chosen: $250$",
+             r"$25$, $25$",
+             r"$50$, $50$, $50$",
+             r"$25$, $25$",
+             r"Or",
+             r"$10$, $10$, $10$, $10$, $10$",
+             r"$10$, $10$, $10$, $10$, $10$",
+             r"$10$, $10$, $10$, $10$, $10$",
+             r"$10$, $10$, $10$, $10$, $10$",
+             r"$10$, $10$, $10$, $10$, $10$"]),
+        Q(old=("C181", "C182"), label="Figure it Out (end of chapter), Q8", cov="3.end.FiO.Q8", figure_it_out=True,
+          q=[r"Recall the sequence of Powers of $2$ from Chapter 1, Table 1. Why is the Collatz conjecture correct for all the starting numbers in this sequence?"],
+          a=[r"when we divide $2^8 = 2 \times 2 \times 2 \times 2 \times 2 \times 2 \times 2 \times 2$ by $2$ it become $2^7$ and every time you divide by $2$ the same will continue happening, until you are left with $2$ which when divided by $2$ will leave $1$."]),
+        Q(old=("C183", "C184"), label="Figure it Out (end of chapter), Q9", cov="3.end.FiO.Q9", figure_it_out=True,
+          q=[r"Check if the Collatz Conjecture holds for the starting number $100$."],
+          a=[r"$100, 50, 25, 76, 38, 19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1$."]),
+        Q(old=("C211", "C212"), label="Figure it Out (end of chapter), Q10", cov="3.end.FiO.Q10", figure_it_out=True,
+          q=[r"Starting with $0$, players alternate adding numbers between $1$ and $3$. The first person to reach $22$ wins. What is the winning strategy now?"],
+          a=[r"Winning strategy is to be the first player."]),
+    ],
+
+    # ================================================================ summary
+    "M4.S38.T38": [
+        L("C213", [
+            r"Summary",
+            SUM1,
+            SUM2,
+            SUM3,
+        ]),
+    ],
+}
+
+FIGURES = {}

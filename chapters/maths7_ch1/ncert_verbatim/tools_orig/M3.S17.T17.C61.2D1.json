@@ -1,0 +1,169 @@
+{
+  "id": "M3.S17.T17.C61.2D1",
+  "type": "2d_tool",
+  "title": "System Converter",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (Crores and Two Naming Systems). One number, two ways to write it. Group it, name it, convert it. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_system_converter",
+  "tool_name": "System Converter",
+  "concept_id": "M3.S17.T17.C61",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "System Converter. One number, two ways to write it. Group it, name it, convert it. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The same number is grouped 3-2-2 in the Indian system and 3-3-3 in the international system; lakh, crore and arab match ten lakh equal one million and a hundred crore equal one billion.",
+    "title": "System Converter",
+    "screen": "A digit row for a number up to 10 digits shown twice, once with Indian commas and once with international commas; two words lines that fill as the digits are typed; a conversion strip that shows lakhs and crores beside millions and billions; a compare mode with a less than, equal to or greater than selector.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_system_converter",
+    "feedback": [
+      "A wrong comma group shows the 3-2-2 or 3-3-3 pattern for that system.",
+      "A wrong unit in a words line is highlighted next to the place ladder.",
+      "In compare mode a sign chosen before converting is held back until both amounts use one unit."
+    ],
+    "done_when": "All six numbers are grouped and named correctly in both systems.",
+    "challenges": [
+      "4050678 named in both systems.",
+      "48121620 named in both systems.",
+      "20022002 named in both systems.",
+      "246813579 named in both systems.",
+      "345000543 named in both systems.",
+      "1020304050 named in both systems."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How are the digits grouped from the right in each system?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The Indian system uses 3 digits then 2 each time; the international system uses 3 each time."
+      },
+      {
+        "rung": "specific",
+        "text": "Name each group with its place word: thousand, lakh, crore or arab; thousand, million or billion."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Both systems are shown with their names and a new number follows."
+      }
+    ],
+    "shared_state": [
+      "digits",
+      "indianCommas",
+      "internationalCommas",
+      "indianWords",
+      "internationalWords",
+      "compareSign",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the commas in both systems.",
+      "Type or choose a number and read both words lines.",
+      "Use the conversion strip to turn lakhs and crores into millions and billions.",
+      "In compare mode, change both amounts to the same unit before choosing the sign."
+    ],
+    "misconceptions": [
+      "M_COMMA_PLACE",
+      "M_COMPARE_UNITS"
+    ],
+    "tool_questions": [
+      "4050678 named in both systems.",
+      "48121620 named in both systems.",
+      "20022002 named in both systems.",
+      "246813579 named in both systems.",
+      "345000543 named in both systems.",
+      "1020304050 named in both systems."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S17.T17.C61",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The same number is grouped 3-2-2 in the Indian system and 3-3-3 in the international system; lakh, crore and arab match ten lakh equal one million and a hundred crore equal one billion.",
+  "toolId": "M3.S17.T17.C61.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S17.T17.C61.2D1', toolKey: 'system_converter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S17.T17.C61.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

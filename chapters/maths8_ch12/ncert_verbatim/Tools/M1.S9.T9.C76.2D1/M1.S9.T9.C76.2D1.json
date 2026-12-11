@@ -1,0 +1,167 @@
+{
+  "id": "M1.S9.T9.C76.2D1",
+  "type": "2d_tool",
+  "title": "Spreadsheet Simulator",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, The Balancing Act: Mean and Median). Rows, columns and cells. Build SUM and AVERAGE formulas! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_spreadsheet_sim",
+  "tool_name": "Spreadsheet Simulator",
+  "concept_id": "M1.S9.T9.C76",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Spreadsheet Simulator. Rows, columns and cells. Build SUM and AVERAGE formulas! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A spreadsheet names each cell by its column letter and row number, a range like B3:G3 covers a block of cells, and the functions SUM and AVERAGE compute totals and means over a range.",
+    "title": "Spreadsheet Simulator",
+    "screen": "A small grid with lettered columns and numbered rows, a formula bar, a cell name box, range highlighting, and buttons to type SUM or AVERAGE over a selected range.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_spreadsheet_sim",
+    "feedback": [
+      "A wrong range highlights the cells actually used and lists their values.",
+      "A formula result is checked against the manual sum with the steps shown.",
+      "A changed cell updates all formulas that include it."
+    ],
+    "done_when": "All six cards are done with correct ranges and formula results.",
+    "challenges": [
+      "Find the value of cell E5 in the sheet.",
+      "Select the range B3:G3 and say how many cells it holds.",
+      "Write a SUM over a row and check it against the manual total (250).",
+      "Write an AVERAGE over a row and check it (30).",
+      "Change one cell and predict how the sum and average change.",
+      "Find the average of a column in the class heights sheet."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which letter and number name the cell you want?"
+      },
+      {
+        "rung": "strategic",
+        "text": "A range joins two corner cells with a colon."
+      },
+      {
+        "rung": "specific",
+        "text": "SUM over the range adds the values; AVERAGE divides that sum by the number of cells."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The range is highlighted, the sum and average are shown and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "cells",
+      "selectedRange",
+      "formula",
+      "result",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Click a cell and read its name and value.",
+      "Drag across cells to see a range name such as B3:G3.",
+      "Type a SUM or AVERAGE formula in a cell and read the result.",
+      "Change a value and watch the results update."
+    ],
+    "misconceptions": [
+      "M_RAW_FREQ",
+      "M_MEAN_DATA"
+    ],
+    "tool_questions": [
+      "Find the value of cell E5 in the sheet.",
+      "Select the range B3:G3 and say how many cells it holds.",
+      "Write a SUM over a row and check it against the manual total (250).",
+      "Write an AVERAGE over a row and check it (30).",
+      "Change one cell and predict how the sum and average change.",
+      "Find the average of a column in the class heights sheet."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S9.T9.C76",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A spreadsheet names each cell by its column letter and row number, a range like B3:G3 covers a block of cells, and the functions SUM and AVERAGE compute totals and means over a range.",
+  "toolId": "M1.S9.T9.C76.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S9.T9.C76.2D1', toolKey: 'spreadsheet_simulator' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S9.T9.C76.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "toolId": "M5.S35.T35.C210.2D1",
+  "toolKey": "terhuchu-match",
+  "title": "Terhüchü Match",
+  "titleType": "tool",
+  "subtype": "game",
+  "conceptId": "M5.S35.T35.C210",
+  "conceptIds": [
+    "M5.S35.T35.C210",
+    "M5.S14.T14.C38"
+  ],
+  "objectiveIds": [
+    "M5.S14.T14"
+  ],
+  "description": "Terhüchü Match. The Terhüchü board from Assam and Nagaland: a 4 by 4 square of 16 cells with its diagonals and a triangle at each corner and at the middle of each side. Red and Blue coins sit on the points. The student plays Red: tap a red coin and its legal destinations light up (a step along a line, a jump over a blue coin onto the empty point beyond, or a skip over an empty point inside a triangle); a jump captures, and after a jump the coin may jump again. A lead panel shows each side's coins and its lead as a signed number, captured minus lost, so the two leads are always opposites. Four questions: one capture, a double capture, a triangle skip that escapes danger, and reading the lead from the coins captured and lost.",
+  "context": "Class 7 Operations with Integers, Puzzle Time: Terhüchü. The one Do tool of the topic, placed on its last concept after the rules have been read. It applies the rules and the signed lead; it does not teach the game for the first time.",
+  "teachingNotes": [
+    "Only after the rules have been read. Let the student operate the board; step in with a question, not an answer.",
+    "Before a move, ask: which blue coin sits next to a red one with an empty point behind it?",
+    "After a capture, point at the lead panel: Red's lead goes up by one and Blue's goes down by one, so they stay opposites.",
+    "The skip works only inside a triangle and only over an EMPTY point; that is what makes the escape safe.",
+    "The lead is coins captured minus coins lost: 5 captured and 7 lost gives 5 − 7 = −2 for Red and +2 for Blue."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic, after the recap and exercises"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (Start)",
+      "the questions, one per step, each with the board, the lead panel and the Check button",
+      "done (stars, Play again)"
+    ],
+    "doneWhen": "Every question is closed (answered right, or revealed after two tries) and the student presses Finish.",
+    "finish": "Finish appears on the last step once it is closed; pressing it shows the done screen and emits finished once.",
+    "session": "sessionSize questions (default 4), drawn from the bank by a difficulty ladder that rises after a right answer and falls after a reveal.",
+    "tries": "Two tries: the first miss says Not yet with the reason (no capture, more captures possible, the wrong coin, or the coin can still be jumped; for the lead, the sign or adding instead of taking away) and resets the board; the second miss reveals the answer and the working."
+  },
+  "sharedState": {
+    "note": "getState() returns these fields. truth and solutionLines stay null or empty while a question is open; leadRed and leadBlue stay null on the lead question until it is closed.",
+    "fields": [
+      "toolId",
+      "toolKey",
+      "mediaId",
+      "mode",
+      "screen",
+      "lang",
+      "currentQuestion",
+      "questionId",
+      "questionKind",
+      "boardTask",
+      "currentQuestionText",
+      "level",
+      "walkthrough",
+      "truth",
+      "revealed",
+      "checked",
+      "tries",
+      "chosen",
+      "hintRung",
+      "score",
+      "firstTry",
+      "total",
+      "points",
+      "finished",
+      "phaseDone",
+      "done",
+      "solutionLines",
+      "board",
+      "turn",
+      "selected",
+      "movePath",
+      "legalMoves",
+      "captured",
+      "cardIndex",
+      "redCoins",
+      "blueCoins",
+      "leadRed",
+      "leadBlue",
+      "captureNumbers",
+      "visibleNumbers",
+      "lastAnswerCorrect",
+      "options",
+      "names"
+    ]
+  },
+  "agentControl": {
+    "postmessage": "window.postMessage({type:'command', method, args, id}); the tool answers {type:'response', id, result} and emits {type:'state'} and {type:'event'} messages.",
+    "operator_note": "The student operates every step: taps coins and points, presses Check, Next and Finish. The agent watches state and events and talks.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - opens that question; args: index in validIds.stepIndex",
+      "next() - opens the next question; args: none",
+      "prev() - opens the previous question; args: none",
+      "reveal() - closes the open question and shows the answer and working; args: none",
+      "select(choice) - on a board question: a whole move path or one tapped point; on the lead question: an option; args: choice in validIds.select",
+      "submit() - checks the move or the chosen lead; args: none",
+      "undo() - takes back the last point of the move being built; args: none",
+      "reset() - starts the session again at question 1; args: none",
+      "start() - leaves the intro screen; args: none",
+      "hint() - shows the next hint rung (1 then 2), or toggles the working on a closed question; args: none",
+      "say(text) - shows a line in the footer bubble; args: text string",
+      "highlight(target) - rings a part of the screen for 2.6s; args: target in validIds.highlightTargets",
+      "finish() - ends the session and emits finished once; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - only 'muted' (true or false); args: key, value"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student plays Red and drives this tool: they tap a red coin, tap a lit point to move it, press Check, then Next, and Finish at the end. Before a move, ask which blue coin can be jumped. After a capture, ask how the two lead numbers changed. To move to a question use the absolute gotoStep(index). Use hint() only when the student asks or is stuck."
+  },
+  "studentControls": [
+    {
+      "control": "Start",
+      "effect": "leaves the intro and opens question 1"
+    },
+    {
+      "control": "a red coin (tap)",
+      "effect": "picks it and lights its legal destinations"
+    },
+    {
+      "control": "a lit point (tap)",
+      "effect": "moves the coin there; a jump captures the blue coin and the coin may jump again"
+    },
+    {
+      "control": "a point that is not lit (tap)",
+      "effect": "the move is not made and the rule it breaks is shown"
+    },
+    {
+      "control": "Undo",
+      "effect": "takes back the last point of the move"
+    },
+    {
+      "control": "lead options (four buttons)",
+      "effect": "choose Red's lead on the lead question"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the move or the chosen lead"
+    },
+    {
+      "control": "? (hint)",
+      "effect": "shows hint 1 then hint 2; on a closed question shows the working"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "open the next question, or end the session on the last one"
+    },
+    {
+      "control": "sound, home",
+      "effect": "mute or unmute; go back to the intro"
+    },
+    {
+      "control": "Play again",
+      "effect": "starts a new session from the done screen"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "points": "a1 to e5 (the 5 by 5 grid points, columns a to e, rows 1 to 5) and S1 to S8 (the outer points of the eight triangles)",
+      "path": "a move as an array of points or a string joined by '>', starting on a red coin, e.g. 'c2>c4' or ['c1','c3','e3']",
+      "lead": "an option label ('+2', '−2', '+12', '−12' for q4) or its index 0 to 3"
+    },
+    "highlightTargets": [
+      "board",
+      "check",
+      "lead",
+      "answer",
+      "undo",
+      "next"
+    ],
+    "judgedKeys": [
+      "movePath",
+      "chosen"
+    ],
+    "numericDomains": {
+      "leadRed": "an integer from −8 to 8",
+      "leadBlue": "the opposite of leadRed"
+    }
+  },
+  "answerKey": {
+    "worked": "A capture is a jump over a blue coin onto the empty point beyond it along a line; after a jump the coin may jump again. A skip moves over an empty point to the next point inside a triangle. Lead = coins captured minus coins lost.",
+    "ground_truth": "q1: c2>c4 captures c3, lead 0 to +1. q2: c1>c3>e3 captures c2 and d3, lead −1 to +1. q3: c1>S5, the only move of the ringed coin that no blue coin can jump. q4: 5 − 7 = −2.",
+    "practice": "A board answer is graded right when its path is among the accepted moves computed by the rules engine: for a capture, every move that captures the most coins; for an escape, every move of the ringed coin after which no blue coin can capture anything. The lead answer is graded on the option value.",
+    "note": "Answers are computed in code by acceptedOf and checked by hand; each authored position has exactly one accepted move."
+  },
+  "answerSurface": {
+    "shapes": [
+      "sequence",
+      "option-label"
+    ],
+    "optionLabels": [
+      "+2",
+      "−2",
+      "+12",
+      "−12"
+    ],
+    "needsScene": true,
+    "note": "Board questions are answered as a sequence of points (the move path) built by tapping the board; the lead question is answered by choosing one of four option labels."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "Whole coins and whole leads only."
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool mounts and the listener is attached",
+      "detail": "{toolId, toolKey}"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check is pressed with a full move or a chosen lead",
+      "detail": "{index, id, kind, correct, answer, attempt}"
+    },
+    {
+      "name": "answer_correct",
+      "when": "the move or lead is right",
+      "detail": "{index, id, kind, firstTry}"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "the move or lead is not right",
+      "detail": "{index, id, kind, attempt}"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "the second miss, or reveal()",
+      "detail": "{index, id, answer, steps}"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "{index, id, kind, outcome, firstTry}"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question in the session is closed",
+      "detail": "{answered, correct, total}"
+    },
+    {
+      "name": "reset",
+      "when": "reset(), home or Play again",
+      "detail": "{what}"
+    },
+    {
+      "name": "finished",
+      "when": "the student presses Finish",
+      "detail": "{toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, firstTry, itemsAnswered, points, stars, breakdown, interactions, learned}"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S35.T35.C210.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Guarded by a ref, so a second Finish or finish() call emits nothing."
+  },
+  "mathFacts": [
+    {
+      "fact": "In Terhüchü a coin moves along a line to a neighbouring vacant intersection, or jumps an opponent's coin at a neighbouring intersection onto the vacant one beyond it, capturing it; multiple captures in one turn are allowed.",
+      "source": "NCERT Ganita Prakash Class 7 Part 2, ch 2 Operations with Integers, Puzzle Time: Terhüchü"
+    },
+    {
+      "fact": "Inside a triangle a coin may skip over an empty intersection to the next one.",
+      "source": "NCERT Puzzle Time: Terhüchü"
+    },
+    {
+      "fact": "Lead = coins captured − coins lost; Red's lead and Blue's lead are always opposites, e.g. 5 − 7 = −2 and 7 − 5 = +2.",
+      "source": "computed"
+    }
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "capture",
+          "d": 0,
+          "red": [
+            "b1",
+            "c2",
+            "d1",
+            "e1",
+            "e2"
+          ],
+          "blue": [
+            "c3",
+            "d2",
+            "d3",
+            "a4",
+            "e4"
+          ],
+          "q": "You play Red. Make one move that captures a blue coin."
+        },
+        {
+          "id": "q2",
+          "kind": "capture",
+          "d": 1,
+          "red": [
+            "c1",
+            "a1",
+            "e1"
+          ],
+          "blue": [
+            "c2",
+            "d3",
+            "b4",
+            "a5"
+          ],
+          "q": "You play Red. Capture as many blue coins as you can in one move."
+        },
+        {
+          "id": "q3",
+          "kind": "escape",
+          "d": 2,
+          "coin": "c1",
+          "red": [
+            "c1",
+            "b1",
+            "d1"
+          ],
+          "blue": [
+            "c2",
+            "c3",
+            "b2",
+            "d2",
+            "a3",
+            "e3",
+            "S1",
+            "S4",
+            "S6"
+          ],
+          "q": "The ringed red coin is in danger. Move it to a point where no blue coin can jump it."
+        },
+        {
+          "id": "q4",
+          "kind": "lead",
+          "d": 1,
+          "won": 5,
+          "lost": 7,
+          "q": "Red has captured 5 of Blue's coins and lost 7 of its own. What is Red's lead?"
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "notes": "Left out: 'make the first three moves of a game' (routine moves with no single answer to judge) and 'play a full game with a partner' (no free play in the no-modes contract; q4 reads the signed lead instead). The Terhüchü box has no numbered exercises.",
+  "ncertCoverage": [
+    {
+      "item": "Capture an opponent's coin by jumping it (rule: jump to the vacant intersection beyond)",
+      "where": "Puzzle Time: Terhüchü, pp. 45–46",
+      "answer": "c2>c4, capturing c3"
+    },
+    {
+      "item": "Multiple captures in one turn are allowed",
+      "where": "Puzzle Time: Terhüchü, pp. 45–46",
+      "answer": "c1>c3>e3, capturing c2 and d3"
+    },
+    {
+      "item": "Inside a triangle a coin may skip over an empty point",
+      "where": "Puzzle Time: Terhüchü, pp. 45–46",
+      "answer": "c1>S5"
+    },
+    {
+      "item": "Who is ahead: the lead as a signed number (captured minus lost)",
+      "where": "Puzzle Time: Terhüchü, pp. 45–46",
+      "answer": "5 − 7 = −2"
+    }
+  ]
+}

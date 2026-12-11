@@ -1,0 +1,167 @@
+{
+  "id": "M2.S8.T8.C31.2D1",
+  "type": "2d_tool",
+  "title": "Square in a Square",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 Quadrilaterals (Rectangles and Squares). Mark the same distance from each corner. Join the points. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_square_in_square",
+  "tool_name": "Square in a Square",
+  "concept_id": "M2.S8.T8.C31",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Square in a Square. Mark the same distance from each corner. Join the points. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Marking the same distance from each corner of a square, always going the same way round, joins up into another square. The four corner triangles are equal right triangles, so each corner of the inner figure is 90°, and the midpoints are only one special case.",
+    "title": "Square in a Square",
+    "screen": "A square CASE of side 8 cm with one point on each side, a slider for the distance from the corner, a snap to the midpoints, the inner figure shaded, and live read-outs of its sides, its angles and its area. Each point can also be dragged alone.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_square_in_square",
+    "feedback": [
+      "A square inner figure is shown with equal sides and four right angles marked.",
+      "A wrong prediction shows the corner triangles side by side so the equal triangles are seen.",
+      "A single point moved alone turns the inner figure into a shape with unequal sides, and the right angles go out."
+    ],
+    "done_when": "All six cards are done and the inner square has been made at three different distances.",
+    "challenges": [
+      "Snap the points to the midpoints and name the inner figure.",
+      "Set the distance to 2 cm and read the side and the area of the inner figure.",
+      "Find the distance that makes the inner area exactly 32 square centimetres.",
+      "Find another distance that gives the same inner square as 2 cm.",
+      "At the midpoints, read the two acute angles of a corner triangle and the angle of the inner figure.",
+      "Drag a single point off its place and say whether the inner figure is still a square."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which four points are marked, and how far is each one from its corner?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Look at the four corner triangles: are they equal, and what are their acute angles?"
+      },
+      {
+        "rung": "specific",
+        "text": "The two acute angles of a corner triangle add up to 90°, so the angle left on the straight line is 180° − 90° = 90°."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The inner figure is shown as a square with its corner triangles marked, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "distance",
+      "points",
+      "innerSide",
+      "innerArea",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the inner figure before moving the slider.",
+      "Slide the distance and watch the inner figure.",
+      "Read its sides, its angles and its area.",
+      "Drag one point alone and see what the inner figure becomes."
+    ],
+    "misconceptions": [
+      "M_MEASURE_PROVES",
+      "M_SQUARE_NOT_RECT"
+    ],
+    "tool_questions": [
+      "Snap the points to the midpoints and name the inner figure.",
+      "Set the distance to 2 cm and read the side and the area of the inner figure.",
+      "Find the distance that makes the inner area exactly 32 square centimetres.",
+      "Find another distance that gives the same inner square as 2 cm.",
+      "At the midpoints, read the two acute angles of a corner triangle and the angle of the inner figure.",
+      "Drag a single point off its place and say whether the inner figure is still a square."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S8.T8.C31",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Marking the same distance from each corner of a square, always going the same way round, joins up into another square. The four corner triangles are equal right triangles, so each corner of the inner figure is 90°, and the midpoints are only one special case.",
+  "toolId": "M2.S8.T8.C31.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S8.T8.C31.2D1', toolKey: 'square_in_a_square' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S8.T8.C31.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

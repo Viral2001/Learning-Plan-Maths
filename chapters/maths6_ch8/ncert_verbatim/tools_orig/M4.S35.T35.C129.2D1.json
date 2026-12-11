@@ -1,0 +1,166 @@
+{
+  "id": "M4.S35.T35.C129.2D1",
+  "type": "2d_tool",
+  "title": "Equal Distance Explorer",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (Equal Distances and Summary). Find the roof point that is as far from B as from C. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m4s16c3",
+  "tool_name": "Equal Distance Explorer",
+  "concept_id": "M4.S35.T35.C129",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Equal Distance Explorer. Find the roof point that is as far from B as from C. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A point at a given distance from each of two points lies where an arc around the first meets an arc around the second; the arcs meet only if the radius is big enough.",
+    "title": "Equal Distance Explorer",
+    "screen": "Two points B and C with a distance slider; a radius dial; arcs drawn around B and C that sweep out; the crossing point marked with its distance from B and from C.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m4s16c3",
+    "feedback": [
+      "Drawing only one arc leaves many possible points; the tool shows the second arc cutting it at the point.",
+      "A radius that is too small leaves a gap between the arcs, and the tool shows it.",
+      "A solved card shows both arcs and the crossing point with its two distances."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "B and C are 5 cm apart, radius 5 cm: distance of the crossing point from B? (5 cm)",
+      "B and C are 6 cm apart, radius 5 cm: how high above the middle of BC is the crossing point? (4 cm)",
+      "B and C are 8 cm apart, radius 5 cm: how high above the middle? (3 cm)",
+      "B and C are 8 cm apart, radius 3 cm: do the arcs cross? (no)",
+      "B and C are 10 cm apart, radius 5 cm: where do the arcs meet? (at the middle of BC)",
+      "B and C are 5 cm apart, radius 5 cm: how high is the crossing point above BC, to the nearest tenth? (4.3 cm)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What must be true about the distance of the new point from B and from C?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Draw an arc around each point; they cross where the point is that far from both."
+      },
+      {
+        "rung": "specific",
+        "text": "Set the radius from the card and find out whether the arcs reach each other."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows both arcs and the crossing; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "pointDistance",
+      "radius",
+      "crossing",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the arcs will cross before setting the radius.",
+      "Set the distance between B and C and the radius.",
+      "Read the crossing point and its distance, or say that there is none."
+    ],
+    "misconceptions": [
+      "M_ARC_FROM_ONE_POINT",
+      "M_ARC_TIP_ON_FIGURE"
+    ],
+    "tool_questions": [
+      "B and C are 5 cm apart, radius 5 cm: distance of the crossing point from B? (5 cm)",
+      "B and C are 6 cm apart, radius 5 cm: how high above the middle of BC is the crossing point? (4 cm)",
+      "B and C are 8 cm apart, radius 5 cm: how high above the middle? (3 cm)",
+      "B and C are 8 cm apart, radius 3 cm: do the arcs cross? (no)",
+      "B and C are 10 cm apart, radius 5 cm: where do the arcs meet? (at the middle of BC)",
+      "B and C are 5 cm apart, radius 5 cm: how high is the crossing point above BC, to the nearest tenth? (4.3 cm)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S35.T35.C129",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A point at a given distance from each of two points lies where an arc around the first meets an arc around the second; the arcs meet only if the radius is big enough.",
+  "toolId": "M4.S35.T35.C129.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S35.T35.C129.2D1', toolKey: 'equal_distance_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S35.T35.C129.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

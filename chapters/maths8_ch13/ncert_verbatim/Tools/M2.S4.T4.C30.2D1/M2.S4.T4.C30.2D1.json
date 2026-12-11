@@ -1,0 +1,168 @@
+{
+  "id": "M2.S4.T4.C30.2D1",
+  "type": "2d_tool",
+  "title": "Pyramid Builder: Up, Down and Letters",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 13 'Algebra Play' (plan cbse_eng_maths8_ch13 v27). Each box is the sum of the two boxes below it. Build pyramids up, down and with letters. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_pyramid_builder",
+  "tool_name": "Pyramid Builder: Up, Down and Letters",
+  "concept_id": "M2.S4.T4.C30",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Pyramid Builder: Up, Down and Letters. Each box is the sum of the two boxes below it. Build pyramids up, down and with letters. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Each box of a number pyramid is the sum of the two boxes below it. Going up we add, going down we subtract, and with letters in the bottom row the top of a three row pyramid is a + 2b + c.",
+    "title": "Pyramid Builder: Up, Down and Letters",
+    "screen": "A pyramid of boxes with three or four rows. Bottom boxes take numbers or letters, any box can be locked as a given, and a Letters switch shows each box as an expression in the bottom row.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_pyramid_builder",
+    "feedback": [
+      "A wrong top shows how many times each bottom box was counted.",
+      "Going down, a box filled by adding is marked and the subtraction is shown.",
+      "A letter answer is checked by putting it back and rebuilding the pyramid."
+    ],
+    "done_when": "All six cards are done with each prediction matched to the built pyramid.",
+    "challenges": [
+      "Bottom row 2, 7, 5: predict the top, then build it.",
+      "Top 30, middle row 12 and a blank, bottom row 5 and two blanks: fill it.",
+      "Top 40, bottom row 10, a blank, 6: put a letter in the blank and solve.",
+      "Switch on Letters for three rows and read the top expression.",
+      "Four rows with bottom row 1, 1, 1, 1: predict the top from a + 3b + 3c + d.",
+      "Bottom row 2, 3, 5, 8: are all the boxes Virahanka-Fibonacci numbers?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which boxes does the top box depend on?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count how many paths lead from each bottom box to the top."
+      },
+      {
+        "rung": "specific",
+        "text": "In three rows the middle bottom box feeds both middle boxes, so it counts twice."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The top is a + 2b + c for three rows; the values are filled in and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "rows",
+      "bottomRow",
+      "locked",
+      "lettersOn",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Type a bottom row and watch each row above fill in.",
+      "Lock a top and some boxes, then fill the rest by subtracting.",
+      "Switch on Letters to see the top written in terms of the bottom row.",
+      "Predict a top from the bottom row before revealing it."
+    ],
+    "misconceptions": [
+      "M_PYR_TOP_SUM",
+      "M_PYR_DOWN_ADD"
+    ],
+    "tool_questions": [
+      "Bottom row 2, 7, 5: predict the top, then build it.",
+      "Top 30, middle row 12 and a blank, bottom row 5 and two blanks: fill it.",
+      "Top 40, bottom row 10, a blank, 6: put a letter in the blank and solve.",
+      "Switch on Letters for three rows and read the top expression.",
+      "Four rows with bottom row 1, 1, 1, 1: predict the top from a + 3b + 3c + d.",
+      "Bottom row 2, 3, 5, 8: are all the boxes Virahanka-Fibonacci numbers?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S4.T4.C30",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Each box of a number pyramid is the sum of the two boxes below it. Going up we add, going down we subtract, and with letters in the bottom row the top of a three row pyramid is a + 2b + c.",
+  "toolId": "M2.S4.T4.C30.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S4.T4.C30.2D1', toolKey: 'pyramid_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S4.T4.C30.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

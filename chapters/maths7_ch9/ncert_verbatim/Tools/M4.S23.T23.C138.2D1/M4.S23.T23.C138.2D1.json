@@ -1,0 +1,359 @@
+{
+  "id": "M4.S23.T23.C138.2D1",
+  "type": "2d_tool",
+  "title": "Proof Builder",
+  "context": "Class 7 NCERT Ganita Prakash ch 9 Geometric Twins (Equal sides and proofs). Be a detective. Find the clues. Prove the twins. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "geometry_explorer",
+  "tool_id": "tool_proof_builder",
+  "tool_name": "Proof Builder",
+  "concept_id": "M4.S23.T23.C138",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Proof Builder. Be a detective. Find the clues. Prove the twins. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "doer": "A board where you build the argument out of blocks. Tap the figure to pull out facts, drag free facts in, put three blocks in a chain, choose the rule, and press check. Some problems have two routes. Afterwards, build your own two triangles and see whether what you marked is enough.",
+    "flow": [
+      "Guess",
+      "Do",
+      "See",
+      "Check"
+    ],
+    "tasks": [
+      "A rectangle is cut by a diagonal. Show the two halves are twins.",
+      "The kite: show that AC cuts angle BAD in half.",
+      "The X figure: show AB = CD.",
+      "The hourglass: express the congruence.",
+      "The kite with equal angles: show angle BAC = angle BDC.",
+      "The isosceles triangle with a line drawn from the top corner to the base: show the base angles are equal. Find two routes.",
+      "Show that AB is parallel to CD.",
+      "The square, two different ways.",
+      "Two triangles share one side, and one more pair of sides is equal. Nothing else is given. Build the chain."
+    ],
+    "family": "chain",
+    "screen": [
+      "A 1600 by 900 white stage in three bands.",
+      "Top band, the figure: the problem's figure with its given facts printed beneath it in plain words. Tapping any side or angle pulls a fact block out of it and drops it into the band below.",
+      "Middle band, the fact shelf: the blocks collected so far. Each is a small card with a picture of the part and what is known about it. Grey blocks are told, green blocks are free.",
+      "Four free-fact badges sit permanently on the right of the shelf and can be dragged in at any time: free side, free angles, free from parallel, free from twins.",
+      "Bottom band, the chain: three empty slots in a row, an arrow, a rule slot, an arrow and a conclusion slot.",
+      "The rule slot opens a fixed menu: SSS, SAS, ASA, AAS, RHS, none of these.",
+      "When a correct rule is chosen the conclusion slot fills with the triangles are twins, and a row appears beneath it that begins and so, where any further part can be claimed equal with the free from twins badge.",
+      "Top right, the route counter, for example routes found 1 of 2, on cards 6 and 8, which have two routes; every other card has one. It never nags and never reveals the second route."
+    ],
+    "minimal": false,
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_proof_builder",
+    "feedback": [
+      {
+        "text": "The chain holds. The figure shows the two triangles separate, land on each other, and the whole thing goes green.",
+        "state": "correct chain"
+      },
+      {
+        "text": "Look at your three blocks. How many are sides and how many are angles?",
+        "state": "wrong rule for the blocks in the slots"
+      },
+      {
+        "text": "Two landings. That chain won't hold. The figure swings the third side from the end of the base, right in the problem, and shows two possible triangles.",
+        "state": "two sides and an angle not between them attempted"
+      },
+      {
+        "text": "Free. Nobody told you that one. The badge glows.",
+        "state": "free fact used correctly"
+      },
+      {
+        "text": "Two different routes to the same answer. Both correct.",
+        "state": "second route found"
+      },
+      {
+        "text": "Free from twins. You never measured it.",
+        "state": "and so row filled correctly"
+      }
+    ],
+    "handover": "Here's a board where you build the argument out of blocks instead of writing it in sentences. Some of these can be done more than one way, so see how many routes you can find. Then come and tell me the shortest one.",
+    "one_idea": "An argument is a chain: facts lead to a rule, the rule leads to twins, and twins give you everything else for free. You can see the whole chain at once if you lay it out instead of writing it in a paragraph.",
+    "done_when": "Cards 1 to 8 are completed with a holding chain, both routes are found on at least one of cards 6 and 8, and card 9 is answered not enough with the correct reason chosen.",
+    "free_play": "A build-your-own mode. The child drags corners to make any two triangles, marks whatever parts they like as equal, and the tool says whether what is marked is enough, and if it is, which rule it is. A child who marks two sides and an angle not between them sees the swinging side land in two places. Nothing is asked and nothing is scored.",
+    "invariant": "A chain holds only when the three blocks in the slots fit the rule chosen; every part claimed afterwards comes from the twins and was never measured.",
+    "placement": {
+      "beat": "Do",
+      "where": "practice concept of the topic, after the teaching"
+    },
+    "challenges": [
+      "A rectangle is cut by a diagonal. Show the two halves are twins.",
+      "The kite: show that AC cuts angle BAD in half.",
+      "The X figure: show AB = CD.",
+      "The hourglass: express the congruence.",
+      "The kite with equal angles: show angle BAC = angle BDC.",
+      "The isosceles triangle with a line drawn from the top corner to the base: show the base angles are equal. Find two routes.",
+      "Show that AB is parallel to CD.",
+      "The square, two different ways.",
+      "Two triangles share one side, and one more pair of sides is equal. Nothing else is given. Build the chain."
+    ],
+    "ai_operates": false,
+    "shared_state": {
+      "fields": [
+        "card_number",
+        "fact_blocks",
+        "slot_contents",
+        "rule_chosen",
+        "chain_holds",
+        "routes_found",
+        "and_so_claims",
+        "free_play_pairs_marked"
+      ]
+    },
+    "predict_first": "A figure has two triangles hidden in it and a few facts given. Before you build the chain, which three facts do you think it will need?",
+    "values_policy": "Lesson values allowed",
+    "after_question": "On the open problems you found two different routes. Was one of them shorter, and did they end up in the same place?",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the cards above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "challenge_cards": [
+      {
+        "n": 1,
+        "card": "A rectangle is cut by a diagonal. Show the two halves are twins.",
+        "routes": 1,
+        "figures": "A rectangle ABCD with the diagonal BD.",
+        "expected": "AB = CD, AD = CB and the free side BD give SSS.",
+        "book_link": "the rectangle cut by its diagonal",
+        "impossible": false
+      },
+      {
+        "n": 2,
+        "card": "The kite: show that AC cuts angle BAD in half.",
+        "routes": 1,
+        "figures": "A kite ABCD with the diagonal AC.",
+        "expected": "AB = AD, CB = CD and the free side AC give SSS, then free from twins gives angle BAC equal to angle DAC.",
+        "book_link": "the kite and its diagonal",
+        "impossible": false
+      },
+      {
+        "n": 3,
+        "card": "The X figure: show AB = CD.",
+        "routes": 1,
+        "figures": "Two lines crossing at O, with AO = OD and BO = OC.",
+        "expected": "AO = OD, BO = OC and the free angles at O give SAS, then free from twins gives AB = CD.",
+        "book_link": "the midpoint question",
+        "impossible": false
+      },
+      {
+        "n": 4,
+        "card": "The hourglass: express the congruence.",
+        "routes": 1,
+        "figures": "An hourglass with a parallel pair and DC = AB.",
+        "expected": "Free from parallel twice, and DC = AB, give ASA.",
+        "book_link": "the hourglass with a parallel pair",
+        "impossible": false
+      },
+      {
+        "n": 5,
+        "card": "The kite with equal angles: show angle BAC = angle BDC.",
+        "routes": 1,
+        "figures": "A figure with angle ABC = angle DBC and angle ACB = angle DCB.",
+        "expected": "Angle ABC = angle DBC, the free side BC and angle ACB = angle DCB give ASA, then free from twins.",
+        "book_link": "the two equal angle pairs at B and C",
+        "impossible": false
+      },
+      {
+        "n": 6,
+        "card": "The isosceles triangle with a line drawn from the top corner to the base: show the base angles are equal. Find two routes.",
+        "routes": 2,
+        "figures": "A triangle ABC with AB = AC and a line AD from A to the base BC.",
+        "expected": "Route one: draw the altitude AD. AB = AC, two right angles at D and the free side AD give RHS, then free from twins gives angle B equal to angle C. Route two: draw the angle bisector AD instead. AB = AC, angle BAD = angle CAD by construction and the free side AD give SAS, then free from twins gives angle B equal to angle C.",
+        "book_link": "the isosceles triangle with a line from its top corner",
+        "impossible": false
+      },
+      {
+        "n": 7,
+        "card": "Show that AB is parallel to CD.",
+        "routes": 1,
+        "figures": "Two lines crossing at O with OB = OC and OA = OD.",
+        "expected": "OB = OC, OA = OD and the free angles give SAS, then free from twins and the alternate angles give the parallel.",
+        "book_link": "the case list question on parallel lines",
+        "impossible": false
+      },
+      {
+        "n": 8,
+        "card": "The square, two different ways.",
+        "routes": 2,
+        "figures": "A square ABCD with its diagonal AC.",
+        "expected": "SSS twice, with two different matchings, so two routes.",
+        "book_link": "the square in more than one way",
+        "impossible": false
+      },
+      {
+        "n": 9,
+        "card": "Two triangles share one side, and one more pair of sides is equal. Nothing else is given. Build the chain.",
+        "routes": 1,
+        "figures": "Two triangles with one shared side and one given equal side, and nothing else.",
+        "expected": "Only two matches can be found, so press not enough and choose the reason.",
+        "book_link": "none",
+        "impossible": true
+      }
+    ],
+    "impossible_cards": [
+      {
+        "n": 9,
+        "reply": "Knowing you haven't got enough is a real answer, and it is worth exactly as much as naming a rule.",
+        "reasons": [
+          {
+            "text": "Two matches and no way to a third.",
+            "correct": true,
+            "misconception": null
+          },
+          {
+            "text": "There is no rule for two matches, but there should be.",
+            "correct": false,
+            "misconception": "M4"
+          },
+          {
+            "text": "The free side counts double, so two is enough.",
+            "correct": false,
+            "misconception": "M1"
+          }
+        ]
+      }
+    ],
+    "student_controls": [
+      {
+        "effect": "pulls out a fact block",
+        "control": "Tap a part of the figure"
+      },
+      {
+        "effect": "adds that free fact as a block",
+        "control": "Drag a free-fact badge"
+      },
+      {
+        "effect": "builds the chain",
+        "control": "Drag blocks into the three slots"
+      },
+      {
+        "effect": "names the condition",
+        "control": "Open the rule menu"
+      },
+      {
+        "effect": "runs the chain, and the figure shows the two triangles landing or not",
+        "control": "Press check"
+      },
+      {
+        "effect": "claims a further equal part from the twins",
+        "control": "Fill the and so row"
+      },
+      {
+        "effect": "declares that the chain cannot be completed",
+        "control": "Press not enough"
+      },
+      {
+        "effect": "starts a second route on the same problem and keeps the first",
+        "control": "Press clear route or new route"
+      }
+    ],
+    "van_hiele_required": 3,
+    "tutor_can_highlight": [
+      "figure_band",
+      "fact_shelf",
+      "free_badges",
+      "chain_slots",
+      "and_so_row",
+      "route_counter",
+      "card_panel"
+    ],
+    "mode": "Rounds (no modes)"
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S23.T23.C138",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Tap a part of the figure. Drag a free-fact badge. Drag blocks into the three slots. Open the rule menu. Press check. Fill the and so row. Press not enough. Press clear route or new route.",
+  "toolId": "M4.S23.T23.C138.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S23.T23.C138.2D1', toolKey: 'proof_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S23.T23.C138.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

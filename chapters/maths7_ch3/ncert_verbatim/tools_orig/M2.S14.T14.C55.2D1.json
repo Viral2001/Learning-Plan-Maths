@@ -1,0 +1,169 @@
+{
+  "id": "M2.S14.T14.C55.2D1",
+  "type": "2d_tool",
+  "title": "Exchange Rate Step Counter",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Decimal Place Value and Units). Climb the unit ladder. Slide the decimal point. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_exchange_rate_step_counter",
+  "tool_name": "Exchange Rate Step Counter",
+  "concept_id": "M2.S14.T14.C55",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Exchange Rate Step Counter. Climb the unit ladder. Slide the decimal point. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Changing a unit to a smaller or bigger one multiplies or divides by 10, 100 or 1000, so the decimal point moves right or left by as many places as the exchange rate has zeroes.",
+    "title": "Exchange Rate Step Counter",
+    "screen": "A step ladder of units, with millimetre, centimetre, metre and kilometre on one side, milligram, gram and kilogram on another, and paise and rupee on a third; each step labelled with its exchange rate; a number card whose decimal point slides left or right as the student climbs a step.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_exchange_rate_step_counter",
+    "feedback": [
+      "Climbing the step the wrong way shows the quantity getting bigger when it should get smaller.",
+      "A point moved too few places is checked by reading the answer back in the first unit.",
+      "Two units mixed in one number are separated by the ladder before they are changed."
+    ],
+    "done_when": "Six conversions are made and each is checked by converting back.",
+    "challenges": [
+      "5.6 cm in millimetres (56 mm).",
+      "36 cm in metres (0.36 m).",
+      "254 g in kilograms (0.254 kg).",
+      "250 paise in rupees (2.50 rupees).",
+      "1 kilometre in millimetres (1000000 mm).",
+      "45 paise for 100000 passengers in rupees (45000 rupees)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Is the new unit smaller or bigger than the old one?"
+      },
+      {
+        "rung": "strategic",
+        "text": "A smaller unit needs more of them, so the number grows; a bigger unit needs fewer."
+      },
+      {
+        "rung": "specific",
+        "text": "Count the zeroes in the exchange rate and move the decimal point that many places."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The ladder shows the climb and the shifted number; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "startValue",
+      "startUnit",
+      "targetUnit",
+      "rate",
+      "steps",
+      "pointShift",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose the starting unit and the unit you want.",
+      "Read the exchange rate between the two units.",
+      "Climb the steps and slide the decimal point that many places.",
+      "Read the new number with its new unit."
+    ],
+    "misconceptions": [
+      "M_UNIT_SHIFT",
+      "M_POINT_ALIGN"
+    ],
+    "tool_questions": [
+      "5.6 cm in millimetres (56 mm).",
+      "36 cm in metres (0.36 m).",
+      "254 g in kilograms (0.254 kg).",
+      "250 paise in rupees (2.50 rupees).",
+      "1 kilometre in millimetres (1000000 mm).",
+      "45 paise for 100000 passengers in rupees (45000 rupees)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S14.T14.C55",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Changing a unit to a smaller or bigger one multiplies or divides by 10, 100 or 1000, so the decimal point moves right or left by as many places as the exchange rate has zeroes.",
+  "toolId": "M2.S14.T14.C55.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S14.T14.C55.2D1', toolKey: 'exchange_rate_step_counter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S14.T14.C55.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

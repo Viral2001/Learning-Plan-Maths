@@ -1,0 +1,159 @@
+{
+  "id": "M1.S7.T7.C17.2D1",
+  "type": "2d_tool",
+  "title": "Bump Builder: Grow the Snowflake",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Fractals: Shapes Within Shapes). The Koch Snowflake: cut every side into three equal parts and raise an equilateral bump on the middle part, again and again.",
+  "subtype": "interactive",
+  "tool_id": "tool_koch_bump_builder",
+  "tool_name": "Bump Builder: Grow the Snowflake",
+  "concept_id": "M1.S7.T7.C17",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Bump Builder: Grow the Snowflake. A free builder with no questions: One large icy equilateral triangle against a winter night sky; the newest bumps are violet. Press Next to raise a bump on the middle third of every side at once. Steps 0 to 6. Previous, Next, Auto Grow, Reset and zoom (out, whole shape, in); drag, pinch, scroll or double-tap to explore. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_koch_bump_builder",
+    "title": "Bump Builder: Grow the Snowflake",
+    "idea": "The Koch Snowflake: cut every side into three equal parts and raise an equilateral bump on the middle part, again and again.",
+    "screen": "One large icy equilateral triangle against a winter night sky; the newest bumps are violet. A side panel (below the shape on a tall screen) with the step numbers 0 to 6, Previous, Next, Auto Grow, Reset and zoom.",
+    "mode": "Free builder (no questions, no modes)",
+    "challenges": [],
+    "tool_questions": [],
+    "hint_ladder": [],
+    "misconceptions": [],
+    "student_does": [
+      "Press Next to raise a bump on the middle third of every side at once.",
+      "Press Previous to step back, Auto Grow to watch the steps and Reset to start again.",
+      "Zoom and drag to explore the small repeated parts."
+    ],
+    "feedback": [
+      "Each step is animated on every part of the shape at once, so the student sees the one rule being repeated."
+    ],
+    "done_when": "The student has grown the pattern to step 6 and pressed Finish.",
+    "shared_state": [
+      "step",
+      "zoom",
+      "autoGrowing"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "the fractal"
+      },
+      {
+        "id": "panel",
+        "role": "steps and controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The student builds the pattern; nothing is grown until a button is pressed.",
+    "There are no questions, hints or explanations on screen: the pattern is there to be noticed and talked about.",
+    "The + button dives towards a corner of the shape, where the same pattern appears again.",
+    "Next blinks at step 0 until pressed (the house rule for this tool family). Finish appears on the deepest step."
+  ],
+  "home_concept_id": "M1.S7.T7.C17",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Press Next to raise a bump on the middle third of every side at once.",
+  "toolId": "M1.S7.T7.C17.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S7.T7.C17.2D1', toolKey: 'bump_builder' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, stage: start|growing|deepest, step, index, total, maxStep, zoom, autoGrowing, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "gotoStep(i)": "0..6; one step away animates, a jump redraws at once",
+      "next()": "grows one step",
+      "prev()": "goes back one step",
+      "autoGrow()": "grows step by step to the deepest step",
+      "pause()": "stops Auto Grow",
+      "zoomIn()": "the + button (dives where the pattern repeats)",
+      "zoomOut()": "the − button",
+      "fit()": "shows the whole shape",
+      "reset()": "back to step 0 and the whole shape; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    },
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - shows step index (0 is the starting shape, 6 the deepest); args: index in validIds.stepIndex",
+      "next() - grows one step; args: none",
+      "prev() - goes back one step; args: none",
+      "autoGrow() - grows step by step to the deepest step; args: none",
+      "pause() - stops Auto Grow; args: none",
+      "zoomIn() - zooms into the repeating pattern; args: none",
+      "zoomOut() - zooms back out; args: none",
+      "fit() - shows the whole shape; args: none",
+      "reset() - starting shape, whole view, re-arms finished; args: none",
+      "finish() - ends the activity and emits finished once; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - the tool has no sound; does nothing; args: none"
+    ]
+  },
+  "events": [
+    {
+      "name": "step_done",
+      "detail": "{ toolId, step } each time the pattern grows a step"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, mediaId, doneId, evaluated: false, stepsBuilt }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S7.T7.C17.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Finish, which replaces Next on the deepest step (or the agent's finish() call); Reset / reset() re-arms it"
+  },
+  "mathFacts": [
+    "Step n has 3 × 4ⁿ sides, each 1/3ⁿ of the first side.",
+    "The perimeter is (4/3)ⁿ times the first perimeter, so it grows without limit.",
+    "The area never exceeds 8/5 of the first triangle."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Press Next to raise a bump on the middle third of every side at once.",
+  "teachingNotes": [
+    "The student builds the pattern; nothing is grown until a button is pressed.",
+    "There are no questions, hints or explanations on screen: the pattern is there to be noticed and talked about.",
+    "The + button dives towards a corner of the shape, where the same pattern appears again.",
+    "Next blinks at step 0 until pressed (the house rule for this tool family). Finish appears on the deepest step."
+  ],
+  "validIds": {
+    "stepIndex": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "numericDomains": {
+      "gotoStep": {
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "integer": true
+      }
+    }
+  }
+}

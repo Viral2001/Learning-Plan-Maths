@@ -1,0 +1,186 @@
+{
+  "id": "M2.S9.T9.C59.2D1",
+  "type": "2d_tool",
+  "title": "Both-Sides Stepper",
+  "context": "Class 7 NCERT Ganita Prakash Part II ch 7 'Finding the Unknown' (platform chapter 15) (Solving Equations). Do the same to both sides. Keep it level. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "manipulative",
+  "tool_id": "tool_both_sides_stepper",
+  "tool_name": "Both-Sides Stepper",
+  "concept_id": "M2.S9.T9.C59",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Both-Sides Stepper. Do the same to both sides. Keep it level. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "flow": [
+      "See",
+      "Predict",
+      "Manipulate",
+      "Observe",
+      "Compare",
+      "Conclude",
+      "Generalise",
+      "Formalise"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "legal_move",
+    "screen": "An equation written across a balance beam, one line per step; an operation pad (add, subtract, multiply, divide, and a number or term); a 'both sides' switch that is on by default; a sign marker on every term; and a Check button that substitutes the final value into the first line.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_both_sides_stepper",
+    "feedback": [
+      "Each new line is checked: same solution as the first line, or which move broke it.",
+      "A fraction answer such as 11/5 is accepted when the check passes.",
+      "When the unknown disappears and a false statement remains, the tool says there is no solution."
+    ],
+    "one_idea": "Each line of a solution comes from the line above by one operation done to both sides.",
+    "done_when": "Four equations are solved with every line legal.",
+    "invariant": "Every line keeps the same solution; a balance icon beside each line stays level.",
+    "placement": {
+      "beat": "Do",
+      "where": "last concept of the topic, after the recap and questions"
+    },
+    "challenges": [
+      "5x − 4 = 7.",
+      "11y + (−5) = 61.",
+      "6y + 7 = 4y + 21.",
+      "3x − 10 = 35."
+    ],
+    "sign_marker": "every term carries its sign as a coloured tag that moves with it",
+    "shared_state": {
+      "fields": [
+        "lines",
+        "operation",
+        "bothSides",
+        "selectedTerm",
+        "checkValue",
+        "challengeIndex"
+      ]
+    },
+    "predict_first": "Before the first move, choose which should go first: a term or a factor.",
+    "values_policy": "Textbook values allowed",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the challenges above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "rejects_illegal": "A one-sided move is refused as a step with the reason 'the right side did not get the same operation', and the beam tips to show why; dividing by zero is refused with its reason.",
+    "student_controls": [
+      {
+        "effect": "",
+        "control": "Choose the first move before touching the pad."
+      },
+      {
+        "effect": "",
+        "control": "Apply one operation; it is written on both sides as a new line."
+      },
+      {
+        "effect": "",
+        "control": "Turn 'both sides' off to see what a one-sided move does to the beam."
+      },
+      {
+        "effect": "",
+        "control": "Check the final value in the first line."
+      }
+    ],
+    "tutor_can_highlight": [
+      "selected_term",
+      "sign_marker",
+      "operation_pad",
+      "both_sides_switch",
+      "check_line"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S9.T9.C59",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Choose the first move before touching the pad. Apply one operation; it is written on both sides as a new line. Turn 'both sides' off to see what a one-sided move does to the beam. Check the final value in the first line.",
+  "toolId": "M2.S9.T9.C59.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S9.T9.C59.2D1', toolKey: 'both_sides_stepper' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S9.T9.C59.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

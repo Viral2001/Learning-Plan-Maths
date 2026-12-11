@@ -1,0 +1,167 @@
+{
+  "id": "M3.S20.T20.C85.2D1",
+  "type": "2d_tool",
+  "title": "Multiply or Divide Chooser",
+  "context": "Class 7 NCERT Ganita Prakash ch 8 'Working with Fractions' (Fractions at Work). Read the story. Fill the frame. Pick × or ÷. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_operation_chooser",
+  "tool_name": "Multiply or Divide Chooser",
+  "concept_id": "M3.S20.T20.C85",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Multiply or Divide Chooser. Read the story. Fill the frame. Pick × or ÷. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A story about sharing or fitting becomes a multiplication with a missing number; the unknown is found by dividing, which is multiplying by the reciprocal.",
+    "title": "Multiply or Divide Chooser",
+    "screen": "A story card; a box for the missing quantity; a choice of four expressions; the story is shown as (number of things) × (size of each) = total with one part missing; the chosen expression is evaluated step by step.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_operation_chooser",
+    "feedback": [
+      "A chosen expression is tested against the story by putting the answer back in the multiplication.",
+      "A reversed division is shown to give an answer that does not fit.",
+      "The size of the answer is compared with the story."
+    ],
+    "done_when": "Five stories are matched to an expression and one story is written.",
+    "challenges": [
+      "8 m of lace, 1/4 m for each bag: how many bags (8 ÷ (1/4) = 32).",
+      "1/2 m of ribbon for 8 badges: each badge (1/2 ÷ 8 = 1/16 m).",
+      "5 kg of flour, 1/6 kg for each loaf: how many loaves (5 ÷ (1/6) = 30).",
+      "5 cups of tea share 1/4 litre of milk (1/4 ÷ 5 = 1/20 litre).",
+      "1/5 of a cake shared by 3 friends (1/5 ÷ 3 = 1/15).",
+      "Write a story of your own for 3/4 ÷ 3."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which number in the story is the total and which is one share?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Write (number of shares) × (size of one share) = total with the missing one as a gap."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide the total by the known part, using the reciprocal."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The gap box shows the missing part; the next story is similar."
+      }
+    ],
+    "shared_state": [
+      "story",
+      "missingPart",
+      "chosenExpression",
+      "evaluated",
+      "check",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the story and find which quantity is missing.",
+      "Write it as a multiplication with a gap.",
+      "Pick the expression that finds the gap.",
+      "Evaluate it with the reciprocal and check against the story."
+    ],
+    "misconceptions": [
+      "M_WRONG_OPERATION"
+    ],
+    "tool_questions": [
+      "8 m of lace, 1/4 m for each bag: how many bags (8 ÷ (1/4) = 32).",
+      "1/2 m of ribbon for 8 badges: each badge (1/2 ÷ 8 = 1/16 m).",
+      "5 kg of flour, 1/6 kg for each loaf: how many loaves (5 ÷ (1/6) = 30).",
+      "5 cups of tea share 1/4 litre of milk (1/4 ÷ 5 = 1/20 litre).",
+      "1/5 of a cake shared by 3 friends (1/5 ÷ 3 = 1/15).",
+      "Write a story of your own for 3/4 ÷ 3."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S20.T20.C85",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A story about sharing or fitting becomes a multiplication with a missing number; the unknown is found by dividing, which is multiplying by the reciprocal.",
+  "toolId": "M3.S20.T20.C85.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S20.T20.C85.2D1', toolKey: 'multiply_or_divide_chooser' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S20.T20.C85.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

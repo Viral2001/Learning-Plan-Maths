@@ -1,0 +1,165 @@
+{
+  "id": "M1.S5.T5.C17.2D1",
+  "type": "2d_tool",
+  "title": "Gap Comparer",
+  "context": "Class 7 NCERT Ganita Prakash ch 2 'Arithmetic Expressions' (Same Value, Different Looks: Simple Expressions). Spot what changed. Predict which side is greater. Then check. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_gap_comparer",
+  "tool_name": "Gap Comparer",
+  "concept_id": "M1.S5.T5.C17",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Gap Comparer. Spot what changed. Predict which side is greater. Then check. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two expressions can be compared by looking at how their numbers differ, without working either out: a bigger number being added gives a bigger value, a bigger number being taken away gives a smaller one.",
+    "title": "Gap Comparer",
+    "screen": "Two expressions side by side with each changed number highlighted; beside each changed number a small arrow showing whether it went up or down; a balance beam that tips toward the expression with the larger value; three buttons for less than, equal to and greater than; a Check by working out switch that stays locked until the student has committed to a choice.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_gap_comparer",
+    "feedback": [
+      "A choice with no reason shown is accepted but asks which number changed and how.",
+      "A wrong choice shows the highlighted change and the direction arrows again before the next try.",
+      "A correct choice shows both values only after the student has committed."
+    ],
+    "done_when": "All five pairs are compared and each choice is committed before checking.",
+    "challenges": [
+      "57 + 30 and 56 + 31 (equal, one more here and one less there).",
+      "200 − 45 and 200 − 47 (the second takes away more, so it is smaller).",
+      "18 × 6 and 18 × 7 (the second has one more lot of 18, so it is bigger).",
+      "91 − 35 + 12 and 91 − 35 + 14 (the second is two more).",
+      "40 + 25 and 41 + 24 (equal)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which numbers are different in the two expressions?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Ask whether each changed number is added or taken away, and whether it went up or down."
+      },
+      {
+        "rung": "specific",
+        "text": "Work out how much bigger or smaller each side becomes because of its change."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The two changes are shown with arrows and the effect on each side; the choice is then confirmed and a new pair follows."
+      }
+    ],
+    "shared_state": [
+      "pairIndex",
+      "changedNumbers",
+      "directions",
+      "choice",
+      "checkOn"
+    ],
+    "student_does": [
+      "Look at which numbers differ between the two expressions and by how much.",
+      "Decide whether each change makes its expression bigger or smaller.",
+      "Press less than, equal to or greater than before checking.",
+      "Switch on Check by working out to see both values."
+    ],
+    "misconceptions": [
+      "M_EVALUATE_TO_COMPARE",
+      "M_BIGGER_NUMBERS"
+    ],
+    "tool_questions": [
+      "57 + 30 and 56 + 31 (equal, one more here and one less there).",
+      "200 − 45 and 200 − 47 (the second takes away more, so it is smaller).",
+      "18 × 6 and 18 × 7 (the second has one more lot of 18, so it is bigger).",
+      "91 − 35 + 12 and 91 − 35 + 14 (the second is two more).",
+      "40 + 25 and 41 + 24 (equal)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S5.T5.C17",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two expressions can be compared by looking at how their numbers differ, without working either out: a bigger number being added gives a bigger value, a bigger number being taken away gives a smaller one.",
+  "toolId": "M1.S5.T5.C17.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S5.T5.C17.2D1', toolKey: 'gap_comparer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S5.T5.C17.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

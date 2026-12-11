@@ -1,0 +1,190 @@
+{
+  "id": "M1.S6.T6.C45.2D1",
+  "type": "2d_tool",
+  "title": "Hundredth Cell Zoom Grid",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point', section 3.3 A Hundredth Part. Explore one whole as 10 tenths and 100 hundredths, then read the folded paper as 4.45. Hand-built tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_hundredth_cell_zoom_grid",
+  "tool_name": "Hundredth Cell Zoom Grid",
+  "concept_id": "M1.S6.T6.C45",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Hundredth Cell Zoom Grid. An exploration, not a quiz: zoom into any tenth, colour hundredths on a 10 by 10 grid and measure the folded paper between 4.4 and 4.5. One screen with two tabs and a side panel; Next and a final Finish. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Splitting each tenth into 10 equal parts gives hundredths, so a unit has 100 parts and a length can be read as units, tenths and hundredths, or as a count of hundredths.",
+    "title": "Hundredth Cell Zoom Grid",
+    "screen": "Two tabs. Grid Explorer: one whole as 10 tenth strips that zooms into any tenth (10 hundredths) or splits into a 10 by 10 grid, with a live count of coloured cells and three relationships that light up as they are found. Folded Paper: a ruler from 0 to 5 with a paper ending between 4.4 and 4.5, zoomed, cut into 10 and counted.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_hundredth_cell_zoom_grid",
+    "feedback": [
+      "Filling a whole tenth says 10 hundredths = 1 tenth.",
+      "Filling every cell says 100 hundredths = 1 whole.",
+      "Tapping a part past the paper's edge says the paper ends before it."
+    ],
+    "done_when": "The child reaches the paper's length, 4 + 4/10 + 5/100 = 4.45, and presses Finish.",
+    "challenges": [],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many equal parts is the whole cut into?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Zoom into one tenth: it is cut into 10 equal hundredths."
+      },
+      {
+        "rung": "specific",
+        "text": "Count only the small parts that the paper covers, starting at 4.4."
+      }
+    ],
+    "shared_state": [
+      "tab",
+      "view",
+      "tenth",
+      "selectedHundredths",
+      "paperStep",
+      "partsHighlighted"
+    ],
+    "student_does": [
+      "Tap a strip to zoom into that tenth.",
+      "Tap or drag to colour hundredths and watch the count.",
+      "Show all 100 cells and fill the whole.",
+      "Zoom into 4.4 to 4.5 on the folded paper, cut it into 10 and highlight the 5 parts the paper covers."
+    ],
+    "misconceptions": [
+      "M_BIGGER_DENOMINATOR",
+      "M_PART_AS_UNIT"
+    ],
+    "tool_questions": [],
+    "mode": "Exploration (no modes, no question bank)",
+    "regions": [
+      {
+        "id": "stage",
+        "role": "the grid or ruler"
+      },
+      {
+        "id": "panel",
+        "role": "instruction, count and controls on the right (below in portrait)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first: the three relationships light up only when the child finds them.",
+    "4.45 appears only after the child highlights the 5 hundredths."
+  ],
+  "home_concept_id": "M1.S6.T6.C45",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Splitting each tenth into 10 equal parts gives hundredths, so a unit has 100 parts and a length can be read as units, tenths and hundredths, or as a count of hundredths.",
+  "toolId": "M1.S6.T6.C45.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "operatorMode": "'ai' | 'student'; 'ai' (teacher drives) swaps the Next button for tappable step dots"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S6.T6.C45.2D1', toolKey: 'hundredth_cell_zoom_grid' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } after every change",
+    "operator_note": "The child zooms, colours, cuts and counts; the teacher can jump between beats with gotoStep.",
+    "windowMethods": [
+      "getState() - returns the shared state and emits it; args: none",
+      "gotoStep(index) - jumps to a beat: 0 ten tenths, 1 one tenth zoomed, 2 hundred cells, 3 paper end, 4 cut into 10, 5 highlight parts, 6 result; args: index in validIds.stepIndex",
+      "next() - goes to the next beat; args: none",
+      "prev() - goes to the previous beat; args: none",
+      "reveal() - does the current beat's action for the child; args: none",
+      "select(value) - beat 0 or 2: zooms that tenth; beat 1: colours or clears that cell of the zoomed tenth; beat 5: highlights that small part; args: value in validIds.select",
+      "submit() - there is no Check; returns the state; args: none",
+      "start() - no start page; does nothing; args: none",
+      "hint() - shows the current instruction in the message pill; args: none",
+      "say(text) - shows text in the message pill; args: text, a short string",
+      "highlight(target) - no highlight regions; does nothing; args: none",
+      "finish() - ends the activity and emits finished once; args: none",
+      "reset() - clears the grid and the paper and re-arms finished; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - the tool has no sound; does nothing; args: none"
+    ],
+    "hostMethods": []
+  },
+  "events": [
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, index, stage }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, index, stage }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ toolId, index, stage }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, index, stage }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, mediaId, doneId, evaluated: false, score: 0, total: 0, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S6.T6.C45.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish on the last card, or the teacher agent's finish() call (in operatorMode ai there is no Finish button, so only finish()); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "validIds": {
+    "stepIndex": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "select": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "numericDomains": {
+      "gotoStep": {
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "integer": true
+      },
+      "select": {
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "integer": true
+      }
+    }
+  }
+}

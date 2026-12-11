@@ -1,0 +1,169 @@
+{
+  "id": "M3.S22.T22.C66.2D1",
+  "type": "2d_tool",
+  "title": "Three Views Viewer",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Projections, Shadows and Isometric Drawing). Look at a solid from the front, top and side. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_views_viewer",
+  "tool_name": "Three Views Viewer",
+  "concept_id": "M3.S22.T22.C66",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Three Views Viewer. Look at a solid from the front, top and side. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Projecting a solid onto three perpendicular planes gives its front, top and side views. Different solids can share one view, so all three views together describe a solid much better than any single one.",
+    "title": "Three Views Viewer",
+    "screen": "A 3D solid that can be turned freely, three panels showing its live front, top and side views, a shape picker (cube, cuboid, parallelepiped, cylinder, cone, prism, pyramid, everyday objects), and a cube builder for stacks of unit cubes.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_views_viewer",
+    "feedback": [
+      "A wrong view prediction overlays the true view on the drawing.",
+      "A stack with the wrong view highlights the column of cubes that differs.",
+      "Two solids with one shared view are shown side by side with their other views differing."
+    ],
+    "done_when": "All six cards are done with each prediction matched to the live views.",
+    "challenges": [
+      "Cylinder standing on its base: draw the three views, then check.",
+      "Cone standing on its base: predict the front and top views.",
+      "Square pyramid: predict the three views.",
+      "Find another solid with the same top view as the cone.",
+      "Build a stack of 4 cubes whose front view is an L shape.",
+      "Match a funnel with its front, top and side views."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which plane is in front of the solid, which is below it, and which is beside it?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Look straight at the solid from that plane: what outline does it leave?"
+      },
+      {
+        "rung": "specific",
+        "text": "For a stack of cubes, count the tallest column seen along each line of sight."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The correct view is drawn and the next card follows."
+      }
+    ],
+    "shared_state": [
+      "solid",
+      "rotation",
+      "front",
+      "top",
+      "side",
+      "cubes",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Pick a solid and predict its three views before looking at the panels.",
+      "Turn the solid and watch how each view changes.",
+      "Build a stack of cubes and compare its views with a target set.",
+      "Find two different solids that share the same top view."
+    ],
+    "misconceptions": [
+      "M_ONE_PROFILE",
+      "M_PROJ_LONGER"
+    ],
+    "tool_questions": [
+      "Cylinder standing on its base: draw the three views, then check.",
+      "Cone standing on its base: predict the front and top views.",
+      "Square pyramid: predict the three views.",
+      "Find another solid with the same top view as the cone.",
+      "Build a stack of 4 cubes whose front view is an L shape.",
+      "Match a funnel with its front, top and side views."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S22.T22.C66",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Projecting a solid onto three perpendicular planes gives its front, top and side views. Different solids can share one view, so all three views together describe a solid much better than any single one.",
+  "toolId": "M3.S22.T22.C66.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S22.T22.C66.2D1', toolKey: 'three_views_viewer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S22.T22.C66.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

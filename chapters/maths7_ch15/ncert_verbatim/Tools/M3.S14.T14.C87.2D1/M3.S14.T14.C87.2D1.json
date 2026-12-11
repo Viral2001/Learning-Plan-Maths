@@ -1,0 +1,190 @@
+{
+  "id": "M3.S14.T14.C87.2D1",
+  "type": "2d_tool",
+  "title": "Story to Equation Board",
+  "context": "Class 7 NCERT Ganita Prakash Part II ch 7 'Finding the Unknown' (platform chapter 15) (Equations at Work). Read the story. Build the equation. Solve it. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "workspace",
+  "tool_id": "tool_story_to_equation",
+  "tool_name": "Story to Equation Board",
+  "concept_id": "M3.S14.T14.C87",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Story to Equation Board. Read the story. Build the equation. Solve it. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "flow": [
+      "See",
+      "Predict",
+      "Manipulate",
+      "Observe",
+      "Compare",
+      "Conclude",
+      "Generalise",
+      "Formalise"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "word_problem",
+    "screen": "The story at the top; a 'let the letter be' box; a small table of values that tests a guessed number against the story; an equation box (step 1) graded on its own; a solving area (step 2); and a story check.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_story_to_equation",
+    "feedback": [
+      "Step 1 and step 2 are marked separately.",
+      "The table of values shows whether an equation matches the story for a test number.",
+      "The story check reads the answer back into the words."
+    ],
+    "one_idea": "A word problem is solved in two separate steps: write the equation from the story, then solve it.",
+    "done_when": "All seven stories are set up and solved, each checked in the story.",
+    "invariant": "The equation's two sides are the same amount described two ways in the story.",
+    "placement": {
+      "beat": "Do",
+      "where": "last concept of the topic, after the recap and questions"
+    },
+    "challenges": [
+      "Ranju's equal numbers of ₹50 and ₹100 notes making ₹750.",
+      "A taxi: ₹800 fixed plus ₹20 for each km, ₹2200 in all.",
+      "Two numbers adding to 76, one three times the other.",
+      "The window grill: borders, 5 rods and 6 gaps making 34 cm.",
+      "Juice ₹15 less than a milkshake; 4 juices and 7 milkshakes cost ₹600.",
+      "The two triangles' angles.",
+      "28 heads and 80 feet on the beach."
+    ],
+    "sign_marker": "",
+    "shared_state": {
+      "fields": [
+        "story",
+        "letter",
+        "tableRows",
+        "equation",
+        "solution",
+        "guess",
+        "challengeIndex"
+      ]
+    },
+    "predict_first": "Before writing anything, type a rough guess for the answer.",
+    "values_policy": "Textbook values allowed",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the challenges above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "rejects_illegal": "An equation that reverses the story (such as j = 15 − m) is not corrected; the table of values shows it giving a negative price, and step 1 stays open until the equation fits.",
+    "student_controls": [
+      {
+        "effect": "",
+        "control": "Type a rough guess."
+      },
+      {
+        "effect": "",
+        "control": "Name the unknown and test two numbers in the table of values."
+      },
+      {
+        "effect": "",
+        "control": "Write the equation; it is checked against the story before solving opens."
+      },
+      {
+        "effect": "",
+        "control": "Solve, then check the answer in the story."
+      }
+    ],
+    "tutor_can_highlight": [
+      "story_text",
+      "letter_box",
+      "value_table",
+      "equation_box",
+      "story_check"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S14.T14.C87",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Type a rough guess. Name the unknown and test two numbers in the table of values. Write the equation; it is checked against the story before solving opens. Solve, then check the answer in the story.",
+  "toolId": "M3.S14.T14.C87.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S14.T14.C87.2D1', toolKey: 'story_to_equation_board' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S14.T14.C87.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

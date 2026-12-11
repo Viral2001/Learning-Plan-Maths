@@ -1,0 +1,167 @@
+{
+  "id": "M2.S24.T24.C169.2D1",
+  "type": "2d_tool",
+  "title": "Digital Root Dial",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Checking Divisibility Quickly). Add the digits. Turn the dial. Find the pattern. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_digital_root_dial",
+  "tool_name": "Digital Root Dial",
+  "concept_id": "M2.S24.T24.C169",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Digital Root Dial. Add the digits. Turn the dial. Find the pattern. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The digital root is what is left when digits are added again and again, and it equals the remainder on division by 9 with 9 in place of 0. Adding a number moves the root forward round a dial of nine places by the root of that number, and multiples of 9 do not move it.",
+    "title": "Digital Root Dial",
+    "screen": "A dial with the numbers 1 to 9 round it and a pointer for the digital root. A number can be typed in and its digits folded step by step; a step button adds a chosen number, and the pointer jumps by that number's root. A trail records each stop.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_digital_root_dial",
+    "feedback": [
+      "A wrong landing place shows the root of the added number and the steps round the dial.",
+      "A number whose digits fold to 9 is marked as a multiple of 9, not as 0.",
+      "The remainder on division by 9 is shown beside the root after each card."
+    ],
+    "done_when": "All six cards are done with each landing place predicted before the step.",
+    "challenges": [
+      "Fold 489710 to its digital root.",
+      "Fold 4581: where does the pointer stop, and what does that say about 9?",
+      "Start at 5 and add 11 five times: list the digital roots.",
+      "List the digital roots of 4, 8, 12 up to 36, the multiples of 4.",
+      "List the digital roots of 7, 13, 19, 25 and 31, which are one more than multiples of 6.",
+      "Find the digital root of 9a + 36b + 13 for any whole numbers a and b."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What is the digital root of the number you add?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Move the pointer forward by that many places, and go back to 1 after 9."
+      },
+      {
+        "rung": "specific",
+        "text": "11 has digital root 2, so each addition moves the pointer 2 places round the dial."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The pointer jumps and the trail is filled in, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "number",
+      "pointer",
+      "trail",
+      "addend",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Type a number and fold its digits until one digit is left.",
+      "Choose a number to add and predict where the pointer lands.",
+      "Step several times and read the trail.",
+      "Compare the dial with the remainder on division by 9."
+    ],
+    "misconceptions": [
+      "M_DIGITAL_ROOT_ZERO"
+    ],
+    "tool_questions": [
+      "Fold 489710 to its digital root.",
+      "Fold 4581: where does the pointer stop, and what does that say about 9?",
+      "Start at 5 and add 11 five times: list the digital roots.",
+      "List the digital roots of 4, 8, 12 up to 36, the multiples of 4.",
+      "List the digital roots of 7, 13, 19, 25 and 31, which are one more than multiples of 6.",
+      "Find the digital root of 9a + 36b + 13 for any whole numbers a and b."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S24.T24.C169",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The digital root is what is left when digits are added again and again, and it equals the remainder on division by 9 with 9 in place of 0. Adding a number moves the root forward round a dial of nine places by the root of that number, and multiples of 9 do not move it.",
+  "toolId": "M2.S24.T24.C169.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S24.T24.C169.2D1', toolKey: 'digital_root_dial' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S24.T24.C169.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

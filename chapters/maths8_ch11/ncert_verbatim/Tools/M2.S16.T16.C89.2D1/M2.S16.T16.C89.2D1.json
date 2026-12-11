@@ -1,0 +1,169 @@
+{
+  "id": "M2.S16.T16.C89.2D1",
+  "type": "2d_tool",
+  "title": "Net Roller: Unroll a Cylinder and a Cone",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Visualising and Making Solids). Unroll solids. Find the sides of the net. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_net_roller",
+  "tool_name": "Net Roller: Unroll a Cylinder and a Cone",
+  "concept_id": "M2.S16.T16.C89",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Net Roller: Unroll a Cylinder and a Cone. Unroll solids. Find the sides of the net. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A cylinder unrolls into two circles and a rectangle whose sides are the circumference of the base and the height. A cone unrolls into a circle and a sector of a circle whose radius is the slant length and whose arc is as long as the circumference of the base.",
+    "title": "Net Roller: Unroll a Cylinder and a Cone",
+    "screen": "A cylinder and a cone that unroll with a slider, sliders for the base radius, the height and the slant length, a switch between Cylinder and Cone, and a read-out of the rectangle sides, or of the sector as a fraction of a full circle and as an angle.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_net_roller",
+    "feedback": [
+      "A rectangle side taken as the diameter instead of the circumference is shown wrapped round the base, falling short of going all the way round.",
+      "A sector with the wrong fraction is rolled up and the gap or overlap at the seam is highlighted.",
+      "A slant length that is shorter than the radius is rejected, since the slant length is the longest side of the cone."
+    ],
+    "done_when": "All seven cards are answered and the unrolled net closes up into the solid each time.",
+    "challenges": [
+      "Cylinder of radius 14 cm and height 20 cm, with pi as 22 over 7: find the sides of the rectangle.",
+      "Cylinder of radius 3.5 cm and height 5 cm: find the sides of the rectangle.",
+      "A cylinder net has a rectangle 66 cm long and 4 cm tall, with pi as 22 over 7: find the radius of the base.",
+      "Cone of base radius 7 cm and slant length 14 cm: what fraction of a full circle is the sector?",
+      "Cone of base radius 3 cm and slant length 9 cm: what fraction of a full circle is the sector?",
+      "Cone of base radius 4 cm and slant length 5 cm: find the fraction and the angle of the sector.",
+      "A cone of base radius 6 cm unrolls into a quarter of a circle: find its slant length."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which part of the solid is unrolled, and which part stays as circles?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The curved edge of the net is as long as the circle it was wrapped round."
+      },
+      {
+        "rung": "specific",
+        "text": "For the cylinder, the long side is 2 times pi times the radius; for the cone, the sector fraction is the base radius divided by the slant length."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The net is shown with its measurements and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "solidType",
+      "radius",
+      "height",
+      "slant",
+      "unrollAmount",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the shape of the net and its measurements before unrolling.",
+      "Drag the slider to unroll the solid and watch the curved surface open out flat.",
+      "Change the radius, the height or the slant length and watch the net change.",
+      "Write the rule for the net in words."
+    ],
+    "misconceptions": [
+      "M_CYL_RECT"
+    ],
+    "tool_questions": [
+      "Cylinder of radius 14 cm and height 20 cm, with pi as 22 over 7: find the sides of the rectangle.",
+      "Cylinder of radius 3.5 cm and height 5 cm: find the sides of the rectangle.",
+      "A cylinder net has a rectangle 66 cm long and 4 cm tall, with pi as 22 over 7: find the radius of the base.",
+      "Cone of base radius 7 cm and slant length 14 cm: what fraction of a full circle is the sector?",
+      "Cone of base radius 3 cm and slant length 9 cm: what fraction of a full circle is the sector?",
+      "Cone of base radius 4 cm and slant length 5 cm: find the fraction and the angle of the sector.",
+      "A cone of base radius 6 cm unrolls into a quarter of a circle: find its slant length."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S16.T16.C89",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A cylinder unrolls into two circles and a rectangle whose sides are the circumference of the base and the height. A cone unrolls into a circle and a sector of a circle whose radius is the slant length and whose arc is as long as the circumference of the base.",
+  "toolId": "M2.S16.T16.C89.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S16.T16.C89.2D1', toolKey: 'net_roller' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S16.T16.C89.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

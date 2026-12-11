@@ -1,0 +1,169 @@
+{
+  "id": "M3.S29.T29.C133.2D1",
+  "type": "2d_tool",
+  "title": "Outside Point Drop Line",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Regular Hexagons and Special Angles). Draw arcs from a point. Drop a perpendicular. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_outside_perp",
+  "tool_name": "Outside Point Drop Line",
+  "concept_id": "M3.S29.T29.C133",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Outside Point Drop Line. Draw arcs from a point. Drop a perpendicular. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "An arc from P cuts line l at two points that are equally far from P; the perpendicular bisector of those two points passes through P and is at 90° to l. Halving 60° and 30° gives 30° and 15°.",
+    "title": "Outside Point Drop Line",
+    "screen": "A line l and a point P off it; a compass and ruler; steps: arc from P cutting l twice, equal arcs from the two cut points, join to P; an angle readout; an angle mode for 60°, 30° and 15°.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_outside_perp",
+    "feedback": [
+      "An arc that does not reach l shows no cut points and asks for a bigger radius.",
+      "A correct perpendicular shows the 90° mark and the two congruent triangles.",
+      "In angle mode the halves are shown equal with the SSS triangles shaded."
+    ],
+    "done_when": "Six challenges done with the readouts correct.",
+    "challenges": [
+      "Draw the perpendicular from P to a horizontal l.",
+      "P close to l: draw the perpendicular.",
+      "l slanting: draw the perpendicular from P.",
+      "An arc too small to reach l: see what goes wrong.",
+      "Construct 30° by halving 60°.",
+      "Construct 15° by halving 30°."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two points on l are the same distance from P?"
+      },
+      {
+        "rung": "strategic",
+        "text": "An arc from P gives them; their perpendicular bisector goes through P."
+      },
+      {
+        "rung": "specific",
+        "text": "From the two cut points draw equal arcs that cross on the side away from P."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Join the crossing to P: P is equally far from both cut points, so the line meets l at 90°."
+      }
+    ],
+    "shared_state": [
+      "l",
+      "P",
+      "cutPoints",
+      "crossing",
+      "angle",
+      "mode",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Draw an arc from P that cuts l at two points.",
+      "From the two points draw equal arcs that cross on the far side.",
+      "Join the crossing to P and read the angle with l.",
+      "In angle mode, build 60° and halve it once and twice."
+    ],
+    "misconceptions": [
+      "M_RADIUS_SMALL",
+      "M_ARC_RADIUS_CHANGE"
+    ],
+    "tool_questions": [
+      "Draw the perpendicular from P to a horizontal l.",
+      "P close to l: draw the perpendicular.",
+      "l slanting: draw the perpendicular from P.",
+      "An arc too small to reach l: see what goes wrong.",
+      "Construct 30° by halving 60°.",
+      "Construct 15° by halving 30°."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S29.T29.C133",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "An arc from P cuts line l at two points that are equally far from P; the perpendicular bisector of those two points passes through P and is at 90° to l. Halving 60° and 30° gives 30° and 15°.",
+  "toolId": "M3.S29.T29.C133.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S29.T29.C133.2D1', toolKey: 'outside_point_drop_line' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S29.T29.C133.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

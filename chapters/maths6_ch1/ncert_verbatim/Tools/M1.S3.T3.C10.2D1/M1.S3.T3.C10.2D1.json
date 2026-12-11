@@ -1,0 +1,166 @@
+{
+  "id": "M1.S3.T3.C10.2D1",
+  "type": "2d_tool",
+  "title": "Sequence Rule Finder",
+  "context": "Class 6 NCERT Ganita Prakash ch 1 'Patterns in Mathematics' (Patterns and Number Sequences). Find the rule. Test it on every term. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s3t3c4",
+  "tool_name": "Sequence Rule Finder",
+  "concept_id": "M1.S3.T3.C10",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Sequence Rule Finder. Find the rule. Test it on every term. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A number sequence follows a rule, and a rule is right only if it fits every term shown.",
+    "title": "Sequence Rule Finder",
+    "screen": "A strip of the first six terms of a sequence with the next three boxes empty; a rule picker (add a number, add a growing number, multiply, add the two before); a Test button that checks the rule on each term.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m1s3t3c4",
+    "feedback": [
+      "A rule that fits only the first two terms is tested on all six, and the term where it fails is marked.",
+      "A wrong next term shows the rule applied once to the last term.",
+      "A solved card shows the rule written under each jump."
+    ],
+    "done_when": "All six sequences have the right rule and next three terms.",
+    "challenges": [
+      "1, 3, 5, 7, 9, 11 (add 2; 13, 15, 17).",
+      "1, 3, 6, 10, 15, 21 (add 2, 3, 4, 5, 6; 28, 36, 45).",
+      "1, 4, 9, 16, 25, 36 (squares; 49, 64, 81).",
+      "1, 2, 3, 5, 8, 13 (add the two before; 21, 34, 55).",
+      "1, 2, 4, 8, 16, 32 (multiply by 2; 64, 128, 256).",
+      "1, 3, 9, 27, 81, 243 (multiply by 3; 729, 2187, 6561)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Look at how each term changes from the one before."
+      },
+      {
+        "rung": "strategic",
+        "text": "Try add, add a growing number, multiply, or add the two before, and press Test."
+      },
+      {
+        "rung": "specific",
+        "text": "Find the jump between the last two terms and apply the rule once."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The rule is shown under each jump and the next terms are filled; a similar sequence follows."
+      }
+    ],
+    "shared_state": [
+      "terms",
+      "rule",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the rule before picking it.",
+      "Pick a rule and press Test.",
+      "Type the next three terms."
+    ],
+    "misconceptions": [
+      "M_ADD_SAME_ONLY",
+      "M_RULE_FROM_TWO",
+      "M_POWERS_ADD"
+    ],
+    "tool_questions": [
+      "1, 3, 5, 7, 9, 11 (add 2; 13, 15, 17).",
+      "1, 3, 6, 10, 15, 21 (add 2, 3, 4, 5, 6; 28, 36, 45).",
+      "1, 4, 9, 16, 25, 36 (squares; 49, 64, 81).",
+      "1, 2, 3, 5, 8, 13 (add the two before; 21, 34, 55).",
+      "1, 2, 4, 8, 16, 32 (multiply by 2; 64, 128, 256).",
+      "1, 3, 9, 27, 81, 243 (multiply by 3; 729, 2187, 6561)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S3.T3.C10",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A number sequence follows a rule, and a rule is right only if it fits every term shown.",
+  "toolId": "M1.S3.T3.C10.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S3.T3.C10.2D1', toolKey: 'sequence_rule_finder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S3.T3.C10.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

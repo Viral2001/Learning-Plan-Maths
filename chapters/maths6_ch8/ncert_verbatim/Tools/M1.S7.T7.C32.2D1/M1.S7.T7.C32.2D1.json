@@ -1,0 +1,166 @@
+{
+  "id": "M1.S7.T7.C32.2D1",
+  "type": "2d_tool",
+  "title": "Wave Builder",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (The Compass and Circles). Build a wave from two semicircles. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s3c2",
+  "tool_name": "Wave Builder",
+  "concept_id": "M1.S7.T7.C32",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Wave Builder. Build a wave from two semicircles. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A wavy line is a row of half circles along a central line; the width of each half circle across is the central line divided by the number of waves, and the radius is half of that.",
+    "title": "Wave Builder",
+    "screen": "A central line with a ruler; a stepper for the number of waves; a radius dial; half circles that appear alternately above and below the line; read-outs for the width of each wave and the radius.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m1s3c2",
+    "feedback": [
+      "A radius that is too small leaves a gap along the line, and one that is too big runs past its end; the tool shows both.",
+      "Using the width of the wave as the radius shows the half circles overlapping.",
+      "A solved card shows the half circles joined along the central line."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "A central line of 12 cm with 3 waves: radius of each half circle? (2 cm)",
+      "A central line of 8 cm with 2 waves: radius? (2 cm)",
+      "A central line of 10 cm with 5 waves: radius? (1 cm)",
+      "A central line of 9 cm with 3 waves: radius? (1.5 cm)",
+      "Radius 1.5 cm on a line of 12 cm: how many waves? (4)",
+      "A line of 6 cm with 1 wave: radius? (3 cm)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many half circles must fit along the line?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each half circle spans the line length divided by the number of waves; the radius is half of that."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide the line length in the card by the waves, then halve it."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows the span and the radius; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "waves",
+      "radius",
+      "lineLength",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the radius before setting the dial.",
+      "Choose the number of waves and set the radius.",
+      "Check that the half circles join end to end along the line."
+    ],
+    "misconceptions": [
+      "M_RADIUS_DIAMETER",
+      "M_ARC_TIP_ON_FIGURE"
+    ],
+    "tool_questions": [
+      "A central line of 12 cm with 3 waves: radius of each half circle? (2 cm)",
+      "A central line of 8 cm with 2 waves: radius? (2 cm)",
+      "A central line of 10 cm with 5 waves: radius? (1 cm)",
+      "A central line of 9 cm with 3 waves: radius? (1.5 cm)",
+      "Radius 1.5 cm on a line of 12 cm: how many waves? (4)",
+      "A line of 6 cm with 1 wave: radius? (3 cm)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S7.T7.C32",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A wavy line is a row of half circles along a central line; the width of each half circle across is the central line divided by the number of waves, and the radius is half of that.",
+  "toolId": "M1.S7.T7.C32.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S7.T7.C32.2D1', toolKey: 'wave_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S7.T7.C32.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

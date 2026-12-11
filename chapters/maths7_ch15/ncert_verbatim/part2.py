@@ -1,0 +1,288 @@
+# -*- coding: utf-8 -*-
+"""Class 7 Chapter 15: module 2 (7.2 Solving Equations Systematically, textbook pages 168-173)."""
+import sys; sys.path.insert(0, "/root/maths-learning-plan/Learning-Plan-Maths/chapters/_ncert_rollout")
+from engine import L, Q, W
+from part1 import SUM_SAME_OP, SUM_EVIDENT
+
+SAME_VALUE = r"Since the LHS and the RHS of an equation have the same value, performing the same operation on both sides will clearly not change their equality."
+ADD_TEN = r"For example, you can check by adding $10$ to both sides."
+
+EX1_FIND = r"To find the value, do we need to evaluate $14593 - 1459 + 145 - 14$?"
+EX1_NO = r"No, we can get it by subtracting $88$ from $13353$."
+EX1_WHY = [
+    r"We can do this because addition and subtraction are inverse operations. So, the value of the required expression can be found by subtracting $88$ from both sides (LHS and RHS), which removes the term $88$ and leaves only the expression to be evaluated on the LHS.",
+    r"$14593 - 1459 + 145 - 14 + 88 - 88 = 13353 - 88$",
+]
+EX2_SOL = r"Using the fact that multiplication and division are inverse operations, we can simply divide $5{,}80{,}888$ by $7$ to get the value of the expression."
+EX3_SOL = [
+    r"This problem also can be solved using the fact that addition and subtraction are inverse operations. However, we can use the following method that is perhaps easier to visualise.",
+    r"To retain only the expression to be evaluated on the LHS, we need to remove the term $-(-67)$. We can remove this term by adding $(-67)$ to both sides of the equation.",
+    r"$12345 - 5432 + 135 - 24 - (-67) + (-67) = 7091 + (-67)$",
+    r"$12345 - 5432 + 135 - 24 = 7091 + (-67)$",
+    r"Thus, $12345 - 5432 + 135 - 24 = 7024$.",
+]
+EX4_SOL = [
+    r"Solution: To retain only the expression to be evaluated on the LHS we need to remove the factor $\left(\frac{8}{9}\right)$. We can do that by dividing both sides by $\left(\frac{8}{9}\right)$.",
+    r"$\left[\left(\frac{35}{113}\right) \times 24 \times 14 \times \left(\frac{8}{9}\right)\right] \div \left(\frac{8}{9}\right) = \frac{94080}{1017} \div \left(\frac{8}{9}\right)$",
+    r"$\left(\frac{35}{113}\right) \times 24 \times 14 \times \left(\frac{8}{9}\right) \times \left(\frac{9}{8}\right) = \frac{94080}{1017} \times \left(\frac{9}{8}\right)$",
+    r"Thus,",
+    r"$\left(\frac{35}{113}\right) \times 24 \times 14 = \frac{11760}{113}$.",
+]
+
+FIVE_X = [
+    r"What can we do so that $5x$ is on one side and the equality between the LHS and the RHS still holds?",
+    r"To retain only $5x$ on the LHS, we need to remove the term $-4$. This can be done by adding $4$ to both sides.",
+    r"Thus, $5x - 4 + 4 = 7 + 4$.",
+    r"Hence, $5x = 11$.",
+    r"To retain only the unknown $x$ on the LHS, we need to remove the factor $5$. This can be done by dividing both sides by $5$.",
+    r"Thus, $\frac{5x}{5} = \frac{11}{5}$.",
+    r"So, $x = \frac{11}{5}$.",
+]
+FIVE_X_CHECK = [
+    r"We can check this by substituting $x$ with the value $\frac{11}{5}$ in the equation $5x - 4 = 7$, and checking if the $\text{LHS} = \text{RHS}$.",
+    r"Substituting $x$ with $\frac{11}{5}$ in the LHS we get,",
+    r"$\text{LHS} = 5\left(\frac{11}{5}\right) - 4$",
+    r"$= 11 - 4$",
+    r"$= 7$",
+    r"This is the same as the RHS.",
+    r"So, $\frac{11}{5}$ is indeed the correct solution to the equation.",
+]
+EX5_SOL = [
+    r"To retain only the unknown term $11y$ on one side, we need to remove the term $-5$. This can be done by subtracting $(-5)$ from both sides.",
+    r"$11y + (-5) - (-5) = 61 - (-5)$.",
+    r"That is,",
+    r"$11y = 66$.",
+    r"We can directly find the value of $y$, seeing that $11 \times 6 = 66$.",
+    r"We can also divide both sides by $11$ to find $y$.",
+    r"$11y \div 11 = 66 \div 11$.",
+    r"So $y = 6$ is the solution to the equation $11y + (-5) = 61$.",
+]
+EX6_BRING = [
+    r"Subtracting $4y$ from both sides, we get",
+    r"$6y + 7 - 4y = 4y + 21 - 4y$.",
+    r"So,",
+    r"$2y + 7 = 21$.",
+]
+EX6_REST = [
+    r"Subtracting $7$ from both sides we get",
+    r"$2y + 7 - 7 = 21 - 7$, which gives",
+    r"$2y = 14$.",
+    r"We can directly find the value of $y$, seeing that $2 \times (7) = 14$.",
+    r"We can also divide both sides by $2$ to find $y$.",
+    r"$2y \div 2 = 14 \div 2$, which gives",
+    r"$y = 7$.",
+]
+U_FIFTEEN = [
+    r"Multiplying both sides by $15$ leaves only $u$ in the LHS -",
+    r"$u = 6 \times 15$",
+    r"$u = 90$.",
+]
+
+CONTENT = {
+    # ============================================================ Module 2
+    "M2.S6.T6": [
+        L("C32", [
+            r"7.2 Solving Equations Systematically",
+            r"How did you solve the various equations framed in the previous section? One way to solve an equation is to substitute different values in place of the letter-number and to check which value makes $\text{LHS} = \text{RHS}$. For example, consider the equation $2n + 1 = 99$.",
+            r"If we substitute $n = 5$, we get $\text{LHS} = 2 \times (5) + 1 = 11$. It is far away from $99$, the RHS.",
+            r"We can try $n = 10$. The LHS is $21$. It is still not equal to $99$.",
+            r"Can we try $n = 30$? The LHS is now $61$, still much lower than $99$.",
+            r"Let us try $n = 40$. The LHS is $81$. We are getting closer to $99$.",
+            r"When $n = 50$, the LHS is $101$. This is just a bit too high.",
+            r"When $n = 49$, the LHS is $99$!",
+            r"Therefore, the solution to the equation $2n + 1 = 99$ is $n = 49$.",
+            r"This method is called the trial and error method.",
+            r"The trial and error method can be inefficient.",
+        ]),
+        L("C33", [
+            r"Recall that in the case of the weighing scale, we didn’t use the trial and error method! For some problems, finding the solution was straightforward. For others, we used the fact that when we remove equal weights from both the plates of a balanced weighing scale, it remains balanced. Do equations have a similar property?",
+            r"Consider an equation $15 + 8 = 23$.",
+            ADD_TEN,
+            SAME_VALUE,
+            r"In the weighing scale problems, we removed equal weights so that all the unknown weights were on only one plate of the scale. This made the problem easier to solve. We can use this same strategy to solve an equation as well! Let us first solve some arithmetic problems.",
+            r"Example $1$: It is known that $14593 - 1459 + 145 - 14 + 88 = 13353$.",
+            EX1_FIND,
+            EX1_NO,
+        ] + EX1_WHY),
+        L("C36", [
+            r"Example $2$: It is known that $23 \times 41 \times 11 \times 8 \times 7 = 5{,}80{,}888$.",
+            EX2_SOL,
+        ]),
+        L("C35", [
+            r"Example $3$: It is known that $12345 - 5432 + 135 - 24 - (-67) = 7091$.",
+        ] + EX3_SOL),
+        L("C34", [
+            r"Example $4$: It is known that $\left(\frac{35}{113}\right) \times 24 \times 14 \times \left(\frac{8}{9}\right) = \frac{94080}{1017}$.",
+        ] + EX4_SOL),
+        L("C37", [
+            SUM_EVIDENT,
+            r"We can use this same strategy to solve an equation as well!",
+        ]),
+    ],
+    "M2.S7.T7": [
+        W(old=("C38", "C39"), label="Trial and error: can 2n + 1 = 99 have another solution", cov="7.2.Q_ways_n",
+          q=[r"Therefore, the solution to the equation $2n + 1 = 99$ is $n = 49$. Can this equation have any other solution?"],
+          steps=[r"For $n = 49$, $\text{LHS} = 2 \times 49 + 1 = 99$.",
+                 r"Each time $n$ goes up by $1$, the LHS goes up by $2$.",
+                 r"So every $n$ bigger than $49$ gives more than $99$, and every $n$ smaller than $49$ gives less than $99$."],
+          answer=r"No. $n = 49$ is the only solution."),
+        W(old=("C40", "C41"), label="Trial and error on 5x - 4 = 7", cov="7.2.Q_trial_5x",
+          q=[r"Try solving $5x - 4 = 7$ using trial and error."],
+          steps=[r"$x = 1$: $\text{LHS} = 5 \times 1 - 4 = 1$, too low.",
+                 r"$x = 2$: $\text{LHS} = 5 \times 2 - 4 = 6$, still too low.",
+                 r"$x = 3$: $\text{LHS} = 5 \times 3 - 4 = 11$, too high.",
+                 r"So the solution is between $2$ and $3$.",
+                 r"$x = 2.5$: $\text{LHS} = 5 \times 2.5 - 4 = 8.5$, too high.",
+                 r"$x = 2.2$: $\text{LHS} = 5 \times 2.2 - 4 = 7$, which equals the RHS."],
+          answer=r"$x = 2.2$, that is, $x = \frac{11}{5}$."),
+        Q(old=None, label="The same operation on both sides of 15 + 8 = 23", cov="7.2.Q_same_op",
+          q=[r"Consider an equation $15 + 8 = 23$. If we add, subtract, multiply or divide the same number on both sides, will it still preserve the equality of LHS and RHS?"],
+          a=[ADD_TEN, SAME_VALUE]),
+    ],
+    "M2.S8.T8": [
+        Q(old=("C50", "C51"), label="Example 1: removing the term 88", cov="7.2.Ex1",
+          q=[r"Example $1$: It is known that $14593 - 1459 + 145 - 14 + 88 = 13353$. What is the value of $14593 - 1459 + 145 - 14$?"],
+          a=[EX1_FIND, EX1_NO]),
+        Q(old=None, label="Example 1: why can we do this", cov="7.2.Ex1_why",
+          q=[r"Example $1$: It is known that $14593 - 1459 + 145 - 14 + 88 = 13353$.",
+             EX1_FIND,
+             EX1_NO,
+             r"Why can we do this?"],
+          a=EX1_WHY),
+        Q(old=None, label="Example 2: removing the factor 7", cov="7.2.Ex2",
+          q=[r"Example $2$: It is known that $23 \times 41 \times 11 \times 8 \times 7 = 5{,}80{,}888$. What is the value of the expression $23 \times 41 \times 11 \times 8$?"],
+          a=[EX2_SOL]),
+        W(old=None, label="Example 2: is this the same as dividing both sides by 7", cov="7.2.Ex2_same",
+          q=[r"Example $2$: It is known that $23 \times 41 \times 11 \times 8 \times 7 = 5{,}80{,}888$.",
+             EX2_SOL,
+             r"Is this the same as dividing both sides by $7$, which removes the factor $7$ and leaves only the expression to be evaluated on the LHS?"],
+          steps=[r"Divide both sides by $7$: $(23 \times 41 \times 11 \times 8 \times 7) \div 7 = 5{,}80{,}888 \div 7$.",
+                 r"On the LHS, multiplying by $7$ and dividing by $7$ undo each other, so only $23 \times 41 \times 11 \times 8$ is left.",
+                 r"On the RHS, $5{,}80{,}888 \div 7 = 82{,}984$."],
+          answer=r"Yes, it is the same. $23 \times 41 \times 11 \times 8 = 82{,}984$."),
+        Q(old=None, label="Example 3: removing the term -(-67)", cov="7.2.Ex3",
+          q=[r"Example $3$: It is known that $12345 - 5432 + 135 - 24 - (-67) = 7091$. What is the value of the expression $12345 - 5432 + 135 - 24$?"],
+          a=EX3_SOL),
+        Q(old=None, label="Example 4: removing the factor 8/9", cov="7.2.Ex4",
+          q=[r"Example $4$: It is known that $\left(\frac{35}{113}\right) \times 24 \times 14 \times \left(\frac{8}{9}\right) = \frac{94080}{1017}$. What is the value of the expression $\left(\frac{35}{113}\right) \times 24 \times 14$?"],
+          a=EX4_SOL),
+    ],
+    "M2.S9.T9": [
+        L("C52", [r"Let us use these ideas to solve the equation $5x - 4 = 7$."] + FIVE_X + FIVE_X_CHECK),
+        L("C53", [r"Example $5$: Solve the equation $11y + (-5) = 61$."] + EX5_SOL),
+        L("C54", [
+            r"Example $6$: Solve $6y + 7 = 4y + 21$.",
+            r"In this equation, expressions with an unknown are on both sides.",
+            r"We have seen how to solve equations when the unknown term is on one side.",
+        ] + EX6_BRING + EX6_REST + [
+            r"Remember, it is always good to check your solution.",
+        ]),
+        L("C55", [
+            SUM_SAME_OP,
+            r"Remember, it is always good to check your solution.",
+        ]),
+    ],
+    "M2.S10.T10": [
+        Q(old=None, label="Solve 5x - 4 = 7", cov="7.2.Q_solve_5x",
+          q=[r"Let us use these ideas to solve the equation $5x - 4 = 7$."],
+          a=FIVE_X),
+        Q(old=None, label="Check that x = 11/5 is the solution", cov="7.2.Q_check_5x",
+          q=[r"$5x - 4 = 7$",
+             r"Can we check that $x = \frac{11}{5}$ is the correct solution to the equation?"],
+          a=FIVE_X_CHECK),
+        Q(old=None, label="Example 5: solve 11y + (-5) = 61", cov="7.2.Ex5",
+          q=[r"Example $5$: Solve the equation $11y + (-5) = 61$."],
+          a=EX5_SOL),
+        W(old=None, label="Example 5: check the solution", cov="7.2.Ex5_check",
+          q=[r"So $y = 6$ is the solution to the equation $11y + (-5) = 61$.",
+             r"Can you check that this solution is correct?"],
+          steps=[r"Put $y = 6$ in the LHS: $11 \times 6 + (-5) = 66 - 5 = 61$.",
+                 r"The RHS is also $61$."],
+          answer=r"Yes. $\text{LHS} = \text{RHS} = 61$, so $y = 6$ is correct."),
+        Q(old=("C56", "C57"), label="Example 6: unknowns on both sides", cov="7.2.Ex6",
+          q=[r"Example $6$: Solve $6y + 7 = 4y + 21$."],
+          a=[r"In this equation, expressions with an unknown are on both sides."] + EX6_BRING + EX6_REST),
+        Q(old=None, label="Example 6: bringing the unknown terms to one side", cov="7.2.Ex6_bring",
+          q=[r"Example $6$: Solve $6y + 7 = 4y + 21$.",
+             r"In this equation, expressions with an unknown are on both sides.",
+             r"We have seen how to solve equations when the unknown term is on one side. What can be done to bring the unknown terms to the same side?"],
+          a=EX6_BRING),
+    ],
+    "M2.S11.T11": [
+        W(old=("C58", "C59"), label="Figure it Out, Q1 (a) to (c)", cov="7.2.FIO1_1abc", figure_it_out=True,
+          q=[r"Solve these equations and check the solutions.",
+             r"(a) $3x - 10 = 35$",
+             r"(b) $5s = 3s$",
+             r"(c) $3u - 7 = 2u + 3$"],
+          steps=[r"(a) Add $10$ to both sides: $3x = 45$. Divide both sides by $3$: $x = 15$.",
+                 r"Check: $3 \times 15 - 10 = 35$.",
+                 r"(b) Subtract $3s$ from both sides: $2s = 0$. Divide both sides by $2$: $s = 0$.",
+                 r"Check: $5 \times 0 = 0$ and $3 \times 0 = 0$.",
+                 r"(c) Subtract $2u$ from both sides: $u - 7 = 3$. Add $7$ to both sides: $u = 10$.",
+                 r"Check: $3 \times 10 - 7 = 23$ and $2 \times 10 + 3 = 23$."],
+          answer=r"(a) $x = 15$ (b) $s = 0$ (c) $u = 10$"),
+        W(old=("C60", "C61"), label="Figure it Out, Q1 (d) and (e)", cov="7.2.FIO1_1de", figure_it_out=True,
+          q=[r"Solve these equations and check the solutions.",
+             r"(d) $4(m + 6) - 8 = 2m - 4$",
+             r"(e) $\frac{u}{15} = 6$"],
+          steps=[r"(d) Open the bracket: $4m + 24 - 8 = 2m - 4$, so $4m + 16 = 2m - 4$.",
+                 r"Subtract $2m$ from both sides: $2m + 16 = -4$. Subtract $16$ from both sides: $2m = -20$, so $m = -10$.",
+                 r"Check: $4(-10 + 6) - 8 = -16 - 8 = -24$ and $2 \times (-10) - 4 = -24$.",
+                 r"(e) Multiply both sides by $15$: $u = 6 \times 15 = 90$.",
+                 r"Check: $\frac{90}{15} = 6$."],
+          answer=r"(d) $m = -10$ (e) $u = 90$"),
+        W(old=("C62", "C63"), label="Figure it Out, Q2", cov="7.2.FIO1_2", figure_it_out=True,
+          q=[r"Frame an equation that has no solution.",
+             r"[Hint: $4$ more than a number, and $5$ more than a number can never be equal!]"],
+          steps=[r"Let the number be $x$. $4$ more than it is $x + 4$, and $5$ more than it is $x + 5$.",
+                 r"Write them as equal: $x + 4 = x + 5$.",
+                 r"Subtract $x$ from both sides: $4 = 5$, which is never true."],
+          answer=r"Sample answer: $x + 4 = x + 5$ has no solution."),
+    ],
+    "M2.S12.T12": [
+        L("C64", [
+            r"The procedure to systematically solve an equation can be made efficient if we make an observation. Consider the equation $11y + (-5) = 61$, which we solved.",
+            r"As the first step, we subtracted $-5$ from both sides to remove the term $-5$.",
+            r"$11y + (-5) - (-5) = 61 - (-5)$.",
+            r"Since this action removes the term $-5$ from the LHS, we could have written this step as:",
+            r"$11y = 61 - (-5)$.",
+            r"Note that we could also have arrived at this step by seeing addition and subtraction as inverse operations, as in the case of Example $1$.",
+            r"Similarly, when we had $11y = 66$, we divided both sides by $11$ to remove the factor $11$ from the LHS.",
+            r"$11y \div 11 = 66 \div 11$.",
+            r"Since this action removes the factor $11$ in the LHS, we can write this step as:",
+            r"$y = 66 \div 11$.",
+            r"Again, we could have arrived at this by seeing multiplication and division as inverse operations, as in the case of Example $2$.",
+            r"Let us write down both these ways of solving an equation.",
+            r"$11y + (-5) = 61$ | $11y + (-5) = 61$",
+            r"$11y + (-5) - (-5) = 61 - (-5)$. | $11y = 61 - (-5)$",
+            r"$11y = 66$ | $11y = 66$",
+            r"$11y \div 11 = 66 \div 11$ | $y = 66 \div 11$",
+            r"$y = 6$ | $y = 6$",
+        ]),
+        L("C65", [
+            r"Let us consider another equation that we solved earlier.",
+            r"$6y + 7 = 4y + 21$ | $6y + 7 = 4y + 21$",
+            r"$6y + 7 - 4y = 4y + 21 - 4y$ | $6y + 7 - 4y = 21$",
+            r"$2y + 7 = 21$ | $2y + 7 = 21$",
+            r"$2y + 7 - 7 = 21 - 7$ | $2y = 21 - 7$",
+            r"$2y = 14$. | $2y = 14$.",
+            r"$2y \div 2 = 14 \div 2$ | $y = 14 \div 2$",
+            r"$y = 7$ | $y = 7$",
+        ]),
+        L("C66", U_FIFTEEN + [
+            r"Thus, we can make the following observations -",
+            r"(a) When a term that is added or subtracted on one side of an equation is removed from that side, its additive inverse should appear as a term on the other side for the equality to hold. For example, $2y + 7 = 21$ becomes $2y = 21 - 7$.",
+            r"(b) If one side of an equation is the product of two or more numbers or expressions, and we remove one of the factors, then the other side should be divided by this factor for the equality to hold. For example, $2y = 14$ becomes $y = 14 \div 2$.",
+            r"(c) If one side of an equation is the quotient of two numbers or expressions, and we remove the divisor, then the other side should be multiplied by this divisor for the equality to hold. For example, $\frac{u}{15} = 6$ becomes $u = 6 \times 15$.",
+        ]),
+        L("C67", [
+            r"The procedure to systematically solve an equation can be made efficient if we make an observation.",
+            SUM_EVIDENT,
+        ]),
+    ],
+    "M2.S13.T13": [
+        Q(old=None, label="What happens in cases like u/15 = 6", cov="7.2.Q_u15",
+          q=[r"What happens in cases like $\frac{u}{15} = 6$?"],
+          a=U_FIFTEEN),
+    ],
+}

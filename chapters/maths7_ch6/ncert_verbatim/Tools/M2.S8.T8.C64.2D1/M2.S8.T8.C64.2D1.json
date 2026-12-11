@@ -1,0 +1,800 @@
+{
+  "toolId": "M2.S8.T8.C64.2D1",
+  "toolKey": "tool_expression_parity_machine",
+  "title": "Expression Parity Machine",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M2.S8.T8.C64",
+  "conceptIds": [
+    "M2.S8.T8.C64"
+  ],
+  "objectiveIds": [],
+  "description": "Expression Parity Machine. One idea: whether an expression is always even, always odd or either depends only on the parity of its parts. A belt feeds n = 1 to 10 into a machine box holding an expression (a × n + b or a × n − b); its output cards are coloured odd (orange) or even (blue); the verdict panel (Always even, Always odd, Either) is the answer surface of a verdict item. Grids are an item kind: the sides are given, the child chooses odd or even before the squares are counted, then the rows pair off, the leftover row pairs its squares and a leftover square glows. One flow: the intro, then a session of 8 book items on the difficulty ladder (the verdict on 100p and 48w − 2; grids (b) 42 × 78 and (c) 135 × 654; build an always-odd and an either expression on the dials; tap the even numbers up to 20 that 6k + 2 misses; Q10 (b) and (c) true or false), then Finish and the celebration. Without an injected bank the tool draws from its authored bank of 16 book items, which adds grids 3 × 3 and 3 × 4, grid (a) 27 × 13, the 3n + 4 table, the nth even number, the 100th odd number, the nth odd number and Q10 (a) and (d).",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.2 'Small Squares in Grids' and 'Parity of Expressions' (book file gegp106.pdf, pp.131-133), and Figure it Out (end of chapter) Q10 (p.144). Plan cbse_eng_maths7_ch6 v51, topic M2.S4.T4 'Parity of Products and Expressions', the one Doer tool of the topic, placed at its end after the concept has been taught.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: every question of the session is answered and the student presses Finish. With props.defaults the session is the 8 book items on the ladder: Easy the verdict on 100p and 48w − 2, grid (b), the always-odd build; Medium the either build, grid (c), the 6k + 2 misses; Hard Q10 (b) and (c).",
+    "Every letter starts at 1 (n = 1, 2, 3, …), the book's own convention for 6k + 2 (k = 1, 2, 3, ...). It is printed in every machine box. Under it 2p + 1 never gives 1, which is why Q10 (c) is false (the answer key agrees)."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Parity of Products and Expressions (6.2), after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only; a hosted mount opens straight on question 1)",
+      "walk (the questions, one per step)",
+      "finish (the celebration)"
+    ],
+    "session": "sessionSize questions (8 from props.defaults) drawn from the injected bank, else from the 16-row authored bank, on the ladder Easy → Medium → Hard",
+    "surface": "each item's own answer surface: the verdict panel, True / False, Odd / Even chips, the dials, the even-number chips 2 to 20, an option list or the keypad",
+    "tries": "two tries per question, then the answer is shown (a build is never set for the child: one example appears beside the dials)",
+    "doneWhen": "the last question is answered and Finish is pressed",
+    "finish": "Finish opens the celebration: confetti, the Well done card with stars and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "walkthrough": "{active, mode, index, total, complete}: the session's progress",
+      "mode": "always 'practice' (there are no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index, 0 to sessionSize minus 1 (-1 on the intro)",
+      "questionKind": "'option-label' (verdict, grid, option row) | 'yes-no' (Q10 true/false, yes/no row) | 'sequence' (build, misses) | 'integer' (keypad row) | 'none'",
+      "currentQuestionText": "the task as drawn",
+      "truth": "the tool-computed answer of the current item; null until it is checked",
+      "solutionLines": "the worked lines of the current item; [] until it is checked",
+      "coefA": "the number before the letter of the first machine (the dial a in a build)",
+      "sign": "'+' or '-'",
+      "coefB": "the number added or taken away (the dial b)",
+      "outputs": "the output cards of each machine, a row per expression (v = 1 to 10); null while the cards are not out",
+      "verdict": "'even' | 'odd' | 'either' once the item is checked, else null",
+      "gridRows": "rows of the grid on screen",
+      "gridCols": "columns of the grid on screen",
+      "challengeIndex": "the step index",
+      "expressions": "the expressions on the machines, as printed",
+      "letterValues": "the values on the belt",
+      "outputParities": "each card's parity",
+      "grids": "the grids on screen [rows, columns]",
+      "gridProducts": "their numbers of small squares, once open",
+      "gridParities": "their parities, once open",
+      "visibleNumbers": "every number the class can read",
+      "printedValues": "the same",
+      "chosen": "the answer selected, not yet checked",
+      "tapped": "the misses item: the numbers tapped",
+      "ran": "the conveyor has run",
+      "highlighted": "the value (or leftover) the teacher highlighted, or null",
+      "revealed": "the current item has been checked (same as checked)",
+      "checked": "the question has been graded",
+      "phaseDone": "the question is closed (answered, or shown after two tries)",
+      "score": "questions answered right (either try)",
+      "points": "points",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: they choose, set the dials, tap, type and press Check, Next and Finish. The teacher agent moves between steps, highlights, hints and talks; it never answers for the student.",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state; args: none (fields in sharedState.fields)",
+      "gotoStep(index) - the ABSOLUTE step (question) of the session, clamped, never throws; leaves the intro and the celebration and draws that question; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1); args: none (prefer gotoStep(index))",
+      "prev() - gotoStep(index - 1); args: none (prefer gotoStep(index))",
+      "reveal() - shows the answer of the open question (scored as missed): a build shows one example beside the dials, every other item opens its evidence and closes; args: none",
+      "select(value) - chooses an answer for the current item, as a tap would; a value already tried is refused; args: value in validIds.select (by item kind)",
+      "submit() - grades the chosen answer (Check): two tries, then the answer; args: none",
+      "reset() - clears the session back to the start and re-arms the finished event; args: none",
+      "start() - leaves the intro for question 1 (only on the intro); args: none",
+      "hint() - the next hint rung, then toggles the working card; the first use costs 50 points; args: none",
+      "say(text) - shows a line of teacher talk on the tool; args: text, a short string",
+      "highlight(target) - rings one card value on a machine, or the leftover square on a grid; args: target in validIds.highlightTargets",
+      "run() - runs the conveyor on a machine item (verdict, true/false, build, misses): the output cards drop in; args: none",
+      "finish() - on the last question once it is closed, opens the celebration and fires finished once; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(name, value) - setParam('muted', true|false) mutes or unmutes the sound; args: name 'muted', value a boolean"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool: they answer every question. To move to a question use the absolute gotoStep(index), 0 to sessionSize minus 1; never next() where an index works. On a machine you may highlight(n) one card, or highlight('leftover') on a grid, to point while you ask a question. Do not answer for the student; you may give one hint with hint(). The student presses Finish on the last question."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro)",
+      "effect": "opens question 1"
+    },
+    {
+      "control": "the step dots, under the stage while a question is open",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "Run (on the belt of a machine item)",
+      "effect": "runs the conveyor: the output cards drop in, orange for odd and blue for even"
+    },
+    {
+      "control": "Always even / Always odd / Either (verdict item)",
+      "effect": "chooses a verdict"
+    },
+    {
+      "control": "True / False (Q10 statements)",
+      "effect": "chooses an answer"
+    },
+    {
+      "control": "Odd / Even (grid items and parity rows)",
+      "effect": "chooses a parity before the squares are counted"
+    },
+    {
+      "control": "Yes / No (a bank row with a yes/no answer)",
+      "effect": "chooses an answer"
+    },
+    {
+      "control": "the option list, one per row (a statement or formula row)",
+      "effect": "chooses one option"
+    },
+    {
+      "control": "the dials: − and + on the number before n, + or −, − and + on the number after (build items)",
+      "effect": "sets the expression; the cards clear until Run"
+    },
+    {
+      "control": "the even number chips 2 to 20 (the 6k + 2 item)",
+      "effect": "taps a number in or out of the answer"
+    },
+    {
+      "control": "the keypad: digits 0 to 9, clear and enter (a number row such as the 100th odd number)",
+      "effect": "types the answer; enter checks it"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the answer: two tries, then the answer"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use costs 50 points"
+    },
+    {
+      "control": "the sound toggle",
+      "effect": "turns the sound effects on or off"
+    },
+    {
+      "control": "home",
+      "effect": "back to the intro (to question 1 when hosted)"
+    },
+    {
+      "control": "Next / Finish, after a question is answered",
+      "effect": "the next question; Finish on the last one opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "verdict": [
+        "even",
+        "odd",
+        "either"
+      ],
+      "trueFalse": [
+        "true",
+        "false"
+      ],
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "build": "[a, sign, b]: a 1 to 12, sign '+' or '-', b 0 to 12 (with '-', at most a - 1)",
+      "misses": "an array of the even numbers 2 to 20 tapped",
+      "bankRow": "'odd'/'even', 'yes'/'no', 'true'/'false', an integer 0 to 999, or 'o0', 'o1', … for an option row (the option's index in its authored order; the option's own text also works for a plain-text option)"
+    },
+    "setters": {
+      "setLang": [
+        "en",
+        "hi",
+        "gu"
+      ],
+      "setParam": {
+        "muted": [
+          true,
+          false
+        ]
+      }
+    },
+    "highlightTargets": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "leftover",
+      "none"
+    ],
+    "judgedKeys": [
+      "chosen",
+      "coefA",
+      "sign",
+      "coefB",
+      "tapped"
+    ],
+    "expressions": {
+      "e3n4": "3n + 4",
+      "e2n": "2n",
+      "e2n1": "2n − 1",
+      "e100p": "100p",
+      "e48w": "48w − 2",
+      "e6k": "6k + 2",
+      "e4m": "4m − 1",
+      "e6j": "6j − 4",
+      "e2p": "2p + 1",
+      "e2q": "2q − 1",
+      "e2f": "2f + 3"
+    },
+    "numericDomains": {
+      "letter": {
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "integer": true,
+        "note": "every letter starts at 1 (n = 1, 2, 3, …)"
+      },
+      "dialA": {
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "integer": true
+      },
+      "dialB": {
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "integer": true,
+        "note": "with '-', at most a - 1, so the first card is at least 1"
+      },
+      "keypad": {
+        "min": 0,
+        "max": 999,
+        "step": 1,
+        "integer": true
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "A grid of r rows and c columns: pair the rows; if r is odd one row is left; pair its squares; if c is odd one square is left. So it is odd only when both sides are odd. An expression a × n ± b: a × n is even for every n when a is even, and follows n when a is odd; adding or taking away b keeps the parity when b is even and flips it when b is odd. So: a even, b even: always even; a even, b odd: always odd; a odd: either.",
+    "ground_truth": "exVerdict(e) = the parities of a × n ± b over n = 1 to 10 (a × n ± b has period 2 in n, so n = 1 and 2 already decide it); gridPar(r, c) = odd only when r and c are both odd; missingOf(exprs, parity) = the numbers of that parity up to 20 that not every expression makes for n = 1, 2, 3, ….",
+    "practice": "The verdict item is right when it is Always even (100p and 48w − 2 both). A grid is right when its parity is: (b) 42 × 78 even, (c) 135 × 654 even. A build is right when the expression on the dials is always odd (a even, b odd) or either (a odd). The 6k + 2 item is right when exactly 2, 4, 6, 10, 12, 16, 18 are tapped. Q10 (b) and (c) are both False. In the authored fallback: the grid rule is 'When both sides are odd'; grid (a) 27 × 13 is odd; 3n + 4 is Either; the nth even number is 2n; the 100th odd number is 199; the nth odd number is 2n − 1; Q10 (a) is True and (d) False. An option row is right when select('o<i>') names its answer's index. An injected bank row is graded by its answer's shape, the parity recomputed from the grid or the product its question names.",
+    "items": [
+      {
+        "id": "P.even_examples",
+        "source": "NCERT 6.2 p.132, always even: 100p and 48w − 2",
+        "question": "Come up with an expression that always has even parity. Some examples are: 100p and 48w − 2.",
+        "answer": "Always even"
+      },
+      {
+        "id": "P.grid_b",
+        "source": "NCERT 6.2 p.132, grid (b)",
+        "question": "Find the parity of the number of small squares in these grids: (b) 42 × 78",
+        "answer": "even"
+      },
+      {
+        "id": "P.build_odd",
+        "source": "NCERT 6.2 p.132, expressions that always have odd parity",
+        "question": "Come up with expressions that always have odd parity.",
+        "answer": "a × n + b with a even and b odd, e.g. 2n + 1"
+      },
+      {
+        "id": "P.build_either",
+        "source": "NCERT 6.2 p.132, expressions like 3n + 4 with either parity",
+        "question": "Come up with other expressions, like 3n + 4, which could have either odd or even parity.",
+        "answer": "a × n ± b with a odd, e.g. 5n + 2"
+      },
+      {
+        "id": "P.grid_c",
+        "source": "NCERT 6.2 p.132, grid (c)",
+        "question": "Find the parity of the number of small squares in these grids: (c) 135 × 654",
+        "answer": "even"
+      },
+      {
+        "id": "P.misses_6k",
+        "source": "NCERT 6.2 p.132, 6k + 2 misses many even numbers",
+        "question": "The expression 6k + 2 evaluates to 8, 14, 20, … (for k = 1, 2, 3, …): many even numbers are missing.",
+        "answer": "2, 4, 6, 10, 12, 16, 18"
+      },
+      {
+        "id": "P.q10b",
+        "source": "NCERT Figure it Out (end) Q10(b), p.144",
+        "question": "Identify the statements that are true. (b) All even numbers can be expressed as 6j − 4.",
+        "answer": "False"
+      },
+      {
+        "id": "P.q10c",
+        "source": "NCERT Figure it Out (end) Q10(c), p.144",
+        "question": "Identify the statements that are true. (c) Both expressions 2p + 1 and 2q − 1 describe all odd numbers.",
+        "answer": "False"
+      },
+      {
+        "id": "A.grid_rule",
+        "source": "NCERT 6.2 p.132, grids 3 × 3 and 3 × 4",
+        "question": "Given the dimensions of a grid, can you tell the parity of the number of small squares without calculating the product? When is the number of small squares odd?",
+        "answer": "When both sides are odd (option o1)",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.grid_a",
+        "source": "NCERT 6.2 p.132, grid (a)",
+        "question": "Find the parity of the number of small squares in these grids: (a) 27 × 13",
+        "answer": "odd",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.v3n4",
+        "source": "NCERT 6.2 p.132, the table for 3n + 4",
+        "question": "Consider the algebraic expression: 3n + 4. For different values of n, is it always even, always odd, or either?",
+        "answer": "Either",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.nth_even",
+        "source": "NCERT 6.2 p.132, the nth even number",
+        "question": "What would be the nth term for multiples of 2? Or, what is the nth even number?",
+        "answer": "2n (option o2)",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.hundredth",
+        "source": "NCERT 6.2 pp.132-133, the 100th even and odd numbers",
+        "question": "What is the 100th odd number? To answer this question, consider the following question: What is the 100th even number?",
+        "answer": "199 (the 100th even number is 200)",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.nth_odd",
+        "source": "NCERT 6.2 p.133, the nth odd number",
+        "question": "Write a formula to find the nth odd number.",
+        "answer": "2n − 1 (option o2)",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.q10a",
+        "source": "NCERT Figure it Out (end) Q10(a), p.144",
+        "question": "(a) The expression 4m − 1 always gives odd numbers.",
+        "answer": "True",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      },
+      {
+        "id": "A.q10d",
+        "source": "NCERT Figure it Out (end) Q10(d), p.144",
+        "question": "(d) The expression 2f + 3 gives both even and odd numbers.",
+        "answer": "False",
+        "note": "authored fallback only (served when no bank is injected; props.defaults does not carry it)"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_expression_parity.py from the DATA block in the tsx, including every dial setting and the 30 + 33 rows of the file bank that may be injected."
+  },
+  "answerSurface": {
+    "shapes": [
+      "option-label",
+      "yes-no",
+      "sequence",
+      "integer"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "Always even",
+      "Always odd",
+      "Either",
+      "True",
+      "False",
+      "Odd",
+      "Even",
+      "Yes",
+      "No",
+      "When at least one side is odd",
+      "When both sides are odd",
+      "We cannot tell without multiplying",
+      "n + 2",
+      "2n + 1",
+      "2n",
+      "4n − 2",
+      "3n − 2",
+      "2n − 1"
+    ],
+    "note": "option-label: the verdict panel (Always even / Always odd / Either), the Odd / Even chips of a grid and the one-per-row option list (the grid rule; the nth even and nth odd formulas); yes-no: True / False for Q10 (and Yes / No for a bank row). sequence: a build on the dials, select([a, sign, b]), and the set of even numbers tapped for 6k + 2, select([2, 4, …]); both are graded from the tool's own rule, not a fixed list. integer: the keypad (the 100th odd number, or an injected row whose answer is a number). An injected row with statement options gets the same option list, with its own strings."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every number is a whole number; exact integer equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current question",
+      "detail": "{ mode: 'practice', index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{ id, index, correct, answer }"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a question is closed (answered, or shown after two tries)",
+      "detail": "{ mode: 'practice', index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last question of the session is closed (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "a dial turns or the conveyor runs",
+      "detail": "{ coefA, sign, coefB } or { ran, outputs }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last question (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S8.T8.C64.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount, only from Finish on the last question; play again and home do not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "In a 3 × 3 grid there are 9 small squares (odd); in a 3 × 4 grid 12 (even). (6.2 p.131)",
+    "A grid's number of small squares is odd only when both sides are odd: pair the rows, then the squares of a leftover row. (answer key, PDF p.23: even if at least one side is even, odd if both are odd)",
+    "27 × 13 = 351 odd, 42 × 78 = 3276 even, 135 × 654 = 88,290 even. (6.2 p.132; answer key: odd, even, even)",
+    "3n + 4: n = 3 gives 13 (odd), n = 8 gives 28 (even), n = 10 gives 34 (even). (6.2 p.132, the table)",
+    "a × n ± b has period 2 in n (adding 2 to n adds 2a, which is even), so its parity over n = 1 and 2 decides it for every n: the 10 cards are an exact verdict.",
+    "100p and 48w − 2 are always even. (6.2 p.132)",
+    "6k + 2 (k = 1, 2, 3, …) gives 8, 14, 20, …; up to 20 it misses 2, 4, 6, 10, 12, 16, 18. (6.2 p.132)",
+    "The nth even number is 2n; the 100th is 200; the nth odd number is 2n − 1; the 100th is 199. (6.2 pp.132-133)",
+    "Q10: (a) 4m − 1 always odd: True; (b) 6j − 4 gives 2, 8, 14, … (never 4): False; (c) with p, q = 1, 2, 3, …, 2p + 1 gives 3, 5, 7, … and never 1, so only 2q − 1 lists all odd numbers: False; (d) 2f + 3 is always odd: False. (p.144; answer key p.32: True, False, False, False)"
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: everything on this stage carries a number or is the machine, so it is all SVG (section 16). TOOL_IMAGES is empty, so imagePrompts declares nothing.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.even_examples",
+          "kind": "verdict",
+          "exprs": [
+            "e100p",
+            "e48w"
+          ],
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 p.132, always even: 100p and 48w − 2",
+          "question": "Come up with an expression that always has even parity. Some examples are: 100p and 48w − 2.",
+          "answer": "Always even",
+          "hints": [
+            "h.verdict1",
+            "h.verdict2",
+            "h.verdict3"
+          ],
+          "steps": [
+            "100 is even, so 100p is even for every p",
+            "48 is even, so 48w is even; even − even = even, so 48w − 2 is even",
+            "Both are Always even",
+            "More like them: 2n + 4, 4n + 6, 10n − 8: an even number before the letter, an even number added or taken away"
+          ]
+        },
+        {
+          "id": "P.grid_b",
+          "kind": "grid",
+          "letter": "b",
+          "sides": [
+            42,
+            78
+          ],
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 p.132, grid (b)",
+          "question": "Find the parity of the number of small squares in these grids: (b) 42 × 78",
+          "answer": "even",
+          "hints": [
+            "h.gridB1",
+            "h.gridB2"
+          ],
+          "steps": [
+            "42 rows: 21 pairs of rows, none left over",
+            "Every square is in a pair, so the number is even",
+            "Check: 42 × 78 = 3276, even"
+          ]
+        },
+        {
+          "id": "P.build_odd",
+          "kind": "build",
+          "rule": "odd",
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 p.132, expressions that always have odd parity",
+          "question": "Come up with expressions that always have odd parity.",
+          "answer": "a × n + b with a even and b odd, e.g. 2n + 1",
+          "hints": [
+            "h.odd1",
+            "h.odd2",
+            "h.odd3"
+          ],
+          "steps": [
+            "Make the number before n even: a × n is then even for every n",
+            "Add an odd number: even + odd = odd",
+            "For example 2n + 1: 3, 5, 7, … always odd"
+          ]
+        },
+        {
+          "id": "P.build_either",
+          "kind": "build",
+          "rule": "either",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 p.132, expressions like 3n + 4 with either parity",
+          "question": "Come up with other expressions, like 3n + 4, which could have either odd or even parity.",
+          "answer": "a × n ± b with a odd, e.g. 5n + 2",
+          "hints": [
+            "h.either1",
+            "h.either2"
+          ],
+          "steps": [
+            "With the number before n odd, a × n is odd for odd n and even for even n",
+            "Adding the same b to both keeps them of different parity",
+            "For example 5n + 2: 7, 12, 17, 22, … either"
+          ]
+        },
+        {
+          "id": "P.grid_c",
+          "kind": "grid",
+          "letter": "c",
+          "sides": [
+            135,
+            654
+          ],
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 p.132, grid (c)",
+          "question": "Find the parity of the number of small squares in these grids: (c) 135 × 654",
+          "answer": "even",
+          "hints": [
+            "h.gridC1",
+            "h.gridC2"
+          ],
+          "steps": [
+            "135 rows: 67 pairs of rows, 1 row left over",
+            "That row has 654 squares: 327 pairs, none left over",
+            "Every square is in a pair, so the number is even",
+            "Check: 135 × 654 = 88,290, even"
+          ]
+        },
+        {
+          "id": "P.misses_6k",
+          "kind": "misses",
+          "exprs": [
+            "e6k"
+          ],
+          "par": "even",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 p.132, 6k + 2 misses many even numbers",
+          "question": "The expression 6k + 2 evaluates to 8, 14, 20, … (for k = 1, 2, 3, …): many even numbers are missing.",
+          "answer": "2, 4, 6, 10, 12, 16, 18",
+          "hints": [
+            "h.misses1",
+            "h.misses2"
+          ],
+          "steps": [
+            "k = 1, 2, 3 give 6 + 2 = 8, 12 + 2 = 14, 18 + 2 = 20",
+            "Up to 20 the expression makes only 8, 14 and 20",
+            "Missed: 2, 4, 6, 10, 12, 16, 18"
+          ]
+        },
+        {
+          "id": "P.q10b",
+          "kind": "tf",
+          "letter": "b",
+          "claim": "all",
+          "exprs": [
+            "e6j"
+          ],
+          "target": "even",
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out (end) Q10(b), p.144",
+          "question": "Identify the statements that are true. (b) All even numbers can be expressed as 6j − 4.",
+          "answer": "False",
+          "hints": [
+            "h.q10b1",
+            "h.q10b2"
+          ],
+          "steps": [
+            "j = 1, 2, 3, … gives 2, 8, 14, 20, …: each 6 more",
+            "4, 6, 10, 12, … are even but never appear",
+            "So not all even numbers are 6j − 4: false"
+          ]
+        },
+        {
+          "id": "P.q10c",
+          "kind": "tf",
+          "letter": "c",
+          "claim": "all",
+          "exprs": [
+            "e2p",
+            "e2q"
+          ],
+          "target": "odd",
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out (end) Q10(c), p.144",
+          "question": "Identify the statements that are true. (c) Both expressions 2p + 1 and 2q − 1 describe all odd numbers.",
+          "answer": "False",
+          "hints": [
+            "h.q10c1",
+            "h.q10c2"
+          ],
+          "steps": [
+            "p = 1, 2, 3, … gives 2p + 1 = 3, 5, 7, …",
+            "q = 1, 2, 3, … gives 2q − 1 = 1, 3, 5, …",
+            "2p + 1 never gives 1, so only 2q − 1 describes all odd numbers: false"
+          ]
+        }
+      ],
+      "sessionSize": 8
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md, on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to the no-modes flow: intro, the questions, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.2 pp.131-133 and Figure it Out Q10 p.144, with its appended answer key. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows), so the book items are authored as the bank (props.defaults).",
+    "DOMAIN: every letter starts at 1 (n = 1, 2, 3, …), the book's own convention ('for k = 1, 2, 3, ...'), printed in every machine box. Under it Q10 (c) is False (2p + 1 never gives 1), which matches the answer key; with p = 0 allowed it would be True.",
+    "RISK (open decision for the lead): the pipeline's file bank answers this slot by concept code with the older 'Grid Row Pairing Sweeper' rows (tool_questions_all/gegp106__tool_m2s4t4c4.json: a 30-row worked bank, 30 practice). If production injects them, they WIN over both props.defaults and the authored bank, and none of the 16 book items is served. What the class then sees: the session serves those rows on their own scenes, graded by answer shape: 20 rows 'odd'/'even' get Odd / Even chips with the grid ('12 rows and 15 columns') or the numbers of the product ('185 x 429', '24 x 53 + 38 x 67') drawn and coloured by parity after Check; 5 rows with a statement answer ('The other side must be odd', 'It is impossible, ...') get a one-per-row list of the 4 statements of that family (two rows carry no options, so the list is built from the same-method rows of the set); 5 rows with a count ('How many of them hold an odd number of small squares?') get the keypad and four grid chips that take their parity after Check. Every row's computed answer was checked against the bank by the check script.",
+    "AUTHORED vs INJECTED: props.defaults injects the 8 P.* rows, so the preview, the CV and the probes serve those 8. The 8 A.* rows (grid rule, grid (a), 3n + 4, nth even, 100th odd, nth odd, Q10 (a), (d)) exist only in the authored bank and are served only when no bank is injected. props.defaults also still carries a learnQuestions key, which the tool ignores; it was left as is because props.defaults is frozen.",
+    "The verdict panel (Always even / Always odd / Either) is a live control in the verdict item. A build's verdict is not shown before Check (the cards are the evidence).",
+    "NOT BUILT (open decision for the user): the brief's grid tab 'with adjustable sides' / 'set the sides'. Grids are an item kind whose sides come from the book (27 × 13, 42 × 78, 135 × 654) or from an injected row; the child predicts odd or even before the squares are counted, then the pairing and the leftover square show. A free 'set the sides' control would need a question the book does not ask.",
+    "The book's 'Try to find more' (always-even expressions) and 'Come up with ...' prompts are open: the always-odd and either builds accept every right expression on the dials; the always-even case is the 100p / 48w − 2 verdict.",
+    "Answer key conflict (reported, not changed): the key (book p.24) lists 2n + 4 and 4n + 6 as examples under 'expressions which could have either odd or even parity', but both are always even (and (5n − 2), n + 4 under its 'n even' case are either). The tool follows the maths.",
+    "8 step dots at a 49.5-unit pitch are 21 px apart on the 844x390 phone, under the 28 px floor (the prompt shrinks the pitch for 7-8 dots).",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.2 p.131 'In a 3 × 3 grid, there are 9 small squares, which is an odd number. Meanwhile, in a 3 × 4 grid, there are 12 small squares, which is an even number.' (figure)",
+      "where": "A.grid_rule (Easy), both grids drawn and paired off; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "9 odd, 12 even"
+    },
+    {
+      "item": "6.2 p.131 'Given the dimensions of a grid, can you tell the parity of the number of small squares without calculating the product?'",
+      "where": "A.grid_rule (Easy), option row; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "odd only when both sides are odd (option o1)"
+    },
+    {
+      "item": "6.2 p.132 'Find the parity of the number of small squares in these grids: (a) 27 × 13'",
+      "where": "A.grid_a (Easy); authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "odd"
+    },
+    {
+      "item": "6.2 p.132 grid (b) 42 × 78",
+      "where": "P.grid_b (Easy), props.defaults and the authored bank",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 p.132 grid (c) 135 × 654",
+      "where": "P.grid_c (Medium), props.defaults and the authored bank",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 p.132 'Consider the algebraic expression: 3n + 4' and its table (n = 3, 8, 10: 13 odd, 28 even, 34 even)",
+      "where": "A.v3n4 (Medium), verdict on the machine with n = 3, 8, 10 marked; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "Either"
+    },
+    {
+      "item": "6.2 p.132 'Come up with an expression that always has even parity. Some examples are: 100p and 48w – 2. Try to find more.'",
+      "where": "P.even_examples (Easy), props.defaults and the authored bank: the verdict on 100p and 48w − 2; more always-even expressions (2n + 4, 4n + 6, 10n − 8) in its working card",
+      "answer": "Always even"
+    },
+    {
+      "item": "6.2 p.132 'Come up with expressions that always have odd parity.'",
+      "where": "P.build_odd (Easy), props.defaults and the authored bank: build on the dials",
+      "answer": "any a × n + b with a even and b odd, e.g. 2n + 1"
+    },
+    {
+      "item": "6.2 p.132 'Come up with other expressions, like 3n + 4, which could have either odd or even parity.'",
+      "where": "P.build_either (Medium), props.defaults and the authored bank: build on the dials",
+      "answer": "any a × n ± b with a odd, e.g. 5n + 2"
+    },
+    {
+      "item": "6.2 p.132 'The expression 6k + 2 evaluates to 8, 14, 20,... (for k = 1, 2, 3,...) — many even numbers are missing.'",
+      "where": "P.misses_6k (Medium), props.defaults and the authored bank: tap the even numbers up to 20 it misses",
+      "answer": "2, 4, 6, 10, 12, 16, 18"
+    },
+    {
+      "item": "6.2 p.132 'Are there expressions using which we can list all the even numbers? Hint: All even numbers have a factor 2.'",
+      "where": "A.nth_even (Easy), option row; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "2n"
+    },
+    {
+      "item": "6.2 p.132 'Are there expressions using which we can list all odd numbers?'",
+      "where": "A.nth_odd (Medium), option row; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "2n − 1"
+    },
+    {
+      "item": "6.2 p.132 'What would be the nth term for multiples of 2? Or, what is the nth even number?'",
+      "where": "A.nth_even (Easy), option row; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "2n (option o2)"
+    },
+    {
+      "item": "6.2 pp.132-133 'What is the 100th odd number?' with 'What is the 100th even number?'",
+      "where": "A.hundredth (Medium), keypad; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "199 (the 100th even number is 200)"
+    },
+    {
+      "item": "6.2 p.133 'Write a formula to find the nth odd number.'",
+      "where": "A.nth_odd (Medium), option row; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "2n − 1 (option o2)"
+    },
+    {
+      "item": "Figure it Out (end) Q10(a) 'The expression 4m – 1 always gives odd numbers.'",
+      "where": "A.q10a (Medium), True / False; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "True"
+    },
+    {
+      "item": "Figure it Out (end) Q10(b) 'All even numbers can be expressed as 6j – 4.'",
+      "where": "P.q10b (Hard), props.defaults and the authored bank",
+      "answer": "False"
+    },
+    {
+      "item": "Figure it Out (end) Q10(c) 'Both expressions 2p + 1 and 2q – 1 describe all odd numbers.'",
+      "where": "P.q10c (Hard), props.defaults and the authored bank; the domain p, q = 1, 2, 3, … is on screen",
+      "answer": "False (2p + 1 never gives 1)"
+    },
+    {
+      "item": "Figure it Out (end) Q10(d) 'The expression 2f + 3 gives both even and odd numbers.'",
+      "where": "A.q10d (Hard), True / False; authored fallback only (served when no bank is injected; props.defaults does not carry it)",
+      "answer": "False"
+    }
+  ]
+}

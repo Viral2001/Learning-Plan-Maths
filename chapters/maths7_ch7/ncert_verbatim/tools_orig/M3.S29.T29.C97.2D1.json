@@ -1,0 +1,166 @@
+{
+  "id": "M3.S29.T29.C100.2D1",
+  "type": "2d_tool",
+  "title": "Altitude Explorer",
+  "context": "Class 7 NCERT Ganita Prakash ch 7 A Tale of Three Intersecting Lines (Altitudes and Kinds of Triangles). Slide the set square. Draw the altitudes. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_altitude_explorer",
+  "tool_name": "Altitude Explorer",
+  "concept_id": "M3.S29.T29.C100",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Altitude Explorer. Slide the set square. Draw the altitudes. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The altitude from a vertex is the perpendicular to the line of the opposite side; it falls inside for an acute triangle, along a side for a right triangle and outside for an obtuse triangle.",
+    "title": "Altitude Explorer",
+    "screen": "A triangle with draggable vertices; a set square that slides along the chosen base; the altitude from the top vertex with a right-angle mark; the base line extended when needed.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_altitude_explorer",
+    "feedback": [
+      "The right-angle mark shows at the foot of each altitude.",
+      "The base is extended with a dotted line when the foot is outside.",
+      "A side that is an altitude is highlighted."
+    ],
+    "done_when": "All six cards are done with the altitude foot placed correctly.",
+    "challenges": [
+      "An acute triangle: all three altitudes lie inside.",
+      "A right triangle: two altitudes are sides.",
+      "An obtuse triangle: the altitude from the top falls outside.",
+      "Draw the altitude from the obtuse vertex.",
+      "Pick the base that makes the altitude shortest.",
+      "Draw all three altitudes of one triangle."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which line must the altitude be perpendicular to?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Slide the set square along the base line until it touches the top vertex."
+      },
+      {
+        "rung": "specific",
+        "text": "If the foot would fall beyond the base, extend the base."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The altitude is drawn for this card and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "vertices",
+      "base",
+      "foot",
+      "extended",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Pick a base and slide the set square to the top vertex.",
+      "Draw the altitude and see where its foot lands.",
+      "Drag a vertex to make the triangle acute, right or obtuse.",
+      "Choose a different base and draw its altitude."
+    ],
+    "misconceptions": [
+      "M_ALTITUDE_INSIDE"
+    ],
+    "tool_questions": [
+      "An acute triangle: all three altitudes lie inside.",
+      "A right triangle: two altitudes are sides.",
+      "An obtuse triangle: the altitude from the top falls outside.",
+      "Draw the altitude from the obtuse vertex.",
+      "Pick the base that makes the altitude shortest.",
+      "Draw all three altitudes of one triangle."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S29.T29.C100",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The altitude from a vertex is the perpendicular to the line of the opposite side; it falls inside for an acute triangle, along a side for a right triangle and outside for an obtuse triangle.",
+  "toolId": "M3.S29.T29.C100.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S29.T29.C100.2D1', toolKey: 'altitude_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S29.T29.C100.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

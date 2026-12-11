@@ -1,0 +1,170 @@
+{
+  "id": "M3.S13.T13.C73.2D1",
+  "type": "2d_tool",
+  "title": "Eight Angle Transversal Board",
+  "context": "Class 7 NCERT Ganita Prakash ch 5 Parallel and Intersecting Lines (A Line Across Two Lines). Turn the line t. Tap an angle. Find its partners. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_transversal_board",
+  "tool_name": "Eight Angle Transversal Board",
+  "concept_id": "M3.S13.T13.C73",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Eight Angle Transversal Board. Turn the line t. Tap an angle. Find its partners. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A transversal crossing two lines makes eight angles, which fall into four vertically opposite pairs and four corresponding pairs; a few of them are always equal.",
+    "title": "Eight Angle Transversal Board",
+    "screen": "Two lines l and m and a transversal t that can be dragged and turned. The eight angles are numbered 1 to 8, four at each crossing. Tapping an angle highlights its vertically opposite angle in one colour and its corresponding angle in another. A counter shows how many different angle measures there are. A switch makes l and m parallel.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_transversal_board",
+    "feedback": [
+      "A wrong corresponding angle is shown with its two arms against the lines: it is at the other crossing but in the opposite corner.",
+      "A wrong count of different measures shows the pairs coloured by equal size.",
+      "A claim that corresponding angles are always equal is shown with the lines not parallel and the two angles measured."
+    ],
+    "done_when": "Seven cards are answered with the angle positions named before the check.",
+    "challenges": [
+      "Name the corresponding angle of angle 1 (angle 5).",
+      "Name the corresponding angle of angle 4 (angle 8).",
+      "Name the corresponding angle of angle 7 (angle 3).",
+      "Name the corresponding angle of angle 6 (angle 2).",
+      "Turn the transversal with the lines not parallel: how many different measures at most (4).",
+      "Switch to parallel lines: how many different measures now (2).",
+      "Make the lines parallel and the transversal perpendicular: how many different measures (1, all 90)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "At which crossing does the given angle sit, and in which corner of it?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The corresponding angle sits in the same corner at the other crossing."
+      },
+      {
+        "rung": "specific",
+        "text": "Go to the other crossing and pick the same corner: top left, top right, bottom left or bottom right."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The two angles light up in one colour at the same corner; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "lineLAngle",
+      "lineMAngle",
+      "transversalAngle",
+      "parallelSwitch",
+      "selectedAngle",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Tap an angle and name its corresponding angle.",
+      "Turn the transversal and watch the counter of different measures.",
+      "Switch the lines to parallel and compare the counter.",
+      "Check the answer on the card."
+    ],
+    "misconceptions": [
+      "M_WRONG_PAIR",
+      "M_CORR_ANY"
+    ],
+    "tool_questions": [
+      "Name the corresponding angle of angle 1 (angle 5).",
+      "Name the corresponding angle of angle 4 (angle 8).",
+      "Name the corresponding angle of angle 7 (angle 3).",
+      "Name the corresponding angle of angle 6 (angle 2).",
+      "Turn the transversal with the lines not parallel: how many different measures at most (4).",
+      "Switch to parallel lines: how many different measures now (2).",
+      "Make the lines parallel and the transversal perpendicular: how many different measures (1, all 90)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S13.T13.C73",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A transversal crossing two lines makes eight angles, which fall into four vertically opposite pairs and four corresponding pairs; a few of them are always equal.",
+  "toolId": "M3.S13.T13.C73.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S13.T13.C73.2D1', toolKey: 'eight_angle_transversal_board' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S13.T13.C73.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

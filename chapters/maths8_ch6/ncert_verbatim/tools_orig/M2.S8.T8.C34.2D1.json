@@ -1,0 +1,168 @@
+{
+  "id": "M2.S8.T8.C34.2D1",
+  "type": "2d_tool",
+  "title": "Neighbour Digit Adder",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Distributing and Multiplying). Slide the copy. Add each digit to its neighbour. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_c8dm_neighbour_digit_adder",
+  "tool_name": "Neighbour Digit Adder",
+  "concept_id": "M2.S8.T8.C34",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Neighbour Digit Adder. Slide the copy. Add each digit to its neighbour. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A number times 11 is the number times 10 plus the number, so a shifted copy of its digits is added to itself: each column holds a digit and its right-hand neighbour, and a sum of 10 or more carries to the next column. For 101 the copy slides two places, and for 99 the number is taken away from a hundred times it.",
+    "title": "Neighbour Digit Adder",
+    "screen": "A number written in digit boxes, a second copy that slides one place or two places to the left under it, a row for carries, a column by column sum row, a switch for 11, 101 and 99, and a box for the product.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_c8dm_neighbour_digit_adder",
+    "feedback": [
+      "A column sum with a missing carry is shown with the carry box flashing.",
+      "The two digits being added light up in the number and in the copy.",
+      "The product is checked against the number times 10 plus the number."
+    ],
+    "done_when": "All seven cards are done and the carry has been placed correctly in at least two of them.",
+    "challenges": [
+      "Find 23 × 11 and read which two digits make the middle digit.",
+      "Find 68 × 11 and place the carry.",
+      "Find 365 × 11 with a carry in two columns.",
+      "Find 2718 × 11 in one line.",
+      "Find 523 × 101 and say which digits are added.",
+      "Find 47 × 99 as 4700 − 47.",
+      "Find 623 × 99 as 62300 − 623."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two numbers are added when a number is multiplied by 11, which is 10 + 1?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Write the number and a copy one place to the left, then add the columns from the right."
+      },
+      {
+        "rung": "specific",
+        "text": "For 68 × 11: units 8; tens 6 + 8 = 14, write 4 and carry 1; hundreds 6 + 1 = 7, so 748."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The columns are added on screen and the product is shown, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "number",
+      "multiplier",
+      "shift",
+      "carries",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Type a number into the digit boxes.",
+      "Slide the copy to the left by one place.",
+      "Add one column at a time, write the digit and place the carry.",
+      "Switch to 101 or 99 and see how the copy moves."
+    ],
+    "misconceptions": [
+      "M_DISTRIBUTE_FIRST_ONLY"
+    ],
+    "tool_questions": [
+      "Find 23 × 11 and read which two digits make the middle digit.",
+      "Find 68 × 11 and place the carry.",
+      "Find 365 × 11 with a carry in two columns.",
+      "Find 2718 × 11 in one line.",
+      "Find 523 × 101 and say which digits are added.",
+      "Find 47 × 99 as 4700 − 47.",
+      "Find 623 × 99 as 62300 − 623."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S8.T8.C34",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A number times 11 is the number times 10 plus the number, so a shifted copy of its digits is added to itself: each column holds a digit and its right-hand neighbour, and a sum of 10 or more carries to the next column. For 101 the copy slides two places, and for 99 the number is taken away from a hundred times it.",
+  "toolId": "M2.S8.T8.C34.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S8.T8.C34.2D1', toolKey: 'neighbour_digit_adder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S8.T8.C34.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "M4.S37.T37.C216.2D1",
+  "type": "2d_tool",
+  "title": "Sort the Angle",
+  "context": "Class 6 NCERT Ganita Prakash ch 2 'Lines and Angles' (Drawing Angles and Types of Angles). Turn the arm. Read the measure. Drop the angle in its bin. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m4t15c4",
+  "tool_name": "Sort the Angle",
+  "concept_id": "M4.S37.T37.C216",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Sort the Angle. Turn the arm. Read the measure. Drop the angle in its bin. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Every angle is acute, right, obtuse, straight or reflex, decided by comparing its measure with 90, 180 and 360.",
+    "title": "Sort the Angle",
+    "screen": "An angle with a draggable arm and a live measure; five labelled bins; an estimate box; a check button.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m4t15c4",
+    "feedback": [
+      "An angle of exactly 90 placed in obtuse shows the right angle mark.",
+      "A reflex angle measured on the small side shows the 360 minus rule.",
+      "A solved card shows the angle with its measure and type."
+    ],
+    "done_when": "All six angles are sorted and measured.",
+    "challenges": [
+      "An angle of 35: acute.",
+      "An angle of 90: right.",
+      "An angle of 120: obtuse.",
+      "An angle of 180: straight.",
+      "An angle of 260: reflex.",
+      "Estimate an angle, then measure it, and name its type."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Is the angle smaller than a right angle?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Under 90 is acute, 90 is right, 90 to 180 is obtuse, 180 is straight, over 180 is reflex."
+      },
+      {
+        "rung": "specific",
+        "text": "Compare the measure with 90 and 180 in turn."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The angle is shown with its type; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "measure",
+      "type",
+      "estimate",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the type and estimate the measure.",
+      "Turn the arm to the target or read the measure.",
+      "Drop the angle into its bin."
+    ],
+    "misconceptions": [
+      "M_90_OBTUSE",
+      "M_REFLEX_NOT_MEASURABLE",
+      "M_ESTIMATE_POINTLESS"
+    ],
+    "tool_questions": [
+      "An angle of 35: acute.",
+      "An angle of 90: right.",
+      "An angle of 120: obtuse.",
+      "An angle of 180: straight.",
+      "An angle of 260: reflex.",
+      "Estimate an angle, then measure it, and name its type."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S37.T37.C216",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Every angle is acute, right, obtuse, straight or reflex, decided by comparing its measure with 90, 180 and 360.",
+  "toolId": "M4.S37.T37.C216.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S37.T37.C216.2D1', toolKey: 'sort_the_angle' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S37.T37.C216.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

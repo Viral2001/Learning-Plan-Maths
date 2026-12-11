@@ -1,0 +1,962 @@
+{
+  "toolId": "M3.S24.T24.C140.2D1",
+  "toolKey": "tool_digit_count_lab",
+  "title": "Digit-Count Lab",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M3.S24.T24.C140",
+  "conceptIds": [
+    "M3.S24.T24.C140"
+  ],
+  "objectiveIds": [
+    "M3.S11.T11"
+  ],
+  "description": "A number lab for how many digits a sum or a difference can have. Two numbers, A and B, are each locked to a number of digits (2 to 5); each has an entry slot typed on the keypad or the keyboard, Min and Max buttons that jump to the smallest and the largest number with that many digits, and a slider. The result row shows the sum or the difference and a badge with how many digits it has; a table on the right lists the smallest and largest 2- to 5-digit numbers. Phase 1 rebuilds the book's two worked examples (12,350 + 24,545 = 36,895 and 48,952 − 24,547 = 24,405: the child types them in and freezes them; any pair that meets the condition is accepted). Phase 2 is NCERT's ten scenario cards: for each, the child either types or jumps to an example and freezes it, or taps Impossible; after a right Impossible the child taps which case proves it (the smallest or the largest), and after every verdict the smallest and largest cases are shown side by side. Phase 3 is the five always / sometimes / never statements; a wrong verdict loads a counterexample into the lab, and a right Never is followed by the same which-case-proves-it step. Phase 4 asks for one 5-digit and two 3-digit numbers that add up to 18,670 (three rows, Check). The finish card shows stars and what was found; free play (reworked 2026-09-30 after educator feedback) lets the child change every key parameter directly and see the result at once, with nothing judged: the digit count of A and of B (2 to 5), each number (keypad, Min, Max, slider, or -1 / +1), and + or −; a live sentence says how many digits that kind of card can have and how many the child's answer has, the result row and its digit badge update on every change, and the smallest and largest cases and the table of smallest and largest numbers (the rows of the two locked lengths tinted) stay on screen. New card makes a fresh random card and Reset goes back to 50,000 + 50,000. Update 2026-10-02: every judged question gives two tries, then the answer (the 1st wrong answer says only why; the 2nd shows one working way on a build question, or says the answer on a pick), and the last step ends with Finish and a celebration (confetti and a 'Well done!' card; no findings card, no free play button).",
+  "context": "CBSE Class 6, NCERT Ganita Prakash Ch.3 'Number Play', section 3.8 'Mental Math', the part 'Digits and Operations' (book pages 66 to 67: the two worked examples, Figure it Out Q1 with its ten scenario cards and Q2 'Always, Sometimes, Never?'), plus the chapter-end Figure it Out Q6 (page 72: one 5-digit and two 3-digit numbers with sum 18,670). The building-numbers part of 3.8 (the arrow figure, 'Can we make 1,000? 14,000, 15,000, 16,000?' and 'Adding and Subtracting') is the sibling Target Builder (M3.S22.T22.C128.2D1). Converted from the self-contained HTML build in output/maths/std6/cbse_eng_maths6_ch3_new (tool_digit_count_lab, M3.S24.T24.C140.2D1.html); the screen is the same 1600 x 900 stage drawn by the same code.",
+  "teachingNotes": [
+    "Phase 1 (the book's examples, NCERT 3.8 'Digits and Operations'): 12,350 + 24,545 = 36,895 and 48,952 − 24,547 = 24,405, each a 5-digit answer from two 5-digit numbers. The lab opens on 50,000 + 50,000 = 1,00,000 (6 digits) and 50,000 − 50,000 = 0, so freezing too early shows why the digits of the answer are not fixed. After each freeze the extremes appear: 20,000 to 1,99,998 for the sum, 0 to 89,999 for the difference.",
+    "Phase 2 (NCERT Figure it Out Q1, ten scenario cards): seven cards have examples (the NCERT answer section's example is shown, small at the right end of the task card, after two wrong answers on the card; it is never loaded into the lab); three are impossible, and the child then picks the extreme that proves it: 4-digit + 4-digit never reaches 6 digits (largest 9999 + 9999 = 19,998), 5-digit + 5-digit never gives 18,500 (smallest 10,000 + 10,000 = 20,000), 5-digit − 5-digit never gives 91,500 (largest 99,999 − 10,000 = 89,999).",
+    "Phase 3 (NCERT Figure it Out Q2): a, b and d are only sometimes true (an example each way is shown); c and e are never true, proved by the largest case 9999 + 99 = 10,098 (only 5 digits) and the smallest case 10,000 − 99 = 9901 (already 4 digits). A wrong verdict says why it does not fit (an example where the statement holds or fails is loaded into the lab, or what 'sometimes' needs) and never the reason; after two wrong verdicts the answer is said.",
+    "Phase 4 (chapter-end Figure it Out Q6): 18,670 = one 5-digit + two 3-digit numbers. Two 3-digit numbers add up to 200 to 1998, so the 5-digit number is 16,672 to 18,470; 18,000 + 300 + 370 is one answer and any valid triple is accepted.",
+    "The idea throughout: the smallest and the largest cases fix every answer's range, so they decide in one step whether a card can happen at all."
+  ],
+  "placement": {
+    "beat": "Explore",
+    "where": "Topic 'How many digits? Sums and differences' (NCERT 3.8, Digits and Operations). A self-paced lab the student plays from Start to the celebration after step 4."
+  },
+  "modes": {
+    "order": [],
+    "note": "NO MODES, by design (the user's decision for this conversion): the tool keeps the HTML build's own flow, intro -> four phases -> celebration. There is no ai/learn/practice/normal split, no step dots and no gotoStep; every step is reachable from the step bar (the dots, bottom right) instead."
+  },
+  "flow": {
+    "screens": [
+      "intro",
+      "walk",
+      "celebration (walk with done = true)"
+    ],
+    "phases": [
+      {
+        "id": "examples",
+        "kind": "examples",
+        "ncert": "3.8 Digits and Operations, the two worked examples",
+        "items": [
+          {
+            "id": "1",
+            "op": "+",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "digits": 5
+            },
+            "possible": true,
+            "example": [
+              12350,
+              24545
+            ]
+          },
+          {
+            "id": "2",
+            "op": "-",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "digits": 5
+            },
+            "possible": true,
+            "example": [
+              48952,
+              24547
+            ]
+          }
+        ],
+        "buttons": [
+          "v:freeze"
+        ]
+      },
+      {
+        "id": "cards",
+        "kind": "cards",
+        "ncert": "3.8 Figure it Out Q1",
+        "items": [
+          {
+            "id": "a",
+            "text": "5-digit + 5-digit to give a 5-digit sum more than 90,250",
+            "op": "+",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "digits": 5,
+              "gt": 90250
+            },
+            "possible": true,
+            "example": [
+              45000,
+              45400
+            ]
+          },
+          {
+            "id": "b",
+            "text": "5-digit − 5-digit to give a difference less than 56,503",
+            "op": "-",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "lt": 56503
+            },
+            "possible": true,
+            "example": [
+              80000,
+              50000
+            ]
+          },
+          {
+            "id": "c",
+            "text": "4-digit + 4-digit to give a 6-digit sum",
+            "op": "+",
+            "lens": [
+              4,
+              4
+            ],
+            "cond": {
+              "digits": 6
+            },
+            "possible": false,
+            "proof": "max"
+          },
+          {
+            "id": "d",
+            "text": "5-digit − 4-digit to give a 4-digit difference",
+            "op": "-",
+            "lens": [
+              5,
+              4
+            ],
+            "cond": {
+              "digits": 4
+            },
+            "possible": true,
+            "example": [
+              12000,
+              2500
+            ]
+          },
+          {
+            "id": "e",
+            "text": "5-digit + 3-digit to give a 6-digit sum",
+            "op": "+",
+            "lens": [
+              5,
+              3
+            ],
+            "cond": {
+              "digits": 6
+            },
+            "possible": true,
+            "example": [
+              99999,
+              999
+            ]
+          },
+          {
+            "id": "f",
+            "text": "5-digit − 3-digit to give a 4-digit difference",
+            "op": "-",
+            "lens": [
+              5,
+              3
+            ],
+            "cond": {
+              "digits": 4
+            },
+            "possible": true,
+            "example": [
+              10000,
+              999
+            ]
+          },
+          {
+            "id": "g",
+            "text": "5-digit + 5-digit to give a 6-digit sum",
+            "op": "+",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "digits": 6
+            },
+            "possible": true,
+            "example": [
+              60000,
+              40000
+            ]
+          },
+          {
+            "id": "h",
+            "text": "5-digit − 5-digit to give a 3-digit difference",
+            "op": "-",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "digits": 3
+            },
+            "possible": true,
+            "example": [
+              50999,
+              50000
+            ]
+          },
+          {
+            "id": "i",
+            "text": "5-digit + 5-digit to give 18,500",
+            "op": "+",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "eq": 18500
+            },
+            "possible": false,
+            "proof": "min"
+          },
+          {
+            "id": "j",
+            "text": "5-digit − 5-digit to give 91,500",
+            "op": "-",
+            "lens": [
+              5,
+              5
+            ],
+            "cond": {
+              "eq": 91500
+            },
+            "possible": false,
+            "proof": "max"
+          }
+        ],
+        "buttons": [
+          "v:freeze",
+          "v:impossible",
+          "why:min",
+          "why:max"
+        ]
+      },
+      {
+        "id": "statements",
+        "kind": "statements",
+        "ncert": "3.8 Figure it Out Q2",
+        "items": [
+          {
+            "id": "a",
+            "text": "5-digit number + 5-digit number gives a 5-digit number",
+            "op": "+",
+            "lens": [
+              5,
+              5
+            ],
+            "digits": 5,
+            "verdict": "sometimes",
+            "yes": [
+              12350,
+              24545
+            ],
+            "no": [
+              20000,
+              80000
+            ]
+          },
+          {
+            "id": "b",
+            "text": "4-digit number + 2-digit number gives a 4-digit number",
+            "op": "+",
+            "lens": [
+              4,
+              2
+            ],
+            "digits": 4,
+            "verdict": "sometimes",
+            "yes": [
+              1000,
+              10
+            ],
+            "no": [
+              9999,
+              99
+            ]
+          },
+          {
+            "id": "c",
+            "text": "4-digit number + 2-digit number gives a 6-digit number",
+            "op": "+",
+            "lens": [
+              4,
+              2
+            ],
+            "digits": 6,
+            "verdict": "never",
+            "proof": "max"
+          },
+          {
+            "id": "d",
+            "text": "5-digit number − 5-digit number gives a 5-digit number",
+            "op": "-",
+            "lens": [
+              5,
+              5
+            ],
+            "digits": 5,
+            "verdict": "sometimes",
+            "yes": [
+              48952,
+              24547
+            ],
+            "no": [
+              12000,
+              10000
+            ]
+          },
+          {
+            "id": "e",
+            "text": "5-digit number − 2-digit number gives a 3-digit number",
+            "op": "-",
+            "lens": [
+              5,
+              2
+            ],
+            "digits": 3,
+            "verdict": "never",
+            "proof": "min"
+          }
+        ],
+        "buttons": [
+          "v:always",
+          "v:sometimes",
+          "v:never",
+          "why:min",
+          "why:max"
+        ]
+      },
+      {
+        "id": "build",
+        "kind": "build",
+        "ncert": "Chapter-end Figure it Out Q6 (page 72)",
+        "target": 18670,
+        "lens": [
+          5,
+          3,
+          3
+        ],
+        "buttons": [
+          "v:check"
+        ]
+      }
+    ],
+    "doneWhen": "The book's two examples are rebuilt, all ten cards and five statements are judged correctly (with the extreme that proves each impossible one), and 18,670 is made.",
+    "doneWhenPhases": [
+      "examples",
+      "cards",
+      "statements",
+      "build"
+    ],
+    "finish": "The last step ends with Finish (its button reads Finish once the 18,670 is made) and opens the celebration: confetti once and a 'Well done!' card with the stars and play again. The stars come from the share of judged questions right first time (23 in a perfect run: 2 examples, 10 cards, 3 card proofs, 5 statements, 2 statement proofs, the 18,670 build); a question closed after two wrong answers counts as not first time. There is no findings card and no free play button."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "lenA": "number 2 to 5: how many digits A is locked to",
+      "lenB": "number 2 to 5: how many digits B is locked to",
+      "valueA": "number: the value of A",
+      "valueB": "number: the value of B",
+      "valueC": "number | null: the third number (phase 4 only, a 3-digit number); null when the lab has two numbers",
+      "op": "'+' | '-': the operation between A and B (phase 4 adds all three)",
+      "result": "number: A + B, A − B, or A + B + C in phase 4 (negative while a smaller number is put first in a subtraction)",
+      "digitCount": "number: how many digits the result has (0 counts as 1 digit)",
+      "cardIndex": "number: the item being played in the phase (0-based: example, card or statement); 0 in phase 4 and free play",
+      "verdict": "'freeze' | 'impossible' | 'always' | 'sometimes' | 'never' | null: the last verdict accepted on this item (null before one)",
+      "proof": "'min' | 'max' | null: the extreme picked as the proof on an impossible card or a never-true statement ('min' = the smallest case, 'max' = the largest case); null before",
+      "screen": "'intro' | 'walk' | 'free' (the celebration is walk with done=true; 'free' is no longer reachable)",
+      "phaseDone": "boolean: the current phase is complete and Next is showing",
+      "done": "boolean: the celebration is showing",
+      "lang": "'en' | 'hi' | 'gu'",
+      "minResult": "number | null: free play only, the smallest answer that the locked digit counts and the operation can give (0 for two equal-length numbers in a subtraction); null outside free play",
+      "maxResult": "number | null: free play only, the largest answer that the locked digit counts and the operation can give; null outside free play",
+      "minDigits": "number | null: free play only, the digit count of minResult (0 counts as 1 digit); null outside free play",
+      "maxDigits": "number | null: free play only, the digit count of maxResult; null outside free play"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} on mount; commands sent before it are dropped. Messages go to window.parent only when the tool is framed."
+    },
+    "windowMethods": [
+      "getState() - returns the sharedState fields",
+      "start() - leaves the intro and opens phase 1",
+      "next() - after a phase is complete, moves to the next phase (or the celebration after phase 4)",
+      "hint() - prints the next rung of the current phase's hint ladder",
+      "reset() - back to the intro, progress cleared",
+      "say(text) - prints one line in the caption bubble (the tool does not speak)",
+      "setLang(lang) - args: lang in validIds.langs; progress is kept",
+      "setParam('muted', value) - silences the sound effects"
+    ]
+  },
+  "studentControls": [
+    {
+      "control": "Lock buttons 2, 3, 4, 5 beside A and B (free play; in the phases the lock is set by the card)",
+      "effect": "lock the number to that many digits; its value is kept if it still has that many digits, otherwise it becomes 5 followed by zeros. In free play with − chosen, A can never have fewer digits than B: the other lock follows and the caption says so"
+    },
+    {
+      "control": "Entry slot of A, B (and C in phase 4)",
+      "effect": "tap to type the number on the keypad or the keyboard; enter accepts it only with exactly the locked number of digits and no leading 0, otherwise the caption says the range"
+    },
+    {
+      "control": "Min / Max beside each number",
+      "effect": "jump to the smallest or largest number with the locked number of digits"
+    },
+    {
+      "control": "Slider under each number (free play: between a −1 and a +1 button)",
+      "effect": "tap or drag for a coarse value (steps of 1, 10 or 100); the result row, the digit badge and the live sentence follow at once"
+    },
+    {
+      "control": "Keypad 0 to 9, clear, enter",
+      "effect": "types into the selected slot"
+    },
+    {
+      "control": "Freeze this example (phases 1 and 2)",
+      "effect": "judges the current pair against the card. A pair that does not meet it says what the child got and what the card needs (the 1st wrong answer says only why). The 2nd wrong answer on the same card (a wrong freeze and a wrong Impossible count together): a card that can be done shows one working way, small in a green card at the right end of the task card, with 'Here is one way, on the right. Now make it yourself.' (the child's numbers never move; the card completes when the child freezes a pair that meets it); a card that cannot be done is said to be impossible and the which-case-proves-it question follows"
+    },
+    {
+      "control": "Impossible (phase 2)",
+      "effect": "right on an impossible card (then asks which case proves it); on a possible card the 1st wrong press says only that it can be done (no example, the numbers stay), the 2nd shows one working way at the right end of the task card as above"
+    },
+    {
+      "control": "Always / Sometimes / Never (phase 3)",
+      "effect": "judges the statement. A wrong verdict says why it does not fit and never gives the reason or the answer: an example where the statement holds, an example where it fails (both loaded into the lab), or what 'sometimes' needs. A right Never asks which case proves it. The 2nd wrong verdict on a statement says the answer, shows the smallest and largest cases and closes it (a never-true statement then goes on to the which-case question)"
+    },
+    {
+      "control": "Smallest case / Largest case (after a right Impossible or Never, or after two wrong answers on one)",
+      "effect": "picks the extreme that rules the card out; the right one is shown in the lab with the reason. A wrong pick says only that the wanted answer is beyond one of the two cases; the 2nd wrong pick says 'The answer: Smallest case' (or Largest), shows it in the lab and gives the reason"
+    },
+    {
+      "control": "next example / next card / next statement / Next",
+      "effect": "moves to the next item; after the last item the phase is complete"
+    },
+    {
+      "control": "Check (phase 4)",
+      "effect": "checks that the three numbers are 5-, 3- and 3-digit and add up to 18,670; otherwise the 1st wrong check says how far the sum is from 18,670. The 2nd shows one working way (18,000 + 300 + 370 = 18,670) small at the right end of the task card; the child's numbers never move and the step completes when the child makes it"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "appears in the footer once a phase is complete; on the last step it reads Finish and opens the celebration"
+    },
+    {
+      "control": "Step bar (the dots, bottom right)",
+      "effect": "tap to jump to any step (from the intro or a step); that step starts fresh (its questions get two new tries and any \"one way\" card is cleared)"
+    },
+    {
+      "control": "Celebration: play again",
+      "effect": "back to the intro, progress cleared (the celebration has no free-play button and no findings)"
+    },
+    {
+      "control": "−1 / +1 beside each slider (free play only) (no longer reachable: the celebration has no free-play button)",
+      "effect": "move the number by one; at the smallest or largest number of its length it stays and the caption says which range it stays in"
+    },
+    {
+      "control": "Operation + / − (free play only) (no longer reachable: the celebration has no free-play button)",
+      "effect": "switch between a sum and a difference; switching to − puts the larger number first (A and B swap, with a caption line) so a difference is never negative"
+    },
+    {
+      "control": "New card (free play only) (no longer reachable: the celebration has no free-play button)",
+      "effect": "a fresh random card: random digit counts for A and B (2 to 5), random operation and random numbers with those digit counts (the larger number first for −); the seeded generator of the tool, never Math.random"
+    },
+    {
+      "control": "Reset (free play only) (no longer reachable: the celebration has no free-play button)",
+      "effect": "back to 5-digit 50,000 + 5-digit 50,000"
+    },
+    {
+      "control": "Free play: live sentence, result row, smallest and largest cases, digit table, back to the start (no longer reachable: the celebration has no free-play button)",
+      "effect": "read-outs only, nothing to get right: the sentence says how many digits the chosen kind of card can have and how many the current answer has; the result row shows A + B or A − B with its digit badge; the two cards show the smallest and largest case; the table lists the smallest and largest 2- to 5-digit numbers with the rows of the locked lengths tinted"
+    },
+    {
+      "control": "Header: ? (hint), sound, home",
+      "effect": "hint ladder, sound effects on or off, back to the intro"
+    },
+    {
+      "control": "Keyboard",
+      "effect": "Enter starts and moves on; ? asks for a hint; digits, Backspace, Escape/Delete and Enter type into the selected slot"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "phases": [
+      "examples",
+      "cards",
+      "statements",
+      "build"
+    ],
+    "examples": [
+      "1",
+      "2"
+    ],
+    "cards": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j"
+    ],
+    "statements": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "verdicts": [
+      "freeze",
+      "impossible",
+      "always",
+      "sometimes",
+      "never"
+    ],
+    "proofs": [
+      "min",
+      "max"
+    ],
+    "ops": [
+      "+",
+      "-"
+    ],
+    "controls": [
+      "lock:<0-2>:<2-5>",
+      "val:<0-2>",
+      "min:<0-2>",
+      "max:<0-2>",
+      "sl:v<0-2>",
+      "key:<0-9|clear|enter>",
+      "v:freeze",
+      "v:impossible",
+      "v:always",
+      "v:sometimes",
+      "v:never",
+      "why:min",
+      "why:max",
+      "item:next",
+      "v:check",
+      "op:+",
+      "op:-",
+      "core:start",
+      "core:next",
+      "core:hint",
+      "core:sound",
+      "core:home",
+      "core:again",
+      "core:free",
+      "core:back",
+      "core:phase:<0-3>",
+      "step:<0-1>:<m|p>",
+      "free:new",
+      "free:reset"
+    ],
+    "judgedKeys": [
+      "ex1",
+      "ex2",
+      "carda",
+      "cardb",
+      "cardc",
+      "cardd",
+      "carde",
+      "cardf",
+      "cardg",
+      "cardh",
+      "cardi",
+      "cardj",
+      "whycardc",
+      "whycardi",
+      "whycardj",
+      "stmta",
+      "stmtb",
+      "stmtc",
+      "stmtd",
+      "stmte",
+      "whystmtc",
+      "whystmte",
+      "build"
+    ],
+    "numericDomains": {
+      "digitsLock": {
+        "min": 2,
+        "max": 5,
+        "step": 1,
+        "integer": true
+      },
+      "value": {
+        "note": "a k-digit number: 10^(k-1) to 10^k - 1",
+        "2": [
+          10,
+          99
+        ],
+        "3": [
+          100,
+          999
+        ],
+        "4": [
+          1000,
+          9999
+        ],
+        "5": [
+          10000,
+          99999
+        ]
+      },
+      "sliderStep": {
+        "2": 1,
+        "3": 10,
+        "4": 10,
+        "5": 100
+      },
+      "typedEntry": {
+        "maxDigits": "the locked number of digits",
+        "leadingZero": false,
+        "integer": true
+      },
+      "freePlay": {
+        "note": "free play inputs and their limits",
+        "digitsLock": {
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "integer": true,
+          "rule": "with − chosen, digits of A >= digits of B: changing one lock moves the other"
+        },
+        "value": "a k-digit number, 10^(k-1) to 10^k - 1, for the locked k (typed, Min, Max, slider or -1 / +1); a value that would leave that range is refused and the caption names the range",
+        "stepButtons": {
+          "delta": [
+            -1,
+            1
+          ]
+        },
+        "ops": [
+          "+",
+          "-"
+        ],
+        "subtraction": "A >= B is kept when the operation is switched to − (A and B swap); a typed or slid A < B shows '?' and 'larger number first'",
+        "newCard": {
+          "lensA": [
+            2,
+            5
+          ],
+          "lensB": [
+            2,
+            5
+          ],
+          "ops": [
+            "+",
+            "-"
+          ],
+          "values": "uniform over the k-digit range of each number, larger first for −"
+        }
+      }
+    }
+  },
+  "answerKey": {
+    "rule": "Every sum or difference of a k-digit and an m-digit number lies between the smallest case and the largest case, and every whole number between them can be made; a card is possible exactly when the answer it wants meets that range.",
+    "examples": {
+      "1": "Any 5-digit + 5-digit pair with a 5-digit sum (10,000 + 10,000 up to sums below 1,00,000); the book's is 12,350 + 24,545 = 36,895.",
+      "2": "Any 5-digit − 5-digit pair, larger first, with a 5-digit difference (at least 10,000); the book's is 48,952 − 24,547 = 24,405."
+    },
+    "cards": {
+      "a": "possible: e.g. 45,000 + 45,400 = 90,400 (any 5-digit + 5-digit sum from 90,251 to 99,999)",
+      "b": "possible: e.g. 80,000 − 50,000 = 30,000 (any difference below 56,503)",
+      "c": "impossible: the largest sum is 9999 + 9999 = 19,998, only 5 digits; proof = the largest case",
+      "d": "possible: e.g. 12,000 − 2500 = 9500",
+      "e": "possible: e.g. 99,999 + 999 = 1,00,998",
+      "f": "possible: e.g. 10,000 − 999 = 9001",
+      "g": "possible: e.g. 60,000 + 40,000 = 1,00,000",
+      "h": "possible: e.g. 50,999 − 50,000 = 999",
+      "i": "impossible: the smallest sum is 10,000 + 10,000 = 20,000, already more than 18,500; proof = the smallest case",
+      "j": "impossible: the largest difference is 99,999 − 10,000 = 89,999, less than 91,500; proof = the largest case"
+    },
+    "cardsAcceptance": "Freeze is accepted for any pair with the locked digit counts (larger number first for a subtraction) whose answer meets the card's condition, not only the listed example.",
+    "statements": {
+      "a": "sometimes: 12,350 + 24,545 = 36,895 (5 digits) but 20,000 + 80,000 = 1,00,000 (6 digits)",
+      "b": "sometimes: 1000 + 10 = 1010 but 9999 + 99 = 10,098",
+      "c": "never: the largest sum 9999 + 99 = 10,098 has only 5 digits; proof = the largest case",
+      "d": "sometimes: 48,952 − 24,547 = 24,405 but 12,000 − 10,000 = 2000",
+      "e": "never: the smallest difference 10,000 − 99 = 9901 already has 4 digits; proof = the smallest case"
+    },
+    "build": "One 5-digit and two 3-digit numbers with sum 18,670: the two 3-digit numbers add up to 200 to 1998, so the 5-digit number is 16,672 to 18,470; e.g. 18,000 + 300 + 370. Any such triple is accepted.",
+    "verifiedBy": "_src/tool_digit_count_lab.recompute.py (the original's witnesses: ranges, possibility, verdicts) and an independent check (every card by its range and a grid search, every statement by the digit counts of all answers, each proof side, the 18,670 range), plus the NCERT answer section for 3.8 (Q1: 45,000 + 45,400 = 90,400; 99,999 + 999 = 1,00,998; 4-digit + 4-digit not possible, 9999 + 9999 = 19,998; 60,000 + 40,000 = 1,00,000; 18,500 not possible, the smallest sum is 20,000; 80,000 − 50,000 < 56,503; 10,000 − 999 = 9001; 12,000 − 2500 = 9500; 50,999 − 50,000 = 999; 91,500 not possible, 99,999 − 10,000 = 89,999. Q2: a, b, d only sometimes true; c, e never true). A perfect play-through through real input is accepted first time on all 23 judged events.",
+    "shownAfterTwoMisses": "The 'one way' shown after two wrong answers on a card or example is the example listed above (card a: 45,000 + 45,400 = 90,400; b: 80,000 − 50,000 = 30,000; d: 12,000 − 2500 = 9500; e: 99,999 + 999 = 1,00,998; f: 10,000 − 999 = 9001; g: 60,000 + 40,000 = 1,00,000; h: 50,999 − 50,000 = 999; the book's two examples; the build: 18,000 + 300 + 370 = 18,670). Impossible cards (c, i, j) and never-true statements are said to be impossible / never after two wrong answers and go on to the which-case-proves-it question."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "comparison": "exact integer equality and digit counts"
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "{ toolId, toolKey }"
+    },
+    {
+      "name": "phase_start",
+      "when": "a phase opens",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "phase_done",
+      "when": "a phase is complete (progress only, NOT terminal)",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "finished",
+      "when": "the celebration opens after phase 4",
+      "detail": "{ toolId, mediaId, doneId, score, maxScore, correctFirstTry, itemsAnswered, stars }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S24.T24.C140.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "reaching the celebration after phase 4 (the last step's Finish button); emitted at most once per mount, even after play again"
+  },
+  "mathFacts": [
+    "The smallest k-digit number is 1 followed by k - 1 zeros (10,000 for 5 digits); the largest is k nines (99,999).",
+    "Every sum of a k-digit and an m-digit number lies between the sum of the two smallest and the sum of the two largest; every difference (larger first) lies between smallest minus largest and largest minus smallest.",
+    "Two 5-digit numbers add up to a 5-digit or a 6-digit number (20,000 to 1,99,998), so '5-digit + 5-digit gives a 5-digit number' is only sometimes true.",
+    "A 4-digit plus a 2-digit number is at most 9999 + 99 = 10,098, so it never has 6 digits; a 5-digit minus a 2-digit number is at least 10,000 − 99 = 9901, so it never has 3 digits.",
+    "One example is enough to show a card is possible; the smallest or the largest case shows in one step that it is impossible."
+  ],
+  "notes": [
+    "Converted from output/maths/std6/cbse_eng_maths6_ch3_new/M3.S24.T24.C140.2D1/M3.S24.T24.C140.2D1.html (built from _core/core.js + _src/tool_digit_count_lab.js + .data.json). The layout, colours, type tokens, controls, keypad and keyboard entry, sliders, sounds, hints, stars, finish card and free play are that page's own code (the whole Number Play core, ported), run inside the TSX on a React-owned <svg>, one instance per mount.",
+    "Embedded font: the DejaVu Sans subset the HTML page used, as a data: URI, so measured widths match; Hindi and Gujarati fall through to Noto Sans Devanagari / Noto Sans Gujarati. Digits stay Latin in every language. Min and Max are the maths words for smallest and greatest in Hindi (लघुतम / महत्तम) and Gujarati (લઘુતમ / ગુરુતમ).",
+    "Voice removed (the user's decision): no speech synthesis and no voice toggle; every line is printed in the caption bubble as the page did with voice off, and the bubble is no longer tappable. Sound effects stay: the header sound toggle, props.muted and setParam('muted').",
+    "Not in this tool, deliberately: modes, step dots, gotoStep, a question bank. The HTML build's test hooks (#test, #phase=, #screen=, window.__tool, the tool's check and locate) are dropped; the postMessage command bus is kept.",
+    "Equivalence (before the NCERT update): the original's perfect run (10 screens) and its 5 wrong runs played side by side against the original page gave identical text nodes (content, x, y, size, weight, fill, anchor) and the same controls on all 15 screens, at 1366 x 768, 844 x 390 and 1920 x 1080; the only differences were the header icons (the voice button is gone and the hint '?' moved from x 1300 to 1380).",
+    "2026-09-29 NCERT coverage update: added phase 1 'examples' (the book's two worked examples of 'Digits and Operations'), and a 'which case proves it?' step (smallest or largest) after a right Impossible on cards c, i, j and a right Never on statements c and e (NCERT: 'what could be the reason', 'Why do you think so?'). The free-play line now invites making up cards for a classmate (NCERT: 'Make other such questions and challenge your classmates'). getState gained valueC (the third number of phase 4) and proof.",
+    "2026-09-29 UI rules: no letterbox (the root is the stage ground and the viewBox takes the frame's shape); every step is clickable from the step bar, the intro chips and their number badges. The step targets are padded invisibly to 66 units tall (the bar is 58, and a target is at least 60).",
+    "Layout fixes over the original: four steps sit 2 x 2 on the intro (in a row the original cut 'Always, sometimes, never' to 'Always, sometimes,…'); the intro picture's two cards are 500 wide so their equations stay inside them (they spilled out of 360-wide cards); a task card text that has to wrap wraps 12% short of its box, because bold type renders up to 11% wider than it measures on a small phone; in Hindi and Gujarati the caption bubble wraps 2% short, because those faces render up to about 1% wider than they measure on a large frame (English captions keep the original's line breaks).",
+    "Free play reworked 2026-09-30 (educator feedback): every key parameter can now be changed with a simple control and the outputs update at once. Kept: the lock buttons 2 to 5, the entry slots with the keypad, Min and Max, the sliders, the + / − operation, the result row with its digit badge, the smallest and largest cases and the digit table. Added: −1 / +1 beside each slider; a live sentence in the top card (how many digits this kind of card can have, and how many yours has), which replaces the old fixed instruction (that line is now the caption); New card (random digit counts, operation and numbers, seeded) and Reset; the rows of the two locked lengths tinted in the digit table; limit notes in the caption (a −1 / +1 at the end of a range, and a lock that would put a shorter A before a longer B in a subtraction, where the other lock follows); switching to − swaps A and B when A is the smaller, so a subtraction is never negative from a button. A lock change now keeps the number if it still has that many digits, otherwise it becomes 5 followed by zeros (the old code clamped to the smallest or largest, contrary to this sidecar). getState gained minResult, maxResult, minDigits and maxDigits in free play. New strings in en, hi and gu: ui.freeNew, ui.freeReset, ui.liveSpan, ui.liveYours, ui.subFollow, ui.swapped, ui.atLimit and a new free.says. The steps are unchanged.",
+    "Std-6 kid cleanup 2026-10-02: no kicker pill on the task card (the step bar shows progress, with 'Card i of n', 'Example i of n' or 'Statement x' above the dots); the intro is the name, the smallest and largest sum of a case no step uses (10 + 10 and 99 + 99, drawn as digit boxes), one short line ('How many digits can an answer have? Let's see!') and Start; the caption says what to DO and never repeats the card (the card shows the goal: 'Book example: 12,350 + 24,545', '5-digit + 5-digit: a 5-digit sum over 90,250', 'Make 18,670: 5-digit + 3-digit + 3-digit'; the NCERT conditions are unchanged, only shortened); every line on screen, in en, hi and gu, is one line (caption pill plain, with the red cross and with the hint chip, task card with the right end kept for the demo card, buttons, panels); a wrong answer turns the pill red with a cross; TWO TRIES, THEN THE ANSWER on every judged question (per question, reset when the item starts): the 1st wrong answer says only why (Impossible on a possible card no longer loads the example into the lab, and a wrong verdict on a never-true statement no longer gives the reason or shows the smallest and largest cases), the 2nd wrong answer on a question the child builds (the book's examples, a possible card, the 18,670) shows one working way in a green card at the right end of the task card and never moves the child's numbers, and on a question with an answer to pick (an impossible card, a verdict, the which-case question) says the answer, shows it the way a right answer is shown and closes it (an impossible card or a never-true statement goes on to its which-case question); a question closed that way counts as not first time for the stars; the last step's button reads Finish and opens the celebration (confetti, 'Well done!', stars, play again; no findings card, no free play); the working area runs down to y 812 on the left (rows, sliders, result row, the two cases, the buttons were enlarged) and the right column (keypad and digit table) ends at y 784, clear of the progress line over the dots; steps, NCERT answers, judging and the hint ladder are unchanged."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "3.8 Digits and Operations: worked example 12,350 + 24,545 = 36,895 (two 5-digit numbers, 5-digit sum)",
+      "where": "examples (item 1)",
+      "answer": "36,895, 5 digits"
+    },
+    {
+      "item": "3.8 Digits and Operations: worked example 48,952 − 24,547 = 24,405 (two 5-digit numbers, 5-digit difference)",
+      "where": "examples (item 2)",
+      "answer": "24,405, 5 digits"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit + 5-digit to give a 5-digit sum more than 90,250",
+      "where": "cards (card 1, a)",
+      "answer": "possible, e.g. 45,000 + 45,400 = 90,400"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit − 5-digit to give a difference less than 56,503",
+      "where": "cards (card 2, b)",
+      "answer": "possible, e.g. 80,000 − 50,000 = 30,000"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 4-digit + 4-digit to give a 6-digit sum",
+      "where": "cards (card 3, c) + proof step",
+      "answer": "impossible; largest case 9999 + 9999 = 19,998"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit − 4-digit to give a 4-digit difference",
+      "where": "cards (card 4, d)",
+      "answer": "possible, e.g. 12,000 − 2500 = 9500"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit + 3-digit to give a 6-digit sum",
+      "where": "cards (card 5, e)",
+      "answer": "possible, e.g. 99,999 + 999 = 1,00,998"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit − 3-digit to give a 4-digit difference",
+      "where": "cards (card 6, f)",
+      "answer": "possible, e.g. 10,000 − 999 = 9001"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit + 5-digit to give a 6-digit sum",
+      "where": "cards (card 7, g)",
+      "answer": "possible, e.g. 60,000 + 40,000 = 1,00,000"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit − 5-digit to give a 3-digit difference",
+      "where": "cards (card 8, h)",
+      "answer": "possible, e.g. 50,999 − 50,000 = 999"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit + 5-digit to give 18,500",
+      "where": "cards (card 9, i) + proof step",
+      "answer": "impossible; smallest case 10,000 + 10,000 = 20,000"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 5-digit − 5-digit to give 91,500",
+      "where": "cards (card 10, j) + proof step",
+      "answer": "impossible; largest case 99,999 − 10,000 = 89,999"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 'Could you find examples for all the cases? If not, think and discuss what could be the reason.'",
+      "where": "cards: Impossible, then 'which case proves it?' (smallest / largest) on c, i, j (the finish card line that also carried it is no longer shown)"
+    },
+    {
+      "item": "3.8 Figure it Out Q1: 'Make other such questions and challenge your classmates.'",
+      "where": "NOT SHOWN since 2026-10-02: it lived in free play and on the finish card's question, and the celebration replaced the finish card (no findings, no free play); the lead decides whether this NCERT item needs a new home"
+    },
+    {
+      "item": "3.8 Figure it Out Q2a: 5-digit number + 5-digit number gives a 5-digit number",
+      "where": "statements (a)",
+      "answer": "only sometimes true"
+    },
+    {
+      "item": "3.8 Figure it Out Q2b: 4-digit number + 2-digit number gives a 4-digit number",
+      "where": "statements (b)",
+      "answer": "only sometimes true"
+    },
+    {
+      "item": "3.8 Figure it Out Q2c: 4-digit number + 2-digit number gives a 6-digit number",
+      "where": "statements (c) + proof step",
+      "answer": "never true; largest case 9999 + 99 = 10,098"
+    },
+    {
+      "item": "3.8 Figure it Out Q2d: 5-digit number − 5-digit number gives a 5-digit number",
+      "where": "statements (d)",
+      "answer": "only sometimes true"
+    },
+    {
+      "item": "3.8 Figure it Out Q2e: 5-digit number − 2-digit number gives a 3-digit number",
+      "where": "statements (e) + proof step",
+      "answer": "never true; smallest case 10,000 − 99 = 9901"
+    },
+    {
+      "item": "3.8 Figure it Out Q2: 'Why do you think so? Write your reasoning.'",
+      "where": "statements: the proof step for c and e; for a, b, d an example each way is shown (an example where the statement holds or fails is loaded into the lab after a 1st wrong verdict, and both are said when it is right or after two wrong verdicts)"
+    },
+    {
+      "item": "Chapter-end Figure it Out Q6 (page 72): one 5-digit number and two 3-digit numbers with sum 18,670",
+      "where": "build",
+      "answer": "e.g. 18,000 + 300 + 370; any valid triple accepted"
+    },
+    {
+      "item": "3.8 Mental Math: the arrow figure (38,800 = 25,000 + 400 × 2 + 13,000; 3400 = 1500 + 1500 + 400 and the other side numbers), 'Can we make 1,000? 14,000, 15,000 and 16,000?', and 'Adding and Subtracting' (39,800; 45,000; 5,900; 17,500; 21,400)",
+      "where": "not in this tool: the sibling Target Builder (M3.S22.T22.C128.2D1) covers the building-numbers part of 3.8"
+    }
+  ],
+  "freePlay": {
+    "reworked": "2026-09-30 (educator feedback)",
+    "idea": "Free play lets the child change every key parameter of the lab and see the result at once. Nothing is judged: no Check, no stars, no 'not yet'.",
+    "parameters": [
+      {
+        "id": "lenA",
+        "control": "lock buttons 2 3 4 5 beside A (lock:0:<d>)",
+        "range": [
+          2,
+          5
+        ],
+        "integer": true
+      },
+      {
+        "id": "lenB",
+        "control": "lock buttons 2 3 4 5 beside B (lock:1:<d>)",
+        "range": [
+          2,
+          5
+        ],
+        "integer": true,
+        "note": "with − chosen, lenA >= lenB is kept by moving the other lock"
+      },
+      {
+        "id": "valueA",
+        "control": "entry slot (val:0) with the keypad or keyboard, Min (min:0), Max (max:0), slider (sl:v0), −1 / +1 (step:0:m, step:0:p)",
+        "range": "10^(lenA-1) to 10^lenA - 1"
+      },
+      {
+        "id": "valueB",
+        "control": "entry slot (val:1) with the keypad or keyboard, Min (min:1), Max (max:1), slider (sl:v1), −1 / +1 (step:1:m, step:1:p)",
+        "range": "10^(lenB-1) to 10^lenB - 1"
+      },
+      {
+        "id": "op",
+        "control": "Operation buttons + and − (op:+, op:-)",
+        "values": [
+          "+",
+          "-"
+        ]
+      }
+    ],
+    "newButton": {
+      "id": "free:new",
+      "label": "New card",
+      "effect": "random digit counts, operation and numbers, from the tool's seeded generator"
+    },
+    "resetButton": {
+      "id": "free:reset",
+      "label": "Reset",
+      "effect": "5-digit 50,000 + 5-digit 50,000"
+    },
+    "outputs": [
+      {
+        "id": "result",
+        "where": "result row, and getState().result",
+        "rule": "A + B or A − B (shown as '?' with 'larger number first' when A < B in a subtraction)"
+      },
+      {
+        "id": "digitCount",
+        "where": "the badge on the result row, and getState().digitCount",
+        "rule": "digits of the result, 0 counts as 1"
+      },
+      {
+        "id": "smallest",
+        "where": "the 'Smallest case' card, and getState().minResult / minDigits",
+        "rule": "sum: 10^(lenA-1) + 10^(lenB-1); difference: 10^(lenA-1) − (10^lenB − 1) when lenA > lenB, else 0"
+      },
+      {
+        "id": "largest",
+        "where": "the 'Largest case' card, and getState().maxResult / maxDigits",
+        "rule": "sum: (10^lenA − 1) + (10^lenB − 1); difference: (10^lenA − 1) − 10^(lenB-1)"
+      },
+      {
+        "id": "liveSentence",
+        "where": "the card across the top",
+        "rule": "'<lenA>-digit <op> <lenB>-digit can have <digits of smallest> to <digits of largest> digits. Yours has <digitCount>.' (en, hi, gu)"
+      }
+    ],
+    "limits": "typed numbers must have exactly the locked digits and no leading 0 (the caption says the range); −1 / +1 at the end of the range stay put and the caption names the range; in a subtraction lenA >= lenB (the other lock follows, the caption says so) and switching to − swaps A and B when A is the smaller; the limit notes clear on the next move",
+    "randomness": "New card uses the tool's seeded generator (exampleSeed), never Math.random",
+    "status": "Not reachable since 2026-10-02: the celebration replaced the finish card, whose button was the only entry to free play. The code is kept, unused."
+  }
+}

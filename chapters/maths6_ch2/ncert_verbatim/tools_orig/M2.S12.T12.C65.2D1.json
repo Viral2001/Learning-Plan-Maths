@@ -1,0 +1,166 @@
+{
+  "id": "M2.S12.T12.C65.2D1",
+  "type": "2d_tool",
+  "title": "Fold a Right Angle",
+  "context": "Class 6 NCERT Ganita Prakash ch 2 'Lines and Angles' (Comparing Angles and Special Angles). Fold a straight angle in half. Find the right angle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2t7c3",
+  "tool_name": "Fold a Right Angle",
+  "concept_id": "M2.S12.T12.C65",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Fold a Right Angle. Fold a straight angle in half. Find the right angle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Folding a straight angle so its arms overlap makes two equal angles, each a right angle or quarter turn.",
+    "title": "Fold a Right Angle",
+    "screen": "A paper strip showing a straight angle with a vertex O; a draggable fold line; a Fold button with a ghost of the other side; a corner checker to test a grid corner.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2t7c3",
+    "feedback": [
+      "A crease that misses the middle shows the arms not overlapping.",
+      "A corner that sticks out past the checker shows it is not a right angle.",
+      "A solved card shows the fold with two matching right angles."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Fold a straight angle to get two equal angles.",
+      "Fold again to get four equal angles at O.",
+      "Test an L-shaped corner turned to a slant: is it a right angle.",
+      "A grid with a point: count the ways to make a straight angle.",
+      "The same grid: count the ways to make a right angle.",
+      "Find right angles around the classroom picture."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What do the two arms of a straight angle look like when folded together?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Drag the crease until the two arms lie exactly on each other."
+      },
+      {
+        "rung": "specific",
+        "text": "Test a corner by laying it on the folded right angle."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The right angle is shown on the fold; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "foldAngle",
+      "overlap",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the fold will put the arms on top of each other.",
+      "Drag the crease and press Fold.",
+      "Keep the crease that makes the two angles overlap."
+    ],
+    "misconceptions": [
+      "M_RIGHT_UPRIGHT",
+      "M_RIGHT_ANY_L",
+      "M_STRAIGHT_NOT_ANGLE"
+    ],
+    "tool_questions": [
+      "Fold a straight angle to get two equal angles.",
+      "Fold again to get four equal angles at O.",
+      "Test an L-shaped corner turned to a slant: is it a right angle.",
+      "A grid with a point: count the ways to make a straight angle.",
+      "The same grid: count the ways to make a right angle.",
+      "Find right angles around the classroom picture."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C65",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Folding a straight angle so its arms overlap makes two equal angles, each a right angle or quarter turn.",
+  "toolId": "M2.S12.T12.C65.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C65.2D1', toolKey: 'fold_a_right_angle' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C65.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

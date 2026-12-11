@@ -1,0 +1,166 @@
+{
+  "id": "M2.S6.T6.C34.2D1",
+  "type": "2d_tool",
+  "title": "Calendar Frame: Blocks and Sums",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 13 'Algebra Play' (plan cbse_eng_maths8_ch13 v27). Slide a frame over a calendar and find a block from its sum. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_calendar_frame",
+  "tool_name": "Calendar Frame: Blocks and Sums",
+  "concept_id": "M2.S6.T6.C34",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Calendar Frame: Blocks and Sums. Slide a frame over a calendar and find a block from its sum. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "In a calendar block, the date to the right is one more and the date below is seven more. So every block can be written in terms of its top left date, and its sum gives that date away.",
+    "title": "Calendar Frame: Blocks and Sums",
+    "screen": "A month calendar with a movable frame. The frame can be a 2 by 2 square, a column of three, a 3 by 3 square or an L shape. The dates inside show as numbers or as expressions in a, with the sum and its expression.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_calendar_frame",
+    "feedback": [
+      "A wrong block highlights the date that breaks the plus 1 or plus 7 pattern.",
+      "A sum that cannot be made, like a block running past the month's end, is flagged.",
+      "Each answer is checked by placing the frame on the found block."
+    ],
+    "done_when": "All six cards are done with each found block matching the sum.",
+    "challenges": [
+      "2 by 2 frame with sum 64: find the four dates.",
+      "Column of three dates with sum 45: find the dates.",
+      "3 by 3 frame: write the sum in terms of the top left date.",
+      "3 by 3 frame with sum 117: find the middle date.",
+      "L shape of four dates: write its sum and test it.",
+      "On a grid with 10 columns, how does the 2 by 2 sum change?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What is the date directly below any date in a calendar?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Write every date in the frame in terms of the top left date a."
+      },
+      {
+        "rung": "specific",
+        "text": "For a 2 by 2 frame the sum is 4a + 16: take 16 away and divide by 4."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The block is shown on the calendar with its sum worked out, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "frameShape",
+      "framePosition",
+      "showExpressions",
+      "sum",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose a frame shape and drag it over the calendar.",
+      "Watch the sum change and the expression in a stay the same.",
+      "Hide the dates, read a sum, and find the block.",
+      "Design a new shape and write its sum in terms of a."
+    ],
+    "misconceptions": [
+      "M_CAL_STEP"
+    ],
+    "tool_questions": [
+      "2 by 2 frame with sum 64: find the four dates.",
+      "Column of three dates with sum 45: find the dates.",
+      "3 by 3 frame: write the sum in terms of the top left date.",
+      "3 by 3 frame with sum 117: find the middle date.",
+      "L shape of four dates: write its sum and test it.",
+      "On a grid with 10 columns, how does the 2 by 2 sum change?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S6.T6.C34",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "In a calendar block, the date to the right is one more and the date below is seven more. So every block can be written in terms of its top left date, and its sum gives that date away.",
+  "toolId": "M2.S6.T6.C34.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S6.T6.C34.2D1', toolKey: 'calendar_frame' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S6.T6.C34.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

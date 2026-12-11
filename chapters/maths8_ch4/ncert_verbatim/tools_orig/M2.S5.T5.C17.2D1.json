@@ -1,0 +1,141 @@
+{
+  "id": "M2.S5.T5.C17.2D1",
+  "type": "2d_tool",
+  "title": "Quad Dragger",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 'Quadrilaterals' (Rectangles and Squares). A geometry playground: drag the four corners of a quadrilateral until all four angles are right angles and see that the shape is a rectangle.",
+  "subtype": "simulation",
+  "tool_id": "tool_quad_dragger",
+  "tool_name": "Quad Dragger",
+  "concept_id": "M2.S5.T5.C17",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Quad Dragger. A large quadrilateral ABCD with four draggable corners and live angles at each one, green at 90° and amber otherwise; a gentle magnet helps a corner land on 90°. When all four angles reach 90° the shape snaps into a perfect rectangle, the side lengths show that opposite sides are equal and parallel, and the diagonals show that they are equal and cut each other in half. Dragging a corner of the rectangle then resizes it, and it stays a rectangle. Diagonals, Reset and Finish; English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_quad_dragger",
+    "title": "Quad Dragger",
+    "idea": "Four right angles alone force a rectangle: opposite sides equal and parallel, diagonals equal and bisecting each other.",
+    "screen": "A large geometry canvas with a dot grid, four photographic corner knobs and live angle readouts; a discovery card appears once the rectangle is formed.",
+    "mode": "One open playground (no modes, no question bank)",
+    "challenges": [
+      "Make all four angles 90°."
+    ],
+    "tool_questions": [
+      "Can you make all four angles 90°?"
+    ],
+    "student_does": [
+      "Drag the corners and watch the four angles.",
+      "Make all four angles 90°.",
+      "Read the side lengths and the diagonals.",
+      "Drag a corner of the rectangle and see what stays the same."
+    ],
+    "done_when": "All four angles are 90° and the student presses Finish.",
+    "shared_state": [
+      "stage",
+      "angles",
+      "rightAngles",
+      "sides",
+      "diagonals"
+    ],
+    "regions": [
+      {
+        "id": "stage",
+        "role": "geometry canvas"
+      },
+      {
+        "id": "card",
+        "role": "discovery card"
+      },
+      {
+        "id": "bar",
+        "role": "controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "Let the student find the rectangle by dragging; do not name the result before the shape snaps.",
+    "After the snap, ask what stays equal while a corner of the rectangle is dragged.",
+    "A square is also a rectangle: the tool says so when all four sides come out equal.",
+    "The activity is complete only when finish is reported (the Finish button appears once the rectangle is formed); step_done and solution_revealed are not the end."
+  ],
+  "home_concept_id": "M2.S5.T5.C17",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Drag the corners A, B, C and D until all four angles are 90°. Then drag a corner of your rectangle and see what stays the same. Press Finish.",
+  "toolId": "M2.S5.T5.C17.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S5.T5.C17.2D1', toolKey: 'quad_dragger' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, stage: free|snapping|rect, angles: {A,B,C,D}, rightAngles, diagonals, sides (rect only), diagonalLength (rect only), square, vertices, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "start()": "no-op (there is no start card)",
+      "reset()": "a new free quadrilateral; re-arms the terminal event",
+      "gotoStep(i)": "0 = back to a free quadrilateral (from the rectangle), 1 = same as reveal()",
+      "reveal()": "teacher demonstration: snaps the current shape into a rectangle (not scored as the student's)",
+      "showDiagonals(on)": "shows or hides the two diagonals",
+      "moveVertex(i, x, y)": "moves corner i (0=A 1=B 2=C 3=D) to (x, y) in cm from the centre of the board, y downwards",
+      "finish()": "sends the terminal `finished` event once"
+    },
+    "windowMethods": [
+      "getState",
+      "setLang",
+      "setParam",
+      "start",
+      "reset",
+      "gotoStep",
+      "reveal",
+      "showDiagonals",
+      "moveVertex",
+      "finish"
+    ]
+  },
+  "events": [
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S5.T5.C17.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish after the rectangle is formed (or the agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [
+    "The angles of a quadrilateral add up to 360°.",
+    "A quadrilateral with four angles of 90° is a rectangle.",
+    "Opposite sides of a rectangle are equal and parallel.",
+    "The diagonals of a rectangle are equal and bisect each other.",
+    "A square is a rectangle with all four sides equal."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Drag the corners A, B, C and D until all four angles are 90°. Then drag a corner of your rectangle and see what stays the same. Press Finish.",
+  "teachingNotes": [
+    "Let the student find the rectangle by dragging; do not name the result before the shape snaps.",
+    "After the snap, ask what stays equal while a corner of the rectangle is dragged.",
+    "A square is also a rectangle: the tool says so when all four sides come out equal.",
+    "The activity is complete only when finish is reported (the Finish button appears once the rectangle is formed); step_done and solution_revealed are not the end."
+  ]
+}

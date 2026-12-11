@@ -1,0 +1,168 @@
+{
+  "id": "M2.S17.T17.C141.2D1",
+  "type": "2d_tool",
+  "title": "Rhombus Dissector: Diagonals to Rectangle",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Polygons and Special Quadrilaterals). Cut a rhombus along its diagonals and build a rectangle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_rhombus_dissector",
+  "tool_name": "Rhombus Dissector: Diagonals to Rectangle",
+  "concept_id": "M2.S17.T17.C141",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rhombus Dissector: Diagonals to Rectangle. Cut a rhombus along its diagonals and build a rectangle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Cutting a rhombus along both diagonals gives four right triangles that rearrange into a rectangle as long as one diagonal and as wide as half the other, so the area is 1/2 × d1 × d2. The full product of the diagonals is the rectangle drawn round the rhombus, which has twice the area.",
+    "title": "Rhombus Dissector: Diagonals to Rectangle",
+    "screen": "A rhombus with a draggable handle on each diagonal (the diagonals stay at right angles and cross at their midpoints), a Cut button, four pieces that can be dragged into a rectangle outline, a switch that draws the rectangle round the rhombus, and readouts of d1, d2, the side and the area.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_rhombus_dissector",
+    "feedback": [
+      "Pieces that do not fit leave a gap, and the gap is shaded.",
+      "When the four pieces fit, the rectangle lights up with its two sides marked.",
+      "The full product of the diagonals is shown as the outer rectangle, twice the area of the rhombus."
+    ],
+    "done_when": "All six cards are done and the student has compared the rhombus with the rectangle round it.",
+    "challenges": [
+      "Diagonals 12 and 8: cut, rearrange and read the area.",
+      "Diagonals 10 and 6: find the area.",
+      "Diagonals 16 and 30: find the area.",
+      "One diagonal is 12 and the area is 60: find the other diagonal.",
+      "Diagonals 6 and 8: find the area and the length of a side.",
+      "Make a different rhombus with area 48."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What shapes do the two diagonals cut the rhombus into?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Fit the four triangles into a rectangle; one side is a whole diagonal, the other half of the other."
+      },
+      {
+        "rung": "specific",
+        "text": "For diagonals 12 and 8 the rectangle is 12 by 4, so multiply those two sides."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The area is 12 × 4 = 48 square units, which is 1/2 × 12 × 8, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "d1",
+      "d2",
+      "cut",
+      "piecePositions",
+      "showOuterRectangle",
+      "area",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict what the pieces will make before cutting.",
+      "Cut along both diagonals and drag the four triangles into a rectangle.",
+      "Read the sides of the rectangle in terms of the diagonals.",
+      "Switch on the rectangle round the rhombus and compare the two areas."
+    ],
+    "misconceptions": [
+      "M_RHOMBUS_DIAG"
+    ],
+    "tool_questions": [
+      "Diagonals 12 and 8: cut, rearrange and read the area.",
+      "Diagonals 10 and 6: find the area.",
+      "Diagonals 16 and 30: find the area.",
+      "One diagonal is 12 and the area is 60: find the other diagonal.",
+      "Diagonals 6 and 8: find the area and the length of a side.",
+      "Make a different rhombus with area 48."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S17.T17.C141",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Cutting a rhombus along both diagonals gives four right triangles that rearrange into a rectangle as long as one diagonal and as wide as half the other, so the area is 1/2 × d1 × d2. The full product of the diagonals is the rectangle drawn round the rhombus, which has twice the area.",
+  "toolId": "M2.S17.T17.C141.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S17.T17.C141.2D1', toolKey: 'rhombus_dissector' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S17.T17.C141.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

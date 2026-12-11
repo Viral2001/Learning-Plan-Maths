@@ -1,0 +1,189 @@
+{
+  "id": "M4.S25.T25.C164.2D1",
+  "type": "2d_tool",
+  "title": "Rule of Four Numbers",
+  "context": "Class 7 NCERT Ganita Prakash Part II ch 7 'Finding the Unknown' (platform chapter 15) (Algebra Then and Now). Four numbers. One rule. Find the unknown. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "calculator",
+  "tool_id": "tool_rule_of_four",
+  "tool_name": "Rule of Four Numbers",
+  "concept_id": "M4.S25.T25.C164",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rule of Four Numbers. Four numbers. One rule. Find the unknown. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "flow": [
+      "See",
+      "Predict",
+      "Manipulate",
+      "Observe",
+      "Compare",
+      "Conclude",
+      "Generalise",
+      "Formalise"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "formula",
+    "screen": "An equation card with A, B, C and D highlighted in four colours; slots where the student drags the four numbers into (D − B)/(A − C); a side panel that solves the same equation by balance moves; and a sharing panel for the Bakhśhāli problem.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_rule_of_four",
+    "feedback": [
+      "The four numbers keep their colours from the card to the rule.",
+      "B = −6 is shown as D − (−6), not D − 6.",
+      "The rule's answer is checked in the equation."
+    ],
+    "one_idea": "For every equation Ax + B = Cx + D with A and C different, x = (D − B)/(A − C).",
+    "done_when": "All six challenges are done and the A = C case is explained.",
+    "invariant": "The rule's answer and the step-by-step balance answer are always the same.",
+    "placement": {
+      "beat": "Do",
+      "where": "last concept of the topic, after the recap and questions"
+    },
+    "challenges": [
+      "5x + 4 = 3x + 8.",
+      "3x − 6 = 2x + 4.",
+      "650m + 4000 = 500m + 5050.",
+      "2x + 3 = 4x + 5.",
+      "3x + 2 = 3x + 7: why does the rule fail?",
+      "The Bakhśhāli sharing of 132."
+    ],
+    "sign_marker": "",
+    "shared_state": {
+      "fields": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "slots",
+        "ruleAnswer",
+        "balanceAnswer",
+        "guess"
+      ]
+    },
+    "predict_first": "Before using the rule, guess whether x will be positive or negative.",
+    "values_policy": "Textbook values allowed",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the challenges above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "rejects_illegal": "A number dropped into the wrong slot is kept, and the side panel shows the two answers disagreeing; A = C gives 'dividing by zero is not allowed' with the reason.",
+    "student_controls": [
+      {
+        "effect": "",
+        "control": "Guess the sign of x."
+      },
+      {
+        "effect": "",
+        "control": "Drag A, B, C and D into the rule, minding their signs."
+      },
+      {
+        "effect": "",
+        "control": "Compare with the balance-move solution in the side panel."
+      },
+      {
+        "effect": "",
+        "control": "Try an equation with A = C and see why the rule cannot work."
+      }
+    ],
+    "tutor_can_highlight": [
+      "equation_card",
+      "rule_slots",
+      "balance_panel",
+      "sharing_panel"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S25.T25.C164",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Guess the sign of x. Drag A, B, C and D into the rule, minding their signs. Compare with the balance-move solution in the side panel. Try an equation with A = C and see why the rule cannot work.",
+  "toolId": "M4.S25.T25.C164.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S25.T25.C164.2D1', toolKey: 'rule_of_four_numbers' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S25.T25.C164.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

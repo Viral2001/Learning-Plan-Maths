@@ -1,0 +1,166 @@
+{
+  "id": "M1.S6.T6.C21.2D1",
+  "type": "2d_tool",
+  "title": "Jump Jackpot",
+  "context": "Class 6 NCERT Ganita Prakash ch 5 'Prime Time' (Common Multiples and Common Factors). Hop Jumpy to the treasure. Find every size that lands. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s1t3c3",
+  "tool_name": "Jump Jackpot",
+  "concept_id": "M1.S6.T6.C21",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Jump Jackpot. Hop Jumpy to the treasure. Find every size that lands. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A jump size reaches a treasure only if it is a factor of the treasure number, and it reaches two treasures only if it is a common factor.",
+    "title": "Jump Jackpot",
+    "screen": "A number line from 0 to 72; one or two treasure markers placed by steppers; a jump size stepper from 1 to 36; a Jump button that moves Jumpy by the chosen size; landing spots marked; a list of jump sizes that have worked.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m1s1t3c3",
+    "feedback": [
+      "Jumpy's landing spots are shown, so a jump that misses a treasure is seen at once.",
+      "A missing jump size is shown as a path that lands on one treasure but jumps over the other.",
+      "A solved card lists the jump sizes in order with the factor pairs of each treasure."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "One treasure on 24: all the jump sizes (1, 2, 3, 4, 6, 8, 12, 24).",
+      "Treasures on 14 and 36: jump sizes that reach both (1, 2).",
+      "Treasures on 15 and 30: jump sizes that reach both (1, 3, 5, 15).",
+      "Treasures on 28 and 70: jump sizes that reach both (1, 2, 7, 14).",
+      "Treasures on 20 and 28: jump sizes that reach both (1, 2, 4).",
+      "Treasures on 12 and 18: the biggest jump size that reaches both (6)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where does Jumpy land with this jump size?"
+      },
+      {
+        "rung": "strategic",
+        "text": "A jump size works if it divides the treasure number exactly; check 1 and the number itself too."
+      },
+      {
+        "rung": "specific",
+        "text": "Try each jump size from 1 upward and mark the ones that land on the treasure."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The working sizes are shown on the line; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "treasureA",
+      "treasureB",
+      "jumpSize",
+      "foundSizes",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Place the treasures.",
+      "Choose a jump size and press Jump until Jumpy passes the treasures.",
+      "List every jump size that reaches the treasures."
+    ],
+    "misconceptions": [
+      "M_FACTORS_MISS_ENDS",
+      "M_MULTIPLE_FACTOR"
+    ],
+    "tool_questions": [
+      "One treasure on 24: all the jump sizes (1, 2, 3, 4, 6, 8, 12, 24).",
+      "Treasures on 14 and 36: jump sizes that reach both (1, 2).",
+      "Treasures on 15 and 30: jump sizes that reach both (1, 3, 5, 15).",
+      "Treasures on 28 and 70: jump sizes that reach both (1, 2, 7, 14).",
+      "Treasures on 20 and 28: jump sizes that reach both (1, 2, 4).",
+      "Treasures on 12 and 18: the biggest jump size that reaches both (6)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S6.T6.C21",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A jump size reaches a treasure only if it is a factor of the treasure number, and it reaches two treasures only if it is a common factor.",
+  "toolId": "M1.S6.T6.C21.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S6.T6.C21.2D1', toolKey: 'jump_jackpot' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S6.T6.C21.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "M2.S14.T14.C52.2D1",
+  "type": "2d_tool",
+  "title": "Parallelogram Cutter: Cut and Slide",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Polygons and Special Quadrilaterals). Cut a slanted shape. Slide a piece. Find its area. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_parallelogram_cutter",
+  "tool_name": "Parallelogram Cutter: Cut and Slide",
+  "concept_id": "M2.S14.T14.C52",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Parallelogram Cutter: Cut and Slide. Cut a slanted shape. Slide a piece. Find its area. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Cutting a right triangle off one end of a parallelogram along a height and sliding it to the other end makes a rectangle with the same base and height, so the area of a parallelogram is base times height, using any side as base with its own perpendicular height.",
+    "title": "Parallelogram Cutter: Cut and Slide",
+    "screen": "A parallelogram on a grid with a draggable cut line that stays perpendicular to the chosen base, a triangle piece that can be slid across, a small panel of the givens (base, height, slanting side) and a Change base button. The area, and the base times height working, are not shown while a question asks for them; they appear once the child has answered.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_parallelogram_cutter",
+    "feedback": [
+      "A cut that is not perpendicular is refused with a right angle marker shown.",
+      "When the triangle fits, the rectangle outline lights up; its area is shown only after the area has been asked and answered.",
+      "Using a slanting side as the height shows a taller dashed rectangle and the slant product, never the right area."
+    ],
+    "done_when": "All six cards are done and the student has cut along two different bases.",
+    "challenges": [
+      "Base 7, height 4: cut, slide and read the area.",
+      "Base 5, height 3: is the slanting side used anywhere?",
+      "Make three different parallelograms on the same base and height and compare their areas.",
+      "A rectangle and a parallelogram both have sides 5 and 4: which is bigger?",
+      "Sides 12 and 7.6, height 6 on the side 12: find the height on the other side.",
+      "Use the other side as base and cut again."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What shape do you get if the slanting ends become upright?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Cut along a height so the piece is a right triangle."
+      },
+      {
+        "rung": "specific",
+        "text": "The rectangle has the same base and the same height, so multiply them."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The cut and slide is shown with the area and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "base",
+      "height",
+      "side",
+      "cutX",
+      "slid",
+      "baseChoice",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the rectangle will have the same area as the parallelogram.",
+      "Drag the cut line to a vertex and cut off the right triangle.",
+      "Slide the triangle to the far side and watch it fit exactly.",
+      "Change the base to the other side and repeat with its height."
+    ],
+    "misconceptions": [
+      "M_SLANT_HEIGHT",
+      "M_RECT_PARA"
+    ],
+    "tool_questions": [
+      "Base 7, height 4: cut, slide and read the area.",
+      "Base 5, height 3: is the slanting side used anywhere?",
+      "Make three different parallelograms on the same base and height and compare their areas.",
+      "A rectangle and a parallelogram both have sides 5 and 4: which is bigger?",
+      "Sides 12 and 7.6, height 6 on the side 12: find the height on the other side.",
+      "Use the other side as base and cut again."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S14.T14.C52",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Cutting a right triangle off one end of a parallelogram along a height and sliding it to the other end makes a rectangle with the same base and height, so the area of a parallelogram is base times height, using any side as base with its own perpendicular height.",
+  "toolId": "M2.S14.T14.C52.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S14.T14.C52.2D1', toolKey: 'parallelogram_cutter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S14.T14.C52.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

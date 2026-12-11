@@ -1,0 +1,169 @@
+{
+  "id": "M2.S9.T9.C35.2D1",
+  "type": "2d_tool",
+  "title": "Outlier Pull Mean Median Tracker",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling) (Describing Data: Dot Plots, Outliers and the Median). Drag one dot far away. Watch the mean and median. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_outlier_race",
+  "tool_name": "Outlier Pull Mean Median Tracker",
+  "concept_id": "M2.S9.T9.C35",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Outlier Pull Mean Median Tracker. Drag one dot far away. Watch the mean and median. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "When one value moves far from the rest, the mean is pulled towards it because every unit counts in the total, while the median, the middle of the sorted values, hardly moves.",
+    "title": "Outlier Pull Mean Median Tracker",
+    "screen": "A dot plot of a small data set with one draggable highlighted dot; two markers under the line, a triangle for the mean and a diamond for the median, that move live; a trail showing how far each marker has travelled; a prediction panel asking which marker will move further before the drag.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_outlier_race",
+    "feedback": [
+      "A wrong prediction replays the drag slowly with both trail lengths labelled.",
+      "When the median does change, the sorted list appears with the middle value boxed to show why.",
+      "Removing the outlier shows the before and after mean and median side by side."
+    ],
+    "done_when": "All six cases are predicted and checked, and the student states which measure resists the outlier.",
+    "challenges": [
+      "Family heights 170, 173, 165, 175 and a fifth value dragged down to 118 (mean 160.2, median 170).",
+      "Stories read with the top value dragged from 15 up to 40 (mean about 8.13, median 6).",
+      "Newspaper pages 16, 18, 20, 22, 26, 16, 10: drag 26 to 60 and back.",
+      "Seven values 20, 21, 22, 23, 24 with two dots dragged out to 2 and 45 on both sides (mean about 22.43, median 22).",
+      "Even count: heights 155, 160, 164, 165, 169, 173, with 173 dragged to 200 (median stays 164.5).",
+      "Predict, then check: palm heights with one tree dragged to 100 feet."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which marker uses every value in its calculation?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Does the middle of the sorted list change when the end value moves further away?"
+      },
+      {
+        "rung": "specific",
+        "text": "The mean is the total divided by the count, so a bigger value makes a bigger total."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The trails show that the mean moved further than the median. A new case follows."
+      }
+    ],
+    "shared_state": [
+      "values",
+      "dragIndex",
+      "mean",
+      "median",
+      "prediction",
+      "trails"
+    ],
+    "student_does": [
+      "Predict which marker, mean or median, will move further when the highlighted dot is dragged.",
+      "Drag the highlighted dot far to the right or left and watch both markers.",
+      "Compare the two trails with the prediction.",
+      "Remove the outlier and record the new mean and median."
+    ],
+    "misconceptions": [
+      "M_OUTLIER_IGNORE",
+      "M_MEDIAN_UNSORTED",
+      "M_EVEN_MEDIAN"
+    ],
+    "tool_questions": [
+      "Family heights 170, 173, 165, 175 and a fifth value dragged down to 118 (mean 160.2, median 170).",
+      "Stories read with the top value dragged from 15 up to 40 (mean about 8.13, median 6).",
+      "Newspaper pages 16, 18, 20, 22, 26, 16, 10: drag 26 to 60 and back.",
+      "Seven values 20, 21, 22, 23, 24 with two dots dragged out to 2 and 45 on both sides (mean about 22.43, median 22).",
+      "Even count: heights 155, 160, 164, 165, 169, 173, with 173 dragged to 200 (median stays 164.5).",
+      "Predict, then check: palm heights with one tree dragged to 100 feet."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S9.T9.C35",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "When one value moves far from the rest, the mean is pulled towards it because every unit counts in the total, while the median, the middle of the sorted values, hardly moves.",
+  "toolId": "M2.S9.T9.C35.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S9.T9.C35.2D1', toolKey: 'outlier_pull_mean_median_tracker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S9.T9.C35.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

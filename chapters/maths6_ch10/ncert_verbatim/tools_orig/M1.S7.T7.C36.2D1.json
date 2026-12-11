@@ -1,0 +1,168 @@
+{
+  "id": "M1.S7.T7.C36.2D1",
+  "type": "2d_tool",
+  "title": "Floor Line",
+  "context": "Class 6 NCERT Ganita Prakash ch 10 (title from plan) (Floors Below the Ground). Drag Start and Target on the floors. Find the movement. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s2t4c3",
+  "tool_name": "Floor Line",
+  "concept_id": "M1.S7.T7.C36",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Floor Line. Drag Start and Target on the floors. Find the movement. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Moving the lift between two floors needs a movement, and it is the target floor minus the starting floor.",
+    "title": "Floor Line",
+    "screen": "A vertical line of floors from +6 to −6 with two markers, Start and Target, that can be dragged; a movement arrow between them; a line Target − Start = Movement that fills in; a '<' or '>' sign between the two floor numbers.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m1s2t4c3",
+    "feedback": [
+      "A wrong movement shows the arrow's real length and direction.",
+      "Comparing two negatives shows the floor that is higher in the building.",
+      "A solved card shows Target − Start = Movement with the numbers filled in."
+    ],
+    "done_when": "All six cards are right.",
+    "challenges": [
+      "Start +2, target −3 (movement −5).",
+      "Start −4, target +1 (movement +5).",
+      "Start −2, target −5 (movement −3).",
+      "Compare −3 and −5 (−3 > −5).",
+      "Compare −7 and 0 (−7 < 0).",
+      "Find the movement from −6 to +4 (+10)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which floor is higher in the building, and which is lower?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The movement is the target floor minus the starting floor, and its sign shows the direction."
+      },
+      {
+        "rung": "specific",
+        "text": "Count the steps from Start to Target and give them a plus if you go up, a minus if you go down."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The arrow shows the movement; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "start",
+      "target",
+      "movement",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drag Start and Target to two floors.",
+      "Read the arrow and the movement.",
+      "Choose '<' or '>' to compare the two floors."
+    ],
+    "misconceptions": [
+      "M_START_MINUS_TARGET",
+      "M_DISTANCE_ONLY",
+      "M_BIGGER_DIGIT",
+      "M_DEEPER_HIGHER"
+    ],
+    "tool_questions": [
+      "Start +2, target −3 (movement −5).",
+      "Start −4, target +1 (movement +5).",
+      "Start −2, target −5 (movement −3).",
+      "Compare −3 and −5 (−3 > −5).",
+      "Compare −7 and 0 (−7 < 0).",
+      "Find the movement from −6 to +4 (+10)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S7.T7.C36",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Moving the lift between two floors needs a movement, and it is the target floor minus the starting floor.",
+  "toolId": "M1.S7.T7.C36.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S7.T7.C36.2D1', toolKey: 'floor_line' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S7.T7.C36.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

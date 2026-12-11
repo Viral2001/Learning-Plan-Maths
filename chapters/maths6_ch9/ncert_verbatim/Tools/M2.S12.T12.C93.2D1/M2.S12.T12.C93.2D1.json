@@ -1,0 +1,166 @@
+{
+  "id": "M2.S12.T12.C93.2D1",
+  "type": "2d_tool",
+  "title": "Turn and Match",
+  "context": "Class 6 NCERT Ganita Prakash ch 9 'Symmetry' (Rotational Symmetry). Turn a shape. When does it match itself? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s1t6c4",
+  "tool_name": "Turn and Match",
+  "concept_id": "M2.S12.T12.C93",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Turn and Match. Turn a shape. When does it match itself? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A figure has rotational symmetry when a turn between 0° and 360° about its centre makes it look the same as before.",
+    "title": "Turn and Match",
+    "screen": "A figure on a fixed outline of itself with a red centre dot; a turn dial from 0° to 360° in steps of 15°; a Turn button that rotates the figure and flashes green on a match; a record of the angles that matched.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2s1t6c4",
+    "feedback": [
+      "A turn that nearly matches shows the gap in red so near misses are not counted.",
+      "A list that leaves out 360° is reminded that a full turn always matches.",
+      "A solved card shows the matched positions in colour around the centre."
+    ],
+    "done_when": "All six figures have the right list of angles.",
+    "challenges": [
+      "A 4-bladed windmill (90°, 180°, 270°, 360°).",
+      "A strip with one short side (360° only).",
+      "A plus shape with 4 equal arms (90°, 180°, 270°, 360°).",
+      "A long rectangle (180°, 360°).",
+      "A figure with 3 equal arms 120° apart (120°, 240°, 360°).",
+      "An isosceles triangle (360° only)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where is the centre of rotation marked?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Turn the figure slowly and watch for the outline to match."
+      },
+      {
+        "rung": "specific",
+        "text": "Note each angle where it matches, and add 360° at the end."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The matching angles are shown in colour; a similar figure follows."
+      }
+    ],
+    "shared_state": [
+      "centre",
+      "turnAngle",
+      "matches",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the smallest turn that will match.",
+      "Turn the figure with the dial or the button.",
+      "Record each angle where it matches and list them, 360° last."
+    ],
+    "misconceptions": [
+      "M_ORDER_DISTINCT",
+      "M_NO_LINE_NO_SYM"
+    ],
+    "tool_questions": [
+      "A 4-bladed windmill (90°, 180°, 270°, 360°).",
+      "A strip with one short side (360° only).",
+      "A plus shape with 4 equal arms (90°, 180°, 270°, 360°).",
+      "A long rectangle (180°, 360°).",
+      "A figure with 3 equal arms 120° apart (120°, 240°, 360°).",
+      "An isosceles triangle (360° only)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C93",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A figure has rotational symmetry when a turn between 0° and 360° about its centre makes it look the same as before.",
+  "toolId": "M2.S12.T12.C93.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C93.2D1', toolKey: 'turn_and_match' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C93.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,2699 @@
+{
+  "id": "M2.S24.T24.C106.2D1",
+  "type": "2d_tool",
+  "title": "Combined Divisibility Trap",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Checking Divisibility Quickly). Pass two tests. Must you pass the product test? Hunt the trap. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_combined_divisibility_trap",
+  "tool_name": "Combined Divisibility Trap",
+  "concept_id": "M2.S24.T24.C106",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Combined Divisibility Trap. Pass two tests. Must you pass the product test? Hunt the trap. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the claim on screen and the verdict HIDDEN, and asks whether dividing by 2 and by 4 must give 8. Beat 2 pulls 12 off the strip, which divides by 2 and by 4 and not by 8, so the claim falls to one number. Beat 3 puts the working pair beside it, 2 and 3 giving 6, and asks what is different about the two pairs. The agent advances with next() / prev() / gotoStep and can compose a beat with setClaim, testNumber, showContrast and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the combination claim from its own divisors, shows the question, then reveals the counterexample or the confirmation and the reason together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets any pair of divisors, tests any number on the strip, and types any rule about when combining works. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own claim. Find a counterexample, verify a true combination, or state the condition on the two divisors. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the highest common factor that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A claim says that passing two divisibility tests gives the third, and a single number from the strip is allowed to end it",
+      "setting": "A claim written across the top of a working surface with a strip of numbers beneath it, the way a statement on the board sits above the numbers used to test it",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the highest common factor that explains it."
+      },
+      "whatYouLearned": [
+        "Two divisibility tests give their product only when the divisors share no factor",
+        "One verified counterexample ends a combination claim",
+        "The highest common factor of the pair is the quantity that decides"
+      ]
+    },
+    "inputs": [
+      "the two divisors being combined",
+      "the number being tested from the strip",
+      "the general rule the student types"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the claim",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the claim",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit yes or no on whether passing two tests gives their product, before any number is tested",
+        "onScreen": "The claim written across the top, a scrollable number strip beneath it, and a three column verdict card for the tested number. The contrast panel holds a second claim with its own verdicts. The highest common factor of each pair is printed beside it once earned. Predict: the claim that dividing by 2 and by 4 gives 8 is on screen with the verdict HIDDEN. The class commits yes or no, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The claim and both divisors, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Break it"
+        ],
+        "title": "Break it",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Pull one number from the strip and watch it pass two tests and fail the third",
+        "onScreen": "The claim, the number strip, the contrast panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Break it: 12 is pulled from the strip and tested, passing 2 and 4 and failing 8, so one number ends the claim.",
+        "animation": "Counterexample accept: the number lifts out of the strip and docks beside the claim, which marks the claim as ended rather than merely doubted.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "For the tested number: three verdicts, by a, by b and by the product; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Contrast the pairs"
+        ],
+        "title": "Contrast the pairs",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Put a working pair beside the broken one and let the two highest common factors arrive last",
+        "onScreen": "The claim, the number strip, the contrast panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Contrast: the pair 2 and 3 is put beside it, where every number passing both passes 6, and the class is asked what is different about the pairs.",
+        "animation": "Contrast: the two claims slide side by side with their highest common factors appearing last, so the deciding quantity arrives after the observation.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The highest common factor of the pair, once the contrast has been made; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The claim is that dividing by 1 and by 5 gives 5. Is there a counterexample?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A divisor of 1 is the boundary case of the coprime condition, and the claim holds there.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the claim, the strip, the question, then the counterexample or the confirmation and the reason together.",
+        "animation": "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Every whole number divides by 1, so the first test rules nothing out. | Passing both tests is then the same as passing the test for 5. | A counterexample would have to pass the test for 5 and fail it at the same time. | The highest common factor of 1 and 5 is 1, so the claim holds. Answer: No: the highest common factor of 1 and 5 is 1, so the combination holds"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The claim is that dividing by 3 and by 9 gives 27. How plentiful are the counterexamples?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "When one divisor divides the other, passing both says no more than passing the larger.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the claim, the strip, the question, then the counterexample or the confirmation and the reason together.",
+        "animation": "Counterexample accept: the number lifts out of the strip and docks beside the claim, which marks the claim as ended rather than merely doubted.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Every multiple of 9 is already a multiple of 3, so the first test adds nothing. | The number 9 passes both tests and fails the test for 27. | 18 and 36 fail in exactly the same way. | Every multiple of 9 that is not a multiple of 27 is a counterexample. Answer: Very plentiful: 9, 18 and 36 all pass both tests and fail the test for 27"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Why does passing the tests for 2 and 3 really give 6, when passing 2 and 4 does not give 8?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Two divisors combine exactly when they share no common factor above 1.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the claim, the strip, the question, then the counterexample or the confirmation and the reason together.",
+        "animation": "Contrast: the two claims slide side by side with their highest common factors appearing last, so the deciding quantity arrives after the observation.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Passing the test for 2 puts one factor of 2 into the number. | Passing the test for 3 puts one factor of 3 into it. | 2 and 3 share no factor, so those two demands do not overlap. | For 2 and 4 the shared factor 2 is asked for twice, and one factor of 2 can serve both. Answer: Because 2 and 3 share no factor, while 2 and 4 share the factor 2"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The strip has been swept to 200 for a counterexample to 4 and 9 giving 36, and none was found. What does that show?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An empty search becomes a result only when the coprime condition explains it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the claim, the strip, the question, then the counterexample or the confirmation and the reason together.",
+        "animation": "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: An empty search over one range is evidence and not yet a reason. | The highest common factor of 4 and 9 is 1. | So a number passing both carries two factors of 2 and two factors of 3 with no overlap. | 4 times 9 is 36, so every such number is a multiple of 36 and no counterexample exists anywhere. Answer: That none exists at all, because the highest common factor of 4 and 9 is 1"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student states the rule that two divisors combine only when one is odd and the other is even. Test that rule on a third pair."
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule read off the demonstrated cases must survive a pair it was not built from.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the claim, the strip, the question, then the counterexample or the confirmation and the reason together.",
+        "animation": "Counterexample accept: the number lifts out of the strip and docks beside the claim, which marks the claim as ended rather than merely doubted.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The stated rule says 3 and 9 do not combine, because neither of them is even. | That happens to be right, since 9 passes both tests and fails the test for 27. | Now take the pair 5 and 7, where both are odd, so the rule predicts no combination. | 5 and 7 share no common factor, so every number passing both carries a factor of 35. | The pair does combine, so the rule fails on a pair it was not built from. Answer: It fails on 5 and 7: both are odd, yet that pair does combine"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the highest common factor of the divisor pair in a claim. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Counterexample accept: the number lifts out of the strip and docks beside the claim, which marks the claim as ended rather than merely doubted.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Decide whether a stated pair of rules may be combined. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Contrast: the two claims slide side by side with their highest common factors appearing last, so the deciding quantity arrives after the observation.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the smallest counterexample to a combination claim. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge what passing two tests establishes. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Counterexample accept: the number lifts out of the strip and docks beside the claim, which marks the claim as ended rather than merely doubted.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count the counterexamples to a combination claim within a range. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Contrast: the two claims slide side by side with their highest common factors appearing last, so the deciding quantity arrives after the observation.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the condition under which two divisibility rules combine. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Tap numbers on the strip to test them",
+            "action": "shows the three verdicts for that number: by a, by b and by the product"
+          },
+          {
+            "label": "Submit a counterexample",
+            "action": "machine verifies that the number really breaks the claim"
+          },
+          {
+            "label": "Set the divisor pair",
+            "action": "changes the claim under test and recomputes the highest common factor"
+          },
+          {
+            "label": "Type your rule",
+            "action": "states the general condition, which the tool applies to a third pair"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the counterexample or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The claim, the strip, the contrast panel, every control, no score and no question. The claim for 2 and 4 with the strip live and every control available.",
+        "animation": "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A combination claim is written as divisible by a and by b means divisible by a times b. The highest common factor of a and b is written as their HCF.",
+      "statement": "Passing the tests for two divisors gives divisibility by their product only when the two divisors share no common factor. 2 and 4 share the factor 2, so passing both says less than it looks and 12 breaks the claim. 2 and 3 share nothing, so passing both really does give 6.",
+      "prerequisites": [
+        "divisibility rules for small divisors",
+        "common factors of two numbers"
+      ],
+      "misconceptions": [
+        "Divisibility rules combined by multiplying the divisors regardless of shared factors.",
+        "A working pair taken as evidence that all pairs combine."
+      ],
+      "why_it_is_true": "If a and b share a factor, then a number can satisfy both while carrying that shared factor only once, which is not enough for the product. 12 has 2 twice, which satisfies 2 and 4, but 8 needs three twos. When a and b share nothing, satisfying both forces every prime of a and every prime of b to be present to full strength, and those requirements do not overlap, so the product follows.",
+      "worked_numbers": [
+        "12 divides by 2 and by 4 but not by 8, so the claim for 2 and 4 fails.",
+        "20 does the same, so counterexamples are not rare.",
+        "12 divides by 2 and by 3 and by 6, and every number that passes 2 and 3 passes 6, because their HCF is 1."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Deciding whether a class that splits into pairs and into fours must split into eights",
+        "Deciding whether a crate count that splits into twos and into threes must split into sixes",
+        "Asking whether a total that shares among 3 and among 5 must share among 15",
+        "Asking whether a rope that cuts into 6 equal pieces and into 9 equal pieces must cut into 54",
+        "Asking whether a count that packs in tens and in fours must pack in forties",
+        "Deciding whether a bill that divides among 4 friends and among 6 friends divides among 24"
+      ],
+      "textbook": [
+        "The printed statement that a number divisible by both 9 and 4 must be divisible by 36",
+        "The printed statement that a number divisible by both 6 and 4 must be divisible by 24, and the check of whether it holds",
+        "The printed counterexample of a number divisible by 4 and by 6 and not by 24",
+        "The printed use of prime factorisation to explain why checking 3 and 8 settles 24 while checking 4 and 6 does not"
+      ]
+    },
+    "toolName": "Combined Divisibility Trap",
+    "placement": {
+      "beat": "Test the claim",
+      "where": "After the individual rules are secure. The student can now apply several rules and needs to know what applying two of them together actually establishes."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the claim",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Break it",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Contrast the pairs",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A divisor of 1 is the boundary case of the coprime condition, and the claim holds there.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "When one divisor divides the other, passing both says no more than passing the larger.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Two divisors combine exactly when they share no common factor above 1.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "An empty search becomes a result only when the coprime condition explains it.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A rule read off the demonstrated cases must survive a pair it was not built from.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setPair": [
+        "2 and 4",
+        "2 and 3",
+        "4 and 6",
+        "3 and 8",
+        "6 and 9",
+        "1 and 7"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "testNumber": [
+        "12",
+        "20",
+        "24",
+        "36"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "stripMax": {
+          "max": 400,
+          "min": 100,
+          "step": 50,
+          "integer": true
+        },
+        "testNumber": {
+          "max": 400,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setDivisorA": {
+          "max": 12,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setDivisorB": {
+          "max": 12,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setPairOutcomes": {
+        "1 and 7": "highest common factor 1, the boundary case, and the claim holds trivially",
+        "2 and 3": "highest common factor 1, so every number passing both passes 6",
+        "2 and 4": "highest common factor 2, so the claim for 8 fails and the strip holds counterexamples",
+        "3 and 8": "highest common factor 1, so the claim for 24 holds",
+        "4 and 6": "highest common factor 2, so the claim for 24 fails",
+        "6 and 9": "highest common factor 3, so the claim for 54 fails"
+      },
+      "highlightTargets": [
+        "claim",
+        "numberStrip",
+        "verdictCard",
+        "verdictByA",
+        "verdictByB",
+        "verdictByProduct",
+        "contrastPanel",
+        "hcfBadge",
+        "counterexampleDock"
+      ],
+      "testNumberOutcomes": {
+        "12": "passes 2 and 4 and fails 8, so it breaks that claim",
+        "20": "passes 2 and 4 and fails 8, so counterexamples are not rare",
+        "24": "passes 2 and 4 and passes 8, so it settles nothing on its own",
+        "36": "passes 4 and 6 and fails 24, so it breaks that claim"
+      }
+    },
+    "answer_key": {
+      "worked": "Two rules combine to their product exactly when the divisors share no common factor. 2 and 4 share a factor, so 12 breaks the claim; 2 and 3 share none, so 6 follows.",
+      "practice": "Computed per item at runtime from the drawn claim: whether the combination holds, the highest common factor of the pair, and whether a submitted counterexample genuinely breaks it.",
+      "precision": "Counterexamples are found by search over a bounded range rather than from a hard coded list, so any valid number is accepted. Exact integer arithmetic throughout.",
+      "ground_truth": "hcf(a, b) = the Euclidean algorithm. combinationHolds(a, b) = hcf(a, b) is 1. counterexamples(a, b) = every n in the searched range divisible by a and by b but not by a times b."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A pair where one divisor divides the other",
+        "tool_behaviour": "Counterexamples are plentiful and the tool says so, because passing the larger test already implies the smaller and nothing new was learnt."
+      },
+      {
+        "case": "A coprime pair",
+        "tool_behaviour": "No counterexample exists and the tool says the search found none in the range, then explains why none can exist, rather than leaving the student searching."
+      },
+      {
+        "case": "A submitted counterexample that is not one",
+        "tool_behaviour": "Machine verified and returned with the test it failed shown, so the student sees whether it divided by both or by the product."
+      },
+      {
+        "case": "A stated rule that names only these two pairs",
+        "tool_behaviour": "Tested on a third pair, so a rule read off the two worked cases is caught rather than accepted."
+      },
+      {
+        "case": "A divisor of 1",
+        "tool_behaviour": "Allowed, and the combination trivially holds. The tool says so rather than treating it as an error, because it is the boundary case of the coprime condition."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 200,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "stripMax": {
+          "type": "number",
+          "default": "200",
+          "description": "The largest number on the scrollable strip, which bounds the counterexample search."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'find_counterexample', a:number, b:number} | {kind:'verify_combination', a:number, b:number} | {kind:'state_condition'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingPair": {
+          "type": "[number,number]",
+          "default": "[2, 4]",
+          "description": "The two divisors the claim opens on."
+        }
+      }
+    },
+    "constraints": [
+      "A submitted counterexample is machine verified before acceptance, never taken on assertion.",
+      "Counterexamples are generated by search over a bounded range, so acceptance is not limited to a hard coded list and any valid number passes.",
+      "When no counterexample exists the tool says the search found none and then explains why none can exist, rather than leaving the student hunting.",
+      "A stated general rule is tested on a third pair, so a rule read off the two demonstrated cases does not pass.",
+      "Exact integer arithmetic, with the highest common factor by the Euclidean algorithm."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The claim, the number strip, the contrast panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the claim that dividing by 2 and by 4 gives 8 is on screen with the verdict HIDDEN. The class commits yes or no, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Break it: 12 is pulled from the strip and tested, passing 2 and 4 and failing 8, so one number ends the claim.",
+          "Contrast: the pair 2 and 3 is put beside it, where every number passing both passes 6, and the class is asked what is different about the pairs."
+        ],
+        "done_when": "Beat 3 has been reached and both pairs are on screen with their highest common factors. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The claim for 2 and 4 with an untouched number strip and no verdict, the predict pad open on 'If a number divides by 2 and by 4, must it divide by 8? Say yes or no first.'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A divisor of 1 is the boundary case of the coprime condition, and the claim holds there.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing every combination claim must have a counterexample somewhere."
+            },
+            {
+              "slot": "ML2",
+              "tests": "When one divisor divides the other, passing both says no more than passing the larger.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "A working pair taken as evidence that all pairs combine."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Two divisors combine exactly when they share no common factor above 1.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Divisibility rules combined by multiplying the divisors regardless of shared factors."
+            },
+            {
+              "slot": "ML4",
+              "tests": "An empty search becomes a result only when the coprime condition explains it.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Reading an empty search as a failure to look hard enough."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A rule read off the demonstrated cases must survive a pair it was not built from.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "A working pair taken as evidence that all pairs combine."
+            }
+          ]
+        },
+        "shows": "One worked item: the claim, the strip, the question, then the counterexample or the confirmation and the reason together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 2 and 4, 2 and 3, 3 and 9, 4 and 6, and the general condition.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its divisor pair already loaded."
+      },
+      "normal": {
+        "shows": "The claim, the strip, the contrast panel, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "The claim for 2 and 4 with the strip live and every control available.",
+        "play_modes": [
+          "COUNTEREXAMPLE RACE: pick a pair with a shared factor and find three different counterexamples.",
+          "EMPTY SEARCH: pick a coprime pair, sweep the whole strip, and say why the search had to come up empty.",
+          "NESTED PAIR: set a pair where one divisor divides the other and say what passing both really tells you.",
+          "STATE YOUR RULE: type a condition for combining and test it on a pair you did not use to build it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Find the highest common factor of the divisor pair in a claim"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Decide whether a stated pair of rules may be combined"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Find the smallest counterexample to a combination claim"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge what passing two tests establishes"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Count the counterexamples to a combination claim within a range"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the condition under which two divisibility rules combine"
+            }
+          ]
+        },
+        "shows": "The item's own claim, the strip, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the highest common factor that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, claim shown, verdict hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Tap a number on the strip to test it",
+        "feedback": "The three verdicts sit together, so a counterexample is recognised by its pattern rather than announced by the tool.",
+        "response": "Its three verdicts appear: divisible by a, by b, and by the product."
+      },
+      {
+        "trigger": "Submit a counterexample",
+        "feedback": "A number that is not a counterexample is returned with the test it failed shown, so the student sees which half went wrong.",
+        "response": "It is machine verified against the claim."
+      },
+      {
+        "trigger": "Verify the working pair",
+        "feedback": "The tool reports that the search found none and then explains why none can exist, so absence of evidence is turned into a reason.",
+        "response": "The strip is swept for a counterexample to 2 and 3 giving 6 and none is found."
+      },
+      {
+        "trigger": "Type the general condition",
+        "feedback": "A rule that only fits the two demonstrated pairs fails on the third, and the failing pair is named.",
+        "response": "The stated rule is applied to a third pair of divisors."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the highest common factor open as the explanation; wrong shows the student's number with its three verdicts.",
+        "response": "The counterexample or the condition is checked against the tool's own ground truth on the drawn claim."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "divisorA",
+        "divisorB",
+        "product",
+        "hcf",
+        "combinationHolds",
+        "testedNumber",
+        "testVerdicts",
+        "submittedCounterexample",
+        "ruleText",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setPair(a, b)",
+          "testNumber(n)",
+          "sweepStrip()",
+          "showContrast(a, b)",
+          "showHcf(on)",
+          "testRule(text)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example testing a number a child offers and showing which of the three verdicts it fails."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setPair(a, b)",
+        "testNumber(n)",
+        "sweepStrip()",
+        "showContrast(a, b)",
+        "showHcf(on)",
+        "submitCounterexample(n)",
+        "testRule(text)",
+        "predict(yesOrNo)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Combined Divisibility Trap",
+      "learn": "Learn · Combined Divisibility Trap",
+      "normal": "Free Play · Combined Divisibility Trap",
+      "practice": "Practice · Combined Divisibility Trap"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S3.T3.C32.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student decides when two divisibility rules can be combined and produces a machine checked counterexample when they cannot.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Every whole number divides by 1, so the first test rules nothing out.",
+              "Passing both tests is then the same as passing the test for 5.",
+              "A counterexample would have to pass the test for 5 and fail it at the same time.",
+              "The highest common factor of 1 and 5 is 1, so the claim holds."
+            ],
+            "answer": "No: the highest common factor of 1 and 5 is 1, so the combination holds",
+            "method": "Test a combination claim in which one divisor is 1",
+            "category": "Edge Case",
+            "question": "The claim is that dividing by 1 and by 5 gives 5. Is there a counterexample?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Test a combination claim in which one divisor is 1",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A divisor of 1 is the boundary case of the coprime condition, and the claim holds there.",
+            "difficulty": "Easy",
+            "misconception": "Believing every combination claim must have a counterexample somewhere.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Every multiple of 9 is already a multiple of 3, so the first test adds nothing.",
+              "The number 9 passes both tests and fails the test for 27.",
+              "18 and 36 fail in exactly the same way.",
+              "Every multiple of 9 that is not a multiple of 27 is a counterexample."
+            ],
+            "answer": "Very plentiful: 9, 18 and 36 all pass both tests and fail the test for 27",
+            "method": "Count how plentiful counterexamples are when one divisor divides the other",
+            "category": "Edge Case",
+            "question": "The claim is that dividing by 3 and by 9 gives 27. How plentiful are the counterexamples?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Count how plentiful counterexamples are when one divisor divides the other",
+              "mandatory_learn": true
+            },
+            "checkpoint": "When one divisor divides the other, passing both says no more than passing the larger.",
+            "difficulty": "Medium",
+            "misconception": "A working pair taken as evidence that all pairs combine.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Passing the test for 2 puts one factor of 2 into the number.",
+              "Passing the test for 3 puts one factor of 3 into it.",
+              "2 and 3 share no factor, so those two demands do not overlap.",
+              "For 2 and 4 the shared factor 2 is asked for twice, and one factor of 2 can serve both."
+            ],
+            "answer": "Because 2 and 3 share no factor, while 2 and 4 share the factor 2",
+            "method": "Explain why one pair combines and a similar looking pair does not",
+            "category": "Conceptual",
+            "question": "Why does passing the tests for 2 and 3 really give 6, when passing 2 and 4 does not give 8?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Explain why one pair combines and a similar looking pair does not",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Two divisors combine exactly when they share no common factor above 1.",
+            "difficulty": "Medium",
+            "misconception": "Divisibility rules combined by multiplying the divisors regardless of shared factors.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "An empty search over one range is evidence and not yet a reason.",
+              "The highest common factor of 4 and 9 is 1.",
+              "So a number passing both carries two factors of 2 and two factors of 3 with no overlap.",
+              "4 times 9 is 36, so every such number is a multiple of 36 and no counterexample exists anywhere."
+            ],
+            "answer": "That none exists at all, because the highest common factor of 4 and 9 is 1",
+            "method": "Turn an empty counterexample search into a reason",
+            "category": "Edge Case",
+            "question": "The strip has been swept to 200 for a counterexample to 4 and 9 giving 36, and none was found. What does that show?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Turn an empty counterexample search into a reason",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An empty search becomes a result only when the coprime condition explains it.",
+            "difficulty": "Hard",
+            "misconception": "Reading an empty search as a failure to look hard enough.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The stated rule says 3 and 9 do not combine, because neither of them is even.",
+              "That happens to be right, since 9 passes both tests and fails the test for 27.",
+              "Now take the pair 5 and 7, where both are odd, so the rule predicts no combination.",
+              "5 and 7 share no common factor, so every number passing both carries a factor of 35.",
+              "The pair does combine, so the rule fails on a pair it was not built from."
+            ],
+            "answer": "It fails on 5 and 7: both are odd, yet that pair does combine",
+            "method": "Test a stated general rule on a pair it was not built from",
+            "category": "Conceptual",
+            "question": "A student states the rule that two divisors combine only when one is odd and the other is even. Test that rule on a third pair.",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test a stated general rule on a pair it was not built from",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule read off the demonstrated cases must survive a pair it was not built from.",
+            "difficulty": "Hard",
+            "misconception": "A working pair taken as evidence that all pairs combine.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The factors of 4 are 1, 2 and 4.",
+              "The factors of 6 are 1, 2, 3 and 6.",
+              "The common factors are 1 and 2.",
+              "The largest of those is 2."
+            ],
+            "question": "The claim on screen combines the testers for 4 and for 6. What is their highest common factor?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the highest common factor of the divisor pair in a claim"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The factors of 6 are 1, 2, 3 and 6.",
+              "The factors of 9 are 1, 3 and 9.",
+              "The common factors are 1 and 3.",
+              "The largest of those is 3."
+            ],
+            "question": "The claim on screen combines the testers for 6 and for 9. What is their highest common factor?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the highest common factor of the divisor pair in a claim"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The factors of 8 are 1, 2, 4 and 8.",
+              "The factors of 12 are 1, 2, 3, 4, 6 and 12.",
+              "The common factors are 1, 2 and 4.",
+              "The largest of those is 4."
+            ],
+            "question": "The claim on screen combines the testers for 8 and for 12. What is their highest common factor?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the highest common factor of the divisor pair in a claim"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The factors of 9 are 1, 3 and 9.",
+              "The factors of 15 are 1, 3, 5 and 15.",
+              "The common factors are 1 and 3.",
+              "The largest of those is 3."
+            ],
+            "question": "The claim on screen combines the testers for 9 and for 15. What is their highest common factor?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the highest common factor of the divisor pair in a claim"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The factors of 10 are 1, 2, 5 and 10.",
+              "The factors of 4 are 1, 2 and 4.",
+              "The common factors are 1 and 2.",
+              "The largest of those is 2."
+            ],
+            "question": "The claim on screen combines the testers for 10 and for 4. What is their highest common factor?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the highest common factor of the divisor pair in a claim"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 12,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Passing 2 puts a factor of 2 into the number.",
+              "Passing 3 puts a factor of 3 into it.",
+              "The two demands do not overlap, so the number carries 6."
+            ],
+            "question": "Does passing the tests for 2 and for 3 give divisibility by 6?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a stated pair of rules may be combined"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because 2 and 3 share no common factor above 1."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because two rules can never be combined.",
+                  "misconception": "Turning one failed combination into a rule against all of them."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, but only for numbers below a hundred.",
+                  "misconception": "Making the combination depend on the size of the number."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because 2 times 3 is 6 and the tests were not for 6.",
+                  "misconception": "Refusing a combination that the shared factor condition allows."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Yes, because 2 and 3 share no common factor above 1."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The divisors 2 and 4 share the factor 2.",
+              "One factor of 2 in the number can satisfy both tests.",
+              "The number 12 passes both tests and fails the test for 8."
+            ],
+            "question": "Does passing the tests for 2 and for 4 give divisibility by 8?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a stated pair of rules may be combined"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because 2 times 4 is 8.",
+                  "misconception": "Divisibility rules combined by multiplying the divisors regardless of shared factors."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 2 and 4 share the factor 2, so one factor of 2 serves both tests."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because every number passing 4 already passes 2.",
+                  "misconception": "Reading the redundancy of one test as extra strength."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because 8 is too large a divisor to test this way.",
+                  "misconception": "Judging the claim by the size of the product."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "No, because 2 and 4 share the factor 2, so one factor of 2 serves both tests."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "A counterexample must pass both single tests.",
+              "It must also fail the test for the product.",
+              "Only a number doing both ends the claim."
+            ],
+            "question": "A number is typed in as a counterexample. What should the tool do before accepting it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a stated pair of rules may be combined"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Accept it, because the student has named a number.",
+                  "misconception": "Treating naming a number as testing it."
+                },
+                {
+                  "id": "B",
+                  "text": "Accept it if it is larger than both divisors.",
+                  "misconception": "Checking a property the claim never mentioned."
+                },
+                {
+                  "id": "C",
+                  "text": "Test it against both divisors and the product, and report which test it failed."
+                },
+                {
+                  "id": "D",
+                  "text": "Reject it, because counterexamples must come from the strip.",
+                  "misconception": "Restricting the search to a hard coded list."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "Test it against both divisors and the product, and report which test it failed."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "A shared factor is asked for twice but supplied once.",
+              "With no shared factor the two demands add up.",
+              "So the highest common factor of the pair is what decides."
+            ],
+            "question": "Which quantity decides whether two divisors can be combined?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a stated pair of rules may be combined"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The product of the two divisors decides it.",
+                  "misconception": "Reading the claim's own conclusion as its condition."
+                },
+                {
+                  "id": "B",
+                  "text": "The larger of the two divisors decides it.",
+                  "misconception": "Judging by size rather than by shared factors."
+                },
+                {
+                  "id": "C",
+                  "text": "The number being tested decides it.",
+                  "misconception": "Making a claim about every number depend on one of them."
+                },
+                {
+                  "id": "D",
+                  "text": "The highest common factor of the two divisors decides it."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The highest common factor of the two divisors decides it."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "Passing both tests supplies every prime of each divisor to full strength.",
+              "Those demands do not overlap when the pair shares no factor.",
+              "So the product always follows and no counterexample can exist."
+            ],
+            "question": "A pair of divisors that share no common factor above 1 has no counterexample at all.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a stated pair of rules may be combined"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: a coprime pair always combines"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample must pass both tests and fail the test for the product.",
+              "The smallest number passing both tests is the lowest common multiple.",
+              "The lowest common multiple of 4 and 6 is 12.",
+              "4 times 6 is 24.",
+              "12 is not a multiple of 24, so it breaks the claim."
+            ],
+            "question": "The claim is that dividing by 4 and by 6 gives 24. What is the smallest counterexample?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the smallest counterexample to a combination claim"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample must pass both tests and fail the test for the product.",
+              "The smallest number passing both tests is the lowest common multiple.",
+              "The lowest common multiple of 6 and 9 is 18.",
+              "6 times 9 is 54.",
+              "18 is not a multiple of 54, so it breaks the claim."
+            ],
+            "question": "The claim is that dividing by 6 and by 9 gives 54. What is the smallest counterexample?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the smallest counterexample to a combination claim"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 18,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "18"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample must pass both tests and fail the test for the product.",
+              "The smallest number passing both tests is the lowest common multiple.",
+              "The lowest common multiple of 8 and 12 is 24.",
+              "8 times 12 is 96.",
+              "24 is not a multiple of 96, so it breaks the claim."
+            ],
+            "question": "The claim is that dividing by 8 and by 12 gives 96. What is the smallest counterexample?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the smallest counterexample to a combination claim"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 24,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "24"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample must pass both tests and fail the test for the product.",
+              "The smallest number passing both tests is the lowest common multiple.",
+              "The lowest common multiple of 10 and 15 is 30.",
+              "10 times 15 is 150.",
+              "30 is not a multiple of 150, so it breaks the claim."
+            ],
+            "question": "The claim is that dividing by 10 and by 15 gives 150. What is the smallest counterexample?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the smallest counterexample to a combination claim"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 30,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "30"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample must pass both tests and fail the test for the product.",
+              "The smallest number passing both tests is the lowest common multiple.",
+              "The lowest common multiple of 6 and 10 is 30.",
+              "6 times 10 is 60.",
+              "30 is not a multiple of 60, so it breaks the claim."
+            ],
+            "question": "The claim that dividing by 6 and by 10 gives 60 is broken by the number ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the smallest counterexample to a combination claim"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "30"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "30"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "A shared factor is demanded twice and supplied once.",
+              "With no shared factor the two demands add up to the product.",
+              "So the condition is exactly that the highest common factor is 1."
+            ],
+            "question": "Two divisors combine exactly when their highest common factor is 1.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what passing two tests establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: that is the condition the contrast panel names"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "3 and 5 share no common factor above 1.",
+              "A number passing both carries a factor of 3 and a factor of 5.",
+              "3 times 5 is 15, so every such number is a multiple of 15."
+            ],
+            "question": "The pair 3 and 5 has a counterexample somewhere on a long enough strip.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what passing two tests establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: no counterexample exists for a coprime pair"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Every multiple of the larger is already a multiple of the smaller.",
+              "So the smaller test rules nothing out that the larger did not.",
+              "Passing both is the same event as passing the larger."
+            ],
+            "question": "When one divisor divides the other, passing both tests says no more than passing the larger one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what passing two tests establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the smaller test adds nothing"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "6 and 10 share the factor 2.",
+              "The lowest common multiple of 6 and 10 is 30.",
+              "6 times 10 is 60, and 30 is not a multiple of 60."
+            ],
+            "question": "A number passes the tests for 6 and for 10. What is the strongest thing that follows?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what passing two tests establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is a multiple of 60, because that is 6 times 10.",
+                  "misconception": "Divisibility rules combined by multiplying the divisors."
+                },
+                {
+                  "id": "B",
+                  "text": "It is a multiple of 2, and nothing more can be said.",
+                  "misconception": "Keeping only the shared factor and dropping the rest."
+                },
+                {
+                  "id": "C",
+                  "text": "It is a multiple of 16, because that is 6 plus 10.",
+                  "misconception": "Adding the divisors instead of combining their factors."
+                },
+                {
+                  "id": "D",
+                  "text": "It is a multiple of 30, which is the lowest common multiple of the pair."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It is a multiple of 30, which is the lowest common multiple of the pair."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "12 is 4 times 3, so it passes the test for 4.",
+              "12 is even, so it passes the test for 2.",
+              "12 divided by 8 is 1 with 4 left over, so it fails the test for 8."
+            ],
+            "question": "Why does 12 break the claim that dividing by 2 and by 4 gives 8?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what passing two tests establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It carries the factor 2 twice, while 8 needs that factor three times over."
+                },
+                {
+                  "id": "B",
+                  "text": "It is smaller than 8 times 2, so it cannot be a multiple of 8.",
+                  "misconception": "Judging divisibility by size rather than by factors."
+                },
+                {
+                  "id": "C",
+                  "text": "It is not a multiple of 4, so the claim never applied to it.",
+                  "misconception": "Misreading which tests the counterexample passes."
+                },
+                {
+                  "id": "D",
+                  "text": "It is even, and even numbers never divide by 8.",
+                  "misconception": "Turning one case into a rule about every even number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It carries the factor 2 twice, while 8 needs that factor three times over."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample is a multiple of the lowest common multiple that is not a multiple of the product.",
+              "The lowest common multiple of 6 and 9 is 18.",
+              "200 divided by 18 is 11 with 2 left over.",
+              "6 times 9 is 54.",
+              "200 divided by 54 is 3 with 38 left over.",
+              "11 minus 3 is 8."
+            ],
+            "question": "How many counterexamples to the claim that dividing by 6 and by 9 gives 54 lie at or below 200?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count the counterexamples to a combination claim within a range"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample is a multiple of the lowest common multiple that is not a multiple of the product.",
+              "The lowest common multiple of 4 and 6 is 12.",
+              "150 divided by 12 is 12 with 6 left over.",
+              "4 times 6 is 24.",
+              "150 divided by 24 is 6 with 6 left over.",
+              "12 minus 6 is 6."
+            ],
+            "question": "How many counterexamples to the claim that dividing by 4 and by 6 gives 24 lie at or below 150?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count the counterexamples to a combination claim within a range"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "A counterexample is a multiple of the lowest common multiple that is not a multiple of the product.",
+              "The lowest common multiple of 8 and 12 is 24.",
+              "240 divided by 24 is 10 with 0 left over.",
+              "8 times 12 is 96.",
+              "240 divided by 96 is 2 with 48 left over.",
+              "10 minus 2 is 8."
+            ],
+            "question": "How many counterexamples to the claim that dividing by 8 and by 12 gives 96 lie at or below 240?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count the counterexamples to a combination claim within a range"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The highest common factors are 1 for 2 and 3, 2 for 4 and 6, 3 for 6 and 9, 4 for 8 and 12.",
+              "No two of these pairs share a highest common factor, so the order is settled."
+            ],
+            "question": "Put these divisor pairs in order of their highest common factor, smallest first: 2 and 3; 4 and 6; 6 and 9; 8 and 12.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count the counterexamples to a combination claim within a range"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "2 and 3",
+                  "4 and 6",
+                  "6 and 9",
+                  "8 and 12"
+                ]
+              }
+            },
+            "final_answer": "2 and 3, 4 and 6, 6 and 9, 8 and 12"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The highest common factors are 1 for 5 and 7, 5 for 10 and 15, 3 for 9 and 12, 4 for 8 and 20.",
+              "No two of these pairs share a highest common factor, so the order is settled."
+            ],
+            "question": "Put these divisor pairs in order of their highest common factor, smallest first: 5 and 7; 10 and 15; 9 and 12; 8 and 20.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count the counterexamples to a combination claim within a range"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "5 and 7",
+                  "9 and 12",
+                  "8 and 20",
+                  "10 and 15"
+                ]
+              }
+            },
+            "final_answer": "5 and 7, 9 and 12, 8 and 20, 10 and 15"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Passing the test for a divisor supplies every prime of that divisor to full strength.",
+              "A prime shared by the two divisors is demanded twice and supplied once.",
+              "When the pair shares no prime, the two demands sit side by side.",
+              "So the product follows exactly when the highest common factor of the pair is 1."
+            ],
+            "question": "In one sentence, say what decides whether two divisibility rules can be combined.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition under which two divisibility rules combine"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "they combine when their highest common factor is 1",
+                  "they combine when the two divisors share no common factor above 1",
+                  "a shared factor is demanded twice and supplied once"
+                ]
+              }
+            },
+            "final_answer": "They combine exactly when their highest common factor is 1"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Passing the test for a divisor supplies every prime of that divisor to full strength.",
+              "A prime shared by the two divisors is demanded twice and supplied once.",
+              "When the pair shares no prime, the two demands sit side by side.",
+              "So the product follows exactly when the highest common factor of the pair is 1."
+            ],
+            "question": "A classmate says two rules can always be multiplied together. Say which pairs that works for and which it does not.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition under which two divisibility rules combine"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "they combine when their highest common factor is 1",
+                  "they combine when the two divisors share no common factor above 1",
+                  "a shared factor is demanded twice and supplied once"
+                ]
+              }
+            },
+            "final_answer": "They combine exactly when their highest common factor is 1"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Passing the test for a divisor supplies every prime of that divisor to full strength.",
+              "A prime shared by the two divisors is demanded twice and supplied once.",
+              "When the pair shares no prime, the two demands sit side by side.",
+              "So the product follows exactly when the highest common factor of the pair is 1."
+            ],
+            "question": "Complete the sentence: two divisors combine to give their product exactly when ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition under which two divisibility rules combine"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "they combine when their highest common factor is 1",
+                  "they combine when the two divisors share no common factor above 1",
+                  "a shared factor is demanded twice and supplied once"
+                ]
+              }
+            },
+            "final_answer": "They combine exactly when their highest common factor is 1"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Passing the test for a divisor supplies every prime of that divisor to full strength.",
+              "A prime shared by the two divisors is demanded twice and supplied once.",
+              "When the pair shares no prime, the two demands sit side by side.",
+              "So the product follows exactly when the highest common factor of the pair is 1."
+            ],
+            "question": "Which of these divisor pairs combine to give their product? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition under which two divisibility rules combine"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "2 and 4, giving 8",
+                  "misconception": "Divisibility rules combined by multiplying the divisors regardless of shared factors."
+                },
+                {
+                  "id": "B",
+                  "text": "3 and 9, giving 27",
+                  "misconception": "Combining a pair where one divisor already divides the other."
+                },
+                {
+                  "id": "C",
+                  "text": "2 and 3, giving 6"
+                },
+                {
+                  "id": "D",
+                  "text": "4 and 9, giving 36"
+                },
+                {
+                  "id": "E",
+                  "text": "5 and 7, giving 35"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "2 and 3, giving 6; 4 and 9, giving 36; 5 and 7, giving 35"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Passing the test for a divisor supplies every prime of that divisor to full strength.",
+              "A prime shared by the two divisors is demanded twice and supplied once.",
+              "When the pair shares no prime, the two demands sit side by side.",
+              "So the product follows exactly when the highest common factor of the pair is 1."
+            ],
+            "question": "Which of these statements about combination claims are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition under which two divisibility rules combine"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "naming a number is enough to end a claim",
+                  "misconception": "Treating an unverified assertion as a counterexample."
+                },
+                {
+                  "id": "B",
+                  "text": "a counterexample must pass both tests and fail the product test"
+                },
+                {
+                  "id": "C",
+                  "text": "a coprime pair has no counterexample at all"
+                },
+                {
+                  "id": "D",
+                  "text": "the highest common factor of the pair decides the claim"
+                },
+                {
+                  "id": "E",
+                  "text": "a pair that works once shows that every pair works",
+                  "misconception": "A working pair taken as evidence that all pairs combine."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a counterexample must pass both tests and fail the product test; a coprime pair has no counterexample at all; the highest common factor of the pair decides the claim"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "shows the three verdicts for that number: by a, by b and by the product",
+        "control": "Tap numbers on the strip to test them"
+      },
+      {
+        "effect": "machine verifies that the number really breaks the claim",
+        "control": "Submit a counterexample"
+      },
+      {
+        "effect": "changes the claim under test and recomputes the highest common factor",
+        "control": "Set the divisor pair"
+      },
+      {
+        "effect": "states the general condition, which the tool applies to a third pair",
+        "control": "Type your rule"
+      },
+      {
+        "effect": "checks the counterexample or the condition and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show whether the combination holds while a prediction is still open, and never accept a counterexample without verifying it. An unverified counterexample teaches that naming a number is testing it.",
+      "scene": "The claim written across the top, a scrollable number strip beneath it, and a three column verdict card for the tested number. The contrast panel holds a second claim with its own verdicts. The highest common factor of each pair is printed beside it once earned.",
+      "layout": "Claim top, strip centre, verdict card beneath. Contrast panel to the right on a wide frame and below the verdicts on a 390 px frame. Every strip number keeps a 44 px hit target.",
+      "readouts": [
+        "The claim and both divisors, always on screen",
+        "For the tested number: three verdicts, by a, by b and by the product",
+        "The highest common factor of the pair, once the contrast has been made"
+      ],
+      "animations": [
+        "Test: the three verdict chips fill left to right over 200 ms, so a counterexample is recognised as a pattern of two passes and a fail.",
+        "Counterexample accept: the number lifts out of the strip and docks beside the claim, which marks the claim as ended rather than merely doubted.",
+        "Contrast: the two claims slide side by side with their highest common factors appearing last, so the deciding quantity arrives after the observation."
+      ],
+      "scale_rule": "Strip number size is derived from the panel width so every number keeps a 44 px hit target; the strip scrolls horizontally rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The counterexample has to be found and verified before the condition is stated, or the highest common factor arrives as a rule to apply instead of as the quantity that explains what just happened"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Passing the tests for a and b gives divisibility by a times b exactly when the highest common factor of a and b is 1",
+      "12 passes the tests for 2 and for 4 and fails the test for 8, so that pair does not combine",
+      "Every number that passes 2 and 3 passes 6, because 2 and 3 share no factor"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the two divisors out of the question text and set the claim, without revealing whether it holds. If the question names a number to test, load it onto the strip without testing it. The strip drawn must contain every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "divisorA and divisorB, the pair under claim",
+        "testedNumber, when the question names one",
+        "the contrast pair, when the question sets one"
+      ],
+      "sceneless_rule": "A general claim with no divisors in it ('when can two rules be combined?') has nothing to test. Render an authored, self consistent case that exhibits the claim, in this tool the pair 2 and 4 with 12 breaking it beside the pair 2 and 3 with no counterexample, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "divisorA",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 12",
+        "affects": "the first test in the combination claim",
+        "default": 2
+      },
+      {
+        "name": "divisorB",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 12",
+        "affects": "the second test in the combination claim",
+        "default": 4
+      },
+      {
+        "name": "stripMax",
+        "step": 50,
+        "type": "number",
+        "range": "100 to 400",
+        "affects": "how far the counterexample search runs",
+        "default": 200
+      },
+      {
+        "name": "testedNumber",
+        "type": "number|null",
+        "range": "1 to stripMax",
+        "affects": "which number's three verdicts are shown",
+        "default": null
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S24.T24.C106",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The claim at the top says that passing both divisibility tests gives the test for their product. Tap numbers on the strip: each one shows you three verdicts at once. A counterexample has to pass BOTH single tests and fail the test for the product, nothing else counts, and the tool checks the one you submit. Sweep the strip when you think there is nothing to find, and read the two lines it gives you: what was searched, and whether anything could have been there at all. In Free Play, change the pair of divisors and watch the highest common factor change with it.",
+  "toolId": "M2.S24.T24.C106.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S24.T24.C106.2D1', toolKey: 'combined_divisibility_trap' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S24.T24.C106.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

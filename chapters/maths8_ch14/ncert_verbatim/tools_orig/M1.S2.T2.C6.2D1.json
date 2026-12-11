@@ -1,0 +1,170 @@
+{
+  "id": "M1.S2.T2.C6.2D1",
+  "type": "2d_tool",
+  "title": "Rectangle Stretcher: Area or Perimeter",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Rectangles, Squares and Triangles). Stretch a rectangle. Area and perimeter change differently. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_rectangle_stretcher",
+  "tool_name": "Rectangle Stretcher: Area or Perimeter",
+  "concept_id": "M1.S2.T2.C6",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rectangle Stretcher: Area or Perimeter. Stretch a rectangle. Area and perimeter change differently. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Area counts unit squares inside a shape, perimeter measures its boundary. Two rectangles can share a perimeter and have different areas, and a rectangle with a longer boundary can still cover fewer squares.",
+    "title": "Rectangle Stretcher: Area or Perimeter",
+    "screen": "A square grid that fills the whole board, with a rectangle whose right and top edges can be dragged and its side lengths written on the edges, and a pale ghost rectangle to compare against. The only numbers on the board are the side lengths written on the edges, so the child counts the unit squares and adds the sides.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_rectangle_stretcher",
+    "feedback": [
+      "A wrong guess shows both unit square counts side by side.",
+      "When the perimeter is held, the strip tints coral as it gets thinner, so the area is seen falling while the boundary stays the same length.",
+      "A missing side is checked by multiplying back to the given area."
+    ],
+    "done_when": "All six cards are done and the student has shown one pair where the longer boundary has less area.",
+    "challenges": [
+      "A 7 by 4 rectangle and an 8 by 3 rectangle: which needs more rangoli powder?",
+      "Keep the perimeter at 20 and find the rectangle with the largest area.",
+      "Keep the perimeter at 20 and make the area as small as you can.",
+      "Make a rectangle with a larger perimeter than a 5 by 4 rectangle but a smaller area.",
+      "A rectangle has area 21 and one side 7: drag the other side to fit.",
+      "Draw the diagonal of a 7 by 4 rectangle and count the squares in one triangle."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does area count, and what does perimeter measure?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count the unit squares inside, then walk around the edge and add the sides."
+      },
+      {
+        "rung": "specific",
+        "text": "For a 10 by 1 strip the perimeter is 22 but the area is only 10; compare with 5 by 4."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The pair is shown with both counts and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "length",
+      "width",
+      "area",
+      "perimeter",
+      "ghostLength",
+      "ghostWidth",
+      "lockPerimeter",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which of the two rectangles covers more squares before counting.",
+      "Drag the edges, count the squares inside and add the sides round, and see that area and perimeter change differently.",
+      "Keep the perimeter fixed (the round holds it) and stretch the rectangle into a thin strip.",
+      "Find a rectangle with a bigger perimeter but a smaller area than the ghost."
+    ],
+    "misconceptions": [
+      "M_PERIM_AREA",
+      "M_SCALE_AREA"
+    ],
+    "tool_questions": [
+      "A 7 by 4 rectangle and an 8 by 3 rectangle: which needs more rangoli powder?",
+      "Keep the perimeter at 20 and find the rectangle with the largest area.",
+      "Keep the perimeter at 20 and make the area as small as you can.",
+      "Make a rectangle with a larger perimeter than a 5 by 4 rectangle but a smaller area.",
+      "A rectangle has area 21 and one side 7: drag the other side to fit.",
+      "Draw the diagonal of a 7 by 4 rectangle and count the squares in one triangle."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S2.T2.C6",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Area counts unit squares inside a shape, perimeter measures its boundary. Two rectangles can share a perimeter and have different areas, and a rectangle with a longer boundary can still cover fewer squares.",
+  "toolId": "M1.S2.T2.C6.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S2.T2.C6.2D1', toolKey: 'rectangle_stretcher' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S2.T2.C6.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "M4.S28.T28.C149.2D1",
+  "type": "2d_tool",
+  "title": "Temperature Twins",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (Sharing and Units). Slide °C, watch °F. Does it double? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_c8pr_temperature_twin",
+  "tool_name": "Temperature Twins",
+  "concept_id": "M4.S28.T28.C149",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Temperature Twins. Slide °C, watch °F. Does it double? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Fahrenheit is 9/5 of the Celsius reading plus 32, so the two scales have different starting points: doubling the Celsius reading does not double the Fahrenheit reading, and the two are not in a fixed ratio.",
+    "title": "Temperature Twins",
+    "screen": "Two thermometers side by side, one in Celsius and one in Fahrenheit, a slider for the Celsius reading, a double button that doubles it, and a table of the readings with their ratio.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_c8pr_temperature_twin",
+    "feedback": [
+      "Both readings and their ratio are shown, so a ratio that keeps changing can be seen.",
+      "A doubled answer shows the true Fahrenheit value next to the doubled guess.",
+      "A conversion back shows the subtraction of 32 before the multiplication by 5/9."
+    ],
+    "done_when": "All six cards are done and the double card has been explained by the added 32.",
+    "challenges": [
+      "Set 25 degrees Celsius and read the Fahrenheit value.",
+      "Set 0 degrees Celsius and read the Fahrenheit value.",
+      "Double 10 degrees Celsius and say whether the Fahrenheit value doubles.",
+      "Check whether 50 degrees Celsius is 64 degrees Fahrenheit.",
+      "Find the Celsius reading for 77 degrees Fahrenheit.",
+      "Find the Celsius reading for 98.6 degrees Fahrenheit."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does each thermometer read when the Celsius slider moves?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Multiply by 9/5 and add 32 to go to Fahrenheit; subtract 32 first to come back."
+      },
+      {
+        "rung": "specific",
+        "text": "For 10 degrees Celsius, 9/5 × 10 + 32 is 50, and for 20 degrees it is 68, not 100."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The doubled reading is shown at 68 degrees Fahrenheit next to the guess of 100."
+      }
+    ],
+    "shared_state": [
+      "celsius",
+      "fahrenheit",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the Fahrenheit reading for a Celsius reading.",
+      "Move the slider and watch both thermometers.",
+      "Press double and compare the two readings with the first pair.",
+      "Convert back from a Fahrenheit reading to Celsius."
+    ],
+    "misconceptions": [
+      "M_ALWAYS_PROPORTIONAL"
+    ],
+    "tool_questions": [
+      "Set 25 degrees Celsius and read the Fahrenheit value.",
+      "Set 0 degrees Celsius and read the Fahrenheit value.",
+      "Double 10 degrees Celsius and say whether the Fahrenheit value doubles.",
+      "Check whether 50 degrees Celsius is 64 degrees Fahrenheit.",
+      "Find the Celsius reading for 77 degrees Fahrenheit.",
+      "Find the Celsius reading for 98.6 degrees Fahrenheit."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S28.T28.C149",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Fahrenheit is 9/5 of the Celsius reading plus 32, so the two scales have different starting points: doubling the Celsius reading does not double the Fahrenheit reading, and the two are not in a fixed ratio.",
+  "toolId": "M4.S28.T28.C149.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S28.T28.C149.2D1', toolKey: 'temperature_twins' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S28.T28.C149.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

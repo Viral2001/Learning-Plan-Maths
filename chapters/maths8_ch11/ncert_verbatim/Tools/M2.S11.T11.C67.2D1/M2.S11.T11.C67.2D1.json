@@ -1,0 +1,170 @@
+{
+  "id": "M2.S11.T11.C67.2D1",
+  "type": "2d_tool",
+  "title": "Solid Parts Counter: Prisms and Pyramids",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Visualising and Making Solids). Turn the solid. Count its faces, edges and vertices. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_solid_parts_counter",
+  "tool_name": "Solid Parts Counter: Prisms and Pyramids",
+  "concept_id": "M2.S11.T11.C67",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Solid Parts Counter: Prisms and Pyramids. Turn the solid. Count its faces, edges and vertices. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A prism on an n sided polygon has n plus 2 faces, 3n edges and 2n vertices, while a pyramid on the same polygon has n plus 1 faces, 2n edges and n plus 1 vertices. Changing n shows how each count depends on the number of sides of the base.",
+    "title": "Solid Parts Counter: Prisms and Pyramids",
+    "screen": "A 3D prism or pyramid that can be turned, a switch between Prism and Pyramid, a slider for the number of sides n of the base from 3 to 12, tap to highlight a face, an edge or a vertex, and a counter panel for faces, edges and vertices.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_solid_parts_counter",
+    "feedback": [
+      "A prism count given for a pyramid is shown with the two solids side by side, with the extra edges and vertices highlighted.",
+      "A count that misses the base faces highlights the two bases of the prism, or the single base of the pyramid.",
+      "A rule that does not fit a second value of n is tested on the solid with that n."
+    ],
+    "done_when": "All seven cards are answered with the counts matching the counter.",
+    "challenges": [
+      "Triangular prism: find the faces, edges and vertices.",
+      "Square pyramid: find the faces, edges and vertices.",
+      "Pentagonal prism: find the faces, edges and vertices.",
+      "Hexagonal pyramid: find the faces, edges and vertices.",
+      "A prism on a 12 sided polygon: find the faces, edges and vertices.",
+      "A prism and a pyramid both have a 9 sided base: which has more edges, and what is faces plus vertices minus edges for each?",
+      "A pyramid has 24 edges: how many sides does its base have?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which polygon is the base, and how many sides does it have?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count the side faces first: there is one for every side of the base."
+      },
+      {
+        "rung": "specific",
+        "text": "For a prism add the two bases; for a pyramid add one base. Count edges and vertices on the base polygon, then on the rest of the solid."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The counts are shown on the solid with their rule in n and the next card follows."
+      }
+    ],
+    "shared_state": [
+      "solidType",
+      "sides",
+      "faces",
+      "edges",
+      "vertices",
+      "highlight",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose a solid and a number of sides, and predict the faces, edges and vertices before reading the counter.",
+      "Tap the faces, edges and vertices one by one to count them on the solid.",
+      "Change n and watch which counts change and by how much.",
+      "Write the rule for each count in terms of n."
+    ],
+    "misconceptions": [
+      "M_PRISM_PYRAMID"
+    ],
+    "tool_questions": [
+      "Triangular prism: find the faces, edges and vertices.",
+      "Square pyramid: find the faces, edges and vertices.",
+      "Pentagonal prism: find the faces, edges and vertices.",
+      "Hexagonal pyramid: find the faces, edges and vertices.",
+      "A prism on a 12 sided polygon: find the faces, edges and vertices.",
+      "A prism and a pyramid both have a 9 sided base: which has more edges, and what is faces plus vertices minus edges for each?",
+      "A pyramid has 24 edges: how many sides does its base have?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C67",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A prism on an n sided polygon has n plus 2 faces, 3n edges and 2n vertices, while a pyramid on the same polygon has n plus 1 faces, 2n edges and n plus 1 vertices. Changing n shows how each count depends on the number of sides of the base.",
+  "toolId": "M2.S11.T11.C67.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C67.2D1', toolKey: 'solid_parts_counter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C67.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

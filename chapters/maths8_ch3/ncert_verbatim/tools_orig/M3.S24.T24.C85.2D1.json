@@ -1,0 +1,2753 @@
+{
+  "id": "M3.S24.T24.C85.2D1",
+  "type": "2d_tool",
+  "title": "Zero Placeholder Breaker",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Place Value and Zero). Leave a gap and the number collapses. Fix it with a zero. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_zero_placeholder_breaker",
+  "tool_name": "Zero Placeholder Breaker",
+  "concept_id": "M3.S24.T24.C85",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Zero Placeholder Breaker. Leave a gap and the number collapses. Fix it with a zero. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with 3 in hundreds and 5 in ones, the tens column empty and the readout HIDDEN, and asks what number will be read. Beat 2 reveals the collapse to 35 and plots both numbers on a line so the size difference is visible. Beat 3 drops the zero tile into the tens column and the board re anchors to 305. The agent advances with next() / prev() / gotoStep and can compose a beat with placeTile, removeTile, readAloud and say. No drag: the agent cannot drag a tile with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the target number from its own digits, shows the question, then reveals the board, the collapse or the repair and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student places and removes any digit tile, turns the zero tile supply on and off, and reads any board aloud in text. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own board. Build a spoken or written number, say which columns need a zero, or read what a gappy board actually says. Scored, with a star finish and a Review phase that walks every item showing the student's board, the correct board and the number line that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class leaves the tens column empty and expects the board to still read the number they meant, and the board is asked to say what it actually reads",
+      "setting": "A row of labelled place value columns with a digit tile tray beneath and a short number line under the readout",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's board, the correct board, and the number line that explains the gap."
+      },
+      "whatYouLearned": [
+        "An empty column collapses and every digit to its left loses a place",
+        "A zero holds a place open and adds nothing to the total",
+        "Trailing zeros are needed for the same reason internal ones are",
+        "A single digit number needs no zero, so the rule is about places and not about numbers"
+      ]
+    },
+    "inputs": [
+      "the digit tiles the student has placed and which column each sits in",
+      "whether the zero tile supply is available",
+      "an optional target number to build"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the reading",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the reading",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit what the board will read while the readout is still hidden",
+        "onScreen": "A row of labelled place value columns with digit tiles seated in them and a tile tray beneath. An empty column is drawn as a visibly hollow slot. The readout sits under the board, and a short number line beside it carries the intended and the actual value. Predict: 3 sits in hundreds, 5 in ones, tens empty, and the readout is HIDDEN. The class commits what number will be read, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The number the board actually reads, always on screen once predicted; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Watch the column collapse"
+        ],
+        "title": "Watch the column collapse",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the digits slide one place right and the two values plotted apart on one line",
+        "onScreen": "The place value board, the readout, the number line, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Collapse: the readout shows 35 and both 35 and 305 are plotted on the line, so the gap is a distance and not a digit.",
+        "animation": "Re anchor: dropping the zero tile in pushes the digits back left over 260 ms and each affected column's value multiplies by ten, which is the repair made visible.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The number the student intended, whenever the two differ; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Repair with a zero"
+        ],
+        "title": "Repair with a zero",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the zero tile hold the place open and every column to its left re anchor",
+        "onScreen": "The place value board, the readout, the number line, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Repair: the zero tile drops into tens and the columns re anchor, the 3 returning to 300 and the readout to 305.",
+        "animation": "Line compare: the intended and the actual values plot on the same line with a labelled span between them, so the error has a size.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Which columns are empty, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The board is meant to read 6. Does it need a zero anywhere?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The zero rule is not a habit to apply everywhere; a number with no internal place needs none.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the board, the readout, the question, then the collapse or the repair and the answer together.",
+        "animation": "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A zero holds a place open between the first digit and the last. | In 6 the first digit and the last digit are the same digit. | There is no place between them, so there is nothing to hold open. | So no zero is needed, and adding one would change what is read. Answer: No: a single digit number has no place to hold open"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The board reads 5000. A student says the zeros are only decoration. What happens if one is taken away?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Trailing zeros hold places open exactly as internal ones do, so the rule is not about the middle.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the board, the readout, the question, then the collapse or the repair and the answer together.",
+        "animation": "Re anchor: dropping the zero tile in pushes the digits back left over 260 ms and each affected column's value multiplies by ten, which is the repair made visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Take one zero away and the board holds four columns fewer one. | The 5 is then counted from one place further right. | So the board reads 500 instead. | 5000 divided by 500 is 10, so the number has been cut to a tenth. Answer: It reads 500, a tenth of what was meant, so every trailing zero is needed"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Someone writes 09 for the number 9. Does that leading zero hold a place open?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A zero earns its place only when it separates digits, which is what makes leading and internal zeros different.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the board, the readout, the question, then the collapse or the repair and the answer together.",
+        "animation": "Line compare: the intended and the actual values plot on the same line with a labelled span between them, so the error has a size.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A place is held open when digits sit on both sides of it. | In 09 there is no digit to the left of the zero. | So the zero holds nothing open and the board still reads 9. | An internal zero has a digit on its left, which is why it does change the reading. Answer: No: a leading zero holds nothing open and is dropped from the value"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "You write 3 in thousands and 5 in ones and leave both middle columns empty. What does the board read, and how many wrong readings can one careless board give?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Each empty column costs its own place, so a board with two gaps has more than one wrong repair.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the board, the readout, the question, then the collapse or the repair and the answer together.",
+        "animation": "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Both empty columns drop out of the reading. | The 3 falls from thousands down to tens. | So the board reads 35. | Putting only one zero back would give 305 or 350 instead. | 3005 minus 35 is 2970, which is how far the board fell. Answer: It reads 35, and repairing only one column gives 305 or 350, still wrong"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "State a rule for when a zero is needed, and test it on 5000 and on 5."
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule is only accepted once it survives the case that breaks the over general one and the case that breaks the under general one.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the board, the readout, the question, then the collapse or the repair and the answer together.",
+        "animation": "Re anchor: dropping the zero tile in pushes the digits back left over 260 ms and each affected column's value multiplies by ten, which is the repair made visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Try the rule that a zero is needed only between other digits. | That rule leaves the zeros out of 5000, which then reads 5. | Try the rule that every number needs a zero somewhere. | That rule adds one to 5, which then reads 50 or 05. | The rule that survives both is that every place from the leading digit down to the ones must hold a digit. Answer: Every place from the leading digit down to the ones column must hold a digit, and 0 is the digit for an empty one"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Read what a board says when one column is left empty. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Re anchor: dropping the zero tile in pushes the digits back left over 260 ms and each affected column's value multiplies by ten, which is the repair made visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Explain why a collapsed board reads a smaller number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Line compare: the intended and the actual values plot on the same line with a labelled span between them, so the error has a size.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Measure the shortfall between the intended number and the board's reading. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Test a rule for when a zero is needed against the cases that break it. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Re anchor: dropping the zero tile in pushes the digits back left over 260 ms and each affected column's value multiplies by ten, which is the repair made visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Read a board with more than one column left empty. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Line compare: the intended and the actual values plot on the same line with a labelled span between them, so the error has a size.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the rule for when a zero is needed. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag digit tiles onto place columns",
+            "action": "seats a digit in a column and rebuilds the reading from the whole board"
+          },
+          {
+            "label": "Zero tile supply toggle",
+            "action": "makes zero tiles available in the tray without placing any"
+          },
+          {
+            "label": "Read the number aloud in text",
+            "action": "writes out what the board currently says, in words"
+          },
+          {
+            "label": "Remove a tile",
+            "action": "empties that column so the collapse can be seen again"
+          },
+          {
+            "label": "State the rule for when a zero is needed",
+            "action": "runs the rule on 5000 and on 5 and names the case that breaks it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built board or the reading and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's board, the correct board, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The board, the readout, the number line, every control, no score and no question. An empty four column board with the full tile supply and every control live.",
+        "animation": "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A place value board is written as a row of columns. An empty column is not the same as a column holding 0; the first collapses and the second holds.",
+      "statement": "In a positional system the place of a digit carries its value, so every place between the first digit and the last must be accounted for. Leaving a column empty does not record an absence, it removes the column, and the digits to its left slide down. A zero is the symbol that holds a place open without adding anything to the total.",
+      "prerequisites": [
+        "positional place value and expanded form",
+        "reading a number from its columns"
+      ],
+      "misconceptions": [
+        "Zero read as nothing, so it is thought safe to omit.",
+        "Place value seen as digit order without column meaning, so 305 and 35 are expected to differ only in length."
+      ],
+      "why_it_is_true": "The value of a digit is the digit times the power of ten for its column, and the column is fixed by counting places from the right. If a place is simply left out, everything to its left is counted from one place further right and so is worth ten times less. The zero contributes nothing to the sum but everything to the counting, which is why it is a placeholder rather than a quantity here.",
+      "worked_numbers": [
+        "3 in hundreds and 5 in ones with the tens left empty reads as 35, not 305.",
+        "Placing the zero tile in tens restores 305, and the 3 goes back to being worth 300.",
+        "3005 needs two internal zeros, and leaving either out gives 305 or 350 rather than a near miss."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A house number painted on a gate with one digit worn away",
+        "A price display with one segment dead, so the amount reads far too small",
+        "A bank balance typed in with a zero left out, giving a tenth of the true amount",
+        "A distance signboard whose last zero has fallen off",
+        "A form where an amount box is left blank instead of being written with a zero",
+        "A stock register where a column with nothing in it is skipped instead of being ruled with a zero",
+        "A scoreboard with a fixed number of digit slots so an empty slot is always visible"
+      ],
+      "textbook": [
+        "A number written with its middle column left empty, and the number that is then read",
+        "The same number repaired by seating a zero in the empty column",
+        "A number that needs two internal zeros, and the two different wrong readings that omitting them gives",
+        "A number ending in zeros, where every trailing zero is required",
+        "A single digit number, which needs no zero anywhere"
+      ]
+    },
+    "toolName": "Zero Placeholder Breaker",
+    "placement": {
+      "beat": "Break it",
+      "where": "Straight after positional place value, while the columns are still fresh. The failure has to be seen before the zero can look necessary."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the reading",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Watch the column collapse",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Repair with a zero",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The zero rule is not a habit to apply everywhere; a number with no internal place needs none.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Trailing zeros hold places open exactly as internal ones do, so the rule is not about the middle.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A zero earns its place only when it separates digits, which is what makes leading and internal zeros different.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "Each empty column costs its own place, so a board with two gaps has more than one wrong repair.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A rule is only accepted once it survives the case that breaks the over general one and the case that breaks the under general one.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "testRule": [
+        "a zero is needed only between two digits",
+        "a zero is needed at every empty place that must be counted",
+        "a zero is never needed at the end of a number",
+        "every number needs a zero somewhere"
+      ],
+      "placeTile": [
+        "ones",
+        "tens",
+        "hundreds",
+        "thousands"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "setZeroSupply": [
+        "on",
+        "off"
+      ],
+      "numericDomains": {
+        "columnCount": {
+          "max": 7,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "predictValue": {
+          "max": 9999999,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "placeTileDigit": {
+          "max": 9,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "placeTileColumn": {
+          "max": 6,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "placeBoard",
+        "onesColumn",
+        "tensColumn",
+        "hundredsColumn",
+        "thousandsColumn",
+        "emptySlot",
+        "tileTray",
+        "zeroTile",
+        "readout",
+        "numberLine",
+        "intendedMarker",
+        "actualMarker",
+        "gapSpan",
+        "predictionPad"
+      ],
+      "testRuleOutcomes": {
+        "every number needs a zero somewhere": "fails on the single digit number, which needs none",
+        "a zero is needed only between two digits": "fails on a number ending in zeros, where dropping a trailing zero divides the value by ten",
+        "a zero is never needed at the end of a number": "fails on the number ending in zeros, which loses a place at once",
+        "a zero is needed at every empty place that must be counted": "holds on the number ending in zeros and on the single digit number"
+      },
+      "placeTileOutcomes": {
+        "ones": "the tile seats in the rightmost column and the reading is rebuilt from the whole board",
+        "tens": "the tile seats one place left of the ones column; seating a zero here is the repair the beat is about",
+        "hundreds": "the tile seats two places left of the ones column and is worth a hundred times its face value",
+        "thousands": "the tile seats three places left of the ones column and is worth a thousand times its face value"
+      },
+      "setZeroSupplyOutcomes": {
+        "on": "zero tiles appear in the tray and none of them is placed for the student",
+        "off": "the tray offers the digits one to nine only, which is the state the collapse is demonstrated in"
+      }
+    },
+    "answer_key": {
+      "worked": "An empty column collapses and the digits to its left lose a place each. A zero holds the place open and adds nothing to the total.",
+      "practice": "Computed per item at runtime from the drawn board: the number the board actually reads, the required zero positions for a target, or the difference between the intended and the collapsed value.",
+      "precision": "The board is an array of digit or null values and the rendered number is derived from it, so the collapse is a consequence rather than a special case. Integer arithmetic only.",
+      "ground_truth": "readBoard(cells) = the digit string formed by dropping every null, then read as an integer. requiredZeros(target) = the indices where the target's digit string holds a 0 between its first and last digit. intended(cells) = the value the student meant, computed from the columns they used."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Trailing zeros, as in 5000",
+        "tool_behaviour": "Every trailing zero is required and the tool says so, because dropping one divides the number by ten. This is the case that stops the rule being read as 'zeros only matter in the middle'."
+      },
+      {
+        "case": "A single digit number, as in 5",
+        "tool_behaviour": "No zero is needed anywhere, and the tool says so explicitly. This is the case that stops the rule being over applied to every number."
+      },
+      {
+        "case": "A leading zero",
+        "tool_behaviour": "It holds no place open and is dropped from the value, and the tool explains the difference from an internal zero rather than accepting or refusing it silently."
+      },
+      {
+        "case": "Two internal zeros, as in 3005",
+        "tool_behaviour": "Both are required and omitting either gives a different wrong number. The tool shows both wrong readings rather than only the nearest one."
+      },
+      {
+        "case": "An empty board",
+        "tool_behaviour": "The readout is empty and the tool says there is no number yet. It never renders a 0 that the student did not place."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 7,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'build', target:string} | {kind:'read_board', cells:(number|null)[]} | {kind:'which_zeros', target:string} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "columnCount": {
+          "type": "number",
+          "default": "4",
+          "description": "How many place columns the board shows, clamped 1 to 7."
+        },
+        "showNumberLine": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Plot the intended and the collapsed number on a line so the size difference is visible rather than stated."
+        },
+        "zeroTileSupply": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether zero tiles are available. Starts false so the failure case can happen before the repair."
+        }
+      }
+    },
+    "constraints": [
+      "The board is modelled as an array of digit or null values and the rendered number is derived from it, so an empty column always collapses and never silently pads.",
+      "The tool never inserts a zero the student did not place, in any mode, because the collapse is the lesson.",
+      "The readout reads the board aloud in text, so the student hears what they actually wrote rather than what they meant.",
+      "Both the intended and the collapsed value are plotted on the same number line whenever they differ, so the error has a size and not just a name.",
+      "The stated rule is tested on 5000 and on 5, so a rule that says zeros are always needed and a rule that says they are only needed in the middle both fail."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The place value board, the readout, the number line, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: 3 sits in hundreds, 5 in ones, tens empty, and the readout is HIDDEN. The class commits what number will be read, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Collapse: the readout shows 35 and both 35 and 305 are plotted on the line, so the gap is a distance and not a digit.",
+          "Repair: the zero tile drops into tens and the columns re anchor, the 3 returning to 300 and the readout to 305."
+        ],
+        "done_when": "Beat 3 has been reached and the repaired board reads 305. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A four column board with 3 in hundreds, 5 in ones, tens empty, no readout and no zero tiles available, the predict pad open on 'You write 3 in hundreds and 5 in ones and leave tens empty. What number will be read?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The zero rule is not a habit to apply everywhere; a number with no internal place needs none.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Over applying the placeholder rule so that every number is thought to need a zero."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Trailing zeros hold places open exactly as internal ones do, so the rule is not about the middle.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing zeros only matter when they sit between other digits."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A zero earns its place only when it separates digits, which is what makes leading and internal zeros different.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Zero read as nothing, so its position is treated as making no difference either way."
+            },
+            {
+              "slot": "ML4",
+              "tests": "Each empty column costs its own place, so a board with two gaps has more than one wrong repair.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating a collapsed reading as a near miss that one correction will fix."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A rule is only accepted once it survives the case that breaks the over general one and the case that breaks the under general one.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Place value seen as digit order without column meaning, so a rule about position is never tested."
+            }
+          ]
+        },
+        "shows": "One worked item: the board, the readout, the question, then the collapse or the repair and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 305 with the tens left empty, 305 repaired, 3005 with two internal zeros, 5000, and 5.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its board already built from the question's own digits."
+      },
+      "normal": {
+        "shows": "The board, the readout, the number line, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "An empty four column board with the full tile supply and every control live.",
+        "play_modes": [
+          "TENFOLD DROP: build a board, take one column out, and check that the reading lost exactly one place.",
+          "TWO GAPS: leave two columns empty and find every wrong number one repair can still give.",
+          "TRAILING TEST: build a number ending in zeros and remove them one at a time, naming what each removal costs.",
+          "RULE HUNT: write your own rule for when a zero is needed, then run it on 5000 and on 5."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Read what a board says when one column is left empty"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Explain why a collapsed board reads a smaller number"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Measure the shortfall between the intended number and the board's reading"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Test a rule for when a zero is needed against the cases that break it"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Read a board with more than one column left empty"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the rule for when a zero is needed"
+            }
+          ]
+        },
+        "shows": "The item's own board, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's board, the correct board, and the number line that explains the gap.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, board empty, readout hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a digit tile onto a column",
+        "feedback": "The readout states what the board says, not what the student meant, which is the entire diagnostic.",
+        "response": "The tile seats in that column and the readout is rebuilt from the whole board."
+      },
+      {
+        "trigger": "Leave a column empty",
+        "feedback": "Both the intended and the actual number appear on the line, so the error is measured rather than named.",
+        "response": "The column collapses out of the reading and every digit to its left loses a place."
+      },
+      {
+        "trigger": "Turn on the zero tile supply",
+        "feedback": "The tool does not place them. The repair has to be made by the student, because placing a zero is the skill.",
+        "response": "Zero tiles become available in the tray."
+      },
+      {
+        "trigger": "Read the number aloud in text",
+        "feedback": "Hearing three hundred and five against thirty five separates the intention from the writing more sharply than the digits do.",
+        "response": "The board's current reading is written out in words."
+      },
+      {
+        "trigger": "State the rule for when a zero is needed",
+        "feedback": "A rule that over applies fails on 5 and a rule that under applies fails on 5000, and the failing case is named rather than the rule marked.",
+        "response": "The tool tests the stated rule on 5000 and on 5."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "cells",
+        "columnCount",
+        "readValue",
+        "intendedValue",
+        "zeroTileSupply",
+        "spokenForm",
+        "requiredZeros",
+        "ruleText",
+        "ruleTestRows",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "placeTile(column, digit)",
+          "removeTile(column)",
+          "setZeroSupply(on)",
+          "readAloud()",
+          "showNumberLine(on)",
+          "setTarget(text)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example building a number a child names with a gap in it and reading the result aloud."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "placeTile(column, digit)",
+        "removeTile(column)",
+        "setZeroSupply(on)",
+        "readAloud()",
+        "showNumberLine(on)",
+        "setTarget(text)",
+        "testRule(text)",
+        "predict(value)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Zero Placeholder Breaker",
+      "learn": "Learn · Zero Placeholder Breaker",
+      "normal": "Free Play · Zero Placeholder Breaker",
+      "practice": "Practice · Zero Placeholder Breaker"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M4.S5.T5.C33.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student shows what goes wrong when a place is left empty instead of holding a zero, and states the rule for when a zero is needed.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "A zero holds a place open between the first digit and the last.",
+              "In 6 the first digit and the last digit are the same digit.",
+              "There is no place between them, so there is nothing to hold open.",
+              "So no zero is needed, and adding one would change what is read."
+            ],
+            "answer": "No: a single digit number has no place to hold open",
+            "method": "Decide whether a single digit number needs a placeholder",
+            "category": "Edge Case",
+            "question": "The board is meant to read 6. Does it need a zero anywhere?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a single digit number needs a placeholder",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The zero rule is not a habit to apply everywhere; a number with no internal place needs none.",
+            "difficulty": "Easy",
+            "misconception": "Over applying the placeholder rule so that every number is thought to need a zero.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Take one zero away and the board holds four columns fewer one.",
+              "The 5 is then counted from one place further right.",
+              "So the board reads 500 instead.",
+              "5000 divided by 500 is 10, so the number has been cut to a tenth."
+            ],
+            "answer": "It reads 500, a tenth of what was meant, so every trailing zero is needed",
+            "method": "Test whether a trailing zero may be dropped",
+            "category": "Edge Case",
+            "question": "The board reads 5000. A student says the zeros are only decoration. What happens if one is taken away?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Test whether a trailing zero may be dropped",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Trailing zeros hold places open exactly as internal ones do, so the rule is not about the middle.",
+            "difficulty": "Medium",
+            "misconception": "Believing zeros only matter when they sit between other digits.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "A place is held open when digits sit on both sides of it.",
+              "In 09 there is no digit to the left of the zero.",
+              "So the zero holds nothing open and the board still reads 9.",
+              "An internal zero has a digit on its left, which is why it does change the reading."
+            ],
+            "answer": "No: a leading zero holds nothing open and is dropped from the value",
+            "method": "Compare a leading zero with an internal zero",
+            "category": "Conceptual",
+            "question": "Someone writes 09 for the number 9. Does that leading zero hold a place open?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Compare a leading zero with an internal zero",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A zero earns its place only when it separates digits, which is what makes leading and internal zeros different.",
+            "difficulty": "Medium",
+            "misconception": "Zero read as nothing, so its position is treated as making no difference either way.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "Both empty columns drop out of the reading.",
+              "The 3 falls from thousands down to tens.",
+              "So the board reads 35.",
+              "Putting only one zero back would give 305 or 350 instead.",
+              "3005 minus 35 is 2970, which is how far the board fell."
+            ],
+            "answer": "It reads 35, and repairing only one column gives 305 or 350, still wrong",
+            "method": "Read a board with two internal columns left empty",
+            "category": "Edge Case",
+            "question": "You write 3 in thousands and 5 in ones and leave both middle columns empty. What does the board read, and how many wrong readings can one careless board give?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Read a board with two internal columns left empty",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Each empty column costs its own place, so a board with two gaps has more than one wrong repair.",
+            "difficulty": "Hard",
+            "misconception": "Treating a collapsed reading as a near miss that one correction will fix.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Try the rule that a zero is needed only between other digits.",
+              "That rule leaves the zeros out of 5000, which then reads 5.",
+              "Try the rule that every number needs a zero somewhere.",
+              "That rule adds one to 5, which then reads 50 or 05.",
+              "The rule that survives both is that every place from the leading digit down to the ones must hold a digit."
+            ],
+            "answer": "Every place from the leading digit down to the ones column must hold a digit, and 0 is the digit for an empty one",
+            "method": "State a rule for when a zero is needed and test it on two cases",
+            "category": "Conceptual",
+            "question": "State a rule for when a zero is needed, and test it on 5000 and on 5.",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "State a rule for when a zero is needed and test it on two cases",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule is only accepted once it survives the case that breaks the over general one and the case that breaks the under general one.",
+            "difficulty": "Hard",
+            "misconception": "Place value seen as digit order without column meaning, so a rule about position is never tested.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 4, 6, 2, read straight across.",
+              "So the board reads 462.",
+              "4062 minus 462 is 3600."
+            ],
+            "question": "You write 4 in thousands, 6 in tens and 2 in ones, and leave the hundreds column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read what a board says when one column is left empty"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 462,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "462"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 5, 8, 3, read straight across.",
+              "So the board reads 583.",
+              "5083 minus 583 is 4500."
+            ],
+            "question": "You write 5 in thousands, 8 in tens and 3 in ones, and leave the hundreds column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read what a board says when one column is left empty"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 583,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "583"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 2, 7, 4, read straight across.",
+              "So the board reads 274.",
+              "2074 minus 274 is 1800."
+            ],
+            "question": "You write 2 in thousands, 7 in tens and 4 in ones, and leave the hundreds column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read what a board says when one column is left empty"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 274,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "274"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 9, 6, 1, read straight across.",
+              "So the board reads 961.",
+              "9061 minus 961 is 8100."
+            ],
+            "question": "You write 9 in thousands, 6 in tens and 1 in ones, and leave the hundreds column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read what a board says when one column is left empty"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 961,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "961"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 6, 3, 5, read straight across.",
+              "So the board reads 635.",
+              "6035 minus 635 is 5400."
+            ],
+            "question": "You write 6 in thousands, 3 in tens and 5 in ones, and leave the hundreds column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read what a board says when one column is left empty"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 1000,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 635,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "635"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The empty hundreds column is not read, so it drops out.",
+              "Every digit to its left falls one place to the right.",
+              "So the board reads 318 instead of 3018.",
+              "3000 divided by 300 is 10."
+            ],
+            "question": "You write 3 in thousands, 1 in tens and 8 in ones, and leave the hundreds column empty. Why does the board not read 3018?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Explain why a collapsed board reads a smaller number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The empty column drops out, so the 3 slides one place right and is worth a tenth of what was meant."
+                },
+                {
+                  "id": "B",
+                  "text": "Nothing is wrong; an empty column is read as a zero anyway.",
+                  "misconception": "Expecting the board to pad an empty column with a zero the student did not place."
+                },
+                {
+                  "id": "C",
+                  "text": "The digits were written in the wrong order.",
+                  "misconception": "Place value seen as digit order rather than as column meaning."
+                },
+                {
+                  "id": "D",
+                  "text": "The board is too short to hold the number.",
+                  "misconception": "Blaming the number of columns rather than the column that was left empty."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The empty column drops out, so the 3 slides one place right and is worth a tenth of what was meant."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The empty hundreds column is not read, so it drops out.",
+              "Every digit to its left falls one place to the right.",
+              "So the board reads 752 instead of 7052.",
+              "7000 divided by 700 is 10."
+            ],
+            "question": "You write 7 in thousands, 5 in tens and 2 in ones, and leave the hundreds column empty. Why does the board not read 7052?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Explain why a collapsed board reads a smaller number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Nothing is wrong; an empty column is read as a zero anyway.",
+                  "misconception": "Expecting the board to pad an empty column with a zero the student did not place."
+                },
+                {
+                  "id": "B",
+                  "text": "The empty column drops out, so the 7 slides one place right and is worth a tenth of what was meant."
+                },
+                {
+                  "id": "C",
+                  "text": "The digits were written in the wrong order.",
+                  "misconception": "Place value seen as digit order rather than as column meaning."
+                },
+                {
+                  "id": "D",
+                  "text": "The board is too short to hold the number.",
+                  "misconception": "Blaming the number of columns rather than the column that was left empty."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The empty column drops out, so the 7 slides one place right and is worth a tenth of what was meant."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The empty hundreds column is not read, so it drops out.",
+              "Every digit to its left falls one place to the right.",
+              "So the board reads 493 instead of 4093.",
+              "4000 divided by 400 is 10."
+            ],
+            "question": "You write 4 in thousands, 9 in tens and 3 in ones, and leave the hundreds column empty. Why does the board not read 4093?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Explain why a collapsed board reads a smaller number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Nothing is wrong; an empty column is read as a zero anyway.",
+                  "misconception": "Expecting the board to pad an empty column with a zero the student did not place."
+                },
+                {
+                  "id": "B",
+                  "text": "The digits were written in the wrong order.",
+                  "misconception": "Place value seen as digit order rather than as column meaning."
+                },
+                {
+                  "id": "C",
+                  "text": "The empty column drops out, so the 4 slides one place right and is worth a tenth of what was meant."
+                },
+                {
+                  "id": "D",
+                  "text": "The board is too short to hold the number.",
+                  "misconception": "Blaming the number of columns rather than the column that was left empty."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The empty column drops out, so the 4 slides one place right and is worth a tenth of what was meant."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The empty hundreds column is not read, so it drops out.",
+              "Every digit to its left falls one place to the right.",
+              "So the board reads 527 instead of 5027.",
+              "5000 divided by 500 is 10."
+            ],
+            "question": "You write 5 in thousands, 2 in tens and 7 in ones, and leave the hundreds column empty. Why does the board not read 5027?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Explain why a collapsed board reads a smaller number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Nothing is wrong; an empty column is read as a zero anyway.",
+                  "misconception": "Expecting the board to pad an empty column with a zero the student did not place."
+                },
+                {
+                  "id": "B",
+                  "text": "The digits were written in the wrong order.",
+                  "misconception": "Place value seen as digit order rather than as column meaning."
+                },
+                {
+                  "id": "C",
+                  "text": "The board is too short to hold the number.",
+                  "misconception": "Blaming the number of columns rather than the column that was left empty."
+                },
+                {
+                  "id": "D",
+                  "text": "The empty column drops out, so the 5 slides one place right and is worth a tenth of what was meant."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The empty column drops out, so the 5 slides one place right and is worth a tenth of what was meant."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The empty hundreds column is not read, so it drops out.",
+              "Every digit to its left falls one place to the right.",
+              "So the board reads 286 instead of 2086.",
+              "2000 divided by 200 is 10."
+            ],
+            "question": "You write 2 in thousands, 8 in tens and 6 in ones, and leave the hundreds column empty. The board reads 286.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Explain why a collapsed board reads a smaller number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the empty column collapses"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 4, 2, 7, read straight across.",
+              "So the board reads 427.",
+              "4207 minus 427 is 3780."
+            ],
+            "question": "You write 4 in thousands, 2 in hundreds and 7 in ones, and leave the tens column empty. How much smaller is what the board reads than what you meant?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Measure the shortfall between the intended number and the board's reading"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3780,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3780"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 6, 3, 4, read straight across.",
+              "So the board reads 634.",
+              "6304 minus 634 is 5670."
+            ],
+            "question": "You write 6 in thousands, 3 in hundreds and 4 in ones, and leave the tens column empty. How much smaller is what the board reads than what you meant?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Measure the shortfall between the intended number and the board's reading"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5670,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5670"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 9, 5, 8, read straight across.",
+              "So the board reads 958.",
+              "9508 minus 958 is 8550."
+            ],
+            "question": "You write 9 in thousands, 5 in hundreds and 8 in ones, and leave the tens column empty. How much smaller is what the board reads than what you meant?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Measure the shortfall between the intended number and the board's reading"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8550,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8550"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 3, 7, 6, read straight across.",
+              "So the board reads 376.",
+              "3706 minus 376 is 3330."
+            ],
+            "question": "You write 3 in thousands, 7 in hundreds and 6 in ones, and leave the tens column empty. How much smaller is what the board reads than what you meant?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Measure the shortfall between the intended number and the board's reading"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3330,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3330"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 8, 1, 9, read straight across.",
+              "So the board reads 819.",
+              "8109 minus 819 is 7290."
+            ],
+            "question": "You write 8 in thousands, 1 in hundreds and 9 in ones, and leave the tens column empty. The board falls ___ short of the number you meant.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Measure the shortfall between the intended number and the board's reading"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "7290"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "7290"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Take one zero off the end and every digit falls one place right.",
+              "The 7 then sits in the hundreds column instead of the thousands.",
+              "So the board reads 700 rather than 7000."
+            ],
+            "question": "Dropping one zero from 7000 leaves 700, so every trailing zero is needed.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Test a rule for when a zero is needed against the cases that break it"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: a trailing zero holds a place open"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "A zero holds open a place that sits between other digits.",
+              "The number 6 has no place between its first digit and its last.",
+              "So there is nothing for a zero to hold."
+            ],
+            "question": "The number 6 needs a zero somewhere to hold its place.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Test a rule for when a zero is needed against the cases that break it"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: a single digit number needs no placeholder"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A zero written in front has no digit to its left.",
+              "So it holds no place open between two digits.",
+              "The board still reads 9 and the leading zero is dropped."
+            ],
+            "question": "Writing 09 instead of 9 changes the number the board reads.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Test a rule for when a zero is needed against the cases that break it"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: a leading zero holds nothing open"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Both empty columns drop out of the reading.",
+              "The 3 falls from thousands down to tens.",
+              "So the board reads 35.",
+              "Putting back only one zero would give 305 or 350, still not 3005."
+            ],
+            "question": "You write 3 in thousands and 5 in ones and leave both middle columns empty. Which statement about the board is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Test a rule for when a zero is needed against the cases that break it"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It reads 305, because only one column can collapse at a time.",
+                  "misconception": "Treating a double gap as a single one."
+                },
+                {
+                  "id": "B",
+                  "text": "It reads 3005, because the board keeps the columns the student meant.",
+                  "misconception": "Expecting the board to pad an empty column with a zero."
+                },
+                {
+                  "id": "C",
+                  "text": "It reads 350, because the 5 keeps its own column.",
+                  "misconception": "Collapsing the left gap while leaving the right one in place."
+                },
+                {
+                  "id": "D",
+                  "text": "It reads 35, because both empty columns collapse and the 3 falls to the tens place."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It reads 35, because both empty columns collapse and the 3 falls to the tens place."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "A rule saying zeros are needed only between other digits fails on 5000.",
+              "That rule would let a trailing zero go and turn 5000 into 500.",
+              "A rule saying every number needs a zero fails on 5.",
+              "That rule would turn 5 into 50."
+            ],
+            "question": "Which rule for when a zero is needed survives both 5000 and 5?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Test a rule for when a zero is needed against the cases that break it"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Every place from the leading digit down to the ones must hold a digit, and 0 is the digit for an empty place."
+                },
+                {
+                  "id": "B",
+                  "text": "A zero is needed only between two other digits.",
+                  "misconception": "A rule that lets the trailing zeros of 5000 be dropped."
+                },
+                {
+                  "id": "C",
+                  "text": "Every number needs at least one zero written into it.",
+                  "misconception": "A rule that adds a zero to a single digit number."
+                },
+                {
+                  "id": "D",
+                  "text": "A zero is needed wherever the number looks too short.",
+                  "misconception": "Judging by the look of the numeral rather than by the columns it holds."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Every place from the leading digit down to the ones must hold a digit, and 0 is the digit for an empty place."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 4, 5, 3, read straight across.",
+              "So the board reads 453.",
+              "40503 minus 453 is 40050."
+            ],
+            "question": "You write 4 in ten thousands, 5 in hundreds and 3 in ones, and leave the thousands and tens column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Read a board with more than one column left empty"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 453,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "453"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 7, 2, 8, read straight across.",
+              "So the board reads 728.",
+              "70208 minus 728 is 69480."
+            ],
+            "question": "You write 7 in ten thousands, 2 in hundreds and 8 in ones, and leave the thousands and tens column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Read a board with more than one column left empty"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 728,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "728"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "An empty column is not read, so it drops out of the board.",
+              "That leaves the digits 9, 6, 4, read straight across.",
+              "So the board reads 964.",
+              "90604 minus 964 is 89640."
+            ],
+            "question": "You write 9 in ten thousands, 6 in hundreds and 4 in ones, and leave the thousands and tens column empty. What number does the board read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Read a board with more than one column left empty"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 964,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "964"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The boards read 254 for 2054, 637 for 6037, 381 for 3081, 946 for 9046.",
+              "The shortfalls are 1800 for 2054, 5400 for 6037, 2700 for 3081, 8100 for 9046.",
+              "No two shortfalls are equal, so the order is settled."
+            ],
+            "question": "Each of these numbers is written on a board with its empty column left out. Put them in order of how far the reading falls short, smallest shortfall first: 2054, 6037, 3081, 9046.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Read a board with more than one column left empty"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "2054",
+                  "3081",
+                  "6037",
+                  "9046"
+                ]
+              }
+            },
+            "final_answer": "2054, 3081, 6037, 9046"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The boards read 563 for 5063, 827 for 8027, 185 for 1085, 749 for 7049.",
+              "The shortfalls are 4500 for 5063, 7200 for 8027, 900 for 1085, 6300 for 7049.",
+              "No two shortfalls are equal, so the order is settled."
+            ],
+            "question": "Each of these numbers is written on a board with its empty column left out. Put them in order of how far the reading falls short, smallest shortfall first: 5063, 8027, 1085, 7049.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Read a board with more than one column left empty"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "1085",
+                  "5063",
+                  "7049",
+                  "8027"
+                ]
+              }
+            },
+            "final_answer": "1085, 5063, 7049, 8027"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "The value of a digit is fixed by counting places from the right.",
+              "Leaving a place out removes the column rather than recording an absence.",
+              "Every digit to the left is then counted one place further right.",
+              "So a zero is written wherever a place from the leading digit down to the ones is empty."
+            ],
+            "question": "In one sentence, state the rule for when a number needs a zero written into it.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule for when a zero is needed"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "every place from the leading digit down to the ones must hold a digit",
+                  "a zero goes in every empty place below the leading digit",
+                  "every column from the first digit to the ones needs a digit",
+                  "0 is written in any empty place under the leading digit"
+                ]
+              }
+            },
+            "final_answer": "Every place from the leading digit down to the ones must hold a digit"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "The value of a digit is fixed by counting places from the right.",
+              "Leaving a place out removes the column rather than recording an absence.",
+              "Every digit to the left is then counted one place further right.",
+              "So a zero is written wherever a place from the leading digit down to the ones is empty."
+            ],
+            "question": "A classmate says zeros only matter in the middle of a number. Say what rule survives both 5000 and 5.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule for when a zero is needed"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "every place from the leading digit down to the ones must hold a digit",
+                  "a zero goes in every empty place below the leading digit",
+                  "every column from the first digit to the ones needs a digit",
+                  "0 is written in any empty place under the leading digit"
+                ]
+              }
+            },
+            "final_answer": "Every place from the leading digit down to the ones must hold a digit"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "The value of a digit is fixed by counting places from the right.",
+              "Leaving a place out removes the column rather than recording an absence.",
+              "Every digit to the left is then counted one place further right.",
+              "So a zero is written wherever a place from the leading digit down to the ones is empty."
+            ],
+            "question": "Complete the sentence: a zero is needed wherever ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule for when a zero is needed"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "every place from the leading digit down to the ones must hold a digit",
+                  "a zero goes in every empty place below the leading digit",
+                  "every column from the first digit to the ones needs a digit",
+                  "0 is written in any empty place under the leading digit"
+                ]
+              }
+            },
+            "final_answer": "Every place from the leading digit down to the ones must hold a digit"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "The value of a digit is fixed by counting places from the right.",
+              "Leaving a place out removes the column rather than recording an absence.",
+              "Every digit to the left is then counted one place further right.",
+              "So a zero is written wherever a place from the leading digit down to the ones is empty."
+            ],
+            "question": "Which of these statements about the placeholder zero are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule for when a zero is needed"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "zeros only matter when they sit between other digits",
+                  "misconception": "A rule that lets the trailing zeros of 5000 be dropped."
+                },
+                {
+                  "id": "B",
+                  "text": "an empty column is read as a zero anyway",
+                  "misconception": "Expecting the board to pad a column the student left empty."
+                },
+                {
+                  "id": "C",
+                  "text": "a trailing zero holds a place open just as an internal one does"
+                },
+                {
+                  "id": "D",
+                  "text": "a leading zero holds no place open"
+                },
+                {
+                  "id": "E",
+                  "text": "a single digit number needs no zero at all"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "a trailing zero holds a place open just as an internal one does; a leading zero holds no place open; a single digit number needs no zero at all"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "The value of a digit is fixed by counting places from the right.",
+              "Leaving a place out removes the column rather than recording an absence.",
+              "Every digit to the left is then counted one place further right.",
+              "So a zero is written wherever a place from the leading digit down to the ones is empty."
+            ],
+            "question": "Which of these boards read the number they were meant to? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule for when a zero is needed"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "5 with two zeros after it, meant as 5000",
+                  "misconception": "Dropping a trailing zero and cutting the number to a tenth."
+                },
+                {
+                  "id": "B",
+                  "text": "3 in hundreds, 0 in tens and 5 in ones, meant as 305"
+                },
+                {
+                  "id": "C",
+                  "text": "5 in thousands with three zeros after it, meant as 5000"
+                },
+                {
+                  "id": "D",
+                  "text": "6 alone in the ones column, meant as 6"
+                },
+                {
+                  "id": "E",
+                  "text": "3 in hundreds and 5 in ones with tens left empty, meant as 305",
+                  "misconception": "Leaving a place empty instead of holding it with a zero."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "3 in hundreds, 0 in tens and 5 in ones, meant as 305; 5 in thousands with three zeros after it, meant as 5000; 6 alone in the ones column, meant as 6"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "seats a digit in a column and rebuilds the reading from the whole board",
+        "control": "Drag digit tiles onto place columns"
+      },
+      {
+        "effect": "makes zero tiles available in the tray without placing any",
+        "control": "Zero tile supply toggle"
+      },
+      {
+        "effect": "writes out what the board currently says, in words",
+        "control": "Read the number aloud in text"
+      },
+      {
+        "effect": "empties that column so the collapse can be seen again",
+        "control": "Remove a tile"
+      },
+      {
+        "effect": "runs the rule on 5000 and on 5 and names the case that breaks it",
+        "control": "State the rule for when a zero is needed"
+      },
+      {
+        "effect": "checks the built board or the reading and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's board, the correct board, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the readout while a prediction is still open, and never pad an empty column with a zero the student did not place. Padding would hide the whole phenomenon.",
+      "scene": "A row of labelled place value columns with digit tiles seated in them and a tile tray beneath. An empty column is drawn as a visibly hollow slot. The readout sits under the board, and a short number line beside it carries the intended and the actual value.",
+      "layout": "Board across the upper main panel, readout directly beneath, number line under that. On a 390 px frame the column labels abbreviate but never disappear, and every tile keeps a 44 px hit target.",
+      "readouts": [
+        "The number the board actually reads, always on screen once predicted",
+        "The number the student intended, whenever the two differ",
+        "Which columns are empty, live"
+      ],
+      "animations": [
+        "Collapse: when a column is empty the digits to its left slide one place right over 260 ms, so the loss of a place is seen as a movement rather than reported as a value.",
+        "Re anchor: dropping the zero tile in pushes the digits back left over 260 ms and each affected column's value multiplies by ten, which is the repair made visible.",
+        "Line compare: the intended and the actual values plot on the same line with a labelled span between them, so the error has a size."
+      ],
+      "scale_rule": "Column width is derived from the panel width and the column count so every label stays legible at half size; above 5 columns the board scrolls horizontally rather than shrinking the tiles."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The collapse has to be watched as a movement before the zero can look necessary, or the placeholder is taught as a spelling rule and the student keeps omitting it under pressure"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "An empty column collapses out of the reading, so every digit to its left loses one place",
+      "A digit that loses one place is worth one tenth of what it was",
+      "A zero adds nothing to the total and holds the place open",
+      "A zero is needed at every place that must still be counted, whether that place is inside the number or at its end"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the target number out of the question text as a digit string, keeping every zero exactly where it is written. If the question describes a spoken number, convert it to digits before building. Set columnCount to hold the target with at least one spare column. The board drawn must have a column for every place the target uses.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "cells, the digits currently seated and the columns left empty",
+        "columnCount, how many places the board shows",
+        "zeroTileSupply, off when the item is a failure case"
+      ],
+      "sceneless_rule": "A general claim with no number in it ('why can a place not just be left empty?') has nothing to build. Render an authored, self consistent case that exhibits the claim, in this tool the board reading 35 with the intended 305 plotted beside it on the line, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "cells",
+        "type": "(number|null)[]",
+        "range": "one entry per column, a digit or null",
+        "affects": "what the board reads and which columns collapse",
+        "default": [
+          3,
+          null,
+          5
+        ]
+      },
+      {
+        "name": "columnCount",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 7",
+        "affects": "how many place columns the board shows",
+        "default": 4
+      },
+      {
+        "name": "zeroTileSupply",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether zero tiles are available to place",
+        "default": false
+      },
+      {
+        "name": "showNumberLine",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the intended and actual values are plotted for comparison",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S24.T24.C85",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Read what the board actually says, not what you meant. A column left empty is not read as nothing, it is removed, and every digit to its left slides one place right and is worth a tenth of what it was. Seat a 0 to hold that place open: it adds nothing to the total and everything to the counting. Test any rule you state on 5000 and on 5, because a rule that only works in the middle of a number is not yet a rule.",
+  "toolId": "M3.S24.T24.C85.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S24.T24.C85.2D1', toolKey: 'zero_placeholder_breaker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S24.T24.C85.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

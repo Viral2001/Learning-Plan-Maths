@@ -1,0 +1,168 @@
+{
+  "id": "M3.S12.T12.C56.2D1",
+  "type": "2d_tool",
+  "title": "Rounds Machine: Double and Give",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 13 'Algebra Play' (plan cbse_eng_maths8_ch13 v27). Double the coins, give some away, and follow every round. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_rounds_machine",
+  "tool_name": "Rounds Machine: Double and Give",
+  "concept_id": "M3.S12.T12.C56",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rounds Machine: Double and Give. Double the coins, give some away, and follow every round. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Each round doubles what is held and then gives some away, so the amount after n rounds is a letter expression in the start. Setting that expression equal to what is left finds the start, and the amount grows only while less is given than is held.",
+    "title": "Rounds Machine: Double and Give",
+    "screen": "A start box, a round panel with a double step and a give step, a number of rounds, and a trace of the amount after each round both as a number and as an expression in x.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_rounds_machine",
+    "feedback": [
+      "A wrong prediction runs the rounds one at a time and shows where the amounts differ.",
+      "A start that reaches the target is checked by running every round forward.",
+      "The x view shows how each round doubles the expression before the give step takes away."
+    ],
+    "done_when": "All six cards are done with each start checked by running the rounds forward.",
+    "challenges": [
+      "Start 6, double and give 5, two rounds: predict the amount left.",
+      "Double and give 3, two rounds, ending with 11: find the start.",
+      "Double and give 4, three rounds, ending with 20: find the start.",
+      "Double and give 5, two rounds: write the amount in terms of x.",
+      "Start 10 coins, double and give 8, three rounds: predict the amount left.",
+      "Start 8 coins, double and give 8 each round: what happens and why?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What happens to the amount in one round, in order?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Follow x through the first round, then the second, and set the last expression equal to what is left."
+      },
+      {
+        "rung": "specific",
+        "text": "Write the amount after each round as an expression, then solve the equation for x."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The start is filled in and the rounds are run forward to check it; a new card follows."
+      }
+    ],
+    "shared_state": [
+      "start",
+      "giveAmount",
+      "rounds",
+      "trace",
+      "xView",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Set a start, an amount to give and a number of rounds.",
+      "Run the rounds and watch the amount after each one.",
+      "Switch to x to see the expression after each round.",
+      "Set a target and search for the start that reaches it."
+    ],
+    "misconceptions": [
+      "M_STORY_ORDER",
+      "M_LETTER_ONE_VALUE"
+    ],
+    "tool_questions": [
+      "Start 6, double and give 5, two rounds: predict the amount left.",
+      "Double and give 3, two rounds, ending with 11: find the start.",
+      "Double and give 4, three rounds, ending with 20: find the start.",
+      "Double and give 5, two rounds: write the amount in terms of x.",
+      "Start 10 coins, double and give 8, three rounds: predict the amount left.",
+      "Start 8 coins, double and give 8 each round: what happens and why?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S12.T12.C56",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Each round doubles what is held and then gives some away, so the amount after n rounds is a letter expression in the start. Setting that expression equal to what is left finds the start, and the amount grows only while less is given than is held.",
+  "toolId": "M3.S12.T12.C56.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S12.T12.C56.2D1', toolKey: 'rounds_machine' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S12.T12.C56.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

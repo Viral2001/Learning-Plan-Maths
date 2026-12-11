@@ -1,0 +1,166 @@
+{
+  "id": "M1.S14.T14.C64.2D1",
+  "type": "2d_tool",
+  "title": "Product Size Predictor",
+  "context": "Class 7 NCERT Ganita Prakash ch 8 'Working with Fractions' (Multiplying Fractions). Pick a card. Guess. Watch the bar. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_product_size_predictor",
+  "tool_name": "Product Size Predictor",
+  "concept_id": "M1.S14.T14.C64",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Product Size Predictor. Pick a card. Guess. Watch the bar. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Whether a product is greater or smaller than each number multiplied depends only on whether each number is below 1 or above 1.",
+    "title": "Product Size Predictor",
+    "screen": "Two number lines from 0 to 6; a slider for each factor, with fractions; a marker for each factor and a marker for the product; labels say whether the product is greater or smaller than each factor and than 1.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_product_size_predictor",
+    "feedback": [
+      "The product marker is compared with both factor markers and with 1.",
+      "A prediction that multiplication always makes bigger is tested with a pair between 0 and 1.",
+      "The rule is stated by the student for each region before a new pair is offered."
+    ],
+    "done_when": "Five pairs are predicted correctly and a pair smaller than both is found.",
+    "challenges": [
+      "Two numbers above 1, such as 4/3 and 4.",
+      "Two numbers between 0 and 1, such as 3/4 and 2/5.",
+      "One number between 0 and 1 and one above 1, such as 3/4 and 5.",
+      "A number and 1 (the product equals the other number).",
+      "565/465 and 707/676 (both above 1).",
+      "Find a pair whose product is smaller than both."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Is each factor below 1 or above 1?"
+      },
+      {
+        "rung": "strategic",
+        "text": "A factor below 1 shrinks the other number; a factor above 1 grows it."
+      },
+      {
+        "rung": "specific",
+        "text": "Compare the product with each factor, then with 1."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The three markers show the answer; a similar pair follows."
+      }
+    ],
+    "shared_state": [
+      "firstFactor",
+      "secondFactor",
+      "product",
+      "comparison",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where the product will land.",
+      "Move each slider to a fraction.",
+      "Read where the product lands against both factors.",
+      "State the rule for the region each factor is in."
+    ],
+    "misconceptions": [
+      "M_MULT_BIGGER"
+    ],
+    "tool_questions": [
+      "Two numbers above 1, such as 4/3 and 4.",
+      "Two numbers between 0 and 1, such as 3/4 and 2/5.",
+      "One number between 0 and 1 and one above 1, such as 3/4 and 5.",
+      "A number and 1 (the product equals the other number).",
+      "565/465 and 707/676 (both above 1).",
+      "Find a pair whose product is smaller than both."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S14.T14.C64",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Whether a product is greater or smaller than each number multiplied depends only on whether each number is below 1 or above 1.",
+  "toolId": "M1.S14.T14.C64.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S14.T14.C64.2D1', toolKey: 'product_size_predictor' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S14.T14.C64.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

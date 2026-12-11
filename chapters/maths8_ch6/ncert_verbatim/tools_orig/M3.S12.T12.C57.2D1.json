@@ -1,0 +1,168 @@
+{
+  "id": "M3.S12.T12.C57.2D1",
+  "type": "2d_tool",
+  "title": "Square Of Difference Carver",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Special Products). Cut two strips off a square. Add back what was cut twice. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_c8dm_square_of_difference",
+  "tool_name": "Square Of Difference Carver",
+  "concept_id": "M3.S12.T12.C57",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Square Of Difference Carver. Cut two strips off a square. Add back what was cut twice. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A square of side a − b sits in the corner of a square of side a; taking away two strips ab removes the small b by b corner twice, so it is added back once and (a − b)² = a² − 2ab + b², which is not a² − b².",
+    "title": "Square Of Difference Carver",
+    "screen": "A big square of side a with an a by b strip on the right and another along the top that can be dragged away, a shaded b by b corner that is cut twice, a button that adds the corner back, a toggle that shows the wrong picture a² − b², and number fields for a and b.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_c8dm_square_of_difference",
+    "feedback": [
+      "An answer that leaves out the added corner is shown with the b by b corner lit.",
+      "Each strip prints its area as it is dragged away.",
+      "The wrong picture a² − b² is shown with an L shape that does not fit the square left."
+    ],
+    "done_when": "All seven cards are done and the added corner has been explained once.",
+    "challenges": [
+      "Find 55² as (60 − 5)².",
+      "For a = 60 and b = 5, find how much less (60 − 5)² is than 60².",
+      "Find 99² as (100 − 1)².",
+      "Find 58² as (60 − 2)².",
+      "Find 197² as (200 − 3)².",
+      "Expand (5x − 2)².",
+      "Show with a = 10 and b = 3 that (a − b)² is not a² − b²."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which big square does the smaller square sit in, and which two strips are cut away?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Take both strips away, then look at the corner that was cut twice."
+      },
+      {
+        "rung": "specific",
+        "text": "For 99²: 100² − 100 − 100 + 1 = 10000 − 200 + 1 = 9801."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The carving is shown with every area written in, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "a",
+      "b",
+      "strips",
+      "corner",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Set a and b.",
+      "Drag the two strips off the big square and watch the area left.",
+      "Notice the corner that is cut twice and add it back once.",
+      "Answer a card by writing the area of the square left."
+    ],
+    "misconceptions": [
+      "M_DIFF_SQUARE"
+    ],
+    "tool_questions": [
+      "Find 55² as (60 − 5)².",
+      "For a = 60 and b = 5, find how much less (60 − 5)² is than 60².",
+      "Find 99² as (100 − 1)².",
+      "Find 58² as (60 − 2)².",
+      "Find 197² as (200 − 3)².",
+      "Expand (5x − 2)².",
+      "Show with a = 10 and b = 3 that (a − b)² is not a² − b²."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S12.T12.C57",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A square of side a − b sits in the corner of a square of side a; taking away two strips ab removes the small b by b corner twice, so it is added back once and (a − b)² = a² − 2ab + b², which is not a² − b².",
+  "toolId": "M3.S12.T12.C57.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S12.T12.C57.2D1', toolKey: 'square_of_difference_carver' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S12.T12.C57.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

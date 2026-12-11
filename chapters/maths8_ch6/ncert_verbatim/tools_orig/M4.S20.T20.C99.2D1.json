@@ -1,0 +1,166 @@
+{
+  "id": "M4.S20.T20.C99.2D1",
+  "type": "2d_tool",
+  "title": "Four Rectangles Square",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Many Ways to See). Four rectangles frame a small square. Find its area two ways. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_c8dm_four_rectangles_square",
+  "tool_name": "Four Rectangles Square",
+  "concept_id": "M4.S20.T20.C99",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Four Rectangles Square. Four rectangles frame a small square. Find its area two ways. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Four equal m by n rectangles placed round a small square make a big square of side m + n; the small square has area (m + n)² − 4mn when the rectangles are taken away, and area (n − m)² when its side is read directly, and the two expressions are equal.",
+    "title": "Four Rectangles Square",
+    "screen": "A big square of side m + n made of four m by n rectangles turned round a small square in the middle, sliders for m and n with n at least m, and the two area read-outs, one by taking away and one by the side of the small square.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_c8dm_four_rectangles_square",
+    "feedback": [
+      "A side read as m + n instead of n − m is shown with the four rectangles lit.",
+      "Both areas appear side by side and match for every m and n.",
+      "When m equals n the small square shrinks to a point and both areas read 0."
+    ],
+    "done_when": "All six cards are done and both expressions have been expanded to the same result.",
+    "challenges": [
+      "Find the small square for m = 2 and n = 5 both ways.",
+      "Find the small square for m = 3 and n = 8 both ways.",
+      "Find the small square for m = 4 and n = 6 both ways.",
+      "Find n when m = 3 and the small square has area 16.",
+      "Set m = n = 5 and say what happens to the small square.",
+      "Expand both expressions and check them with m = 1 and n = 6."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which shape is left in the middle when four equal rectangles are placed round it?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Find its area two ways: take the four rectangles from the big square, or read its side."
+      },
+      {
+        "rung": "specific",
+        "text": "For m = 2 and n = 5: 49 − 40 = 9, and the side is 5 − 2 = 3, so 3² = 9."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Both ways are shown with the same answer, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "m",
+      "n",
+      "areaTakenAway",
+      "areaBySide",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Set m and n.",
+      "Read the area of the small square by taking away the four rectangles.",
+      "Read the side of the small square and square it.",
+      "Compare the two answers."
+    ],
+    "misconceptions": [
+      "M_ONE_RIGHT_WAY"
+    ],
+    "tool_questions": [
+      "Find the small square for m = 2 and n = 5 both ways.",
+      "Find the small square for m = 3 and n = 8 both ways.",
+      "Find the small square for m = 4 and n = 6 both ways.",
+      "Find n when m = 3 and the small square has area 16.",
+      "Set m = n = 5 and say what happens to the small square.",
+      "Expand both expressions and check them with m = 1 and n = 6."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S20.T20.C99",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Four equal m by n rectangles placed round a small square make a big square of side m + n; the small square has area (m + n)² − 4mn when the rectangles are taken away, and area (n − m)² when its side is read directly, and the two expressions are equal.",
+  "toolId": "M4.S20.T20.C99.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S20.T20.C99.2D1', toolKey: 'four_rectangles_square' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S20.T20.C99.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

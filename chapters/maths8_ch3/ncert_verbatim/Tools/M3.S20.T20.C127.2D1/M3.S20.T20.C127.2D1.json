@@ -1,0 +1,169 @@
+{
+  "id": "M3.S20.T20.C127.2D1",
+  "type": "2d_tool",
+  "title": "Base 60 Place Board",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Place Value and Zero). Build numbers in base 60. The place tells the landmark. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s1t8c4",
+  "tool_name": "Base 60 Place Board",
+  "concept_id": "M3.S20.T20.C127",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Base 60 Place Board. Build numbers in base 60. The place tells the landmark. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "In the Mesopotamian system the numbers are grouped in powers of 60, so the places are 1s, 60s and 3600s, each count is from 1 to 59, and the position of a count tells its landmark. An empty place was left blank, and 60 of one landmark are regrouped into one of the next.",
+    "title": "Base 60 Place Board",
+    "screen": "Three place columns labelled 1s, 60s and 3600s with the landmark symbols hidden, a count box in each column, a total readout, and a regroup button that trades 60 in a column for 1 in the column to its left.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m3s1t8c4",
+    "feedback": [
+      "A count of 60 or more glows until it is regrouped.",
+      "An empty place that is removed shows the numeral sliding left and reading a smaller number.",
+      "A wrong total shows each count times its place value added up."
+    ],
+    "done_when": "All seven cards are done with every count from 1 to 59 and every total matching its card.",
+    "challenges": [
+      "Show 63 on the board.",
+      "Show 132 on the board.",
+      "Show 200 on the board.",
+      "Show 60: which place stays empty?",
+      "Show 3605: which place stays empty?",
+      "Show 7530 on the board.",
+      "Regroup 2 | 75 | 10 so that no count is 60 or more, and check that the total is still 11710."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which landmarks are 1, 60 and 3600, and how many of the biggest one fit?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Take as many 3600s as fit, then as many 60s, and what is left is the 1s."
+      },
+      {
+        "rung": "specific",
+        "text": "Check that no column holds 60 or more, and leave a column empty if it has nothing."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The counts are set and the total shown, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "columns",
+      "counts",
+      "total",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict how many 3600s, 60s and 1s the number holds.",
+      "Set the count in each column, leaving a column empty when it has no count.",
+      "Regroup any column whose count reaches 60.",
+      "Read the places left to right with a bar between them and check the total."
+    ],
+    "misconceptions": [
+      "M_POSITION_SAME",
+      "M_BLANK_NOTHING",
+      "M_TEN_SYMBOLS_OK"
+    ],
+    "tool_questions": [
+      "Show 63 on the board.",
+      "Show 132 on the board.",
+      "Show 200 on the board.",
+      "Show 60: which place stays empty?",
+      "Show 3605: which place stays empty?",
+      "Show 7530 on the board.",
+      "Regroup 2 | 75 | 10 so that no count is 60 or more, and check that the total is still 11710."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S20.T20.C127",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "In the Mesopotamian system the numbers are grouped in powers of 60, so the places are 1s, 60s and 3600s, each count is from 1 to 59, and the position of a count tells its landmark. An empty place was left blank, and 60 of one landmark are regrouped into one of the next.",
+  "toolId": "M3.S20.T20.C127.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S20.T20.C127.2D1', toolKey: 'base_60_place_board' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S20.T20.C127.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

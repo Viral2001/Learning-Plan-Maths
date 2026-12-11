@@ -1,0 +1,225 @@
+# New picture slots for Class 6 Chapter 2, Lines and Angles (placeholders; "page" is the PDF page, p01 = printed page 13).
+
+
+def F(title, page, alt, text, draw, checks=(), avoid=()):
+    return {"title": title, "page": page, "alt": alt, "text": list(text), "draw": draw,
+            "checks": list(checks), "avoid": list(avoid)}
+
+
+FIGURES = {
+    "point_models": F(
+        "Models for a point", 1,
+        "Three drawings side by side: the tip of a compass, the sharpened end of a pencil and the pointed end of a needle.",
+        ["The tip of a compass", "The sharpened end of a pencil", "The pointed end of a needle"],
+        "Three upright line drawings in a row. First: a geometry compass with its pointed tip at the bottom, captioned 'The tip of a compass'. Second: a sharpened pencil with the sharp end at the bottom, captioned 'The sharpened end of a pencil'. Third: a thin sewing needle with the pointed end at the bottom, captioned 'The pointed end of a needle'. Each caption sits under its drawing.",
+        ["Three drawings, each with its own caption"], ["any dot labelled with a letter", "any measurement"]),
+    "ray_models": F(
+        "Models for a ray", 3,
+        "Three drawings side by side: a lighthouse sending out light, a torch shining and the sun with rays.",
+        ["Beam of light from a lighthouse", "Ray of light from a torch", "Sun rays"],
+        "Three simple drawings in a row, each with a caption below. First: a striped lighthouse with short straight beams of light leaving its lamp, caption 'Beam of light from a lighthouse'. Second: a torch lying flat with straight lines of light spreading from its front, caption 'Ray of light from a torch'. Third: a circle for the sun with many short straight lines going outward all around it, caption 'Sun rays'.",
+        ["Every light line is straight and starts at its source"], ["curved light lines", "letters or arrows naming a ray"]),
+    "ray_ap": F(
+        "Fig. 2.3: the ray AP", 3,
+        "A ray that starts at point A, passes through point P and ends in an arrowhead.",
+        ["A", "P", "Fig. 2.3"],
+        "One straight line rising from lower left to upper right. It starts at a solid dot labelled A at the lower left, passes through a solid dot labelled P about two thirds of the way along, and goes a little beyond P ending in an arrowhead. Caption 'Fig. 2.3' below.",
+        ["Arrowhead only at the far end beyond P", "The line starts exactly at A"], ["an arrowhead at A"]),
+    "angle_dbe": F(
+        "Fig. 2.8: an angle with its vertex and arms", 5,
+        "An angle with vertex B and two rays through D and E, the arms and vertex labelled.",
+        ["B", "vertex", "D", "E", "arm", "arm", "Fig. 2.8"],
+        "Two rays starting at one solid dot labelled B, with the word 'vertex' under the B, on the left. One ray goes up and to the right through a dot labelled D and ends in an arrowhead. The other goes down and to the right through a dot labelled E and ends in an arrowhead. The word 'arm' is written along each ray. The opening between the rays is about 55 degrees. Caption 'Fig. 2.8' below.",
+        ["Both rays start at B", "Arrowheads at the far ends only"], ["a degree value"]),
+    "vidya_cases": F(
+        "A book cover opened in six cases", 5,
+        "Six pictures in a row of a girl opening the cover of her book, each time turning the cover more.",
+        ["Case 1", "Case 2", "Case 3", "Case 4", "Case 5", "Case 6"],
+        "Six panels in a row, each showing the same girl sitting at a table with a book and a red curved arrow that shows how far the cover has turned from the pages. Case 1: the cover is lifted a little, about 45 degrees. Case 2: lifted past upright, about 135 degrees. Case 3: opened flat on the table, 180 degrees. Case 4: turned further back, about 230 degrees. Case 5: turned almost all the way round, about 300 degrees. Case 6: turned fully round to the back of the book, 360 degrees. Label each panel 'Case 1' to 'Case 6'.",
+        ["The turn grows from Case 1 to Case 6"], ["degree numbers printed on the panels"]),
+    "turn_of_ray": F(
+        "Fig. 2.9: the size of an angle is the amount of turn", 6,
+        "A ray turned about a vertex from its initial position to its final position, with an arc showing the turn.",
+        ["Vertex", "Initial position of ray", "Final position of ray", "Amount of turn is the size of the angle", "Fig. 2.9"],
+        "A solid dot labelled 'Vertex' on the left. From it one ray goes horizontally right with an arrowhead, labelled 'Initial position of ray'. A second ray goes up and to the right at about 40 degrees with an arrowhead, labelled 'Final position of ray'. A curved arrow runs anticlockwise from the horizontal ray to the slanting ray, with the words 'Amount of turn is the size of the angle' beside it. Caption 'Fig. 2.9' below.",
+        ["The curved arrow points from the initial ray to the final ray"], ["a degree value"]),
+    "compass": F(
+        "A compass opened", 6,
+        "A compass with a pencil, its two legs opened apart from the joint at the top.",
+        [],
+        "A geometry compass standing upright: a joint with a small screw at the top, one grey leg ending in a sharp metal point and one leg holding a yellow pencil, the two legs opened to a narrow angle of about 25 degrees.",
+        ["Two legs meet at one joint"], ["any label, letter, arc or dot marking the vertex or arms"]),
+    "scissors": F(
+        "A pair of scissors opened", 6,
+        "A pair of scissors with its two blades opened, joined at a screw.",
+        [],
+        "A pair of scissors lying flat with the blades opened to about 40 degrees and two coloured finger loops, the blades crossing at one small screw.",
+        ["Two blades joined at one screw"], ["any label, letter, arc or dot marking the vertex or arms"]),
+    "everyday_objects": F(
+        "Spectacles, a wallet and other common objects", 7,
+        "Drawings of a pair of spectacles, an open wallet, a stapler, a geometry box and a cardboard box with an open flap.",
+        [],
+        "Five objects in two rows. Top row: a pair of spectacles seen from above with both side arms opened out from the frame; a wallet half open; a stapler with its top lifted away from its base. Bottom row: a geometry box with its lid partly open; a cardboard box with one top flap lifted. Each object must show two straight parts that turn about one hinge or joint.",
+        ["Five objects, each with a visible opening angle"], ["any marked arc, ray or letter"]),
+    "animals": F(
+        "Four animals with their mouths open", 9,
+        "A snake, a fish, a baby bird and a crocodile, each with its mouth open by a different amount.",
+        [],
+        "Four cartoon animal heads in a row, each seen from the side with straight jaw lines meeting at a clear corner. From left to right: a snake with its mouth open 65 degrees; a fish with its mouth open 40 degrees; a baby bird in a nest with its beak open wide, 120 degrees; a crocodile with very long jaws open only 25 degrees, so that its jaw tips are far apart although the angle is the smallest.",
+        ["Snake 65 degrees, fish 40 degrees, bird 120 degrees, crocodile 25 degrees", "The crocodile has the longest jaws"],
+        ["degree numbers, arcs, letters or any ordering"]),
+    "four_angles": F(
+        "Four angles to compare", 9,
+        "Four angles with different openings, pointing in different directions.",
+        [],
+        "Four separate angles in a row, each made of two rays with arrowheads from a solid vertex dot, with one small arc inside. From left to right the openings are 140 degrees, 110 degrees, 50 degrees and 70 degrees, and each angle points in a different direction. Arm lengths differ.",
+        ["Four angles of 140, 110, 50 and 70 degrees"], ["letters or degree numbers"]),
+    "superimpose": F(
+        "Comparing two angles by superimposition", 10,
+        "Angle ABC, angle PQR and the two angles placed one over the other with their vertices together.",
+        ["A", "B", "C", "P", "Q", "R", "Q (B)", "R C"],
+        "Three drawings in a row, each with a horizontal ray to the right. First: angle ABC with vertex B, point C on the horizontal ray and point A on a ray at 30 degrees. Second: angle PQR with vertex Q, point R on the horizontal ray and point P on a ray at 50 degrees. Third: the two angles placed together: one vertex labelled 'Q (B)', the horizontal rays on top of each other with R and then C marked on it, the ray to P at 50 degrees and the ray to A at 30 degrees below it.",
+        ["In the third drawing the ray through A lies inside angle PQR"], ["degree numbers"]),
+    "cranes": F(
+        "Fig. 2.10: two cranes with open beaks", 11,
+        "Two cranes facing each other, each with its beak open by a different amount.",
+        ["Fig. 2.10"],
+        "Two crane heads with long straight beaks, each inside a round pale yellow background. The first crane, on the left, faces right with its beak open 75 degrees. The second crane, on the right, faces left with its beak open 65 degrees. Both beaks are drawn as two straight lines from one corner. Caption 'Fig. 2.10' below.",
+        ["First beak angle 75 degrees, second 65 degrees"], ["degree numbers, arcs or circles on the beaks"]),
+    "circle_compare": F(
+        "A transparent circle on the two angles", 12,
+        "A transparent circle placed on the first angle with A and B marked, then placed on the second angle with its centre on the vertex.",
+        ["O", "A", "B", "O", "A", "B", "X", "Y"],
+        "Two equal circles side by side, each with its centre O. Left: an angle with vertex O whose lower arm cuts the circle at a red point A (33 degrees below the horizontal) and whose upper arm cuts the circle at a red point B (42 degrees above the horizontal); both arms go a little past the circle. Right: the same circle with the same red points A and B, placed on a second angle with vertex O: its lower arm passes through A to a point X outside the circle, and its upper arm goes at 32 degrees above the horizontal to a point Y outside the circle, so it passes below B.",
+        ["Left angle is 75 degrees, right angle is 65 degrees", "B does not lie on the arm OY"], ["degree numbers", "any words saying which angle is bigger"]),
+    "rotating_arms": F(
+        "Making rotating arms in three steps", 13,
+        "Two paper straws and a paper clip, the straws being pushed on to the clip, and the finished rotating arm.",
+        ["1", "2", "3"],
+        "Three numbered panels. 1: a bent open paper clip and two separate paper straws. 2: one straw already on one arm of the clip and the second straw being pushed on to the other arm, with a small arrow. 3: both straws on the clip, forming an upside down V that can open and close.",
+        ["Exactly two straws and one clip"], ["degree numbers"]),
+    "slit_setup": F(
+        "Rotating arms and an angle-shaped slit", 14,
+        "Four rotating arms with different angles above a piece of cardboard with an angle-shaped slit.",
+        [],
+        "A brown cardboard rectangle with an upside down V shaped slit cut in it, opening 60 degrees. Above it four rotating arms, each a blue straw and a red straw joined at a grey pin, with openings of 60, 90, 25 and 110 degrees, turned different ways.",
+        ["Exactly one of the four arms has the same opening as the slit"], ["any mark showing which arm fits", "degree numbers"]),
+    "slit_three": F(
+        "Placing rotating arms over the slit", 14,
+        "Three cardboard slits with rotating arms placed over them: arms narrower than the slit, arms wider than the slit and arms that match the slit.",
+        ["Slit angle is greater than the arms' angle. The arms will not go through the slit.",
+         "Slit angle is less than the arms' angle. The arms will not go through the slit.",
+         "Slit angle is equal to the arms' angle. The arms will go through the slit."],
+        "Three equal cardboard rectangles side by side, each with the same upside down V shaped slit of 60 degrees. On each lies a rotating arm (blue straw and red straw, grey pin at the top of the slit). First: arms opened 25 degrees, one straw off the slit. Caption 'Slit angle is greater than the arms' angle. The arms will not go through the slit.' Second: arms opened 100 degrees. Caption 'Slit angle is less than the arms' angle. The arms will not go through the slit.' Third: arms opened 60 degrees, both straws lying along the slit. Caption 'Slit angle is equal to the arms' angle. The arms will go through the slit.'",
+        ["Openings 25, 100 and 60 degrees against a 60 degree slit"], ["degree numbers"]),
+    "straight_angle": F(
+        "Fig. 2.11: the straight angle AOB", 15,
+        "A straight line through A, O and B with a half circle arrow at O.",
+        ["A", "O", "B", "Fig. 2.11"],
+        "A horizontal line with arrowheads at both ends, with solid dots A on the left, O in the middle and B on the right. A half circle arrow above O runs anticlockwise from the side of B to the side of A. Caption 'Fig. 2.11' below.",
+        ["A, O and B lie on one straight line"], ["degree numbers"]),
+    "oc_divides": F(
+        "A ray OC dividing the straight angle AOB", 16,
+        "The straight angle AOB divided by a slanting ray OC into two unequal angles.",
+        ["A", "O", "B", "C"],
+        "A horizontal line with A at the left end, O in the middle (solid dot) and B at the right end. A ray goes from O up and to the right at 60 degrees from OB, ending at C. A larger arc marks angle AOC and a smaller arc marks angle COB.",
+        ["OC is at 60 degrees from OB, so the two angles are clearly unequal"], ["degree numbers", "a right angle mark"]),
+    "paper_aob": F(
+        "A rectangular paper with the straight angle AOB marked on one side", 16,
+        "A rectangular sheet of paper with points A, O and B marked on its bottom side.",
+        ["A", "O", "B"],
+        "A wide pale rectangle for a sheet of paper. On its bottom side three short ticks labelled A, O and B from left to right, O midway between A and B, with a half circle arc above O.",
+        ["The sheet is flat with no fold line"], ["any crease or line through O", "a right angle mark"]),
+    "circle_360": F(
+        "Fig. 2.12: a circle divided into 360 equal parts", 20,
+        "A circle with a full turn arrow, and a circle divided into 360 equal parts with degree marks every ten degrees.",
+        ["0° (360°)", "10°", "20°", "30°", "40°", "50°", "60°", "70°", "80°", "90°", "100°", "110°", "120°", "130°",
+         "140°", "150°", "160°", "170°", "180°", "190°", "200°", "210°", "220°", "230°", "240°", "250°", "260°",
+         "270°", "280°", "290°", "300°", "310°", "320°", "330°", "340°", "350°", "Fig. 2.12"],
+        "Two circles side by side. Left: a plain circle with its centre dot, one radius drawn to the right and a small arrow going once round the centre. Right: a circle with thin lines from near the centre to the edge every 1 degree (360 lines, a small white disc at the centre), a darker line every 10 degrees, and the labels 0° (360°) at the right, then 10°, 20° and so on anticlockwise up to 350° around the outside. Caption 'Fig. 2.12' under the right circle.",
+        ["Labels increase anticlockwise, with 90° at the top and 180° at the left"], ["a protractor outline"]),
+    "thirty_units": F(
+        "An angle containing 30 units of 1 degree", 21,
+        "An angle of 30 degrees filled with thirty thin one degree parts.",
+        ["30 units"],
+        "Two rays with arrowheads from one vertex on the left: one horizontal, one at 30 degrees above it. Between them 30 equal thin wedges of 1 degree each, drawn as fine lines from the vertex, ending on an arc. The words '30 units' beside the arc.",
+        ["Exactly 30 equal wedges"], ["letters"]),
+    "units_180_90": F(
+        "A straight angle of 180 units and a right angle of 90 units", 21,
+        "The straight angle AOB filled with 180 one degree parts and the right angle AOB filled with 90 one degree parts.",
+        ["A", "O", "B", "180 units", "A", "O", "B", "90 units"],
+        "Two drawings. Left: points A, O, B on a horizontal line with a half disc above O filled with fine lines every 1 degree, labelled '180 units'. Right: a ray from O straight up to A and a ray from O to the right to B, with a quarter disc between them filled with fine lines every 1 degree, labelled '90 units'.",
+        ["A half disc on the left, an exact quarter disc on the right"], []),
+    "unlabelled_protractor": F(
+        "An unlabelled protractor", 23,
+        "A half circle protractor with marks for every degree and no numbers.",
+        [],
+        "A half circle protractor with its straight edge at the bottom. Short marks every 1 degree on the rim, medium marks every 5 degrees and long marks every 10 degrees. Straight lines every 10 degrees from a small inner half circle at the centre out to an inner arc.",
+        ["181 marks from 0 to 180 degrees"], ["any number or letter"]),
+    "labelled_protractor": F(
+        "A labelled protractor with two sets of numbers", 24,
+        "A half circle protractor with an outer set of numbers and an inner set of numbers, each from 0 to 180.",
+        ["0", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100", "110", "120", "130", "140", "150", "160", "170", "180"],
+        "A half circle protractor with its straight edge at the bottom, marks every 1 degree, long marks every 10 degrees. Outer set of numbers 0, 10, ... 180 increasing from left to right. Inner set of numbers 0, 10, ... 180 increasing from right to left.",
+        ["At each long mark the outer and inner numbers add to 180"], ["rays drawn on the protractor"]),
+    "rays_protractor": F(
+        "Rays on a labelled protractor", 24,
+        "Rays OP, OQ, OR, OS, OT and OU drawn from the centre O of a labelled protractor.",
+        ["O", "P", "Q", "R", "S", "T", "U"],
+        "A labelled half circle protractor (outer numbers 0 to 180 from left to right, inner numbers 0 to 180 from right to left), centre O on its straight edge. Six red rays from O with arrowheads: OP along the base to the right (inner 0), OQ at inner 35, OR at inner 95, OS at inner 125 (outer 55), OT at inner 160 (outer 20), OU along the base to the left (outer 0). Label each ray end P, Q, R, S, T, U.",
+        ["OT passes through outer 20 and OS through outer 55"], ["any angle value written between the rays"]),
+    "fold_circle": F(
+        "Fig. 2.13: folding a circle to get a semicircle", 26,
+        "A circle with a dashed middle line, the circle being folded, and the semicircle.",
+        ["Fig. 2.13"],
+        "Three drawings joined by two arrows. First: a circle with a dashed horizontal diameter and a curved arrow showing the fold. Second: the circle almost folded, the lower half coming up as a grey flap over the upper half. Third: a semicircle with a dashed straight edge. Caption 'Fig. 2.13' below.",
+        [], ["degree numbers"]),
+    "half_turn_semicircle": F(
+        "Fig. 2.14: the semicircle marked 0 and 180 degrees", 26,
+        "A semicircle with 0 degrees at the bottom right corner and 180 degrees at the bottom left corner.",
+        ["0°", "180°", "Fig. 2.14"],
+        "A semicircle with its straight edge at the bottom. '0°' written in the bottom right corner, '180°' in the bottom left corner, and a small half circle arrow at the centre of the straight edge. Caption 'Fig. 2.14' below.",
+        ["0° is on the right and 180° on the left"], ["any other degree value"]),
+    "quarter_fold": F(
+        "Fig. 2.15: folding the semicircle to get a quarter circle", 26,
+        "A semicircle with a dashed middle line and a fold arrow, and the same semicircle marked 90 degrees at the top.",
+        ["Fold", "0°", "180°", "90°", "0°", "180°", "Fig. 2.15"],
+        "Two semicircles one above the other, each with 0° at the bottom right, 180° at the bottom left and a dashed vertical line from the centre of the straight edge to the top. The upper one has a curved arrow across the dashed line and the word 'Fold'. The lower one has '90°' written at the top of the dashed line. Caption 'Fig. 2.15' below.",
+        ["The dashed line splits the semicircle into two equal parts"], []),
+    "fold_45": F(
+        "Figs. 2.16 and 2.17: folding again to get 45 and 135 degrees", 27,
+        "A quarter circle with a dashed middle line and a fold arrow, and the opened semicircle with creases at 45, 90 and 135 degrees.",
+        ["Fig. 2.16", "0°", "45°", "90°", "135°", "180°", "Fig. 2.17"],
+        "Left: a quarter circle with a dashed line from its corner splitting it into two equal parts and a curved arrow showing the fold, caption 'Fig. 2.16'. Right: a semicircle with dashed creases from the centre at 45, 90 and 135 degrees, labelled 0°, 45°, 90°, 135°, 180° from right to left, caption 'Fig. 2.17'.",
+        ["Four equal parts in the semicircle"], ["creases at 22.5 degree steps"]),
+    "protractor_creases": F(
+        "Fig. 2.19: the creases of the paper protractor", 27,
+        "A semicircle with seven creases from the centre O dividing it into eight equal angles, the ends lettered A to I.",
+        ["O", "A", "B", "C", "D", "E", "F", "G", "H", "I", "Fig. 2.19"],
+        "A semicircle with its straight edge at the bottom and its centre O. Seven dashed lines from O to the arc split it into eight equal angles. Letter the points on the rim anticlockwise A (bottom right end), B, C, D, E (top), F, G, H, I (bottom left end). Caption 'Fig. 2.19' below.",
+        ["Eight equal angles"], ["any degree value"]),
+    "swing": F(
+        "Vidya on a swing", 33,
+        "A girl on a swing hanging from a branch, pulled to one side.",
+        [],
+        "A girl sitting on a swing that hangs by one straight rope from a tree branch. The swing is pulled back to one side, so the rope is slanting, with a few small motion lines.",
+        ["One straight rope from one point on the branch"], ["any second line, arc or angle mark"]),
+    "slab_toy": F(
+        "A toy with slanting slabs", 34,
+        "A wooden toy with slanting slabs on its sides and balls rolling down them.",
+        [],
+        "An upright wooden board with two raised side edges. Inside it several straight slabs fixed alternately to the left and right sides, each sloping downward by a different amount, with small yellow balls rolling along them from top to bottom.",
+        ["Slabs have clearly different slopes"], ["any horizontal guide line, arc or angle mark"]),
+    "insects": F(
+        "Insects and their rotated versions", 34,
+        "A snail and a ladybird, each shown level and also turned upright, touching a horizontal line.",
+        [],
+        "One thin horizontal line across the picture. On the left, a snail drawn twice: once turned so it stands upright and once resting level along the line. On the right, a ladybird drawn twice: once resting level along the line and once turned so it stands upright. Each upright copy is the level one turned through a quarter turn.",
+        ["The horizontal line touches all four drawings"], ["arcs, arrows, letters or degree numbers"]),
+    "drawing_30": F(
+        "Drawing a 30 degree angle in four steps", 35,
+        "Four steps: draw ray IN, place the protractor on I, mark point T at 30 degrees and join I to T with a ruler.",
+        ["Step 1", "Step 2", "Step 3", "Step 4", "I", "N", "T", "30°", "Fig. 2.22"],
+        "Four panels in two rows. Step 1: a horizontal ray from I to the right through N with an arrowhead. Step 2: a labelled protractor with its centre on I and its 0 line along IN. Step 3: the same, with a dot T just outside the rim at the 30 mark counted from the 0 on the side of N, and a curved arrow from N towards T. Step 4: a ruler lying along I and T at 30 degrees to ray IN, with an arc labelled 30°, captioned 'Fig. 2.22'.",
+        ["T is at 30 degrees from ray IN"], []),
+}

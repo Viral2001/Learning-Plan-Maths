@@ -1,0 +1,167 @@
+{
+  "id": "M1.S5.T5.C13.2D1",
+  "type": "2d_tool",
+  "title": "Bar Levelling Mean Finder",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling) (Questions and Representative Values). Share blocks until every bar is level. That height is the mean. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_bar_leveller",
+  "tool_name": "Bar Levelling Mean Finder",
+  "concept_id": "M1.S5.T5.C13",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Bar Levelling Mean Finder. Share blocks until every bar is level. That height is the mean. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The mean is the fair share: moving units from tall bars to short bars keeps the total the same, and when all bars are level their common height is the total divided by the number of bars.",
+    "title": "Bar Levelling Mean Finder",
+    "screen": "A row of unit-block bars for a small data set; blocks can be dragged from one bar to another; a running total that never changes; a dashed line the student places at a predicted level; a check panel showing total ÷ count when all bars are level.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_bar_leveller",
+    "feedback": [
+      "The total counter glows if a block is lost or added, because levelling never changes the total.",
+      "A level line that is not at the same height for every bar flashes on the uneven bars.",
+      "When all bars are level, the check panel shows total ÷ count and the level side by side."
+    ],
+    "done_when": "All six sets are levelled and each level matches total ÷ count.",
+    "challenges": [
+      "Guavas 3, 8, 10, 5, 4: level at 6.",
+      "Guavas 5, 4, 6, 3, 4, 8: level at 5.",
+      "Flowers 2, 7, 9, 4, 3: level at 5.",
+      "Bounces 6, 2, 9, 5, 4, 6, 3, 5: level at 5.",
+      "Runs 26, 53, 2, 15 in tens and ones blocks: level at 24.",
+      "Times 17, 18, 17, 16, 19, 17, 18: 122 ÷ 7, between 17 and 18."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which bars are above the level you predicted, and which are below?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Move blocks from the tallest bar to the shortest bar, one at a time."
+      },
+      {
+        "rung": "specific",
+        "text": "Add all the blocks and divide by the number of bars to find where they must stop."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The bars are levelled for you, and the level equals total ÷ count. A new set follows."
+      }
+    ],
+    "shared_state": [
+      "bars",
+      "total",
+      "count",
+      "predictedLevel",
+      "levelReached"
+    ],
+    "student_does": [
+      "Predict the level by placing the dashed line before moving any block.",
+      "Drag blocks from taller bars to shorter bars until every bar has the same height.",
+      "Compare the level with the prediction and with total ÷ count.",
+      "For data that does not level exactly, split the leftover blocks into parts."
+    ],
+    "misconceptions": [
+      "M_MEAN_IN_DATA",
+      "M_TOTAL_COMPARE"
+    ],
+    "tool_questions": [
+      "Guavas 3, 8, 10, 5, 4: level at 6.",
+      "Guavas 5, 4, 6, 3, 4, 8: level at 5.",
+      "Flowers 2, 7, 9, 4, 3: level at 5.",
+      "Bounces 6, 2, 9, 5, 4, 6, 3, 5: level at 5.",
+      "Runs 26, 53, 2, 15 in tens and ones blocks: level at 24.",
+      "Times 17, 18, 17, 16, 19, 17, 18: 122 ÷ 7, between 17 and 18."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S5.T5.C13",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The mean is the fair share: moving units from tall bars to short bars keeps the total the same, and when all bars are level their common height is the total divided by the number of bars.",
+  "toolId": "M1.S5.T5.C13.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S5.T5.C13.2D1', toolKey: 'bar_levelling_mean_finder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S5.T5.C13.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

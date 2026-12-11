@@ -1,0 +1,167 @@
+{
+  "id": "M1.S7.T7.C35.2D1",
+  "type": "2d_tool",
+  "title": "Comma Ladder",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (A Lakh and Reading Large Numbers). Place commas. Read big numbers. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_comma_ladder",
+  "tool_name": "Comma Ladder",
+  "concept_id": "M1.S7.T7.C35",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Comma Ladder. Place commas. Read big numbers. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Commas mark groups of digits from the right: thousands, then lakhs, then crores in the Indian system. Placing commas first makes a long number easy to read and to write in words.",
+    "title": "Comma Ladder",
+    "screen": "A row of digit boxes for a number up to 10 digits; a ladder of place names under it (ones, tens, hundreds, thousands, ten thousands, lakhs, ten lakhs, crores, ten crores, arabs); comma markers the student drags; a words line that fills as the commas are placed.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_comma_ladder",
+    "feedback": [
+      "A comma in the wrong place shakes and the correct group size, 3 first and then 2, is shown.",
+      "A group read in the wrong place name is flagged with the place ladder highlighted.",
+      "A zero group is skipped in the words line, with a note that nothing is said for it."
+    ],
+    "done_when": "All six numbers are placed and read correctly.",
+    "challenges": [
+      "Place commas in 4,50,678 and read it (four lakh fifty thousand six hundred seventy eight).",
+      "Place commas in 27,05,300 (twenty seven lakh five thousand three hundred).",
+      "Place commas in 3,08,00,000 (three crore eight lakh).",
+      "Write 90,00,500 in words (ninety lakh five hundred).",
+      "Write twelve lakh six thousand ten in numerals (12,06,010).",
+      "Place commas in 1,00,00,00,000 and read it (one arab)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many digits are in the first group from the right?"
+      },
+      {
+        "rung": "strategic",
+        "text": "In the Indian system the first group from the right has 3 digits and every group after has 2."
+      },
+      {
+        "rung": "specific",
+        "text": "Drag the first comma after 3 digits and the next after 2 more."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The commas are placed, the words line is read aloud and a new number follows."
+      }
+    ],
+    "shared_state": [
+      "digits",
+      "commas",
+      "wordsLine",
+      "mode",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where the first comma will go.",
+      "Drag the comma markers between the digit boxes, from the right.",
+      "Read the words line that fills in and fix any wrong group.",
+      "Switch to numerals: type a number written in words and see the digits and commas."
+    ],
+    "misconceptions": [
+      "M_COMMA_PLACE",
+      "M_LAKH_ZEROS"
+    ],
+    "tool_questions": [
+      "Place commas in 4,50,678 and read it (four lakh fifty thousand six hundred seventy eight).",
+      "Place commas in 27,05,300 (twenty seven lakh five thousand three hundred).",
+      "Place commas in 3,08,00,000 (three crore eight lakh).",
+      "Write 90,00,500 in words (ninety lakh five hundred).",
+      "Write twelve lakh six thousand ten in numerals (12,06,010).",
+      "Place commas in 1,00,00,00,000 and read it (one arab)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S7.T7.C35",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Commas mark groups of digits from the right: thousands, then lakhs, then crores in the Indian system. Placing commas first makes a long number easy to read and to write in words.",
+  "toolId": "M1.S7.T7.C35.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S7.T7.C35.2D1', toolKey: 'comma_ladder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S7.T7.C35.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

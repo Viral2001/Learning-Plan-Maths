@@ -1,0 +1,169 @@
+{
+  "id": "M3.S20.T20.C150.2D1",
+  "type": "2d_tool",
+  "title": "Digit by Digit Zoom Locator",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Locating, Comparing and Computing). Zoom in one digit at a time. Find the exact spot. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_digit_zoom_locator",
+  "tool_name": "Digit by Digit Zoom Locator",
+  "concept_id": "M3.S20.T20.C150",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Digit by Digit Zoom Locator. Zoom in one digit at a time. Find the exact spot. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Every digit of a decimal names one more zoom: the units digit picks a gap between two whole numbers, the tenths digit picks one of 10 equal parts of that gap, the hundredths digit picks one part of that part, and so on, so any decimal has its own place on the number line.",
+    "title": "Digit by Digit Zoom Locator",
+    "screen": "A number line from 0 to 10 with a zoom window; each zoom opens the chosen gap into 10 equal parts and shows the new end marks; a decimal card with its digits lit one at a time; a stack of the lines already visited; a second mode where the student reads a marked point on a given line.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_digit_zoom_locator",
+    "feedback": [
+      "A digit zoomed into the wrong gap is shown by the end marks of the new line.",
+      "A line where the parts are not tenths is flagged by dividing the end gap by the number of parts.",
+      "A reading that ignores the end marks of the line is checked by counting the parts again."
+    ],
+    "done_when": "Six decimals are located or read, each through its digit by digit zoom.",
+    "challenges": [
+      "4.185 (zoom 4 to 5, then 4.1 to 4.2, then 4.18 to 4.19).",
+      "9.876 (zoom 9 to 10, then 9.8 to 9.9, then 9.87 to 9.88).",
+      "0.407 (zoom 0 to 1, then 0.4 to 0.5, then 0.40 to 0.41).",
+      "A point on the line from 5 to 10 that sits 5 parts after 5, with every part half a unit (7.5).",
+      "A point 5 parts after 8 on the line from 8 to 8.1 (8.05).",
+      "A point on the line from 4.3 to 4.8 that sits 1 part after 4.8 when each part is 0.05 (4.85)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two whole numbers is the decimal between?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Zoom into that gap: it is cut into 10 equal parts, and the next digit tells which part."
+      },
+      {
+        "rung": "specific",
+        "text": "Repeat for the next digit, always opening the part you chose."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The zoom stack shows each line in turn and the marker lands; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "decimal",
+      "zoomLevel",
+      "lineStart",
+      "lineEnd",
+      "partsPerLine",
+      "partChosen",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the first digit and zoom into that gap.",
+      "Read the next digit and zoom into that tenth of the gap.",
+      "Keep zooming until every digit is used, then place the marker.",
+      "Switch to a given line and read the decimal at a marked point."
+    ],
+    "misconceptions": [
+      "M_LINE_MARKS",
+      "M_TWO_WHOLE"
+    ],
+    "tool_questions": [
+      "4.185 (zoom 4 to 5, then 4.1 to 4.2, then 4.18 to 4.19).",
+      "9.876 (zoom 9 to 10, then 9.8 to 9.9, then 9.87 to 9.88).",
+      "0.407 (zoom 0 to 1, then 0.4 to 0.5, then 0.40 to 0.41).",
+      "A point on the line from 5 to 10 that sits 5 parts after 5, with every part half a unit (7.5).",
+      "A point 5 parts after 8 on the line from 8 to 8.1 (8.05).",
+      "A point on the line from 4.3 to 4.8 that sits 1 part after 4.8 when each part is 0.05 (4.85)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S20.T20.C150",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Every digit of a decimal names one more zoom: the units digit picks a gap between two whole numbers, the tenths digit picks one of 10 equal parts of that gap, the hundredths digit picks one part of that part, and so on, so any decimal has its own place on the number line.",
+  "toolId": "M3.S20.T20.C150.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S20.T20.C150.2D1', toolKey: 'digit_by_digit_zoom_locator' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S20.T20.C150.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

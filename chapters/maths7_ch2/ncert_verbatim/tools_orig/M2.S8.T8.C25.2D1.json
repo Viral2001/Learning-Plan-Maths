@@ -1,0 +1,168 @@
+{
+  "id": "M2.S8.T8.C25.2D1",
+  "type": "2d_tool",
+  "title": "Term Splitter",
+  "context": "Class 7 NCERT Ganita Prakash ch 2 'Arithmetic Expressions' (Reading Complex Expressions: Terms, Order and Swapping). Cut the strip into terms. Work out each term. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_term_splitter",
+  "tool_name": "Term Splitter",
+  "concept_id": "M2.S8.T8.C25",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Term Splitter. Cut the strip into terms. Work out each term. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "An expression is a sum of terms: each term carries the sign in front of it, brackets and multiplications stay inside a term, and the terms are worked out one at a time.",
+    "title": "Term Splitter",
+    "screen": "An expression written on a long strip; cut marks sit before each plus or minus that is not inside a bracket; dragging a cut splits the strip into labelled term cards that show their signs; each card has a value slot; a total slot at the end.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_term_splitter",
+    "feedback": [
+      "A cut inside a bracket is refused with the bracket highlighted and the reason shown.",
+      "A term card that loses its sign is flagged with the sign circled.",
+      "The total slot opens only when every card has its correct value."
+    ],
+    "done_when": "All six expressions are split and evaluated by terms.",
+    "challenges": [
+      "30 + 5 × 4 (terms 30 and 5 × 4, value 50).",
+      "100 − (15 + 56) (terms 100 and −(15 + 56), value 29).",
+      "13 − 2 + 6 (terms 13, −2 and 6, value 17).",
+      "2 − 10 + 4 × 6 (terms 2, −10 and 4 × 6, value 16).",
+      "5 × (3 + 2) + 7 × 8 + 3 (three terms, value 84).",
+      "40 − 6 × 3 + 12 ÷ 4 (terms 40, −6 × 3 and 12 ÷ 4, value 25)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which signs separate the terms, and which sit inside a bracket?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Cut before every plus or minus that is outside brackets, and keep the sign with the number after it."
+      },
+      {
+        "rung": "specific",
+        "text": "Work out each card by itself first, then add the card values."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The cuts are shown in place, each card is filled with its signed value and the total is added; a new expression follows."
+      }
+    ],
+    "shared_state": [
+      "expression",
+      "cuts",
+      "termCards",
+      "termValues",
+      "total"
+    ],
+    "student_does": [
+      "Predict where the expression should be cut into terms.",
+      "Drag the cuts to the signs that separate terms; a sign inside a bracket refuses to cut.",
+      "Type the value of each term card with its sign.",
+      "Add the card values to get the value of the expression."
+    ],
+    "misconceptions": [
+      "M_TERM_SIGN",
+      "M_LEFT_TO_RIGHT",
+      "M_TERM_PRODUCT"
+    ],
+    "tool_questions": [
+      "30 + 5 × 4 (terms 30 and 5 × 4, value 50).",
+      "100 − (15 + 56) (terms 100 and −(15 + 56), value 29).",
+      "13 − 2 + 6 (terms 13, −2 and 6, value 17).",
+      "2 − 10 + 4 × 6 (terms 2, −10 and 4 × 6, value 16).",
+      "5 × (3 + 2) + 7 × 8 + 3 (three terms, value 84).",
+      "40 − 6 × 3 + 12 ÷ 4 (terms 40, −6 × 3 and 12 ÷ 4, value 25)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S8.T8.C25",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "An expression is a sum of terms: each term carries the sign in front of it, brackets and multiplications stay inside a term, and the terms are worked out one at a time.",
+  "toolId": "M2.S8.T8.C25.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S8.T8.C25.2D1', toolKey: 'term_splitter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S8.T8.C25.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

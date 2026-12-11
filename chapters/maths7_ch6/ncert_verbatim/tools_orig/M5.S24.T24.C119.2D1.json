@@ -1,0 +1,697 @@
+{
+  "toolId": "M5.S11.T11.C34.2D1",
+  "toolKey": "tool_cryptarithm_cracker",
+  "title": "Cryptarithm Cracker",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M5.S11.T11.C34",
+  "conceptIds": [
+    "M5.S11.T11.C32",
+    "M5.S11.T11.C33",
+    "M5.S11.T11.C34"
+  ],
+  "objectiveIds": [
+    "O31",
+    "O32",
+    "O33"
+  ],
+  "description": "Cryptarithm Cracker. One idea: units digits, carries and the size of a sum pin down each letter of a cryptarithm. A column addition with letters sits on the left: each letter is a tile that shows its digit once a dial sets it, a chip over each column shows that column's total (green when its digits and carry agree) and a carry arrow runs into the next column. On the right a dial under each letter and a clash panel that flags two letters on one digit, or a number starting with 0, in red. No modes: the intro, then the session's questions one step each, then Finish. A cryptarithm question: turn the dials until every column is green, Check (two tries, then one working example to set), then Explain: choose, for each letter, the line (from the puzzle's own true reasons) that fixes it. The book's side questions about the two worked examples (Can T be 2 or 3? What is M? Can H be 2 or 3?) are their own steps, answered on option chips or a keypad.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.5 'Digits in Disguise' (book file gegp106.pdf, pp.142-143) and the end-of-chapter Figure it Out Q11 (p.144). Plan cbse_eng_maths7_ch6 v51, topic M5.S11.T11 'Digits in Disguise: Cryptarithms', the one Doer tool of the topic, placed at its end after the concept has been taught, worked and watched.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: every question of the session is answered (each cryptarithm cracked with a reason chosen for every letter) and Finish is pressed.",
+    "Start with the units column and track the carries; a sum with one more digit than the numbers added starts with 1; check that different letters got different digits."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Digits in Disguise (6.5), after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (only without initialMode; Start)",
+      "walk (the session's questions, one step each)",
+      "finish (the celebration)"
+    ],
+    "session": "props.sessionSize questions (6 when the host sends none), clamped to the pool, drawn seeded from additionalProps.exampleSeed. The pool is the injected bank (top-level props.questions first) or, when none is sent, the 10 AUTHORED_BANK rows: the seven book cryptarithms plus the book's three side questions (P.TTT.23, P.K2.M, P.K2.H23). props.defaults carries the seven cryptarithms with sessionSize 7.",
+    "ladder": "The first question is Easy; a question right within two tries moves the ladder up one level, otherwise down one. Each draw takes a row not yet served this session first, so a session of 7 over the seven cryptarithms serves each once.",
+    "surface": "A cryptarithm is set on the dials (a 'sequence': one digit per letter in the dials' order) and graded by its arithmetic and the two rules, never against a stored answer; then Explain asks one reason line per letter ('option-label'). A side question is answered on option chips (Yes, yes / Yes, no / No, yes / No, no) or on the number keypad (integer); an injected row of another shape gets odd/even, yes/no or true/false chips.",
+    "twoTries": "Crack: a 1st miss says why (a clash, a leading zero, or the first column that does not add up); after the 2nd miss one working example appears at the task card's end and the child sets the dials to it (it completes, scores no points). Explain: two tries per letter, then that letter's line goes green. A chip/keypad question: two tries, then the answer is shown. Points: 100 first try, 50 second; the first hint on a question costs 50.",
+    "doneWhen": "the last question is answered (a cryptarithm cracked and explained) and Finish is pressed",
+    "finish": "Finish (on the last step, once it is answered) opens the celebration: confetti, the Well done card with 1 to 3 stars by the first-try share, and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The brief's fields are puzzleIndex, assignments, columnStatus, clashes, reasons.",
+    "fields": {
+      "walkthrough": "{active, mode: 'practice', index, total, complete}; total = the session size",
+      "mode": "always 'practice' (the host's shape; there are no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index, 0 to sessionSize - 1 (-1 before the first draw)",
+      "questionKind": "'sequence' while cracking, 'option-label' while explaining or on an option/odd-even/true-false row, 'yes-no' on a yes/no row, 'integer' on a keypad row; 'none' on the intro and the celebration",
+      "currentQuestionText": "the task card as drawn",
+      "truth": "the answer for what is on screen now ({letter: digit} for a cryptarithm, 'o3' / 4 / 'yes'... for a row); null until the question is checked",
+      "solutionLines": "the question's worked lines (each letter's reason in solving order, then the sum); [] until the question is checked",
+      "puzzleIndex": "the puzzle on screen as an index into the seven (0 T + T + T = UT, 1 K2 + K2 = HMM, 2 YY + Z = ZOO, 3 B5 + 3D = ED5, 4 KP + KP = PRR, 5 C1 + C = 1FF, 6 UT + TA = TAT); -1 on a side question or a bank puzzle outside them",
+      "puzzle": "the puzzle as text (null on a side question)",
+      "letters": "the letters in the dials' order",
+      "assignments": "the digit each letter has now ({K: 7, ...}), set by the child",
+      "columnStatus": "per column from the units: column, carryIn, total, digit (the sum's digit there), carryOut, status 'agree' | 'off' | 'open'",
+      "clashes": "{type: 'sameDigit', digit, letters} or {type: 'leadingZero', word, letter}, as the clash panel shows them",
+      "reasons": "each explained letter -> {line, row, how: 'right' | 'revealed'}",
+      "stage": "on a cryptarithm: 'crack' | 'cracked' | 'explain' | 'done'; null otherwise",
+      "explainLetter": "while explaining: the letter in hand",
+      "example": "after the 2nd miss: the working example at the task card's end",
+      "chosen": "the reason line chosen ('r0'...) while explaining, or a row's chosen answer, not yet checked",
+      "numbers": "the letters' digits in the dials' order (null = unset)",
+      "visibleNumbers": "the column totals on screen",
+      "printedValues": "the column totals on screen",
+      "highlighted": "the column or letter the teacher highlighted, or null",
+      "revealed": "the question has been checked (same as checked)",
+      "checked": "the question is graded right, or closed by its 2nd miss / reveal()",
+      "phaseDone": "the step is done (cracked and explained, or a row answered)",
+      "score": "questions answered right within two tries",
+      "points": "points",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: sets the dials, presses Check, chooses the reasons, answers the chips or keypad, presses Next and Finish. The teacher points with highlight(), may give one hint(), and moves steps only with gotoStep(index).",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: step index, walkthrough, truth, puzzle, assignments, columnStatus, clashes, reasons",
+      "gotoStep(index) - the ABSOLUTE step (question slot), clamped, never throws; leaves the intro; arriving at a new slot draws and stages its question; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1)",
+      "prev() - gotoStep(index - 1)",
+      "reveal() - while cracking, puts one working example at the task card's end (the child still sets the dials; no points); while explaining, turns every remaining reason line green and closes the step; on a chip/keypad question, shows the answer and closes the step",
+      "select(value) - chooses without committing: digits for letters while cracking, a reason line while explaining, or a row's answer; args: value in validIds.select",
+      "submit() - Check, the same function as the Check button and enter: grades the crack by its arithmetic and the two rules, the reason chosen for the letter in hand, or a row's chosen answer",
+      "reset() - restarts the session (intro on a bare mount, step 1 when hosted), clears the ladder and score, and re-arms the finished event; emits reset",
+      "start() - leaves the intro for step 1 (only on the intro)",
+      "hint() - the next hint rung; after the last, toggles the working card (each letter's reason, then the sum); the first use on a question costs 50 points",
+      "say(line) - prints one line in the message pill",
+      "highlight(target) - on a cryptarithm, lights a column behind it or outlines a letter's tiles; 'none' clears it; args: target in validIds.highlightTargets",
+      "explain() - after a right crack: the same as the Explain button (opens the reasons for the first letter)",
+      "finish() - the same code path as the Finish button; works only on the last step once it is answered",
+      "setLang(lang) - host chrome; args: lang in validIds.langs",
+      "setParam('muted', bool) - host chrome; sound on or off"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives every step: they turn the dials, press Check, choose a reason for each letter and press Next; do not crack or explain for them. To move a step use the absolute gotoStep(index), never next() where an index works. Read values from getState(); point with highlight('units') or highlight('K'); you may give one hint with hint(). Finish belongs to the student on the last step."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, only without initialMode)",
+      "effect": "leaves the intro for step 1"
+    },
+    {
+      "control": "the step dots",
+      "effect": "jump to that step (the same gotoStep the agent calls)"
+    },
+    {
+      "control": "a letter tile on the board, or a dial's letter",
+      "effect": "takes that letter in hand"
+    },
+    {
+      "control": "a dial's up and down arrows",
+      "effect": "turns that letter's digit (an unset dial starts at 0 going up, 9 going down)"
+    },
+    {
+      "control": "the keyboard",
+      "effect": "a digit sets the letter in hand; up / down turn it; left / right choose another letter; Backspace clears it; Enter checks; 1-9 or up / down pick a reason line; ? asks for a hint"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the crack (two tries, then one working example to set), the reason chosen for the letter in hand, or a row's answer"
+    },
+    {
+      "control": "Explain (after a right crack)",
+      "effect": "opens the reasons"
+    },
+    {
+      "control": "a reason line (explaining)",
+      "effect": "chooses it for the letter in hand"
+    },
+    {
+      "control": "the option chips (a side question or a bank row)",
+      "effect": "choose an answer (Yes, yes / Yes, no / No, yes / No, no; or Yes / No, Odd / Even, True / False)"
+    },
+    {
+      "control": "the number keypad: digits, clear, enter (a number question)",
+      "effect": "types the answer, clears it, or checks it"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use costs 50 points"
+    },
+    {
+      "control": "the sound button",
+      "effect": "sound on or off"
+    },
+    {
+      "control": "the home button",
+      "effect": "back to the start (the intro, or step 1 when hosted)"
+    },
+    {
+      "control": "Next / Finish (after a step is answered)",
+      "effect": "the next step; Finish on the last opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "crack": "an object {letter: digit 0-9} (whole or partial; null clears a letter), an array of digits in the letters' order, or 'K=7, H=1'",
+      "explain": "r0, r1, r2 (or the number 0, 1, 2): the reason lines as listed",
+      "row": "o0, o1, ... (or the option's text) on an option row, odd/even, yes/no, true/false, or an integer 0 to 999, by the row's answer shape"
+    },
+    "highlightTargets": [
+      "units",
+      "tens",
+      "hundreds",
+      "none",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "H",
+      "K",
+      "M",
+      "O",
+      "P",
+      "R",
+      "T",
+      "U",
+      "Y",
+      "Z"
+    ],
+    "judgedKeys": [
+      "assignments",
+      "chosen"
+    ],
+    "numericDomains": {
+      "digit": {
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "integer": true,
+        "note": "each letter is one digit; different letters, different digits; no number of two or more digits starts with 0"
+      },
+      "bankInteger": {
+        "min": 0,
+        "max": 999,
+        "step": 1,
+        "integer": true,
+        "note": "a number question on the keypad (up to 3 digits)"
+      }
+    },
+    "highlightTargets_note": "a column name or a letter of the puzzle on screen ('column:units' and 'letter:K' are accepted too); only on a cryptarithm"
+  },
+  "answerKey": {
+    "worked": "Units column first, carry into the next column; a sum with one more digit than the numbers added starts with 1; different letters, different digits; no leading zero.",
+    "ground_truth": "evalPuzzle(puzzle, assignment): column j adds its digits and the carry in and must end in the sum's digit there (the last column must equal it); two letters on one digit clash; a word of two or more characters may not start with 0. A crack is right when every column agrees and nothing clashes. The answer shown after Check is the one assignment that passes, found by brute force. A side question's answer is its row's own answer (rowAnswer: the option id, the integer, yes/no).",
+    "practice": "A crack is graded by its arithmetic and the two rules, never against a stored answer (every puzzle here has exactly one answer). A reason is right when the chosen line is the one that fixes the letter in hand; each line fixes exactly one letter. A side question is right when the chosen option or typed number equals the row's answer. Only the crack's (or the row's) Check moves points, the first-try count and the ladder; Explain completes the step.",
+    "items": [
+      {
+        "id": "P.TTT.23",
+        "source": "NCERT 6.5 p.143, T + T + T = UT. Can T be 2? Can it be 3?",
+        "question": "T + T + T = UT. Can T be 2? Can it be 3?",
+        "answer": "No, no",
+        "surface": "option-label (o3 of Yes, yes / Yes, no / No, yes / No, no)",
+        "steps": [
+          "T = 2: 2 + 2 + 2 = 6, which does not end in 2",
+          "T = 3: 3 + 3 + 3 = 9, which does not end in 3",
+          "T = 5 works: 5 + 5 + 5 = 15"
+        ]
+      },
+      {
+        "id": "P.K2.M",
+        "source": "NCERT 6.5 p.143, K2 + K2 = HMM. What digit should the letter M correspond to?",
+        "question": "K2 + K2 = HMM. What digit should the letter M correspond to?",
+        "answer": "4",
+        "surface": "integer (keypad)",
+        "steps": [
+          "Units column: 2 + 2 = 4",
+          "HMM ends in M, so M = 4"
+        ]
+      },
+      {
+        "id": "P.K2.H23",
+        "source": "NCERT 6.5 p.143, K2 + K2 = HMM. What about H? Can it be 2? Can it be 3?",
+        "question": "K2 + K2 = HMM. What about H? Can it be 2? Can it be 3?",
+        "answer": "No, no",
+        "surface": "option-label (o3 of Yes, yes / Yes, no / No, yes / No, no)",
+        "steps": [
+          "The largest sum is 99 + 99 = 198",
+          "H = 2 would make HMM at least 200, more than 198",
+          "H = 3 would make HMM at least 300, more than 198",
+          "So H = 1: 72 + 72 = 144"
+        ]
+      },
+      {
+        "id": "P.TTT",
+        "source": "NCERT 6.5 p.143, T + T + T = UT",
+        "question": "Find out what each letter stands for: T + T + T = UT",
+        "answer": "T = 5, U = 1",
+        "reasons": {
+          "U": "15 in the units column: carry 1",
+          "T": "T + T + T ends in T: 5 + 5 + 5 = 15"
+        }
+      },
+      {
+        "id": "P.K2",
+        "source": "NCERT 6.5 p.143, K2 + K2 = HMM",
+        "question": "Find out what each letter stands for: K2 + K2 = HMM",
+        "answer": "K = 7, H = 1, M = 4",
+        "reasons": {
+          "H": "The largest sum is 99 + 99 = 198",
+          "M": "Units column: 2 + 2 = 4",
+          "K": "Tens column: K + K = 14"
+        }
+      },
+      {
+        "id": "P.YYZ",
+        "source": "NCERT 6.5 p.143, YY + Z = ZOO",
+        "question": "Find out what each letter stands for: YY + Z = ZOO",
+        "answer": "Y = 9, Z = 1, O = 0",
+        "reasons": {
+          "Y": "YY + 1 reaches 100 only as 99 + 1",
+          "O": "The sum is 99 + 1 = 100",
+          "Z": "The largest sum is 99 + 9 = 108"
+        }
+      },
+      {
+        "id": "P.B53D",
+        "source": "NCERT 6.5 p.143, B5 + 3D = ED5",
+        "question": "Find out what each letter stands for: B5 + 3D = ED5",
+        "answer": "B = 7, D = 0, E = 1",
+        "reasons": {
+          "E": "10 in the tens column: carry 1",
+          "D": "Units column: 5 + D ends in 5",
+          "B": "Tens column: B + 3 = 10"
+        }
+      },
+      {
+        "id": "P.KPKP",
+        "source": "NCERT 6.5 p.143, KP + KP = PRR",
+        "question": "Find out what each letter stands for: KP + KP = PRR",
+        "answer": "K = 6, P = 1, R = 2",
+        "reasons": {
+          "R": "Units column: 1 + 1 = 2",
+          "K": "Tens column: K + K = 12",
+          "P": "The largest sum is 99 + 99 = 198"
+        }
+      },
+      {
+        "id": "P.C1C",
+        "source": "NCERT 6.5 p.143, C1 + C = 1FF",
+        "question": "Find out what each letter stands for: C1 + C = 1FF",
+        "answer": "C = 9, F = 0",
+        "reasons": {
+          "F": "The sum is 91 + 9 = 100",
+          "C": "C1 + C reaches 100 only as 91 + 9"
+        }
+      },
+      {
+        "id": "P.UTTA",
+        "source": "NCERT Ch6 Figure it Out Q11 p.144, UT + TA = TAT",
+        "question": "Solve this cryptarithm: UT + TA = TAT",
+        "answer": "U = 9, T = 1, A = 0",
+        "reasons": {
+          "U": "Tens column: U + 1 = 10",
+          "T": "The largest sum is 99 + 99 = 198",
+          "A": "Units column: 1 + A ends in 1"
+        }
+      }
+    ],
+    "note": "items lists the 10 AUTHORED_BANK rows (the fallback pool). Every answer, reason and working line recomputed by ops/gates/check_maths7_ch6_cryptarithm.py (brute force over every assignment, under both conventions for a printed digit)."
+  },
+  "answerSurface": {
+    "shapes": [
+      "sequence",
+      "option-label",
+      "yes-no",
+      "integer"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "15 in the units column: carry 1",
+      "T + T + T ends in T: 5 + 5 + 5 = 15",
+      "The largest sum is 99 + 99 = 198",
+      "Units column: 2 + 2 = 4",
+      "Tens column: K + K = 14",
+      "YY + 1 reaches 100 only as 99 + 1",
+      "The sum is 99 + 1 = 100",
+      "The largest sum is 99 + 9 = 108",
+      "10 in the tens column: carry 1",
+      "Units column: 5 + D ends in 5",
+      "Tens column: B + 3 = 10",
+      "Units column: 1 + 1 = 2",
+      "Tens column: K + K = 12",
+      "The largest sum is 99 + 99 = 198",
+      "The sum is 91 + 9 = 100",
+      "C1 + C reaches 100 only as 91 + 9",
+      "Tens column: U + 1 = 10",
+      "The largest sum is 99 + 99 = 198",
+      "Units column: 1 + A ends in 1",
+      "Yes, yes",
+      "Yes, no",
+      "No, yes",
+      "No, no",
+      "Yes",
+      "No",
+      "Odd",
+      "Even",
+      "True",
+      "False"
+    ],
+    "note": "A crack is a 'sequence': one digit per letter in the dials' order, set with the dials (or select()). Explain is 'option-label': the puzzle's reason lines. The side questions P.TTT.23 and P.K2.H23 are 'option-label' (Yes, yes / Yes, no / No, yes / No, no) and P.K2.M is 'integer' (keypad, 0 to 999). 'yes-no' and odd/even or true/false chips exist only for an injected bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every value is a whole digit or a whole sum; exact integer equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal()",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check (a crack, a reason with stage: 'explain', or a row's answer)",
+      "detail": "{ id, index, correct, answer, stage? }"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ id, index, stage? }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check",
+      "detail": "{ id, index, stage? }"
+    },
+    {
+      "name": "step_done",
+      "when": "a step is done (cracked and explained, or a row answered or revealed)",
+      "detail": "{ mode: 'practice', index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last step is done (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "a dial turns (or select() changes a digit)",
+      "detail": "{ assignments, columnStatus: per-column status, clashes: count }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what: 'tool' }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last step (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S11.T11.C34.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount, only by Finish after the last step; play again and home do not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "Each letter stands for one digit, 0 to 9; different letters stand for different digits; a number of two or more digits does not start with 0. (NCERT 6.5 p.143)",
+    "T + T + T = UT: only T = 5 makes 3 x T a 2-digit number ending in T, so T = 5 and UT = 15. (6.5 p.143, given in the text)",
+    "K2 + K2 = HMM: 2 + 2 = 4 so M = 4; K + K = 14 so K = 7; two 2-digit numbers add to at most 198, so H = 1: 72 + 72 = 144. (6.5 p.143)",
+    "T + T + T = UT: T = 2 gives 6 and T = 3 gives 9, neither ending in T, so No, no. K2 + K2 = HMM: HMM is at most 198, so H cannot be 2 or 3 (No, no). (6.5 p.143)",
+    "YY + Z = ZOO: 99 + 1 = 100. B5 + 3D = ED5: 75 + 30 = 105. KP + KP = PRR: 61 + 61 = 122. C1 + C = 1FF: 91 + 9 = 100. (6.5 p.143; no answer key)",
+    "UT + TA = TAT: 91 + 10 = 101, so U = 9, T = 1, A = 0. (Figure it Out Q11 p.144; the answer key agrees)",
+    "Every puzzle has exactly one answer, whether or not a letter may equal a printed digit (brute force over every assignment)."
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: everything on the stage carries a digit or a letter (tiles, dials, chips, reason lines), so it is all drawn in SVG.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.TTT",
+          "kind": "crack",
+          "task": "task.find",
+          "difficulty": "Easy",
+          "source": "NCERT 6.5 p.143, T + T + T = UT",
+          "hints": [
+            "h.TTT.1",
+            "h.TTT.2"
+          ],
+          "question": "Find out what each letter stands for: T + T + T = UT",
+          "answer": "T = 5, U = 1",
+          "steps": [
+            "T + T + T ends in T: 5 + 5 + 5 = 15, so T = 5",
+            "15 in the units column: carry 1, so U = 1",
+            "5 + 5 + 5 = 15"
+          ]
+        },
+        {
+          "id": "P.K2",
+          "kind": "crack",
+          "task": "task.find",
+          "difficulty": "Easy",
+          "source": "NCERT 6.5 p.143, K2 + K2 = HMM",
+          "hints": [
+            "h.K2.1",
+            "h.K2.2"
+          ],
+          "question": "Find out what each letter stands for: K2 + K2 = HMM",
+          "answer": "K = 7, H = 1, M = 4",
+          "steps": [
+            "Units column: 2 + 2 = 4, so M = 4",
+            "Tens column: K + K = 14, so K = 7",
+            "The largest sum is 99 + 99 = 198, so H = 1",
+            "72 + 72 = 144"
+          ]
+        },
+        {
+          "id": "P.YYZ",
+          "kind": "crack",
+          "task": "task.find",
+          "difficulty": "Medium",
+          "source": "NCERT 6.5 p.143, YY + Z = ZOO",
+          "hints": [
+            "h.YYZ.1",
+            "h.YYZ.2"
+          ],
+          "question": "Find out what each letter stands for: YY + Z = ZOO",
+          "answer": "Y = 9, Z = 1, O = 0",
+          "steps": [
+            "The largest sum is 99 + 9 = 108, so Z = 1",
+            "YY + 1 reaches 100 only as 99 + 1, so Y = 9",
+            "The sum is 99 + 1 = 100, so O = 0",
+            "99 + 1 = 100"
+          ]
+        },
+        {
+          "id": "P.B53D",
+          "kind": "crack",
+          "task": "task.find",
+          "difficulty": "Medium",
+          "source": "NCERT 6.5 p.143, B5 + 3D = ED5",
+          "hints": [
+            "h.B53D.1",
+            "h.B53D.2"
+          ],
+          "question": "Find out what each letter stands for: B5 + 3D = ED5",
+          "answer": "B = 7, D = 0, E = 1",
+          "steps": [
+            "Units column: 5 + D ends in 5, so D = 0",
+            "Tens column: B + 3 = 10, so B = 7",
+            "10 in the tens column: carry 1, so E = 1",
+            "75 + 30 = 105"
+          ]
+        },
+        {
+          "id": "P.KPKP",
+          "kind": "crack",
+          "task": "task.find",
+          "difficulty": "Medium",
+          "source": "NCERT 6.5 p.143, KP + KP = PRR",
+          "hints": [
+            "h.KPKP.1",
+            "h.KPKP.2"
+          ],
+          "question": "Find out what each letter stands for: KP + KP = PRR",
+          "answer": "K = 6, P = 1, R = 2",
+          "steps": [
+            "The largest sum is 99 + 99 = 198, so P = 1",
+            "Units column: 1 + 1 = 2, so R = 2",
+            "Tens column: K + K = 12, so K = 6",
+            "61 + 61 = 122"
+          ]
+        },
+        {
+          "id": "P.C1C",
+          "kind": "crack",
+          "task": "task.find",
+          "difficulty": "Hard",
+          "source": "NCERT 6.5 p.143, C1 + C = 1FF",
+          "hints": [
+            "h.C1C.1",
+            "h.C1C.2"
+          ],
+          "question": "Find out what each letter stands for: C1 + C = 1FF",
+          "answer": "C = 9, F = 0",
+          "steps": [
+            "C1 + C reaches 100 only as 91 + 9, so C = 9",
+            "The sum is 91 + 9 = 100, so F = 0",
+            "91 + 9 = 100"
+          ]
+        },
+        {
+          "id": "P.UTTA",
+          "kind": "crack",
+          "task": "task.solve",
+          "difficulty": "Hard",
+          "source": "NCERT Ch6 Figure it Out Q11 p.144, UT + TA = TAT",
+          "hints": [
+            "h.UTTA.1",
+            "h.UTTA.2"
+          ],
+          "question": "Solve this cryptarithm: UT + TA = TAT",
+          "answer": "U = 9, T = 1, A = 0",
+          "steps": [
+            "The largest sum is 99 + 99 = 198, so T = 1",
+            "Units column: 1 + A ends in 1, so A = 0",
+            "Tens column: U + 1 = 10, so U = 9",
+            "91 + 10 = 101"
+          ]
+        }
+      ],
+      "sessionSize": 7
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to no modes: the intro, the session's questions one step each, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.5 and Figure it Out Q11; layouts read off the page images. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows), so the book items are authored: AUTHORED_BANK (10 rows, the fallback pool) and props.defaults (the seven cryptarithms, sessionSize 7). No injected bank exists for this slot.",
+    "The three side questions (P.TTT.23, P.K2.M, P.K2.H23) live only in AUTHORED_BANK, not in props.defaults, so the preview (which spreads props.defaults) serves the seven cryptarithms; a host that sends no bank gets the 10-row pool, 6 per session unless it sends sessionSize.",
+    "Answer key (PDF pp.20-32): it answers Q11 only (U = 9, T = 1, A = 0: agrees). The in-text puzzles have no key; the text itself gives T = 5 and UT = 15 (agrees).",
+    "Convention: a letter may equal a printed digit (the book does not forbid it); every puzzle has the same single answer either way.",
+    "Only the crack's Check scores (points, first try, ladder). Explain completes the step: per letter two tries, then the right line goes green ('The answer: the green line.'). Within 3 s of such a reveal a right answer gets no success animation (the contract's reveal rule).",
+    "An injected row whose own words hold a cryptarithm (up to four letters) is drawn and graded as a crack; reasons exist only for the seven book puzzles, so any other puzzle closes on its crack. Any other row is graded by its answer's shape (odd/even, yes/no, true/false, options, integer keypad).",
+    "7 step dots at a 56.6-unit pitch are 24.5 px apart on the 844x390 phone, under the 28 px floor (the prompt shrinks the pitch for 7-8 dots).",
+    "Keyboard: a control's pointerdown called preventDefault, which also blocked the iframe from taking focus, so typed digits went to the host page; the tool now takes window focus on pointerdown.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.5 p.142 'You have done arithmetic operations with numbers. How about doing the same with letters?'",
+      "where": "the intro card ('Each letter hides a digit. Can you crack them all?') and the teacher's opening line",
+      "answer": "each letter stands for a digit"
+    },
+    {
+      "item": "6.5 p.143 'In the calculations below, digits are replaced by letters. Each letter stands for a particular digit (0 - 9). You have to figure out which digit each letter stands for.'",
+      "where": "every cryptarithm's task card (task.find, 'Find out what each letter stands for'); the clash panel's two rules",
+      "answer": "one digit per letter"
+    },
+    {
+      "item": "6.5 p.143 T + T + T = UT: 'What could U and T be?'",
+      "where": "AUTHORED_BANK + props.defaults row P.TTT (Easy crack)",
+      "answer": "T = 5, U = 1 (UT = 15)"
+    },
+    {
+      "item": "6.5 p.143 T + T + T = UT: 'Can T be 2? Can it be 3?'",
+      "where": "AUTHORED_BANK row P.TTT.23 (Easy, option chips); authored fallback only, not in props.defaults",
+      "answer": "No, no (2 + 2 + 2 = 6, 3 + 3 + 3 = 9)"
+    },
+    {
+      "item": "6.5 p.143 K2 + K2 = HMM: 'What digit should the letter M correspond to?'",
+      "where": "AUTHORED_BANK row P.K2.M (Easy, keypad); authored fallback only, not in props.defaults",
+      "answer": "4"
+    },
+    {
+      "item": "6.5 p.143 K2 + K2 = HMM: 'What about H? Can it be 2? Can it be 3?'",
+      "where": "AUTHORED_BANK row P.K2.H23 (Medium, option chips); authored fallback only, not in props.defaults",
+      "answer": "No, no (the largest sum is 198, so H = 1)"
+    },
+    {
+      "item": "6.5 p.143 K2 + K2 = HMM, the whole puzzle",
+      "where": "AUTHORED_BANK + props.defaults row P.K2 (Easy crack)",
+      "answer": "K = 7, H = 1, M = 4 (72 + 72 = 144)"
+    },
+    {
+      "item": "6.5 p.143 'Find out what each letter stands for.' YY + Z = ZOO",
+      "where": "AUTHORED_BANK + props.defaults row P.YYZ (Medium crack)",
+      "answer": "Y = 9, Z = 1, O = 0 (99 + 1 = 100)"
+    },
+    {
+      "item": "6.5 p.143 'Find out what each letter stands for.' B5 + 3D = ED5",
+      "where": "AUTHORED_BANK + props.defaults row P.B53D (Medium crack)",
+      "answer": "B = 7, D = 0, E = 1 (75 + 30 = 105)"
+    },
+    {
+      "item": "6.5 p.143 'Find out what each letter stands for.' KP + KP = PRR",
+      "where": "AUTHORED_BANK + props.defaults row P.KPKP (Medium crack)",
+      "answer": "K = 6, P = 1, R = 2 (61 + 61 = 122)"
+    },
+    {
+      "item": "6.5 p.143 'Find out what each letter stands for.' C1 + C = 1FF",
+      "where": "AUTHORED_BANK + props.defaults row P.C1C (Hard crack)",
+      "answer": "C = 9, F = 0 (91 + 9 = 100)"
+    },
+    {
+      "item": "6.5 p.143 'Share how you thought about each question with your classmates; you may find some new approaches.'",
+      "where": "Explain on every book cryptarithm: a reason chosen for every letter; the working card after the hints",
+      "answer": "one reason per letter (answerKey.items)"
+    },
+    {
+      "item": "6.5 p.143 'These types of questions are called cryptarithms or alphametics.'",
+      "where": "the tool's title; the P.UTTA task card ('Solve this cryptarithm'); the teacher's line",
+      "answer": "the name"
+    },
+    {
+      "item": "Figure it Out Q11 p.144 'Solve this cryptarithm: UT + TA = TAT'",
+      "where": "AUTHORED_BANK + props.defaults row P.UTTA (Hard crack)",
+      "answer": "U = 9, T = 1, A = 0 (91 + 10 = 101); the answer key agrees"
+    }
+  ]
+}

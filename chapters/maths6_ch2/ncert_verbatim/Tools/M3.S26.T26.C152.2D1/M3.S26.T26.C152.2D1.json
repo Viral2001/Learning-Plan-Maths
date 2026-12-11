@@ -1,0 +1,165 @@
+{
+  "id": "M3.S26.T26.C152.2D1",
+  "type": "2d_tool",
+  "title": "Paper Protractor",
+  "context": "Class 6 NCERT Ganita Prakash ch 2 'Lines and Angles' (Measuring Angles). Fold a paper semicircle again and again. Make your own protractor. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3t11c4",
+  "tool_name": "Paper Protractor",
+  "concept_id": "M3.S26.T26.C152",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Paper Protractor. Fold a paper semicircle again and again. Make your own protractor. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Each fold halves an angle, so a paper semicircle folded again and again gives marks at 90, 45 and 22.5 degrees.",
+    "title": "Paper Protractor",
+    "screen": "A paper semicircle with its centre O; a Fold button that halves the marked angle with the crease shown; a label that fills the measure; a check button.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m3t11c4",
+    "feedback": [
+      "A label that is not half of the one before shows the angle the fold really makes.",
+      "A crease that is not through the middle shows two unequal parts.",
+      "A solved card shows the marks 0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5 and 180."
+    ],
+    "done_when": "All six marks are placed.",
+    "challenges": [
+      "Fold the semicircle in half: mark the angle 90.",
+      "Fold the quarter in half: mark 45.",
+      "Fold again: mark 22.5.",
+      "Mark 135 from the crease at 90 and the one at 45.",
+      "Mark all marks from 0 to 180 in steps of 22.5.",
+      "Use the paper protractor to measure a given angle."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What angle is the semicircle at the centre?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each fold halves the angle that was marked before it."
+      },
+      {
+        "rung": "specific",
+        "text": "Half of 90 is 45, and half of 45 is 22.5."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The folds are shown with their measures; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "folds",
+      "marks",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the measure the next fold will give.",
+      "Press Fold to halve the angle.",
+      "Place the label for each crease."
+    ],
+    "misconceptions": [
+      "M_BISECT_ANY_PART",
+      "M_DEGREE_FULL"
+    ],
+    "tool_questions": [
+      "Fold the semicircle in half: mark the angle 90.",
+      "Fold the quarter in half: mark 45.",
+      "Fold again: mark 22.5.",
+      "Mark 135 from the crease at 90 and the one at 45.",
+      "Mark all marks from 0 to 180 in steps of 22.5.",
+      "Use the paper protractor to measure a given angle."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S26.T26.C152",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Each fold halves an angle, so a paper semicircle folded again and again gives marks at 90, 45 and 22.5 degrees.",
+  "toolId": "M3.S26.T26.C152.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S26.T26.C152.2D1', toolKey: 'paper_protractor' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S26.T26.C152.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

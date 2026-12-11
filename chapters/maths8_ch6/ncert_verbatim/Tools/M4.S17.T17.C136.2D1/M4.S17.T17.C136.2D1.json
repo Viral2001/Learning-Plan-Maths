@@ -1,0 +1,2622 @@
+{
+  "id": "M4.S17.T17.C136.2D1",
+  "type": "2d_tool",
+  "title": "Identity Match Sort",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Many Ways to See). Sort each expression into the identity it fits. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_identity_match_sort",
+  "tool_name": "Identity Match Sort",
+  "concept_id": "M4.S17.T17.C136",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Identity Match Sort. Sort each expression into the identity it fits. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the whole card set and the bins EMPTY, and asks which bin will get the fewest cards. Beat 2 sorts the clean cases, each card landing by its structure rather than by its look. Beat 3 introduces a sum of two squares, which cannot be factorised and belongs in the none bin, so the bins are shown not to cover everything. The agent advances with next() / prev() / gotoStep and can compose a beat with placeCard, expandCard, revealBin and say. No drag: the agent places a card by naming its bin.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the card set from its own expressions, shows the question, then reveals the correct bins, the structural notes and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sorts any card, taps a card to see it expanded, and writes their own expression cards to sort. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own cards. Sort a card into its bin, or write the feature that triggered the choice. Scored, with a star finish and a Review phase that walks every item showing the student's placement, the correct bin and the structural note that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A card that looks factorisable turns out not to be, and the class is asked which feature decides",
+      "setting": "A sorting table with four labelled bins in a row and a spread of expression cards lying face up beneath them",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct bin, and the structural note that explains it."
+      },
+      "whatYouLearned": [
+        "An identity is chosen by reading a structure, not by spotting a squared term",
+        "A difference of two squares factorises and a sum of two squares does not",
+        "Some expressions match none of the identities, and saying so is a correct answer"
+      ]
+    },
+    "inputs": [
+      "the set of expression cards",
+      "which bin each card has been dropped into",
+      "the trigger feature the student writes for a choice"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the emptiest bin",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the emptiest bin",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a bin from the whole spread at a glance, before a single card is placed",
+        "onScreen": "Four labelled bins in a row, three identities and a none of these, with expression cards on a table beneath. A placed card locks flat in its bin; a returned card carries its structural note on arrival. An expanded card shows its expansion on its face. Predict: the whole card set is face up and the bins are EMPTY. The class commits which bin will get the fewest cards, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many cards sit in each bin, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Sort by structure"
+        ],
+        "title": "Sort by structure",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Place the clean cases and name the feature that decided each one",
+        "onScreen": "The four bins, the card table, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Sort: the clean cases land in their bins, each by its structure, and the counts build.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and its structural note writes itself on arrival, so the explanation lands with the card.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many cards remain on the table; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Meet the near miss"
+        ],
+        "title": "Meet the near miss",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch a sum of two squares go to the none bin, so the identities are seen not to cover everything",
+        "onScreen": "The four bins, the card table, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Near miss: a sum of two squares is offered and goes to the none bin, so the identities are seen not to cover everything.",
+        "animation": "None bin: the first card into the none bin makes the bin brighten once, which marks not fitting as a result rather than a failure.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "For the expanded card: its expansion and the feature that decides its bin; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "x squared minus 9 fits an identity. Does x squared plus 9 fit the same one?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The minus sign is the feature that triggers the identity, not the two squares.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the bins, the question, then the correct placements and the structural notes together.",
+        "animation": "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: x squared minus 9 is a difference of two squares, because 9 is 3 times 3. | It factorises as x minus 3 times x plus 3. | x squared plus 9 is a sum of two squares, and no whole number factorisation matches it. | Multiplying x plus 3 by x plus 3 gives x squared plus 6x plus 9, which has a middle term the sum does not. Answer: No: the difference factorises, the sum does not"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Which identity fits x squared plus 6x plus 9, and what feature triggers it?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A perfect square trinomial is recognised by the middle term matching twice the product.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the bins, the question, then the correct placements and the structural notes together.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and its structural note writes itself on arrival, so the explanation lands with the card.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: There are three terms, and the first and last are both squares. | The last term 9 is 3 times 3. | The middle term 6x is 2 times x times 3, which is exactly twice the product of the two roots. | That is the signature of the square of a sum, so it is x plus 3, all squared. Answer: The square of a sum: x plus 3, all squared"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "x squared minus 6x plus 9 has the same first and last terms as x squared plus 6x plus 9. Do they fit the same identity?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The sign of the middle term chooses between the two square identities; the last term stays positive in both.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the bins, the question, then the correct placements and the structural notes together.",
+        "animation": "None bin: the first card into the none bin makes the bin brighten once, which marks not fitting as a result rather than a failure.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Both have first term x squared and last term 9. | The first has middle term minus 6x, so it is x minus 3, all squared. | The second has middle term plus 6x, so it is x plus 3, all squared. | The last term stays plus in both, because a negative times a negative is positive. Answer: They fit different forms: one is the square of a difference, the other the square of a sum"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "x squared minus 5 is a difference. Does the difference of two squares identity apply here?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The identity needs BOTH terms to be squares, not just the minus sign.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the bins, the question, then the correct placements and the structural notes together.",
+        "animation": "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The identity needs both terms to be squares. | x squared is a square, but 5 is not a square of any whole number. | 2 times 2 is 4. | 3 times 3 is 9, so 5 falls between two squares. | So no whole number factorisation matches, even though the minus sign is there. Answer: Not with whole numbers: 5 is not a square"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "What feature of an expression tells you which identity to reach for?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Identities are selected by structure, not by surface resemblance.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the bins, the question, then the correct placements and the structural notes together.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and its structural note writes itself on arrival, so the explanation lands with the card.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Two terms, both squares, joined by a minus, gives the difference of two squares. | Three terms whose first and last are squares, with the middle exactly twice the product of their roots, gives one of the two square identities. | The sign of that middle term then chooses between the sum form and the difference form. | Two terms joined by a plus fits none of them. Answer: The number of terms, whether the outer terms are squares, and the sign of the middle term"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Place an expression under the identity its structure fits. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and its structural note writes itself on arrival, so the explanation lands with the card.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Name the identity and the feature that triggers it. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "None bin: the first card into the none bin makes the bin brighten once, which marks not fitting as a result rather than a failure.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Place a larger expression and give the number squared in its last term. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether any identity fits, and say why. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and its structural note writes itself on arrival, so the explanation lands with the card.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Give the whole number squared in the last term. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "None bin: the first card into the none bin makes the bin brighten once, which marks not fitting as a result rather than a failure.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the features that select an identity. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag a card to a bin",
+            "action": "sorts the expression by its structure, or returns it with a structural note"
+          },
+          {
+            "label": "Tap a card to see it expanded",
+            "action": "shows the expansion so the structural claim can be checked"
+          },
+          {
+            "label": "Write what feature triggered your choice",
+            "action": "commits a structural reason, compared with the matcher's own trigger"
+          },
+          {
+            "label": "Write your own card",
+            "action": "adds an expression that the same matcher will sort"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the trigger and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct bin, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The bins, the card table, the write your own card box, every control, no score and no question. Empty bins with the default card set on the table and every control live.",
+        "animation": "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Each bin is labelled with one identity plus a none of these bin. A card belongs to a bin when its structure matches that identity, not when it merely contains a squared term.",
+      "statement": "Choosing an identity is reading a structure. A difference of two squares has a minus between two squares; a sum of two squares has a plus and does not factorise at all. A squared bracket signals a square of a sum or difference according to its inner sign. Some expressions fit none of them, which is why the none bin always has members.",
+      "prerequisites": [
+        "the three identities and their expansions",
+        "recognising a squared term and a product of two brackets"
+      ],
+      "misconceptions": [
+        "A sum of two squares treated as factorisable, by analogy with the difference.",
+        "The identity chosen from the presence of a squared term alone, without checking the sign or the structure."
+      ],
+      "why_it_is_true": "The identities are statements about particular shapes, so an expression only matches when its shape agrees. The sign between the two squares is the whole difference between a factorisable expression and one that is not, which is why a near miss card is a genuine test rather than a trick. Keeping the none bin non empty stops the sort from being solvable by elimination.",
+      "worked_numbers": [
+        "x squared minus 9 is a difference of two squares and factorises.",
+        "x squared plus 9 is a sum of two squares and belongs in the none bin.",
+        "x squared plus 6x plus 9 is a square of a sum, because the middle term is twice the product of the roots."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A square patio with a square pond cut out, recognised as a difference of two squares",
+        "A square patio widened by an equal border on two edges, recognised as a square of a sum",
+        "A price written as a round amount less a small amount, recognised as a difference from an anchor"
+      ],
+      "textbook": [
+        "x squared minus 9 as a difference of two squares",
+        "x squared plus 6x plus 9 as a square of a sum",
+        "x squared minus 6x plus 9 as a square of a difference",
+        "x squared plus 9, which fits none of the three identities",
+        "An expanded product of two brackets matched back to the identity it came from"
+      ]
+    },
+    "toolName": "Identity Match Sort",
+    "placement": {
+      "beat": "Recognise",
+      "where": "Closes the chapter's structural thread. Every identity is known, and this is where the student has to decide which one an expression is asking for."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the emptiest bin",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Sort by structure",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Meet the near miss",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The minus sign is the feature that triggers the identity, not the two squares.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "A perfect square trinomial is recognised by the middle term matching twice the product.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The sign of the middle term chooses between the two square identities; the last term stays positive in both.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The identity needs BOTH terms to be squares, not just the minus sign.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Identities are selected by structure, not by surface resemblance.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "placeCard": [
+        "squareOfSum",
+        "squareOfDifference",
+        "differenceOfSquares",
+        "noneOfThese"
+      ],
+      "revealBin": [
+        "agree",
+        "disagree"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "expandCard": [
+        "shown",
+        "hidden"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setCardCount": {
+          "max": 12,
+          "min": 4,
+          "step": 1,
+          "integer": true
+        },
+        "setConstantTerm": {
+          "max": 81,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "binSquareOfSum",
+        "binSquareOfDifference",
+        "binDifferenceOfSquares",
+        "binNoneOfThese",
+        "cardTable",
+        "expandedCard",
+        "binCounts",
+        "triggerNote",
+        "predictionPad"
+      ],
+      "placeCardOutcomes": {
+        "noneOfThese": "accepts a sum of two squares, a wrong middle term, or a second term that is not a square",
+        "squareOfSum": "accepts a card whose middle term is twice the product of the two roots and whose signs are all positive",
+        "squareOfDifference": "accepts a card with the same square terms and a negative middle term",
+        "differenceOfSquares": "accepts a card that is one square taken from another with no middle term"
+      },
+      "revealBinOutcomes": {
+        "agree": "the card locks flat in the bin the student chose and the trigger note is kept",
+        "disagree": "the card returns to the table carrying its structural note, so the reason arrives with it"
+      },
+      "expandCardOutcomes": {
+        "shown": "the card turns and carries its expansion on its face, with the deciding feature named beneath it",
+        "hidden": "the card turns back and shows only the original expression"
+      }
+    },
+    "answer_key": {
+      "worked": "x squared minus 9 goes to the difference of squares bin; x squared plus 9 goes to none, because a sum of two squares does not factorise.",
+      "practice": "Computed per item at runtime from the drawn cards: the correct bin for each card, decided by a structural matcher on the parsed expression.",
+      "precision": "Bin membership is decided by a structural matcher on the parsed expression, so cards the student writes in Free Play can also be sorted correctly.",
+      "ground_truth": "structure(expression) = the parsed shape. bin(structure) = the identity it matches, or none. triggerFeature(structure) = the feature that decided it, used for the one line note."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A sum of two squares",
+        "tool_behaviour": "Belongs in the none bin, and a wrong placement is returned with the note that there is a plus sign between the squares. It is included on purpose as a near miss."
+      },
+      {
+        "case": "A near miss with the wrong middle term",
+        "tool_behaviour": "For example x squared plus 5x plus 9, which is not a perfect square. Returned with the note that the middle term is not twice the product of the roots."
+      },
+      {
+        "case": "The none bin left empty",
+        "tool_behaviour": "Impossible, because the card set always contains at least one card that fits no identity. The bins cannot be filled by elimination."
+      },
+      {
+        "case": "A student written card in Free Play",
+        "tool_behaviour": "Sorted by the same structural matcher, so a card the student invents is judged exactly as a supplied one is."
+      },
+      {
+        "case": "An expression matching more than one bin",
+        "tool_behaviour": "Both bins are accepted and the tool says why each applies, rather than forcing a single answer where the structure genuinely allows two readings."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 12,
+        "min": 4
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'sort', cards:string[]} | {kind:'trigger_feature', card:string} | {kind:'which_bin_fewest', cards:string[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingCards": {
+          "type": "string[]",
+          "default": "[]",
+          "description": "The expression cards on the table, always including at least one that fits no identity."
+        },
+        "showExpansionOnTap": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Tapping a card shows it expanded, which is what lets a structural claim be checked rather than guessed."
+        }
+      }
+    },
+    "constraints": [
+      "The none bin always contains at least one card, so the bins cannot be filled by elimination.",
+      "Bin membership is decided by a structural matcher on the parsed expression, so student authored cards in Free Play are sorted by the same rule.",
+      "A wrong placement returns the card with a one line structural note naming the feature that decided it, rather than with a mark.",
+      "An expression that genuinely matches two bins is accepted in either, with both reasons given.",
+      "Near miss cards are included on purpose in every set, because the sort is about structure and not about pattern spotting."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The four bins, the card table, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the whole card set is face up and the bins are EMPTY. The class commits which bin will get the fewest cards, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Sort: the clean cases land in their bins, each by its structure, and the counts build.",
+          "Near miss: a sum of two squares is offered and goes to the none bin, so the identities are seen not to cover everything."
+        ],
+        "done_when": "Beat 3 has been reached and the none bin holds a card. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A full card table with four empty bins, the predict pad open on 'Look at the whole set. Which bin do you think will get the fewest cards?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The minus sign is the feature that triggers the identity, not the two squares.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "A sum of two squares treated as factorisable by analogy with the difference."
+            },
+            {
+              "slot": "ML2",
+              "tests": "A perfect square trinomial is recognised by the middle term matching twice the product.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Matching an identity by the number of terms alone rather than by structure."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The sign of the middle term chooses between the two square identities; the last term stays positive in both.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Expecting a minus in the middle to leave a minus in the last term."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The identity needs BOTH terms to be squares, not just the minus sign.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Triggering the identity on the minus sign alone."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Identities are selected by structure, not by surface resemblance.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Choosing an identity because the expression looks like a remembered example."
+            }
+          ]
+        },
+        "shows": "One worked item: the cards, the bins, the question, then the correct placements and the structural notes together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: a difference of squares, a sum of squares, a square of a sum, a near miss middle term, and a trigger feature question.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its card set already laid out."
+      },
+      "normal": {
+        "shows": "The bins, the card table, the write your own card box, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Empty bins with the default card set on the table and every control live.",
+        "play_modes": [
+          "SUM TRAP: find three expressions that look factorisable but are sums of two squares.",
+          "SIGN SWAP: take a matched expression, flip the middle sign, and say which identity it moves to.",
+          "NOT A SQUARE: find a difference whose second term is not a square and say what that costs.",
+          "BUILD YOUR OWN: write an expression that fits an identity you choose, then let the tool check it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Place an expression under the identity its structure fits"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Name the identity and the feature that triggers it"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Place a larger expression and give the number squared in its last term"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether any identity fits, and say why"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Give the whole number squared in the last term"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the features that select an identity"
+            }
+          ]
+        },
+        "shows": "The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct bin, and the structural note that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, cards on the table, bins empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a card to a bin",
+        "feedback": "The return carries a one line structural note, for example that there is a plus sign between the squares.",
+        "response": "A correct placement locks the card; a wrong one returns it to the table."
+      },
+      {
+        "trigger": "Tap a card to see it expanded",
+        "feedback": "The expansion either does or does not reproduce the card, which is the check the structural claim rests on.",
+        "response": "The card flips to show the expansion of the identity it would match."
+      },
+      {
+        "trigger": "Place a card in the none bin",
+        "feedback": "The tool names why no identity applies, so none is a positive result rather than a leftover.",
+        "response": "It locks if no identity matches its structure."
+      },
+      {
+        "trigger": "Write what feature triggered the choice",
+        "feedback": "A feature that does not decide the bin is named as insufficient, which is the difference between structure and appearance.",
+        "response": "The typed feature is compared with the matcher's own trigger."
+      },
+      {
+        "trigger": "Write your own card",
+        "feedback": "It is judged by the same matcher, so a student invented near miss behaves exactly like a supplied one.",
+        "response": "The new expression is parsed and becomes a sortable card."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "cards",
+        "placements",
+        "binCounts",
+        "expandedCard",
+        "triggerFeatures",
+        "noneBinMembers",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setCards(list)",
+          "placeCard(card, bin)",
+          "expandCard(card)",
+          "revealBin(card)",
+          "addCard(text)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example expanding a card a child claims factorises and letting the expansion answer."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setCards(list)",
+        "placeCard(card, bin)",
+        "expandCard(card)",
+        "revealBin(card)",
+        "addCard(text)",
+        "submitTrigger(card, text)",
+        "predict(bin)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Identity Match Sort",
+      "learn": "Learn · Identity Match Sort",
+      "normal": "Free Play · Identity Match Sort",
+      "practice": "Practice · Identity Match Sort"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M4.S17.T17.C136.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student matches an expression to the identity that fits its structure, and writes what feature triggered each choice.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "x squared minus 9 is a difference of two squares, because 9 is 3 times 3.",
+              "It factorises as x minus 3 times x plus 3.",
+              "x squared plus 9 is a sum of two squares, and no whole number factorisation matches it.",
+              "Multiplying x plus 3 by x plus 3 gives x squared plus 6x plus 9, which has a middle term the sum does not."
+            ],
+            "answer": "No: the difference factorises, the sum does not",
+            "method": "Separate a difference of two squares from a sum of two squares",
+            "category": "Edge Case",
+            "question": "x squared minus 9 fits an identity. Does x squared plus 9 fit the same one?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Separate a difference of two squares from a sum of two squares",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The minus sign is the feature that triggers the identity, not the two squares.",
+            "difficulty": "Easy",
+            "misconception": "A sum of two squares treated as factorisable by analogy with the difference.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "There are three terms, and the first and last are both squares.",
+              "The last term 9 is 3 times 3.",
+              "The middle term 6x is 2 times x times 3, which is exactly twice the product of the two roots.",
+              "That is the signature of the square of a sum, so it is x plus 3, all squared."
+            ],
+            "answer": "The square of a sum: x plus 3, all squared",
+            "method": "Recognise a perfect square trinomial by its middle term",
+            "category": "Edge Case",
+            "question": "Which identity fits x squared plus 6x plus 9, and what feature triggers it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Recognise a perfect square trinomial by its middle term",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A perfect square trinomial is recognised by the middle term matching twice the product.",
+            "difficulty": "Medium",
+            "misconception": "Matching an identity by the number of terms alone rather than by structure.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Both have first term x squared and last term 9.",
+              "The first has middle term minus 6x, so it is x minus 3, all squared.",
+              "The second has middle term plus 6x, so it is x plus 3, all squared.",
+              "The last term stays plus in both, because a negative times a negative is positive."
+            ],
+            "answer": "They fit different forms: one is the square of a difference, the other the square of a sum",
+            "method": "Read the sign of the middle term to choose between two identities",
+            "category": "Edge Case",
+            "question": "x squared minus 6x plus 9 has the same first and last terms as x squared plus 6x plus 9. Do they fit the same identity?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Read the sign of the middle term to choose between two identities",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The sign of the middle term chooses between the two square identities; the last term stays positive in both.",
+            "difficulty": "Medium",
+            "misconception": "Expecting a minus in the middle to leave a minus in the last term.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The identity needs both terms to be squares.",
+              "x squared is a square, but 5 is not a square of any whole number.",
+              "2 times 2 is 4.",
+              "3 times 3 is 9, so 5 falls between two squares.",
+              "So no whole number factorisation matches, even though the minus sign is there."
+            ],
+            "answer": "Not with whole numbers: 5 is not a square",
+            "method": "Reject a difference of squares that has no whole number roots",
+            "category": "Edge Case",
+            "question": "x squared minus 5 is a difference. Does the difference of two squares identity apply here?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reject a difference of squares that has no whole number roots",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The identity needs BOTH terms to be squares, not just the minus sign.",
+            "difficulty": "Hard",
+            "misconception": "Triggering the identity on the minus sign alone.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Two terms, both squares, joined by a minus, gives the difference of two squares.",
+              "Three terms whose first and last are squares, with the middle exactly twice the product of their roots, gives one of the two square identities.",
+              "The sign of that middle term then chooses between the sum form and the difference form.",
+              "Two terms joined by a plus fits none of them."
+            ],
+            "answer": "The number of terms, whether the outer terms are squares, and the sign of the middle term",
+            "method": "State the feature that triggers each identity",
+            "category": "Conceptual",
+            "question": "What feature of an expression tells you which identity to reach for?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "State the feature that triggers each identity",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Identities are selected by structure, not by surface resemblance.",
+            "difficulty": "Hard",
+            "misconception": "Choosing an identity because the expression looks like a remembered example.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Two terms, joined by a minus.",
+              "9 is 3 times 3, so both terms are squares.",
+              "So it is the difference of two squares."
+            ],
+            "question": "Drag x squared minus 9 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place an expression under the identity its structure fits"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared minus 9": "difference_of_squares"
+                }
+              }
+            },
+            "final_answer": "difference of two squares"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "9 is 3 times 3.",
+              "The middle term is twice the product of x and 3, so a square identity fits.",
+              "So it is the square of a sum."
+            ],
+            "question": "Drag x squared plus 6x plus 9 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place an expression under the identity its structure fits"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared plus 6x plus 9": "square_of_sum"
+                }
+              }
+            },
+            "final_answer": "square of a sum"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "9 is 3 times 3.",
+              "The middle term is twice the product of x and 3, so a square identity fits.",
+              "So it is the square of a difference."
+            ],
+            "question": "Drag x squared minus 6x plus 9 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place an expression under the identity its structure fits"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared minus 6x plus 9": "square_of_difference"
+                }
+              }
+            },
+            "final_answer": "square of a difference"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Two terms, joined by a minus.",
+              "16 is 4 times 4, so both terms are squares.",
+              "So it is the difference of two squares."
+            ],
+            "question": "Drag x squared minus 16 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place an expression under the identity its structure fits"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared minus 16": "difference_of_squares"
+                }
+              }
+            },
+            "final_answer": "difference of two squares"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "16 is 4 times 4.",
+              "The middle term is twice the product of x and 4, so a square identity fits.",
+              "So it is the square of a sum."
+            ],
+            "question": "x squared plus 8x plus 16 fits the square of a sum.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place an expression under the identity its structure fits"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The structure matches none of the identities on the board."
+            ],
+            "question": "Which identity fits x squared plus 9, and what feature tells you?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the identity and the feature that triggers it"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "None of them: a sum of two squares has no whole number factorisation."
+                },
+                {
+                  "id": "B",
+                  "text": "The difference of two squares, because there are two terms.",
+                  "misconception": "Triggering on the term count rather than on the sign and the squares."
+                },
+                {
+                  "id": "C",
+                  "text": "The square of a sum, because every quadratic is a perfect square.",
+                  "misconception": "Assuming every three term expression is a perfect square trinomial."
+                },
+                {
+                  "id": "D",
+                  "text": "The square of a difference, because a minus appears somewhere.",
+                  "misconception": "Triggering on the presence of a minus sign anywhere in the expression."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "None of them: a sum of two squares has no whole number factorisation."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, joined by a minus.",
+              "25 is 5 times 5, so both terms are squares."
+            ],
+            "question": "Which identity fits x squared minus 25, and what feature tells you?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the identity and the feature that triggers it"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The difference of two squares, because there are two terms.",
+                  "misconception": "Triggering on the term count rather than on the sign and the squares."
+                },
+                {
+                  "id": "B",
+                  "text": "The difference of two squares, from its structure."
+                },
+                {
+                  "id": "C",
+                  "text": "The square of a sum, because every quadratic is a perfect square.",
+                  "misconception": "Assuming every three term expression is a perfect square trinomial."
+                },
+                {
+                  "id": "D",
+                  "text": "The square of a difference, because a minus appears somewhere.",
+                  "misconception": "Triggering on the presence of a minus sign anywhere in the expression."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The difference of two squares, from its structure."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "25 is 5 times 5.",
+              "The middle term is twice the product of x and 5, so a square identity fits."
+            ],
+            "question": "Which identity fits x squared plus 10x plus 25, and what feature tells you?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the identity and the feature that triggers it"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The difference of two squares, because there are two terms.",
+                  "misconception": "Triggering on the term count rather than on the sign and the squares."
+                },
+                {
+                  "id": "B",
+                  "text": "The square of a sum, because every quadratic is a perfect square.",
+                  "misconception": "Assuming every three term expression is a perfect square trinomial."
+                },
+                {
+                  "id": "C",
+                  "text": "The square of a sum, from its structure."
+                },
+                {
+                  "id": "D",
+                  "text": "The square of a difference, because a minus appears somewhere.",
+                  "misconception": "Triggering on the presence of a minus sign anywhere in the expression."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The square of a sum, from its structure."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "4 is 2 times 2.",
+              "The middle term is twice the product of x and 2, so a square identity fits."
+            ],
+            "question": "Which identity fits x squared minus 4x plus 4, and what feature tells you?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the identity and the feature that triggers it"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The difference of two squares, because there are two terms.",
+                  "misconception": "Triggering on the term count rather than on the sign and the squares."
+                },
+                {
+                  "id": "B",
+                  "text": "The square of a sum, because every quadratic is a perfect square.",
+                  "misconception": "Assuming every three term expression is a perfect square trinomial."
+                },
+                {
+                  "id": "C",
+                  "text": "The square of a difference, because a minus appears somewhere.",
+                  "misconception": "Triggering on the presence of a minus sign anywhere in the expression."
+                },
+                {
+                  "id": "D",
+                  "text": "The square of a difference, from its structure."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The square of a difference, from its structure."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The structure matches none of the identities on the board."
+            ],
+            "question": "x squared plus 16 can be factorised with whole numbers.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the identity and the feature that triggers it"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Two terms, joined by a minus.",
+              "49 is 7 times 7, so both terms are squares.",
+              "So it is the difference of two squares."
+            ],
+            "question": "Drag x squared minus 49 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Place a larger expression and give the number squared in its last term"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared minus 49": "difference_of_squares"
+                }
+              }
+            },
+            "final_answer": "difference of two squares"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "49 is 7 times 7.",
+              "The middle term is twice the product of x and 7, so a square identity fits.",
+              "So it is the square of a sum."
+            ],
+            "question": "Drag x squared plus 14x plus 49 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Place a larger expression and give the number squared in its last term"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared plus 14x plus 49": "square_of_sum"
+                }
+              }
+            },
+            "final_answer": "square of a sum"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "25 is 5 times 5.",
+              "The middle term is twice the product of x and 5, so a square identity fits.",
+              "So it is the square of a difference."
+            ],
+            "question": "Drag x squared minus 10x plus 25 into the identity it fits.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Place a larger expression and give the number squared in its last term"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "x squared minus 10x plus 25": "square_of_difference"
+                }
+              }
+            },
+            "final_answer": "square of a difference"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The last term is 36.",
+              "6 times 6 is 36."
+            ],
+            "question": "x squared plus 12x plus 36 fits an identity built on a square. What whole number is squared in its last term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Place a larger expression and give the number squared in its last term"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The last term is 81.",
+              "9 times 9 is 81."
+            ],
+            "question": "x squared minus 81 fits an identity built on a square. What whole number is squared in its last term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Place a larger expression and give the number squared in its last term"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The structure matches none of the identities on the board."
+            ],
+            "question": "x squared plus 25 fits one of the identities on the board.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether any identity fits, and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, joined by a minus.",
+              "36 is 6 times 6, so both terms are squares."
+            ],
+            "question": "x squared minus 36 fits one of the identities on the board.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether any identity fits, and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "The structure matches none of the identities on the board."
+            ],
+            "question": "x squared plus 5x plus 9 fits one of the identities on the board.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether any identity fits, and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Three terms, with the first and last both squares.",
+              "49 is 7 times 7.",
+              "The middle term is twice the product of x and 7, so a square identity fits."
+            ],
+            "question": "Does x squared minus 14x plus 49 fit any identity on the board, and why?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether any identity fits, and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, the difference of two squares, because it has a minus in it.",
+                  "misconception": "Triggering on a minus sign rather than on two squares joined by a minus."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, the square of a sum, because the last term is positive.",
+                  "misconception": "Triggering on the sign of the last term alone."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because the middle term is not 1.",
+                  "misconception": "Inventing a condition the identities do not carry."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, the square of a difference."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, the square of a difference."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "The structure matches none of the identities on the board."
+            ],
+            "question": "Does x squared plus 49 fit any identity on the board, and why?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether any identity fits, and say why"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No: its structure matches none of them."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, the difference of two squares, because it has a minus in it.",
+                  "misconception": "Triggering on a minus sign rather than on two squares joined by a minus."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, the square of a sum, because the last term is positive.",
+                  "misconception": "Triggering on the sign of the last term alone."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because identities only apply to numbers, not to letters.",
+                  "misconception": "Believing an identity in letters cannot be matched to an expression."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No: its structure matches none of them."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The last term is 121.",
+              "11 times 11 is 121."
+            ],
+            "question": "x squared minus 121 fits an identity. What whole number is squared in its last term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the whole number squared in the last term"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 11,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "11"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The last term is 121.",
+              "11 times 11 is 121."
+            ],
+            "question": "x squared plus 22x plus 121 fits an identity. What whole number is squared in its last term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the whole number squared in the last term"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 11,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "11"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The last term is 64.",
+              "8 times 8 is 64."
+            ],
+            "question": "x squared minus 16x plus 64 fits an identity. What whole number is squared in its last term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the whole number squared in the last term"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Structure is read before any identity is named.",
+              "The sign is read last, because it only chooses between forms that already fit."
+            ],
+            "question": "Put the steps of matching an expression to an identity in order, first step first: name the identity and write the factorised form; count the terms; read the sign joining them, or the sign of the middle term; check whether the outer terms are squares.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the whole number squared in the last term"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "count the terms",
+                  "check whether the outer terms are squares",
+                  "read the sign joining them, or the sign of the middle term",
+                  "name the identity and write the factorised form"
+                ]
+              }
+            },
+            "final_answer": "count the terms, check whether the outer terms are squares, read the sign joining them, or the sign of the middle term, name the identity and write the factorised form"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The numbers squared are 7 in x squared minus 49, 6 in x squared plus 12x plus 36, 10 in x squared minus 100, 8 in x squared plus 16x plus 64."
+            ],
+            "question": "Each of these fits an identity built on a square. Put them in order of the whole number squared in the last term, smallest first: x squared minus 49; x squared plus 12x plus 36; x squared minus 100; x squared plus 16x plus 64.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Give the whole number squared in the last term"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "x squared plus 12x plus 36",
+                  "x squared minus 49",
+                  "x squared plus 16x plus 64",
+                  "x squared minus 100"
+                ]
+              }
+            },
+            "final_answer": "x squared plus 12x plus 36; x squared minus 49; x squared plus 16x plus 64; x squared minus 100"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, both squares, joined by a minus, is the difference of two squares.",
+              "Three terms whose outer terms are squares, with the middle exactly twice the product of their roots, is a square identity.",
+              "The sign of the middle term then chooses the sum form or the difference form."
+            ],
+            "question": "In one sentence, say what feature of an expression tells you which identity to reach for.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the features that select an identity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the number of terms, whether the outer terms are squares, and the signs",
+                  "structure, not surface resemblance",
+                  "term count, squares, and the sign of the middle term"
+                ]
+              }
+            },
+            "final_answer": "Its structure: the term count, whether the outer terms are squares, and the signs"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, both squares, joined by a minus, is the difference of two squares.",
+              "Three terms whose outer terms are squares, with the middle exactly twice the product of their roots, is a square identity.",
+              "The sign of the middle term then chooses the sum form or the difference form."
+            ],
+            "question": "A classmate says any expression with a minus sign is a difference of two squares. Say what actually triggers that identity.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the features that select an identity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the number of terms, whether the outer terms are squares, and the signs",
+                  "structure, not surface resemblance",
+                  "term count, squares, and the sign of the middle term"
+                ]
+              }
+            },
+            "final_answer": "Its structure: the term count, whether the outer terms are squares, and the signs"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, both squares, joined by a minus, is the difference of two squares.",
+              "Three terms whose outer terms are squares, with the middle exactly twice the product of their roots, is a square identity.",
+              "The sign of the middle term then chooses the sum form or the difference form."
+            ],
+            "question": "Complete the sentence: an identity is chosen by ___, not by what the expression looks like. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the features that select an identity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the number of terms, whether the outer terms are squares, and the signs",
+                  "structure, not surface resemblance",
+                  "term count, squares, and the sign of the middle term"
+                ]
+              }
+            },
+            "final_answer": "Its structure: the term count, whether the outer terms are squares, and the signs"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, both squares, joined by a minus, is the difference of two squares.",
+              "Three terms whose outer terms are squares, with the middle exactly twice the product of their roots, is a square identity.",
+              "The sign of the middle term then chooses the sum form or the difference form."
+            ],
+            "question": "Which features actually decide which identity fits? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the features that select an identity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "whether the expression looks like one seen before",
+                  "misconception": "Matching by surface resemblance rather than by structure."
+                },
+                {
+                  "id": "B",
+                  "text": "whether the letters used are x and y",
+                  "misconception": "Believing the identity depends on which letters appear."
+                },
+                {
+                  "id": "C",
+                  "text": "how many terms the expression has"
+                },
+                {
+                  "id": "D",
+                  "text": "whether the outer terms are squares"
+                },
+                {
+                  "id": "E",
+                  "text": "the sign of the middle term or of the join"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "how many terms the expression has; whether the outer terms are squares; the sign of the middle term or of the join"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Two terms, both squares, joined by a minus, is the difference of two squares.",
+              "Three terms whose outer terms are squares, with the middle exactly twice the product of their roots, is a square identity.",
+              "The sign of the middle term then chooses the sum form or the difference form."
+            ],
+            "question": "Which of these statements about the identities are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the features that select an identity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a squared difference ends in a negative term",
+                  "misconception": "Expecting the minus in the middle to carry through to the last term."
+                },
+                {
+                  "id": "B",
+                  "text": "a sum of two squares has no whole number factorisation"
+                },
+                {
+                  "id": "C",
+                  "text": "a difference of two squares needs BOTH terms to be squares"
+                },
+                {
+                  "id": "D",
+                  "text": "the last term of a squared difference is still positive"
+                },
+                {
+                  "id": "E",
+                  "text": "any expression with a minus is a difference of two squares",
+                  "misconception": "Triggering on the minus sign alone."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a sum of two squares has no whole number factorisation; a difference of two squares needs BOTH terms to be squares; the last term of a squared difference is still positive"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "ordering": 2,
+          "drag_drop": 7,
+          "mcq_multi": 2,
+          "short_text": 3,
+          "true_false": 5,
+          "numeric_input": 5
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "sorts the expression by its structure, or returns it with a structural note",
+        "control": "Drag a card to a bin"
+      },
+      {
+        "effect": "shows the expansion so the structural claim can be checked",
+        "control": "Tap a card to see it expanded"
+      },
+      {
+        "effect": "commits a structural reason, compared with the matcher's own trigger",
+        "control": "Write what feature triggered your choice"
+      },
+      {
+        "effect": "adds an expression that the same matcher will sort",
+        "control": "Write your own card"
+      },
+      {
+        "effect": "checks the placement or the trigger and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's placement, the correct bin, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not pre-place any card while a prediction is still open, and never let the none bin be empty. An empty none bin would let the sort be finished by elimination.",
+      "scene": "Four labelled bins in a row, three identities and a none of these, with expression cards on a table beneath. A placed card locks flat in its bin; a returned card carries its structural note on arrival. An expanded card shows its expansion on its face.",
+      "layout": "Bins across the upper main panel, card table beneath. On a 390 px frame the bins wrap to two rows and the table scrolls horizontally. Every card keeps a 44 px hit target.",
+      "readouts": [
+        "How many cards sit in each bin, always on screen",
+        "How many cards remain on the table",
+        "For the expanded card: its expansion and the feature that decides its bin"
+      ],
+      "animations": [
+        "Card lock: a correct placement settles over 160 ms and the bin count ticks, so the sort accumulates visibly.",
+        "Card return: a wrong placement travels back over 220 ms and its structural note writes itself on arrival, so the explanation lands with the card.",
+        "None bin: the first card into the none bin makes the bin brighten once, which marks not fitting as a result rather than a failure."
+      ],
+      "scale_rule": "Card size is derived from the panel width so every expression stays legible at half size; the table scrolls rather than shrinking cards below a 44 px hit target."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The bins have to be filled by structure before any rule is stated, or matching an identity becomes spotting a squared term and the sum of two squares is factorised the next week"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A difference of two squares factorises; a sum of two squares does not factorise over whole numbers",
+      "A squared bracket is signalled by the middle term being twice the product of the two roots",
+      "The sign between the two squares decides the bin, not the presence of a squared term"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the expressions out of the question text and lay them as cards, parsing each into a structure without sorting any. Always include at least one card that fits no identity. The bins drawn must include every identity the question mentions plus none.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "cards, the expressions on the table",
+        "the target bin, when the question names one",
+        "showExpansionOnTap, on when the question refers to an expansion"
+      ],
+      "sceneless_rule": "A general claim with no cards in it ('why does a sum of two squares not factorise?') has nothing to sort. Render an authored, self consistent case that exhibits the claim, in this tool x squared minus 9 and x squared plus 9 side by side with only the first landing in a bin, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "cards",
+        "type": "string[]",
+        "range": "4 to 12 expressions",
+        "affects": "which expressions are available to sort",
+        "default": []
+      },
+      {
+        "name": "placements",
+        "type": "object",
+        "range": "card to bin",
+        "affects": "the bin counts and what remains on the table",
+        "default": {}
+      },
+      {
+        "name": "expandedCard",
+        "type": "string|null",
+        "range": "any card on the table or in a bin",
+        "affects": "which card shows its expansion",
+        "default": null
+      },
+      {
+        "name": "showExpansionOnTap",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether tapping a card reveals its expansion",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S17.T17.C136",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Look at the whole spread of cards and predict which bin will get the fewest. 2. Read one card and decide which identity its structure matches. 3. Drag it to that bin and write the feature that made you choose. 4. Tap a card to see its expansion and check your reason against it. 5. Find a card that fits none of the three and say why. 6. Take a matched card, flip its middle sign, and say which bin it moves to. 7. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M4.S17.T17.C136.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S17.T17.C136.2D1', toolKey: 'identity_match_sort' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S17.T17.C136.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

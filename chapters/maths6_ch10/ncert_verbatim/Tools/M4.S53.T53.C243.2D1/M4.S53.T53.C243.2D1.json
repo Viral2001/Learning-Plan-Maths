@@ -1,0 +1,121 @@
+{
+  "id": "M4.S53.T53.C243.2D1",
+  "type": "2d_tool",
+  "title": "Integer Snakes and Ladders",
+  "context": "Class 6 NCERT Ganita Prakash ch 10 'The Other Side of Zero' (Explorations, History and a Game). A two-player pass-and-play 3D board game for adding and subtracting integers.",
+  "subtype": "interactive",
+  "tool_id": "tool_m4s2t17c2",
+  "tool_name": "Integer Snakes and Ladders",
+  "concept_id": "M4.S53.T53.C243",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Integer Snakes and Ladders. Two players start at 0 on a 3D board of every integer from −50 to +50. Each turn two dice are rolled (+1 to +6 and −1 to −6); the player chooses addition or subtraction and the order of the two numbers, works out the answer and checks it. A positive result walks towards +50 and a negative one towards −50, one tile at a time; a ladder climbs to a bigger integer and a snake slides to a smaller one. The first to land exactly on +50 or −50 wins, and a move past an end is not made. A wrong answer shows a number-line hint that does not give the answer. A short How to play tour opens first and reopens from the ? button. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_m4s2t17c2",
+    "idea": "Each roll gives a positive and a negative number; adding or subtracting them in either order gives a move towards +50 or −50.",
+    "student_controls": [
+      {
+        "control": "Roll Dice",
+        "effect": "rolls one positive and one negative die"
+      },
+      {
+        "control": "+ or −",
+        "effect": "chooses the operation"
+      },
+      {
+        "control": "Swap",
+        "effect": "changes the order of the two numbers"
+      },
+      {
+        "control": "Check Move",
+        "effect": "checks the typed answer and moves the explorer"
+      }
+    ],
+    "done_when": "A player lands exactly on +50 or −50.",
+    "shared_state": [
+      "turn",
+      "positions",
+      "dice",
+      "operation",
+      "winner"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "Two players share one screen and take turns.",
+    "The player chooses the operation and the order, so (+4) − (−2) and (−2) − (+4) can be compared on the board.",
+    "The answer is never shown before the player gets it right."
+  ],
+  "home_concept_id": "M4.S53.T53.C243",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Roll the dice, choose + or −, work out the answer and press Check Move. Land exactly on +50 or −50 to win.",
+  "toolId": "M4.S53.T53.C243.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S53.T53.C243.2D1', toolKey: 'integer_snakes_and_ladders' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: tour|play|finish, stage, turn, positions, dice, order, operation, tries, winner, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the sound cues",
+      "start()": "closes the How to play tour",
+      "help()": "opens the tour again",
+      "gotoStep(i)": "shows How to play step 0..6; any other number closes it",
+      "roll()": "rolls the two dice",
+      "select(v)": "'+' or '-' chooses the operation, 'swap' swaps the two numbers",
+      "submit()": "the Check Move button (checks the typed answer)",
+      "reset()": "new game; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S53.T53.C243.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "a player landing on +50 or −50 (or the agent's finish() call); Play Again / reset() re-arms it"
+  },
+  "mathFacts": [
+    "(+4) + (−2) = +2",
+    "(+4) − (−2) = +6",
+    "(−2) − (+4) = −6",
+    "Two additive inverses add to 0"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Roll the dice, choose + or −, work out the answer and press Check Move. Land exactly on +50 or −50 to win.",
+  "teachingNotes": [
+    "Two players share one screen and take turns.",
+    "The player chooses the operation and the order, so (+4) − (−2) and (−2) − (+4) can be compared on the board.",
+    "The answer is never shown before the player gets it right."
+  ]
+}

@@ -1,0 +1,2773 @@
+{
+  "id": "M3.S8.T8.C43.2D1",
+  "type": "2d_tool",
+  "title": "Product Law Deriver",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Multiplying Powers). Join strips of blocks. Count the row. Find the rule. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_product_law_deriver",
+  "tool_name": "Product Law Deriver",
+  "concept_id": "M3.S8.T8.C43",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Product Law Deriver. Join strips of blocks. Count the row. Find the rule. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with a strip of 2 twos and a strip of 3 twos, apart, and asks how many twos there will be once they are joined. Beat 2 fuses them and counts the single strip, which is written as one power. Beat 3 puts a wrong rule on screen, a to the m times n, and runs it at m equal to 2 and n equal to 3 so both totals sit side by side. The agent advances with next() / prev() / gotoStep and can compose a beat with setM, setN, fuse and say. No drag: the agent cannot drag a strip with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets m and n from its own numbers, shows the question, then reveals the fused strip, the single power form and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets m and n freely, fuses and separates the strips, switches the blocks between numbers and letters, and tests any rule against fresh pairs. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own strips. Simplify a product of powers, state the rule, or judge a product with unlike bases that cannot be joined at all. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the fused strip that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class claims that two twos times three twos is six twos, and the joined row of blocks is asked to be counted",
+      "setting": "A plain working ground with two rows of factor blocks laid on it, the way two handfuls of counters are pushed together on a desk",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the fused row or the rule test table that explains it."
+      },
+      "whatYouLearned": [
+        "a to the m times a to the n is a to the m plus n",
+        "The exponents add because the joined row is counted, not because a rule says so",
+        "No law joins the exponents of two different bases"
+      ]
+    },
+    "inputs": [
+      "m: the length of the first strip, 1 to 6",
+      "n: the length of the second strip, 1 to 6",
+      "an optional rule string, tested on three unseen pairs"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the joined count",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the joined count",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit how many factors the joined row will hold, before the two strips touch",
+        "onScreen": "Two horizontal strips of factor blocks with a visible gap between them, each block carrying the base. Strip A takes the primary accent and strip B the second, and the fused row keeps both colours so the join is still visible after it has happened. Predict: a strip of 2 twos and a strip of 3 twos sit apart with no total shown. The class commits a count out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "m and n, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Fuse and count"
+        ],
+        "title": "Fuse and count",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the total arrive as a count of blocks rather than as a rule applied to two exponents",
+        "onScreen": "The two strips, the fused row, the conjecture box, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Fuse: the strips join into one row, the row is counted, and the single power form 2 to the 5 is written beneath it.",
+        "animation": "Refused fuse: unlike bases spring apart over 200 ms with the reason stated, so an illegal join is answered rather than silently undone.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The fused length, live once the prediction has been committed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Break a wrong rule"
+        ],
+        "title": "Break a wrong rule",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Run the multiply the exponents rule against the counted row, so the disagreement is a picture and not a verdict",
+        "onScreen": "The two strips, the fused row, the conjecture box, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Break a wrong rule: a to the m times n is put up and run at m equal to 2, n equal to 3, so 32 and 64 stand side by side with the five block row between them.",
+        "animation": "Wrong rule contrast: the wrong rule's total drops in beside the true total with the counted row between them, so the disagreement is a picture and not a verdict.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The single power form, and the rule test rows once a rule has been typed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A strip of 3 threes is joined to a strip that holds no blocks at all. What is 3 to the power 0 times 3 to the power 3?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An empty strip adds no factors, so joining it leaves the exponent untouched.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the two strips, the question, then the fused row, the power form and the answer together.",
+        "animation": "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The empty strip contributes no factors of 3. | The other strip holds 3 blocks, each one a factor of 3. | 0 plus 3 is 3, so the joined row still holds 3 blocks. | The row is 3 to the power 3, and its value is 27. Answer: 3 to the power 3, that is 27"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A student joins a strip of 3 twos to a strip of 2 fives and writes 2 to the power 5. Is that right?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The law joins strips only when every block carries the same base.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the two strips, the question, then the fused row, the power form and the answer together.",
+        "animation": "Refused fuse: unlike bases spring apart over 200 ms with the reason stated, so an illegal join is answered rather than silently undone.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The first strip holds 3 blocks, each carrying 2. | The second strip holds 2 blocks, each carrying 5. | A row can be counted as one power only when every block carries the same base. | 2 to the power 3 is 8. | 5 to the power 2 is 25. | 8 times 25 is 200, and 200 is not a power of 2. Answer: No: the bases differ, so the exponents cannot be added; the product is 200"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Does multiplying the two exponents ever give the same answer as adding them? Find every pair of counts from 1 to 5 where it does."
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule that fits one case is not a rule; the joined row must be counted on pairs it has not seen.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the two strips, the question, then the fused row, the power form and the answer together.",
+        "animation": "Wrong rule contrast: the wrong rule's total drops in beside the true total with the counted row between them, so the disagreement is a picture and not a verdict.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Adding gives the length of the joined row; multiplying claims a length the row does not have. | With both counts 2, 2 plus 2 is 4. | With the same pair, 2 times 2 is 4, so the two agree here. | With counts 1 and 4, 1 plus 4 is 5. | With the same pair, 1 times 4 is 4, so they disagree. | Only the pair 2 and 2 agrees, and one agreeing pair is not a rule. Answer: Only when both counts are 2; every other pair disagrees"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "Is there any pair of strips of the same base, each holding at least one block, whose joined row is shorter than the longer of the two?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The exponent of a product of like powers is never smaller than either exponent.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the two strips, the question, then the fused row, the power form and the answer together.",
+        "animation": "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Joining never removes a block; it only puts every block in one row. | So the joined length is the first count plus the second, and the second is at least 1. | With counts 4 and 1, 4 plus 1 is 5, which is longer than 4. | Adding a count of at least 1 always lengthens the row, so no such pair exists. Answer: No: the joined row is always longer than either strip"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student writes the rule a to the m times a to the n equals a to the m times n, and shows it works when both counts are 2. Test it on counts 3 and 1, then on counts 4 and 2."
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule is accepted only after it survives pairs it was not built on.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the two strips, the question, then the fused row, the power form and the answer together.",
+        "animation": "Refused fuse: unlike bases spring apart over 200 ms with the reason stated, so an illegal join is answered rather than silently undone.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: For counts 3 and 1 the joined row holds 3 plus 1 is 4 blocks. | The student's rule claims 3 times 1 is 3 blocks, so it falls one short. | For counts 4 and 2 the joined row holds 4 plus 2 is 6 blocks. | The student's rule claims 4 times 2 is 8 blocks, so it runs two long. | Both unseen pairs break the rule, so the one agreeing case proves nothing. Answer: It breaks on both: the row holds 4 against the rule's 3, and 6 against the rule's 8"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Add the two exponents to give the exponent of a product of like bases. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refused fuse: unlike bases spring apart over 200 ms with the reason stated, so an illegal join is answered rather than silently undone.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge the claim that the exponents multiply on a product of like bases. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Wrong rule contrast: the wrong rule's total drops in beside the true total with the counted row between them, so the disagreement is a picture and not a verdict.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Add the exponents and evaluate the resulting single power. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about the boundary and behaviour of the product law. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refused fuse: unlike bases spring apart over 200 ms with the reason stated, so an illegal join is answered rather than silently undone.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Add three exponents on one fused row and evaluate the single power. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Wrong rule contrast: the wrong rule's total drops in beside the true total with the counted row between them, so the disagreement is a picture and not a verdict.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State why the exponents add on a product of like bases. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag strip A onto strip B",
+            "action": "fuses the two strips into one row and counts it"
+          },
+          {
+            "label": "Set m, 1 to 6",
+            "action": "sets the length of the first strip"
+          },
+          {
+            "label": "Set n, 1 to 6",
+            "action": "sets the length of the second strip"
+          },
+          {
+            "label": "Letters on the blocks",
+            "action": "replaces the numbers with a letter so the case becomes a claim"
+          },
+          {
+            "label": "Rule entry box and Test my rule",
+            "action": "runs the typed rule on three unseen pairs and names the ones that break"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the result exponent or the unlike bases verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Both strips, the fused row, the conjecture box, every control, no score and no question. Strips of 2 and 3 twos, unfused, with every control live.",
+        "animation": "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write a to the m times a to the n. The bases must match for the strips to fuse; unlike bases are a different question.",
+      "statement": "A product of two powers of the same base is one strip of factors laid end to end, so the total count is m plus n. That is a to the m times a to the n equals a to the m plus n. The exponents add because the blocks are counted, and multiplying them would count something that is not on the strip.",
+      "prerequisites": [
+        "a power as a count of factors",
+        "addition of small whole numbers"
+      ],
+      "misconceptions": [
+        "Exponents multiplied instead of added on a product of like bases, so a to the 2 times a to the 3 is taken as a to the 6.",
+        "The law applied across unlike bases, so 2 to the 3 times 5 to the 3 is joined as though the bases matched."
+      ],
+      "why_it_is_true": "The first strip holds m copies of the base and the second holds n copies. Joining them changes nothing about any block; it only puts them in one row. So the row holds m plus n copies, which is a to the m plus n by the definition of a power. Multiplying the exponents would claim the row holds m times n blocks, and the row can simply be counted to see that it does not.",
+      "worked_numbers": [
+        "2 twos joined to 3 twos gives 5 twos, so 2 squared times 2 cubed is 2 to the 5, that is 32.",
+        "The wrong rule gives 2 to the 6, that is 64, and the strip visibly holds five blocks and not six.",
+        "3 to the 4 times 3 to the 1 is 3 to the 5, that is 243, and the single leftover block is easy to point at."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Two spells of doubling on the same amount, one after the other",
+        "A colony doubling for three hours and then for two hours more",
+        "An enlargement made twice, then made three times again by the same factor",
+        "Two stacks of identically folded sheets pushed into one stack",
+        "A rate applied for two years and then for three more years on the same sum",
+        "A code doubled in length twice, then doubled twice again",
+        "Two runs of the same tripling machine fed one into the other"
+      ],
+      "textbook": [
+        "The folded sheet taken through a further run of folds, written as one power of 2",
+        "Two powers of the same base multiplied and rewritten with a single exponent",
+        "A hundred multiplied by a thousand, written as one power of ten",
+        "Repeated prime factors collected into a single power in a factorisation",
+        "The thickness after a long run of folds built from the thickness after the first few"
+      ]
+    },
+    "toolName": "Product Law Deriver",
+    "placement": {
+      "beat": "Generalise",
+      "where": "The chapter's main generalisation moment. The student has a definition and now has to turn one counted case into a claim about every case."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the joined count",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Fuse and count",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Break a wrong rule",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "An empty strip adds no factors, so joining it leaves the exponent untouched.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The law joins strips only when every block carries the same base.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A rule that fits one case is not a rule; the joined row must be counted on pairs it has not seen.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The exponent of a product of like powers is never smaller than either exponent.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A rule is accepted only after it survives pairs it was not built on.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "setM": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "setN": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setBase": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "testRule": [
+        "m plus n",
+        "m times n",
+        "m minus n",
+        "the larger of m and n"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "setMOutcomes": {
+        "0": "strip A is empty, so the fused row is strip B alone",
+        "2": "strip A holds two blocks, the opening case",
+        "6": "strip A holds six blocks, the longest first strip"
+      },
+      "setNOutcomes": {
+        "0": "strip B is empty, so the fused row is strip A alone",
+        "3": "strip B holds three blocks, the opening case",
+        "6": "strip B holds six blocks, so a fused row of twelve is possible"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setM": {
+          "max": 6,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setN": {
+          "max": 6,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setBase": {
+          "max": 10,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "commitPrediction": {
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setBaseOutcomes": {
+        "2": "every block on both strips carries a 2",
+        "3": "every block on both strips carries a 3",
+        "10": "every block carries a 10, so the fused row is a power of ten"
+      },
+      "highlightTargets": [
+        "stripA",
+        "stripB",
+        "gap",
+        "fusedRow",
+        "powerForm",
+        "conjectureBox",
+        "ruleTestRows",
+        "blockCounter",
+        "predictionPad"
+      ],
+      "testRuleOutcomes": {
+        "m plus n": "agrees with the counted row on all three unseen pairs",
+        "m minus n": "gives a shorter row than the strips hold, so every test row disagrees",
+        "m times n": "agrees only where one of the two exponents is 2 and the other is 2, and disagrees on the rest",
+        "the larger of m and n": "ignores one strip entirely, so every test row disagrees"
+      }
+    },
+    "answer_key": {
+      "worked": "a to the m times a to the n is a to the m plus n, because joining the strips lays m plus n factors in one row.",
+      "practice": "Computed per item at runtime from the drawn strips: the resulting exponent from the fused length, whether the bases match, or whether the typed rule survives three unseen pairs.",
+      "precision": "Exact integer arithmetic, moving to BigInt for any value beyond 2 to the 53. Rules are evaluated numerically, never matched as strings.",
+      "ground_truth": "resultExponent(m, n) = m + n when the bases match, otherwise null. sameBase(a, b) = a === b. ruleAgrees(text) = parse the typed rule to a small expression tree and evaluate it on three unseen (m, n) pairs, comparing each with m + n."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Unlike bases",
+        "tool_behaviour": "The strips refuse to fuse and the refusal is surfaced as feedback with the reason, not as an error. The tool states that a product of unlike bases is not one power, which is a result and not a failure."
+      },
+      {
+        "case": "m or n equal to 0",
+        "tool_behaviour": "An empty strip fuses without adding a block, so the total is unchanged. This is the first sighting of the zero exponent behaving as an identity, and the tool draws the empty strip rather than hiding it."
+      },
+      {
+        "case": "A rule that fits the opening case only",
+        "tool_behaviour": "The tool runs it on three unseen pairs and reports which ones break, as a counterexample rather than a mark. One agreeing case never closes the stage."
+      },
+      {
+        "case": "A rule written as a to the m times n",
+        "tool_behaviour": "The tool immediately runs it at m equal to 2 and n equal to 3 and shows both totals side by side, so the student sees 32 against 64 rather than being told the rule is wrong."
+      },
+      {
+        "case": "A fused strip longer than the panel",
+        "tool_behaviour": "The strip wraps to a second row with the count carried, rather than shrinking the blocks. The count is always readable because the count is the argument."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 6,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'simplify', base:number, m:number, n:number} | {kind:'unlike_bases', a:number, b:number, m:number, n:number} | {kind:'state_rule', testAt:[number,number][]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingM": {
+          "type": "number",
+          "default": "2",
+          "description": "The length of the first strip, clamped 0 to 6."
+        },
+        "startingN": {
+          "type": "number",
+          "default": "3",
+          "description": "The length of the second strip, clamped 0 to 6."
+        },
+        "useLetters": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Print a letter rather than a number on each block. Turned on in the stage that moves from a counted case to a general claim."
+        }
+      }
+    },
+    "constraints": [
+      "The fused strip length always equals m plus n blocks. No fuse may produce a strip whose length disagrees with the two it came from.",
+      "Strips with unlike bases refuse to fuse, and the refusal is surfaced as feedback with a reason rather than raised as an error.",
+      "Rule testing evaluates a parsed expression at sample values instead of string matching, so equivalent wordings both pass and eval is never called.",
+      "The tool runs a stated rule on three unseen pairs before accepting it, and reports which pairs break rather than only whether the rule is right.",
+      "Values beyond 2 to the 53 are held as BigInt so a simplified power can always be printed exactly."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The two strips, the fused row, the conjecture box, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: a strip of 2 twos and a strip of 3 twos sit apart with no total shown. The class commits a count out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Fuse: the strips join into one row, the row is counted, and the single power form 2 to the 5 is written beneath it.",
+          "Break a wrong rule: a to the m times n is put up and run at m equal to 2, n equal to 3, so 32 and 64 stand side by side with the five block row between them."
+        ],
+        "done_when": "Beat 3 has been reached and both totals are on screen beside the counted row. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Two separate strips of 2 and 3 twos, nothing fused, no total shown, the predict pad open on 'You have 2 twos and 3 twos. When you join them, how many twos will there be in total?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "An empty strip adds no factors, so joining it leaves the exponent untouched.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing every join must make the answer bigger, so an empty strip is read as an error."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The law joins strips only when every block carries the same base.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "The law applied across unlike bases, so the exponents are added anyway."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A rule that fits one case is not a rule; the joined row must be counted on pairs it has not seen.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Exponents multiplied instead of added, kept alive by the single pair where both give the same number."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The exponent of a product of like powers is never smaller than either exponent.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing that simplifying a product must shrink the exponent, as cancelling does."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A rule is accepted only after it survives pairs it was not built on.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Accepting a rule because the one case it was invented for happens to work."
+            }
+          ]
+        },
+        "shows": "One worked item: the two strips, the question, then the fused row, the power form and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 2 squared times 2 cubed, 3 to the 4 times 3, a case with letters on the blocks, a case with m equal to 0, and a product of unlike bases.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its two strips already built from the question's own numbers."
+      },
+      "normal": {
+        "shows": "Both strips, the fused row, the conjecture box, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Strips of 2 and 3 twos, unfused, with every control live.",
+        "play_modes": [
+          "REFUSED FUSE: find three pairs of strips that will not join, and say what they have in common.",
+          "EMPTY STRIP: set one strip to no blocks at all and say what the join does to the exponent.",
+          "BREAK MY RULE: type a rule that multiplies the exponents, then find the pairs that break it.",
+          "SAME TOTAL: find three different pairs of counts that fuse to the same exponent."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Add the two exponents to give the exponent of a product of like bases"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge the claim that the exponents multiply on a product of like bases"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Add the exponents and evaluate the resulting single power"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about the boundary and behaviour of the product law"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Add three exponents on one fused row and evaluate the single power"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State why the exponents add on a product of like bases"
+            }
+          ]
+        },
+        "shows": "The item's own strips, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the fused row or the rule test table that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, strips drawn apart, total hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag strip A onto strip B",
+        "feedback": "The count lands as one number and is then written as a single power, so the exponent arrives as the answer to a counting question.",
+        "response": "The two strips fuse into a single row and the row is counted block by block."
+      },
+      {
+        "trigger": "Try to fuse unlike bases",
+        "feedback": "The refusal states that only strips of the same base lay in one row, so the boundary of the law is taught by the refusal rather than by a warning.",
+        "response": "The strips spring apart and stay apart."
+      },
+      {
+        "trigger": "Set m or n",
+        "feedback": "The two lengths are shown separately before fusing, so the student always knows which two numbers are about to be combined.",
+        "response": "That strip redraws at the new length and any fusion is undone."
+      },
+      {
+        "trigger": "Type a general rule",
+        "feedback": "The pairs that break are named, and a rule of the form a to the m times n is run at m equal to 2, n equal to 3 with both totals shown side by side.",
+        "response": "The rule is parsed and run on three unseen pairs against the true fused length."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the fused row open as the explanation; wrong replays the fuse with the student's exponent shown alongside the true one.",
+        "response": "The result exponent or the unlike bases verdict is checked against the tool's own ground truth on the drawn strips."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "base",
+        "m",
+        "n",
+        "fused",
+        "fusedLength",
+        "resultExponent",
+        "sameBase",
+        "useLetters",
+        "ruleText",
+        "ruleTestRows",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setBase(a)",
+          "setM(m)",
+          "setN(n)",
+          "fuse()",
+          "separate()",
+          "setUnlikeBase(b)",
+          "useLetters(on)",
+          "testRule(text)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example fusing a pair a child names or putting up their proposed rule and running it on the spot."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setBase(a)",
+        "setM(m)",
+        "setN(n)",
+        "fuse()",
+        "separate()",
+        "setUnlikeBase(b)",
+        "useLetters(on)",
+        "testRule(text)",
+        "predict(count)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Product Law Deriver",
+      "learn": "Learn · Product Law Deriver",
+      "normal": "Free Play · Product Law Deriver",
+      "practice": "Practice · Product Law Deriver"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S8.T8.C43.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student derives and states the product law by counting factors, and their rule is tested on three unseen pairs before it is accepted.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The empty strip contributes no factors of 3.",
+              "The other strip holds 3 blocks, each one a factor of 3.",
+              "0 plus 3 is 3, so the joined row still holds 3 blocks.",
+              "The row is 3 to the power 3, and its value is 27."
+            ],
+            "answer": "3 to the power 3, that is 27",
+            "method": "Join a strip holding no blocks to a strip of factors and count the row",
+            "category": "Edge Case",
+            "question": "A strip of 3 threes is joined to a strip that holds no blocks at all. What is 3 to the power 0 times 3 to the power 3?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Join a strip holding no blocks to a strip of factors and count the row",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An empty strip adds no factors, so joining it leaves the exponent untouched.",
+            "difficulty": "Easy",
+            "misconception": "Believing every join must make the answer bigger, so an empty strip is read as an error.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The first strip holds 3 blocks, each carrying 2.",
+              "The second strip holds 2 blocks, each carrying 5.",
+              "A row can be counted as one power only when every block carries the same base.",
+              "2 to the power 3 is 8.",
+              "5 to the power 2 is 25.",
+              "8 times 25 is 200, and 200 is not a power of 2."
+            ],
+            "answer": "No: the bases differ, so the exponents cannot be added; the product is 200",
+            "method": "Decide whether two strips of unlike bases may fuse into one power",
+            "category": "Edge Case",
+            "question": "A student joins a strip of 3 twos to a strip of 2 fives and writes 2 to the power 5. Is that right?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Decide whether two strips of unlike bases may fuse into one power",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The law joins strips only when every block carries the same base.",
+            "difficulty": "Medium",
+            "misconception": "The law applied across unlike bases, so the exponents are added anyway.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Adding gives the length of the joined row; multiplying claims a length the row does not have.",
+              "With both counts 2, 2 plus 2 is 4.",
+              "With the same pair, 2 times 2 is 4, so the two agree here.",
+              "With counts 1 and 4, 1 plus 4 is 5.",
+              "With the same pair, 1 times 4 is 4, so they disagree.",
+              "Only the pair 2 and 2 agrees, and one agreeing pair is not a rule."
+            ],
+            "answer": "Only when both counts are 2; every other pair disagrees",
+            "method": "Search for counts where multiplying the exponents agrees with adding them",
+            "category": "Conceptual",
+            "question": "Does multiplying the two exponents ever give the same answer as adding them? Find every pair of counts from 1 to 5 where it does.",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Search for counts where multiplying the exponents agrees with adding them",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule that fits one case is not a rule; the joined row must be counted on pairs it has not seen.",
+            "difficulty": "Medium",
+            "misconception": "Exponents multiplied instead of added, kept alive by the single pair where both give the same number.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "Joining never removes a block; it only puts every block in one row.",
+              "So the joined length is the first count plus the second, and the second is at least 1.",
+              "With counts 4 and 1, 4 plus 1 is 5, which is longer than 4.",
+              "Adding a count of at least 1 always lengthens the row, so no such pair exists."
+            ],
+            "answer": "No: the joined row is always longer than either strip",
+            "method": "Reason about whether joining can ever shorten the row",
+            "category": "Edge Case",
+            "question": "Is there any pair of strips of the same base, each holding at least one block, whose joined row is shorter than the longer of the two?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reason about whether joining can ever shorten the row",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The exponent of a product of like powers is never smaller than either exponent.",
+            "difficulty": "Hard",
+            "misconception": "Believing that simplifying a product must shrink the exponent, as cancelling does.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "For counts 3 and 1 the joined row holds 3 plus 1 is 4 blocks.",
+              "The student's rule claims 3 times 1 is 3 blocks, so it falls one short.",
+              "For counts 4 and 2 the joined row holds 4 plus 2 is 6 blocks.",
+              "The student's rule claims 4 times 2 is 8 blocks, so it runs two long.",
+              "Both unseen pairs break the rule, so the one agreeing case proves nothing."
+            ],
+            "answer": "It breaks on both: the row holds 4 against the rule's 3, and 6 against the rule's 8",
+            "method": "Test a stated rule on pairs it was not built on",
+            "category": "Conceptual",
+            "question": "A student writes the rule a to the m times a to the n equals a to the m times n, and shows it works when both counts are 2. Test it on counts 3 and 1, then on counts 4 and 2.",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test a stated rule on pairs it was not built on",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule is accepted only after it survives pairs it was not built on.",
+            "difficulty": "Hard",
+            "misconception": "Accepting a rule because the one case it was invented for happens to work.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Strip A holds 2 blocks and strip B holds 3 blocks.",
+              "Joining puts every block in one row and removes none.",
+              "2 plus 3 is 5, so the row holds 5 blocks."
+            ],
+            "question": "Strip A holds 2 factors of 2 and strip B holds 3 factors of 2. They fuse into one row. What is the exponent of the single power?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Add the two exponents to give the exponent of a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Strip A holds 4 blocks and strip B holds 2 blocks.",
+              "Joining puts every block in one row and removes none.",
+              "4 plus 2 is 6, so the row holds 6 blocks."
+            ],
+            "question": "Strip A holds 4 factors of 3 and strip B holds 2 factors of 3. They fuse into one row. What is the exponent of the single power?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Add the two exponents to give the exponent of a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Strip A holds 1 blocks and strip B holds 3 blocks.",
+              "Joining puts every block in one row and removes none.",
+              "1 plus 3 is 4, so the row holds 4 blocks."
+            ],
+            "question": "Strip A holds 1 factors of 5 and strip B holds 3 factors of 5. They fuse into one row. What is the exponent of the single power?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Add the two exponents to give the exponent of a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Strip A holds 3 blocks and strip B holds 4 blocks.",
+              "Joining puts every block in one row and removes none.",
+              "3 plus 4 is 7, so the row holds 7 blocks."
+            ],
+            "question": "Strip A holds 3 factors of 7 and strip B holds 4 factors of 7. They fuse into one row. What is the exponent of the single power?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Add the two exponents to give the exponent of a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Strip A holds 5 blocks and strip B holds 2 blocks.",
+              "Joining puts every block in one row and removes none.",
+              "5 plus 2 is 7, so the row holds 7 blocks."
+            ],
+            "question": "Strip A holds 5 factors of 2 and strip B holds 2 factors of 2. They fuse into one row. What is the exponent of the single power?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Add the two exponents to give the exponent of a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 15,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Strip A holds 2 blocks and strip B holds 3 blocks.",
+              "Joining them removes no block and adds none.",
+              "2 plus 3 is 5, so the row holds 5 blocks.",
+              "Multiplying the counts would claim a row of 6 blocks, which counting refuses."
+            ],
+            "question": "Strip A holds 2 factors of 2 and strip B holds 3. A student writes the fused row as 2 to the power 6. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the exponents multiply on a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 2 to the power 5, because the row holds 2 blocks plus 3 blocks."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 2 to the power 6, because the exponents multiply.",
+                  "misconception": "Exponents multiplied instead of added on a product of like bases."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 4 to the power 5, because the bases are multiplied as well.",
+                  "misconception": "Multiplying the bases as well as laying the blocks in one row."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 2 to the power 3, because only the longer strip survives the join.",
+                  "misconception": "Treating the join as a choice between the strips rather than a count of both."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It is 2 to the power 5, because the row holds 2 blocks plus 3 blocks."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Strip A holds 3 blocks and strip B holds 2 blocks.",
+              "Joining them removes no block and adds none.",
+              "3 plus 2 is 5, so the row holds 5 blocks.",
+              "Multiplying the counts would claim a row of 6 blocks, which counting refuses."
+            ],
+            "question": "Strip A holds 3 factors of 3 and strip B holds 2. A student writes the fused row as 3 to the power 6. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the exponents multiply on a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 3 to the power 6, because the exponents multiply.",
+                  "misconception": "Exponents multiplied instead of added on a product of like bases."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 3 to the power 5, because the row holds 3 blocks plus 2 blocks."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 9 to the power 5, because the bases are multiplied as well.",
+                  "misconception": "Multiplying the bases as well as laying the blocks in one row."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 3 to the power 3, because only the longer strip survives the join.",
+                  "misconception": "Treating the join as a choice between the strips rather than a count of both."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "It is 3 to the power 5, because the row holds 3 blocks plus 2 blocks."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "Strip A holds 4 blocks and strip B holds 3 blocks.",
+              "Joining them removes no block and adds none.",
+              "4 plus 3 is 7, so the row holds 7 blocks.",
+              "Multiplying the counts would claim a row of 12 blocks, which counting refuses."
+            ],
+            "question": "Strip A holds 4 factors of 2 and strip B holds 3. A student writes the fused row as 2 to the power 12. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the exponents multiply on a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 2 to the power 12, because the exponents multiply.",
+                  "misconception": "Exponents multiplied instead of added on a product of like bases."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 4 to the power 7, because the bases are multiplied as well.",
+                  "misconception": "Multiplying the bases as well as laying the blocks in one row."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 2 to the power 7, because the row holds 4 blocks plus 3 blocks."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 2 to the power 4, because only the longer strip survives the join.",
+                  "misconception": "Treating the join as a choice between the strips rather than a count of both."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It is 2 to the power 7, because the row holds 4 blocks plus 3 blocks."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "Strip A holds 2 blocks and strip B holds 3 blocks.",
+              "Joining them removes no block and adds none.",
+              "2 plus 3 is 5, so the row holds 5 blocks.",
+              "Multiplying the counts would claim a row of 6 blocks, which counting refuses."
+            ],
+            "question": "Strip A holds 2 factors of 7 and strip B holds 3. A student writes the fused row as 7 to the power 6. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the exponents multiply on a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 7 to the power 6, because the exponents multiply.",
+                  "misconception": "Exponents multiplied instead of added on a product of like bases."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 49 to the power 5, because the bases are multiplied as well.",
+                  "misconception": "Multiplying the bases as well as laying the blocks in one row."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 7 to the power 3, because only the longer strip survives the join.",
+                  "misconception": "Treating the join as a choice between the strips rather than a count of both."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 7 to the power 5, because the row holds 2 blocks plus 3 blocks."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It is 7 to the power 5, because the row holds 2 blocks plus 3 blocks."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "Strip A holds 4 blocks and strip B holds 2 blocks.",
+              "Joining them removes no block and adds none.",
+              "4 plus 2 is 6, so the row holds 6 blocks.",
+              "Multiplying the counts would claim a row of 8 blocks, which counting refuses."
+            ],
+            "question": "Strip A holds 4 factors of 3 and strip B holds 2. The fused row is 3 to the power 8, because the exponents multiply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the exponents multiply on a product of like bases"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: the fused row is 3 to the power 6"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "3 plus 4 is 7, so the fused row holds 7 blocks.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128."
+            ],
+            "question": "A strip of 3 twos fuses with a strip of 4 twos. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Add the exponents and evaluate the resulting single power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 128,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "128"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 2 is 4, so the fused row holds 4 blocks.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81."
+            ],
+            "question": "A strip of 2 threes fuses with a strip of 2 threes. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Add the exponents and evaluate the resulting single power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 81,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "81"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "1 plus 2 is 3, so the fused row holds 3 blocks.",
+              "5 times 5 is 25.",
+              "25 times 5 is 125."
+            ],
+            "question": "A strip of 1 fives fuses with a strip of 2 fives. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Add the exponents and evaluate the resulting single power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 125,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "125"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "4 plus 4 is 8, so the fused row holds 8 blocks.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128.",
+              "128 times 2 is 256."
+            ],
+            "question": "A strip of 4 twos fuses with a strip of 4 twos. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Add the exponents and evaluate the resulting single power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 256,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "256"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 3 is 5, so the fused row holds 5 blocks.",
+              "10 times 10 is 100.",
+              "100 times 10 is 1000.",
+              "1000 times 10 is 10000.",
+              "10000 times 10 is 100000."
+            ],
+            "question": "A strip of 2 tens fuses with a strip of 3 tens. The number the single power stands for is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Add the exponents and evaluate the resulting single power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "100000"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "100000"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "An empty strip contributes no factors of 2.",
+              "0 plus 4 is 4, so the row still holds 4 blocks.",
+              "So multiplying by 2 to the power 0 leaves the power alone."
+            ],
+            "question": "A strip holding no blocks is joined to a strip of 4 twos, and the fused row is still 2 to the power 4.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the boundary and behaviour of the product law"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Fusing needs every block in the row to carry the same base.",
+              "One strip carries 2 on every block and the other carries 5.",
+              "Equal lengths do not make the bases match, so the strips spring apart."
+            ],
+            "question": "A strip of 3 twos and a strip of 3 fives fuse into one row, because the two strips are the same length.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the boundary and behaviour of the product law"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Either way the same blocks end up in one row.",
+              "The count of a row does not depend on which end was laid down first."
+            ],
+            "question": "Joining strip A to strip B gives the same exponent as joining strip B to strip A.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the boundary and behaviour of the product law"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The true length is the first count plus the second.",
+              "With both counts 2, 2 plus 2 is 4.",
+              "With the same pair, 2 times 2 is 4, so the two agree.",
+              "Every other pair of whole counts disagrees."
+            ],
+            "question": "A student multiplies the exponents instead of adding them. On which pair of counts does that wrong rule happen to give the right row length?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the boundary and behaviour of the product law"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "When both counts are 1, because a single block is a single block.",
+                  "misconception": "Assuming the two rules agree at the smallest counts, where adding gives 2 and multiplying gives 1."
+                },
+                {
+                  "id": "B",
+                  "text": "On every pair, because joining and grouping are the same action.",
+                  "misconception": "Reading a joined row and a grid of copies as the same arrangement."
+                },
+                {
+                  "id": "C",
+                  "text": "On no pair at all, because the two rules never agree anywhere.",
+                  "misconception": "Missing the one agreeing pair that keeps the wrong rule alive."
+                },
+                {
+                  "id": "D",
+                  "text": "When both counts are 2, because adding and multiplying both give a row of 4 there."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "When both counts are 2, because adding and multiplying both give a row of 4 there."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Joining never removes a block from either strip.",
+              "So the fused length is the first count plus the second, and both are at least 1.",
+              "Adding a count of at least 1 always lengthens the row."
+            ],
+            "question": "Can the exponent of the fused row ever be smaller than the larger of the two exponents?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the boundary and behaviour of the product law"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because joining only adds blocks to the row and never takes any away."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, whenever one strip is much longer than the other one.",
+                  "misconception": "Expecting a long strip to absorb a short one."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, when the exponents are multiplied rather than added.",
+                  "misconception": "Exponents multiplied instead of added on a product of like bases."
+                },
+                {
+                  "id": "D",
+                  "text": "Only when one strip is empty, because then something is taken away.",
+                  "misconception": "Reading an empty strip as shrinking the row rather than leaving it unchanged."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No, because joining only adds blocks to the row and never takes any away."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 3 is 5.",
+              "5 plus 4 is 9, so the row holds 9 blocks.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128.",
+              "128 times 2 is 256.",
+              "256 times 2 is 512."
+            ],
+            "question": "Three strips of base 2 fuse into one row: 2 twos, then 3 more, then 4 more. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Add three exponents on one fused row and evaluate the single power"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 512,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "512"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 1 is 3.",
+              "3 plus 2 is 5, so the row holds 5 blocks.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81.",
+              "81 times 3 is 243."
+            ],
+            "question": "Three strips of base 3 fuse into one row: 2 threes, then 1 more, then 2 more. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Add three exponents on one fused row and evaluate the single power"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 243,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "243"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "1 plus 1 is 2.",
+              "2 plus 2 is 4, so the row holds 4 blocks.",
+              "5 times 5 is 25.",
+              "25 times 5 is 125.",
+              "125 times 5 is 625."
+            ],
+            "question": "Three strips of base 5 fuse into one row: 1 fives, then 1 more, then 2 more. What number does the single power stand for?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Add three exponents on one fused row and evaluate the single power"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 625,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "625"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The fused exponent is the first count plus the second.",
+              "The fused exponents are 3 for 2 to the power 1 times 2 to the power 2, 5 for 2 to the power 2 times 2 to the power 3, 6 for 2 to the power 4 times 2 to the power 2, 8 for 2 to the power 3 times 2 to the power 5."
+            ],
+            "question": "Put these products in order of their fused exponent, smallest first: 2 to the power 4 times 2 to the power 2; 2 to the power 1 times 2 to the power 2; 2 to the power 3 times 2 to the power 5; 2 to the power 2 times 2 to the power 3.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Add three exponents on one fused row and evaluate the single power"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "2 to the power 1 times 2 to the power 2",
+                  "2 to the power 2 times 2 to the power 3",
+                  "2 to the power 4 times 2 to the power 2",
+                  "2 to the power 3 times 2 to the power 5"
+                ]
+              }
+            },
+            "final_answer": "2 to the power 1 times 2 to the power 2, 2 to the power 2 times 2 to the power 3, 2 to the power 4 times 2 to the power 2, 2 to the power 3 times 2 to the power 5"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The fused exponent is the first count plus the second.",
+              "The fused exponents are 2 for 3 to the power 1 times 3 to the power 1, 4 for 3 to the power 2 times 3 to the power 2, 5 for 3 to the power 4 times 3 to the power 1, 7 for 3 to the power 3 times 3 to the power 4."
+            ],
+            "question": "Put these products in order of their fused exponent, smallest first: 3 to the power 3 times 3 to the power 4; 3 to the power 1 times 3 to the power 1; 3 to the power 4 times 3 to the power 1; 3 to the power 2 times 3 to the power 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Add three exponents on one fused row and evaluate the single power"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "3 to the power 1 times 3 to the power 1",
+                  "3 to the power 2 times 3 to the power 2",
+                  "3 to the power 4 times 3 to the power 1",
+                  "3 to the power 3 times 3 to the power 4"
+                ]
+              }
+            },
+            "final_answer": "3 to the power 1 times 3 to the power 1, 3 to the power 2 times 3 to the power 2, 3 to the power 4 times 3 to the power 1, 3 to the power 3 times 3 to the power 4"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Joining two strips of the same base puts every block in one row.",
+              "The row length is the first count plus the second, which is why the exponents add."
+            ],
+            "question": "In one sentence, say what happens to the exponents when two powers of the same base are multiplied.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents add on a product of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the exponents add",
+                  "add the exponents",
+                  "the exponents are added",
+                  "the first count plus the second"
+                ]
+              }
+            },
+            "final_answer": "The exponents add, because the fused row holds both counts of blocks"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Joining two strips of the same base puts every block in one row.",
+              "The row length is the first count plus the second, which is why the exponents add."
+            ],
+            "question": "A classmate says the exponents multiply on a product of like bases. Say what the fused row actually shows.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents add on a product of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the exponents add",
+                  "add the exponents",
+                  "the exponents are added",
+                  "the first count plus the second"
+                ]
+              }
+            },
+            "final_answer": "The exponents add, because the fused row holds both counts of blocks"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Joining two strips of the same base puts every block in one row.",
+              "The row length is the first count plus the second, which is why the exponents add."
+            ],
+            "question": "Complete the sentence: when two strips of the same base fuse, the exponent of the single power is ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents add on a product of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the exponents add",
+                  "add the exponents",
+                  "the exponents are added",
+                  "the first count plus the second"
+                ]
+              }
+            },
+            "final_answer": "The exponents add, because the fused row holds both counts of blocks"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Joining two strips of the same base puts every block in one row.",
+              "The row length is the first count plus the second, which is why the exponents add."
+            ],
+            "question": "Which of these are true of the product law for powers of the same base? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents add on a product of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the two exponents are multiplied",
+                  "misconception": "Exponents multiplied instead of added on a product of like bases."
+                },
+                {
+                  "id": "B",
+                  "text": "the bases are multiplied as well as the strips joining",
+                  "misconception": "Multiplying the bases as well as laying the blocks in one row."
+                },
+                {
+                  "id": "C",
+                  "text": "the two exponents are added"
+                },
+                {
+                  "id": "D",
+                  "text": "the bases must match before the strips fuse"
+                },
+                {
+                  "id": "E",
+                  "text": "joining a strip of no blocks leaves the exponent unchanged"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the two exponents are added; the bases must match before the strips fuse; joining a strip of no blocks leaves the exponent unchanged"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Joining two strips of the same base puts every block in one row.",
+              "The row length is the first count plus the second, which is why the exponents add."
+            ],
+            "question": "Which of these would show that a stated rule for products is wrong? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why the exponents add on a product of like bases"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a row too long to fit inside the panel",
+                  "misconception": "Confusing a drawing limit with a mathematical fault."
+                },
+                {
+                  "id": "B",
+                  "text": "a pair of counts where the rule disagrees with the counted row"
+                },
+                {
+                  "id": "C",
+                  "text": "a case with unlike bases that the rule joins anyway"
+                },
+                {
+                  "id": "D",
+                  "text": "a case where the rule makes the row shorter than one of the strips"
+                },
+                {
+                  "id": "E",
+                  "text": "a pair of counts where the rule happens to agree",
+                  "misconception": "Taking one agreeing case as proof that a rule holds."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a pair of counts where the rule disagrees with the counted row; a case with unlike bases that the rule joins anyway; a case where the rule makes the row shorter than one of the strips"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "fuses the two strips into one row and counts it",
+        "control": "Drag strip A onto strip B"
+      },
+      {
+        "effect": "sets the length of the first strip",
+        "control": "Set m, 1 to 6"
+      },
+      {
+        "effect": "sets the length of the second strip",
+        "control": "Set n, 1 to 6"
+      },
+      {
+        "effect": "replaces the numbers with a letter so the case becomes a claim",
+        "control": "Letters on the blocks"
+      },
+      {
+        "effect": "runs the typed rule on three unseen pairs and names the ones that break",
+        "control": "Rule entry box and Test my rule"
+      },
+      {
+        "effect": "checks the result exponent or the unlike bases verdict and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not write the single power form or state the total while a prediction is still open. The fused count IS the answer.",
+      "scene": "Two horizontal strips of factor blocks with a visible gap between them, each block carrying the base. Strip A takes the primary accent and strip B the second, and the fused row keeps both colours so the join is still visible after it has happened.",
+      "layout": "Strips fill the main panel one above the other before fusing and become one row after. The power form sits directly beneath the row and the conjecture box under that. On a 390 px frame the fused row wraps rather than shrinking blocks.",
+      "readouts": [
+        "m and n, always on screen",
+        "The fused length, live once the prediction has been committed",
+        "The single power form, and the rule test rows once a rule has been typed"
+      ],
+      "animations": [
+        "Fuse: strip B slides into contact with strip A over 220 ms and the gap closes, then the row counts off block by block, which is what makes m plus n a count rather than a rule.",
+        "Refused fuse: unlike bases spring apart over 200 ms with the reason stated, so an illegal join is answered rather than silently undone.",
+        "Wrong rule contrast: the wrong rule's total drops in beside the true total with the counted row between them, so the disagreement is a picture and not a verdict."
+      ],
+      "scale_rule": "Block size is derived from the panel width and m plus n so every base glyph stays at least 16 px; above 12 blocks the row wraps to a second line carrying the running count rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The strips have to be joined and counted before m plus n is written, or the law is a rule about symbols and the unlike bases case has nothing standing in its way"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "a to the m times a to the n is a to the m plus n, because joining the strips lays m plus n factors in one row",
+      "Joining changes no block, so the count is the only thing the law reports",
+      "Multiplying the exponents would claim m times n blocks, and the row can be counted to show it holds no such number",
+      "The bases must match before the strips fuse at all, so no law joins the exponents of unlike bases"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the base and both exponents out of the question text (the base described as the repeated number, and the two raised powers being multiplied). When the question offers two different bases, set them both and leave the strips unfusable, because that is the item. The strips drawn must carry every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "base, and the second base when the item is an unlike bases trap",
+        "m and n, the two strip lengths",
+        "useLetters, on when the question is stated generally"
+      ],
+      "sceneless_rule": "A general claim with no exponents in it ('why do the exponents add and not multiply?') has nothing to fuse. Render an authored, self consistent case that exhibits the claim, in this tool 2 squared times 2 cubed fused to a five block row with 2 to the 6 shown beside it as a six block row, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "m",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 6",
+        "affects": "the length of the first strip",
+        "default": 2
+      },
+      {
+        "name": "n",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 6",
+        "affects": "the length of the second strip",
+        "default": 3
+      },
+      {
+        "name": "base",
+        "step": 1,
+        "type": "number",
+        "range": "2 to 10",
+        "affects": "the number printed on every block",
+        "default": 2
+      },
+      {
+        "name": "useLetters",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether blocks carry a letter instead of a number",
+        "default": false
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S8.T8.C43",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read how many blocks sit on each strip. 2. Predict how many blocks the joined row will hold. 3. Drag one strip onto the other and count the fused row. 4. Read the single power form written beneath the row. 5. Try to fuse two strips with different bases and read the reason they refuse. 6. Type a rule for the joined count and test it on the unseen pairs. 7. Turn the blocks to letters and say whether your rule still holds. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S8.T8.C43.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S8.T8.C43.2D1', toolKey: 'product_law_deriver' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S8.T8.C43.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

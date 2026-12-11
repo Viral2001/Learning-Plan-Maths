@@ -1,0 +1,166 @@
+{
+  "id": "M2.S18.T18.C77.2D1",
+  "type": "2d_tool",
+  "title": "Nines and Ones: Remainders by 9",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Checking Divisibility Quickly). Split blocks into nines and one. Find the remainder. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_nines_blocks",
+  "tool_name": "Nines and Ones: Remainders by 9",
+  "concept_id": "M2.S18.T18.C77",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Nines and Ones: Remainders by 9. Split blocks into nines and one. Find the remainder. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Each place value is a block of nines plus one: 10 is 9 + 1, 100 is 99 + 1, 1000 is 999 + 1. The nines divide exactly by 9, so the ones left over, one for each unit of each digit, add up to the digit sum and give the remainder on division by 9 or 3.",
+    "title": "Nines and Ones: Remainders by 9",
+    "screen": "A number shown as place value blocks. Splitting a block separates its nines from its single one; the loose ones gather in a tray where groups of nine can be removed until the remainder is left.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_nines_blocks",
+    "feedback": [
+      "A wrong remainder shows the tray with the groups of nine still to remove.",
+      "Each split block shows its nines and its one.",
+      "The digit sum is shown next to the tray after each card."
+    ],
+    "done_when": "All six cards are done with each remainder found from the tray.",
+    "challenges": [
+      "427: split the blocks and find the remainder on division by 9.",
+      "7309: how many loose ones are there, and what is left after removing nines?",
+      "99009: why are there no loose ones left?",
+      "Make a number with remainder 5 on division by 9.",
+      "Is 123456 divisible by 3? Use the tray.",
+      "Why is 109 not divisible by 9 even though it ends in 9?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What is left over when 10 or 100 is divided by 9?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Split each block: how many loose ones does each digit give?"
+      },
+      {
+        "rung": "specific",
+        "text": "The loose ones add up to the digit sum; take away nines from that."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The remainder is shown from the tray, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "number",
+      "splitBlocks",
+      "trayOnes",
+      "divisor",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Type a number and split each block into nines and ones.",
+      "Gather the loose ones in the tray and remove groups of nine.",
+      "Read the remainder and compare it with the digit sum.",
+      "Switch the divisor to 3 and repeat."
+    ],
+    "misconceptions": [
+      "M_LAST_DIGIT_9"
+    ],
+    "tool_questions": [
+      "427: split the blocks and find the remainder on division by 9.",
+      "7309: how many loose ones are there, and what is left after removing nines?",
+      "99009: why are there no loose ones left?",
+      "Make a number with remainder 5 on division by 9.",
+      "Is 123456 divisible by 3? Use the tray.",
+      "Why is 109 not divisible by 9 even though it ends in 9?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S18.T18.C77",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Each place value is a block of nines plus one: 10 is 9 + 1, 100 is 99 + 1, 1000 is 999 + 1. The nines divide exactly by 9, so the ones left over, one for each unit of each digit, add up to the digit sum and give the remainder on division by 9 or 3.",
+  "toolId": "M2.S18.T18.C77.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S18.T18.C77.2D1', toolKey: 'nines_and_ones' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S18.T18.C77.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,2701 @@
+{
+  "id": "M4.S24.T24.C91.2D1",
+  "type": "2d_tool",
+  "title": "Ratio Sharer",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (Sharing and Units). Cut the bar into equal parts. Share it in a ratio. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_ratio_sharer",
+  "tool_name": "Ratio Sharer",
+  "concept_id": "M4.S24.T24.C91",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Ratio Sharer. Cut the bar into equal parts. Share it in a ratio. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the total bar whole and asks how many equal parts are needed to share it in the ratio 2 to 3. Beat 2 splits it into five equal parts and groups them 2 and 3, with each share computed from the part value. Beat 3 runs the wrong route, splitting into two parts named 2 and 3, and the shares fail to add to the total. The agent advances with next() / prev() / gotoStep and can compose a beat with setParts, groupParts, showWrongRoute and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the total and the ratio from its own numbers, shows the question, then reveals the equal parts, the groups and the shares together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets the total and the ratio, splits the bar into any number of parts, drags the group divider, and types each share. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own bar. Share a total in a ratio, share in a three part ratio, or find the total from one share. Scored, with a star finish and a Review phase that walks every item showing the student's shares, the correct ones and the part value that settles them."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class shares an amount in a two term ratio by cutting it into two pieces, and the bar is asked whether the pieces add back up",
+      "setting": "A single horizontal bar across the working ground, labelled with its total and waiting to be divided",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's shares, the correct ones, and the part value that explains them."
+      },
+      "whatYouLearned": [
+        "Sharing in the ratio m to n needs m plus n equal parts",
+        "The part value is the total divided by the sum of the terms",
+        "Each share is its own count of parts times the part value",
+        "Shares that do not add back to the total show the part count was wrong"
+      ]
+    },
+    "inputs": [
+      "the total to be shared",
+      "the ratio, with two or three terms",
+      "how many equal parts the bar has been split into"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the part count",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the part count",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit how many equal parts are needed, before the bar is cut",
+        "onScreen": "A single horizontal bar labelled with the total, divided into equal segments with tick separators. A group divider sits between segments, and each group is tinted in its own accent with its share value printed beneath. The wrong route is drawn as a second bar with visibly unequal parts. Predict: the bar is whole and unsplit. The class commits how many equal parts are needed to share it in the ratio 2 to 3, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The total and the ratio, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Split and group"
+        ],
+        "title": "Split and group",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch equal parts made first and then grouped by the two terms",
+        "onScreen": "The total bar, the equal parts, the group divider, the share readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Split and group: the bar divides into five equal parts and the divider groups them 2 and 3, giving 480 and 720.",
+        "animation": "Group: the divider snaps between segments and both groups tint, so the ratio becomes a pair of counts.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The part count and the part value, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Take the wrong route"
+        ],
+        "title": "Take the wrong route",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch a two piece split leave shares that do not add back to the total",
+        "onScreen": "The total bar, the equal parts, the group divider, the share readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Wrong route: the bar is split into two parts named 2 and 3 instead, and the shares fail to add to 1200.",
+        "animation": "Wrong route failure: the two unequal shares are summed on screen and the running total stops short of the bar, which is the refutation as arithmetic.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Each share, once the groups are set; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "1000 rupees is shared in the ratio 1 to 1. A student divides by 2 because there are two names in the ratio, and gets it right. Has the student used a rule that works?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The wrong route and the right route agree exactly when every term is 1.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the bar, the question, then the equal parts, the groups and the shares together.",
+        "animation": "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The terms of the ratio are 1 and 1. | 1 plus 1 is 2, so the share really does need 2 equal parts. | 1000 divided by 2 is 500, so each share is 500 rupees. | The two routes agree here only because the terms add to the number of terms. | In the ratio 2 to 3 the terms add to 5 while there are still only two of them. Answer: It works here only because 1 plus 1 is 2; the rule is to divide by the sum of the terms"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A student shares 1500 rupees in the ratio 2 to 3 by dividing by 2, then taking 2 parts and 3 parts. What goes wrong?"
+        ],
+        "title": "ML2 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Shares that do not add back to the total prove the part count was wrong.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the bar, the question, then the equal parts, the groups and the shares together.",
+        "animation": "Group: the divider snaps between segments and both groups tint, so the ratio becomes a pair of counts.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Dividing by 2 makes a part worth 750 rupees. | 2 parts of that size come to 1500 rupees. | 3 parts of that size come to 2250 rupees. | Those two shares add to 3750, which is far more than there is to share. | The right count is the sum of the terms, so 1500 divided by 5 is 300. | That gives shares of 600 and 900, which do add to 1500. Answer: The shares come to 3750 instead of 1500; the correct shares are 600 and 900"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "1000 rupees is shared in the ratio 3 to 4. The part value is not a whole number of rupees. Is the share impossible?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An exact fraction keeps the shares adding to the total; rounding would break it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the bar, the question, then the equal parts, the groups and the shares together.",
+        "animation": "Wrong route failure: the two unequal shares are summed on screen and the running total stops short of the bar, which is the refutation as arithmetic.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 3 plus 4 is 7, so the bar needs 7 equal parts. | 1000 divided by 7 is not a whole number of rupees. | The part value is kept exactly as 1000 over 7. | The first share is 3000 over 7 and the second is 4000 over 7. | Those two add to 7000 over 7, which is exactly 1000. Answer: No: the shares are 3000 over 7 and 4000 over 7, which add to 1000"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "900 rupees is shared in the ratio 3 to 0. Is that a legal share, and what does each person get?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A zero term takes no parts, and the shares still add to the total.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the bar, the question, then the equal parts, the groups and the shares together.",
+        "animation": "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 3 plus 0 is 3, so the bar is cut into 3 equal parts. | 900 divided by 3 is 300, so each part is worth 300 rupees. | The first share takes all 3 parts, which is 900 rupees. | The second share takes 0 parts, which is nothing. | The two shares still add to the total, so the method has not broken. Answer: Legal: 900 rupees and nothing"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Two people share an amount in the ratio 4 to 7 and the smaller share is 640 rupees. Why can the usual routine not be run straight through, and what is the total?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The part value is the hinge of the method, so the reasoning runs either way through it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the bar, the question, then the equal parts, the groups and the shares together.",
+        "animation": "Group: the divider snaps between segments and both groups tint, so the ratio becomes a pair of counts.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The usual routine starts from the total, and here the total is what is missing. | The smaller share is 4 parts, so the part value comes first. | 640 divided by 4 is 160, so one part is worth 160 rupees. | 4 plus 7 is 11, so the whole is 11 parts. | 11 times 160 is 1760. Answer: 1760 rupees, found by recovering the part value first"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Share a total in a two term ratio and give the first share. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Group: the divider snaps between segments and both groups tint, so the ratio becomes a pair of counts.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge a share that cuts the total into as many parts as there are terms. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Wrong route failure: the two unequal shares are summed on screen and the running total stops short of the bar, which is the refutation as arithmetic.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Share a total in a three term ratio and give the middle share. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge whether a stated number of equal parts fits the ratio. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Group: the divider snaps between segments and both groups tint, so the ratio becomes a pair of counts.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Recover the total from one share and the ratio. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Wrong route failure: the two unequal shares are summed on screen and the running total stops short of the bar, which is the refutation as arithmetic.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State how many equal parts a ratio share needs. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Set the number of equal parts",
+            "action": "divides the bar into equal segments and computes the part value"
+          },
+          {
+            "label": "Drag the group divider",
+            "action": "groups the parts by the ratio and computes each share"
+          },
+          {
+            "label": "Type each share",
+            "action": "checks the entry against the value the part count gives"
+          },
+          {
+            "label": "Try the wrong route",
+            "action": "splits into as many parts as terms so its failure can be watched"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the shares or the recovered total and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's shares, the correct ones, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The bar, the parts, the divider, the share readouts, every control, no score and no question. A whole bar at 1200 with the ratio 2 to 3 and every control live.",
+        "animation": "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Sharing in the ratio m to n means m parts to one share and n to the other, out of m plus n equal parts in total.",
+      "statement": "To divide a total in a given ratio, first split it into as many equal parts as the ratio terms add to, then give each share its number of parts. The total number of parts is the sum of the terms, not the number of terms, which is why a two term ratio rarely means splitting into two.",
+      "prerequisites": [
+        "equal parts of a whole",
+        "reading a ratio as a comparison of parts"
+      ],
+      "misconceptions": [
+        "Dividing by the number of ratio terms rather than by the sum of the terms.",
+        "Sharing by the difference between the terms."
+      ],
+      "why_it_is_true": "Every part must be the same size, or the shares would not be in the stated ratio. If one share is m parts and the other is n, then together they are m plus n parts, and those parts make up the whole. So the part value is the total divided by m plus n, and each share follows. Splitting into two parts named 2 and 3 makes parts of different sizes, which is why the shares then fail to add to the total.",
+      "worked_numbers": [
+        "1200 in the ratio 2 to 3 needs 5 equal parts of 240, giving 480 and 720.",
+        "The wrong route splits into two parts and the shares do not add to 1200.",
+        "1200 in the ratio 1 to 2 to 3 needs 6 parts of 200, giving 200, 400 and 600."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Prize money divided between two teams by the points they scored",
+        "A bag of sweets shared between three children by age",
+        "Rent split between flatmates by the number of nights each stayed",
+        "A day divided between study and play in a stated ratio",
+        "Sand and cement measured out of a fixed volume of mortar",
+        "Seats on a bus allotted to two classes in a stated ratio",
+        "A length of ribbon cut into pieces in a stated ratio",
+        "Profit shared between two partners by what each put in",
+        "Homework time split between two subjects in a stated ratio"
+      ],
+      "textbook": [
+        "The counters shared between two people, first equally and then in a stated ratio",
+        "Dividing a sum of money into two parts in a stated ratio",
+        "The acid and water solution split out of a bottle of known volume in a stated ratio",
+        "The blue and yellow paint measured out of a required total in a stated ratio",
+        "The rice and urad dal cups measured out of a required number of cups",
+        "The general argument that splits a total into m plus n groups and sizes each group"
+      ]
+    },
+    "toolName": "Ratio Sharer",
+    "placement": {
+      "beat": "Share",
+      "where": "Where a ratio is used to split rather than to compare. The equal part is the object the whole method rests on."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the part count",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Split and group",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Take the wrong route",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The wrong route and the right route agree exactly when every term is 1.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Shares that do not add back to the total prove the part count was wrong.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "An exact fraction keeps the shares adding to the total; rounding would break it.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A zero term takes no parts, and the shares still add to the total.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The part value is the hinge of the method, so the reasoning runs either way through it.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "groupParts": [
+        "2 and 3",
+        "1 and 1",
+        "3 and 4",
+        "1 and 2 and 3"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setTerm": {
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setParts": {
+          "max": 24,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setTotal": {
+          "max": 10000,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "typeShare": {
+          "max": 10000,
+          "min": 0,
+          "step": 1,
+          "integer": false
+        }
+      },
+      "showWrongRoute": [
+        "on",
+        "off"
+      ],
+      "highlightTargets": [
+        "bar",
+        "segment",
+        "groupDivider",
+        "partValueReadout",
+        "shareReadout",
+        "wrongRouteBar",
+        "shortfallReadout",
+        "totalLabel",
+        "predictionPad"
+      ],
+      "groupPartsOutcomes": {
+        "1 and 1": "two equal parts, the one case where the wrong route agrees with the right one",
+        "2 and 3": "five equal parts grouped two against three, the opening share",
+        "3 and 4": "seven equal parts, chosen so the part value need not be whole",
+        "1 and 2 and 3": "six equal parts grouped across three shares, so the rule is seen not to be a two term trick"
+      },
+      "showWrongRouteOutcomes": {
+        "on": "a second bar is drawn split into as many pieces as there are terms, with the shortfall printed",
+        "off": "only the correct route is drawn"
+      }
+    },
+    "answer_key": {
+      "worked": "1200 shared in the ratio 2 to 3 needs 5 equal parts of 240, so the shares are 480 and 720.",
+      "practice": "Computed per item at runtime from the drawn bar: the part value and every share as an exact fraction, or the total when a share is given.",
+      "precision": "Exact rational arithmetic. When the total does not divide evenly the tool keeps fractions and says so rather than rounding silently.",
+      "ground_truth": "partValue(total, terms) = total divided by the sum of the terms, exactly. shares(total, terms) = each term times the part value. totalFromShare(share, term, terms) = share divided by term times the sum of the terms."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A total that does not divide evenly",
+        "tool_behaviour": "Fractions are kept and the tool says the part value is not a whole number, rather than rounding and producing shares that do not add to the total."
+      },
+      {
+        "case": "A three term ratio",
+        "tool_behaviour": "Handled by the same rule, with the sum of all three terms as the part count, so the method is seen not to be a two term trick."
+      },
+      {
+        "case": "The wrong route",
+        "tool_behaviour": "Available on purpose, and its shares visibly fail to add to the total. The failure is the argument and is never hidden."
+      },
+      {
+        "case": "The reverse problem",
+        "tool_behaviour": "One share is given and the total is unknown, which cannot be solved by the forward routine and forces reasoning back through the part value."
+      },
+      {
+        "case": "A ratio term of zero",
+        "tool_behaviour": "Allowed, giving that share nothing, and the tool states it rather than blocking, since it is a legitimate if unusual case."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 10000,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "terms": {
+          "type": "number[]",
+          "default": "[2, 3]",
+          "description": "The ratio terms, two or three of them."
+        },
+        "total": {
+          "type": "number",
+          "default": "1200",
+          "description": "The amount being shared, clamped 0 to 10000."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'share', total:number, terms:number[]} | {kind:'reverse', share:number, termIndex:number, terms:number[]} | {kind:'how_many_parts', terms:number[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showWrongRoute": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Offer the common wrong split into as many parts as there are terms, so its failure can be watched."
+        }
+      }
+    },
+    "constraints": [
+      "All parts are equal in length and the parts always sum to the total, enforced by construction rather than checked afterwards.",
+      "Exact rational arithmetic; when the total does not divide evenly the tool keeps fractions and says so rather than rounding silently.",
+      "The wrong route is available and its shares are shown failing to add to the total, because watching it fail is the argument.",
+      "The reverse problem is solved from the part value, so the forward routine cannot be applied blindly.",
+      "The bar is capped at 24 drawn parts, above which the parts are grouped with a stated multiplier so they stay countable."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The total bar, the equal parts, the group divider, the share readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the bar is whole and unsplit. The class commits how many equal parts are needed to share it in the ratio 2 to 3, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Split and group: the bar divides into five equal parts and the divider groups them 2 and 3, giving 480 and 720.",
+          "Wrong route: the bar is split into two parts named 2 and 3 instead, and the shares fail to add to 1200."
+        ],
+        "done_when": "Beat 3 has been reached and the wrong route's failure is on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A whole bar labelled 1200 with the ratio 2 to 3 stated and no parts drawn, the predict pad open on 'Share 1200 rupees in the ratio 2 to 3. How many equal parts do you need first?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The wrong route and the right route agree exactly when every term is 1.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Shares that do not add back to the total prove the part count was wrong.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+            },
+            {
+              "slot": "ML3",
+              "tests": "An exact fraction keeps the shares adding to the total; rounding would break it.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a ratio share only works when the total divides evenly."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A zero term takes no parts, and the shares still add to the total.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing every named share must receive something for a ratio to be legal."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The part value is the hinge of the method, so the reasoning runs either way through it.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the method only runs forwards from a known total."
+            }
+          ]
+        },
+        "shows": "One worked item: the bar, the question, then the equal parts, the groups and the shares together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 1200 in 2 to 3, 1200 in 1 to 2 to 3, a total that does not divide evenly, the reverse problem, and the wrong route.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its bar already labelled from the question's own total."
+      },
+      "normal": {
+        "shows": "The bar, the parts, the divider, the share readouts, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A whole bar at 1200 with the ratio 2 to 3 and every control live.",
+        "play_modes": [
+          "ADD THEM BACK: try the wrong route on three totals and record how far the shares land from the bar.",
+          "ZERO TERM: share an amount in a ratio with a zero in it and say why the bar still fills.",
+          "EXACT FRACTION: find a total the part count does not divide, and check the two shares still add up.",
+          "WORK BACKWARDS: hide the total, give a classmate one share and the ratio, and see if they can recover it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Share a total in a two term ratio and give the first share"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge a share that cuts the total into as many parts as there are terms"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Share a total in a three term ratio and give the middle share"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge whether a stated number of equal parts fits the ratio"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Recover the total from one share and the ratio"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State how many equal parts a ratio share needs"
+            }
+          ]
+        },
+        "shows": "The item's own bar, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's shares, the correct ones, and the part value that explains them.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, bar whole, shares hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Set the number of equal parts",
+        "feedback": "A part count that is not the sum of the terms leaves the groups unable to match the ratio, which the tool states.",
+        "response": "The bar divides into that many equal segments and the part value is computed."
+      },
+      {
+        "trigger": "Drag the group divider",
+        "feedback": "The two group sizes are printed as counts of parts, so the ratio is read off the picture.",
+        "response": "The parts split into groups and each group's value is computed from the part value."
+      },
+      {
+        "trigger": "Type each share",
+        "feedback": "A share that does not follow from the part value is shown against it, so the error is located in the method.",
+        "response": "The entry is checked against the group's computed value."
+      },
+      {
+        "trigger": "Try the wrong route",
+        "feedback": "The shares fail to add to the total and the shortfall is printed, so the route is refuted by arithmetic.",
+        "response": "The bar splits into as many parts as there are terms, with unequal sizes."
+      },
+      {
+        "trigger": "Solve the reverse problem",
+        "feedback": "The tool asks for the part value first, so the reasoning runs backwards through the same object.",
+        "response": "One share is given and the part value must be recovered before the total."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "total",
+        "terms",
+        "partCount",
+        "partValue",
+        "groups",
+        "shares",
+        "typedShares",
+        "showWrongRoute",
+        "wrongRouteShortfall",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setTotal(t)",
+          "setTerms(list)",
+          "setParts(n)",
+          "groupParts(sizes)",
+          "showWrongRoute(on)",
+          "reverseProblem(share, index)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example splitting into a part count a child names and letting the totals answer."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setTotal(t)",
+        "setTerms(list)",
+        "setParts(n)",
+        "groupParts(sizes)",
+        "showWrongRoute(on)",
+        "reverseProblem(share, index)",
+        "typeShare(index, value)",
+        "predict(parts)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Ratio Sharer",
+      "learn": "Learn · Ratio Sharer",
+      "normal": "Free Play · Ratio Sharer",
+      "practice": "Practice · Ratio Sharer"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S6.T6.C26.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student divides an amount in a stated ratio using equal parts and explains why the total number of parts matters.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The terms of the ratio are 1 and 1.",
+              "1 plus 1 is 2, so the share really does need 2 equal parts.",
+              "1000 divided by 2 is 500, so each share is 500 rupees.",
+              "The two routes agree here only because the terms add to the number of terms.",
+              "In the ratio 2 to 3 the terms add to 5 while there are still only two of them."
+            ],
+            "answer": "It works here only because 1 plus 1 is 2; the rule is to divide by the sum of the terms",
+            "method": "Compare the part count route with the term count route on a ratio of equal terms",
+            "category": "Edge Case",
+            "question": "1000 rupees is shared in the ratio 1 to 1. A student divides by 2 because there are two names in the ratio, and gets it right. Has the student used a rule that works?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Compare the part count route with the term count route on a ratio of equal terms",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The wrong route and the right route agree exactly when every term is 1.",
+            "difficulty": "Easy",
+            "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Dividing by 2 makes a part worth 750 rupees.",
+              "2 parts of that size come to 1500 rupees.",
+              "3 parts of that size come to 2250 rupees.",
+              "Those two shares add to 3750, which is far more than there is to share.",
+              "The right count is the sum of the terms, so 1500 divided by 5 is 300.",
+              "That gives shares of 600 and 900, which do add to 1500."
+            ],
+            "answer": "The shares come to 3750 instead of 1500; the correct shares are 600 and 900",
+            "method": "Refute the term count route by adding the shares back up",
+            "category": "Conceptual",
+            "question": "A student shares 1500 rupees in the ratio 2 to 3 by dividing by 2, then taking 2 parts and 3 parts. What goes wrong?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Refute the term count route by adding the shares back up",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Shares that do not add back to the total prove the part count was wrong.",
+            "difficulty": "Medium",
+            "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "3 plus 4 is 7, so the bar needs 7 equal parts.",
+              "1000 divided by 7 is not a whole number of rupees.",
+              "The part value is kept exactly as 1000 over 7.",
+              "The first share is 3000 over 7 and the second is 4000 over 7.",
+              "Those two add to 7000 over 7, which is exactly 1000."
+            ],
+            "answer": "No: the shares are 3000 over 7 and 4000 over 7, which add to 1000",
+            "method": "Share a total that the part count does not divide evenly",
+            "category": "Edge Case",
+            "question": "1000 rupees is shared in the ratio 3 to 4. The part value is not a whole number of rupees. Is the share impossible?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Share a total that the part count does not divide evenly",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An exact fraction keeps the shares adding to the total; rounding would break it.",
+            "difficulty": "Medium",
+            "misconception": "Believing a ratio share only works when the total divides evenly.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "3 plus 0 is 3, so the bar is cut into 3 equal parts.",
+              "900 divided by 3 is 300, so each part is worth 300 rupees.",
+              "The first share takes all 3 parts, which is 900 rupees.",
+              "The second share takes 0 parts, which is nothing.",
+              "The two shares still add to the total, so the method has not broken."
+            ],
+            "answer": "Legal: 900 rupees and nothing",
+            "method": "Share a total in a ratio one of whose terms is zero",
+            "category": "Edge Case",
+            "question": "900 rupees is shared in the ratio 3 to 0. Is that a legal share, and what does each person get?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Share a total in a ratio one of whose terms is zero",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A zero term takes no parts, and the shares still add to the total.",
+            "difficulty": "Hard",
+            "misconception": "Believing every named share must receive something for a ratio to be legal.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The usual routine starts from the total, and here the total is what is missing.",
+              "The smaller share is 4 parts, so the part value comes first.",
+              "640 divided by 4 is 160, so one part is worth 160 rupees.",
+              "4 plus 7 is 11, so the whole is 11 parts.",
+              "11 times 160 is 1760."
+            ],
+            "answer": "1760 rupees, found by recovering the part value first",
+            "method": "Recover the total from one share by working back through the part value",
+            "category": "Conceptual",
+            "question": "Two people share an amount in the ratio 4 to 7 and the smaller share is 640 rupees. Why can the usual routine not be run straight through, and what is the total?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Recover the total from one share by working back through the part value",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The part value is the hinge of the method, so the reasoning runs either way through it.",
+            "difficulty": "Hard",
+            "misconception": "Believing the method only runs forwards from a known total.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 5 is 7, so the money is cut into 7 equal parts.",
+              "1400 divided by 7 is 200, so one part is worth 200 rupees.",
+              "The first share takes 2 of those parts.",
+              "2 times 200 is 400."
+            ],
+            "question": "1400 rupees is shared in the ratio 2 to 5. What is the first share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Share a total in a two term ratio and give the first share"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 400,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "400"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "3 plus 5 is 8, so the money is cut into 8 equal parts.",
+              "960 divided by 8 is 120, so one part is worth 120 rupees.",
+              "The first share takes 3 of those parts.",
+              "3 times 120 is 360."
+            ],
+            "question": "960 rupees is shared in the ratio 3 to 5. What is the first share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Share a total in a two term ratio and give the first share"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 360,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "360"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "1 plus 2 is 3, so the money is cut into 3 equal parts.",
+              "720 divided by 3 is 240, so one part is worth 240 rupees.",
+              "The first share takes 1 of those parts.",
+              "1 times 240 is 240."
+            ],
+            "question": "720 rupees is shared in the ratio 1 to 2. What is the first share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Share a total in a two term ratio and give the first share"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 240,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "240"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "4 plus 3 is 7, so the money is cut into 7 equal parts.",
+              "2100 divided by 7 is 300, so one part is worth 300 rupees.",
+              "The first share takes 4 of those parts.",
+              "4 times 300 is 1200."
+            ],
+            "question": "2100 rupees is shared in the ratio 4 to 3. What is the first share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Share a total in a two term ratio and give the first share"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1200,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1200"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "5 plus 4 is 9, so the money is cut into 9 equal parts.",
+              "1080 divided by 9 is 120, so one part is worth 120 rupees.",
+              "The first share takes 5 of those parts.",
+              "5 times 120 is 600."
+            ],
+            "question": "1080 rupees is shared in the ratio 5 to 4. What is the first share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Share a total in a two term ratio and give the first share"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 2000,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 600,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "600"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The ratio has two terms, but the bar is cut into as many parts as the terms add to.",
+              "2 plus 5 is 7, so 7 equal parts are needed.",
+              "Cutting into 2 parts makes parts of the wrong size, so the shares miss the total."
+            ],
+            "question": "A student shares 1400 rupees in the ratio 2 to 5 by cutting it into 2 equal parts, one for each name in the ratio. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a share that cuts the total into as many parts as there are terms"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The split is wrong, because the number of equal parts is what the terms add to."
+                },
+                {
+                  "id": "B",
+                  "text": "The split is right, because a ratio with two terms names two shares.",
+                  "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+                },
+                {
+                  "id": "C",
+                  "text": "The split is right, because the two parts can be made different sizes afterwards.",
+                  "misconception": "Allowing unequal parts, which stops the shares being in the stated ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "The split is wrong, because the money should be cut into as many parts as the difference between the terms.",
+                  "misconception": "Sharing by the difference between the terms."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The split is wrong, because the number of equal parts is what the terms add to."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The ratio has two terms, but the bar is cut into as many parts as the terms add to.",
+              "3 plus 5 is 8, so 8 equal parts are needed.",
+              "Cutting into 2 parts makes parts of the wrong size, so the shares miss the total."
+            ],
+            "question": "A student shares 960 rupees in the ratio 3 to 5 by cutting it into 2 equal parts, one for each name in the ratio. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a share that cuts the total into as many parts as there are terms"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The split is right, because a ratio with two terms names two shares.",
+                  "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+                },
+                {
+                  "id": "B",
+                  "text": "The split is wrong, because the number of equal parts is what the terms add to."
+                },
+                {
+                  "id": "C",
+                  "text": "The split is right, because the two parts can be made different sizes afterwards.",
+                  "misconception": "Allowing unequal parts, which stops the shares being in the stated ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "The split is wrong, because the money should be cut into as many parts as the difference between the terms.",
+                  "misconception": "Sharing by the difference between the terms."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The split is wrong, because the number of equal parts is what the terms add to."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The ratio has two terms, but the bar is cut into as many parts as the terms add to.",
+              "1 plus 2 is 3, so 3 equal parts are needed.",
+              "Cutting into 2 parts makes parts of the wrong size, so the shares miss the total."
+            ],
+            "question": "A student shares 720 rupees in the ratio 1 to 2 by cutting it into 2 equal parts, one for each name in the ratio. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a share that cuts the total into as many parts as there are terms"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The split is right, because a ratio with two terms names two shares.",
+                  "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+                },
+                {
+                  "id": "B",
+                  "text": "The split is right, because the two parts can be made different sizes afterwards.",
+                  "misconception": "Allowing unequal parts, which stops the shares being in the stated ratio."
+                },
+                {
+                  "id": "C",
+                  "text": "The split is wrong, because the number of equal parts is what the terms add to."
+                },
+                {
+                  "id": "D",
+                  "text": "The split is wrong, because the money should be cut into as many parts as the difference between the terms.",
+                  "misconception": "Sharing by the difference between the terms."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The split is wrong, because the number of equal parts is what the terms add to."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The ratio has two terms, but the bar is cut into as many parts as the terms add to.",
+              "4 plus 3 is 7, so 7 equal parts are needed.",
+              "Cutting into 2 parts makes parts of the wrong size, so the shares miss the total."
+            ],
+            "question": "A student shares 2100 rupees in the ratio 4 to 3 by cutting it into 2 equal parts, one for each name in the ratio. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a share that cuts the total into as many parts as there are terms"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The split is right, because a ratio with two terms names two shares.",
+                  "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+                },
+                {
+                  "id": "B",
+                  "text": "The split is right, because the two parts can be made different sizes afterwards.",
+                  "misconception": "Allowing unequal parts, which stops the shares being in the stated ratio."
+                },
+                {
+                  "id": "C",
+                  "text": "The split is wrong, because the money should be cut into as many parts as the difference between the terms.",
+                  "misconception": "Sharing by the difference between the terms."
+                },
+                {
+                  "id": "D",
+                  "text": "The split is wrong, because the number of equal parts is what the terms add to."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The split is wrong, because the number of equal parts is what the terms add to."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The ratio has two terms, but the bar is cut into as many parts as the terms add to.",
+              "5 plus 4 is 9, so 9 equal parts are needed.",
+              "Cutting into 2 parts makes parts of the wrong size, so the shares miss the total."
+            ],
+            "question": "To share an amount in the ratio 5 to 4 you first cut it into 2 equal parts.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a share that cuts the total into as many parts as there are terms"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "1 plus 2 is 3.",
+              "3 plus 3 is 6, so the money is cut into 6 equal parts.",
+              "1080 divided by 6 is 180, so one part is worth 180 rupees.",
+              "The middle share takes 2 parts.",
+              "2 times 180 is 360."
+            ],
+            "question": "1080 rupees is shared in the ratio 1 to 2 to 3. What is the middle share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Share a total in a three term ratio and give the middle share"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 360,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "360"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 3 is 5.",
+              "5 plus 4 is 9, so the money is cut into 9 equal parts.",
+              "1440 divided by 9 is 160, so one part is worth 160 rupees.",
+              "The middle share takes 3 parts.",
+              "3 times 160 is 480."
+            ],
+            "question": "1440 rupees is shared in the ratio 2 to 3 to 4. What is the middle share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Share a total in a three term ratio and give the middle share"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 480,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "480"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "1 plus 3 is 4.",
+              "4 plus 5 is 9, so the money is cut into 9 equal parts.",
+              "900 divided by 9 is 100, so one part is worth 100 rupees.",
+              "The middle share takes 3 parts.",
+              "3 times 100 is 300."
+            ],
+            "question": "900 rupees is shared in the ratio 1 to 3 to 5. What is the middle share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Share a total in a three term ratio and give the middle share"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 300,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "300"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "3 plus 2 is 5.",
+              "5 plus 4 is 9, so the money is cut into 9 equal parts.",
+              "1260 divided by 9 is 140, so one part is worth 140 rupees.",
+              "The middle share takes 2 parts.",
+              "2 times 140 is 280."
+            ],
+            "question": "1260 rupees is shared in the ratio 3 to 2 to 4. What is the middle share?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Share a total in a three term ratio and give the middle share"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 280,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "280"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "1 plus 4 is 5.",
+              "5 plus 3 is 8, so the money is cut into 8 equal parts.",
+              "1600 divided by 8 is 200, so one part is worth 200 rupees.",
+              "The middle share takes 4 parts.",
+              "4 times 200 is 800."
+            ],
+            "question": "1600 rupees is shared in the ratio 1 to 4 to 3. The middle share is ___ rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Share a total in a three term ratio and give the middle share"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "800"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "800"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The parts must all be the same size, or the shares would not be in the ratio.",
+              "One share is 2 parts and the other is 5 parts.",
+              "2 plus 5 is 7, so the whole is 7 equal parts.",
+              "A count of 7 matches that."
+            ],
+            "question": "Sharing an amount in the ratio 2 to 5 needs 7 equal parts.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a stated number of equal parts fits the ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "The parts must all be the same size, or the shares would not be in the ratio.",
+              "One share is 3 parts and the other is 4 parts.",
+              "3 plus 4 is 7, so the whole is 7 equal parts.",
+              "A count of 2 does not match that."
+            ],
+            "question": "Sharing an amount in the ratio 3 to 4 needs 2 equal parts.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a stated number of equal parts fits the ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "The parts must all be the same size, or the shares would not be in the ratio.",
+              "One share is 5 parts and the other is 3 parts.",
+              "5 plus 3 is 8, so the whole is 8 equal parts.",
+              "A count of 8 matches that."
+            ],
+            "question": "Sharing an amount in the ratio 5 to 3 needs 8 equal parts.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a stated number of equal parts fits the ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The parts must all be the same size, or the shares would not be in the ratio.",
+              "One share is 4 parts and the other is 9 parts.",
+              "4 plus 9 is 13, so the whole is 13 equal parts.",
+              "A count of 5 does not match that."
+            ],
+            "question": "A student shares an amount in the ratio 4 to 9 by cutting it into 5 equal parts. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a stated number of equal parts fits the ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The count is right, because a ratio with two terms needs two parts.",
+                  "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+                },
+                {
+                  "id": "B",
+                  "text": "The count is right, because the difference between the terms sets the parts.",
+                  "misconception": "Sharing by the difference between the terms."
+                },
+                {
+                  "id": "C",
+                  "text": "The count is right, because the parts can be made unequal to fit.",
+                  "misconception": "Allowing unequal parts, which stops the shares being in the stated ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "The count is wrong, because the parts must number what the two terms add to."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The count is wrong, because the parts must number what the two terms add to."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "The parts must all be the same size, or the shares would not be in the ratio.",
+              "One share is 6 parts and the other is 5 parts.",
+              "6 plus 5 is 11, so the whole is 11 equal parts.",
+              "A count of 11 matches that."
+            ],
+            "question": "A student shares an amount in the ratio 6 to 5 by cutting it into 11 equal parts. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a stated number of equal parts fits the ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The count is right, because the two terms add to that many parts."
+                },
+                {
+                  "id": "B",
+                  "text": "The count is wrong, because a ratio with two terms needs two parts.",
+                  "misconception": "Dividing by the number of ratio terms rather than by the sum of the terms."
+                },
+                {
+                  "id": "C",
+                  "text": "The count is wrong, because the parts should be counted by the difference between the terms.",
+                  "misconception": "Sharing by the difference between the terms."
+                },
+                {
+                  "id": "D",
+                  "text": "The count is right, because any number of parts can be grouped afterwards.",
+                  "misconception": "Believing the part count does not matter as long as the groups look right."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The count is right, because the two terms add to that many parts."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The first share is 3 parts, so the part value comes first.",
+              "480 divided by 3 is 160, so one part is worth 160 rupees.",
+              "3 plus 5 is 8, so the whole is 8 parts.",
+              "8 times 160 is 1280."
+            ],
+            "question": "Two people share an amount in the ratio 3 to 5, and the first share is 480 rupees. What was the total?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the total from one share and the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1280,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1280"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The first share is 2 parts, so the part value comes first.",
+              "260 divided by 2 is 130, so one part is worth 130 rupees.",
+              "2 plus 7 is 9, so the whole is 9 parts.",
+              "9 times 130 is 1170."
+            ],
+            "question": "Two people share an amount in the ratio 2 to 7, and the first share is 260 rupees. What was the total?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the total from one share and the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1170,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1170"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The first share is 4 parts, so the part value comes first.",
+              "560 divided by 4 is 140, so one part is worth 140 rupees.",
+              "4 plus 3 is 7, so the whole is 7 parts.",
+              "7 times 140 is 980."
+            ],
+            "question": "Two people share an amount in the ratio 4 to 3, and the first share is 560 rupees. What was the total?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the total from one share and the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 980,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "980"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The first share is its own number of parts out of the total number of parts.",
+              "The ratio 1 to 5 gives the smallest first share.",
+              "The ratio 3 to 1 gives the largest."
+            ],
+            "question": "1200 rupees is shared in each of these ratios in turn. Put them in order of the first share, smallest first: 1 to 5, 1 to 3, 2 to 3, 3 to 1.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the total from one share and the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "1 to 5",
+                  "1 to 3",
+                  "2 to 3",
+                  "3 to 1"
+                ]
+              }
+            },
+            "final_answer": "1 to 5, 1 to 3, 2 to 3, 3 to 1"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The first share is its own number of parts out of the total number of parts.",
+              "The ratio 1 to 8 gives the smallest first share.",
+              "The ratio 5 to 4 gives the largest."
+            ],
+            "question": "1800 rupees is shared in each of these ratios in turn. Put them in order of the first share, smallest first: 1 to 8, 2 to 7, 1 to 2, 5 to 4.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the total from one share and the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "1 to 8",
+                  "2 to 7",
+                  "1 to 2",
+                  "5 to 4"
+                ]
+              }
+            },
+            "final_answer": "1 to 8, 2 to 7, 1 to 2, 5 to 4"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "The bar is cut into as many equal parts as the ratio terms add to.",
+              "Each share then takes its own number of those parts."
+            ],
+            "question": "In one sentence, say how many equal parts an amount must be cut into before it is shared in a ratio.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how many equal parts a ratio share needs"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "divide by the sum of the terms",
+                  "cut it into as many equal parts as the terms add to",
+                  "the number of equal parts is the sum of the ratio terms"
+                ]
+              }
+            },
+            "final_answer": "Cut it into as many equal parts as the ratio terms add to"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "The bar is cut into as many equal parts as the ratio terms add to.",
+              "Each share then takes its own number of those parts."
+            ],
+            "question": "A classmate divides by the number of names in the ratio. Say what the money should be divided by instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how many equal parts a ratio share needs"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "divide by the sum of the terms",
+                  "cut it into as many equal parts as the terms add to",
+                  "the number of equal parts is the sum of the ratio terms"
+                ]
+              }
+            },
+            "final_answer": "Cut it into as many equal parts as the ratio terms add to"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "The bar is cut into as many equal parts as the ratio terms add to.",
+              "Each share then takes its own number of those parts."
+            ],
+            "question": "Complete the sentence: to share an amount in a ratio you first ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how many equal parts a ratio share needs"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "divide by the sum of the terms",
+                  "cut it into as many equal parts as the terms add to",
+                  "the number of equal parts is the sum of the ratio terms"
+                ]
+              }
+            },
+            "final_answer": "Cut it into as many equal parts as the ratio terms add to"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "The bar is cut into as many equal parts as the ratio terms add to.",
+              "Each share then takes its own number of those parts."
+            ],
+            "question": "Which of these are true of sharing an amount in a ratio? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how many equal parts a ratio share needs"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the number of equal parts is the number of terms",
+                  "misconception": "Dividing by the number of ratio terms rather than by their sum."
+                },
+                {
+                  "id": "B",
+                  "text": "the number of equal parts is the difference between the terms",
+                  "misconception": "Sharing by the difference between the terms."
+                },
+                {
+                  "id": "C",
+                  "text": "the number of equal parts is the sum of the terms"
+                },
+                {
+                  "id": "D",
+                  "text": "every part is the same size"
+                },
+                {
+                  "id": "E",
+                  "text": "the shares always add back to the total"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the number of equal parts is the sum of the terms; every part is the same size; the shares always add back to the total"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "The bar is cut into as many equal parts as the ratio terms add to.",
+              "Each share then takes its own number of those parts."
+            ],
+            "question": "Which of these statements about the sharing bar are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how many equal parts a ratio share needs"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a total that does not divide evenly has to be rounded",
+                  "misconception": "Rounding the part value, which stops the shares adding to the total."
+                },
+                {
+                  "id": "B",
+                  "text": "a term of zero gives that share nothing and the method still works"
+                },
+                {
+                  "id": "C",
+                  "text": "a total that does not divide evenly is kept as an exact fraction"
+                },
+                {
+                  "id": "D",
+                  "text": "one share and the ratio are enough to recover the total"
+                },
+                {
+                  "id": "E",
+                  "text": "a ratio with a zero term cannot be shared at all",
+                  "misconception": "Believing every named share must receive something."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a term of zero gives that share nothing and the method still works; a total that does not divide evenly is kept as an exact fraction; one share and the ratio are enough to recover the total"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "divides the bar into equal segments and computes the part value",
+        "control": "Set the number of equal parts"
+      },
+      {
+        "effect": "groups the parts by the ratio and computes each share",
+        "control": "Drag the group divider"
+      },
+      {
+        "effect": "checks the entry against the value the part count gives",
+        "control": "Type each share"
+      },
+      {
+        "effect": "splits into as many parts as terms so its failure can be watched",
+        "control": "Try the wrong route"
+      },
+      {
+        "effect": "checks the shares or the recovered total and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's shares, the correct ones, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not compute any share while a prediction is still open, and never draw parts of unequal length in the correct route. Unequal parts would make the method meaningless.",
+      "scene": "A single horizontal bar labelled with the total, divided into equal segments with tick separators. A group divider sits between segments, and each group is tinted in its own accent with its share value printed beneath. The wrong route is drawn as a second bar with visibly unequal parts.",
+      "layout": "Bar across the main panel with the part value beneath and the share readouts under that. The wrong route bar appears below when shown. On a 390 px frame the bar keeps full width and the segments never fall below 12 px.",
+      "readouts": [
+        "The total and the ratio, always on screen",
+        "The part count and the part value, live",
+        "Each share, once the groups are set"
+      ],
+      "animations": [
+        "Split: the bar divides into equal segments left to right over 240 ms, so equality is seen being imposed.",
+        "Group: the divider snaps between segments and both groups tint, so the ratio becomes a pair of counts.",
+        "Wrong route failure: the two unequal shares are summed on screen and the running total stops short of the bar, which is the refutation as arithmetic."
+      ],
+      "scale_rule": "Segment width is derived from the panel width and the part count so every segment stays at least 12 px; above 24 parts the segments are grouped with a stated multiplier rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The equal part has to be seen being made before the shares are computed, or the sum of the terms is a step in a procedure rather than the count of parts the bar was actually cut into"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Sharing in the ratio m to n needs m plus n equal parts, not two parts",
+      "The part value is the total divided by the sum of the terms",
+      "Each share is its own number of parts multiplied by the part value",
+      "Correct shares always add back to the total, which is what makes the check available"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the total and the ratio terms out of the question text and set them, leaving the bar unsplit. For a reverse problem read the given share and its term index instead of the total. The bar drawn must carry every value the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "total, the amount being shared",
+        "terms, the ratio",
+        "partCount, when the question freezes a part split state"
+      ],
+      "sceneless_rule": "A general claim with no total in it ('why is the part count the sum of the terms?') has nothing to split. Render an authored, self consistent case that exhibits the claim, in this tool 1200 split into five equal parts of 240 beside the two part wrong route whose shares fall short, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "total",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 10000",
+        "affects": "the value of the whole bar",
+        "default": 1200
+      },
+      {
+        "name": "terms",
+        "type": "number[]",
+        "range": "two or three terms, each 0 to 12",
+        "affects": "how the parts are grouped and how many are needed",
+        "default": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "partCount",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 24",
+        "affects": "how many equal segments the bar is divided into",
+        "default": 1
+      },
+      {
+        "name": "showWrongRoute",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the failing two part split is drawn",
+        "default": false
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S24.T24.C91",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the total on the bar and the ratio you are sharing it in. 2. Predict how many equal parts the bar has to be cut into. 3. Set the part count and read the value of one part. 4. Drag the group divider until the groups match the terms of the ratio. 5. Type each share and check it against the value the part count gives. 6. Add the shares together and check that they come back to the total. 7. Turn on the wrong route and read the shortfall it leaves. 8. Try a reverse problem: from one share and the ratio, recover the total. 9. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M4.S24.T24.C91.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S24.T24.C91.2D1', toolKey: 'ratio_sharer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S24.T24.C91.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

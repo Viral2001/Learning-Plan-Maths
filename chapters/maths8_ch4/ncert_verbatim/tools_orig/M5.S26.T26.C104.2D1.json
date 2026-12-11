@@ -1,0 +1,2766 @@
+{
+  "id": "M5.S26.T26.C104.2D1",
+  "type": "2d_tool",
+  "title": "Quad Hierarchy Sorter",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 Quadrilaterals (Kites, Trapeziums and the Family). Drop figure cards on the rings. Let the measures decide. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_quad_hierarchy_sorter",
+  "tool_name": "Quad Hierarchy Sorter",
+  "concept_id": "M5.S26.T26.C104",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Quad Hierarchy Sorter. Drop figure cards on the rings. Let the measures decide. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the nested rings EMPTY and asks where a square belongs on the diagram. Beat 2 sorts the obvious cards, each landing in its outermost failing region so the nesting becomes visible. Beat 3 places the square in the overlap of rectangles and rhombuses and refuses every other position, so inclusion is enforced rather than argued. The agent advances with next() / prev() / gotoStep and can compose a beat with placeCard, showProperties, rotateCard and say. No drag: the agent places a card by naming its region.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the card set from its own figures, shows the question, then reveals the correct regions, the measured properties and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags any card anywhere, rotates cards, taps to see measured properties, and constructs new figures to place. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own cards. Place a figure in every region it belongs to, place a card drawn in an unusual orientation, or place a figure the student constructs. Scored, with a star finish and a Review phase that walks every item showing the student's placement, the correct regions and the property that decided it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class refuses to put the square card inside the rectangle ring, and the card's own measured properties are asked to settle where it goes",
+      "setting": "Nested rings drawn on a plain ground with a tray of figure cards beneath them, the way sorted cards are laid out inside chalked circles on the floor",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct regions, and the property that decided it."
+      },
+      "whatYouLearned": [
+        "A family with more conditions sits inside a family with fewer",
+        "A square is a rectangle and a rhombus at once, so it sits in five regions",
+        "Membership is decided by measured properties, never by the usual name or the orientation"
+      ]
+    },
+    "inputs": [
+      "the card set of figures to place",
+      "which region each card has been dropped into",
+      "the rotation applied to a card"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict where the square goes",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict where the square goes",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a region for the square card while every ring is still empty",
+        "onScreen": "Nested rings on a plain ground, labelled from the outside in, with the innermost overlap of rectangles and rhombuses drawn as its own region. Figure cards sit in a tray beneath, each showing its outline; a placed card locks flat inside its region and an opened card shows its measured properties. Predict: the rings are EMPTY and the cards are face up in the tray. The class commits where a square belongs, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many cards sit in each region, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Sort the straightforward cards"
+        ],
+        "title": "Sort the straightforward cards",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the rings fill from the outside in, so nesting becomes something seen rather than stated",
+        "onScreen": "The nested rings, the card tray, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Sort: the obvious cards land in their innermost regions and the nesting becomes visible as the rings fill from the outside in.",
+        "animation": "Card bounce: a wrong placement travels back to the tray over 220 ms and flips to show the failed property on arrival, so the explanation lands where the card does.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many cards are still in the tray, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Place the square"
+        ],
+        "title": "Place the square",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See every placement except the overlap refused, with the ring it would have to leave named each time",
+        "onScreen": "The nested rings, the card tray, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. The square: it rests only in the overlap and every other placement is refused, with the region it would have to leave named each time.",
+        "animation": "Rotation: the card turns while its property list stays completely still, which is the answer to naming by appearance in one image.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "For the opened card: its measured properties grouped by the ring each decides; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The square card is dropped into the rectangles region, outside the overlap with the rhombuses. Why is it bounced back?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A figure belongs to every region whose conditions it meets, and the overlap is the only honest place for the square.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rings, the card, the question, then the correct regions, the measured properties and the answer together.",
+        "animation": "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The card is measured, and all four of its sides are equal. | That is the rhombus condition, so it belongs to the rhombuses region as well. | Resting outside the overlap would record it in one region and not the other. | So the only place it can rest is the overlap, and it sits in 5 regions altogether. Answer: Because it meets the rhombus conditions too, so it can only rest in the overlap"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A rectangle card is turned until none of its sides is level, and then dropped. Does it land anywhere different?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Regions are decided by measures, so orientation never moves a card.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rings, the card, the question, then the correct regions, the measured properties and the answer together.",
+        "animation": "Card bounce: a wrong placement travels back to the tray over 220 ms and flips to show the failed property on arrival, so the explanation lands where the card does.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Membership is decided from the measured sides, angles and diagonals. | Turning a card changes no length and no angle. | So its property list is unchanged. | It lands in exactly the same 3 regions as before. Answer: No: it lands in the same regions, because turning changes no measure"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "The rhombus card is dropped in the parallelograms region and the tool accepts it but asks a question. Why is the placement not simply correct?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A card sits in every region whose conditions it meets, so stopping at an outer one leaves the answer unfinished.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rings, the card, the question, then the correct regions, the measured properties and the answer together.",
+        "animation": "Rotation: the card turns while its property list stays completely still, which is the answer to naming by appearance in one image.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The card meets the parallelogram conditions, so the placement is true. | It also has four equal sides, which is the rhombus condition. | So it belongs further in as well. | The tool accepts what is true and asks whether the card could go further in. Answer: Because it is true but incomplete: the card also meets the rhombus conditions"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The kite card is dropped into the parallelograms region and bounces back. What does the tool print on it, and why that rather than a cross?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A refusal is checkable when it names the failed condition and the measurement behind it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rings, the card, the question, then the correct regions, the measured properties and the answer together.",
+        "animation": "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The parallelogram region asks that both pairs of opposite sides are parallel. | The card is measured and that condition does not hold for it. | So the bounce names that property and prints its measured value. | A cross would report a verdict, while the named property lets the student check the refusal. Answer: The property it failed, with its measured value, so the refusal can be checked rather than believed"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Why does the family with more conditions sit inside the family with fewer, rather than beside it?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Nesting is a consequence of adding conditions, not a filing convention for names.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rings, the card, the question, then the correct regions, the measured properties and the answer together.",
+        "animation": "Card bounce: a wrong placement travels back to the tray over 220 ms and flips to show the failed property on arrival, so the explanation lands where the card does.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A region is the set of figures meeting a list of conditions. | Adding a condition can only remove figures from that set. | So the longer list describes a smaller set of figures. | A smaller set of figures that all meet the shorter list sits inside it. | That is why the rings nest instead of standing side by side. Answer: Because adding a condition can only shrink the set, so the longer list sits inside the shorter one"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Place a named card in its innermost region and count the regions it occupies. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card bounce: a wrong placement travels back to the tray over 220 ms and flips to show the failed property on arrival, so the explanation lands where the card does.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Decide region membership from the conditions rather than the name. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rotation: the card turns while its property list stays completely still, which is the answer to naming by appearance in one image.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Derive the regions of a card from its printed measures. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a placement as correct, incomplete or refused. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card bounce: a wrong placement travels back to the tray over 220 ms and flips to show the failed property on arrival, so the explanation lands where the card does.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count how many cards of a tray belong in a stated region. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rotation: the card turns while its property list stays completely still, which is the answer to naming by appearance in one image.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State what a card must satisfy to move one region further in. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag a figure card into a region",
+            "action": "measures the figure and locks it in or bounces it back with the failed property named"
+          },
+          {
+            "label": "Tap a card to see its measured properties",
+            "action": "flips the card to show its sides, angles and diagonal conditions grouped by ring"
+          },
+          {
+            "label": "Rotate a card",
+            "action": "turns the figure and recomputes its properties, which never changes its regions"
+          },
+          {
+            "label": "Construct your own figure",
+            "action": "builds a figure whose regions are derived from its measures like any other card"
+          },
+          {
+            "label": "State what a card must satisfy to move inward",
+            "action": "commits a definitional claim that the tool tests against a generated figure"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the placement or the region set and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct regions, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The rings, the tray, the construct area, every control, no score and no question. Empty rings with the default card set in the tray and every control live.",
+        "animation": "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Nested rings are drawn from the outside in: quadrilaterals, then parallelograms, then rectangles and rhombuses, overlapping at squares. Being in an inner region means being in every ring around it.",
+      "statement": "The families nest because each inner one satisfies every condition of the ones around it plus at least one more. A square meets the rectangle conditions and the rhombus conditions, so it sits in both and therefore in the parallelogram ring and the quadrilateral ring too. Membership is decided by measured properties, not by the name a figure is usually given.",
+      "prerequisites": [
+        "the defining conditions of each family",
+        "measuring sides, angles and diagonals"
+      ],
+      "misconceptions": [
+        "Class inclusion refused, so a square is not counted as a rectangle.",
+        "Naming by appearance, so a figure in an unusual orientation is placed in the wrong region."
+      ],
+      "why_it_is_true": "Membership is a set of conditions, and adding conditions can only shrink the set of figures that satisfy them. So the family with more conditions sits inside the family with fewer. A square has every rectangle condition, so it cannot fail to be in the rectangle ring, whatever it is usually called. The rings are a picture of that containment and not a filing system for names.",
+      "worked_numbers": [
+        "A square of side 5 belongs to squares, rectangles, rhombuses, parallelograms and quadrilaterals, five regions at once.",
+        "A rectangle of 8 by 3 belongs to rectangles, parallelograms and quadrilaterals but not to rhombuses.",
+        "A rhombus of side 6 with a 70 degree angle belongs to rhombuses, parallelograms and quadrilaterals but not to rectangles."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Every rickshaw is a vehicle, and not every vehicle is a rickshaw",
+        "Every mango is a fruit, so the mango basket sits inside the fruit basket",
+        "Every member of the cricket team is also a student of the school",
+        "A tile that is a floor tile and also a square tile, and is filed under both",
+        "Every one rupee coin is money, and not all money is a coin",
+        "A stamp album where the local stamps sit inside the country page",
+        "Every teacher in the staff room is also a member of the school",
+        "A shop list where wheat sits inside grains and grains sit inside food",
+        "Every bus on this route is a bus, and not every bus is on this route"
+      ],
+      "textbook": [
+        "Drawing the nested picture of parallelograms, kites, rhombuses, rectangles and squares",
+        "Naming the quadrilateral that is both a kite and a parallelogram",
+        "Asking whether there can be a quadrilateral that is both a kite and a rectangle",
+        "Asking whether every kite is a rhombus, and stating the correct relationship between them",
+        "Deciding whether four equal sides and one right angle force a square",
+        "Judging whether equal diagonals that bisect each other force a square"
+      ]
+    },
+    "toolName": "Quad Hierarchy Sorter",
+    "placement": {
+      "beat": "Organise",
+      "where": "Closes the chapter. Every family's conditions are known, and the rings are where those conditions are seen to contain one another."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict where the square goes",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Sort the straightforward cards",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Place the square",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A figure belongs to every region whose conditions it meets, and the overlap is the only honest place for the square.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Regions are decided by measures, so orientation never moves a card.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A card sits in every region whose conditions it meets, so stopping at an outer one leaves the answer unfinished.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A refusal is checkable when it names the failed condition and the measurement behind it.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Nesting is a consequence of adding conditions, not a filing convention for names.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "placeCard": [
+        "quadrilaterals",
+        "parallelograms",
+        "rectangles",
+        "rhombuses",
+        "squareOverlap"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "revealRegions": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram",
+        "trapezium",
+        "kite"
+      ],
+      "numericDomains": {
+        "rotateCard": {
+          "max": 359,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "cardsInTray": {
+          "max": 6,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "constructFigureX": {
+          "max": 20,
+          "min": 0,
+          "step": 0.5,
+          "integer": false
+        },
+        "constructFigureY": {
+          "max": 20,
+          "min": 0,
+          "step": 0.5,
+          "integer": false
+        }
+      },
+      "showProperties": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram",
+        "trapezium",
+        "kite"
+      ],
+      "highlightTargets": [
+        "ringQuadrilaterals",
+        "ringParallelograms",
+        "ringRectangles",
+        "ringRhombuses",
+        "overlapSquares",
+        "cardTray",
+        "openedCard",
+        "propertyList",
+        "regionCountReadout",
+        "trayCountReadout",
+        "predictionPad"
+      ],
+      "placeCardOutcomes": {
+        "rhombuses": "accepts the rhombus and the square, and refuses the rectangle with the equal sides condition named",
+        "rectangles": "accepts the rectangle and the square, and refuses the rhombus with the right angle condition named",
+        "squareOverlap": "accepts the square card alone, and this is the only region that card rests in",
+        "parallelograms": "accepts the parallelogram, rectangle, rhombus and square cards and refuses the trapezium and the kite",
+        "quadrilaterals": "every card is accepted here, because four sides is the only condition, and the tool notes when a card belongs further in"
+      },
+      "revealRegionsOutcomes": {
+        "kite": "lights the quadrilateral ring alone, since a general kite is not a parallelogram",
+        "square": "lights the square overlap, the rectangle ring, the rhombus ring, the parallelogram ring and the quadrilateral ring, five regions at once",
+        "rhombus": "lights the rhombus ring, the parallelogram ring and the quadrilateral ring",
+        "rectangle": "lights the rectangle ring, the parallelogram ring and the quadrilateral ring",
+        "trapezium": "lights the quadrilateral ring alone",
+        "parallelogram": "lights the parallelogram ring and the quadrilateral ring"
+      },
+      "showPropertiesOutcomes": {
+        "kite": "opens to two pairs of equal touching sides and diagonals that meet at right angles without both being bisected",
+        "square": "opens to four equal sides, four right angles and diagonals that are equal, bisect each other and cross at right angles",
+        "rhombus": "opens to four equal sides, equal opposite angles and diagonals that bisect each other at right angles",
+        "rectangle": "opens to equal opposite sides, four right angles and equal diagonals that bisect each other",
+        "trapezium": "opens to exactly one pair of parallel sides and no forced diagonal relation",
+        "parallelogram": "opens to equal opposite sides, equal opposite angles and diagonals that bisect each other"
+      }
+    },
+    "answer_key": {
+      "worked": "A square belongs in the overlap of rectangles and rhombuses, and therefore also in parallelograms and quadrilaterals. Inner membership implies every outer one.",
+      "practice": "Computed per item at runtime from the measured figure: the full set of regions each card belongs to, evaluated from its properties rather than from its name.",
+      "precision": "Membership is a set of boolean predicates evaluated on the figure's measures, so an unusual orientation is handled automatically. Equality uses a tolerance of 0.5 degrees and 0.01 units, stated in the feedback.",
+      "ground_truth": "properties(vertices) = the measured side, angle and diagonal predicates. regions(properties) = every ring whose conditions all hold. A correct placement is the innermost region, and membership of every outer ring follows from it."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "The square card",
+        "tool_behaviour": "It rests only in the overlap of rectangles and rhombuses and every other placement is refused. The refusal names the region the square would have to leave, which is the inclusion argument in one move."
+      },
+      {
+        "case": "A card in an unusual orientation",
+        "tool_behaviour": "Placed by its measured properties, so a tilted rectangle lands exactly where an upright one does. Orientation never changes membership."
+      },
+      {
+        "case": "A card dropped in an outer region when it belongs further in",
+        "tool_behaviour": "Accepted as true but incomplete, and the tool asks whether it could go further in, rather than marking it wrong."
+      },
+      {
+        "case": "A card dropped in a region it fails",
+        "tool_behaviour": "Bounced back with the failed property named and measured, so the reason is the figure and not the label."
+      },
+      {
+        "case": "A figure the student constructs",
+        "tool_behaviour": "Its properties are measured on submission and its regions are derived, so a self built figure is judged by the same predicates as every supplied card."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 20,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'place_card', vertices:[number,number][]} | {kind:'all_regions', vertices:[number,number][]} | {kind:'inward_condition', region:string} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingCards": {
+          "type": "string[]",
+          "default": "[\"square\", \"rectangle\", \"rhombus\", \"parallelogram\", \"trapezium\", \"kite\", \"tilted rectangle\", \"tilted square\"]",
+          "description": "The figures the tray opens with, chosen so every region including the overlap has at least one member."
+        },
+        "showProperties": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Print each card's measured properties on its face. Off by default so the sort is a judgement rather than a reading."
+        }
+      }
+    },
+    "constraints": [
+      "Membership is modelled as a set of boolean predicates evaluated on the figure's measures, then region fit is derived, so unusual orientations are handled without special cases.",
+      "Region containment is enforced: a placement in an inner region also counts as membership of every outer region, and the tool never records one without the others.",
+      "The square card only rests in the overlap and every other placement is refused with the region it would have to leave named.",
+      "The predicate set is shared with the definition checker and the claim judge, so the three tools cannot disagree about the same figure.",
+      "Equality checks use a tolerance of 0.5 degrees and 0.01 units, stated in the feedback whenever it decides a placement."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The nested rings, the card tray, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the rings are EMPTY and the cards are face up in the tray. The class commits where a square belongs, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Sort: the obvious cards land in their innermost regions and the nesting becomes visible as the rings fill from the outside in.",
+          "The square: it rests only in the overlap and every other placement is refused, with the region it would have to leave named each time."
+        ],
+        "done_when": "Beat 3 has been reached and the square is in the overlap. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Empty nested rings labelled quadrilaterals, parallelograms, rectangles and rhombuses, the card tray full, the predict pad open on 'Where does a square belong on this diagram?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A figure belongs to every region whose conditions it meets, and the overlap is the only honest place for the square.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Class inclusion refused, so a square is not counted as a rectangle."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Regions are decided by measures, so orientation never moves a card.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Naming by appearance, so a figure in an unusual orientation is placed in the wrong region."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A card sits in every region whose conditions it meets, so stopping at an outer one leaves the answer unfinished.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Treating the outermost true region as the card's answer, so inner membership is left out."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A refusal is checkable when it names the failed condition and the measurement behind it.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Reading a rejected placement as an opinion of the tool rather than as a failed measurement."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Nesting is a consequence of adding conditions, not a filing convention for names.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Reading the diagram as a filing system for shape names rather than as containment of condition sets."
+            }
+          ]
+        },
+        "shows": "One worked item: the rings, the card, the question, then the correct regions, the measured properties and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: a square, a rectangle, a rhombus, a tilted rectangle, and a figure the student constructs.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its card set already laid out in the tray."
+      },
+      "normal": {
+        "shows": "The rings, the tray, the construct area, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Empty rings with the default card set in the tray and every control live.",
+        "play_modes": [
+          "DEEPEST CARD: find the card that reaches the innermost region and say which conditions carried it there.",
+          "SPIN TEST: rotate three cards through odd angles and check that not one of them changes region.",
+          "BUILD TO ORDER: construct a figure that lands in exactly three regions.",
+          "BOUNCE HUNT: get each card bounced once on purpose and collect the property named each time."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Place a named card in its innermost region and count the regions it occupies"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Decide region membership from the conditions rather than the name"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Derive the regions of a card from its printed measures"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a placement as correct, incomplete or refused"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Count how many cards of a tray belong in a stated region"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State what a card must satisfy to move one region further in"
+            }
+          ]
+        },
+        "shows": "The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct regions, and the property that decided it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, cards in the tray, rings empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a figure card into a region",
+        "feedback": "A bounce names the property the figure failed and prints its measured value, so the refusal is checkable rather than a verdict.",
+        "response": "The card is measured and either locks in place or bounces back."
+      },
+      {
+        "trigger": "Tap a card to see its measured properties",
+        "feedback": "The properties that decide each ring are grouped by ring, so the student can read membership rather than infer it.",
+        "response": "The card flips to show its side lengths, angles and diagonal conditions."
+      },
+      {
+        "trigger": "Rotate a card",
+        "feedback": "Nothing about its regions changes, which is the direct answer to naming by appearance.",
+        "response": "The figure turns and its measured properties are recomputed."
+      },
+      {
+        "trigger": "Place a card in an outer region only",
+        "feedback": "The tool asks whether the card could go further in, so partial membership is treated as unfinished rather than wrong.",
+        "response": "The placement is accepted as true but flagged as incomplete."
+      },
+      {
+        "trigger": "State what a card must satisfy to move inward",
+        "feedback": "A condition that admits a figure outside the inner ring is refuted by that figure, so the definitional claim is checked rather than marked.",
+        "response": "The typed condition is tested against a figure the tool generates."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "cards",
+        "placements",
+        "cardProperties",
+        "regionCounts",
+        "openedCard",
+        "rotations",
+        "inwardCondition",
+        "showProperties",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setCards(list)",
+          "placeCard(name, region)",
+          "showProperties(name)",
+          "rotateCard(name, degrees)",
+          "constructFigure(vertices)",
+          "revealRegions(name)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example rotating a card a child says is a different shape and showing that its regions did not move."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setCards(list)",
+        "placeCard(name, region)",
+        "showProperties(name)",
+        "rotateCard(name, degrees)",
+        "constructFigure(vertices)",
+        "revealRegions(name)",
+        "testInwardCondition(text)",
+        "predict(region)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Quad Hierarchy Sorter",
+      "learn": "Learn · Quad Hierarchy Sorter",
+      "normal": "Free Play · Quad Hierarchy Sorter",
+      "practice": "Practice · Quad Hierarchy Sorter"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M6.S8.T8.C46.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student places each figure in every region it belongs to, including nested ones, and states what a card must satisfy to move inward.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The card is measured, and all four of its sides are equal.",
+              "That is the rhombus condition, so it belongs to the rhombuses region as well.",
+              "Resting outside the overlap would record it in one region and not the other.",
+              "So the only place it can rest is the overlap, and it sits in 5 regions altogether."
+            ],
+            "answer": "Because it meets the rhombus conditions too, so it can only rest in the overlap",
+            "method": "Place the square card and explain why every other placement is refused",
+            "category": "Edge Case",
+            "question": "The square card is dropped into the rectangles region, outside the overlap with the rhombuses. Why is it bounced back?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Place the square card and explain why every other placement is refused",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A figure belongs to every region whose conditions it meets, and the overlap is the only honest place for the square.",
+            "difficulty": "Easy",
+            "misconception": "Class inclusion refused, so a square is not counted as a rectangle.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Membership is decided from the measured sides, angles and diagonals.",
+              "Turning a card changes no length and no angle.",
+              "So its property list is unchanged.",
+              "It lands in exactly the same 3 regions as before."
+            ],
+            "answer": "No: it lands in the same regions, because turning changes no measure",
+            "method": "Predict the regions of a card that has been rotated",
+            "category": "Edge Case",
+            "question": "A rectangle card is turned until none of its sides is level, and then dropped. Does it land anywhere different?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Predict the regions of a card that has been rotated",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Regions are decided by measures, so orientation never moves a card.",
+            "difficulty": "Medium",
+            "misconception": "Naming by appearance, so a figure in an unusual orientation is placed in the wrong region.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "The card meets the parallelogram conditions, so the placement is true.",
+              "It also has four equal sides, which is the rhombus condition.",
+              "So it belongs further in as well.",
+              "The tool accepts what is true and asks whether the card could go further in."
+            ],
+            "answer": "Because it is true but incomplete: the card also meets the rhombus conditions",
+            "method": "Judge a placement that is true but not the innermost one",
+            "category": "Conceptual",
+            "question": "The rhombus card is dropped in the parallelograms region and the tool accepts it but asks a question. Why is the placement not simply correct?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Judge a placement that is true but not the innermost one",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A card sits in every region whose conditions it meets, so stopping at an outer one leaves the answer unfinished.",
+            "difficulty": "Medium",
+            "misconception": "Treating the outermost true region as the card's answer, so inner membership is left out.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The parallelogram region asks that both pairs of opposite sides are parallel.",
+              "The card is measured and that condition does not hold for it.",
+              "So the bounce names that property and prints its measured value.",
+              "A cross would report a verdict, while the named property lets the student check the refusal."
+            ],
+            "answer": "The property it failed, with its measured value, so the refusal can be checked rather than believed",
+            "method": "Explain a bounce in terms of the property the figure failed",
+            "category": "Edge Case",
+            "question": "The kite card is dropped into the parallelograms region and bounces back. What does the tool print on it, and why that rather than a cross?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Explain a bounce in terms of the property the figure failed",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A refusal is checkable when it names the failed condition and the measurement behind it.",
+            "difficulty": "Hard",
+            "misconception": "Reading a rejected placement as an opinion of the tool rather than as a failed measurement.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "A region is the set of figures meeting a list of conditions.",
+              "Adding a condition can only remove figures from that set.",
+              "So the longer list describes a smaller set of figures.",
+              "A smaller set of figures that all meet the shorter list sits inside it.",
+              "That is why the rings nest instead of standing side by side."
+            ],
+            "answer": "Because adding a condition can only shrink the set, so the longer list sits inside the shorter one",
+            "method": "Explain why more conditions put a family further in",
+            "category": "Conceptual",
+            "question": "Why does the family with more conditions sit inside the family with fewer, rather than beside it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Explain why more conditions put a family further in",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Nesting is a consequence of adding conditions, not a filing convention for names.",
+            "difficulty": "Hard",
+            "misconception": "Reading the diagram as a filing system for shape names rather than as containment of condition sets.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It meets every condition of the rectangles region, so it belongs there.",
+              "It meets every condition of the rhombuses region, so it belongs there.",
+              "It meets every condition of the squares region, so it belongs there.",
+              "So it sits in 5 of the 5 regions."
+            ],
+            "question": "Drag the square card to the innermost region it can rest in. Which region is that?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place a named card in its innermost region and count the regions it occupies"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "the square card": "squares"
+                }
+              }
+            },
+            "final_answer": "squares"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It meets every condition of the rectangles region, so it belongs there.",
+              "It fails the rhombuses region, which asks that all four sides are equal.",
+              "It fails the squares region, which asks that all four sides are equal.",
+              "So it sits in 3 of the 5 regions."
+            ],
+            "question": "Drag the rectangle card to the innermost region it can rest in. Which region is that?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place a named card in its innermost region and count the regions it occupies"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "the rectangle card": "rectangles"
+                }
+              }
+            },
+            "final_answer": "rectangles"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It fails the rectangles region, which asks that all four angles are right angles.",
+              "It meets every condition of the rhombuses region, so it belongs there.",
+              "It fails the squares region, which asks that all four angles are right angles.",
+              "So it sits in 3 of the 5 regions."
+            ],
+            "question": "Drag the rhombus card to the innermost region it can rest in. Which region is that?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place a named card in its innermost region and count the regions it occupies"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "the rhombus card": "rhombuses"
+                }
+              }
+            },
+            "final_answer": "rhombuses"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It fails the rectangles region, which asks that all four angles are right angles.",
+              "It fails the rhombuses region, which asks that all four sides are equal.",
+              "It fails the squares region, which asks that all four angles are right angles.",
+              "So it sits in 2 of the 5 regions."
+            ],
+            "question": "How many of the 5 regions does the parallelogram card belong to?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place a named card in its innermost region and count the regions it occupies"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It fails the parallelograms region, which asks that both pairs of opposite sides are parallel.",
+              "It fails the rectangles region, which asks that all four angles are right angles.",
+              "It fails the rhombuses region, which asks that all four sides are equal.",
+              "It fails the squares region, which asks that all four angles are right angles.",
+              "So it sits in 1 of the 5 regions."
+            ],
+            "question": "How many of the 5 regions does the trapezium card belong to?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Place a named card in its innermost region and count the regions it occupies"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The rectangles region asks for four right angles and equal opposite sides.",
+              "The square card meets both of those.",
+              "Having extra conditions of its own does not remove it from the region."
+            ],
+            "question": "Does the square card belong in the rectangles region?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide region membership from the conditions rather than the name"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because it meets every rectangle condition, and its extra condition does not remove it."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because a square is its own shape and has its own region.",
+                  "misconception": "Class inclusion refused, so a square is not counted as a rectangle."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because its sides are all equal and a rectangle's are not.",
+                  "misconception": "Reading a rectangle's definition as forbidding equal sides."
+                },
+                {
+                  "id": "D",
+                  "text": "Only when it is drawn with a level base.",
+                  "misconception": "Naming by appearance rather than by the measured properties."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Yes, because it meets every rectangle condition, and its extra condition does not remove it."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "A card's regions are derived from its measured properties.",
+              "Turning it leaves every length and every angle alone.",
+              "So the property list, and the regions, are unchanged."
+            ],
+            "question": "A rhombus card is rotated by a third of a turn. What happens to the regions it belongs to?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide region membership from the conditions rather than the name"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It leaves the rhombuses region, because it no longer looks like one.",
+                  "misconception": "Naming by appearance rather than by definition."
+                },
+                {
+                  "id": "B",
+                  "text": "Nothing changes, because turning a card changes none of its measures."
+                },
+                {
+                  "id": "C",
+                  "text": "It gains the squares region, because the turn makes the angles look right.",
+                  "misconception": "Reading a property off the rotated picture instead of the measures."
+                },
+                {
+                  "id": "D",
+                  "text": "It has to be measured again before it can be placed.",
+                  "misconception": "Believing a rotation changes what the measurements would say."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "Nothing changes, because turning a card changes none of its measures."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The parallelograms region asks that both pairs of opposite sides are parallel.",
+              "The trapezium card has only one pair of parallel sides.",
+              "So it stays in the quadrilaterals region only."
+            ],
+            "question": "Where can the trapezium card rest?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide region membership from the conditions rather than the name"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "In the parallelograms region, because it has a pair of parallel sides.",
+                  "misconception": "Reading one parallel pair as enough for the parallelogram region."
+                },
+                {
+                  "id": "B",
+                  "text": "Nowhere, because it has no region of its own on the diagram.",
+                  "misconception": "Believing a figure without its own ring belongs to none."
+                },
+                {
+                  "id": "C",
+                  "text": "In the quadrilaterals region only, because it fails the parallelogram conditions."
+                },
+                {
+                  "id": "D",
+                  "text": "In every outer region, because it is a four sided figure.",
+                  "misconception": "Reading the outer ring as membership of all the rings."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "In the quadrilaterals region only, because it fails the parallelogram conditions."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The card meets the conditions of the region it was dropped in.",
+              "It also meets the conditions of a region further in.",
+              "So the placement is true and unfinished at the same time."
+            ],
+            "question": "A rectangle card is dropped in the parallelograms region. How does the tool treat it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide region membership from the conditions rather than the name"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "As wrong, because a rectangle belongs in the rectangles region.",
+                  "misconception": "Treating an outer placement as a mistake rather than as an unfinished answer."
+                },
+                {
+                  "id": "B",
+                  "text": "As correct and finished, because the card does meet those conditions.",
+                  "misconception": "Stopping at the outermost true region."
+                },
+                {
+                  "id": "C",
+                  "text": "As unmeasurable, because a card may only be dropped once.",
+                  "misconception": "Inventing a rule about placements instead of reading membership."
+                },
+                {
+                  "id": "D",
+                  "text": "As true but incomplete, and it asks whether the card could go further in."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "As true but incomplete, and it asks whether the card could go further in."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "A region is the set of figures meeting a list of conditions.",
+              "Adding a condition removes figures and never adds any.",
+              "So the longer list always describes the smaller region."
+            ],
+            "question": "A region whose definition has more conditions holds fewer figures than one with fewer conditions.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide region membership from the conditions rather than the name"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: adding a condition can only shrink the set"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Read the measures first: a card whose four sides read 7, 7, 7 and 7 units and whose four angles read 90 each.",
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It meets every condition of the rectangles region, so it belongs there.",
+              "It meets every condition of the rhombuses region, so it belongs there.",
+              "It meets every condition of the squares region, so it belongs there.",
+              "So it sits in 5 of the 5 regions."
+            ],
+            "question": "Here is a card whose four sides read 7, 7, 7 and 7 units and whose four angles read 90 each. How many of the 5 regions does it belong to?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Derive the regions of a card from its printed measures"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Read the measures first: a card whose sides read 11, 4, 11 and 4 units and whose four angles read 90 each.",
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It meets every condition of the rectangles region, so it belongs there.",
+              "It fails the rhombuses region, which asks that all four sides are equal.",
+              "It fails the squares region, which asks that all four sides are equal.",
+              "So it sits in 3 of the 5 regions."
+            ],
+            "question": "Here is a card whose sides read 11, 4, 11 and 4 units and whose four angles read 90 each. How many of the 5 regions does it belong to?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Derive the regions of a card from its printed measures"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Read the measures first: a card whose four sides read 6 units each and whose angles read 72, 108, 72 and 108 degrees.",
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It fails the rectangles region, which asks that all four angles are right angles.",
+              "It meets every condition of the rhombuses region, so it belongs there.",
+              "It fails the squares region, which asks that all four angles are right angles.",
+              "So it sits in 3 of the 5 regions."
+            ],
+            "question": "Here is a card whose four sides read 6 units each and whose angles read 72, 108, 72 and 108 degrees. How many of the 5 regions does it belong to?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Derive the regions of a card from its printed measures"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Read the measures first: a card whose sides read 9, 5, 9 and 5 units and whose angles read 65, 115, 65 and 115 degrees.",
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It meets every condition of the parallelograms region, so it belongs there.",
+              "It fails the rectangles region, which asks that all four angles are right angles.",
+              "It fails the rhombuses region, which asks that all four sides are equal.",
+              "It fails the squares region, which asks that all four angles are right angles.",
+              "So it sits in 2 of the 5 regions."
+            ],
+            "question": "Here is a card whose sides read 9, 5, 9 and 5 units and whose angles read 65, 115, 65 and 115 degrees. Drag it to the innermost region it can rest in. Which region is that?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Derive the regions of a card from its printed measures"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "parallelogram": "parallelograms"
+                }
+              }
+            },
+            "final_answer": "parallelograms"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Read the measures first: a card whose sides read 8, 8, 5 and 5 units in order and whose diagonals cross at right angles.",
+              "It meets every condition of the quadrilaterals region, so it belongs there.",
+              "It fails the parallelograms region, which asks that both pairs of opposite sides are parallel.",
+              "It fails the rectangles region, which asks that all four angles are right angles.",
+              "It fails the rhombuses region, which asks that all four sides are equal.",
+              "It fails the squares region, which asks that all four angles are right angles.",
+              "So it sits in 1 of the 5 regions."
+            ],
+            "question": "Here is a card whose sides read 8, 8, 5 and 5 units in order and whose diagonals cross at right angles. Drag it to the innermost region it can rest in. Which region is that?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Derive the regions of a card from its printed measures"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "kite": "quadrilaterals"
+                }
+              }
+            },
+            "final_answer": "quadrilaterals"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The card has four equal sides, which is the rhombus condition.",
+              "Resting outside the overlap would record it as not a rhombus.",
+              "So every placement except the overlap is refused."
+            ],
+            "question": "The square card can rest in the rectangles region as long as it stays outside the overlap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a placement as correct, incomplete or refused"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it can only rest in the overlap"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Its sides, angles and diagonals are measured on submission.",
+              "Its regions are then derived from those measures.",
+              "So there is no separate rule for a self built figure."
+            ],
+            "question": "A figure the student builds is placed by the same conditions as every supplied card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a placement as correct, incomplete or refused"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the same predicates decide every figure"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "The rectangles region asks that all four angles are right angles.",
+              "A rhombus that is not a square fails that condition.",
+              "Equal sides are the rhombus condition and decide a different region."
+            ],
+            "question": "The rhombus card belongs in the rectangles region because all four of its sides are equal.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a placement as correct, incomplete or refused"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it fails the rectangle condition"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "A verdict on its own cannot be checked by the student.",
+              "The failed property and its value can be read against the card.",
+              "So the reason is the figure and not the label."
+            ],
+            "question": "Why does a bounced card print the property it failed and its measured value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a placement as correct, incomplete or refused"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "So the student knows which region to try next.",
+                  "misconception": "Reading the message as a hint rather than as the reason for the refusal."
+                },
+                {
+                  "id": "B",
+                  "text": "So the tool has a record of every wrong placement.",
+                  "misconception": "Treating feedback as bookkeeping."
+                },
+                {
+                  "id": "C",
+                  "text": "So the card can be redrawn with that property corrected.",
+                  "misconception": "Believing a card is meant to be altered until it fits."
+                },
+                {
+                  "id": "D",
+                  "text": "So the refusal can be checked against the figure rather than taken on trust."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "So the refusal can be checked against the figure rather than taken on trust."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "The card really does meet the conditions of that region.",
+              "It also meets the conditions of a region further in.",
+              "Both facts are true, so the placement is unfinished rather than false."
+            ],
+            "question": "Why is a card dropped in an outer region treated as incomplete rather than wrong?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a placement as correct, incomplete or refused"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the placement is true and there is a further in region the card also belongs to."
+                },
+                {
+                  "id": "B",
+                  "text": "Because the tool marks nothing wrong until the last card is placed.",
+                  "misconception": "Inventing a rule about the scoring instead of reading membership."
+                },
+                {
+                  "id": "C",
+                  "text": "Because an outer region accepts every card in the tray.",
+                  "misconception": "Believing the outer ring holds everything regardless of conditions."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the card might be measured differently later.",
+                  "misconception": "Treating a measured property as provisional."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Because the placement is true and there is a further in region the card also belongs to."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The square card meets every condition of that region.",
+              "The rectangle card meets every condition of that region.",
+              "The rhombus card fails it, because that region asks that all four angles are right angles.",
+              "The parallelogram card fails it, because that region asks that all four angles are right angles.",
+              "The trapezium card fails it, because that region asks that all four angles are right angles.",
+              "The kite card fails it, because that region asks that all four angles are right angles.",
+              "So 2 of the 6 cards belong there."
+            ],
+            "question": "The tray holds these cards: square; rectangle; rhombus; parallelogram; trapezium; kite. How many of them belong in the rectangles region?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count how many cards of a tray belong in a stated region"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The square card meets every condition of that region.",
+              "The rectangle card meets every condition of that region.",
+              "The rhombus card meets every condition of that region.",
+              "The parallelogram card meets every condition of that region.",
+              "The trapezium card fails it, because that region asks that both pairs of opposite sides are parallel.",
+              "The kite card fails it, because that region asks that both pairs of opposite sides are parallel.",
+              "So 4 of the 6 cards belong there."
+            ],
+            "question": "The tray holds these cards: square; rectangle; rhombus; parallelogram; trapezium; kite. How many of them belong in the parallelograms region?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count how many cards of a tray belong in a stated region"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The square card meets every condition of that region.",
+              "The rectangle card fails it, because that region asks that all four sides are equal.",
+              "The rhombus card meets every condition of that region.",
+              "The parallelogram card fails it, because that region asks that all four sides are equal.",
+              "The trapezium card fails it, because that region asks that all four sides are equal.",
+              "The kite card fails it, because that region asks that all four sides are equal.",
+              "So 2 of the 6 cards belong there."
+            ],
+            "question": "The tray holds these cards: square; rectangle; rhombus; parallelogram; trapezium; kite. How many of them belong in the rhombuses region?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count how many cards of a tray belong in a stated region"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The trapezium card belongs to 1 of them.",
+              "The parallelogram card belongs to 2 of them.",
+              "The rectangle card belongs to 3 of them.",
+              "The square card belongs to 5 of them."
+            ],
+            "question": "Order these cards by how many of the 5 regions each one belongs to, fewest first: the parallelogram card; the rectangle card; the square card; the trapezium card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count how many cards of a tray belong in a stated region"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the trapezium card",
+                  "the parallelogram card",
+                  "the rectangle card",
+                  "the square card"
+                ]
+              }
+            },
+            "final_answer": "the trapezium card, the parallelogram card, the rectangle card, the square card"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The kite card belongs to 1 of them.",
+              "The parallelogram card belongs to 2 of them.",
+              "The rhombus card belongs to 3 of them.",
+              "The square card belongs to 5 of them."
+            ],
+            "question": "Order these cards by how many of the 5 regions each one belongs to, fewest first: the kite card; the parallelogram card; the rhombus card; the square card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Count how many cards of a tray belong in a stated region"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the kite card",
+                  "the parallelogram card",
+                  "the rhombus card",
+                  "the square card"
+                ]
+              }
+            },
+            "final_answer": "the kite card, the parallelogram card, the rhombus card, the square card"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A card belongs to a region when its measures meet every condition of that region.",
+              "Adding a condition shrinks the set, so the inner regions sit inside the outer ones."
+            ],
+            "question": "In one sentence, say what a card must satisfy to move one region further in.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what a card must satisfy to move one region further in"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "meet every condition of the inner region",
+                  "satisfy the extra condition that region adds",
+                  "measure up to the inner region's conditions as well as the outer ones"
+                ]
+              }
+            },
+            "final_answer": "It must meet every condition of the inner region"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A card belongs to a region when its measures meet every condition of that region.",
+              "Adding a condition shrinks the set, so the inner regions sit inside the outer ones."
+            ],
+            "question": "A classmate says the square card should have its own region away from the rectangles. Say why it rests in the overlap instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what a card must satisfy to move one region further in"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "meet every condition of the inner region",
+                  "satisfy the extra condition that region adds",
+                  "measure up to the inner region's conditions as well as the outer ones"
+                ]
+              }
+            },
+            "final_answer": "It must meet every condition of the inner region"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A card belongs to a region when its measures meet every condition of that region.",
+              "Adding a condition shrinks the set, so the inner regions sit inside the outer ones."
+            ],
+            "question": "Complete the sentence: a card may move from an outer region to the one inside it when it ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what a card must satisfy to move one region further in"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "meet every condition of the inner region",
+                  "satisfy the extra condition that region adds",
+                  "measure up to the inner region's conditions as well as the outer ones"
+                ]
+              }
+            },
+            "final_answer": "It must meet every condition of the inner region"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A card belongs to a region when its measures meet every condition of that region.",
+              "Adding a condition shrinks the set, so the inner regions sit inside the outer ones."
+            ],
+            "question": "Which of these are true of the square card? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what a card must satisfy to move one region further in"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "it belongs outside the parallelograms ring",
+                  "misconception": "Class inclusion refused, so the square is filed as its own separate shape."
+                },
+                {
+                  "id": "B",
+                  "text": "it changes regions when it is rotated",
+                  "misconception": "Naming by appearance rather than by the measured properties."
+                },
+                {
+                  "id": "C",
+                  "text": "it belongs in the rectangles region"
+                },
+                {
+                  "id": "D",
+                  "text": "it belongs in the rhombuses region"
+                },
+                {
+                  "id": "E",
+                  "text": "it rests only in the overlap of those two"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "it belongs in the rectangles region; it belongs in the rhombuses region; it rests only in the overlap of those two"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A card belongs to a region when its measures meet every condition of that region.",
+              "Adding a condition shrinks the set, so the inner regions sit inside the outer ones."
+            ],
+            "question": "Which of these decide which regions a card belongs to? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what a card must satisfy to move one region further in"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the name usually given to that shape",
+                  "misconception": "Filing by name rather than by measured conditions."
+                },
+                {
+                  "id": "B",
+                  "text": "its measured side lengths"
+                },
+                {
+                  "id": "C",
+                  "text": "its measured angles"
+                },
+                {
+                  "id": "D",
+                  "text": "its measured diagonal conditions"
+                },
+                {
+                  "id": "E",
+                  "text": "the way the card is turned on the board",
+                  "misconception": "Naming by appearance, so orientation is read as a property."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "its measured side lengths; its measured angles; its measured diagonal conditions"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "ordering": 2,
+          "drag_drop": 5,
+          "mcq_multi": 2,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 8
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "measures the figure and locks it in or bounces it back with the failed property named",
+        "control": "Drag a figure card into a region"
+      },
+      {
+        "effect": "flips the card to show its sides, angles and diagonal conditions grouped by ring",
+        "control": "Tap a card to see its measured properties"
+      },
+      {
+        "effect": "turns the figure and recomputes its properties, which never changes its regions",
+        "control": "Rotate a card"
+      },
+      {
+        "effect": "builds a figure whose regions are derived from its measures like any other card",
+        "control": "Construct your own figure"
+      },
+      {
+        "effect": "commits a definitional claim that the tool tests against a generated figure",
+        "control": "State what a card must satisfy to move inward"
+      },
+      {
+        "effect": "checks the placement or the region set and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's placement, the correct regions, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not pre-place any card while a prediction is still open, and never let the square rest outside the overlap. A square filed as its own separate shape is the misconception drawn.",
+      "scene": "Nested rings on a plain ground, labelled from the outside in, with the innermost overlap of rectangles and rhombuses drawn as its own region. Figure cards sit in a tray beneath, each showing its outline; a placed card locks flat inside its region and an opened card shows its measured properties.",
+      "layout": "Rings fill the main panel with the tray directly beneath. On a 390 px frame the rings shrink to keep every label and the overlap legible and the tray scrolls horizontally. Every card keeps a 44 px hit target.",
+      "readouts": [
+        "How many cards sit in each region, always on screen",
+        "How many cards are still in the tray, live",
+        "For the opened card: its measured properties grouped by the ring each decides"
+      ],
+      "animations": [
+        "Card lock: a correct placement settles over 160 ms and every outer ring it now belongs to pulses in turn, so inclusion is shown as a chain rather than a point.",
+        "Card bounce: a wrong placement travels back to the tray over 220 ms and flips to show the failed property on arrival, so the explanation lands where the card does.",
+        "Rotation: the card turns while its property list stays completely still, which is the answer to naming by appearance in one image."
+      ],
+      "scale_rule": "Ring radius is derived from the panel width so the innermost overlap stays at least 80 px across and every label sits clear of the rings; cards never shrink below a 44 px hit target and the tray scrolls instead."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The rings have to be filled from the outside in before the word nested is used, so that containment is watched happening rather than accepted as a diagram to be copied"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A family with more conditions sits inside a family with fewer, because adding a condition can only shrink the set of figures that satisfy it",
+      "A square satisfies every rectangle condition and every rhombus condition, so it sits in the overlap of the two",
+      "Every rectangle, every rhombus and every square is a parallelogram, and every one of them is a quadrilateral",
+      "Membership is decided by the measured properties of a figure, never by the name it is usually given or the way it happens to be turned"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the figures out of the question text, as named families or as vertex lists, and lay them in the tray without placing any. If the question names a target region, load it without revealing which cards belong there. The rings drawn must include every region the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "cards, the figures in the tray",
+        "the target region, when the question names one",
+        "showProperties, on when the question refers to the measures"
+      ],
+      "sceneless_rule": "A general claim with no cards in it ('why must every square be a rectangle?') has nothing to sort. Render an authored, self consistent case that exhibits the claim, in this tool a square resting in the overlap with its rectangle conditions and its rhombus conditions both ticked, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "cards",
+        "type": "string[]",
+        "range": "any figures the predicate library can measure",
+        "affects": "which figures are available to place",
+        "default": [
+          "square",
+          "rectangle",
+          "rhombus",
+          "parallelogram",
+          "trapezium",
+          "kite"
+        ]
+      },
+      {
+        "name": "showProperties",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether each card prints its measured properties on its face",
+        "default": false
+      },
+      {
+        "name": "rotations",
+        "type": "object",
+        "range": "0 to 359 degrees per card",
+        "affects": "how each card is drawn, which never changes its regions",
+        "default": {}
+      },
+      {
+        "name": "openedCard",
+        "type": "string|null",
+        "range": "any card in the tray or a region",
+        "affects": "which card has its property list showing",
+        "default": null
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M5.S26.T26.C104",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Pick a card from the tray and drop it on the ring it belongs in. If it can go further in, the tool will say so; if it cannot go there at all, it comes back with the condition it failed and the measurement that failed it. Tap any card to read its sides, angles and diagonals grouped by the ring each one decides. Turn a card and check that nothing moves. Then build a figure of your own and see which rings it reaches.",
+  "toolId": "M5.S26.T26.C104.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M5.S26.T26.C104.2D1', toolKey: 'quad_hierarchy_sorter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S26.T26.C104.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

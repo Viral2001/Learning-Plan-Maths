@@ -1,0 +1,187 @@
+{
+  "id": "M3.S16.T16.C101.2D1",
+  "type": "2d_tool",
+  "title": "Trick Tracer",
+  "context": "Class 7 NCERT Ganita Prakash Part II ch 7 'Finding the Unknown' (platform chapter 15) (Equations at Work). Follow a number through every step. Find the hidden one. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_trick_tracer",
+  "tool_name": "Trick Tracer",
+  "concept_id": "M3.S16.T16.C101",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Trick Tracer. Follow a number through every step. Find the hidden one. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "flow": [
+      "See",
+      "Predict",
+      "Manipulate",
+      "Observe",
+      "Compare",
+      "Conclude",
+      "Generalise",
+      "Formalise"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "expression_tracer",
+    "screen": "A list of the puzzle's steps; beside each step, a number column (for a tried number) and a letter column (the expression so far); an 'equals the result' bar that turns the last expression into an equation; and a solver area.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_trick_tracer",
+    "feedback": [
+      "The number column and the letter column must agree for every tried number.",
+      "'Half its weight' is shown as w/2, not 2w, with a test number.",
+      "The found number is run through the steps as a final check."
+    ],
+    "one_idea": "Following a puzzle's steps with a letter gives an expression; setting it equal to the result gives the equation.",
+    "done_when": "All five challenges are traced and solved.",
+    "invariant": "For any starting number, the expression and the step-by-step working give the same value.",
+    "placement": {
+      "beat": "Do",
+      "where": "last concept of the topic, after the recap and questions"
+    },
+    "challenges": [
+      "Riyaz's trick: subtract 3, multiply by 4, add 8, result 24.",
+      "The three-digit number with digit sum 15.",
+      "The brick: 1 kg more than half its weight.",
+      "The giraffe: two and a half metres more than half its height.",
+      "A quarter of a number increased by 9 gives the number; a number increased by 36 is ten times itself."
+    ],
+    "sign_marker": "",
+    "shared_state": {
+      "fields": [
+        "steps",
+        "triedNumbers",
+        "expressions",
+        "equation",
+        "solution",
+        "guess"
+      ]
+    },
+    "predict_first": "Before tracing, guess the number from the result.",
+    "values_policy": "Textbook values allowed",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the challenges above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "rejects_illegal": "An expression that does not match the number column for the tried number is flagged at the first step where they differ, with both values shown.",
+    "student_controls": [
+      {
+        "effect": "",
+        "control": "Guess the number."
+      },
+      {
+        "effect": "",
+        "control": "Run the steps with two different numbers."
+      },
+      {
+        "effect": "",
+        "control": "Write the expression after each step in the letter column."
+      },
+      {
+        "effect": "",
+        "control": "Set the last expression equal to the result and solve."
+      }
+    ],
+    "tutor_can_highlight": [
+      "step_list",
+      "number_column",
+      "letter_column",
+      "equals_bar",
+      "solver"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S16.T16.C101",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Guess the number. Run the steps with two different numbers. Write the expression after each step in the letter column. Set the last expression equal to the result and solve.",
+  "toolId": "M3.S16.T16.C101.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S16.T16.C101.2D1', toolKey: 'trick_tracer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S16.T16.C101.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

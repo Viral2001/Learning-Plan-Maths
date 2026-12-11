@@ -1,0 +1,167 @@
+{
+  "id": "M4.S26.T26.C176.2D1",
+  "type": "2d_tool",
+  "title": "Zoomed Axis Bar Comparer",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling) (Data Detective). Slide the axis start. Do the bars tell the truth? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_baseline",
+  "tool_name": "Zoomed Axis Bar Comparer",
+  "concept_id": "M4.S26.T26.C176",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Zoomed Axis Bar Comparer. Slide the axis start. Do the bars tell the truth? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "When an axis starts above zero, bar lengths show differences above the starting value, so a bar can look twice as long without its value being twice as big. Reading the values from the axis gives the true comparison.",
+    "title": "Zoomed Axis Bar Comparer",
+    "screen": "Two bars or markers on a chart with a slider for the axis's starting value; live readouts of each length above the axis, the length ratio and the true value ratio; a prediction box for how many times taller one looks.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_baseline",
+    "feedback": [
+      "A prediction far from the length ratio shows both lengths measured from the axis.",
+      "The true ratio appears beside the length ratio whenever the axis starts above zero.",
+      "Moving the axis to 0 shows the honest picture next to the zoomed one."
+    ],
+    "done_when": "All six comparisons are predicted and checked, and the true ratio is stated for each.",
+    "challenges": [
+      "Heights 165 and 155 cm with the axis from 145: looks 2 times, truly about 1.06 times.",
+      "The same heights with the axis from 0: looks about 1.06 times.",
+      "Heights 160 and 150 cm with the axis from 145: looks 3 times, truly about 1.07 times.",
+      "Points 12.5 and 4.5 with the axis from 0: truly about 2.78 times.",
+      "Skyscrapers 300 and 86 with the axis from 0: about 3.49 times.",
+      "Choose a starting value that makes a 10 cm difference visible but say the true ratio."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where does the vertical line start?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Measure each bar from where the line starts, not from zero."
+      },
+      {
+        "rung": "specific",
+        "text": "The true comparison divides the values themselves, read from the axis."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The lengths and the true ratio are shown for you. A new pair follows."
+      }
+    ],
+    "shared_state": [
+      "axisStart",
+      "values",
+      "lengthRatio",
+      "trueRatio",
+      "prediction"
+    ],
+    "student_does": [
+      "Predict how many times taller the first bar looks.",
+      "Slide the starting value from 0 up to the zoomed value and watch the lengths change.",
+      "Compare the length ratio with the true value ratio.",
+      "Read the values from the axis and state the true comparison."
+    ],
+    "misconceptions": [
+      "M_BASELINE",
+      "M_SCALE_IGNORE"
+    ],
+    "tool_questions": [
+      "Heights 165 and 155 cm with the axis from 145: looks 2 times, truly about 1.06 times.",
+      "The same heights with the axis from 0: looks about 1.06 times.",
+      "Heights 160 and 150 cm with the axis from 145: looks 3 times, truly about 1.07 times.",
+      "Points 12.5 and 4.5 with the axis from 0: truly about 2.78 times.",
+      "Skyscrapers 300 and 86 with the axis from 0: about 3.49 times.",
+      "Choose a starting value that makes a 10 cm difference visible but say the true ratio."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S26.T26.C176",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "When an axis starts above zero, bar lengths show differences above the starting value, so a bar can look twice as long without its value being twice as big. Reading the values from the axis gives the true comparison.",
+  "toolId": "M4.S26.T26.C176.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S26.T26.C176.2D1', toolKey: 'zoomed_axis_bar_comparer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S26.T26.C176.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

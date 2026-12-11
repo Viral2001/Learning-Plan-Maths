@@ -1,0 +1,169 @@
+{
+  "id": "M1.S8.T8.C27.2D1",
+  "type": "2d_tool",
+  "title": "Triangle Inequality Checker",
+  "context": "Class 7 NCERT Ganita Prakash ch 7 A Tale of Three Intersecting Lines (Triangles from Three Lengths). Set three lengths. Will they make a triangle? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_triangle_inequality_checker",
+  "tool_name": "Triangle Inequality Checker",
+  "concept_id": "M1.S8.T8.C27",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Triangle Inequality Checker. Set three lengths. Will they make a triangle? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A triangle exists when every length is less than the sum of the other two, and it is enough to compare the longest length with the sum of the other two.",
+    "title": "Triangle Inequality Checker",
+    "screen": "Three length sliders; three bars; for each length a comparison line with the other two added; a verdict panel; a tent and two poles picture that stretches or goes slack as the lengths change.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_triangle_inequality_checker",
+    "feedback": [
+      "Each comparison line turns green when it holds and red when it fails.",
+      "A flat triangle is shown when the sum equals the longest length.",
+      "The verdict names the comparison that failed."
+    ],
+    "done_when": "All six sets are decided with the failing comparison named.",
+    "challenges": [
+      "3, 4 and 8: the longest is too long.",
+      "5, 5 and 8: a triangle exists.",
+      "3, 6 and 9: the sum equals the longest.",
+      "10, 20 and 25: all three comparisons hold.",
+      "1, 100 and 100: a very thin triangle exists.",
+      "6, 7 and 12: only the longest comparison matters."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which length is the biggest, and what do the other two add up to?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare the longest length with the sum of the other two."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the two shorter lengths and see if the total is more than the longest."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The sums for this set are shown beside the longest length and the verdict is given, then a new set follows."
+      }
+    ],
+    "shared_state": [
+      "lenA",
+      "lenB",
+      "lenC",
+      "checks",
+      "verdict",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Set three lengths with the sliders.",
+      "Read the three comparisons and tick those that hold.",
+      "Decide whether the triangle exists and then press check.",
+      "Move one slider to find the exact length where the verdict flips."
+    ],
+    "misconceptions": [
+      "M_ANY_LENGTHS",
+      "M_TWO_COMPARISONS",
+      "M_SUM_EQUALS"
+    ],
+    "tool_questions": [
+      "3, 4 and 8: the longest is too long.",
+      "5, 5 and 8: a triangle exists.",
+      "3, 6 and 9: the sum equals the longest.",
+      "10, 20 and 25: all three comparisons hold.",
+      "1, 100 and 100: a very thin triangle exists.",
+      "6, 7 and 12: only the longest comparison matters."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S8.T8.C27",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A triangle exists when every length is less than the sum of the other two, and it is enough to compare the longest length with the sum of the other two.",
+  "toolId": "M1.S8.T8.C27.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S8.T8.C27.2D1', toolKey: 'triangle_inequality_checker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S8.T8.C27.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

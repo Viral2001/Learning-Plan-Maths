@@ -1,0 +1,1444 @@
+// @ts-nocheck  -- the engine below is the HTML's own plain-JS script, run unchanged; it is not typed.
+import React, { useEffect, useRef } from 'react';
+// Only react / framer-motion / lucide-react may be imported. NO React.useLayoutEffect(not in the live CV compiler).
+// Port of ops/share/class7_ch2_viral_newtools/class7_ch2_hop_and_reorder.html ("Hop and Reorder", M2.S11.T11.C37.2D1; the HTML's own id was class7_ch2_hop_and_reorder).
+// SAME markup (ids), SAME CSS, SAME script: boot() runs the HTML's engine inside the component's own box.
+// Differences from the HTML page, all forced by being a component and nothing else:
+//   - the 16:9 stage is sized from the mount box (--bw/--bh), not from the window;
+//   - the HTML's EN | hi | gu pills are not drawn (the host renders the switch; props.lang -> setLang);
+//   - listeners/timers/AudioContexts the script opens are closed on unmount.
+
+const TOOL_ID = 'M2.S11.T11.C37.2D1';
+const DONE_ID = TOOL_ID + '.DONE';
+
+const CSS = `
+#vroot{overflow:hidden;position:absolute;inset:0;background:#fff;font-family:"Noto Sans Devanagari","Noto Sans Gujarati","Segoe UI",system-ui,Arial,sans-serif}
+  #wrap{position:absolute;left:50%;top:50%;width:min(var(--bw),calc(var(--bh)*1.777778));height:min(calc(var(--bw)*.5625),var(--bh));transform:translate(-50%,-50%);background:#fff}
+  #eng{position:absolute;display:block;margin:0;visibility:hidden;border-radius:26px;overflow:hidden;background:#F4B040;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #ui{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  #ui .btn,#ui [data-hit]{pointer-events:all}
+  #ui text,#scene text{text-rendering:geometricPrecision}
+  #scene [data-hit]{cursor:pointer;outline:none}
+  .btn{cursor:pointer;outline:none}
+  .btn .face{transition:filter .12s ease}
+  .btn:hover .face{filter:brightness(1.07) saturate(1.04)}
+  .btn:active .face{opacity:.8}
+  .btn:focus-visible .face{stroke:#1B3A5A;stroke-width:6px}
+  .off{opacity:.42;cursor:default}
+  .np-shake{animation:npShake .5s ease-in-out 1 both}
+  @keyframes npShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-22px)}35%{transform:translateX(18px)}55%{transform:translateX(-12px)}75%{transform:translateX(7px)}}
+  .np-pop{transform-box:fill-box;transform-origin:center;animation:npPop .5s cubic-bezier(.2,1.4,.4,1) 1 both}
+  @keyframes npPop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:1}}
+  .np-lay{transform-box:fill-box;transform-origin:center;animation:npLay .35s ease-out 1 both}
+  @keyframes npLay{0%{transform:scale(.95);opacity:0}100%{transform:scale(1);opacity:1}}
+  .np-drop{animation:npDrop .45s cubic-bezier(.3,1.3,.5,1) 1 both}
+  @keyframes npDrop{0%{transform:translate(0,-70px);opacity:0}100%{transform:translate(0,0);opacity:1}}
+  .np-fold{transform-box:fill-box;transform-origin:center;animation:npFold .55s ease-in-out 1 both}
+  @keyframes npFold{0%{transform:scaleY(1)}35%{transform:scaleY(.86)}100%{transform:scaleY(1)}}
+  .np-fade{animation:npFade .4s ease-out 1 both}
+  @keyframes npFade{0%{opacity:0}100%{opacity:1}}
+  .np-fadeout{animation:npFadeOut .45s ease-in 1 both}
+  @keyframes npFadeOut{0%{opacity:1}100%{opacity:0}}
+  .np-slide{animation:npSlide .5s cubic-bezier(.3,1.1,.5,1) 1 both}
+  @keyframes npSlide{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(var(--tx),var(--ty))}}
+  .np-draw{animation:npDraw .62s linear 1 both}
+  @keyframes npDraw{0%{stroke-dashoffset:var(--L);opacity:1}52%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  .np-crease{animation:npCrease .5s ease-out 1 both}
+  @keyframes npCrease{0%{opacity:0;stroke-dashoffset:var(--L)}100%{opacity:1;stroke-dashoffset:0}}
+  .np-ring{transform-box:fill-box;transform-origin:center;animation:npRing .8s ease-out 1 both}
+  @keyframes npRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+  .np-spark{transform-box:fill-box;transform-origin:center;animation:npSpark .8s ease-out 1 both}
+  @keyframes npSpark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+  .np-glow{animation:npGlow .9s ease-out 1 both}
+  @keyframes npGlow{0%{stroke-width:10px}100%{stroke-width:3px}}
+  .np-cardin{transform-box:fill-box;transform-origin:center;animation:npCardIn .55s cubic-bezier(.2,1.3,.4,1) 1 both}
+  @keyframes npCardIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+  .np-confetti{transform-box:fill-box;transform-origin:center;animation-name:npFall;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:both}
+  @keyframes npFall{0%{transform:translateY(0) rotate(0deg);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(1000px) rotate(540deg);opacity:0}}
+  .np-halo{animation:npHalo 1.2s ease-in-out 3 both}
+  @keyframes npHalo{0%,100%{opacity:.25}50%{opacity:.95}}
+  @media (prefers-reduced-motion:reduce){.np-shake,.np-pop,.np-lay,.np-drop,.np-fold,.np-fade,.np-fadeout,.np-slide,.np-crease,.np-glow,.np-cardin{animation:none}.np-ring,.np-spark,.np-confetti,.np-draw{display:none}.np-halo{animation:none;opacity:.7}}
+`;
+
+type Lang = 'en' | 'hi' | 'gu';
+const normLang = (l: any): Lang => (l === 'hi' || l === 'gu' ? l : 'en');
+
+// the HTML's markup minus #lang; no children are ever rendered into #scene / #ui by React (the engine draws them),
+// and the memo keeps React from ever reconciling them
+const Stage = React.memo(function Stage() {
+  return (
+    <div id="vroot">
+      <div id="wrap">
+  <div id="eng"><svg id="scene" viewBox="0 0 1472 572" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Hop and Reorder board"></svg></div>
+  <svg id="ui" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Hop and Reorder"></svg>
+</div>
+    </div>
+  );
+});
+
+function boot(opts: { lang: Lang; muted: boolean }) {
+  const __off: Array<() => void> = [];
+  const __tm = new Set<number>(), __iv = new Set<number>(), __raf = new Set<number>();
+  const __ctx: any[] = [];
+  const __wl = (t: string, f: any, o?: any) => { window.addEventListener(t, f, o); __off.push(() => window.removeEventListener(t, f, o)); };
+  const __dl = (t: string, f: any, o?: any) => { document.addEventListener(t, f, o); __off.push(() => document.removeEventListener(t, f, o)); };
+  const __ac = (c: any) => { __ctx.push(c); return c; };
+  const setTimeout = (f: any, ms?: number, ...a: any[]) => { const id = window.setTimeout(() => { __tm.delete(id); f(...a); }, ms); __tm.add(id); return id; };
+  const setInterval = (f: any, ms?: number) => { const id = window.setInterval(f, ms); __iv.add(id); return id; };
+  const requestAnimationFrame = (f: any) => { const id = window.requestAnimationFrame((t) => { __raf.delete(id); f(t); }); __raf.add(id); return id; };
+  const location = { search: '?lang=' + opts.lang };   // the engine reads ?lang= once, at start
+
+  // ---- the HTML's script, verbatim apart from window/document.addEventListener -> __wl/__dl and new AudioContext() -> __ac() ----
+(function () {
+"use strict";
+/* Hop and Reorder · M2.S11.T11.C37.2D1 · CBSE Class 7 NCERT Ganita Prakash ch 2 Arithmetic Expressions.
+   Shell: the Viral_V3 shell of Equal Share Roti Dealer (docs/BRIEF_maths6_ch7_Viral_V3.md) - white page, marigold frame and cream cloth board,
+   header / task card / message pill / step dots / Next / finish screen, 3 languages, hint ladder, host protocol.
+   Pictures (hero, paper, ruler, wall) are generated images (Gemini) embedded as WebP; the board geometry, instruments and controls are drawn exactly (a generated picture cannot be an exact construction).
+   Everything the child sees starts raw and changes only when the child acts. */
+__wl("error", function (e) {   /* a failure shows on the page instead of looking like a stuck button */
+  var d = document.getElementById("errbox") || document.body.appendChild(document.createElement("div")); d.id = "errbox";
+  d.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:9;background:#A63E2E;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 12px;border-radius:10px";
+  d.textContent = "Error: " + (e.message || "unknown") + (e.lineno ? " (line " + e.lineno + ")" : "");
+});
+var IMG = {"hero":"data:image/webp;base64,UklGRkwTAABXRUJQVlA4IEATAADQygCdASrQAuABPnk8m0qkoyYuIVCoqcAPCWdu/+86F9uDoeAKRygc53o5RfQytaz+65q3hd8Jv346LXd78f++9Zf+L/wnrx9I/zM/xX/Jeq76G/9P6VXVQfzz1GvO69avIwKEdea5Dw3vq4P4hZsPq8pqp8ULKAjDilQNh2jRc/rQxbK81VONPXkcQ0mbFlk3EBsO04lMz7jiJ6rWmx9iQMoYu4blSa7c1vutfhIcvMEa9h2mrUOdYp/FYTVQYgiG3C0ZwlEMIC7oq5OurC7bKfTLPRQy9UJZEZn9paBKMCtNSc4yUMW2+scQh/rqdPf6+TE2AU+5wRo4Uvm7iTbY0nAgOgkJu4fsJm+6ob4cJraFjtAyTDK+PbPMJokUhwdj12AImzBYMDcuuk7UTjvK9IwbPs7y6hqCkvY5ipI9ir8Hw2nM0OtA5y7EnSrQZT4mvxibIIioy0z8Zw++cFq6K8Snupqzs1ExJ4LYs8GbhersCQ7CpHSTCaohDtohHWLqoHCUturkj0LcIvNSGysbqpsD7Jld/bdlS6ujdRKkvGgNLFW8sPCyE4GgoFU/vYBDmiYsnLKrWCFT0levVmxaFTleraQ3W8gzrTiVJqpyJkQdNGT/w80w6Zq+dn4VIPcHyTQIToTBT2M0hFTw0lixdCbP4BLJiTtqoT43pZnWmHHmVCfFEd73dkZLap8vowYIOmFLjN+mJAz0A4h97bOZdUa3oDWvsviPCi67FtJaAj1DYQ0xNJvB9BmMg5TOyn/62PiEleWAYwi9DHX+izq38y7IMyERnWpq4qFw5cC2w1GEz75M3yKn83yiPM6AeP7iHd9o9+XAlD7uFErE/1RRTrHQsDcql73gdizegdJDFlVHY/gpm5n7LgEgbOaeLgncqVJzTc0bst1WNQ7h9ShtdWl7+AcX+qyF+lBlXcc7wdLkgMxQVueQ6JGRQlfoAwu8lUX0iyrDlj9caeFoj6RWUis0HCtHamQk6FUAyByO+gTUS7w+Geuzjfkck1QXlna0W1MzqHFI7ysKh0zUT67LaCyQ+juxE01E21+nbETE8Y5HCH933iQwo8wKENAAtWitiBrAg8njHXof4/9BEBzDKjtcxoNDo544nowKewTCyQydzKsbXIUXXbUOpyAwTrrck7yibrkj7i/Nf2jzyv6kr8hGe94EofcwSwy9rxZRcjDnUcAWBcxwpAKPbms6DC1k/F5x5/ZCMqE7HA6hjWoOLZOrRftVGbeAb0l74h+ZOsmia2WsZrrpUF/Gi9Y9iaWtFLKXIgmfbkXQOgeWgqJQ+wC0OQe9lve/KZRpVip6H0Bj35pRM5OWe4pbIz3qmDTpIQRnWTSSwCPM93wn9PTj8KWIRPFZ4o3DAs2v2SJg8DCwz9YcBHAfzZNZylVJJSXt0Cz3/DSqKD+5Cbb1FqQIpUk4VkxBRC3qWdYa8Yz7EUEC5xhiit+4Nqei/+Yj4HWKwxCChcNOKJ4K4Kmf8GzNwkioXJvz0TEYf4Hlx/yYWSmqb3blyYzGmjwKZlUUELtG2UcLq1040tYTdtaegO4wmtFem4jOkYoQ1txLmhQnHhA+dRn9Cxv2LsbTu51GEAO0YZlOUGsCSXqj6g0k280gLhDvcojyhQeRbLuRtxwFjz6lpBN7Aliul3P19at2SRl7AjhcU1RtVBWuwAybRMdiHMCuNbBnyBNPrgHaZu4f29sgPBthuNoDgLdzi+/4hVpR7AU22XGooZfZ2QL+sLDoBu9HLuTAJki3y/rlqjmmBXVZePrmtiDQEPoQx0lzd4DEMjhypsocjcatW32FcGu6cqJEvllPTzZmgGCYN+r6/dXaaA3aSkaBct7mgqTmOQL1ZkGh1rt0yOQOcNeYepZHfC3HqDJ7VPjd7EcdTi4wwOTT4EIHS4G9kGhgIItumv+yanJ1hXnELNMuBSiXhoT8qwv0iKLQt9mzYRrTl5UOm+IyXPCyIlmy0XESgYWZR9H2chgTHfQPKtz15MepeKNstDCMWFmf6uDeCvpyPGUl7hmlVsUeghD6eY1jEDgSkwjEP8aYm5d8KuOlU97Rbadh2xspe88Vvmm0NblRk1QKsyd/mCg+PwBRRofods4/Kq3ic9FNpxqNjOhqzApa72Lru1dbtEUN2R+AB+zrFA5JBl9ITqaCzqIpgzNaw9l+UAD+9/vPY1nAmeNe7Q/BVSexyKBUZbZDhErRiTfuxEQBqqvwQApzsK7bGgqRqPFlQEiyrTDsbWRLwPZ3PKCYGj7lkAB/RvMpaTmXXkw+6jRXjhEgJZCMaqBMXKlEJkQkcXyMHQ5UyUJQjzS3natjdKV9XlJaKlipDCADUXjG6hEvf1Tix15+SKRgNOHAjX6XtTIrCB1xXyFm1IVnsh96IewtGEchk43o65nCsLm9w9m5m05QJJMmZGxkUGo4eQkhdoE2Wi8XCSqsicIS0VI57t/pD3oSHzZ9YEgjN0FKXP/DP0HGM5maeeWCUANqZGeGULzs8tRXr7yTd6lmj/nqGa7AXXRD7ZU7oX9CtFJab6SqYU8YT11irs5HT6Gw5KPu/1+p5yfNkRigxjeLLY8YZF1N6EqKMNL8tkUFQDrrw/dRZbjPUHMTZQal7KJMCBhRrrNdeFqzzuCFjXCnYMQsHPkjXs+T4/+9+TtoAqzd+1QoClcfPwifk6/psYNgAEDCopumNeqnHKZmPKAMJOhIywhGwLH7PRg9KKcEHSU46MDvn7His7o62Az4IWBXCScEx+C9cpMxslRz8wFD4wITR4TzqW2ziGRHZ128Lh6JQsKy4BzEjjnlROq6wMb/IhTwPBlH8wn/R8H/Jce/b/kkqzzqWLQC8Qgu0cY1juALZqtIzaVK4aT7/+kKTOKbIWLWnX3jSB9ZgDtQ4g/HBtiE8P1obuxwYt2PgwLOSI9/yrxglnTlHV/CjAURLTPj8Vze3H2nDs2uEHMZSucnK3A/I3m7Py+86MJJcm1dDkwJkMnIyEn8UDZK2qkMTYZlB6tkv9VMcS+MdgGoHzoSPqqOfTyQatzHbirGLbXFuREJV/qs77vnh5V2b+5pxXhbrGktOjC/SHiDZ4MHoUYRUEFQmupxbEP9Vk94HJae4jWUkC1Lz5cWFNR6MKEBFOlKIgaK2/e71TC5l+3LqTzrU+ecsLz28Cb9XP1+2X962EBIzUV+nhAafcsSqEdjtX5NepUY1y3Ils1oYytTi2GgC3tpJwH+6Qnn1xprF2nzmH3UHVl+9SfFY57Ko/zWPr/GFDOQ3lO8e50v3a7pz/98vga8zI07WuaRFrFWt8RFWAroV/768Urnr2xNCNZV5WOp6LD8LJYRoUPBNoue89rGs2xFhbY7uC9AbdTkO4HfNfSmjuhnA6JhFpyeOlItNXoNalO4/6faae0V7oIhiWXxcavWvJCvRb6yOkeSdE3SaryGxXfQp62EwNXSZZ6zHNvcxDa/HvMR9DOHVRjc0OwWlS5WMK+fmuIx5ZXPUCwpzIAizd+4pxsxhb49wTgpVxb1z34+R/zrb/9UL5wz0nHy0fl7mwfH/HESYUOCWVGHGB6POEka7cTP36yqToPivnl4rNHMPiBsr2kCX7bPxVD5kaQgRX47OhTtOryYCQb0jeJlJXwDFFCA8khF/oDPdBT77atNJmnzyx+7Y0BQ5JfydgF0rpawnaZkQHyRdw9xd+zQRpK/YjZJrwOJB3YVZs6VWkGOd7Dq1ARZoNZBj6+lEZYET1LCSisrVVpvaWrlQzlWl03YVVRxpfCj5p8DRVFBF5ZsiOB1lDt713Sqt+6JbUVODZZ2A//RSbr4QeTBFYGFwK6tYL6JfRnMPkfHSaJQ9zMmXx7xRpp/849fmModtsMxJOJcUHkBytPC8CVAyKfhV62GkoQlCeudFTxE7MrHxjXFnNT6k02ZXsipStq2e1rXEaK1EvOh6la1SiK0WsXZbxym86JczAJVGv/5MtBzEqcAOZT+OYYZGzkRX/ewKgbV8z0qABaImmokZ+D7xHeZIPwQAU6RkUWt7hrVjq27GspfD/T6Iq8GL5lh/u0AzAP2QLO8C56CgrtEt3UfH+ORNlAo/YUDs1GlzABRV/ZGNEHwX4MekHfOUJNqkoFzZvEgHXbv2LmM9cx2bVFQN0LdXFKGVtjviQSmiHwYDSEIjjDVAHE4E81u9sxErHLzvOzEq8b7Ponvslz3WFLkGP8NKQwo5jioXROAdfoomKhUGasDa7up03D5knqgVeFPjdhr0/pDFk8qlNGHB5eJs7KKvb6FUh85Wo3NhouDZw20ge0YzHFS1VqndqJEP/2o1oRLcXO4yGFtHDDbJVoK8Sxl8HXQck3Z4LKXXofoc/MaTaOjYStnXt90flGIMlIPhsoQ8kwceyaRqhM72nSKFhMnZ4g5d7/o0Q33iraUjQPDeKuixW7N7y+6FjD+Tgt6vFD1BfidJl0D4oyP+ffWPxIU8me3UHosB12KzbGX4etSNs4JuQqbcxlv+3rztIyLjuvEXDUANyiT8gS0jCKMV6DcEvOp1QHsF/fjsjudo8CZ1QQLNaJQGKBXGX07Hs5SICDqCdqsxS5nvXvC3r35kodChBdZP5YlD688AEgkFlW6mh9zcpnsWN0Lu0rHzCrTO8p34ZrT38HXe3vi+SSZsE1nRg6lcGsXdrOUyuSAA4gntKOG6gq6dU5Ati8r1H++ngCVO+sJfaNjXdxu7PkVcBY1kIEzTBoD0w6d1KEw8jQ0B7BVpcsOU314GZgY7fk7AudMckl6LVOtiRJl+ztdPhNG4GtQ1Ls+7xDM9uj3CE9HVc1oYh//CMwu/lfUygds1kUK5OZjycY85hQXrGWAKSY1/O2SZ/NTw819vtW8ZlxfN2t4rEU5W71USb9d3+yFgl0UMJlRmhqSEiXyzLgCP+PH8VagsEWIZm/jpzy8LnYWILPoULLZGjgamvSlUA1kofD8TrUG0LvysIH80o+NAdeF1YHAaguzf6NqWGJK3qB1Cdrn5eozWR+QALofPwOTQrc8baeYHW2VBY6g7JAabzouwSxMrElSWl/JUPhe/A7rd2/P8I0zHf4umeYhazBr1ifGvYahWDMApYYBzmyFaY055rvuGnJr+IuN8HE2bYIT3JtHXnj997cN2fR46iDywUsLwcgXClCVQhX6U8BbclD7WGNWIfv5p4F3L5DgPkCFaYo6LgQXNyQ2VttmJmMxteEgTZXTdmznimuqzcgLxcx8TGg6hjtHFnkTCVplsDurF7K1bKNUUbIdcen8fc6H3MlwM52CJPUHlnrEPGGhyro5LsDRHruP7ajnji0yVyHUG0rvXZO62UmTnVTtfzs0b7Mf9ecaeHub36WnFrK4I6Y3bdD3n11IDR0QoKiwLsUWxtBLEFrS0PhiGFLEig628Aa4G/29G5ftwg3mNv1MDs8UZRRXGL7cLo/rHsIh7D7GkwSXY6H7pKZ8HLD+ak74YqAylF38Ih75dyFokO0aSzp9Bam6HidT8r+hVlV8oE3rRux21sOTO/B21IrTRnQ2yKTdnYJxdlomdjgo/Ug/LMvfIFOd3AxioxXJxl//VTzNGElvbjlltCjW3JZOZTYycsO3oCKebTl+VteNwUxfFOQu9S6x6ddNGR9ZzD1+/fSPu6hh4PkrxV4jV4R4PVzoLj4PtbcnZQvNHH7q+39vFnebiCwK/I1etaS0Ee6kXNoxk94xNDdE4FqhMVbWbupOyFLamdh0mIIRbmd85XGAqh4mZlCZB0Nv1EbG0/5lyw7n1u4h9TJEkwinhXlqlDZxKg9JdRlS6GmjCmu7b1s5vc+rW29sEotxiPwqg269Eq3ACsdp2z7XLykRk9D7DvZEFGlP3aTXCuco7WgOQ95DGP2elWMwn3ulTr1hEW7jgrO+imUTKE33XCeV3MWtNrCc/fnezJy8VDqz9fih4Cvxie+mgAPkAYSxGiACB7LeV0XmPezdRh3YVHEF69IqHtzvI6toJhnrSY9GKFseTiqfvqCg56GBBU5anvHFSR8Y2+vNECskJM2Kjm+fsH9JOI7wN/r2HTu/MF87BE6bwYIap5gk/h1ZrO6p01RZWz3G2jyfUtNfnf7z/JcLh8W2+qLUTuCIfwg7uJ1NRGbtJlhZABn0w1IMgOlgOOaY8WryZvn5qlBPc63hHoZovbajRdexDDb7zCADi8o4dgbVDlwE9YK6Vdcqr9pw3xpDcRLqIaAIcQT5P0a5OGVHvX1kIGF/ABD8icPo2RBBnE7I5ZdOwKJkel1IrkFeH5XvJ17o5pSh+sX688LjbpqwAJ2qeGrjcJL1ukQhd4TjizGH4z28TbDNSfCirl+ry2sS7p/BpiKQt/kWTnabq8FgqNU6SB4Wo+VlV9um43ooHg5ANTMmoIVkmtce6vMMyFcxaLsAAh6+ztSideL3UyfTnHlBrd5CfZyZ85AVCoWvYq1r7pLaZzgXapCNiQd3IsUdwR8Bi2SHz3JFYkuXD/wRIKuRYx8en/89opfQsT4VdsT2zqDJxulBRkgfXvEO+SkQUU33OTO3efouKhr/7uPTownx8gDNVub9SnuqrHBQjWy9I8OYTOPmP11AAA=="};
+var NS = "http://www.w3.org/2000/svg", W = 1600, H = 900;
+var TOOL_ID = "M2.S11.T11.C37.2D1", DONE_ID = TOOL_ID + ".DONE";
+var qs = new URLSearchParams(location.search);
+var lang = (qs.get("lang") === "hi" || qs.get("lang") === "gu") ? qs.get("lang") : "en";
+var hosted = window.parent !== window;
+var LI = { en: 0, hi: 1, gu: 2 };
+
+/* ------------------------------------------------------------ words (en / hi / gu) ---- */
+var STR = {
+  start: ["Start", "शुरू करें", "શરૂ કરો"], next: ["Next", "आगे", "આગળ"], check: ["Check", "जाँचें", "તપાસો"], finish: ["Finish", "पूरा करें", "પૂરું કરો"],
+  hint: ["hint", "संकेत", "સંકેત"], hintTitle: ["Working", "हल", "ઉકેલ"],
+  pts: ["{n} pts", "{n} अंक", "{n} ગુણ"], score: ["Score {a} of {b}", "{b} में से {a} सही", "{b} માંથી {a} સાચા"],
+  wellDone: ["Well done!", "शाबाश!", "શાબાશ!"], playAgain: ["play again", "फिर से खेलें", "ફરી રમો"],
+  firstTime: ["{a} of {b} first time", "{b} में से {a} पहली बार में", "{b} માંથી {a} પહેલી વારમાં"],
+  undo: ["Undo", "वापस", "પાછું"]
+};
+function tr(k, slots) {
+  var e = STR[k]; if (!e) return k;
+  var s = e[LI[lang]] || e[0];
+  if (slots) for (var j in slots) s = s.split("{" + j + "}").join(String(slots[j]));
+  return s;
+}
+
+/* ------------------------------------------------------------ tokens ---- */
+var T = { hero: 112, display: 72, xl: 56, speech: 44, prompt: 40, label: 32, micro: 31 };
+var BOLD = 700, REG = 400;
+var FONT = '"Noto Sans Devanagari","Noto Sans Gujarati","Segoe UI",system-ui,Arial,sans-serif';
+var C = { ink: "#1D2330", inkSoft: "#5B6475", hair: "#DAD5C8", accent: "#2F5D8A", accentLight: "#4E81B6", accentDark: "#1B3A5A", accentPale: "#E3ECF6",
+  brand: "#B33F2B", good: "#2E8540", goodDark: "#1D5E2B", goodPale: "#E2F3E5", warm: "#C4841D", warmDark: "#8A5410", warmPale: "#FFF3DA",
+  coral: "#D9604C", coralLight: "#E8806D", coralDark: "#A63E2E", star: "#F2B705", starEdge: "#C48A00", pill: "#4A5A70",
+  frame: "#F4B040", cloth: "#FFF8E8", hem: "#E8743B", purple: "#5B55E7", edge: "#5A3A12" };
+var L = { bubble: { x: 40, y: 830, w: 1106, h: 50 }, bar: { x: 1164, y: 830, w: 396, h: 50 }, next: { x: 1210, y: 830, w: 350, h: 50 }, ixs: [1380, 1460, 1540], iy: 40, ir: 32 };
+var TOUCH = 104, STUCK_MS = 50000;
+
+/* ------------------------------------------------------------ text fitting ---- */
+var mctx = document.createElement("canvas").getContext("2d"), mcache = {};
+function measure(s, size, w) {
+  var k = (w || BOLD) + "|" + size + "|" + s; if (mcache[k] != null) return mcache[k];
+  mctx.textRendering = "geometricPrecision"; mctx.font = (w || BOLD) + " " + size + "px " + FONT;
+  var v = mctx.measureText(s).width; mcache[k] = v; return v;
+}
+function fitSize(s, w, sizes, wt) { for (var i = 0; i < sizes.length; i++) if (measure(s, T[sizes[i]], wt) <= w) return sizes[i]; return sizes[sizes.length - 1]; }
+function wrapLines(s, w, size, wt) {
+  var words = s.split(/\s+/).filter(Boolean), out = [], cur = "";
+  words.forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (!cur || measure(t, size, wt) <= w) cur = t; else { out.push(cur); cur = wd; } });
+  if (cur) out.push(cur); return out.length ? out : [""];
+}
+function layoutData(s, w, sizes) {   /* the card grows (up to 3 lines) before the type steps down */
+  for (var i = 0; i < sizes.length; i++) { var ls = wrapLines(s, w, T[sizes[i]]); if (ls.length <= 3) return { size: sizes[i], lines: ls }; }
+  var k = sizes[sizes.length - 1]; return { size: k, lines: wrapLines(s, w, T[k]) };
+}
+function cardH(n) { return n <= 1 ? 96 : n === 2 ? 150 : 204; }
+
+/* ------------------------------------------------------------ svg helpers ---- */
+var ui = document.getElementById("ui"), scene = document.getElementById("scene"), engEl = document.getElementById("eng");
+function el(tag, a, parent) {
+  var n = document.createElementNS(NS, tag);
+  if (a) for (var k in a) if (a[k] != null && a[k] !== false) n.setAttribute(k, a[k]);
+  if (parent) parent.appendChild(n); return n;
+}
+function grp(parent, a) { return el("g", a || {}, parent); }
+function txt(parent, s, x, y, o) {
+  o = o || {}; var size = T[o.size || "label"], wt = o.weight || BOLD;
+  if (o.maxw) { size = T[fitSize(s, o.maxw, o.sizes || [o.size || "label", "micro"], wt)]; }
+  var t = el("text", { x: x, y: y, "font-size": size, "font-weight": wt, "text-anchor": o.anchor || "start", fill: o.fill || C.ink, "font-family": FONT }, parent);
+  t.textContent = s; return t;
+}
+function now() { return Date.now(); }
+function animD(t0, delay, ms) { var e = now() - (t0 || 0); return t0 && e < delay + ms ? "animation-delay:" + Math.round(delay - e) + "ms" : null; }
+function anim(t0, ms) { var e = now() - (t0 || 0); return t0 && e >= 0 && e < ms ? "animation-delay:-" + Math.round(e) + "ms" : null; }
+function frac(parent, s, cx, cy, size, fill) {   /* "a/b" drawn stacked; anything else drawn as text */
+  var m = /^(\d+)\/(\d+)$/.exec(s);
+  if (!m) { txt(parent, s, cx, cy + size * 0.35, { anchor: "middle", fill: fill }).setAttribute("font-size", size); return; }
+  var tw = Math.max(measure(m[1], size), measure(m[2], size)) + 14;
+  txt(parent, m[1], cx, cy - size * 0.12, { anchor: "middle", fill: fill }).setAttribute("font-size", size);
+  el("line", { x1: cx - tw / 2, x2: cx + tw / 2, y1: cy, y2: cy, stroke: fill, "stroke-width": Math.max(3, size * 0.07), "stroke-linecap": "round" }, parent);
+  txt(parent, m[2], cx, cy + size * 0.88, { anchor: "middle", fill: fill }).setAttribute("font-size", size);
+}
+var FRACRE = /^(\d+ )?\d+\/\d+$/;
+function fracLabel(parent, s, cx, cy, size, fill) {   /* "a/b" or the mixed number "w a/b" */
+  var m = /^(\d+) (\d+\/\d+)$/.exec(s);
+  if (!m) { frac(parent, s, cx, cy, size, fill); return; }
+  var fs = size * 0.82, ww = measure(m[1], size), p = m[2].split("/"), fw = Math.max(measure(p[0], fs), measure(p[1], fs)) + 14, tot = ww + 12 + fw, x0 = cx - tot / 2;
+  txt(parent, m[1], x0 + ww / 2, cy + size * 0.35, { anchor: "middle", fill: fill }).setAttribute("font-size", size);
+  frac(parent, m[2], x0 + ww + 12 + fw / 2, cy, fs, fill);
+}
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function lcm(a, b) { return a / gcd(a, b) * b; }
+
+/* ------------------------------------------------------------ defs, overlay ---- */
+var defs = el("defs", null, ui), main = el("g", null, ui);
+var overlay = el("g", { "pointer-events": "none" }, ui);
+(function () {
+  function lg(id, a, b) { var g = el("linearGradient", { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs); el("stop", { offset: 0, "stop-color": a }, g); el("stop", { offset: 1, "stop-color": b }, g); }
+  lg("gAccent", C.accentLight, C.accent); lg("gSurface", "#fff", "#F8FAFD"); lg("gPale", "#fff", C.accentPale); lg("gStar", "#FFE27A", C.star);
+  function sh(id, dy, bl, op) { var f = el("filter", { id: id, x: "-20%", y: "-20%", width: "140%", height: "150%" }, defs); el("feDropShadow", { dx: 0, dy: dy, stdDeviation: bl / 2, "flood-color": "#1D2330", "flood-opacity": op }, f); }
+  sh("fCard", 4, 7, 0.14); sh("fPanel", 6, 10, 0.12);
+})();
+
+/* ------------------------------------------------------------ the engine hooks a tool supplies ---- */
+var ENG = null, SESSION = 0;
+/* ENG = { rounds, steps(r), reset(r), task(r,id,w), say(r,id,w), ready(r,id,w), judge(r,id,w), reveal(r,id,w), pick(r,id),
+           msg(r,id,kind,j), hints(r,id,w), working(r), truth(r), draw(g,bw,bh,sd), snap(r,w,id), taps(r,id,w), onHint(r,id,w,rung), onStep(r,id,w), pts(id), cmds } */
+function roundOf() { return ENG.rounds[S.i]; }
+function stepsOf() { return ENG.steps(roundOf()); }
+function stepId() { return stepsOf()[S.si]; }
+function isPick(id) { return id.indexOf("pick") === 0; }
+function lastStep() { return S.si >= stepsOf().length - 1; }
+function A(fn) { return function (e) { if (S.screen !== "walk" || S.closed || S.guide) return; R.lastAct = now(); fn(e); invalidate(); }; }   /* an action on the board */
+
+/* ------------------------------------------------------------ state ---- */
+var S = null, R = { timers: [], sound: true, starsIn: 0, starAt: [], doneAt: 0, finishedFired: false, lastAct: 0, fx: {}, guideSeen: {} };
+function freshState(walk) {
+  return { screen: walk ? "walk" : "intro", i: 0, si: 0, tries: {}, chosen: null, w: {}, hintRung: 0, hintCard: false, hintPaid: [],
+    closed: false, missed: false, revealed: false, points: 0, score: 0, results: [], firstTry: [], visited: [], finished: false,
+    pill: { text: "", kind: "info", at: 0 } };
+}
+function later(ms, fn) { var id = setTimeout(fn, ms); R.timers.push(id); }
+function clearTimers() { R.timers.forEach(clearTimeout); R.timers = []; }
+function say(text, kind) { S.pill = { text: text, kind: kind || "info", at: now() }; }
+function stageSay() { return ENG.say(roundOf(), stepId(), S.w); }
+
+/* ------------------------------------------------------------ sound ---- */
+var actx = null;
+function ac() {
+  if (!R.sound) return null;
+  if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { try { actx = __ac(new AC()); } catch (e) { actx = null; } } }
+  if (actx && actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+  return actx;
+}
+function blip(f, at, dur, type, gain) {
+  var a = ac(); if (!a) return; var o = a.createOscillator(), g = a.createGain();
+  o.type = type || "triangle"; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, a.currentTime + at); g.gain.exponentialRampToValueAtTime(gain || 0.14, a.currentTime + at + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + at + dur); o.connect(g); g.connect(a.destination); o.start(a.currentTime + at); o.stop(a.currentTime + at + dur + 0.02);
+}
+var sfx = {
+  ok: function () { [659.25, 880, 1174.66].forEach(function (f, i) { blip(f, i * 0.075, 0.2); }); blip(1567.98, 0.16, 0.18, "sine", 0.09); },
+  miss: function () {
+    var a = ac(); if (!a) return;
+    [[392, 330], [294, 233]].forEach(function (pr, i) {
+      var o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + i * 0.13; o.type = "sine";
+      o.frequency.setValueAtTime(pr[0], t0); o.frequency.exponentialRampToValueAtTime(pr[1], t0 + 0.16);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.11, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+      o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + 0.24);
+    });
+  },
+  tick: function () { blip(880, 0, 0.08, "sine", 0.06); },
+  pop: function () { blip(620, 0, 0.07, "triangle", 0.08); blip(930, 0.05, 0.08, "triangle", 0.06); },
+  fold: function () { blip(240, 0, 0.09, "sawtooth", 0.05); blip(420, 0.05, 0.08, "triangle", 0.06); },
+  win: function () { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { blip(f, i * 0.13, 0.26); }); [1318.51, 1567.98].forEach(function (f, i) { blip(f, 0.52 + i * 0.13, 0.3, "sine", 0.1); }); }
+};
+__dl("visibilitychange", function () { if (document.hidden && actx && actx.state === "running") actx.suspend(); });
+
+/* ------------------------------------------------------------ host events (only when framed) ---- */
+function post(m) { try { if (hosted) window.parent.postMessage(m, "*"); } catch (e) {} }
+function ev(name, detail) { post({ type: "event", name: name, detail: detail }); }
+
+/* ------------------------------------------------------------ confetti ---- */
+function confetti(n) {
+  var cols = [C.accent, C.coral, C.good, C.star, C.accentLight, C.warm], g = el("g", { "pointer-events": "none" }, overlay);
+  for (var i = 0; i < n; i++) {
+    var w = 12 + Math.random() * 14, x = 40 + Math.random() * 1520, d = 2.2 + Math.random() * 1.8;
+    el("rect", { x: x, y: -40 - Math.random() * 60, width: w, height: w * 0.55, rx: 3, fill: cols[i % cols.length], class: "np-confetti",
+      style: "animation-duration:" + d.toFixed(2) + "s;animation-delay:" + (Math.random() * 0.7).toFixed(2) + "s" }, g);
+  }
+  setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 6500);
+}
+
+/* ------------------------------------------------------------ flow ---- */
+function stageTask() { return ENG.task(roundOf(), stepId(), S.w); }
+function enterRound(i) {
+  clearTimers(); animUntil = 0;
+  i = Math.max(0, Math.min(SESSION - 1, i | 0));
+  S.i = i; S.si = 0; S.tries = {}; S.chosen = null; S.w = ENG.reset(ENG.rounds[i]); S.hintRung = 0; S.hintCard = false;
+  S.closed = false; S.missed = false; S.revealed = false; S.visited[i] = true; S.screen = "walk"; R.fx = {};
+  S.guide = null;   /* a tool with ENG.guide shows its "How to play" card the first time each kind of round opens */
+  if (ENG.guide) { var gk = ENG.guideKey(ENG.rounds[i]); if (!R.guideSeen[gk]) { R.guideSeen[gk] = 1; S.guide = gk; } }
+  say(stageSay()); R.lastAct = now(); invalidate();
+}
+function startTool() { if (S.screen !== "intro") return; enterRound(0); }
+function restartSession() { clearTimers(); R.starsIn = 0; R.starAt = []; R.guideSeen = {}; S = freshState(true); enterRound(0); }
+function goHome() { clearTimers(); R.starsIn = 0; R.starAt = []; R.guideSeen = {}; S = freshState(false); invalidate(); }
+function ptsOf(id) { return (ENG.pts && ENG.pts(id)) || (isPick(id) ? [40, 20] : [60, 30]); }
+function addPoints(id, tries) { var t = ptsOf(id); S.points += tries === 1 ? t[0] : t[1]; }
+function advance() {   /* the next step of this round, or the round is done */
+  S.si++; S.chosen = null; S.hintRung = 0; S.hintCard = false; R.fx = {};
+  if (ENG.onStep) ENG.onStep(roundOf(), stepId(), S.w);
+}
+function stepDone(id, line) {
+  addPoints(id, (S.tries[id] || 0) + 1); S.tries[id] = (S.tries[id] || 0) + 1; sfx.ok(); say(line, "good");
+  if (lastStep()) closeRound(true); else advance();
+}
+function stepMiss(id, why, onReveal) {
+  S.tries[id] = (S.tries[id] || 0) + 1; S.missed = true; ev("answer_incorrect", { index: S.i, stage: id });
+  if (S.tries[id] < (ENG.maxTries ? ENG.maxTries(roundOf()) : 2)) { sfx.miss(); say(why, "miss"); return; }
+  sfx.miss(); S.revealed = true; ev("solution_revealed", { index: S.i, stage: id }); onReveal();
+  if (lastStep()) closeRound(false); else advance();
+}
+function softMiss(text) { sfx.miss(); S.missed = true; say(text, "miss"); invalidate(); }   /* a refused action: it does not use up a try */
+function closeRound(solved) {
+  S.closed = true; S.results[S.i] = solved && !S.revealed; S.firstTry[S.i] = !S.missed;
+  S.score = S.results.filter(Boolean).length; S.hintCard = false;
+  if (solved && !S.revealed) { confetti(26); ev("answer_correct", { index: S.i }); }
+  ev("step_done", { index: S.i });
+  if (S.results.filter(function (x) { return x != null; }).length >= SESSION) ev("bank_done", { answered: SESSION, correct: S.score, total: SESSION });
+}
+function ready() { var id = stepId(); return isPick(id) ? S.chosen != null : !!ENG.ready(roundOf(), id, S.w); }
+function check() {
+  if (S.screen !== "walk" || S.closed || S.guide || !ready()) return;
+  var r = roundOf(), id = stepId();
+  if (isPick(id)) {
+    var p = ENG.pick(r, id), ok = S.chosen === p.opts.indexOf(p.ans);   /* the pick is kept as a POSITION, so a language switch cannot unmatch it */
+    ev("answer_checked", { index: S.i, stage: id, correct: ok, answer: S.chosen });
+    if (ok) { stepDone(id, ENG.msg(r, id, "right")); invalidate(); return; }
+    stepMiss(id, ENG.msg(r, id, "miss"), function () { say(ENG.msg(r, id, "ans"), "info"); });
+    S.chosen = S.closed ? S.chosen : null; invalidate(); return;
+  }
+  var j = ENG.judge(r, id, S.w);
+  ev("answer_checked", { index: S.i, stage: id, correct: !j });
+  if (!j) { stepDone(id, ENG.msg(r, id, "right")); invalidate(); return; }
+  stepMiss(id, ENG.msg(r, id, "miss", j), function () { ENG.reveal(r, id, S.w); say(ENG.msg(r, id, "ans"), "info"); });
+  invalidate();
+}
+function choose(v) { if (S.closed || !isPick(stepId())) return; S.chosen = v; sfx.tick(); R.lastAct = now(); invalidate(); }
+function hintLines() { return ENG.hints(roundOf(), stepId(), S.w); }
+function askHint(auto) {
+  if (S.screen !== "walk" || S.closed || S.guide) return;
+  var hs = hintLines(), i = S.i;
+  if (!S.hintPaid[i]) { S.hintPaid[i] = true; S.points -= 50; }
+  if (S.hintRung < hs.length) { say(hs[S.hintRung], "hint"); if (ENG.onHint) ENG.onHint(roundOf(), stepId(), S.w, S.hintRung); S.hintRung++; S.hintCard = false; }
+  else if (!auto) S.hintCard = !S.hintCard;
+  R.lastAct = now(); invalidate();
+}
+function stars() { var f = S.firstTry.filter(Boolean).length / SESSION; return f >= 0.9 ? 3 : f >= 0.6 ? 2 : 1; }
+function finishTool() {
+  if (S.screen === "intro") return;
+  S.screen = "finish"; S.finished = true; R.doneAt = now(); R.starsIn = 0; R.starAt = []; S.hintCard = false;
+  sfx.win(); confetti(70); var n = stars();
+  for (var k = 0; k < n; k++) (function (kk) { later(500 + 280 * (kk + 1), function () { R.starsIn = Math.max(R.starsIn, kk + 1); R.starAt[kk] = now(); sfx.pop(); invalidate(); }); })(k);
+  if (!R.finishedFired) {
+    R.finishedFired = true;
+    var ia = S.results.filter(function (x) { return x != null; }).length;
+    ev("finished", { toolId: TOOL_ID, mediaId: TOOL_ID, doneId: DONE_ID, evaluated: ia > 0, score: S.score, maxScore: SESSION, total: SESSION,
+      correctFirstTry: S.firstTry.filter(Boolean).length, itemsAnswered: ia, stars: n, breakdown: S.results.slice(), interactions: [], learned: [] });
+  }
+  invalidate();
+}
+function nextOrFinish() { if (!S.closed) return; if (S.i >= SESSION - 1) finishTool(); else enterRound(S.i + 1); }
+setInterval(function () {   /* nothing happening for STUCK_MS with no hint showing: offer the next rung */
+  if (S && S.screen === "walk" && !S.closed && !S.guide && S.pill.kind !== "hint" && now() - R.lastAct > STUCK_MS) askHint(true);
+}, 5000);
+
+/* ------------------------------------------------------------ controls ---- */
+function mkTap(g, id, aria, fn, disabled) {
+  g.setAttribute("role", "button"); g.setAttribute("tabindex", "0"); g.setAttribute("aria-label", aria); g.setAttribute("data-hit", id);
+  if (disabled) { g.setAttribute("aria-disabled", "true"); return; }
+  g.__fn = fn;
+  g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); R.lastAct = now(); fn(e); } });
+}
+/* The page is redrawn from scratch on every change. A redraw between a press and its release would drop the browser's own click and
+   leave a button looking dead, so a tap is taken on RELEASE over the same button (found by its data-hit id, not by the node that was pressed). */
+var PD = null, FIRED = 0;
+function hitOf(e) { var n = e.target; while (n && n !== document) { if (n.getAttribute && n.getAttribute("data-hit")) return n; n = n.parentNode; } return null; }
+function fire(h, e) { if (!h || !h.__fn || h.getAttribute("aria-disabled") === "true") return; R.lastAct = now(); h.__fn(e); }
+[ui, scene].forEach(function (svg) {
+  svg.addEventListener("pointerdown", function (e) { var h = hitOf(e); PD = h ? h.getAttribute("data-hit") : null; });
+  svg.addEventListener("pointerup", function (e) { var h = hitOf(e); if (h && PD && h.getAttribute("data-hit") === PD) { FIRED = now(); fire(h, e); } PD = null; });
+  svg.addEventListener("click", function (e) { if (now() - FIRED < 500) return; fire(hitOf(e), e); });   /* a keyboard or scripted click */
+});
+/* Board gestures: a drag or a tap that is not on a button. ENG.pointer(kind, x, y, name, moved) gets BOARD coordinates;
+   name = the data-drag of the handle that was pressed ("" for the bare board). Capture stays on the scene, which is never rebuilt,
+   so a redraw under the finger cannot drop the gesture. */
+var PG = null;
+function boardXY(e) {
+  var m = scene.getScreenCTM(); if (!m) return null;
+  var p = scene.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(m.inverse()); return [q.x, q.y];
+}
+function dragOf(e) { var n = e.target; while (n && n !== scene) { if (n.getAttribute && n.getAttribute("data-drag")) return n.getAttribute("data-drag"); n = n.parentNode; } return ""; }
+scene.addEventListener("pointerdown", function (e) {
+  if (!S || S.screen !== "walk" || S.closed || S.guide || !ENG || !ENG.pointer || hitOf(e)) return;
+  var xy = boardXY(e); if (!xy) return;
+  PG = { id: e.pointerId, name: dragOf(e), x0: xy[0], y0: xy[1], moved: false };
+  try { scene.setPointerCapture(e.pointerId); } catch (x) {}
+  R.lastAct = now(); ENG.pointer("down", xy[0], xy[1], PG.name, false); invalidate();
+});
+scene.addEventListener("pointermove", function (e) {
+  if (!PG || e.pointerId !== PG.id) return; var xy = boardXY(e); if (!xy) return;
+  if (Math.hypot(xy[0] - PG.x0, xy[1] - PG.y0) > 8) PG.moved = true;
+  if (S.screen !== "walk" || S.closed) return;
+  R.lastAct = now(); ENG.pointer("move", xy[0], xy[1], PG.name, PG.moved); invalidate();
+});
+function endDrag(e) {
+  if (!PG || e.pointerId !== PG.id) return; var xy = boardXY(e) || [PG.x0, PG.y0], g = PG; PG = null;
+  try { scene.releasePointerCapture(e.pointerId); } catch (x) {}
+  if (S && S.screen === "walk" && !S.closed && ENG.pointer) { ENG.pointer(e.type === "pointercancel" ? "cancel" : "up", xy[0], xy[1], g.name, g.moved); invalidate(); }
+}
+scene.addEventListener("pointerup", endDrag); scene.addEventListener("pointercancel", endDrag);
+var KIND = {
+  primary: { fill: "url(#gAccent)", ink: "#fff", stroke: "none" }, ghost: { fill: "#fff", ink: C.accent, stroke: C.hair },
+  selected: { fill: "url(#gPale)", ink: C.accentDark, stroke: C.accent }, good: { fill: C.goodPale, ink: C.goodDark, stroke: C.good },
+  warm: { fill: C.warmPale, ink: C.warmDark, stroke: C.warm }
+};
+function button(parent, id, aria, x, y, w, h, label, onTap, o) {
+  o = o || {}; var st = KIND[o.selected ? "selected" : (o.kind || "primary")], off = !!o.disabled;
+  var g = grp(parent, { class: off && o.dim !== false ? "off" : "btn" });
+  el("rect", { class: "face", x: x, y: y, width: w, height: h, rx: o.r != null ? o.r : Math.min(h / 2, 26), fill: st.fill, stroke: st.stroke, "stroke-width": o.kind === "ghost" || o.selected || o.kind === "good" || o.kind === "warm" ? 3 : 0 }, g);
+  if (label) {
+    if (o.frac && FRACRE.test(label)) fracLabel(g, label, x + w / 2, y + h / 2 - 2, o.fsize || 44, st.ink);
+    else txt(g, label, x + w / 2, y + h / 2 + T[o.size || "label"] * 0.35, { anchor: "middle", fill: st.ink, size: o.size || "label", maxw: w - 24, sizes: o.sizes || [o.size || "prompt", "label", "micro"] });
+  }
+  if (h < TOUCH || w < TOUCH) el("rect", { x: x - Math.max(0, TOUCH - w) / 2, y: y - Math.max(0, TOUCH - h) / 2, width: Math.max(w, TOUCH), height: Math.max(h, TOUCH), fill: "transparent" }, g);   /* a finger target of at least 104 units */
+  mkTap(g, id, aria, onTap, off); return g;
+}
+function iconBtn(parent, id, aria, cx, drawFn, onTap, on) {
+  var g = grp(parent, { class: "btn" });
+  el("circle", { class: "face", cx: cx, cy: L.iy, r: L.ir, fill: on ? "url(#gAccent)" : "#fff", stroke: on ? "none" : C.hair, "stroke-width": 2 }, g);
+  drawFn(g, cx, L.iy, on ? "#fff" : C.accent);
+  el("circle", { cx: cx, cy: L.iy, r: TOUCH / 2, fill: "transparent" }, g);
+  mkTap(g, id, aria, onTap, false); return g;
+}
+function card(parent, x, y, w, h, o) {
+  o = o || {}; return el("rect", { x: x, y: y, width: w, height: h, rx: o.r || 26, fill: o.fill || "url(#gSurface)", stroke: o.stroke || C.hair, "stroke-width": 3, filter: o.flat ? null : "url(#fCard)" }, parent);
+}
+function starPath(cx, cy, r) {
+  var d = ""; for (var i = 0; i < 10; i++) { var rr = i % 2 ? r * 0.46 : r, a = -Math.PI / 2 + i * Math.PI / 5; d += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1) + " "; }
+  return d + "Z";
+}
+function tickMark(parent, cx, cy, s, col) {
+  el("path", { d: "M" + (cx - 0.5 * s) + " " + cy + " l" + 0.35 * s + " " + 0.35 * s + " l" + 0.65 * s + " " + -0.75 * s, fill: "none", stroke: col, "stroke-width": Math.max(4, s * 0.22), "stroke-linecap": "round", "stroke-linejoin": "round" }, parent);
+}
+
+/* ------------------------------------------------------------ header / pill / dots / footer ---- */
+function header(root) {
+  var g = grp(root, { "data-band": "header" });
+  txt(g, tr("title"), 44, 52, { size: "label", fill: C.brand, maxw: 900 });
+  txt(g, tr("pts", { n: Math.max(0, S.points) }), ENG && ENG.guide ? 1246 : 1326, 52, { size: "label", anchor: "end", fill: C.ink, maxw: 200 });
+  if (ENG && ENG.guide && S.screen === "walk") iconBtn(g, "core:guide", "how to play", 1300, function (gg, cx, cy, col) { txt(gg, "i", cx, cy + 12, { size: "prompt", anchor: "middle", fill: col }); }, function () { if (!S.closed) { S.guide = ENG.guideKey(roundOf()); R.lastAct = now(); invalidate(); } }, !!S.guide);
+  iconBtn(g, "core:hint", "hint", L.ixs[0], function (gg, cx, cy, col) { txt(gg, "?", cx, cy + 13, { size: "prompt", anchor: "middle", fill: col }); }, function () { askHint(false); }, S.hintCard);
+  var nav = grp(g, { "data-nav": "1" });
+  iconBtn(nav, "core:sound", "sound", L.ixs[1], function (gg, cx, cy, col) {
+    el("path", { d: "M" + (cx - 6) + " " + (cy + 10) + " v-24 l17 -5 v24", fill: "none", stroke: col, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, gg);
+    el("ellipse", { cx: cx - 11, cy: cy + 11, rx: 7, ry: 5.5, fill: col }, gg); el("ellipse", { cx: cx + 6, cy: cy + 6, rx: 7, ry: 5.5, fill: col }, gg);
+    if (!R.sound) el("path", { d: "M" + (cx - 20) + " " + (cy - 18) + " l38 36", stroke: col, "stroke-width": 4, "stroke-linecap": "round" }, gg);
+  }, function () { R.sound = !R.sound; if (R.sound) sfx.tick(); invalidate(); }, R.sound);
+  iconBtn(nav, "core:home", "home", L.ixs[2], function (gg, cx, cy, col) {
+    el("path", { d: "M" + (cx - 15) + " " + (cy - 1) + " l15 -13 l15 13", fill: "none", stroke: col, "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+    el("path", { d: "M" + (cx - 10) + " " + (cy - 1) + " v14 h20 v-14", fill: "none", stroke: col, "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+  }, goHome, false);
+}
+function pill(g) {
+  var B = L.bubble, p = S.pill, isHint = p.kind === "hint", isMiss = p.kind === "miss", isGood = p.kind === "good";
+  var stroke = isMiss ? C.coralDark : isHint ? C.warmDark : isGood ? C.good : C.pill;
+  var sk = isMiss ? anim(p.at, 500) : null, fl = anim(isMiss || isGood ? p.at : 0, 900);
+  var bg = grp(g, sk ? { class: "np-shake", style: sk } : {});
+  el("rect", { x: B.x, y: B.y, width: B.w, height: B.h, rx: 25, fill: "#fff", stroke: stroke, "stroke-width": 3, class: fl ? "np-glow" : null, style: fl }, bg);
+  var x0 = B.x + 30, wA = B.w - 60, cy = B.y + B.h / 2;
+  if (isMiss) {
+    var mp = anim(p.at, 500), md = grp(bg, mp ? { class: "np-pop", style: mp } : {});
+    el("circle", { cx: x0 + 17, cy: cy, r: 17, fill: C.coral }, md);
+    el("path", { d: "M" + (x0 + 10) + " " + (cy - 7) + " L" + (x0 + 24) + " " + (cy + 7) + " M" + (x0 + 24) + " " + (cy - 7) + " L" + (x0 + 10) + " " + (cy + 7), stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round" }, md);
+    x0 += 52; wA -= 52;
+  } else if (isGood) {
+    var gx = x0 + 17, gp = anim(p.at, 500), gd = grp(bg, gp ? { class: "np-pop", style: gp } : {});
+    el("circle", { cx: gx, cy: cy, r: 17, fill: C.good }, gd); tickMark(gd, gx, cy + 1, 18, "#fff");
+    var gr = anim(p.at, 800);
+    if (gr) {
+      el("circle", { cx: gx, cy: cy, r: 17, fill: "none", stroke: C.good, "stroke-width": 3, class: "np-ring", style: gr }, bg);
+      var sc = [C.star, C.good, C.accentLight, C.coral];
+      for (var q = 0; q < 8; q++) { var qa = q * Math.PI / 4; el("circle", { cx: gx, cy: cy, r: 4.5, fill: sc[q % 4], class: "np-spark", style: gr + ";--dx:" + Math.round(Math.cos(qa) * 46) + "px;--dy:" + Math.round(Math.sin(qa) * 26) + "px" }, bg); }
+    }
+    x0 += 52; wA -= 52;
+  } else if (isHint) {
+    var tw = measure(tr("hint"), T.micro) + 28;
+    el("rect", { x: x0, y: cy - 17, width: tw, height: 34, rx: 17, fill: C.warm }, bg);
+    txt(bg, tr("hint"), x0 + tw / 2, cy + 10, { size: "micro", anchor: "middle", fill: "#fff" });
+    x0 += tw + 18; wA -= tw + 18;
+  }
+  if (p.text) txt(bg, p.text, x0, cy + 11, { size: "label", fill: C.ink, maxw: wA * (lang === "en" ? 1 : 0.98), sizes: ["label", "micro"] });
+}
+function dots(g) {
+  var pitch = SESSION > 6 ? 54 : 66, x1 = 1560, nav = grp(g, { "data-nav": "1" });
+  for (var i = 0; i < SESSION; i++) {
+    var cx = x1 - pitch * (SESSION - i) + pitch / 2, cy = L.bar.y + L.bar.h / 2, here = i === S.i, doneP = S.results[i] != null || (S.visited[i] && i < S.i);
+    var dg = grp(nav, { class: "btn" });
+    if (here) el("circle", { cx: cx, cy: cy, r: 12, fill: C.accent }, dg);
+    else el("circle", { cx: cx, cy: cy, r: 9, fill: doneP ? "#8FB0D3" : "#fff", stroke: doneP ? "none" : "#B8C4D4", "stroke-width": doneP ? 0 : 2.5 }, dg);
+    el("rect", { x: cx - 33, y: 822, width: 66, height: 66, fill: "transparent" }, dg);
+    mkTap(dg, "dot:" + i, "Step " + (i + 1) + " of " + SESSION, (function (k) { return function () { if (k !== S.i) enterRound(k); }; })(i), false);
+  }
+}
+function footer(root) {
+  var g = grp(root, { "data-band": "footer" });
+  if (S.screen === "finish") return;
+  pill(g);
+  txt(g, tr("score", { a: S.score, b: SESSION }), 1560, 818, { size: "micro", weight: REG, anchor: "end", fill: C.inkSoft, maxw: 380 });
+  if (S.closed) {
+    var last = S.i >= SESSION - 1;
+    el("rect", { x: L.next.x - 6, y: L.next.y - 6, width: L.next.w + 12, height: L.next.h + 12, rx: 31, fill: "none", stroke: C.accentLight, "stroke-width": 5, class: "np-halo" }, g);
+    button(g, "core:next", last ? "Finish" : "next", L.next.x, L.next.y, L.next.w, L.next.h, tr(last ? "finish" : "next"), nextOrFinish, { kind: "primary", size: "prompt" });
+  } else dots(g);
+}
+
+/* ------------------------------------------------------------ the board (marigold frame, cream cloth) ---- */
+function placeEngine(x, y, w, h) {
+  engEl.style.visibility = "visible";
+  engEl.style.left = (x / W * 100) + "%"; engEl.style.top = (y / H * 100) + "%"; engEl.style.width = (w / W * 100) + "%"; engEl.style.height = (h / H * 100) + "%";
+}
+var PATS = {};
+var FLAT = { pap_blue: "#4E7FC0", pap_n: "#FFFDF4", pap_or: "#F08A4B" };
+function tex(key) {   /* a generated paper texture as a fill for any shape: "url(#tx_key)"; flat paper colour if the picture is not there */
+  if (!IMG[key]) return FLAT[key] || "#fff";
+  var id = "tx_" + key; if (!PATS[id]) {
+    PATS[id] = 1; var p = el("pattern", { id: id, patternContentUnits: "objectBoundingBox", width: 1, height: 1 }, PATS.sd);
+    el("image", { href: IMG[key], x: 0, y: 0, width: 1, height: 1, preserveAspectRatio: "none" }, p);
+  }
+  return "url(#" + id + ")";
+}
+function texAt(id, key, x, y, w, h) {   /* a texture pinned to a fixed box (for wedges cut from one picture) */
+  if (PATS[id]) return "url(#" + id + ")"; PATS[id] = 1;
+  var p = el("pattern", { id: id, patternUnits: "userSpaceOnUse", x: x, y: y, width: w, height: h }, PATS.sd);
+  el("image", { href: IMG[key], x: 0, y: 0, width: w, height: h, preserveAspectRatio: "none" }, p); return "url(#" + id + ")";
+}
+function drawScene(bw, bh) {
+  scene.setAttribute("viewBox", "0 0 " + bw + " " + bh);
+  while (scene.firstChild) scene.removeChild(scene.firstChild);
+  PATS = { sd: el("defs", null, scene) };
+  el("rect", { x: 14, y: 14, width: bw - 28, height: bh - 28, rx: 22, fill: C.cloth }, scene);
+  el("rect", { x: 26, y: 26, width: bw - 52, height: bh - 52, rx: 14, fill: "none", stroke: C.hem, "stroke-width": 3 }, scene);
+  ENG.draw(scene, bw, bh, PATS.sd);
+}
+function bbtn(parent, id, aria, x, y, w, h, label, fn, o) { return button(parent, id, aria, x, y, w, h, label, A(fn), o); }
+
+/* ------------------------------------------------------------ the question step ---- */
+function pickLayout(n, x, y) {
+  var o = [], i;
+  if (n <= 3) { var hh = n === 2 ? 130 : 118; for (i = 0; i < n; i++) o.push({ x: x, y: y + i * (hh + 12), w: 396, h: hh }); }
+  else if (n === 4) for (i = 0; i < 4; i++) o.push({ x: x + (i % 2) * 207, y: y + Math.floor(i / 2) * 142, w: 195, h: 130 });
+  else for (i = 0; i < n; i++) o.push({ x: x + (i % 2) * 207, y: y + Math.floor(i / 2) * 124, w: 195, h: 114 });
+  return o;
+}
+function stepView(root) {
+  var r = roundOf(), id = stepId(), g = grp(root, { "data-band": "canvas" }), task = stageTask();
+  var hasBtn = !S.closed && !S.guide, cw = 1472 - 40 - (hasBtn ? 250 : 0);
+  var lay = layoutData(task, cw, ["prompt", "label", "micro"]), th = cardH(lay.lines.length);
+  card(g, 64, 108, 1472, th);
+  var lh = T[lay.size] * 1.25, ty = 108 + th / 2 - (lay.lines.length - 1) * lh / 2 + T[lay.size] * 0.35;
+  lay.lines.forEach(function (ln, i) { txt(g, ln, 92, ty + i * lh, { size: lay.size, fill: C.ink }); });
+  if (hasBtn) button(g, "core:check", "Check", 1536 - 24 - 220, 108 + th / 2 - 32, 220, 64, tr("check"), check, { kind: "primary", size: "prompt", disabled: !ready() });
+  var wy = 108 + th + 12, hh = 816 - wy, pk = isPick(id), bw = pk ? 1050 : 1472, bh = hh - 28;
+  if (S.guide) { engEl.style.visibility = "hidden"; guideView(g, 64, wy, bw, bh); return; }
+  placeEngine(64, wy, bw, bh); drawScene(bw, bh);
+  if (pk) {
+    var p = ENG.pick(r, id), lay2 = pickLayout(p.opts.length, 1134, wy + 6), grpS = grp(g, { "data-band": "surface" });
+    p.opts.forEach(function (o, i) {
+      var b = lay2[i], isAns = S.closed && o === p.ans, picked = S.chosen === i;
+      button(grpS, "opt:" + o, o, b.x, b.y, b.w, b.h, o, (function (v) { return function () { choose(v); }; })(i),
+        { kind: isAns ? "good" : "ghost", selected: picked && !isAns, r: 26, frac: true, fsize: p.opts.length > 4 ? 44 : 52, disabled: S.closed, dim: false, size: "prompt" });
+    });
+  }
+  if (S.hintCard) hintCard(g, 64, wy);
+}
+function guideView(g, x, y, w, h) {   /* "How to play": numbered steps, each with a small picture, and one button to begin (the board stays hidden until it is pressed) */
+  var steps = ENG.guide(roundOf()), n = steps.length, i;
+  el("rect", { x: x, y: y, width: w, height: h, rx: 26, fill: C.frame }, g);
+  el("rect", { x: x + 14, y: y + 14, width: w - 28, height: h - 28, rx: 22, fill: C.cloth }, g);
+  el("rect", { x: x + 26, y: y + 26, width: w - 52, height: h - 52, rx: 14, fill: "none", stroke: C.hem, "stroke-width": 3 }, g);
+  txt(g, tr("gTitle"), x + 60, y + 88, { size: "prompt", fill: C.brand, maxw: 600 });
+  var cw = Math.floor((w - 120 - (n - 1) * 20) / n), cy0 = y + 112, ch = 322;
+  steps.forEach(function (st, k) {
+    var cx0 = x + 60 + k * (cw + 20), size = 31, lines, tw = cw - 36;
+    el("rect", { x: cx0, y: cy0, width: cw, height: ch, rx: 24, fill: "#fff", stroke: C.hair, "stroke-width": 3 }, g);
+    el("circle", { cx: cx0 + 34, cy: cy0 + 34, r: 22, fill: C.accent }, g); txt(g, String(k + 1), cx0 + 34, cy0 + 45, { size: "micro", anchor: "middle", fill: "#fff" });
+    ENG.guideArt(grp(g, {}), st.pic, cx0 + cw / 2, cy0 + 88);
+    lines = wrapLines(st.t, tw, size); if (lines.length > 4) { size = 27; lines = wrapLines(st.t, tw, size); }
+    lines.forEach(function (ln, j) { var t = txt(g, ln, cx0 + cw / 2, cy0 + 196 + j * 36, { size: "micro", anchor: "middle", fill: C.ink }); t.setAttribute("font-size", size); });
+  });
+  button(g, "core:go", "Let's go", x + w - 60 - 340, y + h - 26 - 12 - 84 + 4, 340, 84, tr("gGo"), function () { S.guide = null; sfx.tick(); R.lastAct = now(); say(stageSay()); invalidate(); }, { kind: "primary", size: "prompt" });
+}
+function hintCard(g, x0, wy) {
+  var lines = ENG.working(roundOf()), w = 900, lays = lines.map(function (s) { return layoutData(s, w - 80, ["label", "micro"]); });
+  var h = 100 + lays.reduce(function (a, l) { return a + l.lines.length * 44 + 10; }, 0), x = x0 + 70, y = wy + 20;
+  var hg = grp(g, { "data-hint": "1" });
+  el("rect", { x: x, y: y, width: w, height: h, rx: 26, fill: C.warmPale, stroke: C.warm, "stroke-width": 3, filter: "url(#fPanel)" }, hg);
+  txt(hg, tr("hintTitle"), x + 36, y + 52, { size: "label", fill: C.warmDark });
+  var yy = y + 100;
+  lays.forEach(function (l) { l.lines.forEach(function (ln) { txt(hg, ln, x + 40, yy, { size: l.size, fill: C.ink }); yy += 44; }); yy += 10; });
+}
+
+/* ------------------------------------------------------------ intro and finish ---- */
+function introView(root) {
+  var g = grp(root, { "data-band": "intro" });
+  txt(g, tr("title"), 800, 172, { size: "display", anchor: "middle", fill: C.brand, maxw: 1300, sizes: ["display", "xl"] });
+  var hw = 540, hh = 360, hx = 800 - hw / 2, hy = 226, cp = document.getElementById("heroClip");
+  if (!cp) { cp = el("clipPath", { id: "heroClip" }, defs); el("rect", { x: hx, y: hy, width: hw, height: hh, rx: 30 }, cp); }
+  el("rect", { x: hx - 6, y: hy - 6, width: hw + 12, height: hh + 12, rx: 34, fill: "#fff", stroke: C.hair, "stroke-width": 3, filter: "url(#fCard)" }, g);
+  if (IMG.hero) el("image", { href: IMG.hero, x: hx, y: hy, width: hw, height: hh, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#heroClip)" }, g);
+  else { el("rect", { x: hx, y: hy, width: hw, height: hh, rx: 30, fill: C.cloth }, g); if (ENG.introArt) ENG.introArt(g, hx, hy, hw, hh); }
+  txt(g, tr("blurb"), 800, 676, { size: "prompt", anchor: "middle", fill: C.ink, maxw: 1200, sizes: ["prompt", "label", "micro"] });
+  button(g, "core:start", "Start", 640, 752, 320, 80, tr("start"), startTool, { kind: "primary", size: "prompt" });
+}
+function finishView(root) {
+  var g = grp(root, { "data-band": "canvas" }), ci = anim(R.doneAt, 550), cg = grp(g, ci ? { class: "np-cardin", style: ci } : {});
+  var cw = 1080, ch = 600, cx = 800 - cw / 2, cy = 140;
+  card(cg, cx, cy, cw, ch, { r: 32 });
+  el("circle", { cx: 800, cy: cy + 92, r: 56, fill: C.accent }, cg); el("path", { d: starPath(800, cy + 94, 34), fill: "#fff" }, cg);
+  txt(cg, tr("wellDone"), 800, cy + 220, { size: "display", anchor: "middle", fill: C.brand, maxw: cw - 80 });
+  txt(cg, tr("finishTitle"), 800, cy + 304, { size: "prompt", anchor: "middle", fill: C.ink, maxw: cw - 80, sizes: ["prompt", "label", "micro"] });
+  var sy = cy + 372, ft = tr("firstTime", { a: S.firstTry.filter(Boolean).length, b: SESSION }), sx0 = 800 - (272 + 34 + measure(ft, T.label)) / 2 + 40;
+  for (var k = 0; k < 3; k++) {
+    var sx = sx0 + k * 96;
+    el("path", { d: starPath(sx, sy, 40), fill: "#fff", stroke: C.hair, "stroke-width": 5, "stroke-linejoin": "round" }, cg);
+    if (k < R.starsIn) { var sp = anim(R.starAt[k], 500); el("path", { class: sp ? "np-pop" : null, style: sp, d: starPath(sx, sy, 40), fill: "url(#gStar)", stroke: C.starEdge, "stroke-width": 4, "stroke-linejoin": "round" }, cg); }
+  }
+  txt(cg, ft, sx0 + 2 * 96 + 40 + 34, sy + 12, { size: "label", fill: C.ink, maxw: 700 });
+  button(cg, "core:again", "Start again", 800 - 190, cy + 470, 380, 84, tr("playAgain"), restartSession, { kind: "primary", size: "label" });
+}
+
+/* ------------------------------------------------------------ render ---- */
+var raf = 0;
+function invalidate() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); }); }
+var animUntil = 0, animRaf = 0;   /* an animation drives a redraw every frame until it ends; the host is told once, at the end */
+function tween(ms) { animUntil = Math.max(animUntil, now() + ms + 40); if (!animRaf) animRaf = requestAnimationFrame(animStep); }
+function animStep() { animRaf = 0; invalidate(); if (now() < animUntil) animRaf = requestAnimationFrame(animStep); }
+function animating() { return now() < animUntil; }
+function render() {
+  while (main.firstChild) main.removeChild(main.firstChild);
+  if (S.screen === "intro" || S.screen === "finish") engEl.style.visibility = "hidden";
+  if (S.screen === "intro") introView(main);
+  else { header(main); if (S.screen === "finish") finishView(main); else stepView(main); footer(main); }
+  document.documentElement.lang = lang === "hi" ? "hi" : lang === "gu" ? "gu" : "en";
+  Array.prototype.forEach.call(document.querySelectorAll("#lang button"), function (b) { b.classList.toggle("on", b.getAttribute("data-l") === lang); });
+  if (!animating()) { post({ type: "state", state: snapshot() }); saveProgress(); }
+}
+/* a page reload (an auto-reloading preview, F5) must not throw the child back to the start: progress is kept per tab and resumed on a reload only */
+var SAVE_KEY = "c7ch2:" + TOOL_ID, SAVE_FIELDS = ["i", "si", "tries", "chosen", "w", "hintRung", "hintPaid", "closed", "missed", "revealed", "points", "score", "results", "firstTry", "visited"];
+function saveProgress() {
+  try {
+    if (S.screen !== "walk") { sessionStorage.removeItem(SAVE_KEY); return; }
+    var o = { lang: lang, sound: R.sound }; SAVE_FIELDS.forEach(function (k) { o[k] = S[k]; });
+    sessionStorage.setItem(SAVE_KEY, JSON.stringify(o));
+  } catch (e) {}
+}
+function resumeProgress() {
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (!nav || nav.type !== "reload") { sessionStorage.removeItem(SAVE_KEY); return false; }
+    var o = JSON.parse(sessionStorage.getItem(SAVE_KEY) || "null");
+    if (!o || typeof o.i !== "number" || o.i < 0 || o.i >= SESSION || !ENG.rounds[o.i]) return false;
+    SAVE_FIELDS.forEach(function (k) { if (o[k] !== undefined) S[k] = o[k]; });
+    if (o.lang === "hi" || o.lang === "gu") lang = o.lang; R.sound = o.sound !== false;
+    S.screen = "walk"; S.hintCard = false; S.visited[S.i] = true; say(stageSay()); return true;
+  } catch (e) { return false; }
+}
+function snapshot() {
+  var r = S.screen === "walk" ? roundOf() : null, id = r ? stepId() : "";
+  var o = { mode: "practice", screen: S.screen, lang: lang, currentQuestion: S.i, stage: id, questionKind: r ? (isPick(id) ? "option-label" : "none") : "none",
+    currentQuestionText: r ? stageTask() : "", revealed: S.revealed, checked: S.closed, score: S.score, points: Math.max(0, S.points), finished: S.finished,
+    phaseDone: S.closed, done: S.finished, guideOpen: !!S.guide,
+    walkthrough: { active: !S.finished && S.i < SESSION - 1, mode: "practice", index: S.i, total: SESSION, complete: S.i >= SESSION - 1 },
+    truth: r && S.closed ? ENG.truth(r) : null, solutionLines: r && S.closed ? ENG.working(r) : [] };
+  if (r && ENG.snap) { var x = ENG.snap(r, S.w, id); for (var k in x) o[k] = x[k]; }
+  return o;
+}
+
+/* ------------------------------------------------------------ language, resize, host commands ---- */
+function setLang(l) {
+  if (l !== "hi" && l !== "gu") l = "en"; if (l === lang) return; lang = l;
+  if (S.screen === "walk" && !S.closed && S.pill.kind === "info") say(stageSay());
+  invalidate();
+}
+Array.prototype.forEach.call(document.querySelectorAll("#lang button"), function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-l")); }); });
+__wl("resize", invalidate);
+var api = {
+  getState: function () { var s = snapshot(); post({ type: "state", state: s }); return s; },
+  gotoStep: function (i) { enterRound(i); }, next: function () { enterRound(S.i + 1); }, prev: function () { enterRound(S.i - 1); },
+  reveal: function () {
+    if (S.screen !== "walk" || S.closed) return; var id = stepId(); S.tries[id] = 1;
+    if (isPick(id)) { S.chosen = "__reveal__"; check(); }
+    else stepMiss(id, "", function () { ENG.reveal(roundOf(), id, S.w); say(ENG.msg(roundOf(), id, "ans"), "info"); });
+    invalidate();
+  },
+  select: function (v) { var id = S.screen === "walk" ? stepId() : "", i = typeof v === "number" ? v : (id && isPick(id) ? ENG.pick(roundOf(), id).opts.indexOf(String(v)) : -1); if (i >= 0) choose(i); }, submit: check, start: startTool, hint: function () { askHint(false); },
+  say: function (t) { say(String(t)); invalidate(); }, highlight: function () {}, finish: finishTool,
+  reset: function () { R.finishedFired = false; goHome(); }, setLang: setLang, setParam: function (n, v) { if (n === "muted") R.sound = !v; }
+};
+__wl("message", function (e) {
+  var d = e.data; if (!d || d.type !== "command") return; var result;
+  try { var fn = api[d.method] || (ENG.cmds && ENG.cmds[d.method]); if (typeof fn === "function") result = fn.apply(null, d.args || []); } catch (x) {}
+  post({ type: "response", id: d.id, result: result });
+});
+window.__tool = api;
+
+
+/* ---------------------------------------------------------------- constructions kit (shared by all eight ch 1 tools)
+   Maths and drawing helpers. Angles are DEGREES, y points DOWN, so a positive angle turns CLOCKWISE on screen (0 = to the right).
+   The instruments (ruler, compass, protractor, set square) are drawn here, exactly, because a child reads a length off them; the pictures
+   (hero, paper, ruler plastic, wall, roof) are generated images. A tool keeps its own helpers inside its own file. */
+var D2R = Math.PI / 180;
+function clampN(v, a, b) { return v < a ? a : v > b ? b : v; }
+function ease(t) { t = clampN(t, 0, 1); return t * t * (3 - 2 * t); }
+function nrm360(a) { a = a % 360; if (a < 0) a += 360; return a; }
+function addP(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+function subP(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+function mulP(a, k) { return [a[0] * k, a[1] * k]; }
+function dotP(a, b) { return a[0] * b[0] + a[1] * b[1]; }
+function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+function unitP(a) { var l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; }
+function midP(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+function lerpP(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+function rotP(p, a) { var c = Math.cos(a * D2R), s = Math.sin(a * D2R); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
+function polar(c, r, ang) { return [c[0] + r * Math.cos(ang * D2R), c[1] + r * Math.sin(ang * D2R)]; }
+function angOf(from, to) { return Math.atan2(to[1] - from[1], to[0] - from[0]) / D2R; }   /* the direction from -> to, in degrees clockwise from "right" */
+function angDiff(a, b) { var d = nrm360(a - b); return d > 180 ? d - 360 : d; }               /* the signed shortest turn from b to a, -180..180 */
+function footOf(p, a, b) { var u = unitP(subP(b, a)), t = dotP(subP(p, a), u); return addP(a, mulP(u, t)); }   /* the foot of the perpendicular from p to the line a-b */
+function circleCircle(c0, r0, c1, r1) {   /* the two points where two circles cross ([] if they do not); first = the one on the LEFT of c0 -> c1 */
+  var d = dist(c0, c1); if (d < 1e-9 || d > r0 + r1 || d < Math.abs(r0 - r1)) return [];
+  var a = (r0 * r0 - r1 * r1 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r0 * r0 - a * a)), u = unitP(subP(c1, c0)), m = addP(c0, mulP(u, a));
+  return [[m[0] + h * u[1], m[1] - h * u[0]], [m[0] - h * u[1], m[1] + h * u[0]]];
+}
+function lineCircle(a, b, c, r) {   /* where the line through a, b crosses the circle (c, r) */
+  var u = unitP(subP(b, a)), f = footOf(c, a, b), d = dist(c, f); if (d > r) return [];
+  var h = Math.sqrt(r * r - d * d); return [addP(f, mulP(u, h)), addP(f, mulP(u, -h))];
+}
+function fmt(n, d) { var s = (+n).toFixed(d == null ? 1 : d); return s.replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1"); }   /* 4 -> "4", 4.25 -> "4.3" (1 dp), 4.0001 -> "4" */
+function pathOf(pts, open) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + (open ? "" : " Z"); }
+function arcXY(c, r, a0, a1) {   /* an SVG arc path on the circle (c, r) from angle a0 to a1 (degrees, clockwise positive; a1 > a0 goes clockwise) */
+  var p0 = polar(c, r, a0), p1 = polar(c, r, a1), sweep = a1 >= a0 ? 1 : 0, large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  return "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + r.toFixed(1) + " " + r.toFixed(1) + " 0 " + large + " " + sweep + " " + p1[0].toFixed(1) + " " + p1[1].toFixed(1);
+}
+Object.assign(FLAT, { pap_sheet: "#FFFEFA", ruler_tex: "#BFE3F2", wall_tex: "#FBEFD6", roof_tex: "#E4572E" });
+Object.assign(STR, { cm: ["cm", "सेमी", "સેમી"], reset: ["Reset", "रीसेट", "રીસેટ"], radiusW: ["Radius", "त्रिज्या", "ત્રિજ્યા"], centre: ["Centre", "केंद्र", "કેન્દ્ર"], yes: ["Yes", "हाँ", "હા"], no: ["No", "नहीं", "ના"] });
+function cmS(n) { return fmt(n, 1) + " " + tr("cm"); }   /* "4 cm" in the language on screen */
+
+/* ---- drawing: small parts ---- */
+function paperSheet(g, x, y, w, h) {   /* the drawing sheet: white paper with a soft shadow */
+  el("rect", { x: x + 5, y: y + 8, width: w, height: h, rx: 12, fill: "#1D2330", "fill-opacity": 0.13 }, g);
+  el("rect", { x: x, y: y, width: w, height: h, rx: 12, fill: tex("pap_sheet"), stroke: "#CFC8B4", "stroke-width": 2.5 }, g);
+}
+function dotGrid(g, x, y, w, h, step, col) {   /* a dot grid (the dots are drawn, so they are exact) */
+  var i, j, d = ""; for (i = 0; x + i * step <= x + w + 0.1; i++) for (j = 0; y + j * step <= y + h + 0.1; j++) d += "M" + (x + i * step).toFixed(1) + " " + (y + j * step).toFixed(1) + "h0.01";
+  el("path", { d: d, stroke: col || "#9AA7B8", "stroke-width": 5, "stroke-linecap": "round", fill: "none", "pointer-events": "none" }, g);
+}
+function pointDot(g, p, label, o) {   /* a labelled point: a dot and a letter with a white halo (o.dx, o.dy place the letter) */
+  o = o || {}; el("circle", { cx: p[0], cy: p[1], r: (o.r || 11) + 4, fill: "#fff", "fill-opacity": 0.92 }, g);
+  el("circle", { cx: p[0], cy: p[1], r: o.r || 11, fill: o.fill || C.brand, stroke: "#fff", "stroke-width": 3 }, g);
+  if (label) { var t = txt(g, label, p[0] + (o.dx == null ? 20 : o.dx), p[1] + (o.dy == null ? -16 : o.dy), { size: o.size || "label", anchor: o.anchor || "start", fill: o.ink || C.brand }); t.setAttribute("stroke", "#fff"); t.setAttribute("stroke-width", 7); t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke-linejoin", "round"); }
+}
+function chip(g, x, y, text, o) {   /* a readout chip centred on (x, y), as wide as its text needs */
+  o = o || {}; var size = o.size || "micro", w = Math.max(o.minw || 0, measure(text, T[size]) + 34), h = o.h || 48;
+  el("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: o.fill || "#fff", stroke: o.stroke || C.hair, "stroke-width": 3 }, g);
+  txt(g, text, x, y + T[size] * 0.35, { size: size, anchor: "middle", fill: o.ink || C.ink }); return w;
+}
+function pill2(g, x, y, w, h, text, o) {   /* a rounded readout chip with a fixed box */
+  o = o || {}; el("rect", { x: x, y: y, width: w, height: h, rx: h / 2, fill: o.fill || "#fff", stroke: o.stroke || C.hair, "stroke-width": 3 }, g);
+  txt(g, text, x + w / 2, y + h / 2 + T[o.size || "label"] * 0.35, { size: o.size || "label", anchor: "middle", fill: o.ink || C.ink, maxw: w - 28, sizes: [o.size || "label", "micro"] });
+}
+function wrapTxt(g, s, x, y, w, o) {   /* a readout that wraps instead of running off the panel; returns the y after the last line */
+  o = o || {}; var size = o.size || "micro", ls = wrapLines(s, w, T[size], REG), lh = (o.lh || 38), i;
+  for (i = 0; i < ls.length && i < (o.max || 4); i++) txt(g, ls[i], x, y + i * lh, { size: size, weight: REG, fill: o.fill || C.inkSoft });
+  return y + Math.min(ls.length, o.max || 4) * lh;
+}
+function arcPath(cx, cy, r, a0, a1) {   /* an arc from angle a0 to a1 (degrees clockwise from up) */
+  var p0 = [cx + r * Math.sin(a0 * D2R), cy - r * Math.cos(a0 * D2R)], p1 = [cx + r * Math.sin(a1 * D2R), cy - r * Math.cos(a1 * D2R)];
+  var large = Math.abs(a1 - a0) > 180 ? 1 : 0, sweep = a1 >= a0 ? 1 : 0;
+  return "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + r + " " + r + " 0 " + large + " " + sweep + " " + p1[0].toFixed(1) + " " + p1[1].toFixed(1);
+}
+function turnIcon(g, cx, cy, col, cw, s) {   /* a curved arrow: clockwise or anticlockwise */
+  s = s || 1; var r = 15 * s, sgn = cw ? 1 : -1;
+  el("path", { d: arcPath(cx, cy, r, -sgn * 120, sgn * 100), fill: "none", stroke: col, "stroke-width": 5 * s, "stroke-linecap": "round" }, g);
+  var ex = cx + r * Math.sin(sgn * 100 * D2R), ey = cy - r * Math.cos(sgn * 100 * D2R), t = sgn * 100 * D2R;
+  var tx = Math.cos(t) * sgn, ty = Math.sin(t) * sgn;   /* tangent of travel */
+  var bx = ex - tx * 11 * s, by = ey - ty * 11 * s, nx = -ty, ny = tx;
+  el("path", { d: "M" + (ex + tx * 8 * s) + " " + (ey + ty * 8 * s) + " L" + (bx + nx * 9 * s) + " " + (by + ny * 9 * s) + " L" + (bx - nx * 9 * s) + " " + (by - ny * 9 * s) + " Z", fill: col }, g);
+}
+function mkIconBtn(g, id, aria, x, y, w, h, icon, label, fn, o) {   /* a board button carrying a drawn icon (and a short label) */
+  o = o || {}; var b = bbtn(g, id, aria, x, y, w, h, null, fn, o), ink = o.kind === "ghost" ? C.accent : "#fff";
+  var lw = label ? measure(label, T[o.size || "prompt"]) : 0, gap = label ? 10 : 0, iw = 40, x0 = x + w / 2 - (iw + gap + lw) / 2;
+  icon(b, x0 + iw / 2, y + h / 2, ink);
+  if (label) txt(b, label, x0 + iw + gap, y + h / 2 + T[o.size || "prompt"] * 0.35, { size: o.size || "prompt", fill: ink });
+  return b;
+}
+function stepper(g, id, x, y, w, h, readout, onMinus, onPlus, o) {   /* [ - ]  4 cm  [ + ] : two >=104 buttons round a readout; o.minusOff / o.plusOff / o.off */
+  o = o || {}; var bw = Math.max(TOUCH, h), mid = w - 2 * bw;
+  bbtn(g, id + "-", "less", x, y, bw, h, "−", onMinus, { kind: "ghost", size: "xl", disabled: o.off || o.minusOff });
+  txt(g, readout, x + bw + mid / 2, y + h / 2 + T.prompt * 0.35, { size: "prompt", anchor: "middle", fill: o.ink || C.ink, maxw: mid - 6, sizes: ["prompt", "label", "micro"] });
+  bbtn(g, id + "+", "more", x + w - bw, y, bw, h, "+", onPlus, { kind: "ghost", size: "xl", disabled: o.off || o.plusOff });
+}
+function rightAngleMark(g, v, a, b, size, col) {   /* the small square at vertex v between the rays towards a and b */
+  var u = mulP(unitP(subP(a, v)), size), w = mulP(unitP(subP(b, v)), size);
+  el("path", { d: pathOf([addP(v, u), addP(addP(v, u), w), addP(v, w)], true), fill: "none", stroke: col || C.good, "stroke-width": 5, "stroke-linejoin": "miter" }, g);
+}
+function equalTicks(g, a, b, n, col, len) {   /* n short cross-marks on the middle of segment a-b: sides marked the same are equal */
+  var m = midP(a, b), u = unitP(subP(b, a)), nv = [-u[1], u[0]], i, gap = 12; len = len || 16;
+  for (i = 0; i < n; i++) { var c = addP(m, mulP(u, (i - (n - 1) / 2) * gap)); el("line", { x1: c[0] + nv[0] * len, y1: c[1] + nv[1] * len, x2: c[0] - nv[0] * len, y2: c[1] - nv[1] * len, stroke: col || C.accentDark, "stroke-width": 5, "stroke-linecap": "round" }, g); }
+}
+function gline(g, a, b, col, w, dash) { return el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: col || "#2B2F3A", "stroke-width": w || 6, "stroke-linecap": "round", "stroke-dasharray": dash || null }, g); }
+
+/* ---- the ruler: a translucent blue plastic ruler. o.x, o.y = its 0 mark, on the drawing edge; o.ang = direction of the edge (0 = to the right);
+        o.cm = length in cm; o.k = units per cm. The body hangs on the +y side of the edge (turn the ruler with ang). ---- */
+function rulerDraw(g, o) {
+  var k = o.k, cm = o.cm, wid = o.w || 74, rg = grp(g, { transform: "translate(" + o.x.toFixed(1) + "," + o.y.toFixed(1) + ") rotate(" + (o.ang || 0).toFixed(2) + ")", opacity: o.op == null ? null : o.op, "pointer-events": o.hit ? null : "none" });
+  var x0 = -22, x1 = cm * k + 22, i;
+  el("rect", { x: x0 + 3, y: 5, width: x1 - x0, height: wid, rx: 8, fill: "#1D2330", "fill-opacity": 0.12 }, rg);
+  el("rect", { x: x0, y: 0, width: x1 - x0, height: wid, rx: 8, fill: tex("ruler_tex"), "fill-opacity": 0.82, stroke: "#4E81B6", "stroke-width": 2.5 }, rg);
+  el("line", { x1: x0, y1: 0, x2: x1, y2: 0, stroke: "#1B3A5A", "stroke-width": 3 }, rg);   /* the drawing edge */
+  var skip = k < 46 ? 2 : 1;
+  for (i = 0; i <= cm * 10; i++) {
+    var xx = i * k / 10, big = i % 10 === 0, half = i % 5 === 0; if (!big && !half && k < 36) continue;
+    el("line", { x1: xx, y1: 0, x2: xx, y2: big ? 28 : half ? 20 : 12, stroke: "#1B3A5A", "stroke-width": big ? 3 : 2 }, rg);
+    if (big && (i / 10) % skip === 0) txt(rg, String(i / 10), xx, 62, { size: "micro", anchor: "middle", fill: "#1B3A5A", weight: REG }).setAttribute("font-size", o.numSize || 28);
+  }
+  return rg;
+}
+
+/* ---- the compass: the needle leg stands on P, the pencil leg on Q; the hinge sits above the middle of PQ at a height that keeps both legs the same
+        length (o.leg). Seen from the side-front, so Q can be anywhere round P and the head never jumps. ---- */
+function compassDraw(g, P, Q, o) {
+  o = o || {}; var leg = o.leg || 330, d = dist(P, Q), m = midP(P, Q), hgt = Math.max(60, Math.sqrt(Math.max(400, leg * leg - d * d / 4)) * (o.view || 0.5)), H = [m[0], m[1] - hgt];
+  var cg = grp(g, { "pointer-events": "none" }), steel = "#8794A6", hi = "#E3EAF2", dark = "#4A5A70";
+  function legLine(a, b, extra) { gline(cg, a, b, dark, 17); gline(cg, a, b, steel, 12); gline(cg, a, b, hi, 4); }
+  /* shadow of the head on the sheet */
+  gline(cg, [P[0] + 8, P[1] + 8], [Q[0] + 8, Q[1] + 8], "#1D2330", 7).setAttribute("opacity", 0.10);   /* the shadow of the span on the sheet */
+  legLine(H, P); legLine(H, Q);
+  var uQ = unitP(subP(Q, H));
+  el("path", { d: pathOf([[P[0] - 8, P[1] - 36], P, [P[0] + 8, P[1] - 36]]), fill: "#C9D2DE", stroke: dark, "stroke-width": 2.5, "stroke-linejoin": "round" }, cg);   /* the needle */
+  var tipLen = 46, a2 = addP(Q, mulP(uQ, -tipLen)), pencilCol = o.pencil || C.purple;
+  gline(cg, a2, Q, "#F6E9D0", 15); gline(cg, addP(Q, mulP(uQ, -16)), Q, pencilCol, 13);   /* pencil: wood then lead */
+  el("circle", { cx: Q[0], cy: Q[1], r: 6, fill: "#2B2F3A" }, cg);
+  gline(cg, H, [H[0], H[1] - 34], dark, 12); gline(cg, H, [H[0], H[1] - 34], steel, 8);   /* the stem and its knob */
+  el("circle", { cx: H[0], cy: H[1] - 46, r: 15, fill: steel, stroke: dark, "stroke-width": 3 }, cg);
+  el("circle", { cx: H[0], cy: H[1], r: 15, fill: hi, stroke: dark, "stroke-width": 4 }, cg);
+  return H;
+}
+function pencilHandle(g, Q, name, on) {   /* the grab target on the pencil end of the compass */
+  var h = grp(g, { "data-drag": name }); el("circle", { cx: Q[0], cy: Q[1], r: 40, fill: "transparent" }, h);
+  if (on) el("circle", { cx: Q[0], cy: Q[1], r: 24, fill: "none", stroke: C.purple, "stroke-width": 4, "stroke-dasharray": "2 9", "stroke-linecap": "round" }, h); return h;
+}
+
+/* ---- the protractor: a half disc centred on c, base along ang (0 = to the right), scale 0..180 clockwise-of-base. o.r = radius ---- */
+function protractorDraw(g, c, o) {
+  o = o || {}; var r = o.r || 220, ang = o.ang || 0, pg = grp(g, { transform: "translate(" + c[0].toFixed(1) + "," + c[1].toFixed(1) + ") rotate(" + ang + ")", "pointer-events": "none", opacity: o.op == null ? 0.92 : o.op }), i;
+  el("path", { d: "M" + (-r) + " 0 A" + r + " " + r + " 0 0 1 " + r + " 0 L" + r + " 22 L" + (-r) + " 22 Z", fill: tex("ruler_tex"), "fill-opacity": 0.8, stroke: "#4E81B6", "stroke-width": 3 }, pg);
+  for (i = 0; i <= 18; i++) { var a = 180 + i * 10, big = i % 3 === 0, p0 = polar([0, 0], r - (big ? 30 : 18), a), p1 = polar([0, 0], r, a); el("line", { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: "#1B3A5A", "stroke-width": big ? 3 : 2 }, pg); if (big) { var pt = polar([0, 0], r - 52, a); txt(pg, String(i * 10), pt[0], pt[1] + 10, { size: "micro", anchor: "middle", fill: "#1B3A5A", weight: REG }).setAttribute("font-size", 26); } }
+  el("circle", { cx: 0, cy: 0, r: 8, fill: "#1B3A5A" }, pg); return pg;
+}
+
+/* ---- the set square: a right-angled triangle with its right angle at c; one leg along ang, the other at ang - 90 ---- */
+function setSquareDraw(g, c, o) {
+  o = o || {}; var s = o.size || 260, ang = o.ang || 0, sg = grp(g, { transform: "translate(" + c[0].toFixed(1) + "," + c[1].toFixed(1) + ") rotate(" + ang + ")", "pointer-events": "none", opacity: o.op == null ? 0.9 : o.op });
+  el("path", { d: pathOf([[0, 0], [s, 0], [0, -s]]), fill: tex("ruler_tex"), "fill-opacity": 0.78, stroke: "#4E81B6", "stroke-width": 3, "stroke-linejoin": "round" }, sg);
+  el("path", { d: pathOf([[34, -34], [s - 70, -34], [34, -(s - 70)]]), fill: "#fff", "fill-opacity": 0.35, stroke: "#4E81B6", "stroke-width": 2, "stroke-linejoin": "round" }, sg);
+  el("path", { d: "M26 0 v-26 h-26", fill: "none", stroke: "#1B3A5A", "stroke-width": 3 }, sg); return sg;
+}
+function ghostLine(g, a, b) { return gline(g, a, b, "#3B2A1E", 4, "3 11"); }
+// TITLE: Hop and Reorder
+// KEY: hop_and_reorder
+// PICS: hero_hop
+
+/* NCERT Ganita Prakash Grade 7 ch 2 "Arithmetic Expressions", Swapping and Grouping Terms (slot M2.S11.T11.C37.2D1, plan v39).
+   Learning object: a RUNNER on a number line. Signed term cards sit in a row and can be dragged into any order; a circle between two neighbours puts them in a bracket
+   (one group, one hop). The child first PREDICTS the finish by touching the line, then presses Run: the runner hops once for each card or group (right for +, left for -),
+   the running total updates after every hop, and the home mark (one fixed green) is where every order lands. A card is a sign tab joined to its number; in round 5 the
+   child tears the number from its sign, the sign stays behind, the runner lands somewhere else and the card is flagged and goes back with its sign.
+   Every value (hops, totals, home mark, bracket sums) is computed from the cards, never typed. */
+Object.assign(STR, {
+  title: ["Hop and Reorder", "छलांग और क्रम बदलो", "કૂદકો અને ક્રમ બદલો"],
+  blurb: ["Hop along the line. Reorder the cards. Land home.", "रेखा पर छलांग लगाओ। कार्ड का क्रम बदलो। घर पहुँचो।", "રેખા પર કૂદકા મારો. કાર્ડનો ક્રમ બદલો. ઘરે પહોંચો."],
+  finishTitle: ["Reorder the terms, land on the same mark", "पद बदलो, उसी निशान पर पहुँचो", "પદ બદલો, એ જ નિશાન પર પહોંચો"],
+  tGuess: ["Where does the runner finish for {e}? Touch the line.", "{e} के लिए धावक कहाँ रुकेगा? रेखा को छुओ।", "{e} માટે દોડવીર ક્યાં અટકશે? રેખાને અડો."],
+  tSwap: ["Press Run for {e}. Swap the cards. Run again.", "{e} के लिए चलाओ दबाओ। कार्ड बदलो। फिर चलाओ।", "{e} માટે દોડાવો દબાવો. કાર્ડ બદલો. ફરી દોડાવો."],
+  tRegroup: ["Put a bracket round two cards. Run. Try another pair.", "दो कार्ड कोष्ठक में रखो। चलाओ। दूसरी जोड़ी आज़माओ।", "બે કાર્ડને કૌંસમાં મૂકો. દોડાવો. બીજી જોડી અજમાવો."],
+  tQuick: ["Bracket two cards that cancel or make a round number. Run.", "ऐसे दो कार्ड कोष्ठक में रखो जो कटें या गोल संख्या बनाएँ। चलाओ।", "એવાં બે કાર્ડ કૌંસમાં મૂકો જે કપાય કે ગોળ સંખ્યા બનાવે. દોડાવો."],
+  tTear: ["Drag the {n} away from its sign onto the other number.", "{n} को उसके चिह्न से अलग करके दूसरी संख्या पर खींचो।", "{n} ને તેના ચિહ્નથી અલગ કરી બીજી સંખ્યા પર ખેંચો."],
+  tChoose: ["Choose five terms. Tap one set.", "पाँच पद चुनो। एक सेट पर दबाओ।", "પાંચ પદ પસંદ કરો. એક સેટ પર ટેપ કરો."],
+  pSame: ["What happens to the home mark when we regroup?", "फिर से समूह बनाने पर घर का निशान कैसा रहता है?", "ફરી જૂથ બનાવતાં ઘરનું નિશાન કેવું રહે છે?"],
+  oSame: ["Stays the same", "वही रहता है", "એ જ રહે છે"], oRight: ["Moves right", "दाएँ खिसकता है", "જમણે ખસે છે"], oLeft: ["Moves left", "बाएँ खिसकता है", "ડાબે ખસે છે"],
+  run: ["Run", "चलाओ", "દોડાવો"], runAgain: ["Run again", "फिर चलाओ", "ફરી દોડાવો"], totalW: ["Total: {t}", "योग: {t}", "સરવાળો: {t}"],
+  yourGuess: ["Your guess", "आपका अनुमान", "તમારું અનુમાન"], eqW: ["= {s}", "= {s}", "= {s}"],
+  sGuess: ["Touch the line where the runner will stop.", "रेखा पर वहाँ छुओ जहाँ धावक रुकेगा।", "રેખા પર જ્યાં દોડવીર અટકશે ત્યાં અડો."],
+  sSwap: ["Press Run. Then drag a card to swap.", "चलाओ दबाओ। फिर कार्ड खींचकर बदलो।", "દોડાવો દબાવો. પછી કાર્ડ ખેંચી બદલો."],
+  sRegroup: ["Tap a circle to bracket two cards. Run.", "गोले को दबाकर दो कार्ड कोष्ठक में रखो।", "વર્તુળ દબાવી બે કાર્ડ કૌંસમાં મૂકો."],
+  sQuick: ["Bracket two cards: zero or a round number.", "कोष्ठक में दो कार्ड: शून्य या गोल संख्या।", "બે કાર્ડ કૌંસમાં મૂકો: શૂન્ય કે ગોળ સંખ્યા."],
+  sTear: ["Drag the number away from its sign.", "संख्या को उसके चिह्न से अलग खींचो।", "સંખ્યાને તેના ચિહ્નથી અલગ ખેંચો."],
+  sChoose: ["Tap one set of five terms.", "पाँच पदों का एक सेट चुनो।", "પાંચ પદનો એક સેટ પસંદ કરો."],
+  sPick: ["Look at the home mark. Pick an answer.", "घर का निशान देखो। उत्तर चुनो।", "ઘરનું નિશાન જુઓ. જવાબ પસંદ કરો."],
+  mRun1: ["The runner lands on {t}.", "धावक {t} पर पहुँचा।", "દોડવીર {t} પર પહોંચ્યો."],
+  mRunN: ["Home again: {t}. Same place!", "फिर घर: {t}। वही स्थान!", "ફરી ઘરે: {t}. એ જ સ્થાન!"],
+  mTear: ["Sign left behind! It lands on {t}.", "चिह्न पीछे रह गया! यह {t} पर पहुँचा।", "ચિહ્ન પાછળ રહી ગયું! તે {t} પર પહોંચ્યો."],
+  mBack: ["A sign always travels with its number.", "चिह्न हमेशा अपनी संख्या के साथ चलता है।", "ચિહ્ન હંમેશા પોતાની સંખ્યા સાથે ચાલે છે."],
+  mDrop: ["Drop it on the other number.", "इसे दूसरी संख्या पर छोड़ो।", "તેને બીજી સંખ્યા પર છોડો."],
+  mWait: ["Wait for the runner to finish.", "धावक के रुकने तक रुको।", "દોડવીર અટકે ત્યાં સુધી રાહ જુઓ."],
+  mFirst: ["Predict first. Then move the cards.", "पहले अनुमान लगाओ। फिर कार्ड हिलाओ।", "પહેલાં અનુમાન કરો. પછી કાર્ડ ખસેડો."],
+  mR: ["Too far right. Try again.", "बहुत दाएँ है। फिर कोशिश करो।", "બહુ જમણે છે. ફરી પ્રયત્ન કરો."],
+  mL: ["Too far left. Try again.", "बहुत बाएँ है। फिर कोशिश करो।", "બહુ ડાબે છે. ફરી પ્રયત્ન કરો."],
+  rGuess: ["Yes! The runner will land on {t}.", "हाँ! धावक {t} पर पहुँचेगा।", "હા! દોડવીર {t} પર પહોંચશે."],
+  rClose: ["Close! It lands exactly on {t}.", "पास है! यह ठीक {t} पर पहुँचेगा।", "નજીક છે! તે બરાબર {t} પર પહોંચશે."],
+  rSwap: ["Both orders land on {t}. Same home!", "दोनों क्रम {t} पर पहुँचे। वही घर!", "બંને ક્રમ {t} પર પહોંચ્યા. એ જ ઘર!"],
+  rRegroup: ["Every bracket lands on {t}.", "हर कोष्ठक {t} पर पहुँचाता है।", "દરેક કૌંસ {t} પર પહોંચાડે છે."],
+  rQuick: ["Quick! The pair makes {s}.", "तेज़! यह जोड़ी {s} बनाती है।", "ઝડપી! આ જોડી {s} બનાવે છે."],
+  rTear: ["Each sign moves with its number.", "हर चिह्न अपनी संख्या के साथ चलता है।", "દરેક ચિહ્ન પોતાની સંખ્યા સાથે ચાલે છે."],
+  rChoose: ["Good choice. Now reorder it.", "अच्छा चुनाव। अब क्रम बदलो।", "સરસ પસંદગી. હવે ક્રમ બદલો."],
+  rPick: ["Yes! The home mark never moves.", "हाँ! घर का निशान कभी नहीं हिलता।", "હા! ઘરનું નિશાન ક્યારેય ખસતું નથી."],
+  missQuick: ["That works, but a pair is quicker.", "यह चलता है, पर जोड़ी से जल्दी होगा।", "આ ચાલે છે, પણ જોડીથી ઝડપી થાય."],
+  missPick: ["Compare your runs again.", "अपनी दौड़ें फिर देखो।", "તમારી દોડ ફરી જુઓ."],
+  missMisc: ["Not yet. Try once more.", "अभी नहीं। एक बार और कोशिश करो।", "હજી નહીં. ફરી એક વાર પ્રયત્ન કરો."],
+  ansGuess: ["It lands on {t}. Here is home.", "यह {t} पर पहुँचता है। यह रहा घर।", "તે {t} પર પહોંચે છે. આ રહ્યું ઘર."],
+  ansQuick: ["Best order shown: the pair makes {s}.", "सबसे अच्छा क्रम: जोड़ी {s} बनाती है।", "શ્રેષ્ઠ ક્રમ: જોડી {s} બનાવે છે."],
+  ansRuns: ["Both runs are shown. Same home mark.", "दोनों दौड़ें दिखाई हैं। वही निशान।", "બંને દોડ બતાવી છે. એ જ નિશાન."],
+  ansPick: ["The answer is shown in green.", "उत्तर हरे रंग में दिखाया है।", "જવાબ લીલા રંગમાં બતાવ્યો છે."],
+  hGuess1: ["Where will the runner finish for this order?", "इस क्रम में धावक कहाँ रुकेगा?", "આ ક્રમમાં દોડવીર ક્યાં અટકશે?"],
+  hGuess2: ["Right for a + card, left for a − card.", "+ कार्ड पर दाएँ, − कार्ड पर बाएँ।", "+ કાર્ડ પર જમણે, − કાર્ડ પર ડાબે."],
+  hGuess3: ["From 0, hop each card. Touch where you stop.", "0 से हर छलांग लगाओ। जहाँ रुको, वहाँ छुओ।", "0 થી કૂદકા મારો. જ્યાં અટકો ત્યાં અડો."],
+  hMove2: ["Move the whole card: sign and number.", "पूरा कार्ड खींचो: चिह्न और संख्या साथ।", "આખું કાર્ડ ખેંચો: ચિહ્ન અને સંખ્યા સાથે."],
+  hSwap3: ["Drag one card past the other, then Run.", "एक कार्ड दूसरे के पार खींचो, फिर चलाओ।", "એક કાર્ડ બીજાની પાર ખેંચો, પછી દોડાવો."],
+  hRg2: ["Tap the circle between two cards.", "दो कार्ड के बीच का गोला दबाओ।", "બે કાર્ડ વચ્ચેનું વર્તુળ દબાવો."],
+  hRg3: ["Bracket two cards, Run. Try another pair.", "दो कार्ड कोष्ठक में रखो, चलाओ। दूसरी जोड़ी।", "બે કાર્ડ કૌંસમાં મૂકો, દોડાવો. બીજી જોડી."],
+  hQk1: ["Which two cards make zero or a round number?", "कौन-से दो कार्ड शून्य या गोल बनाते हैं?", "કયાં બે કાર્ડ શૂન્ય કે ગોળ સંખ્યા બનાવે?"],
+  hQk2: ["Put the two cards side by side.", "दोनों कार्ड साथ-साथ रखो।", "બંને કાર્ડ બાજુ-બાજુ મૂકો."],
+  hQk3: ["Look at {a} and {b}: what do they make?", "{a} और {b} को देखो: ये क्या बनाते हैं?", "{a} અને {b} જુઓ: તે શું બનાવે છે?"],
+  hTr1: ["What happens if the number leaves its sign?", "अगर संख्या चिह्न छोड़ दे तो क्या होगा?", "જો સંખ્યા ચિહ્ન છોડે તો શું થાય?"],
+  hTr2: ["The sign stays put. Only the number moves.", "चिह्न वहीं रहता है। सिर्फ़ संख्या चलती है।", "ચિહ્ન ત્યાં જ રહે છે. ફક્ત સંખ્યા ખસે છે."],
+  hTr3: ["Drop the {n} on the other number. Watch.", "{n} को दूसरी संख्या पर छोड़ो। देखो।", "{n} ને બીજી સંખ્યા પર છોડો. જુઓ."],
+  hCh1: ["Pick any one set.", "कोई एक सेट चुनो।", "કોઈ એક સેટ પસંદ કરો."],
+  hCh2: ["Each set has a pair worth finding.", "हर सेट में ढूँढने लायक एक जोड़ी है।", "દરેક સેટમાં શોધવા જેવી એક જોડી છે."],
+  hCh3: ["Look for pairs that cancel or round up.", "ऐसी जोड़ी देखो जो कटे या गोल बने।", "એવી જોડી જુઓ જે કપાય કે ગોળ બને."],
+  hPk1: ["Look at the home mark in each run.", "हर दौड़ में घर का निशान देखो।", "દરેક દોડમાં ઘરનું નિશાન જુઓ."],
+  hPk2: ["Did it move when you changed the order?", "क्रम बदलने पर क्या यह हिला?", "ક્રમ બદલતાં તે ખસ્યું?"],
+  hPk3: ["Compare where each run ended.", "देखो हर दौड़ कहाँ खत्म हुई।", "જુઓ દરેક દોડ ક્યાં પૂરી થઈ."],
+  wHop: ["Hops {h}: the runner lands on {t}.", "छलांगें {h}: धावक {t} पर पहुँचता है।", "કૂદકા {h}: દોડવીર {t} પર પહોંચે છે."],
+  wSame: ["Any order or bracket lands on {t}.", "कोई भी क्रम या कोष्ठक {t} पर पहुँचता है।", "કોઈ પણ ક્રમ કે કૌંસ {t} પર પહોંચે છે."],
+  wSign: ["Each term keeps its own sign.", "हर पद अपना चिह्न साथ रखता है।", "દરેક પદ પોતાનું ચિહ્ન સાથે રાખે છે."],
+  wPair: ["Bracket {a} and {b}: they make {s}.", "{a} और {b} को कोष्ठक में रखो: ये {s} बनाते हैं।", "{a} અને {b} ને કૌંસમાં મૂકો: તે {s} બનાવે છે."],
+  wQuick: ["Now the hops are {h}. Total {t}.", "अब छलांगें {h} हैं। योग {t}।", "હવે કૂદકા {h} છે. સરવાળો {t}."],
+  wTear: ["Without its sign: {x} lands on {y}, not {t}.", "चिह्न के बिना: {x} से {y} मिलता है, {t} नहीं।", "ચિહ્ન વિના: {x} થી {y} મળે છે, {t} નહીં."]
+});
+
+var HOP_MS = 700;
+var RR = [
+  { steps: ["guess", "swap"], vals: [6, -4] },
+  { steps: ["guess", "regroup", "pick"], vals: [-7, 10, -11], pick: ["pSame", "oSame", ["oLeft", "oSame", "oRight"]] },
+  { steps: ["guess", "quick"], vals: [47, 18, -47] },
+  { steps: ["guess", "quick"], vals: [25, 38, 75] },
+  { steps: ["guess", "swap", "tear"], vals: [12, -5], expr: "12 − 5" },
+  { steps: ["choose", "guess", "quick"], sets: [[36, -19, 64, 8, 19], [-30, 45, 30, -5, 12], [55, -9, 45, 21, -21]] }
+];
+var HG = { bw: 1472, bh: 518, n: 0, sx: [], cw: 160, lineY: 236, cardsY: 318, xl: 78, xr: 1394, lo: 0, hi: 1, u: 1, px: 1082, gap: 0 };
+
+/* ---- the numbers ---- */
+function hrVals(r, w) { return r.vals || w.vals || []; }
+function hrSum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
+function hrNs(v) { return v < 0 ? "−" + (-v) : String(v); }
+function hrTerm(v) { return v < 0 ? "(−" + (-v) + ")" : String(v); }
+function hrExpr(r, w) { return r.expr || hrVals(r, w).map(hrTerm).join(" + "); }
+function hrIdx(n) { var a = [], i; for (i = 0; i < n; i++) a.push(i); return a; }
+function hrHops(a) { return a.map(function (x) { return x > 0 ? "+" + x : hrNs(x); }).join(", "); }
+function hrRange(r, w) {   /* every place the runner can ever stand, in any order or bracket: the sums of all subsets of the cards */
+  var v = hrVals(r, w), lo = 0, hi = 0, i, j, s;
+  for (i = 0; i < (1 << v.length); i++) { s = 0; for (j = 0; j < v.length; j++) if ((i >> j) & 1) s += v[j]; lo = Math.min(lo, s); hi = Math.max(hi, s); }
+  if (r.steps.indexOf("tear") >= 0 && v.length === 2) {   /* the torn run: numbers swapped, signs kept, lands elsewhere */
+    var a = (v[0] < 0 ? -1 : 1) * Math.abs(v[1]), c = (v[1] < 0 ? -1 : 1) * Math.abs(v[0]); lo = Math.min(lo, a, a + c); hi = Math.max(hi, a, a + c);
+  }
+  return [lo, hi];
+}
+function hrMargin(rg) { return Math.max(1, Math.round(Math.max(1, rg[1] - rg[0]) * 0.06)); }
+function hrTol(r, w) {   /* on a crowded line one unit is a few pixels wide: a touch within a finger's width counts */
+  var rg = hrRange(r, w), u = 1316 / (rg[1] - rg[0] + 2 * hrMargin(rg)); return u >= 28 ? 0 : Math.ceil(28 / u);
+}
+function hrKey(a, b) { return a < b ? a + "_" + b : b + "_" + a; }
+function hrItems(w) {   /* the row cut into hops: each bracketed run of neighbours is one item */
+  var out = [], cur = [], o = w.order, i;
+  for (i = 0; i < o.length; i++) { cur.push(o[i]); if (!(i < o.length - 1 && w.jn[hrKey(o[i], o[i + 1])])) { out.push(cur); cur = []; } }
+  return out;
+}
+function hrItemVal(r, w, it) { var v = hrVals(r, w); return it.reduce(function (s, id) { return s + v[id]; }, 0); }
+function hrPrune(w) {   /* a bracket survives only while its two cards are still neighbours */
+  var keep = {}, o = w.order, i; for (i = 0; i < o.length - 1; i++) { var k = hrKey(o[i], o[i + 1]); if (w.jn[k]) keep[k] = 1; } w.jn = keep;
+}
+function hrPairs(v) {   /* disjoint pairs that cancel or make a round number (a multiple of 10), zero first */
+  var c = [], used = {}, out = [], i, j;
+  for (i = 0; i < v.length; i++) for (j = i + 1; j < v.length; j++) if ((v[i] + v[j]) % 10 === 0) c.push([i, j]);
+  c.sort(function (a, b) { return Math.abs(v[a[0]] + v[a[1]]) - Math.abs(v[b[0]] + v[b[1]]); });
+  c.forEach(function (p) { if (!used[p[0]] && !used[p[1]]) { used[p[0]] = used[p[1]] = 1; out.push(p); } });
+  return out;
+}
+function hrBest(v) {   /* the quick arrangement: the pairs first, side by side and bracketed, the rest after */
+  var ps = hrPairs(v), order = [], used = {}, jn = {};
+  ps.forEach(function (p) { order.push(p[0], p[1]); used[p[0]] = used[p[1]] = 1; jn[hrKey(p[0], p[1])] = 1; });
+  hrIdx(v.length).forEach(function (i) { if (!used[i]) order.push(i); });
+  return { order: order, jn: jn };
+}
+function hrQuickPair(r, w) {   /* the first bracketed pair that cancels or makes a round number, or null */
+  var v = hrVals(r, w), hit = null; hrItems(w).forEach(function (it) { if (!hit && it.length === 2 && (v[it[0]] + v[it[1]]) % 10 === 0) hit = it; }); return hit;
+}
+function hrSetArr(w, order, jn) { w.order = order; w.jn = jn || {}; w.run = null; w.drag = null; w.slide = null; w.torn = null; }
+function hrPushRun(r, w) {
+  w.runs.push({ ord: w.order.join(","), key: w.order.join(",") + "|" + Object.keys(w.jn).sort().join(";"), g: Object.keys(w.jn).length });
+}
+function hrFakeRun(r, w) {   /* a finished run, for the answer / the check scripts */
+  var its = hrItems(w); w.run = { t0: now() - 1e6, seq: its.map(function (it) { return hrItemVal(r, w, it); }), its: its, fin: true, lc: 99 }; hrPushRun(r, w);
+}
+function hrDistinct(w, f) { var u = {}; w.runs.forEach(function (e) { u[e[f]] = 1; }); return Object.keys(u).length; }
+function hrBusy(w) { return !!(w.torn || (w.run && !w.run.fin)); }
+function hrFresh(r, w) { hrSetArr(w, hrIdx(hrVals(r, w).length), {}); w.runs = []; }
+
+/* ---- the runner: one hop per item, HOP_MS each ---- */
+function hrRunInfo(w) {
+  var rn = w.run; if (!rn) return { pos: 0, hop: 0, cnt: 0, tot: 0, done: false, cur: -1 };
+  var seq = rn.seq, n = seq.length, f = (now() - rn.t0) / HOP_MS, cnt = Math.min(n, Math.max(0, Math.floor(f))), p = 0, i, fr;
+  for (i = 0; i < cnt; i++) p += seq[i];
+  if (cnt !== rn.lc) { rn.lc = cnt; if (cnt) sfx.tick(); }
+  if (f >= n) return { pos: p, hop: 0, cnt: n, tot: p, done: true, cur: -1 };
+  fr = f - cnt; return { pos: p + seq[cnt] * ease(fr), hop: Math.sin(Math.PI * fr) * 34, cnt: cnt, tot: p, done: false, cur: cnt };
+}
+function hrFinish() {
+  var r = roundOf(), w = S.w, rn = w && w.run; if (!rn || rn.fin) return; rn.fin = true;
+  var t = hrNs(hrSum(rn.seq));
+  if (rn.torn) { say(tr("mTear", { t: t }), "miss"); sfx.miss(); later(1500, function () { hrUntear(); }); return; }
+  hrPushRun(r, w); sfx.pop();
+  say(tr(w.home && w.runs.length > 1 ? "mRunN" : "mRun1", { t: t }), "good");
+}
+function hrUntear() {
+  var w = S.w; if (!w || !w.torn) return; w.torn = null; w.run = null; w.tears = (w.tears || 0) + 1; say(tr("mBack"), "info"); sfx.tick(); invalidate();
+}
+function hrRun() {
+  var r = roundOf(), w = S.w; if (hrBusy(w)) { say(tr("mWait"), "info"); return; }
+  var its = hrItems(w), seq = its.map(function (it) { return hrItemVal(r, w, it); }), ms = seq.length * HOP_MS;
+  w.run = { t0: now(), seq: seq, its: its, fin: false, lc: 0 }; tween(ms + 80); later(ms + 40, function () { hrFinish(); invalidate(); }); sfx.pop();
+}
+function hrTear(r, w, a) {   /* the number of the card at position a is dropped on the other card: the numbers swap, the signs stay where they are */
+  var v = hrVals(r, w), o = w.order, seq = [0, 1].map(function (p) { return (v[o[p]] < 0 ? -1 : 1) * Math.abs(v[o[1 - p]]); }), ms = seq.length * HOP_MS;
+  w.torn = { t0: now() }; w.run = { t0: now(), seq: seq, its: [[o[0]], [o[1]]], fin: false, lc: 0, torn: true };
+  tween(ms + 80); later(ms + 40, function () { hrFinish(); invalidate(); }); sfx.miss();
+}
+function hrShown(r, w) {   /* what each position displays: its own sign, and (torn) the other card's number */
+  var v = hrVals(r, w), o = w.order;
+  return o.map(function (id, p) { return { sg: v[id] < 0 ? -1 : 1, num: Math.abs(v[o[w.torn ? 1 - p : p]]) }; });
+}
+function hrToggleJoin(i) {
+  var w = S.w; if (hrBusy(w)) { say(tr("mWait"), "info"); return; }
+  var k = hrKey(w.order[i], w.order[i + 1]); if (w.jn[k]) delete w.jn[k]; else w.jn[k] = 1; w.run = null; sfx.pop();
+}
+function hrNudge(d) { var w = S.w; w.guess = clampN((w.guess == null ? 0 : w.guess) + d, Math.ceil(HG.lo), Math.floor(HG.hi)); sfx.tick(); }
+function hrChoose(k) { var r = roundOf(), w = S.w; w.set = k; w.vals = r.sets[k].slice(); hrFresh(r, w); sfx.tick(); }
+function hrDrop(r, w) {
+  var d = w.drag, i, best = 0, bd = 1e9, rest; w.drag = null; if (!d || !d.moved) return;
+  for (i = 0; i < w.order.length; i++) { var dd = Math.abs(HG.sx[i] + HG.cw / 2 - (d.x + HG.cw / 2)); if (dd < bd) { bd = dd; best = i; } }
+  rest = w.order.filter(function (id) { return id !== d.id; }); rest.splice(best, 0, d.id);
+  w.slide = { id: d.id, fx: d.x, fy: d.y, t0: now() }; tween(320);
+  if (rest.join() !== w.order.join()) { w.order = rest; hrPrune(w); w.run = null; sfx.pop(); }
+}
+
+/* ---- drawing ---- */
+function hrLay(r, w, bw, bh, id) {
+  var rg = hrRange(r, w), mg = hrMargin(rg), n = hrVals(r, w).length, ex = bh - 518, i, avail, rowW, x0;
+  HG.bw = bw; HG.bh = bh; HG.n = n; HG.lo = rg[0] - mg; HG.hi = rg[1] + mg; HG.xl = 78; HG.xr = bw - 78; HG.u = (HG.xr - HG.xl) / (HG.hi - HG.lo);
+  HG.lineY = Math.round(236 + ex * 0.45); HG.cardsY = Math.round(318 + ex * 0.8); HG.pk = id.indexOf("pick") === 0;
+  HG.px = bw - 60 - (HG.pk ? 0 : 330); HG.cw = n <= 2 ? 200 : n === 3 ? 180 : n === 4 ? 150 : 116;
+  avail = HG.px - (HG.pk ? 0 : 20) - 60; HG.gap = n > 1 ? Math.min(130, Math.floor((avail - n * HG.cw) / (n - 1))) : 0;
+  rowW = n * HG.cw + Math.max(0, n - 1) * HG.gap; x0 = 60 + Math.round((avail - rowW) / 2); HG.sx = [];
+  for (i = 0; i < n; i++) HG.sx.push(x0 + i * (HG.cw + HG.gap));
+}
+function hrX(v) { return HG.xl + (v - HG.lo) * HG.u; }
+function hrLine(g) {
+  var y = HG.lineY, ST = [1, 2, 5, 10, 20, 25, 50, 100, 200], ts = 1, i, v, x, major;
+  for (i = 0; i < ST.length; i++) { ts = ST[i]; if (ST[i] * HG.u >= 100) break; }
+  gline(g, [HG.xl - 24, y], [HG.xr + 24, y], C.ink, 8);
+  el("path", { d: pathOf([[HG.xl - 46, y], [HG.xl - 22, y - 13], [HG.xl - 22, y + 13]]), fill: C.ink }, g);
+  el("path", { d: pathOf([[HG.xr + 46, y], [HG.xr + 22, y - 13], [HG.xr + 22, y + 13]]), fill: C.ink }, g);
+  for (v = Math.ceil(HG.lo); v <= HG.hi; v++) {
+    major = v % ts === 0; if (!major && HG.u < 12) continue; x = hrX(v);
+    gline(g, [x, y - (major ? 17 : 9)], [x, y + (major ? 17 : 9)], C.ink, major ? 5 : 3);
+    if (major) txt(g, hrNs(v), x, y + 54, { size: "micro", anchor: "middle", weight: v === 0 ? BOLD : REG, fill: v === 0 ? C.ink : C.inkSoft });
+  }
+}
+function hrHome(g, v) {   /* the home mark: always the same green house, always where the whole sum ends */
+  var x = hrX(v), y = HG.lineY;
+  gline(g, [x, y - 96], [x, y - 14], C.good, 5, "3 11");
+  el("path", { d: pathOf([[x - 52, y - 140], [x, y - 178], [x + 52, y - 140]]), fill: C.good, stroke: C.good, "stroke-width": 6, "stroke-linejoin": "round" }, g);
+  el("rect", { x: x - 42, y: y - 142, width: 84, height: 48, rx: 8, fill: C.good }, g);
+  txt(g, hrNs(v), x, y - 108, { size: "micro", anchor: "middle", fill: "#fff" });
+}
+function hrPin(g, v) {   /* the child's guess */
+  var x = hrX(v), y = HG.lineY;
+  gline(g, [x, y - 44], [x, y - 12], C.purple, 5);
+  el("path", { d: pathOf([[x - 20, y - 70], [x + 20, y - 70], [x, y - 40]]), fill: C.purple, stroke: C.purple, "stroke-width": 5, "stroke-linejoin": "round" }, g);
+  chip(g, clampN(x, HG.xl + 40, HG.xr - 40), y - 104, hrNs(v), { size: "micro", stroke: C.purple, ink: C.purple });
+}
+function hrTrail(g, w, cnt) {
+  var seq = w.run.seq, y = HG.lineY - 8, p = 0, k, a, b, ah, col;
+  for (k = 0; k < cnt; k++) {
+    a = hrX(p); b = hrX(p + seq[k]); col = seq[k] > 0 ? C.accent : C.coral; ah = 46 + (k % 2) * 16;
+    if (seq[k] !== 0) {
+      el("path", { d: "M" + a.toFixed(1) + " " + y + " Q" + ((a + b) / 2).toFixed(1) + " " + (y - 2 * ah) + " " + b.toFixed(1) + " " + y, fill: "none", stroke: col, "stroke-width": 6, "stroke-linecap": "round", opacity: 0.9 }, g);
+      if (Math.abs(b - a) >= 190) chip(g, (a + b) / 2, y - ah - 30, seq[k] > 0 ? "+" + seq[k] : hrNs(seq[k]), { size: "micro", stroke: col, ink: seq[k] > 0 ? C.accentDark : C.coralDark });
+    }
+    p += seq[k];
+  }
+}
+function hrRunnerDraw(g, x, y, lift, torn) {   /* feet on (x, y); lift is the height of the hop */
+  var c = torn ? C.coralDark : C.purple, by = y - lift, rg = grp(g, { "pointer-events": "none" });
+  el("ellipse", { cx: x, cy: y + 2, rx: 24 - lift / 5, ry: 6, fill: "#1D2330", "fill-opacity": 0.14 }, rg);
+  gline(rg, [x, by - 50], [x, by - 26], c, 9);
+  gline(rg, [x - 18, by - 38], [x + 18, by - 44], c, 7);
+  gline(rg, [x, by - 26], [x - 14, by - 4], c, 8); gline(rg, [x, by - 26], [x + 16, by - 6], c, 8);
+  el("circle", { cx: x, cy: by - 66, r: 16, fill: c }, rg); el("circle", { cx: x + 5, cy: by - 68, r: 3, fill: "#fff" }, rg);
+}
+function hrCardDraw(g, x, y, cw, sg, num, o) {
+  o = o || {}; var ch = 112, neg = sg < 0, col = o.bad ? C.coralDark : neg ? C.coral : C.accent, tw = cw < 130 ? 44 : 56, sz = cw < 130 ? "speech" : "xl";
+  var cg = grp(g, o.drag ? { "data-drag": o.drag } : {});
+  el("rect", { x: x + 3, y: y + 7, width: cw, height: ch, rx: 22, fill: "#1D2330", "fill-opacity": 0.13 }, cg);
+  el("rect", { x: x, y: y, width: cw, height: ch, rx: 22, fill: "#fff" }, cg);
+  el("path", { d: "M" + (x + 22) + " " + y + "H" + (x + tw) + "V" + (y + ch) + "H" + (x + 22) + "A22 22 0 0 1 " + x + " " + (y + ch - 22) + "V" + (y + 22) + "A22 22 0 0 1 " + (x + 22) + " " + y + "Z", fill: neg ? "#FCE9E5" : C.accentPale }, cg);
+  el("rect", { x: x, y: y, width: cw, height: ch, rx: 22, fill: "none", stroke: o.hl ? C.purple : col, "stroke-width": o.hl ? 8 : 4 }, cg);
+  gline(cg, [x + tw, y + 6], [x + tw, y + ch - 6], col, 3);
+  txt(cg, neg ? "−" : "+", x + tw / 2, y + ch / 2 + T[sz] * 0.35, { size: sz, anchor: "middle", fill: col });
+  if (o.ghost) el("rect", { x: x + tw + 6, y: y + 8, width: cw - tw - 12, height: ch - 16, rx: 14, fill: "none", stroke: C.hair, "stroke-width": 4, "stroke-dasharray": "3 10", "stroke-linecap": "round" }, cg);
+  else txt(cg, String(num), x + tw + (cw - tw) / 2, y + ch / 2 + T[sz] * 0.35, { size: sz, anchor: "middle", fill: C.ink });
+  if (o.tile && !o.ghost) {
+    var tg = grp(cg, { "data-drag": o.tile });
+    el("rect", { x: x + tw + 5, y: y + 8, width: cw - tw - 10, height: ch - 16, rx: 14, fill: "none", stroke: C.purple, "stroke-width": 4, "stroke-dasharray": "3 10", "stroke-linecap": "round" }, tg);
+    el("rect", { x: x + tw + 5, y: y - 4, width: cw - tw - 10, height: ch + 8, fill: "transparent" }, tg);   /* the grab target: at least 104 tall */
+  }
+  if (o.flag) {
+    gline(cg, [x + cw - 18, y - 4], [x + cw - 18, y - 46], C.coralDark, 5);
+    el("path", { d: pathOf([[x + cw - 18, y - 46], [x + cw + 10, y - 36], [x + cw - 18, y - 26]]), fill: C.coral, stroke: C.coral, "stroke-width": 3, "stroke-linejoin": "round" }, cg);
+  }
+  return cg;
+}
+function hrJoinBtn(g, i, on, off) {
+  var cx = HG.sx[i] + HG.cw + HG.gap / 2, cy = HG.cardsY + 56, hb = grp(g, { class: off ? "off" : "btn" }), fg = on ? "#fff" : C.purple;
+  el("circle", { class: "face", cx: cx, cy: cy, r: 40, fill: on ? C.purple : "#fff", stroke: C.purple, "stroke-width": 5 }, hb);
+  el("path", { d: "M" + (cx - 9) + " " + (cy - 20) + " Q" + (cx - 29) + " " + cy + " " + (cx - 9) + " " + (cy + 20), fill: "none", stroke: fg, "stroke-width": 6, "stroke-linecap": "round" }, hb);
+  el("path", { d: "M" + (cx + 9) + " " + (cy - 20) + " Q" + (cx + 29) + " " + cy + " " + (cx + 9) + " " + (cy + 20), fill: "none", stroke: fg, "stroke-width": 6, "stroke-linecap": "round" }, hb);
+  el("circle", { cx: cx, cy: cy, r: 52, fill: "transparent" }, hb);
+  mkTap(hb, "join" + i, "bracket", A(function () { hrToggleJoin(i); }), off);
+}
+function hrCards(g, r, w, id, ri) {
+  var cy = HG.cardsY, n = HG.n, sh = hrShown(r, w), v = hrVals(r, w), its = hrItems(w), run = !!(w.run && !w.run.fin), d = w.drag;
+  var cards = id === "swap" || id === "regroup" || id === "quick", can = cards && !S.closed && !hrBusy(w), tear = id === "tear" && !S.closed && !hrBusy(w), hot = {}, p, i;
+  if (run && w.run.its[ri.cur]) w.run.its[ri.cur].forEach(function (k) { hot[k] = 1; });
+  its.forEach(function (it) {   /* a bracket: a frame round its cards and, below, what they add to */
+    if (it.length < 2) return; var a = HG.sx[w.order.indexOf(it[0])], b = HG.sx[w.order.indexOf(it[it.length - 1])] + HG.cw, s = hrItemVal(r, w, it);
+    el("rect", { x: a - 14, y: cy - 14, width: b - a + 28, height: 140, rx: 30, fill: "#F0EFFD", stroke: C.purple, "stroke-width": 5 }, g);
+    txt(g, tr("eqW", { s: hrNs(s) }), (a + b) / 2, cy + 160, { size: "micro", anchor: "middle", fill: C.purple });
+  });
+  if (d && d.moved && !d.tile) {   /* the slot the card would land in */
+    var best = 0, bd = 1e9; for (i = 0; i < n; i++) { var dd = Math.abs(HG.sx[i] + HG.cw / 2 - (d.x + HG.cw / 2)); if (dd < bd) { bd = dd; best = i; } }
+    el("rect", { x: HG.sx[best] - 6, y: cy - 6, width: HG.cw + 12, height: 124, rx: 26, fill: "none", stroke: C.purple, "stroke-width": 5, "stroke-dasharray": "3 12", "stroke-linecap": "round" }, g);
+  }
+  for (p = 0; p < n; p++) {
+    var cid = w.order[p], x = HG.sx[p], y = cy, s = w.slide;
+    if (d && !d.tile && d.id === cid) continue;
+    if (s && s.id === cid) { var t = (now() - s.t0) / 320; if (t >= 1) w.slide = null; else { x += (s.fx - x) * (1 - ease(t)); y += (s.fy - y) * (1 - ease(t)); } }
+    hrCardDraw(g, x, y, HG.cw, sh[p].sg, sh[p].num, { hl: !!hot[cid], bad: !!w.torn, flag: !!w.torn && p === 1, ghost: !!(d && d.tile && d.id === cid), tile: tear ? "n" + cid : null });
+  }
+  if (cards) for (i = 0; i < n - 1; i++) if (id !== "swap") hrJoinBtn(g, i, !!w.jn[hrKey(w.order[i], w.order[i + 1])], S.closed || hrBusy(w));
+  for (p = 0; p < n; p++) {   /* the handles last: the card being dragged sits on top of everything */
+    var c2 = w.order[p];
+    if (can && !(d && d.id === c2)) { var hx = HG.sx[p]; if (w.slide && w.slide.id === c2) continue; el("rect", { x: hx, y: cy, width: HG.cw, height: 112, rx: 22, fill: "transparent", "data-drag": "c" + c2 }, g); }
+  }
+  if (d && !d.tile) hrCardDraw(g, d.x, d.y, HG.cw, sh[w.order.indexOf(d.id)].sg, sh[w.order.indexOf(d.id)].num, { drag: "c" + d.id, hl: true });
+  if (d && d.tile) { var tw = HG.cw < 130 ? 44 : 56; el("rect", { x: d.x, y: d.y, width: HG.cw - tw - 10, height: 96, rx: 16, fill: "#fff", stroke: C.purple, "stroke-width": 6, filter: "url(#fCard)" }, g); txt(g, String(Math.abs(v[d.id])), d.x + (HG.cw - tw - 10) / 2, d.y + 48 + T.xl * 0.35, { size: "xl", anchor: "middle", fill: C.ink }); }
+}
+function hrPanel(g, r, w, id, ri) {
+  var px = HG.px, py = HG.cardsY, tot = w.run ? (ri.done ? hrSum(w.run.seq) : ri.tot) : 0;
+  if (HG.pk) return;
+  if (id === "guess") {
+    txt(g, tr("yourGuess"), px + 165, py + 30, { size: "micro", anchor: "middle", weight: REG, fill: C.inkSoft });
+    stepper(g, "gs", px, py + 48, 330, 104, w.guess == null ? "?" : hrNs(w.guess), function () { hrNudge(-1); }, function () { hrNudge(1); }, { off: S.closed });
+    return;
+  }
+  pill2(g, px, py, 330, 56, tr("totalW", { t: hrNs(tot) }), { size: "label", stroke: C.accent, ink: C.accentDark });
+  bbtn(g, "run", "Run", px, py + 68, 330, 104, tr(w.run && w.run.fin ? "runAgain" : "run"), hrRun, { kind: "primary", size: "prompt", disabled: S.closed || hrBusy(w) });
+}
+function hrChooseDraw(g, r, w, bw, bh) {
+  var rw = Math.min(bw - 120, 960), y0 = Math.round((bh - 3 * 104 - 2 * 22) / 2);
+  r.sets.forEach(function (s, k) {
+    bbtn(g, "set" + k, "set " + (k + 1), (bw - rw) / 2, y0 + k * 126, rw, 104, s.map(hrTerm).join(" + "), function () { hrChoose(k); }, { kind: "ghost", selected: w.set === k, size: "prompt", disabled: S.closed, dim: false, sizes: ["prompt", "label", "micro"] });
+  });
+}
+
+ENG = {
+  rounds: RR,
+  steps: function (r) { return r.steps; },
+  reset: function (r) {
+    return { order: r.vals ? hrIdx(r.vals.length) : [], jn: {}, vals: r.vals ? null : [], set: null, guess: null, run: null, runs: [], home: false, drag: null, slide: null, torn: null, tears: 0 };
+  },
+  onStep: function (r, id, w) {
+    if (id !== "guess" && id !== "choose") w.home = true;
+    if (id === "tear") { hrFresh(r, w); }
+  },
+  task: function (r, id, w) {
+    var e = hrExpr(r, w);
+    if (id === "guess") return tr("tGuess", { e: e });
+    if (id === "swap") return tr("tSwap", { e: r.expr ? hrVals(r, w).map(hrTerm).join(" + ") : e });
+    if (id === "regroup") return tr("tRegroup");
+    if (id === "quick") return tr("tQuick");
+    if (id === "tear") return tr("tTear", { n: Math.abs(hrVals(r, w).filter(function (x) { return x < 0; })[0]) });
+    if (id === "choose") return tr("tChoose");
+    return tr(r.pick[0]);
+  },
+  say: function (r, id) { return tr(id === "guess" ? "sGuess" : id === "swap" ? "sSwap" : id === "regroup" ? "sRegroup" : id === "quick" ? "sQuick" : id === "tear" ? "sTear" : id === "choose" ? "sChoose" : "sPick"); },
+  ready: function (r, id, w) {
+    if (id === "choose") return w.set != null;
+    if (id === "guess") return w.guess != null;
+    if (hrBusy(w)) return false;
+    if (id === "swap") return hrDistinct(w, "ord") >= 2;
+    if (id === "regroup") { var u = {}; w.runs.forEach(function (e) { if (e.g > 0) u[e.key] = 1; }); return Object.keys(u).length >= 2; }   /* two different brackets, both run */
+    if (id === "quick") return !!(w.run && w.run.fin);
+    if (id === "tear") return w.tears >= 1;
+    return true;
+  },
+  judge: function (r, id, w) {
+    if (id === "guess") { var d = w.guess - hrSum(hrVals(r, w)); return Math.abs(d) <= hrTol(r, w) ? null : { dir: d > 0 ? "R" : "L" }; }
+    if (id === "quick") return hrQuickPair(r, w) ? null : { kind: "slow" };
+    return null;
+  },
+  reveal: function (r, id, w) {
+    var v = hrVals(r, w), n = v.length, b;
+    if (id === "choose") { hrChoose(0); }
+    else if (id === "guess") w.guess = hrSum(v);
+    else if (id === "swap") { hrFresh(r, w); hrSetArr(w, hrIdx(n)); hrFakeRun(r, w); hrSetArr(w, hrIdx(n).reverse()); hrFakeRun(r, w); }
+    else if (id === "regroup") {
+      hrFresh(r, w); var j1 = {}, j2 = {}; j1[hrKey(0, 1)] = 1; j2[hrKey(1, 2)] = 1;
+      hrSetArr(w, hrIdx(n), j1); hrFakeRun(r, w); hrSetArr(w, hrIdx(n), j2); hrFakeRun(r, w);
+    }
+    else if (id === "quick") { b = hrBest(v); hrSetArr(w, b.order, b.jn); hrFakeRun(r, w); }
+    else if (id === "tear") { hrFresh(r, w); w.tears = 1; }
+  },
+  pick: function (r) { var p = r.pick; return { opts: p[2].map(function (k) { return tr(k); }), ans: tr(p[1]) }; },
+  truth: function (r) { return r.pick ? tr(r.pick[1]) : hrNs(hrSum(hrVals(r, S.w))); },
+  msg: function (r, id, kind, j) {
+    var w = S.w, v = hrVals(r, w), t = hrNs(hrSum(v)), pr;
+    if (id === "guess") return kind === "right" ? tr(w.guess === hrSum(v) ? "rGuess" : "rClose", { t: t }) : kind === "ans" ? tr("ansGuess", { t: t }) : tr(j && j.dir === "L" ? "mL" : "mR");
+    if (id === "swap") return kind === "ans" ? tr("ansRuns") : kind === "right" ? tr("rSwap", { t: t }) : tr("missMisc");
+    if (id === "regroup") return kind === "ans" ? tr("ansRuns") : kind === "right" ? tr("rRegroup", { t: t }) : tr("missMisc");
+    if (id === "quick") {
+      pr = hrQuickPair(r, w); var s = pr ? hrNs(hrItemVal(r, w, pr)) : "0";
+      return kind === "right" ? tr("rQuick", { s: s }) : kind === "ans" ? tr("ansQuick", { s: s }) : tr("missQuick");
+    }
+    if (id === "tear") return kind === "right" ? tr("rTear") : tr("missMisc");
+    if (id === "choose") return kind === "right" ? tr("rChoose") : tr("missMisc");
+    return kind === "right" ? tr("rPick") : kind === "ans" ? tr("ansPick") : tr("missPick");
+  },
+  hints: function (r, id, w) {
+    var v = hrVals(r, w), pr, n;
+    if (id === "guess") return [tr("hGuess1"), tr("hGuess2"), tr("hGuess3")];
+    if (id === "swap") return [tr("hGuess1"), tr("hMove2"), tr("hSwap3")];
+    if (id === "regroup") return [tr("hGuess1"), tr("hRg2"), tr("hRg3")];
+    if (id === "quick") { pr = hrPairs(v)[0] || [0, 1]; return [tr("hQk1"), tr("hQk2"), tr("hQk3", { a: hrTerm(v[pr[0]]), b: hrTerm(v[pr[1]]) })]; }
+    if (id === "tear") { n = Math.abs(v.filter(function (x) { return x < 0; })[0]); return [tr("hTr1"), tr("hTr2"), tr("hTr3", { n: n })]; }
+    if (id === "choose") return [tr("hCh1"), tr("hCh2"), tr("hCh3")];
+    return [tr("hPk1"), tr("hPk2"), tr("hPk3")];
+  },
+  working: function (r) {
+    var w = S.w, v = hrVals(r, w), t = hrNs(hrSum(v)), pr, b;
+    if (r.steps.indexOf("quick") >= 0) {
+      b = hrBest(v); pr = hrPairs(v)[0];
+      var seq = (function () { var tmp = { order: b.order, jn: b.jn }; return hrItems(tmp).map(function (it) { return hrItemVal(r, tmp, it); }); })();
+      return [tr("wPair", { a: hrTerm(v[pr[0]]), b: hrTerm(v[pr[1]]), s: hrNs(v[pr[0]] + v[pr[1]]) }), tr("wQuick", { h: hrHops(seq), t: t }), tr("wSame", { t: t })];
+    }
+    if (r.steps.indexOf("tear") >= 0) {   /* the numbers swap, the signs stay: 12 and -5 become 5 and -12 */
+      var a = (v[0] < 0 ? -1 : 1) * Math.abs(v[1]), c = (v[1] < 0 ? -1 : 1) * Math.abs(v[0]);
+      return [tr("wHop", { h: hrHops(v), t: t }), tr("wTear", { x: hrNs(a) + (c < 0 ? " \u2212 " + (-c) : " + " + c), y: hrNs(a + c), t: t }), tr("wSign")];
+    }
+    return [tr("wHop", { h: hrHops(v), t: t }), tr("wSame", { t: t }), tr("wSign")];
+  },
+  snap: function (r, w, id) {
+    var ri = hrRunInfo(w), v = hrVals(r, w);
+    return { cards: v.slice(), order: w.order.slice(), groups: hrItems(w).filter(function (it) { return it.length > 1; }), runningTotal: w.run ? (ri.done ? hrSum(w.run.seq) : ri.tot) : 0,
+      finalPosition: w.home ? hrSum(v) : null, guess: w.guess, runs: w.runs.length };
+  },
+  solve: function (r, id, w) { this.reveal(r, id, w); },
+  wrong: function (r, id, w) {
+    var t = hrSum(hrVals(r, w)), tol = hrTol(r, w);
+    if (id === "guess") w.guess = t + tol + 2 > Math.floor(HG.hi) ? t - tol - 2 : t + tol + 2;
+    if (id === "quick") { hrFresh(r, w); hrFakeRun(r, w); }
+  },
+  introArt: function (g, x, y, w, h) {
+    var yy = y + h * 0.7, i; gline(g, [x + 40, yy], [x + w - 40, yy], C.ink, 7);
+    for (i = 0; i <= 8; i++) gline(g, [x + 60 + i * (w - 120) / 8, yy - 12], [x + 60 + i * (w - 120) / 8, yy + 12], C.ink, 4);
+    hrRunnerDraw(g, x + w / 2, yy, 0, false);
+  },
+  pointer: function (kind, x, y, name, moved) {
+    var r = roundOf(), w = S.w, id = stepId(), cx, p;
+    if (S.closed) return;
+    if (id === "guess") {
+      if (name === "" && y < HG.lineY + 90 && kind !== "cancel") { w.guess = clampN(Math.round(HG.lo + (x - HG.xl) / HG.u), Math.ceil(HG.lo), Math.floor(HG.hi)); }
+      else if (kind === "down" && y > HG.cardsY - 20 && y < HG.cardsY + 130) say(tr("mFirst"), "info");
+      return;
+    }
+    if (id === "tear") {
+      if (hrBusy(w)) return;
+      if (kind === "down" && name.charAt(0) === "n") { w.drag = { id: +name.slice(1), tile: true, x: x - 40, y: y - 48, moved: false }; }
+      else if (kind === "move" && w.drag) { w.drag.x = x - 40; w.drag.y = y - 48; w.drag.moved = moved; }
+      else if ((kind === "up" || kind === "cancel") && w.drag) {
+        var d = w.drag; w.drag = null; if (!d.moved || kind === "cancel") return;
+        p = w.order.indexOf(d.id);
+        var q = 1 - p, near = Math.abs(x - (HG.sx[q] + HG.cw / 2)) < HG.cw * 0.75 && Math.abs(y - (HG.cardsY + 56)) < 90;
+        if (near) hrTear(r, w, p); else say(tr("mDrop"), "info");
+      }
+      return;
+    }
+    if (id === "swap" || id === "regroup" || id === "quick") {
+      if (hrBusy(w)) { if (kind === "down" && name.charAt(0) === "c") say(tr("mWait"), "info"); return; }
+      if (kind === "down" && name.charAt(0) === "c") { var k = +name.slice(1); p = w.order.indexOf(k); w.drag = { id: k, x: HG.sx[p], y: HG.cardsY, ox: x - HG.sx[p], oy: y - HG.cardsY, moved: false }; w.slide = null; }
+      else if (kind === "move" && w.drag) {
+        w.drag.x = clampN(x - w.drag.ox, 30, HG.bw - 30 - HG.cw); w.drag.y = clampN(y - w.drag.oy, HG.cardsY - 80, HG.cardsY + 40); w.drag.moved = moved;
+      }
+      else if ((kind === "up" || kind === "cancel") && w.drag) { if (kind === "cancel") w.drag.moved = false; hrDrop(r, w); }
+    }
+  },
+  draw: function (g, bw, bh) {
+    var r = roundOf(), w = S.w, id = stepId();
+    if (id === "choose") { hrChooseDraw(g, r, w, bw, bh); return; }
+    hrLay(r, w, bw, bh, id);
+    var ri = hrRunInfo(w), total = hrSum(hrVals(r, w)), pk = HG.pk, torn = !!(w.run && w.run.torn), pos = ri.pos, run = w.run;
+    if (run && !run.fin && ri.done) hrFinish();
+    if (!run && pk) pos = total;
+    hrLine(g);
+    if (w.home || pk) hrHome(g, total);
+    if (run) hrTrail(g, w, ri.cnt);
+    if (id === "guess" && w.guess != null) hrPin(g, w.guess);
+    if (torn && ri.done) {   /* where the sign-less card landed: flagged */
+      var fx = hrX(pos), fy = HG.lineY;
+      gline(g, [fx, fy - 14], [fx, fy - 96], C.coralDark, 5);
+      el("path", { d: pathOf([[fx, fy - 96], [fx + 34, fy - 84], [fx, fy - 72]]), fill: C.coral, stroke: C.coral, "stroke-width": 3, "stroke-linejoin": "round" }, g);
+    }
+    hrRunnerDraw(g, hrX(pos), HG.lineY, ri.hop, torn);
+    hrCards(g, r, w, id, ri);
+    hrPanel(g, r, w, id, ri);
+  },
+  geo: function () {
+    var w = S.w;
+    return { sx: HG.sx.slice(), cardsY: HG.cardsY, cw: HG.cw, gap: HG.gap, lineY: HG.lineY, xl: HG.xl, u: HG.u, lo: HG.lo, hi: HG.hi, order: w.order ? w.order.slice() : [], guess: w.guess, run: !!w.run, runs: w.runs ? w.runs.length : 0, tears: w.tears, torn: !!w.torn, jn: w.jn ? Object.keys(w.jn) : [], px: HG.px };
+  },
+  pts: function (id) { return id === "guess" || id === "choose" ? [40, 20] : [60, 30]; },
+  pillKeys: {
+    sGuess: 0, sSwap: 0, sRegroup: 0, sQuick: 0, sTear: 0, sChoose: 0, sPick: 0, mRun1: { t: -18 }, mRunN: { t: -18 }, mTear: { t: -18 }, mBack: 0, mDrop: 0, mWait: 0, mFirst: 0, mR: 0, mL: 0,
+    rGuess: { t: -18 }, rClose: { t: -18 }, rSwap: { t: -18 }, rRegroup: { t: -18 }, rQuick: { s: -100 }, rTear: 0, rChoose: 0, rPick: 0, missQuick: 0, missPick: 0, missMisc: 0,
+    ansGuess: { t: -18 }, ansQuick: { s: -100 }, ansRuns: 0, ansPick: 0,
+    hGuess1: 0, hGuess2: 0, hGuess3: 0, hMove2: 0, hSwap3: 0, hRg2: 0, hRg3: 0, hQk1: 0, hQk2: 0, hQk3: { a: "(−47)", b: "(−47)" }, hTr1: 0, hTr2: 0, hTr3: { n: 12 }, hCh1: 0, hCh2: 0, hCh3: 0, hPk1: 0, hPk2: 0, hPk3: 0
+  }
+};
+
+SESSION = ENG.rounds.length;
+if (qs.get("test") === "1") window.__test = {   /* for the check scripts only */
+  steps: function () { return stepsOf(); }, step: function () { return stepId(); }, rounds: function () { return SESSION; },
+  answer: function () { return ENG.pick(roundOf(), stepId()).ans; },
+  solve: function () { if (ENG.solve) ENG.solve(roundOf(), stepId(), S.w); invalidate(); },   /* put the board in a right state for this step */
+  wrong: function () { if (ENG.wrong) ENG.wrong(roundOf(), stepId(), S.w); invalidate(); },
+  S: function () { return S; }, snap: snapshot, str: STR, pillMsgs: function () { return ENG.pillKeys || []; }, measure: measure, layoutData: layoutData, T: T, tr: tr, setLang: setLang,
+  geo: function () { return ENG.geo ? ENG.geo() : null; },   /* the tool's board geometry, so a check script can aim real mouse events at it */
+  toClient: function (x, y) { var m = scene.getScreenCTM(), p = scene.createSVGPoint(); p.x = x; p.y = y; var q = p.matrixTransform(m); return [q.x, q.y]; }
+};
+S = freshState(false);
+resumeProgress();
+render();
+/* the start page is shown; the Start button (or the host's start()) begins */
+post({ type: "ready", toolId: TOOL_ID, toolKey: "hop_and_reorder" });
+})();
+  // ---- end of the HTML's script ----
+
+  const api = (window as any).__tool;
+  if (opts.muted && api && api.setParam) api.setParam('muted', true);
+  return {
+    api,
+    dispose() {
+      __off.forEach((f) => { try { f(); } catch (e) {} });
+      __tm.forEach((i) => window.clearTimeout(i));
+      __iv.forEach((i) => window.clearInterval(i));
+      __raf.forEach((i) => window.cancelAnimationFrame(i));
+      __ctx.forEach((c) => { try { c.close(); } catch (e) {} });
+      try { if ((window as any).__tool === api) delete (window as any).__tool; } catch (e) {}
+      const eb = document.getElementById('errbox'); if (eb && eb.parentNode) eb.parentNode.removeChild(eb);
+    },
+  };
+}
+
+function Tool(props: any) {
+  const outer = useRef<HTMLDivElement | null>(null);
+  const apiRef = useRef<any>(null);
+
+  useEffect(() => {
+    const el = outer.current;
+    if (!el) return;
+    const dims = () => ({ w: Math.max(200, el.clientWidth), h: Math.max(160, el.clientHeight) });
+    let last = '';
+    const fit = () => {
+      const d = dims();
+      el.style.setProperty('--bw', d.w + 'px');
+      el.style.setProperty('--bh', d.h + 'px');
+      last = d.w + 'x' + d.h;
+    };
+    fit();   // the stage has its size BEFORE the engine measures it
+    const h = boot({ lang: normLang(props.lang), muted: !!props.muted });
+    apiRef.current = h.api;
+    let raf = 0;
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const d = dims();
+        if (d.w + 'x' + d.h === last) return;
+        fit();
+        window.dispatchEvent(new Event('resize'));   // the engine re-lays itself out on resize
+      });
+    });
+    if (ro) ro.observe(el);
+    return () => {
+      if (ro) ro.disconnect();
+      cancelAnimationFrame(raf);
+      h.dispose();
+      apiRef.current = null;
+      ['ui', 'scene'].forEach((id) => { const n = el.querySelector('#' + id); while (n && n.firstChild) n.removeChild(n.firstChild); });
+    };
+  }, []);
+
+  useEffect(() => { const a = apiRef.current; if (a && a.setLang) a.setLang(normLang(props.lang)); }, [props.lang]);
+  useEffect(() => { const a = apiRef.current; if (a && a.setParam) a.setParam('muted', !!props.muted); }, [props.muted]);
+
+  return (
+    <div
+      ref={outer}
+      data-tool-id={TOOL_ID}
+      style={{
+        // the mandatory root-sizing recipe (all four lines)
+        width: '100%', height: 'auto', minHeight: '100%', maxHeight: 'calc(100dvh - 32px)', alignSelf: 'stretch',
+        position: 'relative', lineHeight: 'normal',
+        ['--bw' as any]: '900px', ['--bh' as any]: '506px',
+      }}
+    >
+      <style>{CSS}</style>
+      <Stage />
+    </div>
+  );
+}
+
+export default Tool;

@@ -1,0 +1,165 @@
+{
+  "id": "M1.S5.T5.C26.2D1",
+  "type": "2d_tool",
+  "title": "Name the Angle",
+  "context": "Class 6 NCERT Ganita Prakash ch 2 'Lines and Angles' (Points, Lines, Rays and Angles). Tap two arms. Write the angle's name. The vertex goes in the middle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1t4c3",
+  "tool_name": "Name the Angle",
+  "concept_id": "M1.S5.T5.C26",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Name the Angle. Tap two arms. Write the angle's name. The vertex goes in the middle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "An angle is named with three letters, the vertex in the middle, and the arms are the two rays from the vertex.",
+    "title": "Name the Angle",
+    "screen": "A figure of rays from points; tap two arms to highlight an angle with an arc; three letter boxes for the name; a check button.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m1t4c3",
+    "feedback": [
+      "A name with the vertex at the end shows the angle it describes, which is a different one.",
+      "A single letter shows the other angles at that vertex.",
+      "A solved card shows the arc and the name with the vertex in the middle."
+    ],
+    "done_when": "All six cards are named correctly.",
+    "challenges": [
+      "One angle with arms OA and OB: name it.",
+      "The same angle written the other way round.",
+      "Three rays from one vertex: name all three angles.",
+      "An arc drawn between two arms on a bigger figure: name the angle shown.",
+      "Two angles with the same vertex: why one letter is not enough.",
+      "A figure with four points on two lines: list every angle."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which point do the two arms start from?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The vertex goes in the middle of the name."
+      },
+      {
+        "rung": "specific",
+        "text": "Write one point on an arm, then the vertex, then a point on the other arm."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The angle is shown with its arc and name; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "arms",
+      "arc",
+      "name",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which angle the arc shows.",
+      "Tap two arms, or read the arc on the figure.",
+      "Type the name with the vertex in the middle."
+    ],
+    "misconceptions": [
+      "M_ANGLE_P"
+    ],
+    "tool_questions": [
+      "One angle with arms OA and OB: name it.",
+      "The same angle written the other way round.",
+      "Three rays from one vertex: name all three angles.",
+      "An arc drawn between two arms on a bigger figure: name the angle shown.",
+      "Two angles with the same vertex: why one letter is not enough.",
+      "A figure with four points on two lines: list every angle."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S5.T5.C26",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "An angle is named with three letters, the vertex in the middle, and the arms are the two rays from the vertex.",
+  "toolId": "M1.S5.T5.C26.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S5.T5.C26.2D1', toolKey: 'name_the_angle' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S5.T5.C26.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "M4.S28.T28.C114.2D1",
+  "type": "2d_tool",
+  "title": "Unit Bridge",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (Sharing and Units). Cross the bridge. Change units. Keep the ratio. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_c8pr_unit_bridge",
+  "tool_name": "Unit Bridge",
+  "concept_id": "M4.S28.T28.C114",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Unit Bridge. Cross the bridge. Change units. Keep the ratio. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "To convert an area or a length, choose the reference ratio that links the two units, such as 1 acre : 43560 square feet, and multiply by it; converting first makes both quantities of a proportion use one unit.",
+    "title": "Unit Bridge",
+    "screen": "A reference card of conversions for length, area and volume, a bridge with the old unit on the left and the new unit on the right, an amount field, and a second bridge for the Rule of Three that opens after the conversion.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_c8pr_unit_bridge",
+    "feedback": [
+      "The chosen conversion is shown as a ratio on the bridge, so the unit that is crossed is always visible.",
+      "A conversion applied the wrong way round shows the amount landing far from the expected size.",
+      "The Rule of Three bridge opens only when both ratios use the same unit."
+    ],
+    "done_when": "All six cards are done and the plot cards have been converted before the Rule of Three was used.",
+    "challenges": [
+      "Convert 2 hectares to acres.",
+      "Convert 5 acres to square feet.",
+      "Convert a 100 m by 50 m plot to hectares.",
+      "Find the area of a 200 ft by 500 ft plot in acres.",
+      "Find the manure for that plot if 1 acre needs 10 tonnes.",
+      "Find the cost of 2400 square feet if 1 acre costs ₹1500000."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two units does this card connect?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Pick the conversion that links them, then decide whether to multiply or divide by it."
+      },
+      {
+        "rung": "specific",
+        "text": "For the plot, 200 × 500 = 100000 square feet, and 1 acre is 43560 square feet, so the plot is about 2.30 acres."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The reference ratio is placed on the bridge and the converted amount is shown on the new unit."
+      }
+    ],
+    "shared_state": [
+      "amount",
+      "fromUnit",
+      "toUnit",
+      "conversion",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the amount and its unit.",
+      "Pick the reference conversion that links the two units.",
+      "Drag the amount across the bridge to get the new unit.",
+      "Use the converted amount in a Rule of Three bridge when the card asks for it."
+    ],
+    "misconceptions": [
+      "M_MIXED_UNITS"
+    ],
+    "tool_questions": [
+      "Convert 2 hectares to acres.",
+      "Convert 5 acres to square feet.",
+      "Convert a 100 m by 50 m plot to hectares.",
+      "Find the area of a 200 ft by 500 ft plot in acres.",
+      "Find the manure for that plot if 1 acre needs 10 tonnes.",
+      "Find the cost of 2400 square feet if 1 acre costs ₹1500000."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S28.T28.C114",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "To convert an area or a length, choose the reference ratio that links the two units, such as 1 acre : 43560 square feet, and multiply by it; converting first makes both quantities of a proportion use one unit.",
+  "toolId": "M4.S28.T28.C114.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S28.T28.C114.2D1', toolKey: 'unit_bridge' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S28.T28.C114.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

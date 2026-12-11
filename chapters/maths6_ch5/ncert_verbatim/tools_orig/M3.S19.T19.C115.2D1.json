@@ -1,0 +1,166 @@
+{
+  "id": "M3.S19.T19.C115.2D1",
+  "type": "2d_tool",
+  "title": "Factorisation Compare",
+  "context": "Class 6 NCERT Ganita Prakash ch 5 'Prime Time' (Prime Factorisation). Break two numbers into prime tiles. Match the colours. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s2t8c3",
+  "tool_name": "Factorisation Compare",
+  "concept_id": "M3.S19.T19.C115",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Factorisation Compare. Break two numbers into prime tiles. Match the colours. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Writing two numbers as products of primes shows at once whether they share a prime factor, and whether the primes of one are all inside the other.",
+    "title": "Factorisation Compare",
+    "screen": "Two number boxes with prime factorisations shown as rows of coloured tiles, one colour per prime; the tiles line up row against row; a shared primes marker; two verdicts, co-prime or not and divisible or not.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m3s2t8c3",
+    "feedback": [
+      "Shared tiles are highlighted so the common prime is seen.",
+      "For divisibility, the tiles of the smaller number that find no match are shown in red.",
+      "A solved card shows both verdicts with the tiles."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "56 and 63: co-prime (no).",
+      "40 and 231: co-prime (yes).",
+      "168 and 12: is 168 divisible by 12 (yes).",
+      "75 and 21: is 75 divisible by 21 (no).",
+      "42 and 12: is 42 divisible by 12 (no).",
+      "30 and 45: co-prime and divisible (no and no)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What colours do the two rows share?"
+      },
+      {
+        "rung": "strategic",
+        "text": "No shared prime means co-prime; every prime of the smaller inside the bigger means divisible."
+      },
+      {
+        "rung": "specific",
+        "text": "Count each prime in both rows and compare the counts."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tiles are matched and the verdicts are read out; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "numberA",
+      "numberB",
+      "tilesA",
+      "tilesB",
+      "answer"
+    ],
+    "student_does": [
+      "Type two numbers.",
+      "Match the tiles and look for shared colours.",
+      "Say co-prime or not, and divisible or not."
+    ],
+    "misconceptions": [
+      "M_SHARED_PRIME_DIVIDES",
+      "M_COPRIME_BOTH_PRIME"
+    ],
+    "tool_questions": [
+      "56 and 63: co-prime (no).",
+      "40 and 231: co-prime (yes).",
+      "168 and 12: is 168 divisible by 12 (yes).",
+      "75 and 21: is 75 divisible by 21 (no).",
+      "42 and 12: is 42 divisible by 12 (no).",
+      "30 and 45: co-prime and divisible (no and no)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S19.T19.C115",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Writing two numbers as products of primes shows at once whether they share a prime factor, and whether the primes of one are all inside the other.",
+  "toolId": "M3.S19.T19.C115.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S19.T19.C115.2D1', toolKey: 'factorisation_compare' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S19.T19.C115.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

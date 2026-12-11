@@ -1,0 +1,365 @@
+{
+  "toolId": "M5.S10.T10.C29.2D1",
+  "toolKey": "sign-counter-chain",
+  "title": "Sign Counter Chain",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M5.S10.T10.C29",
+  "conceptIds": [
+    "M5.S10.T10.C29",
+    "M5.S10.T10.C27",
+    "M5.S10.T10.C28"
+  ],
+  "objectiveIds": [
+    "TO10",
+    "O26",
+    "O27",
+    "O28"
+  ],
+  "description": "A chain of factor tiles for a product of many integers. Negative tiles are coral and carry a dot; a counter shows how many there are and a sign lamp lights + or − once the question closes. The student brackets neighbouring tiles (each bracket shows its partial product) and swaps tiles to see that grouping and order never change the product, then picks the product. Two questions ask for 3 consecutive numbers with a given product: the student slides a window of three along a number strip and watches the window's product and sign.",
+  "context": "NCERT Ganita Prakash Class 7 Part 2, Chapter 2 Operations with Integers, section 2.2 (multiplying many integers) and Figure it Out Q1(c) and Q9.",
+  "teachingNotes": "The sign of a product of many nonzero integers depends only on how many factors are negative: an even count gives a positive product, an odd count a negative one. The size of the product is the product of the sizes. Watch for the misconception of judging the sign from the last factor, or adding instead of multiplying. For consecutive numbers: three in a row without 0 share one sign, so a negative product needs three negatives.",
+  "placement": {
+    "beat": "Do",
+    "where": "After the book shows 5 × −3 × 4 and the −1 series, before the rule for the sign of a product."
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro",
+      "play",
+      "done"
+    ],
+    "doneWhen": "The student presses Finish after the last question closes.",
+    "finish": "Finish shows the done screen with stars from first-try answers and emits finished once."
+  },
+  "sharedState": {
+    "note": "getState() masks truth, product and solutionLines (and revealed/checked/lastAnswerCorrect) until the open question is closed (right or revealed).",
+    "fields": [
+      "toolId",
+      "toolKey",
+      "mediaId",
+      "mode",
+      "screen",
+      "lang",
+      "currentQuestion",
+      "questionKind",
+      "currentQuestionText",
+      "level",
+      "walkthrough",
+      "truth",
+      "revealed",
+      "checked",
+      "tries",
+      "chosen",
+      "prediction",
+      "hintRung",
+      "score",
+      "firstTry",
+      "total",
+      "points",
+      "finished",
+      "cardIndex",
+      "solutionLines",
+      "values",
+      "visibleNumbers",
+      "tiles",
+      "brackets",
+      "bracketProducts",
+      "negativeCount",
+      "target",
+      "window",
+      "windowProduct",
+      "product",
+      "lastAnswerCorrect",
+      "total_items",
+      "options",
+      "names"
+    ]
+  },
+  "agentControl": {
+    "postmessage": "Commands arrive as {type:'command', method, args, id}; every reply is {type:'response', id, result}. The tool posts ready, state and event messages to the parent.",
+    "operator_note": "The teacher drives the same controls the student sees. gotoStep(index) moves between questions; never mention a seed.",
+    "windowMethods": [
+      "getState() - the current state snapshot; args: none",
+      "gotoStep(index) - go to question index; args: index 0 to sessionSize minus 1",
+      "next() - go to the next question; args: none",
+      "prev() - go to the previous question; args: none",
+      "reveal() - close the open question and show the answer and working; args: none",
+      "select(value) - choose an answer; args: a product value for a chain, or the first of three numbers (or an array of three consecutive numbers) for a consecutive question",
+      "submit() - check the chosen answer; args: none",
+      "reset() - start the session again at question 0; args: none",
+      "start() - leave the intro and open question 0; args: none",
+      "hint() - show the next hint rung, or toggle the working once closed; args: none",
+      "say(text) - show a line in the footer bubble; args: text",
+      "highlight(target) - ring a part of the screen; args: check, answer, chain or next",
+      "finish() - end the session and show the done screen; args: none",
+      "setLang(lang) - switch language; args: en, hi or gu",
+      "setParam(key, value) - set a parameter; args: muted, true or false",
+      "bracket(gapIndex) - bracket the two neighbouring groups at that gap; args: gap index from 0",
+      "swap(a, b) - swap two groups in the chain; args: two group indices",
+      "unbracket() - remove every bracket; args: none",
+      "slide(direction) - move the window of three; args: -1 left or 1 right"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "Open each question with gotoStep(index). For a chain, ask the class to count the coral negative tiles first, then bracket two tiles with bracket(gap) to show a partial product, and swap tiles to show that order does not matter. Ask: is the count even or odd, so what is the sign? Then select the product and submit. For three consecutive numbers, slide the window and watch the sign lamp: a negative target needs all three negative. Use hint() for the two hint rungs and reveal() only after two tries. Never mention the seed."
+  },
+  "studentControls": [
+    {
+      "control": "Start",
+      "effect": "leaves the intro and opens question 0"
+    },
+    {
+      "control": "× between two tiles",
+      "effect": "brackets the two neighbours and shows their partial product"
+    },
+    {
+      "control": "Tap two tiles",
+      "effect": "swaps them in the chain"
+    },
+    {
+      "control": "Remove brackets",
+      "effect": "turns every bracket back into single tiles"
+    },
+    {
+      "control": "Product option buttons",
+      "effect": "choose the product"
+    },
+    {
+      "control": "Number strip cell",
+      "effect": "starts the window of three at that number"
+    },
+    {
+      "control": "Slide left / Slide right",
+      "effect": "moves the window of three by one"
+    },
+    {
+      "control": "Check",
+      "effect": "checks the answer"
+    },
+    {
+      "control": "Hint (?)",
+      "effect": "shows the next hint, or the working once the question is closed"
+    },
+    {
+      "control": "Step dots",
+      "effect": "jump to a question"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "moves on, or ends the session"
+    },
+    {
+      "control": "Sound and Home icons",
+      "effect": "mute, or go back to the intro"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": "chain: one of the four product options; consecutive: the first of three numbers on the strip",
+    "highlightTargets": [
+      "check",
+      "answer",
+      "chain",
+      "next"
+    ],
+    "judgedKeys": [
+      "prediction",
+      "lastAnswerCorrect"
+    ],
+    "numericDomains": {
+      "factor": "nonzero integers, size up to 999",
+      "consecutiveStart": "strip of 17 cells around the answer"
+    }
+  },
+  "answerKey": {
+    "worked": "5 × −3 × 4: one negative factor, odd, so negative; sizes 5 × 3 × 4 = 60; so −60 in any order.",
+    "ground_truth": {
+      "q1": "5 × −3 × 4 = −60",
+      "q2": "−1 × −1 × −1 × −1 × −1 = −1",
+      "q3": "(−2) × (−1) × (−5) × (−3) = 30",
+      "q4": "−3, −2, −1",
+      "q5": "4, 5, 6"
+    },
+    "practice": "Each answer is computed in code (product of the factors; consecutive start found by search) and graded against the pick.",
+    "note": "For q5, −6 × −5 × −4 = −120, not 120, so only 4, 5, 6 is graded right."
+  },
+  "answerSurface": {
+    "shapes": [
+      "option-label",
+      "sequence"
+    ],
+    "needsScene": true,
+    "optionLabels": "chain questions: four product chips built from the product, its opposite, the product without the last factor and the sum",
+    "note": "Chain questions pick one product chip; consecutive questions answer with a sequence of three numbers set by the sliding window."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "Integers only, exact match."
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "when": "Check is pressed with an answer",
+      "detail": "index, id, kind, correct, answer, attempt"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right answer",
+      "detail": "index, id, kind, firstTry"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "an answer that is not right",
+      "detail": "index, id, kind, attempt"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "second miss or reveal()",
+      "detail": "index, id, answer, steps"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "index, id, kind, outcome, firstTry"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question is closed",
+      "detail": "score, total, points"
+    },
+    {
+      "name": "reset",
+      "when": "the session restarts",
+      "detail": "{}"
+    },
+    {
+      "name": "finished",
+      "when": "the student presses Finish",
+      "detail": "toolId, doneId, score, firstTry, total, points, stars, results"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S10.T10.C29.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Guarded by a ref, so it fires once per session."
+  },
+  "mathFacts": [
+    "The product of nonzero integers is positive when the count of negative factors is even, and negative when it is odd.",
+    "The size of a product is the product of the sizes.",
+    "Grouping and order of factors do not change the product.",
+    "Three consecutive integers without 0 all share one sign."
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "chain",
+          "t": "group",
+          "v": [
+            5,
+            -3,
+            4
+          ],
+          "d": 0,
+          "q": "What is the value of the expression 5 × −3 × 4? Does it matter which two we multiply first?"
+        },
+        {
+          "id": "q2",
+          "kind": "chain",
+          "t": "minus",
+          "v": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "d": 1,
+          "q": "When −1 is multiplied 5 times, what is −1 × −1 × −1 × −1 × −1?"
+        },
+        {
+          "id": "q3",
+          "kind": "chain",
+          "t": "find",
+          "par": true,
+          "v": [
+            -2,
+            -1,
+            -5,
+            -3
+          ],
+          "d": 1,
+          "q": "Find the value of the expression (−2) × (−1) × (−5) × (−3)."
+        },
+        {
+          "id": "q4",
+          "kind": "consec",
+          "v": [
+            -6
+          ],
+          "d": 1,
+          "q": "Find 3 consecutive numbers with a product of −6."
+        },
+        {
+          "id": "q5",
+          "kind": "consec",
+          "v": [
+            120
+          ],
+          "d": 2,
+          "q": "Find 3 consecutive numbers with a product of 120."
+        }
+      ],
+      "sessionSize": 5
+    }
+  },
+  "notes": "Left out: 25 × −6 × 12 (p.40, same one-negative case as 5 × −3 × 4); FIO Q1(b) (−7) × 4 × (−1) (even-count case already in Q1(c)); FIO Q1(a) (distributive, another tool); shorter −1 rows (same interaction); the 'simple rule' prompt is folded into the hints and working. The book prints −1 × −1 × −1 × −1 × −1 = 1, but its next line says 5 times gives a negative, so the answer is −1.",
+  "ncertCoverage": [
+    {
+      "item": "5 × −3 × 4, does grouping matter?",
+      "where": "p.39, section 2.2",
+      "answer": "−60, grouping does not matter"
+    },
+    {
+      "item": "−1 multiplied 5 times",
+      "where": "p.40, section 2.2",
+      "answer": "−1 (book misprints 1)"
+    },
+    {
+      "item": "(−2) × (−1) × (−5) × (−3)",
+      "where": "p.42, Figure it Out Q1(c)",
+      "answer": "30"
+    },
+    {
+      "item": "3 consecutive numbers with product −6",
+      "where": "p.43, Figure it Out Q9(a)",
+      "answer": "−3, −2, −1"
+    },
+    {
+      "item": "3 consecutive numbers with product 120",
+      "where": "p.43, Figure it Out Q9(b)",
+      "answer": "4, 5, 6"
+    }
+  ]
+}

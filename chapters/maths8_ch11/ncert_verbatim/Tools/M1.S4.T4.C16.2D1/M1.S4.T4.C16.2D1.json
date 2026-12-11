@@ -1,0 +1,160 @@
+{
+  "id": "M1.S4.T4.C16.2D1",
+  "type": "2d_tool",
+  "title": "Triangle Stepper: Grow the Gasket",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Fractals: Shapes Within Shapes). The Sierpinski Gasket: join the midpoints of a triangle, remove the middle triangle, and repeat on every triangle that is left.",
+  "subtype": "interactive",
+  "tool_id": "tool_triangle_stepper",
+  "tool_name": "Triangle Stepper: Grow the Gasket",
+  "concept_id": "M1.S4.T4.C16",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Triangle Stepper: Grow the Gasket. A free builder with no questions: One large equilateral triangle in bright colours on dark slate. Press Next to join the midpoints and lift out all the middle triangles together. Steps 0 to 7. Previous, Next, Auto Grow, Reset and zoom (out, whole shape, in); drag, pinch, scroll or double-tap to explore. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_triangle_stepper",
+    "title": "Triangle Stepper: Grow the Gasket",
+    "idea": "The Sierpinski Gasket: join the midpoints of a triangle, remove the middle triangle, and repeat on every triangle that is left.",
+    "screen": "One large equilateral triangle in bright colours on dark slate. A side panel (below the shape on a tall screen) with the step numbers 0 to 7, Previous, Next, Auto Grow, Reset and zoom.",
+    "mode": "Free builder (no questions, no modes)",
+    "challenges": [],
+    "tool_questions": [],
+    "hint_ladder": [],
+    "misconceptions": [],
+    "student_does": [
+      "Press Next to join the midpoints and lift out all the middle triangles together.",
+      "Press Previous to step back, Auto Grow to watch the steps and Reset to start again.",
+      "Zoom and drag to explore the small repeated parts."
+    ],
+    "feedback": [
+      "Each step is animated on every part of the shape at once, so the student sees the one rule being repeated."
+    ],
+    "done_when": "The student has grown the pattern to step 7 and pressed Finish.",
+    "shared_state": [
+      "step",
+      "zoom",
+      "autoGrowing"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "the fractal"
+      },
+      {
+        "id": "panel",
+        "role": "steps and controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The student builds the pattern; nothing is grown until a button is pressed.",
+    "There are no questions, hints or explanations on screen: the pattern is there to be noticed and talked about.",
+    "The + button dives towards a corner of the shape, where the same pattern appears again.",
+    "Next blinks at step 0 until pressed (the house rule for this tool family). Finish appears on the deepest step."
+  ],
+  "home_concept_id": "M1.S4.T4.C16",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Press Next to join the midpoints and lift out all the middle triangles together.",
+  "toolId": "M1.S4.T4.C16.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S4.T4.C16.2D1', toolKey: 'triangle_stepper' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, stage: start|growing|deepest, step, index, total, maxStep, zoom, autoGrowing, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "gotoStep(i)": "0..7; one step away animates, a jump redraws at once",
+      "next()": "grows one step",
+      "prev()": "goes back one step",
+      "autoGrow()": "grows step by step to the deepest step",
+      "pause()": "stops Auto Grow",
+      "zoomIn()": "the + button (dives where the pattern repeats)",
+      "zoomOut()": "the − button",
+      "fit()": "shows the whole shape",
+      "reset()": "back to step 0 and the whole shape; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    },
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - shows step index (0 is the starting shape, 7 the deepest); args: index in validIds.stepIndex",
+      "next() - grows one step; args: none",
+      "prev() - goes back one step; args: none",
+      "autoGrow() - grows step by step to the deepest step; args: none",
+      "pause() - stops Auto Grow; args: none",
+      "zoomIn() - zooms into the repeating pattern; args: none",
+      "zoomOut() - zooms back out; args: none",
+      "fit() - shows the whole shape; args: none",
+      "reset() - starting shape, whole view, re-arms finished; args: none",
+      "finish() - ends the activity and emits finished once; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - the tool has no sound; does nothing; args: none"
+    ]
+  },
+  "events": [
+    {
+      "name": "step_done",
+      "detail": "{ toolId, step } each time the pattern grows a step"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, mediaId, doneId, evaluated: false, stepsBuilt }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S4.T4.C16.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Finish, which replaces Next on the deepest step (or the agent's finish() call); Reset / reset() re-arms it"
+  },
+  "mathFacts": [
+    "Joining the midpoints makes 4 equal equilateral triangles; the upside-down middle one is removed.",
+    "Step n has 3ⁿ triangles, each with side 1/2ⁿ of the first.",
+    "The area left is (3/4)ⁿ of the first triangle."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Press Next to join the midpoints and lift out all the middle triangles together.",
+  "teachingNotes": [
+    "The student builds the pattern; nothing is grown until a button is pressed.",
+    "There are no questions, hints or explanations on screen: the pattern is there to be noticed and talked about.",
+    "The + button dives towards a corner of the shape, where the same pattern appears again.",
+    "Next blinks at step 0 until pressed (the house rule for this tool family). Finish appears on the deepest step."
+  ],
+  "validIds": {
+    "stepIndex": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "numericDomains": {
+      "gotoStep": {
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "integer": true
+      }
+    }
+  }
+}

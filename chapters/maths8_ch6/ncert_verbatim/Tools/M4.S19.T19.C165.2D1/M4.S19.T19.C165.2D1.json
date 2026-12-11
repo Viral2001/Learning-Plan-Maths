@@ -1,0 +1,165 @@
+{
+  "id": "M4.S19.T19.C165.2D1",
+  "type": "2d_tool",
+  "title": "Pattern Regrouper",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Many Ways to See). Circle the pattern in groups. Count it two ways. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_c8dm_pattern_regrouper",
+  "tool_name": "Pattern Regrouper",
+  "concept_id": "M4.S19.T19.C165",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Pattern Regrouper. Circle the pattern in groups. Count it two ways. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "One growing pattern can be counted in several ways, each giving a different-looking expression, and every correct way simplifies to the same expression.",
+    "title": "Pattern Regrouper",
+    "screen": "A growing pattern of circles or tiles with a step slider, a lasso that groups pieces, the expression each grouping gives, and a simplify button that reduces each expression.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_c8dm_pattern_regrouper",
+    "feedback": [
+      "A grouping that misses or repeats a piece is shown with that piece flashing.",
+      "Each correct grouping simplifies to the same expression on screen.",
+      "The slider checks an expression against the real count at every step."
+    ],
+    "done_when": "All six cards are done with at least two groupings simplified to the same expression.",
+    "challenges": [
+      "Count the circles in Step 4 two ways.",
+      "Write the circles in Step k as (k + 1)² − 1 and simplify.",
+      "Write them as k × (k + 2) and simplify.",
+      "Count the tiles in Step 10 of the square-tile pattern.",
+      "Write the tiles in Step n two ways.",
+      "Find the circles in Step 15."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How does the pattern change from one step to the next?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Group the pieces into a square, rows, or a rectangle, and count each group."
+      },
+      {
+        "rung": "specific",
+        "text": "(k + 1)² − 1 = k² + 2k + 1 − 1 = k² + 2k."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Two groupings are shown with the same simplified expression, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "step",
+      "groups",
+      "expressions",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Move the step slider and watch the pattern grow.",
+      "Lasso the pieces into groups and read the expression.",
+      "Try a second grouping.",
+      "Simplify both expressions and compare."
+    ],
+    "misconceptions": [
+      "M_ONE_RIGHT_WAY"
+    ],
+    "tool_questions": [
+      "Count the circles in Step 4 two ways.",
+      "Write the circles in Step k as (k + 1)² − 1 and simplify.",
+      "Write them as k × (k + 2) and simplify.",
+      "Count the tiles in Step 10 of the square-tile pattern.",
+      "Write the tiles in Step n two ways.",
+      "Find the circles in Step 15."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S19.T19.C165",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "One growing pattern can be counted in several ways, each giving a different-looking expression, and every correct way simplifies to the same expression.",
+  "toolId": "M4.S19.T19.C165.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S19.T19.C165.2D1', toolKey: 'pattern_regrouper' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S19.T19.C165.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

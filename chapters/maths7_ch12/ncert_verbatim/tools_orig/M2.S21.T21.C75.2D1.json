@@ -1,0 +1,154 @@
+{
+  "id": "M2.S21.T21.C75.2D1",
+  "type": "2d_tool",
+  "title": "Regrouping Tray Long Division",
+  "context": "Class 7 NCERT Ganita Prakash ch 12 'Another Peek Beyond the Point' (Dividing Decimals, long division past the Ones). Place-value blocks are shared into equal trays and left-over blocks are broken into 10 smaller ones, with the long division written alongside.",
+  "subtype": "interactive",
+  "tool_id": "tool_regrouping_tray",
+  "tool_name": "Regrouping Tray Long Division",
+  "concept_id": "M2.S21.T21.C75",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Regrouping Tray Long Division. Two sums, 1325 ÷ 4 and 237 ÷ 8. The dividend stands on a place-value board (Thousands to Thousandths); the child drags blocks of the current place into as many trays as the divisor, and a tray cannot get ahead of the others. After one full round by hand, '1 to each tray' deals a whole round. Each left-over block is dragged to 'Break into 10', where it becomes 10 of the next smaller place. The long division on the right grows with each place, and the decimal point appears in the quotient the first time a One is broken into Tenths. Next, Hint and Reset step; tapping the pile and then a tray works as well as dragging. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_regrouping_tray",
+    "title": "Regrouping Tray Long Division",
+    "idea": "A remainder is broken into 10 units of the next smaller place, so division carries on past the Ones; the quotient's decimal point appears when Ones become Tenths.",
+    "screen": "A place-value board holding the dividend, a pile of blocks with '1 to each tray' and 'Break into 10', as many trays as the divisor, and a panel with the long division, a message, Next, Hint and Reset step.",
+    "mode": "Two fixed sums, switched by tabs (no modes, no question bank)",
+    "challenges": [
+      "1325 ÷ 4 (331.25).",
+      "237 ÷ 8 (29.625)."
+    ],
+    "tool_questions": [
+      "1325 ÷ 4 (331.25).",
+      "237 ÷ 8 (29.625)."
+    ],
+    "student_does": [
+      "Share the blocks of the largest place equally among the trays.",
+      "Break every left-over block into 10 smaller ones.",
+      "Press Next to bring down the next digit.",
+      "Carry on until nothing is left."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Give every tray one. Go round again while there are enough for all the trays."
+      },
+      {
+        "rung": "specific",
+        "text": "How many each tray can get from the blocks of this place."
+      }
+    ],
+    "feedback": [
+      "A tray that would get ahead is refused: fill the other trays first.",
+      "Breaking before sharing is refused: share first.",
+      "After each place, the number used and the number left over are stated."
+    ],
+    "misconceptions": [
+      "M_REMAINDER_STOP",
+      "M_POINT_IN_QUOTIENT"
+    ],
+    "done_when": "Both sums are shared out with no blocks left over.",
+    "shared_state": [
+      "sum",
+      "place",
+      "pile",
+      "trays",
+      "decimalPoint",
+      "quotient"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "place-value board, pile and trays"
+      },
+      {
+        "id": "panel",
+        "role": "long division and controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child does every share and every regroup; nothing is divided for them.",
+    "A One that is broken into 10 Tenths is the moment the quotient gets its decimal point.",
+    "A place that has too few blocks for the trays gives 0 in each tray; in front of the number that 0 is not written.",
+    "Next blinks until pressed (the house rule for this tool family)."
+  ],
+  "home_concept_id": "M2.S21.T21.C75",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Share the blocks equally into the trays. Break every left-over block into 10 smaller ones and keep sharing.",
+  "toolId": "M2.S21.T21.C75.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S21.T21.C75.2D1', toolKey: 'regrouping_tray_long_division' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, stage: share|regroup|ready|done, index, total, sum, dividend, divisor, place, placeValue, pile, newPieces, trays, handRoundDone, decimalPoint, quotient (only the digits the child has built), solved, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "start()": "no-op (there is no start page)",
+      "gotoStep(i)": "opens sum i from the beginning: 0 = 1325 ÷ 4, 1 = 237 ÷ 8",
+      "select(i)": "same as gotoStep(i)",
+      "next()": "the Next button (only when it is enabled)",
+      "prev()": "opens the other sum",
+      "hint()": "the Hint button (two rungs per place)",
+      "reset()": "starts again from the first sum, forgets solved sums and re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S21.T21.C75.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "sharing out the second of the two sums (or the agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [
+    "1325 ÷ 4 = 331.25",
+    "237 ÷ 8 = 29.625",
+    "1 One = 10 Tenths, 1 Tenth = 10 Hundredths, 1 Hundredth = 10 Thousandths"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Share the blocks equally into the trays. Break every left-over block into 10 smaller ones and keep sharing.",
+  "teachingNotes": [
+    "The child does every share and every regroup; nothing is divided for them.",
+    "A One that is broken into 10 Tenths is the moment the quotient gets its decimal point.",
+    "A place that has too few blocks for the trays gives 0 in each tray; in front of the number that 0 is not written.",
+    "Next blinks until pressed (the house rule for this tool family)."
+  ]
+}

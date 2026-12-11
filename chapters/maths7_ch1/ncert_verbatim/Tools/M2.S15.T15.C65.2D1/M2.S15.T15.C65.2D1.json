@@ -1,0 +1,167 @@
+{
+  "id": "M2.S15.T15.C65.2D1",
+  "type": "2d_tool",
+  "title": "Fewest Presses",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (The Land of Tens and Calculators). Make a big number with the fewest button presses. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_fewest_presses",
+  "tool_name": "Fewest Presses",
+  "concept_id": "M2.S15.T15.C65",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Fewest Presses. Make a big number with the fewest button presses. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "To make a number with the fewest button presses, press each button once for each unit of its digit; the total presses equal the digit sum, and no button other than the biggest is pressed ten or more times.",
+    "title": "Fewest Presses",
+    "screen": "A calculator with plus one, plus ten, plus hundred, plus thousand, plus ten thousand and plus lakh buttons; a press counter for each button; a target number; a total press counter; a Trade helper that swaps ten presses for one on the next button.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_fewest_presses",
+    "feedback": [
+      "A button pressed ten or more times is flagged with the swap that saves nine presses.",
+      "The total shows beside the digit sum so the match is seen.",
+      "A way that is not the fewest is accepted but marked with how many more presses it uses."
+    ],
+    "done_when": "All six targets are reached with the fewest presses and the match with the digit sum is noticed.",
+    "challenges": [
+      "8300 (11 presses).",
+      "40629 (21 presses).",
+      "56354 (23 presses).",
+      "66666 (30 presses).",
+      "367813 (28 presses).",
+      "5072 starting from a 23 press way (14 presses)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which digit of the target tells how many presses one button needs?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Ten presses of one button can be swapped for one press of the next button."
+      },
+      {
+        "rung": "specific",
+        "text": "Make each button's presses a single digit from 0 to 9."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The presses are set to the digits of the number and the total is shown; a new target follows."
+      }
+    ],
+    "shared_state": [
+      "target",
+      "pressesByButton",
+      "totalPresses",
+      "digitSum",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the fewest presses before pressing.",
+      "Press the buttons to reach the target.",
+      "Use the Trade helper to swap ten presses for one press of the next button.",
+      "Compare the press total with the sum of the digits of the target."
+    ],
+    "misconceptions": [
+      "M_FEWEST_BIG",
+      "M_BUTTON_ONE_WAY"
+    ],
+    "tool_questions": [
+      "8300 (11 presses).",
+      "40629 (21 presses).",
+      "56354 (23 presses).",
+      "66666 (30 presses).",
+      "367813 (28 presses).",
+      "5072 starting from a 23 press way (14 presses)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S15.T15.C65",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "To make a number with the fewest button presses, press each button once for each unit of its digit; the total presses equal the digit sum, and no button other than the biggest is pressed ten or more times.",
+  "toolId": "M2.S15.T15.C65.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S15.T15.C65.2D1', toolKey: 'fewest_presses' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S15.T15.C65.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

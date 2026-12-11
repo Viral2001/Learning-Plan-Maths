@@ -1,0 +1,165 @@
+{
+  "id": "M1.S9.T9.C43.2D1",
+  "type": "2d_tool",
+  "title": "Punch and Unfold",
+  "context": "Class 6 NCERT Ganita Prakash ch 9 'Symmetry' (Line Symmetry). Fold, punch a hole, and predict the pattern. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s3t5c4",
+  "tool_name": "Punch and Unfold",
+  "concept_id": "M1.S9.T9.C43",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Punch and Unfold. Fold, punch a hole, and predict the pattern. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A hole or cut on a folded sheet appears once for each layer, mirrored across every fold line.",
+    "title": "Punch and Unfold",
+    "screen": "A square sheet; fold buttons for vertical, horizontal and diagonal folds with a fold counter; a Punch tool and a Cut tool; an Unfold button that opens the sheet with the folds shown as dashed lines.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m1s3t5c4",
+    "feedback": [
+      "A wrong fold shows where the punched holes would land and how they differ from the target.",
+      "The fold lines are shown dashed on the opened sheet so the line of symmetry is seen.",
+      "A solved card shows the sheet folded, punched and opened in three small pictures."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "One vertical fold and one punch: how many holes (2).",
+      "A diagonal fold and one punch (2 holes).",
+      "A vertical fold then a horizontal fold and one punch (4 holes).",
+      "Two holes on the left and right at the same height: which fold (vertical).",
+      "Four holes, one near each corner, from a single punch: which folds (vertical and horizontal).",
+      "Get a square hole in the centre with folds and one straight cut (fold twice and cut a corner)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many layers does the folded sheet have?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each layer gets one hole, so the holes are mirror partners across each fold."
+      },
+      {
+        "rung": "specific",
+        "text": "The fold line sits halfway between a pair of matching holes."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The fold lines are shown dashed; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "folds",
+      "punchSpot",
+      "holes",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict how many holes the opened sheet will have.",
+      "Fold the sheet, punch or cut, and press Unfold.",
+      "Name the fold lines, or choose the folds that give a target pattern."
+    ],
+    "misconceptions": [
+      "M_CUT_SAME"
+    ],
+    "tool_questions": [
+      "One vertical fold and one punch: how many holes (2).",
+      "A diagonal fold and one punch (2 holes).",
+      "A vertical fold then a horizontal fold and one punch (4 holes).",
+      "Two holes on the left and right at the same height: which fold (vertical).",
+      "Four holes, one near each corner, from a single punch: which folds (vertical and horizontal).",
+      "Get a square hole in the centre with folds and one straight cut (fold twice and cut a corner)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S9.T9.C43",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A hole or cut on a folded sheet appears once for each layer, mirrored across every fold line.",
+  "toolId": "M1.S9.T9.C43.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S9.T9.C43.2D1', toolKey: 'punch_and_unfold' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S9.T9.C43.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "M2.S8.T8.C27.2D1",
+  "type": "2d_tool",
+  "title": "Roman Numeral Builder",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Landmarks and Bases). Split the number. Build it from Roman tiles. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s1t4c5",
+  "tool_name": "Roman Numeral Builder",
+  "concept_id": "M2.S8.T8.C27",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Roman Numeral Builder. Split the number. Build it from Roman tiles. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A Roman numeral groups a number into landmark numbers 1, 5, 10, 50, 100, 500, 1000, largest first, and adds their values. A smaller symbol written before a larger one is subtracted, so IV is 4 and XC is 90.",
+    "title": "Roman Numeral Builder",
+    "screen": "A target number at the top, a tray of landmark tiles I, V, X, L, C, D and M, a build row where tiles are placed left to right, and a running total under the row that updates as each tile is placed.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s1t4c5",
+    "feedback": [
+      "A wrong total shows each tile's value under it, so the stray tile is easy to see.",
+      "Four of the same tile in a row is flagged and the subtractive pair is suggested.",
+      "A subtractive pair that the Romans did not use, such as IC, is rejected with the reason."
+    ],
+    "done_when": "All six cards are done with each built numeral matching its target.",
+    "challenges": [
+      "Build 1222 from landmark tiles.",
+      "Build 2999 using subtractive pairs.",
+      "Build 302 and 715.",
+      "Read MMCCCLXVII back as a number.",
+      "Add CCXXXII and CCCCXIII by joining tiles and regrouping.",
+      "Which is greater, CDXC or CCCC? Build both and compare totals."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which landmark numbers fit inside the target?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Start with the largest landmark that fits and take it away."
+      },
+      {
+        "rung": "specific",
+        "text": "Repeat with what is left, using a pair like XC where four symbols would be needed."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The numeral is built tile by tile with the total shown, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "target",
+      "tiles",
+      "runningTotal",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the target number and split it into thousands, hundreds, tens and ones.",
+      "Drag landmark tiles into the build row, largest first.",
+      "Use a subtractive pair such as CM, XC or IV where four of a symbol would be needed.",
+      "Check the running total against the target and read the finished numeral back."
+    ],
+    "misconceptions": [
+      "M_ROMAN_PLACE",
+      "M_ROMAN_ADD_DIGITS"
+    ],
+    "tool_questions": [
+      "Build 1222 from landmark tiles.",
+      "Build 2999 using subtractive pairs.",
+      "Build 302 and 715.",
+      "Read MMCCCLXVII back as a number.",
+      "Add CCXXXII and CCCCXIII by joining tiles and regrouping.",
+      "Which is greater, CDXC or CCCC? Build both and compare totals."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S8.T8.C27",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A Roman numeral groups a number into landmark numbers 1, 5, 10, 50, 100, 500, 1000, largest first, and adds their values. A smaller symbol written before a larger one is subtracted, so IV is 4 and XC is 90.",
+  "toolId": "M2.S8.T8.C27.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S8.T8.C27.2D1', toolKey: 'roman_numeral_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S8.T8.C27.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

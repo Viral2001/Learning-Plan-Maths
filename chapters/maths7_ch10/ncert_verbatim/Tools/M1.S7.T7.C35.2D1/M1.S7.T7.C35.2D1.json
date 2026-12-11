@@ -1,0 +1,381 @@
+{
+  "toolId": "M1.S7.T7.C35.2D1",
+  "toolKey": "zero-pair-tray",
+  "title": "Zero Pair Tray",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M1.S7.T7.C35",
+  "conceptIds": [
+    "M1.S4.T4.C7",
+    "M1.S4.T4.C8",
+    "M1.S7.T7.C35"
+  ],
+  "objectiveIds": [
+    "O8",
+    "O6",
+    "O7",
+    "TO4"
+  ],
+  "description": "Zero Pair Tray. One idea: a green and a red token make a zero pair worth 0, so zero pairs let us take away tokens that are not there, and taking away a number gives the same tray as putting in its additive inverse. A tray holds green (+1) and red (−1) tokens; its number sentence sits on the left and its value on the right. Zero pair puts in one green and one red (the value stays the same, both get a gold ring), Take away n removes n tokens of one colour and shakes when there are not enough. For a statement the second tray puts in the inverse beside it, and for the expression question one button flips every token. The student types the answer on a keypad and presses Check.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 2, Chapter 2 'Operations with Integers' (book file gegp202.pdf), 2.1 'Subtraction with tokens' p.28 (Find (+7) − (+18), Math Talk (a) and (b)) and the end-of-chapter Figure it Out Q4 (p.42). Plan cbse_eng_maths7_ch10 v58, topic M1.S4.T4 'Tokens: Subtracting by Adding Zero Pairs', the Doer tool placed after the recap and exercises.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Done when: every question of the session is answered and Finish is pressed.",
+    "Ask first: is there enough of the colour to take away? If not, how many tokens short is the tray? That many zero pairs go in.",
+    "On a statement, build both trays and compare: taking away 18 greens leaves the same tray as putting in 18 reds."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic, after the recap and exercises"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (only without initialMode; Start)",
+      "play (the session's questions, one step each)",
+      "done (the celebration)"
+    ],
+    "session": "props.sessionSize questions (4 when the host sends none), clamped to the pool, drawn seeded from additionalProps.exampleSeed. The pool is the injected bank (top-level props.questions first) or, when none parses, the 4 AUTHORED_BANK rows.",
+    "ladder": "Each next row is the one closest to the current level (up one after a right answer, down one after a reveal), then a kind not just seen.",
+    "surface": "Each question has one or two trays and a keypad (digits, +/− and delete). Check marks the typed whole number.",
+    "twoTries": "First miss: 'Not yet.' plus a reason, the student tries again. Second miss: the trays are set up solved and the answer is shown. Points: +100 first try, +50 second; the first hint of a question costs 50.",
+    "doneWhen": "every question of the session is closed and Finish is pressed",
+    "finish": "Finish on the last step opens the done card (confetti, stars by first-try share) and emits finished once."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The plan's fields greens, reds, zeroPairsAdded, removed, prediction, trayB and cardIndex are all here.",
+    "fields": {
+      "walkthrough": "{active, mode: 'practice', index, total, complete}; total = the session size",
+      "mode": "always 'practice' (there are no modes)",
+      "screen": "'intro' | 'play' | 'done'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index (a number)",
+      "cardIndex": "the step index",
+      "questionKind": "'pairs' | 'value' | 'flip'",
+      "currentQuestionText": "the question in English",
+      "trays": "[{label, greens, reds, value, zeroPairsAdded, done, op}] for the open question",
+      "greens": "greens in the first tray",
+      "reds": "reds in the first tray",
+      "zeroPairsAdded": "zero pairs the student put in the first tray",
+      "removed": "tokens taken away from the first tray (0 until Take away works)",
+      "prediction": "the typed answer as a number, or null",
+      "trayB": "the second tray (value questions) or null",
+      "truth": "the answer, null while the question is open",
+      "solutionLines": "the worked lines once the question is closed, [] before",
+      "tries": "0 or 1",
+      "hintRung": "0, 1 or 2",
+      "score": "questions right",
+      "firstTry": "right on the first try",
+      "points": "points so far",
+      "total": "session size",
+      "finished": "Finish was pressed",
+      "toolId": "the tool id",
+      "toolKey": "'zero-pair-tray'",
+      "mediaId": "the tool id",
+      "level": "'Easy' | 'Medium' | 'Hard' for the open row",
+      "revealed": "true when the open question was closed by the answer being shown",
+      "checked": "true when the open question is closed",
+      "chosen": "the typed answer as a string, '' when empty",
+      "visibleNumbers": "[value of each tray], [] before the first question",
+      "lastAnswerCorrect": "true or false once checked, null before any Check",
+      "highlighted": "the ringed target or null",
+      "total_items": "session size",
+      "options": "[] (the answer is typed, there are no chips)"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: presses the tray buttons, types on the keypad, presses Check and Next. The agent watches getState() and asks questions.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - opens that question; args: index 0 to sessionSize minus 1",
+      "next() - opens the next question; args: none",
+      "prev() - opens the previous question; args: none",
+      "reveal() - closes the open question and shows the answer and solved trays; args: none",
+      "select(value) - types a whole number on the keypad; args: a number or a string like '-11'",
+      "submit() - presses Check; args: none",
+      "reset() - starts the session again and re-arms finished; args: none",
+      "start() - leaves the intro for question 1; args: none",
+      "hint() - shows the next hint rung (on a closed question it toggles the worked lines); args: none",
+      "say(text) - shows a line in the footer bubble; args: a string",
+      "highlight(target) - rings a part of the stage for 2.6 s; args: 'check' | 'answer' | 'tray' | 'next'",
+      "finish() - opens the done card and emits finished once; args: none",
+      "setLang(lang) - switches the language; args: 'en' | 'hi' | 'gu'",
+      "setParam(key, value) - sets a setting; args: 'muted', true or false",
+      "trayAction(action, tray) - presses a tray button; args: action 'zeroPair' | 'takeAway' | 'putIn' | 'flip' | 'clear', tray 0 or 1"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives every step: they press Zero pair and Take away, type the answer and press Check and Next; do not solve for them. To move use gotoStep(index). Read values from getState(); point with highlight('tray') or highlight('answer'); you may give one hint with hint(). Ask: is there enough of the colour to take away? How many short? Finish belongs to the student."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, only without initialMode)",
+      "effect": "leaves the intro for question 1"
+    },
+    {
+      "control": "Zero pair",
+      "effect": "puts one green and one red in the tray; the value stays the same"
+    },
+    {
+      "control": "Take away n",
+      "effect": "removes n tokens of that colour; shakes if the tray is short"
+    },
+    {
+      "control": "Put in n (second tray)",
+      "effect": "puts in the additive inverse"
+    },
+    {
+      "control": "Flip every token",
+      "effect": "turns every green red and every red green"
+    },
+    {
+      "control": "the round arrow beside a tray",
+      "effect": "sets that tray back to its start"
+    },
+    {
+      "control": "the keypad (digits, +/−, delete)",
+      "effect": "types the answer"
+    },
+    {
+      "control": "Check",
+      "effect": "marks the typed answer"
+    },
+    {
+      "control": "? (hint)",
+      "effect": "the next hint rung; on a closed question, the worked lines"
+    },
+    {
+      "control": "the step dots",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "the next question, or the done card on the last one"
+    },
+    {
+      "control": "sound, home",
+      "effect": "mute; back to the intro (does not re-arm finished)"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": "a whole number from −999 to 999, as a number or a string",
+    "trayAction": [
+      "zeroPair",
+      "takeAway",
+      "putIn",
+      "flip",
+      "clear"
+    ],
+    "trayIndex": [
+      0,
+      1
+    ],
+    "highlightTargets": [
+      "check",
+      "answer",
+      "tray",
+      "next"
+    ],
+    "judgedKeys": [
+      "prediction"
+    ],
+    "numericDomains": {
+      "prediction": {
+        "min": -999,
+        "max": 999,
+        "integer": true
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "Start the tray with the first number. To take away b, check there are enough tokens of b's colour; if the tray is short by s, put in s zero pairs, then take away b and read the value. Taking away b leaves the same tray as putting in −b. Changing the sign of every term flips every token, so the total becomes its inverse.",
+    "ground_truth": "answerFor(row): pairs -> max(0, size of b minus the tokens of b's colour in the start tray); value -> a − b; flip -> minus the sum of the terms.",
+    "practice": "Find (+7) − (+18): 7 greens, 18 to take away, 11 short, so 11 zero pairs; 11 reds are left, 7 − 18 = −11. Math Talk (a): 7 − 18 = 7 + (−18) = −11. Math Talk (b): 4 − (−12) = 4 + 12 = 16. FIO Q4: 47 − 56 + 14 − 8 + 2 − 8 + 5 = −4, so −47 + 56 − 14 + 8 − 2 + 8 − 5 = 4.",
+    "note": "Every answer is computed in code and was rechecked by hand against the book."
+  },
+  "answerSurface": {
+    "shapes": [
+      "integer"
+    ],
+    "integerRange": {
+      "min": -99,
+      "max": 99
+    },
+    "needsScene": true
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "whole numbers; exact equality"
+  },
+  "events": [
+    {
+      "name": "reset",
+      "when": "reset(), home or play again",
+      "detail": "{}"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{ index, id, kind, correct, answer, attempt }"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ index, id, kind, firstTry }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a Check that is not right",
+      "detail": "{ index, id, kind, attempt }"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "reveal() or the second miss",
+      "detail": "{ index, id, answer, steps }"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "{ index, id, kind, outcome, firstTry }"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question of the session is closed",
+      "detail": "{ score, total, points }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish (once)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S7.T7.C35.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount, only by Finish after the last step; play again and home do not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "A green token is +1, a red token is −1; a green and a red together make a zero pair, worth 0. (2.1 p.27-28)",
+    "(+7) − (+18): 7 positives, 11 short of 18, so put in 11 zero pairs; after removing 18 positives, 11 negatives are left: 7 − 18 = −11. (2.1 p.28)",
+    "7 − 18 = 7 + (−18) (additive inverse of 18 is −18). (Math Talk (a), p.28)",
+    "4 − (−12) = 4 + 12 = 16 (additive inverse of −12 is 12). (Math Talk (b), p.28)",
+    "47 − 56 + 14 − 8 + 2 − 8 + 5 = −4, so −47 + 56 − 14 + 8 − 2 + 8 − 5 = 4. (Figure it Out Q4, p.42)"
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: tokens, trays and the keypad are all drawn in SVG.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "p21.find",
+          "kind": "pairs",
+          "a": 7,
+          "b": 18,
+          "difficulty": "Easy",
+          "source": "NCERT 2.1 p.28",
+          "question": "Find (+7) − (+18). We put in enough zero pairs so that we can remove 18 positives. How many?",
+          "answer": "11",
+          "steps": [
+            "We have 7 positives and we need 11 more.",
+            "So we need to put in 11 zero pairs.",
+            "Remove 18 positives: there are 11 negatives, meaning −11. So, 7 − 18 = −11."
+          ]
+        },
+        {
+          "id": "p21.a",
+          "kind": "value",
+          "a": 7,
+          "b": 18,
+          "difficulty": "Medium",
+          "source": "NCERT 2.1 p.28 Math Talk (a)",
+          "question": "Using tokens, argue out the following statement: 7 − 18 = 7 + (−18) (additive inverse of 18 is −18).",
+          "answer": "−11"
+        },
+        {
+          "id": "p21.b",
+          "kind": "value",
+          "a": 4,
+          "b": -12,
+          "difficulty": "Medium",
+          "source": "NCERT 2.1 p.28 Math Talk (b)",
+          "question": "Using tokens, argue out the following statement: 4 − (−12) = 4 + 12 (additive inverse of −12 is 12).",
+          "answer": "16"
+        },
+        {
+          "id": "fio.q4",
+          "kind": "flip",
+          "terms": [
+            47,
+            -56,
+            14,
+            -8,
+            2,
+            -8,
+            5
+          ],
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out Q4 p.42",
+          "question": "If 47 − 56 + 14 − 8 + 2 − 8 + 5 = −4, then find the value of −47 + 56 − 14 + 8 − 2 + 8 − 5 without calculating the full expression.",
+          "answer": "4"
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "notes": [
+    "Built 2026-10-03 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md on the shell of M1.S1.T1.C3.2D1 (no modes: intro, the questions, Finish).",
+    "Questions: 4 from the book, in its words and numbers; answers computed in code and rechecked by hand.",
+    "Left out: '−(−18) = 18' (p.29), the same take-away-reds interaction as Math Talk (b); the plan's (−3) − 5 card is not in the book. Two trays are used only on the Math Talk statements; the plan's drag-to-remove zone is the Take away button.",
+    "normBank reads typed rows (kind with a, b or terms) and, failing that, the question text (the zero pairs wording, the 'If ... = v, then find the value of ... without' wording, or a − b); rows it cannot read or that overflow the tray are dropped; none left falls back to AUTHORED_BANK."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "2.1 p.28 'Find (+7) − (+18). ... We put in enough zero pairs so that we can remove 18 positives. How many?'",
+      "where": "question 1 (pairs)",
+      "answer": "11 zero pairs; 7 − 18 = −11"
+    },
+    {
+      "item": "2.1 p.28 Math Talk (a) '7 − 18 = 7 + (−18)'",
+      "where": "question 2 (two trays)",
+      "answer": "−11"
+    },
+    {
+      "item": "2.1 p.28 Math Talk (b) '4 − (−12) = 4 + 12'",
+      "where": "question 3 (two trays)",
+      "answer": "16"
+    },
+    {
+      "item": "Figure it Out Q4 p.42 'If 47 − 56 + 14 − 8 + 2 − 8 + 5 = −4, then find the value of −47 + 56 − 14 + 8 − 2 + 8 − 5 ...'",
+      "where": "question 4 (flip)",
+      "answer": "4"
+    }
+  ]
+}

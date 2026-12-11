@@ -1,0 +1,168 @@
+{
+  "id": "M1.S2.T2.C4.2D1",
+  "type": "2d_tool",
+  "title": "Fold and Find Lines",
+  "context": "Class 6 NCERT Ganita Prakash ch 9 'Symmetry' (Line Symmetry). Fold a shape on a line. Do both halves match? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s1t2c3",
+  "tool_name": "Fold and Find Lines",
+  "concept_id": "M1.S2.T2.C4",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Fold and Find Lines. Fold a shape on a line. Do both halves match? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A line is a line of symmetry only if folding along it makes the two parts overlap exactly.",
+    "title": "Fold and Find Lines",
+    "screen": "A figure on a sheet; a draggable fold line that can be set vertical, horizontal or at an angle; a Fold button that flips one side over the line with a ghost of the other side; an overlap meter; a list of lines found so far.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m1s1t2c3",
+    "feedback": [
+      "A fold that leaves a corner sticking out shows the unmatched part in red, so equal-looking halves are seen not to overlap.",
+      "A wrong count shows the lines found so far on the figure and asks to try another direction.",
+      "A solved card shows each line of symmetry as a dashed line with the two halves overlapping."
+    ],
+    "done_when": "All six figures have the right number of lines.",
+    "challenges": [
+      "An isosceles triangle (1 line).",
+      "A square (4 lines).",
+      "A rectangle that is not a square (2 lines, and the diagonal fails).",
+      "A kite (1 line).",
+      "A scalene triangle (0 lines).",
+      "A regular hexagon (6 lines)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does it mean for two halves to overlap exactly?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Try a vertical, a horizontal and a slanted fold on the figure."
+      },
+      {
+        "rung": "specific",
+        "text": "Press Fold on a line and look for any part that sticks out."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The lines that overlap are shown as dashed lines; count them and a similar figure follows."
+      }
+    ],
+    "shared_state": [
+      "foldAngle",
+      "overlap",
+      "linesFound",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the fold will work before pressing Fold.",
+      "Drag the fold line to a position and press Fold.",
+      "Keep the lines that overlap and count them, or say none."
+    ],
+    "misconceptions": [
+      "M_BALANCED",
+      "M_HALVES_ANY",
+      "M_DIAGONAL_RECT",
+      "M_EVERY_LINE"
+    ],
+    "tool_questions": [
+      "An isosceles triangle (1 line).",
+      "A square (4 lines).",
+      "A rectangle that is not a square (2 lines, and the diagonal fails).",
+      "A kite (1 line).",
+      "A scalene triangle (0 lines).",
+      "A regular hexagon (6 lines)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S2.T2.C4",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A line is a line of symmetry only if folding along it makes the two parts overlap exactly.",
+  "toolId": "M1.S2.T2.C4.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S2.T2.C4.2D1', toolKey: 'fold_and_find_lines' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S2.T2.C4.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

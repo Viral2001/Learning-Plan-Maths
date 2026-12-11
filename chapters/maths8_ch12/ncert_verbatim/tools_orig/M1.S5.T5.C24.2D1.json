@@ -1,0 +1,170 @@
+{
+  "id": "M1.S4.T4.C18.2D1",
+  "type": "2d_tool",
+  "title": "Missing Value Lab: Mean and Median",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, The Balancing Act: Mean and Median). Find a hidden value from the mean. Then watch how the median reacts! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_missing_value_lab",
+  "tool_name": "Missing Value Lab: Mean and Median",
+  "concept_id": "M1.S4.T4.C18",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Missing Value Lab: Mean and Median. Find a hidden value from the mean. Then watch how the median reacts! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A known mean fixes the total, so a missing value is the total minus the known values. A known median fixes the middle position, so ordering the values shows what the missing one must satisfy.",
+    "title": "Missing Value Lab: Mean and Median",
+    "screen": "A row of value cards with one blank, a mode switch between Mean and Median, a target line for the given mean or median, a running total, and a sorted order strip for the median mode.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_missing_value_lab",
+    "feedback": [
+      "A wrong value shows the new total or the new middle card next to the target.",
+      "A right value locks and the rule total minus known values is displayed.",
+      "In median mode the sorted strip shows where the new value lands."
+    ],
+    "done_when": "All six cards are done in the correct mode with the rule stated.",
+    "challenges": [
+      "Four wrestlers weigh 40, 42, 44 and one more, with mean 43: find the missing weight.",
+      "Coconut harvests with a mean of 25.4: find the missing harvest.",
+      "Five numbers with mean 12 and four known: find the fifth.",
+      "Median 15 with the numbers 9, 12, 15, 20 and one blank: place the blank.",
+      "Find a value that keeps the median unchanged when added to a set.",
+      "Find two values that raise the median."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does the mean tell you about the total of all the values?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Find the target total, then subtract the values you already have."
+      },
+      {
+        "rung": "specific",
+        "text": "Total needed minus the sum of the known values is the missing value."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The missing value is shown with its working and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "mode",
+      "cards",
+      "blank",
+      "target",
+      "total",
+      "sortedOrder",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose the mode and read the target.",
+      "Type or drag a value into the blank and watch the total or the middle card.",
+      "Adjust the value until the target is met, then write the rule in words.",
+      "Check the answer against the other values."
+    ],
+    "misconceptions": [
+      "M_MEAN_DATA",
+      "M_MEDIAN_MEAN",
+      "M_MID_ENDS"
+    ],
+    "tool_questions": [
+      "Four wrestlers weigh 40, 42, 44 and one more, with mean 43: find the missing weight.",
+      "Coconut harvests with a mean of 25.4: find the missing harvest.",
+      "Five numbers with mean 12 and four known: find the fifth.",
+      "Median 15 with the numbers 9, 12, 15, 20 and one blank: place the blank.",
+      "Find a value that keeps the median unchanged when added to a set.",
+      "Find two values that raise the median."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S4.T4.C18",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A known mean fixes the total, so a missing value is the total minus the known values. A known median fixes the middle position, so ordering the values shows what the missing one must satisfy.",
+  "toolId": "M1.S4.T4.C18.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S4.T4.C18.2D1', toolKey: 'missing_value_lab' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S4.T4.C18.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

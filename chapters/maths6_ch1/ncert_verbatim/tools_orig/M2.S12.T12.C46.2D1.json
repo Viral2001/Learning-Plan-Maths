@@ -1,0 +1,166 @@
+{
+  "id": "M2.S13.T13.C48.2D1",
+  "type": "2d_tool",
+  "title": "Diamond Dot Builder",
+  "context": "Class 6 NCERT Ganita Prakash ch 1 'Patterns in Mathematics' (Pictures and Relations Among Sequences). Build a diamond of dots. Tilt it into a square. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s4t7c3",
+  "tool_name": "Diamond Dot Builder",
+  "concept_id": "M2.S13.T13.C48",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Diamond Dot Builder. Build a diamond of dots. Tilt it into a square. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Adding the counting numbers up to n and back down gives n × n, because the diamond of dots is an n by n grid seen along its diagonals.",
+    "title": "Diamond Dot Builder",
+    "screen": "A diamond of dot rows, with a stepper for n from 1 to 10; a Show Grid button that tilts the diamond into a square grid; a row-by-row sum written beside the diamond.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2s4t7c3",
+    "feedback": [
+      "A diamond with a missing row is marked, and the sum shows the row that is left out.",
+      "A wrong total shows the grid side n beside the total.",
+      "A solved card shows the diamond tilted into an n by n grid."
+    ],
+    "done_when": "All six totals are found.",
+    "challenges": [
+      "1 + 2 + 1 (4).",
+      "1 + 2 + 3 + 2 + 1 (9).",
+      "1 + 2 + 3 + 4 + 3 + 2 + 1 (16).",
+      "Up to 7 and back down (49).",
+      "Up to 10 and back down (100).",
+      "Up to 100 and back down, by imagining (10000)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many dots are in the middle row?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The middle row is n; the grid is n by n."
+      },
+      {
+        "rung": "specific",
+        "text": "Multiply n by itself."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The diamond is tilted into the grid and counted; a similar sum follows."
+      }
+    ],
+    "shared_state": [
+      "n",
+      "rows",
+      "total",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the total before tilting.",
+      "Set n and read the rows 1, 2, up to n, and back down.",
+      "Press Show Grid and type the total."
+    ],
+    "misconceptions": [
+      "M_UP_DOWN_DOUBLE",
+      "M_PICTURE_ONE_SIZE"
+    ],
+    "tool_questions": [
+      "1 + 2 + 1 (4).",
+      "1 + 2 + 3 + 2 + 1 (9).",
+      "1 + 2 + 3 + 4 + 3 + 2 + 1 (16).",
+      "Up to 7 and back down (49).",
+      "Up to 10 and back down (100).",
+      "Up to 100 and back down, by imagining (10000)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C48",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Adding the counting numbers up to n and back down gives n × n, because the diamond of dots is an n by n grid seen along its diagonals.",
+  "toolId": "M2.S13.T13.C48.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C48.2D1', toolKey: 'diamond_dot_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C48.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

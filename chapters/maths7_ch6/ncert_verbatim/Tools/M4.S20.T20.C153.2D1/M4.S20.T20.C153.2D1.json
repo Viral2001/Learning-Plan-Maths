@@ -1,0 +1,719 @@
+{
+  "toolId": "M4.S20.T20.C153.2D1",
+  "toolKey": "tool_rhythm_builder",
+  "title": "Rhythm Builder",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M4.S20.T20.C153",
+  "conceptIds": [
+    "M4.S9.T9.C26",
+    "M4.S9.T9.C27",
+    "M4.S9.T9.C28",
+    "M4.S20.T20.C153"
+  ],
+  "objectiveIds": [
+    "O25",
+    "O26",
+    "O27",
+    "O28"
+  ],
+  "description": "Rhythm Builder. One idea: every n-beat rhythm starts with a short (1 beat) or a long (2 beat) syllable, so the count for n is the counts for n - 1 and n - 2 added. One path: an intro (bare mount only), then the session's book questions, one step each, on a difficulty ladder, then Finish and the celebration. The screens: a beat track of n numbered boxes, a short tile (one beat wide, '1') and a long tile (two beats wide, '2') to tap or drag, two shelves 'starts with 1' and 'starts with 2' that fill as rhythms are saved, a counter and a play button that sounds the rhythm; a count table with a keypad; a row of the sequence with gaps; Angaan's staircase. The bank (props.defaults, 7 rows): build every rhythm of 4, 5 and 6 beats (6 predicted first), find another 8-beat rhythm, the next 3 numbers then odd or even, Angaan's staircase (34), and the numbers on both sides of 987 and 1597. Without an injected bank the authored fallback adds the 3-beat set, the number after 55, the petals on three daisies and the 8-beat count.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.4 'Nature's Favourite Sequence: The Virahanka-Fibonacci Numbers' (book file gegp106.pdf, pp.139-142 up to the parity question) and Figure it Out Q7, Q8 (p.144). Plan cbse_eng_maths7_ch6 v51, topic M4.S9.T9, the one Doer tool of the topic, placed at its end after the idea has been taught by the teacher.",
+  "teachingNotes": [
+    "Only after the idea has been taught. The student operates every step; step in with a question, not an answer.",
+    "Done when: the session's questions are answered (the 4, 5 and 6 beat sets complete, Angaan's 8 steps counted) and Finish is pressed.",
+    "Say rhythm, beat, short syllable, long syllable and 'the adding rule'; the sequence starts 1, 2 (no 0, no repeated 1): 8 beats give the 8th number, 34."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic (M4.S20.T20.C153), after the idea has been taught"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only; with initialMode the tool mounts on question 1)",
+      "walk (the session's questions, one step each)",
+      "finish (the celebration)"
+    ],
+    "session": "sessionSize questions (props.sessionSize, else 6, capped at the pool) drawn by the seeded mulberry32 (exampleSeed) on a difficulty ladder Easy / Medium / Hard: a right close climbs one level, a 2nd-miss close drops one; a row not yet served this session is drawn first.",
+    "surface": "per stage: build a rhythm on the track and Save it (a set item asks for every rhythm of n beats, the 8-beat item for one not in the book's list); type a count on the keypad (6 beats first, Angaan's 8 steps, the 8-beat count); type the gaps of a row of the sequence (or the petal counts); choose Odd / Even; an injected bank row takes the surface its answer's shape calls for.",
+    "twoTries": "Two tries per stage: the 1st miss keeps the answer hidden (red pill, shake, a reason); the 2nd miss opens it ('The answer: ...'). A set of rhythms is never built for the child: after the 2nd miss one rhythm not yet found is shown at the task card's end and the child still builds it.",
+    "doneWhen": "the last question of the session is answered and Finish is pressed",
+    "finish": "Finish (on the last question, once it is answered) opens the celebration: confetti, the Well done card with up to three stars and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The brief's fields are beats, track, saved, shelves, prediction.",
+    "fields": {
+      "walkthrough": "{active, mode: 'practice', index, total, complete}; total = the session size",
+      "mode": "always 'practice' (the host's shape; there are no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the question slot index, 0 to sessionSize - 1 (-1 before the first arrival)",
+      "questionKind": "'sequence' (building a rhythm), 'integer' (a count, the gaps of a row or the petal counts, on the keypad), 'option-label' (odd / even, a verdict), 'yes-no'; 'none' on the intro and the celebration",
+      "currentQuestionText": "the task card as drawn (it changes with the stage of a two-stage item)",
+      "truth": "the tool-computed answer for what is on screen now; null while the question is still open (every stage)",
+      "solutionLines": "the worked lines of the current item; [] while the question is open",
+      "beats": "the number of beats of the item on screen (a set or the 8-beat item: its n; a count item: its n; the staircase: 8); null for a row of numbers",
+      "track": "a building item: the rhythm on the beat track, first syllable first (1 = short, 2 = long); null elsewhere",
+      "saved": "the rhythms saved on this item, in the order saved",
+      "shelves": "{startsWith1, startsWith2 (as sums), need1, need2, complete1, complete2}, or null",
+      "counter": "a set item while building: {found, of}; null elsewhere",
+      "prediction": "a count stage (6 beats first, Angaan's 8 steps, the 8-beat count): the count typed, then the accepted count; null elsewhere",
+      "stage": "'build' | 'predict' | 'blanks' | 'more' | 'row' | 'done'",
+      "cells": "a row of numbers on screen (the sequence, the count table); a value still asked is null",
+      "entered": "a blanks stage: what the child typed in each gap",
+      "visibleNumbers": "the numbers drawn",
+      "printedValues": "the same",
+      "example": "a set item after the 2nd miss (or reveal()): the rhythm shown at the task card's end",
+      "staircase": "Angaan's item: {steps, path, knownWays}",
+      "petals": "the petals item: the petal counts, each null until the question closes",
+      "chosen": "the answer selected, not yet checked",
+      "highlighted": "the highlight target, or null",
+      "targetIndex": "the current question index",
+      "revealed": "true once the question is closed",
+      "checked": "the question is closed (right, or the 2nd miss)",
+      "phaseDone": "the question is answered",
+      "score": "questions answered right (within two tries)",
+      "points": "points (100 first try, 50 second; the first hint on a question costs 50)",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: builds, types, chooses and presses Check / Save, Next and Finish. The agent watches, asks, hints and moves between questions with gotoStep(index).",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: mode 'practice', screen, currentQuestion, questionKind, walkthrough, truth, beats, track, saved, shelves, prediction, cells; args: none",
+      "gotoStep(index) - moves to question slot index (absolute, clamped, never throws) and draws a fresh question there; from the intro it enters the questions; args: index in validIds.stepIndex",
+      "next() - gotoStep(current index + 1); args: none",
+      "prev() - gotoStep(current index - 1); args: none",
+      "reveal() - opens the current stage: a count, the gaps or odd / even show the answer; a set of rhythms shows one rhythm not yet found at the task card's end (never built for the child); args: none",
+      "select(value) - chooses an answer without committing it; args: value in validIds.select (a rhythm as an array of 1s and 2s, a count, one gap's number or all gaps' numbers, 'odd' / 'even', or an injected row's answer)",
+      "submit() - Save (a rhythm) or Check (a count, the gaps, odd / even, a bank row); the same function as the task card's button and the keypad's enter; args: none",
+      "reset() - restarts the session (step 1 when hosted, else the intro) and re-arms the finished event; args: none",
+      "start() - leaves the intro for question 1; args: none",
+      "hint() - the next hint rung; after the last, toggles the working card; the first use on a question costs 50 points; args: none",
+      "say(line) - prints one line in the message pill; args: line, a short string",
+      "highlight(target) - rings one thing on screen (a shelf, a saved rhythm, a cell, a daisy, the track); 'none' clears; args: target in validIds.highlightTargets",
+      "finish() - the Finish button's own path (only on the last question once it is answered); args: none",
+      "setLang(lang) - host chrome; args: lang in validIds.langs",
+      "setParam(name, value) - host chrome: setParam('muted', bool); args: name 'muted', value true / false"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool: do not answer for them. To move to a question, call the absolute gotoStep(index) (0 to sessionSize - 1), never next() where an index works. Read getState() (currentQuestionText, stage, truth once the question is closed) before you speak. You may give one hint with hint(), point with highlight('shelf:1') / highlight('shelf:2') or highlight('track'), and print a line with say(line). Finish belongs to the student on the last question."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, bare mount only)",
+      "effect": "goes to question 1"
+    },
+    {
+      "control": "the step dots (while a question is open)",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "the short tile '1' and the long tile '2' (building): tap, or drag onto the track",
+      "effect": "adds that syllable at the end of the track, or where it is dropped; a long tile needs 2 free beats"
+    },
+    {
+      "control": "a tile on the track (building): tap, or drag",
+      "effect": "tap takes it out; drag moves it, or takes it out when dropped off the track"
+    },
+    {
+      "control": "keys 1 / s and 2 / l, Backspace, p (building)",
+      "effect": "a short tile, a long tile, take the last tile out, play the track"
+    },
+    {
+      "control": "play (building)",
+      "effect": "sounds the track: a short syllable one beat, a long one two, each tile lit as it sounds"
+    },
+    {
+      "control": "clear (building)",
+      "effect": "empties the track"
+    },
+    {
+      "control": "Save (building)",
+      "effect": "puts a full track on its shelf; a rhythm already saved is rejected and its earlier copy flashes"
+    },
+    {
+      "control": "a saved rhythm on a shelf, or one of the book's listed 8-beat rhythms",
+      "effect": "plays it"
+    },
+    {
+      "control": "a gap in a row of numbers or a petal box, the keypad (digits, clear, enter), Check",
+      "effect": "type a count or a gap's number and check it: two tries, then the answer"
+    },
+    {
+      "control": "Odd / Even and Check",
+      "effect": "chooses whether the next number is odd or even"
+    },
+    {
+      "control": "Yes / No or the three verdicts and Check (an injected bank row only)",
+      "effect": "chooses the answer and checks it"
+    },
+    {
+      "control": "the hint ? (header)",
+      "effect": "the next hint rung, then the working card; the first use on a question costs 50 points"
+    },
+    {
+      "control": "sound and home (header)",
+      "effect": "sound on / off; home goes back to the start of the session"
+    },
+    {
+      "control": "Next / Finish (after a question is answered)",
+      "effect": "the next question; Finish on the last opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "rhythm": "a building stage: an array of 1s and 2s whose sum is at most the item's beats",
+      "count": "a count stage: 0 to 999",
+      "gaps": "a blanks stage (a row's gaps, or the petal boxes): one number for the focused box, or an array with one number per box, left to right (0 to 99999)",
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "bankRow": "an injected bank row: 'yes' / 'no', 'always' / 'sometimes' / 'never', 'odd' / 'even', or an integer 0 to 999, by its answer's shape"
+    },
+    "highlightTargets": [
+      "shelf:1",
+      "shelf:2",
+      "row:<rhythm as 1+2+2>",
+      "cell:<k>",
+      "flower:1",
+      "flower:2",
+      "flower:3",
+      "track",
+      "none"
+    ],
+    "judgedKeys": [
+      "track",
+      "saved",
+      "prediction",
+      "entered",
+      "chosen"
+    ],
+    "numericDomains": {
+      "beats": {
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "integer": true,
+        "note": "the items use 3, 4, 5, 6 and 8 beats"
+      },
+      "count": {
+        "min": 0,
+        "max": 999,
+        "step": 1,
+        "integer": true
+      },
+      "gap": {
+        "min": 0,
+        "max": 99999,
+        "step": 1,
+        "integer": true
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "A rhythm of n beats is n written as an ordered sum of 1s (short) and 2s (long). Every one starts with 1 (the rest is an (n - 1)-beat rhythm) or with 2 (the rest is an (n - 2)-beat rhythm), so count(n) = count(n - 1) + count(n - 2): 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, ...",
+    "ground_truth": "comps(n): every rhythm of n beats in the book's order (all starting with 1, then all starting with 2); countOf(n) = comps(n).length; a row of the sequence is filled by fillSeq (forward a + b, backward c - b). The same functions draw, read out and grade.",
+    "practice": "A set item is right when every rhythm of n beats has been saved (count(n) of them, each different); a repeated rhythm is a miss and its earlier copy flashes; after the 2nd miss one rhythm not yet found is shown at the task card's end, and the child still builds it. The other-8-beats item is right with any 8-beat rhythm not among the book's four. A count is right when it equals countOf(n) (6 beats: 13; Angaan's 8 steps: 34; 8 beats: 34). A row is right when every gap equals fillSeq (next 3: 144, 233, 377; Q7: 377, 610 and 2584, 4181; after 55: 89); the petal boxes are right when they equal the drawn counts (13, 21, 34); odd / even is right when it is the parity of the two last numbers added (233 + 377: even). An injected bank row is graded by its answer's shape.",
+    "items": [
+      {
+        "id": "P.set4",
+        "source": "NCERT 6.4 p.140, the table row n = 4; challenge 1",
+        "question": "Find all 5 rhythms of 4 beats.",
+        "answer": "5",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "P.other8",
+        "source": "NCERT 6.4 p.140, 'Can you find others?' and 'Do you see other ways?'",
+        "question": "Here are some possibilities for 8 beats. Can you find others?",
+        "answer": "any 8-beat rhythm not in the list",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "P.next3",
+        "source": "NCERT 6.4 p.142, 'Write the next 3 numbers' and 'one more number: odd or even?'",
+        "question": "Write the next 3 numbers in the sequence:",
+        "answer": "144, 233, 377; even",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "P.set5",
+        "source": "NCERT 6.4 p.140, 'Try writing the number 5 ...'; challenge 2",
+        "question": "Try writing the number 5 as a sum of 1s and 2s in all possible ways! (You should find 8 different ways!)",
+        "answer": "8",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "P.stairs",
+        "source": "NCERT Figure it Out Q8 (p.144); challenge 4",
+        "question": "Angaan wants to climb an 8-step staircase. His playful rule is that he can take either 1 step or 2 steps at a time. For example, one of his paths is 1, 2, 2, 1, 2. In how many different ways can he reach the top?",
+        "answer": "34",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "P.set6",
+        "source": "NCERT 6.4 p.141, 'How many 6-beat rhythms are there?' and 'Use the systematic method ... Did you get 13 ways?'; challenge 3",
+        "question": "How many 6-beat rhythms are there?",
+        "answer": "13",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "P.q7",
+        "source": "NCERT Figure it Out Q7 (p.144)",
+        "question": "Two consecutive numbers in the Virahāṅka sequence are 987 and 1597. What are the next 2 numbers in the sequence? What are the previous 2 numbers in the sequence?",
+        "answer": "377, 610, 987, 1597, 2584, 4181",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "P.set3",
+        "source": "NCERT 6.4 p.140, the table row n = 3 (authored fallback only)",
+        "question": "Write 3 as the sum of 1’s and 2’s in all possible ways.",
+        "answer": "3",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "P.after55",
+        "source": "NCERT 6.4 p.142 (authored fallback only)",
+        "question": "Write the next number in the sequence, after 55.",
+        "answer": "89",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "P.petals",
+        "source": "NCERT 6.4 p.142, the three daisies (authored fallback only)",
+        "question": "How many petals do you see on each of these flowers?",
+        "answer": "13, 21, 34",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "P.eight",
+        "source": "NCERT 6.4 p.141, 'how many rhythms ... having 8 beats?' (authored fallback only)",
+        "question": "How many rhythms of short and long syllables are there having 8 beats?",
+        "answer": "34",
+        "difficulty": "Medium"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_rhythm.py: brute force over all sums of 1s and 2s, the sequence by its rule, and the tool's own comps / fillSeq executed. The book's answer key prints '144 + 233 = 3779' on p.142 (a typo: 377); the tool uses 377."
+  },
+  "answerSurface": {
+    "shapes": [
+      "sequence",
+      "integer",
+      "option-label",
+      "yes-no"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 99999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "Odd",
+      "Even",
+      "Yes",
+      "No",
+      "Always True",
+      "Only Sometimes True",
+      "Never True"
+    ],
+    "note": "'sequence': a rhythm built on the track, first syllable first, saved with Save (aria-label 'Save'), graded as a set. 'integer': the keypad types a count, a gap's number or a petal count (Check, aria-label 'Check'). 'option-label': Odd / Even, or the three verdicts of an injected row. 'yes-no' and the verdicts exist only for an injected bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every number is a whole count; exact integer equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current stage",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Save or Check",
+      "detail": "{ id, index, correct, answer, stage }"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a new rhythm saved, or a right Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a repeated rhythm, or a wrong Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a question is closed (answered right, or the 2nd miss)",
+      "detail": "{ index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last question of the session is closed (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "the track changes while building",
+      "detail": "{ track, beats }"
+    },
+    {
+      "name": "rhythm_played",
+      "when": "a rhythm is played (play, a saved or listed rhythm)",
+      "detail": "{ rhythms }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last question (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S20.T20.C153.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount, only by Finish after the last question; play again and home do not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "A short syllable lasts one beat and a long syllable two beats, exactly twice as long. (NCERT 6.4 p.139)",
+    "The book's table: 1, 2, 3 and 5 ways to write 1, 2, 3 and 4 as sums of 1s and 2s; 8 ways for 5. (p.140)",
+    "Every n-beat rhythm starts with 1+ (the rest is an (n - 1)-beat rhythm) or 2+ (the rest is an (n - 2)-beat rhythm), so count(n) = count(n - 1) + count(n - 2): 5 beats 5 + 3 = 8, 6 beats 8 + 5 = 13. (pp.140-141)",
+    "The Virahanka sequence 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, ...: 8 beats have 34 rhythms, the 8th number. (p.141)",
+    "Virahanka c. 700 CE gave the rule; Pingala c. 300 BCE before him; Gopala c. 1135 CE and Hemachandra c. 1150 CE after him; Fibonacci 1202 CE. (p.141)",
+    "After 55 comes 34 + 55 = 89; the next three are 144, 233, 377; one more is odd + odd = even (610). (p.142)",
+    "Daisies with 13, 21 and 34 petals: Virahanka numbers. (p.142, the flowers are drawn with exactly those petal counts)",
+    "Q7: 987 + 1597 = 2584, 1597 + 2584 = 4181; 1597 - 987 = 610, 987 - 610 = 377. Q8: 34 ways for 8 steps, 1 + 7 + 15 + 10 + 1 by the number of 2-steps. (p.144 and the key)"
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "None: TOOL_IMAGES is empty. Everything that carries the maths is drawn (tiles, track, shelves, numbers, staircase), and the daisies must be drawn with EXACT petal counts (13, 21, 34), which an image model cannot be trusted to do.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.set4",
+          "kind": "set",
+          "n": 4,
+          "difficulty": "Easy",
+          "source": "NCERT 6.4 p.140, the table row n = 4; challenge 1",
+          "question": "Find all 5 rhythms of 4 beats.",
+          "answer": "5",
+          "steps": [
+            "Every 4-beat rhythm starts with 1 or with 2",
+            "Starts with 1: 1 + each 3-beat rhythm, 3 of them",
+            "Starts with 2: 2 + each 2-beat rhythm, 2 of them",
+            "3 + 2 = 5 rhythms of 4 beats"
+          ]
+        },
+        {
+          "id": "P.other8",
+          "kind": "other",
+          "n": 8,
+          "given": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              2,
+              1,
+              1,
+              2
+            ]
+          ],
+          "difficulty": "Easy",
+          "source": "NCERT 6.4 p.140, 'Can you find others?' and 'Do you see other ways?'",
+          "question": "Here are some possibilities for 8 beats. Can you find others?",
+          "answer": "any 8-beat rhythm not in the list",
+          "steps": [
+            "A rhythm of 8 beats is a way to write 8 as a sum of 1s and 2s",
+            "The list has 4 of the 34",
+            "Any other order of short and long syllables that fills 8 beats is another way"
+          ]
+        },
+        {
+          "id": "P.next3",
+          "kind": "seq",
+          "cells": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            13,
+            21,
+            34,
+            55,
+            89,
+            null,
+            null,
+            null
+          ],
+          "more": true,
+          "difficulty": "Medium",
+          "source": "NCERT 6.4 p.142, 'Write the next 3 numbers' and 'one more number: odd or even?'",
+          "question": "Write the next 3 numbers in the sequence:",
+          "answer": "144, 233, 377; even",
+          "steps": [
+            "Each number is the two numbers before it added",
+            "55 + 89 = 144",
+            "89 + 144 = 233",
+            "144 + 233 = 377",
+            "One more: odd + odd = even"
+          ]
+        },
+        {
+          "id": "P.set5",
+          "kind": "set",
+          "n": 5,
+          "difficulty": "Medium",
+          "source": "NCERT 6.4 p.140, 'Try writing the number 5 ...'; challenge 2",
+          "question": "Try writing the number 5 as a sum of 1s and 2s in all possible ways! (You should find 8 different ways!)",
+          "answer": "8",
+          "steps": [
+            "Every 5-beat rhythm starts with 1 or with 2",
+            "Starts with 1: 1 + each 4-beat rhythm, 5 of them",
+            "Starts with 2: 2 + each 3-beat rhythm, 3 of them",
+            "5 + 3 = 8 rhythms of 5 beats"
+          ]
+        },
+        {
+          "id": "P.stairs",
+          "kind": "stairs",
+          "top": 8,
+          "path": [
+            1,
+            2,
+            2,
+            1,
+            2
+          ],
+          "known": 6,
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out Q8 (p.144); challenge 4",
+          "question": "Angaan wants to climb an 8-step staircase. His playful rule is that he can take either 1 step or 2 steps at a time. For example, one of his paths is 1, 2, 2, 1, 2. In how many different ways can he reach the top?",
+          "answer": "34",
+          "steps": [
+            "A step of 1 is a short beat and a step of 2 a long beat, so a path is a rhythm of 8 beats",
+            "8 + 13 = 21 ways for 7 steps",
+            "21 + 13 = 34 ways for 8 steps"
+          ]
+        },
+        {
+          "id": "P.set6",
+          "kind": "set",
+          "n": 6,
+          "predict": true,
+          "difficulty": "Hard",
+          "source": "NCERT 6.4 p.141, 'How many 6-beat rhythms are there?' and 'Use the systematic method ... Did you get 13 ways?'; challenge 3",
+          "question": "How many 6-beat rhythms are there?",
+          "answer": "13",
+          "steps": [
+            "Every 6-beat rhythm starts with 1 or with 2",
+            "Starts with 1: 1 + each 5-beat rhythm, 8 of them",
+            "Starts with 2: 2 + each 4-beat rhythm, 5 of them",
+            "8 + 5 = 13 rhythms of 6 beats"
+          ]
+        },
+        {
+          "id": "P.q7",
+          "kind": "seq",
+          "cells": [
+            null,
+            null,
+            987,
+            1597,
+            null,
+            null
+          ],
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out Q7 (p.144)",
+          "question": "Two consecutive numbers in the Virahāṅka sequence are 987 and 1597. What are the next 2 numbers in the sequence? What are the previous 2 numbers in the sequence?",
+          "answer": "377, 610, 987, 1597, 2584, 4181",
+          "steps": [
+            "Next: add the two numbers before",
+            "Previous: of two neighbours, the larger minus the smaller",
+            "1597 − 987 = 610",
+            "987 + 1597 = 2584",
+            "1597 + 2584 = 4181",
+            "987 − 610 = 377"
+          ]
+        }
+      ],
+      "sessionSize": 7
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to NO MODES: intro (bare mount), the session's questions one step each, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.4 pp.139-142 up to 'What is the parity of each number in the sequence?' and Figure it Out Q7, Q8; the answer key pp.20-32. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows) and no bank file is keyed to this slot id, so the book items are authored as the bank (props.defaults, 7 rows).",
+    "The authored fallback (used only when no bank is injected) holds the 7 bank rows plus 4 more: the 3-beat set, the number after 55, the petals on the book's three daisies and the 8-beat count; the props.defaults bank does not carry those four.",
+    "'Choose the number of beats' (the brief's student control) is an item property, not a selector: each item fixes its beats (3, 4, 5, 6, 8).",
+    "Two-stage items: 6 beats asks the count first (keypad) and then the 13 rhythms; the next 3 numbers are followed by 'one more: odd or even?' (the book asks them together; as separate items the ladder could show 144, 233, 377 before they are asked). An item counts first-try only when no stage had a miss.",
+    "The odd/even question on p.142 sits before the parity section the Parity Tracker slot (M4.S10.T10.C31) owns; that slot's brief also lists 'Predict the term after 377', so both tools cover it.",
+    "The history on p.141 (Piṅgala, Virahāṅka, Gopala, Hemachandra, Fibonacci) is not drawn in the no-modes tool; mathFacts carries it for the teacher to tell.",
+    "highlight() also accepts 'short' and 'long' but draws no ring for them, so they are not listed in validIds.highlightTargets.",
+    "7 dots at a 56.6-unit pitch are about 24.5 px apart on the 844x390 phone, under the 28 px floor (the prompt shrinks the pitch for 7-8 dots).",
+    "The embedded NPSans face has no a-macron or n-dot: 'Virahāṅka' and 'Piṅgala' take those two glyphs from the next font in the stack.",
+    "The answer key prints '144 + 233 = 3779' (p.142 of the book, key p.10): a typo for 377. The key has no entries for pp.139-141.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings are artefacts of that draw style."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.4 p.139 'The sequence 1, 2, 3, 5, 8, 13, 21, 34, ... (Virahāṅka-Fibonacci Numbers)'",
+      "where": "bank row P.next3 (Medium): the row 1, 2, ..., 89 drawn before the three gaps; authored fallback P.after55 draws it to 55",
+      "answer": "1, 2, 3, 5, 8, 13, 21, 34, 55, 89"
+    },
+    {
+      "item": "6.4 p.139 'a short syllable lasts one beat of time, and a long syllable lasts two beats of time'",
+      "where": "every building row (P.set4, P.set5, P.set6, P.other8): the short tile is one beat wide, the long tile two, and play sounds them; the intro draws the book's 8-beat rhythm",
+      "answer": "short = 1 beat, long = 2 beats"
+    },
+    {
+      "item": "6.4 pp.139-140 'How many rhythms are there with 8 beats ...? That is, in how many ways can one fill 8 beats ...'",
+      "where": "bank row P.stairs (the same count, 8 steps, on the keypad); authored fallback P.eight (Medium, fallback only) asks it directly",
+      "answer": "34"
+    },
+    {
+      "item": "6.4 p.140 'Here are some possibilities: long long long long / short x8 / short long long short long / long long short short long ... Can you find others?'",
+      "where": "bank row P.other8 (Easy): the four drawn as the list, the child builds another 8-beat rhythm",
+      "answer": "any of the 30 others"
+    },
+    {
+      "item": "6.4 p.140 'In how many different ways can one write a number, say 8, as a sum of 1's and 2's? 8 = 2 + 2 + 2 + 2, ... Do you see other ways?'",
+      "where": "bank row P.other8: every rhythm is drawn as its sum (a tile holds its 1 or 2, + between tiles), the read-out prints the new sum",
+      "answer": "any other order, e.g. 1 + 1 + 1 + 1 + 1 + 1 + 2"
+    },
+    {
+      "item": "6.4 p.140 the table 'all the ways of writing each of the numbers 1, 2, 3, and 4, as the sum of 1's and 2's'",
+      "where": "bank row P.set4 (Easy): all 5 rhythms of 4 beats built; the counts for 1 to 5 beats in P.set6's count table; n = 3 is authored fallback P.set3 only",
+      "answer": "1, 2, 3, 5 ways"
+    },
+    {
+      "item": "6.4 p.140 'Try writing the number 5 as a sum of 1s and 2s in all possible ways ... How many ways did you find? (You should find 8 different ways!)'",
+      "where": "bank row P.set5 (Medium): build all 8 on the track; the shelves fill 5 + 3",
+      "answer": "8"
+    },
+    {
+      "item": "6.4 p.140 'Can you figure out the answer without listing down all the possibilities? Can you try it for n = 8?'",
+      "where": "bank rows P.set6 (6 beats predicted on the keypad before building) and P.stairs (8 steps predicted from the counts for 1 to 6); authored fallback P.eight",
+      "answer": "add the counts for n - 1 and n - 2; n = 8: 34"
+    },
+    {
+      "item": "6.4 pp.140-141 'Here is a systematic way to write down all rhythms ... having 5 beats' and 'The reason this method works ...'",
+      "where": "bank row P.set5: the shelves 'starts with 1' / 'starts with 2' fill as rhythms are saved (need 5 and 3); its hint rungs and working card give 5 + 3 = 8",
+      "answer": "5 + 3 = 8"
+    },
+    {
+      "item": "6.4 p.141 'How many 6-beat rhythms are there? ... 8 + 5 = 13'",
+      "where": "bank row P.set6 (Hard), stage 1: the count typed on the keypad",
+      "answer": "13"
+    },
+    {
+      "item": "6.4 p.141 'Use the systematic method to write down all 6-beat rhythms ... Did you get 13 ways?'",
+      "where": "bank row P.set6 (Hard), stage 2: all 13 built on the track, the shelves 8 + 5",
+      "answer": "13 ways"
+    },
+    {
+      "item": "6.4 p.141 the history (Virahāṅka c. 700 CE, Piṅgala c. 300 BCE, Gopala c. 1135 CE, Hemachandra c. 1150 CE, Fibonacci 1202 CE)",
+      "where": "not drawn: the no-modes tool has no explanation step for it; mathFacts carries it for the teacher to tell",
+      "answer": "Virahāṅka gave the rule first"
+    },
+    {
+      "item": "6.4 p.141 'So, how many rhythms ... having 8 beats? We simply take the 8th element ...'",
+      "where": "bank row P.stairs: the count table 1 to 8 with the 8th typed; authored fallback P.eight (fallback only)",
+      "answer": "34"
+    },
+    {
+      "item": "6.4 p.142 'Write the next number in the sequence, after 55.'",
+      "where": "authored fallback P.after55 only (not in the props.defaults bank)",
+      "answer": "89"
+    },
+    {
+      "item": "6.4 p.142 'Write the next 3 numbers in the sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, ___, ___, ___'",
+      "where": "bank row P.next3 (Medium), stage 1: the three gaps on the keypad",
+      "answer": "144, 233, 377"
+    },
+    {
+      "item": "6.4 p.142 'If you have to write one more number in the sequence above, can you tell whether it will be an odd number or an even number (without adding ...)?'",
+      "where": "bank row P.next3 (Medium), stage 2: Odd / Even (also owned by the Parity Tracker slot)",
+      "answer": "even (odd + odd)"
+    },
+    {
+      "item": "6.4 p.142 'How many petals do you see on each of these flowers?'",
+      "where": "authored fallback P.petals only (not in the props.defaults bank): three daisies drawn with exactly 13, 21 and 34 petals, a box under each",
+      "answer": "13, 21, 34"
+    },
+    {
+      "item": "Figure it Out Q7 (p.144): 987 and 1597; the next 2 and the previous 2 numbers",
+      "where": "bank row P.q7 (Hard): gaps on both sides of 987, 1597",
+      "answer": "next 2584, 4181; previous 610, 377"
+    },
+    {
+      "item": "Figure it Out Q8 (p.144): Angaan's 8-step staircase, 1 or 2 steps at a time",
+      "where": "bank row P.stairs (Hard): the staircase with his path 1, 2, 2, 1, 2, the counts for 1 to 6 steps, 8 typed on the keypad",
+      "answer": "34"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "M1.S7.T7.C64.2D1",
+  "type": "2d_tool",
+  "title": "Frequency Table Lab",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, The Balancing Act: Mean and Median). Change the frequencies and watch the total, mean and median change. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_frequency_table_lab",
+  "tool_name": "Frequency Table Lab",
+  "concept_id": "M1.S7.T7.C64",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Frequency Table Lab. Change the frequencies and watch the total, mean and median change. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "With a frequency table the total is the sum of value times frequency, and the median is found by running totals of the frequencies, not by averaging the raw frequencies.",
+    "title": "Frequency Table Lab",
+    "screen": "A table with value and frequency columns, a Total and Count row, a running total column, a dot plot below that rebuilds when frequencies change, and mean and median read outs.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_frequency_table_lab",
+    "feedback": [
+      "A frequency average gets a warning with the value times frequency steps shown.",
+      "The running total column highlights the row holding the middle position.",
+      "A changed frequency redraws the dot plot at once."
+    ],
+    "done_when": "All six cards are done with the mean and median correct.",
+    "challenges": [
+      "Family sizes with 36 families: find the mean (about 5.22).",
+      "Find the median family size (5) using running totals.",
+      "Change one frequency and predict whether the mean rises or falls.",
+      "Make the mean equal to the median with a new table.",
+      "Show that adding frequencies directly does not give the mean.",
+      "Build a table with a median of 3."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does each frequency say about how many times a value appears?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Multiply each value by its frequency before adding."
+      },
+      {
+        "rung": "specific",
+        "text": "Total of value times frequency, divided by the total frequency, is the mean."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The steps are shown, the median row is highlighted and a new table follows."
+      }
+    ],
+    "shared_state": [
+      "rows",
+      "total",
+      "count",
+      "runningTotals",
+      "mean",
+      "median",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Edit a frequency and watch the dot plot and read outs change.",
+      "Multiply each value by its frequency and add to get the total.",
+      "Use the running total to locate the middle position.",
+      "Compare the mean and median for the same table."
+    ],
+    "misconceptions": [
+      "M_RAW_FREQ",
+      "M_MEDIAN_MEAN"
+    ],
+    "tool_questions": [
+      "Family sizes with 36 families: find the mean (about 5.22).",
+      "Find the median family size (5) using running totals.",
+      "Change one frequency and predict whether the mean rises or falls.",
+      "Make the mean equal to the median with a new table.",
+      "Show that adding frequencies directly does not give the mean.",
+      "Build a table with a median of 3."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S7.T7.C64",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "With a frequency table the total is the sum of value times frequency, and the median is found by running totals of the frequencies, not by averaging the raw frequencies.",
+  "toolId": "M1.S7.T7.C64.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S7.T7.C64.2D1', toolKey: 'frequency_table_lab' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S7.T7.C64.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

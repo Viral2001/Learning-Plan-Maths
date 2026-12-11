@@ -1,0 +1,168 @@
+{
+  "id": "M2.S2.T2.C6.2D1",
+  "type": "2d_tool",
+  "title": "Crossing Strips",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 Quadrilaterals (Rectangles and Squares). Cross two strips. Pull the thread tight. Make a rectangle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_crossing_strips",
+  "tool_name": "Crossing Strips",
+  "concept_id": "M2.S2.T2.C6",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Crossing Strips. Cross two strips. Pull the thread tight. Make a rectangle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two strips joined at their midpoints make a rectangle when they are equal, whatever angle they cross at: the angle changes the shape of the rectangle but never its corners. Unequal strips, or a joint off the middle, break it.",
+    "title": "Crossing Strips",
+    "screen": "Two strips AC and BD crossing at O with a length slider for each strip, a slider that slides the joint along a strip, a slider for the crossing angle, a thread round the four ends, and live read-outs of the four corner angles and the four side lengths.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_crossing_strips",
+    "feedback": [
+      "Equal strips joined at their midpoints show every corner as 90°, and the sides change as the angle changes.",
+      "Unequal strips show the corners that are not 90° with their values, so the failure is seen.",
+      "A joint off the middle marks the two halves of the strip that are not equal."
+    ],
+    "done_when": "All six cards are done and the rectangle has been made at three different crossing angles.",
+    "challenges": [
+      "The strip AC is 8 cm: set the other strip so that the thread makes a rectangle.",
+      "Cross two equal 8 cm strips at 60° and read the four corners.",
+      "Cross two equal 8 cm strips at 140° and predict the four corners before reading them.",
+      "Cross two equal 8 cm strips at 90° and read the four sides.",
+      "Make the strips 8 cm and 6 cm, joined at their midpoints, and say whether any angle gives a rectangle.",
+      "Slide the joint of one equal strip off its middle and say what happens to the corners."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What must be true of the two strips and of where they are joined?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Make the strips equal and join them at their midpoints, then try different crossing angles."
+      },
+      {
+        "rung": "specific",
+        "text": "With equal strips of 8 cm joined at their midpoints, every corner is 90° at 60°, at 140° and at any angle."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The strips are shown equal and joined at their midpoints, the rectangle is drawn, and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "lengthAC",
+      "lengthBD",
+      "jointAC",
+      "jointBD",
+      "crossingAngle",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the thread will make a rectangle before moving anything.",
+      "Set the lengths, the joint and the crossing angle.",
+      "Read the four corners and the four sides.",
+      "Change one thing at a time and see which change breaks the rectangle."
+    ],
+    "misconceptions": [
+      "M_MEASURE_PROVES",
+      "M_SQUARE_NOT_RECT"
+    ],
+    "tool_questions": [
+      "The strip AC is 8 cm: set the other strip so that the thread makes a rectangle.",
+      "Cross two equal 8 cm strips at 60° and read the four corners.",
+      "Cross two equal 8 cm strips at 140° and predict the four corners before reading them.",
+      "Cross two equal 8 cm strips at 90° and read the four sides.",
+      "Make the strips 8 cm and 6 cm, joined at their midpoints, and say whether any angle gives a rectangle.",
+      "Slide the joint of one equal strip off its middle and say what happens to the corners."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S2.T2.C6",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two strips joined at their midpoints make a rectangle when they are equal, whatever angle they cross at: the angle changes the shape of the rectangle but never its corners. Unequal strips, or a joint off the middle, break it.",
+  "toolId": "M2.S2.T2.C6.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S2.T2.C6.2D1', toolKey: 'crossing_strips' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S2.T2.C6.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

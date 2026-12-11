@@ -1,0 +1,168 @@
+{
+  "id": "M2.S19.T19.C55.2D1",
+  "type": "2d_tool",
+  "title": "Ant Path Unfolder",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Visualising and Making Solids). Unfold the box. Find the ant's shortest path. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_net_path_unfolder",
+  "tool_name": "Ant Path Unfolder",
+  "concept_id": "M2.S19.T19.C55",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Ant Path Unfolder. Unfold the box. Find the ant's shortest path. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A path on the surface of a box becomes a path of the same length on a net, so the shortest path is a straight line on a suitable net. Different unfoldings give different straight lines, and some leave the net.",
+    "title": "Ant Path Unfolder",
+    "screen": "A glass box drawn in 3D with its three edge lengths labelled in cm, and an ant and a laddu marked exactly (which face, how many cm from an edge). Three given unfoldings can be pressed; each lays the box flat with a ruler line from the ant to the laddu, its length, and the two legs of the right triangle measured. A Fold back button shows the same path as a bent line on the box.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_net_path_unfolder",
+    "feedback": [
+      "A line that leaves the net turns red and the gap is highlighted.",
+      "A longer line is shown beside the shortest one found so far with both lengths.",
+      "Folding back shows the line as a bent path on the box with the same length."
+    ],
+    "done_when": "All six cards are done with the shortest valid line found each time.",
+    "challenges": [
+      "Cube of side 4 cm: ant at the centre of a side face, laddu at the centre of the top face.",
+      "Cube of side 6 cm: ant at the centre of the front face, laddu at the middle of the edge between the top and the right face.",
+      "Box 8 cm by 4 cm by 4 cm: find an unfolding where the straight line leaves the net.",
+      "Same box: find the unfolding that gives a real path and read its length.",
+      "Box 30 cm by 12 cm by 12 cm: compare the 42 cm route with the 40 cm route.",
+      "Fold back the shortest line and describe the faces it crosses."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which faces must the ant walk across?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Lay those faces flat side by side so the ant and the laddu are on one flat piece."
+      },
+      {
+        "rung": "specific",
+        "text": "Draw the straight line and use a right triangle to find its length."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The shortest valid unfolding is shown with its length and the next card follows."
+      }
+    ],
+    "shared_state": [
+      "box",
+      "ant",
+      "laddu",
+      "unfolding",
+      "lineLength",
+      "insideNet",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the edge lengths on the box and where the ant and the laddu are, then predict the shortest path.",
+      "Press one of the given unfoldings and see the straight line from ant to laddu, with its length and the two legs of the right triangle.",
+      "Check whether the line stays inside the net, and read its length.",
+      "Try the other unfoldings, keep the shortest line that stays inside the net, and fold it back onto the box."
+    ],
+    "misconceptions": [
+      "M_STRAIGHT_BOX"
+    ],
+    "tool_questions": [
+      "Cube of side 4 cm: ant at the centre of a side face, laddu at the centre of the top face.",
+      "Cube of side 6 cm: ant at the centre of the front face, laddu at the middle of the edge between the top and the right face.",
+      "Box 8 cm by 4 cm by 4 cm: find an unfolding where the straight line leaves the net.",
+      "Same box: find the unfolding that gives a real path and read its length.",
+      "Box 30 cm by 12 cm by 12 cm: compare the 42 cm route with the 40 cm route.",
+      "Fold back the shortest line and describe the faces it crosses."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S19.T19.C55",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A path on the surface of a box becomes a path of the same length on a net, so the shortest path is a straight line on a suitable net. Different unfoldings give different straight lines, and some leave the net.",
+  "toolId": "M2.S19.T19.C55.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S19.T19.C55.2D1', toolKey: 'ant_path_unfolder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S19.T19.C55.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,2686 @@
+{
+  "id": "M1.S3.T3.C10.2D1",
+  "type": "2d_tool",
+  "title": "Scale Figure Stretcher",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (Similar Change). Stretch a figure. Watch its two sides. Find what keeps the shape. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_scale_figure_stretcher",
+  "tool_name": "Scale Figure Stretcher",
+  "concept_id": "M1.S3.T3.C10",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Scale Figure Stretcher. Stretch a figure. Watch its two sides. Find what keeps the shape. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the figure at its original size and the indicator HIDDEN, and asks whether doubling the width alone keeps the shape. Beat 2 moves the width slider alone and the figure visibly distorts while the side ratios separate on screen. Beat 3 moves both sliders together and the shape returns, so the condition is read off the ratios rather than off the picture. The agent advances with next() / prev() / gotoStep and can compose a beat with setWidthScale, setHeightScale, lockSliders and say. No drag: the agent sets a slider by value.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the two scale factors from its own numbers, shows the question, then reveals the scaled figure, the side ratios and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student moves either slider, locks them together, shows the side ratios, and resets. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own figure. Judge whether a scaling is a true enlargement, match a target figure, or state the condition. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the side ratios that settle it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says a figure that has only been made wider is still the same shape, and the two side ratios are asked to settle it",
+      "setting": "A unit grid on a plain working ground, with the figure's original outline left behind as a faint ghost",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the side ratios that explain it."
+      },
+      "whatYouLearned": [
+        "A figure keeps its shape exactly when both sides are multiplied by the same factor",
+        "Matching sides of figures of the same shape are in the same ratio",
+        "Adding the same amount to each side is not enlarging, because it changes the ratio",
+        "A common factor below 1 keeps the shape just as well as one above 1"
+      ]
+    },
+    "inputs": [
+      "the width scale factor, 0.5 to 3",
+      "the height scale factor, 0.5 to 3",
+      "whether the two sliders are locked together"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the stretch",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the stretch",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit whether widening alone keeps the shape, before the indicator is shown",
+        "onScreen": "A simple figure on a unit grid with its original outline kept as a faint ghost behind the scaled version. Matching sides carry matching colours and their ratios are printed beside the figure. The shape preserved indicator sits above the figure. Predict: the figure sits at its original size with the indicator HIDDEN. The class commits whether doubling the width alone keeps the shape, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both scale factors, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Stretch one side"
+        ],
+        "title": "Stretch one side",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the two side ratios part as the figure visibly distorts",
+        "onScreen": "The figure on its grid, both sliders, the side ratios, the shape indicator, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Stretch: the width slider moves alone, the figure distorts, and the two side ratios separate on screen.",
+        "animation": "Indicator flip: the shape indicator switches the instant the ratios part, so the student can find the exact slider position where it goes.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Every matching side ratio, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Match the factors"
+        ],
+        "title": "Match the factors",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the shape return at the moment the two factors agree",
+        "onScreen": "The figure on its grid, both sliders, the side ratios, the shape indicator, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Match: both sliders move together and the shape returns, with the ratios back in agreement.",
+        "animation": "Additive contrast: adding a fixed amount grows both sides equally in length while the ratio readout visibly moves, which separates adding from multiplying.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The comparison tolerance, whenever the indicator is deciding a near case; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "Both scale factors are left at 1, so a 4 by 6 figure does not move at all. Is its shape preserved?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The condition is that the two factors are equal, not that the figure changed.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the sliders, the question, then the scaled figure, the ratios and the answer together.",
+        "animation": "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Shape is decided by the ratio of the two sides, not by whether anything moved. | A 4 by 6 figure scaled by 1 in both directions is still 4 by 6. | The side ratio reads 4 to 6 before the scaling and 4 to 6 after it. | The two factors are equal, and equal factors leave the ratio alone. Answer: Yes: the two factors are equal, so the ratio is untouched"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Both scale factors are set to one half, so a 4 by 6 figure gets smaller. Is the shape still preserved?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A common factor below 1 preserves shape too; the condition says equal, not larger.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the sliders, the question, then the scaled figure, the ratios and the answer together.",
+        "animation": "Indicator flip: the shape indicator switches the instant the ratios part, so the student can find the exact slider position where it goes.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Halving each side gives a figure 2 wide and 3 tall. | The original ratio 4 to 6 reduces to 2 to 3. | The new figure reads 2 to 3 as well. | The two factors are equal, so shrinking preserves shape exactly as enlarging does. Answer: Yes: it becomes 2 by 3, and the ratio is unchanged"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A 3 by 7 figure has 2 added to each side instead of being multiplied. Does it keep its shape?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Adding a fixed amount changes the ratio, because that amount is a bigger share of the shorter side.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the sliders, the question, then the scaled figure, the ratios and the answer together.",
+        "animation": "Additive contrast: adding a fixed amount grows both sides equally in length while the ratio readout visibly moves, which separates adding from multiplying.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Adding 2 to each side gives a figure 5 wide and 9 tall. | The original ratio is 3 to 7 and the new one is 5 to 9. | Cross multiply: 3 times 9 is 27. | And 7 times 5 is 35. | The two products differ, so the ratio moved and the shape did not survive. Answer: No: it becomes 5 by 9, whose ratio is not 3 to 7"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A 10 by 5 figure is scaled by 2 across and by 2.1 down. The result looks almost right. Does the indicator stay on?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The condition is exact equality of the two factors; nearly equal is a different shape.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the sliders, the question, then the scaled figure, the ratios and the answer together.",
+        "animation": "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The width becomes 20 and the height becomes 10.5. | The original ratio 10 to 5 reduces to 2 to 1. | A ratio of 2 to 1 would need a height of 10 against a width of 20. | The drawn height is 10.5, so the ratio has moved. | The indicator reports equality of the factors, not nearness. Answer: No: the indicator goes off, because 2 and 2.1 are not equal"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Adding 4 to both sides of a 6 by 6 square gives a 10 by 10 square, and the shape is preserved. Does that show adding works in general?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "One case where a wrong rule happens to work does not make it a rule.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the sliders, the question, then the scaled figure, the ratios and the answer together.",
+        "animation": "Indicator flip: the shape indicator switches the instant the ratios part, so the student can find the exact slider position where it goes.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A square has both sides equal, so its ratio is 1 to 1. | After adding 4 the sides are 10 and 10, which is still 1 to 1. | Now run the same move on a 3 by 5 figure, which gives 7 by 9. | Cross multiply: 3 times 9 is 27. | And 5 times 7 is 35. | The two products differ, so this time the shape is gone. Answer: No: adding keeps the shape only when the two sides are already equal"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Scale both sides of a figure by a common factor and give the new width. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Indicator flip: the shape indicator switches the instant the ratios part, so the student can find the exact slider position where it goes.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge whether a pair of scale factors preserves the shape. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Additive contrast: adding a fixed amount grows both sides equally in length while the ratio readout visibly moves, which separates adding from multiplying.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the missing side of a scaled figure from the width factor. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge whether adding a fixed amount to both sides preserves the shape. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Indicator flip: the shape indicator switches the instant the ratios part, so the student can find the exact slider position where it goes.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Repair a distorted figure by restoring the height that matches the width factor. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Additive contrast: adding a fixed amount grows both sides equally in length while the ratio readout visibly moves, which separates adding from multiplying.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the condition for a scaled figure to keep its shape. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Slide width scale, 0.5 to 3",
+            "action": "stretches the figure horizontally and updates its width ratio"
+          },
+          {
+            "label": "Slide height scale, 0.5 to 3",
+            "action": "stretches the figure vertically and updates its height ratio"
+          },
+          {
+            "label": "Lock the sliders together",
+            "action": "moves both factors as one, without the indicator ever trusting the lock"
+          },
+          {
+            "label": "Show side ratios",
+            "action": "displays the live ratios that decide the indicator"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the enlargement judgement or the condition and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The figure, both sliders, the ratios, the indicator, every control, no score and no question. A 3 by 5 figure at scale 1 with both sliders free and every control live.",
+        "animation": "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A scale factor multiplies a length. Two figures have the same shape when every pair of matching sides is in the same ratio.",
+      "statement": "A figure keeps its shape when width and height are multiplied by the same factor. Multiplying by different factors stretches it, and adding the same amount to each side does not preserve shape either, because adding changes the ratio between the sides.",
+      "prerequisites": [
+        "ratio of two lengths",
+        "reading a scale factor as a multiplier"
+      ],
+      "misconceptions": [
+        "Enlargement understood as adding a fixed amount to each side rather than multiplying.",
+        "Shape assumed preserved under any stretch, so a wider figure is still called the same shape."
+      ],
+      "why_it_is_true": "Shape is decided by the ratio between the sides, not by their lengths. Multiplying both sides by the same factor leaves that ratio untouched, because the factor cancels. Multiplying by different factors changes the ratio, and adding a constant changes it too, since a constant is a different proportion of a short side than of a long one.",
+      "worked_numbers": [
+        "A 3 by 5 figure scaled by 2 in both directions becomes 6 by 10, and both ratios read 3 to 5.",
+        "Scaled by 2 in width only it becomes 6 by 5, and the ratio moves from 3 to 5 to 6 to 5.",
+        "Adding 2 to each side gives 5 by 7, whose ratio is 5 to 7 and not 3 to 5."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A photograph reprinted at postcard size without the faces stretching",
+        "A classroom noticeboard copied at half size to fit a notebook page",
+        "A window grille design redrawn twice as tall and twice as wide",
+        "A chart sheet flag drawn with its length and breadth kept in step",
+        "A playground map redrawn on a smaller sheet with every distance scaled alike",
+        "A doorway sketch widened on its own, so the door comes out squat",
+        "A square border of floor tiles grown by one tile all the way round",
+        "A logo enlarged for a banner and shrunk for a badge from the same drawing",
+        "A garden bed plan copied at a third of its size for a notebook"
+      ],
+      "textbook": [
+        "The set of resized digital images, where some look alike and some look stretched",
+        "The width to height ratio of one image compared with the ratio of a larger copy of it",
+        "Reducing each image's width to height ratio to its simplest form to decide which images match",
+        "The rectangles measured with a scale and sorted by whether their width to height ratios agree",
+        "Drawing a smaller and a larger rectangle that keep a given rectangle's width to height ratio",
+        "The human figure drawn with head, torso, arm and leg lengths kept in the measured ratios"
+      ]
+    },
+    "toolName": "Scale Figure Stretcher",
+    "placement": {
+      "beat": "Feel it",
+      "where": "Opens the chapter. Shape preservation is the most visible case of a ratio being held constant, so it comes before any ratio notation."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the stretch",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Stretch one side",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Match the factors",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The condition is that the two factors are equal, not that the figure changed.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "A common factor below 1 preserves shape too; the condition says equal, not larger.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Adding a fixed amount changes the ratio, because that amount is a bigger share of the shorter side.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The condition is exact equality of the two factors; nearly equal is a different shape.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "One case where a wrong rule happens to work does not make it a rule.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "lockSliders": [
+        "on",
+        "off"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "setWidthScale": [
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.1",
+        "3"
+      ],
+      "numericDomains": {
+        "addToSides": {
+          "max": 6,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setWidthScale": {
+          "max": 3,
+          "min": 0.5,
+          "step": 0.1,
+          "integer": false
+        },
+        "setHeightScale": {
+          "max": 3,
+          "min": 0.5,
+          "step": 0.1,
+          "integer": false
+        }
+      },
+      "highlightTargets": [
+        "figure",
+        "ghostOutline",
+        "widthSlider",
+        "heightSlider",
+        "widthRatio",
+        "heightRatio",
+        "shapeIndicator",
+        "toleranceReadout",
+        "predictionPad"
+      ],
+      "lockSlidersOutcomes": {
+        "on": "both factors move as one, and the indicator is still computed from the ratios",
+        "off": "the two factors move independently, so the ratios can be parted"
+      },
+      "setWidthScaleOutcomes": {
+        "1": "the figure is left at its original width",
+        "2": "the figure doubles across; with the height still at 1 the indicator goes off",
+        "3": "the widest stretch the tool draws",
+        "0.5": "the figure halves across and the width ratio reads one half",
+        "1.5": "the figure widens by half again and the two ratios part unless the height matches",
+        "2.1": "the near miss against a height factor of 2, which the tolerance readout decides"
+      }
+    },
+    "answer_key": {
+      "worked": "A figure keeps its shape exactly when both scale factors are equal, because that is what leaves the side ratio unchanged.",
+      "practice": "Computed per item at runtime from the drawn figure: both side ratios, whether they agree within the stated tolerance, and the two scale factors.",
+      "precision": "Ratios are compared with a stated tolerance which is displayed on screen. Slider steps are chosen so the ratio display never becomes a repeating decimal.",
+      "ground_truth": "sideRatios(figure) = the ratio of each pair of matching sides. shapePreserved(original, scaled) = every pair of ratios agrees within tolerance. scaleFactors(original, scaled) = the width and height multipliers."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Both sliders at 1",
+        "tool_behaviour": "The figure is unchanged and the shape is preserved. This is the trivial case and the tool keeps the indicator on rather than treating no change as no answer."
+      },
+      {
+        "case": "Sliders equal but not 1",
+        "tool_behaviour": "The indicator stays on at any common factor, including factors below 1, so shrinking is shown to preserve shape just as enlarging does."
+      },
+      {
+        "case": "A near miss, such as 2 and 2.1",
+        "tool_behaviour": "The indicator goes off and the tolerance is displayed, so the student can see how close is not close enough rather than guessing at the threshold."
+      },
+      {
+        "case": "The sliders locked",
+        "tool_behaviour": "The indicator is still computed from the side ratios and never from the lock state, so locking cannot fake a preserved shape."
+      },
+      {
+        "case": "An added amount rather than a multiplier",
+        "tool_behaviour": "Offered as an alternative control and shown to break the ratio, so the additive strategy is refuted here as well as in the mixer."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 3,
+        "min": 0.5
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'is_enlargement', original:number[], scaled:number[]} | {kind:'match_target', target:number[]} | {kind:'state_condition'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "widthScale": {
+          "type": "number",
+          "default": "1",
+          "description": "The width multiplier, clamped 0.5 to 3 in steps of 0.1."
+        },
+        "heightScale": {
+          "type": "number",
+          "default": "1",
+          "description": "The height multiplier, clamped 0.5 to 3 in steps of 0.1."
+        },
+        "showSideRatios": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Display the side ratios live, which is what connects the visual distortion to the numbers."
+        }
+      }
+    },
+    "constraints": [
+      "The shape preserved indicator is computed from the side ratios and never from the slider lock state, so locking cannot produce a false positive.",
+      "Ratios are compared with a tolerance that is displayed on screen, so a near miss is a stated threshold rather than a hidden one.",
+      "Slider steps are chosen to avoid repeating decimals in the ratio display, so the numbers stay readable.",
+      "The additive control is available and shown to break the ratio, so the misconception is refuted rather than merely excluded.",
+      "The figure is redrawn from the original vertices at each scale, so repeated scaling cannot accumulate rounding drift."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The figure on its grid, both sliders, the side ratios, the shape indicator, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the figure sits at its original size with the indicator HIDDEN. The class commits whether doubling the width alone keeps the shape, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Stretch: the width slider moves alone, the figure distorts, and the two side ratios separate on screen.",
+          "Match: both sliders move together and the shape returns, with the ratios back in agreement."
+        ],
+        "done_when": "Beat 3 has been reached and the indicator is on with both ratios agreeing. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A 3 by 5 figure at scale 1 in both directions with the indicator hidden, the predict pad open on 'If you double the width but not the height, will the figure still look the same shape?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The condition is that the two factors are equal, not that the figure changed.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a shape test needs a visible change before it can be passed."
+            },
+            {
+              "slot": "ML2",
+              "tests": "A common factor below 1 preserves shape too; the condition says equal, not larger.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing only an enlargement can keep the shape."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Adding a fixed amount changes the ratio, because that amount is a bigger share of the shorter side.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Enlargement understood as adding a fixed amount to each side rather than multiplying."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The condition is exact equality of the two factors; nearly equal is a different shape.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing a small difference between the two factors still counts as the same shape."
+            },
+            {
+              "slot": "ML5",
+              "tests": "One case where a wrong rule happens to work does not make it a rule.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Generalising from the square, where adding equal amounts happens to leave the ratio at 1 to 1."
+            }
+          ]
+        },
+        "shows": "One worked item: the figure, the sliders, the question, then the scaled figure, the ratios and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: both at 2, width only at 2, both at 0.5, a near miss pair, and an added amount case.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its figure already scaled from the question's own factors."
+      },
+      "normal": {
+        "shows": "The figure, both sliders, the ratios, the indicator, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A 3 by 5 figure at scale 1 with both sliders free and every control live.",
+        "play_modes": [
+          "EQUAL FACTOR HUNT: find three pairs of factors that keep the shape and three that do not, then say what the passing pairs share.",
+          "SHRINK TEST: find a common factor below 1 and say whether the indicator behaves any differently from an enlargement.",
+          "ADDING TRAP: find the one kind of figure whose shape survives adding the same amount to both sides.",
+          "NEAR MISS: move one slider by the smallest step you can and find where the indicator goes off."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Scale both sides of a figure by a common factor and give the new width"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge whether a pair of scale factors preserves the shape"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Find the missing side of a scaled figure from the width factor"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge whether adding a fixed amount to both sides preserves the shape"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Repair a distorted figure by restoring the height that matches the width factor"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the condition for a scaled figure to keep its shape"
+            }
+          ]
+        },
+        "shows": "The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the side ratios that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, figure drawn, indicator hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Slide the width scale",
+        "feedback": "The indicator goes off the moment the ratios part, so distortion is tied to a number rather than to an impression.",
+        "response": "The figure stretches horizontally and the width side ratio updates."
+      },
+      {
+        "trigger": "Slide the height scale",
+        "feedback": "Moving the second slider back into agreement turns the indicator on again, so the condition is reversible and testable.",
+        "response": "The figure stretches vertically and the height side ratio updates."
+      },
+      {
+        "trigger": "Lock the sliders together",
+        "feedback": "The indicator is still computed from the ratios, and the tool says so, so the student does not learn to trust the lock instead of the numbers.",
+        "response": "Both factors move as one."
+      },
+      {
+        "trigger": "Add a fixed amount to each side",
+        "feedback": "The indicator goes off, which refutes the additive reading of enlargement with a picture.",
+        "response": "Both sides grow by the same length and the ratio changes."
+      },
+      {
+        "trigger": "State the condition for shape preservation",
+        "feedback": "A condition that passes the matching pair but also accepts the non matching one is named as too weak.",
+        "response": "The tool tests the stated condition at two new scale pairs, one matching and one not."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "originalSides",
+        "widthScale",
+        "heightScale",
+        "scaledSides",
+        "sideRatios",
+        "shapePreserved",
+        "slidersLocked",
+        "tolerance",
+        "conditionText",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setWidthScale(s)",
+          "setHeightScale(s)",
+          "lockSliders(on)",
+          "addToSides(d)",
+          "showSideRatios(on)",
+          "reset()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example setting a scale pair a child names and letting the ratios decide."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setWidthScale(s)",
+        "setHeightScale(s)",
+        "lockSliders(on)",
+        "addToSides(d)",
+        "showSideRatios(on)",
+        "testCondition(text)",
+        "predict(yesOrNo)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Scale Figure Stretcher",
+      "learn": "Learn · Scale Figure Stretcher",
+      "normal": "Free Play · Scale Figure Stretcher",
+      "practice": "Practice · Scale Figure Stretcher"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M1.S3.T3.C10.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student scales a figure so it keeps its shape, identifies which changes distort it, and states the condition for shape preservation.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Shape is decided by the ratio of the two sides, not by whether anything moved.",
+              "A 4 by 6 figure scaled by 1 in both directions is still 4 by 6.",
+              "The side ratio reads 4 to 6 before the scaling and 4 to 6 after it.",
+              "The two factors are equal, and equal factors leave the ratio alone."
+            ],
+            "answer": "Yes: the two factors are equal, so the ratio is untouched",
+            "method": "Judge shape preservation when neither scale factor changes anything",
+            "category": "Edge Case",
+            "question": "Both scale factors are left at 1, so a 4 by 6 figure does not move at all. Is its shape preserved?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Judge shape preservation when neither scale factor changes anything",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The condition is that the two factors are equal, not that the figure changed.",
+            "difficulty": "Easy",
+            "misconception": "Believing a shape test needs a visible change before it can be passed.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Halving each side gives a figure 2 wide and 3 tall.",
+              "The original ratio 4 to 6 reduces to 2 to 3.",
+              "The new figure reads 2 to 3 as well.",
+              "The two factors are equal, so shrinking preserves shape exactly as enlarging does."
+            ],
+            "answer": "Yes: it becomes 2 by 3, and the ratio is unchanged",
+            "method": "Judge shape preservation under a common factor smaller than 1",
+            "category": "Edge Case",
+            "question": "Both scale factors are set to one half, so a 4 by 6 figure gets smaller. Is the shape still preserved?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Judge shape preservation under a common factor smaller than 1",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A common factor below 1 preserves shape too; the condition says equal, not larger.",
+            "difficulty": "Medium",
+            "misconception": "Believing only an enlargement can keep the shape.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Adding 2 to each side gives a figure 5 wide and 9 tall.",
+              "The original ratio is 3 to 7 and the new one is 5 to 9.",
+              "Cross multiply: 3 times 9 is 27.",
+              "And 7 times 5 is 35.",
+              "The two products differ, so the ratio moved and the shape did not survive."
+            ],
+            "answer": "No: it becomes 5 by 9, whose ratio is not 3 to 7",
+            "method": "Test the additive route against the ratio of the sides",
+            "category": "Conceptual",
+            "question": "A 3 by 7 figure has 2 added to each side instead of being multiplied. Does it keep its shape?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Test the additive route against the ratio of the sides",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Adding a fixed amount changes the ratio, because that amount is a bigger share of the shorter side.",
+            "difficulty": "Medium",
+            "misconception": "Enlargement understood as adding a fixed amount to each side rather than multiplying.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The width becomes 20 and the height becomes 10.5.",
+              "The original ratio 10 to 5 reduces to 2 to 1.",
+              "A ratio of 2 to 1 would need a height of 10 against a width of 20.",
+              "The drawn height is 10.5, so the ratio has moved.",
+              "The indicator reports equality of the factors, not nearness."
+            ],
+            "answer": "No: the indicator goes off, because 2 and 2.1 are not equal",
+            "method": "Decide a near miss where the two scale factors are close but unequal",
+            "category": "Edge Case",
+            "question": "A 10 by 5 figure is scaled by 2 across and by 2.1 down. The result looks almost right. Does the indicator stay on?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Decide a near miss where the two scale factors are close but unequal",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The condition is exact equality of the two factors; nearly equal is a different shape.",
+            "difficulty": "Hard",
+            "misconception": "Believing a small difference between the two factors still counts as the same shape.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "A square has both sides equal, so its ratio is 1 to 1.",
+              "After adding 4 the sides are 10 and 10, which is still 1 to 1.",
+              "Now run the same move on a 3 by 5 figure, which gives 7 by 9.",
+              "Cross multiply: 3 times 9 is 27.",
+              "And 5 times 7 is 35.",
+              "The two products differ, so this time the shape is gone."
+            ],
+            "answer": "No: adding keeps the shape only when the two sides are already equal",
+            "method": "Test whether one successful additive case makes a general rule",
+            "category": "Conceptual",
+            "question": "Adding 4 to both sides of a 6 by 6 square gives a 10 by 10 square, and the shape is preserved. Does that show adding works in general?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test whether one successful additive case makes a general rule",
+              "mandatory_learn": true
+            },
+            "checkpoint": "One case where a wrong rule happens to work does not make it a rule.",
+            "difficulty": "Hard",
+            "misconception": "Generalising from the square, where adding equal amounts happens to leave the ratio at 1 to 1.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Scaling both directions by the same factor keeps the ratio of the sides.",
+              "4 times 2 is 8.",
+              "The height takes the same factor, so the shape survives the change."
+            ],
+            "question": "A 4 by 6 figure is scaled by 2 in both directions. What is its new width?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale both sides of a figure by a common factor and give the new width"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Scaling both directions by the same factor keeps the ratio of the sides.",
+              "5 times 3 is 15.",
+              "The height takes the same factor, so the shape survives the change."
+            ],
+            "question": "A 5 by 3 figure is scaled by 3 in both directions. What is its new width?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale both sides of a figure by a common factor and give the new width"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Scaling both directions by the same factor keeps the ratio of the sides.",
+              "7 times 4 is 28.",
+              "The height takes the same factor, so the shape survives the change."
+            ],
+            "question": "A 7 by 2 figure is scaled by 4 in both directions. What is its new width?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale both sides of a figure by a common factor and give the new width"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 28,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "28"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Scaling both directions by the same factor keeps the ratio of the sides.",
+              "3 times 5 is 15.",
+              "The height takes the same factor, so the shape survives the change."
+            ],
+            "question": "A 3 by 8 figure is scaled by 5 in both directions. What is its new width?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale both sides of a figure by a common factor and give the new width"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Scaling both directions by the same factor keeps the ratio of the sides.",
+              "6 times 2 is 12.",
+              "The height takes the same factor, so the shape survives the change."
+            ],
+            "question": "A 6 by 5 figure is scaled by 2 in both directions. What is its new width?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale both sides of a figure by a common factor and give the new width"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 60,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The width factor is 2 and the height factor is 3.",
+              "Shape is kept exactly when those two factors are equal.",
+              "Here they differ, so the shape changes."
+            ],
+            "question": "A 4 by 6 figure is stretched by 2 across and 3 down. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a pair of scale factors preserves the shape"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The shape changes, because the two factors are not equal."
+                },
+                {
+                  "id": "B",
+                  "text": "The shape is preserved, because both sides were multiplied by something.",
+                  "misconception": "Believing any multiplication preserves shape, whatever the two factors are."
+                },
+                {
+                  "id": "C",
+                  "text": "The shape is preserved, because the figure grew in both directions.",
+                  "misconception": "Judging shape by size rather than by the ratio of the sides."
+                },
+                {
+                  "id": "D",
+                  "text": "The shape changes, because the figure is now bigger than the grid.",
+                  "misconception": "Attaching the condition to the drawing rather than to the two factors."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The shape changes, because the two factors are not equal."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The width factor is 3 and the height factor is 3.",
+              "Shape is kept exactly when those two factors are equal.",
+              "Here they agree, so the shape is preserved."
+            ],
+            "question": "A 5 by 8 figure is stretched by 3 across and 3 down. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a pair of scale factors preserves the shape"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The shape changes, because both sides are now longer than they were.",
+                  "misconception": "Judging shape by size rather than by the ratio of the sides."
+                },
+                {
+                  "id": "B",
+                  "text": "The shape is preserved, because the two factors are equal."
+                },
+                {
+                  "id": "C",
+                  "text": "The shape changes, because the figure no longer fits its old outline.",
+                  "misconception": "Attaching the condition to the drawing rather than to the two factors."
+                },
+                {
+                  "id": "D",
+                  "text": "The shape is preserved, because the same amount was added to each side.",
+                  "misconception": "Reading a multiplication as an addition."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The shape is preserved, because the two factors are equal."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The width factor is 2 and the height factor is 5.",
+              "Shape is kept exactly when those two factors are equal.",
+              "Here they differ, so the shape changes."
+            ],
+            "question": "A 9 by 4 figure is stretched by 2 across and 5 down. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a pair of scale factors preserves the shape"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The shape is preserved, because both sides were multiplied by something.",
+                  "misconception": "Believing any multiplication preserves shape, whatever the two factors are."
+                },
+                {
+                  "id": "B",
+                  "text": "The shape is preserved, because the figure grew in both directions.",
+                  "misconception": "Judging shape by size rather than by the ratio of the sides."
+                },
+                {
+                  "id": "C",
+                  "text": "The shape changes, because the two factors are not equal."
+                },
+                {
+                  "id": "D",
+                  "text": "The shape changes, because the figure is now bigger than the grid.",
+                  "misconception": "Attaching the condition to the drawing rather than to the two factors."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The shape changes, because the two factors are not equal."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The width factor is 4 and the height factor is 4.",
+              "Shape is kept exactly when those two factors are equal.",
+              "Here they agree, so the shape is preserved."
+            ],
+            "question": "A 7 by 3 figure is stretched by 4 across and 4 down. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a pair of scale factors preserves the shape"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The shape changes, because both sides are now longer than they were.",
+                  "misconception": "Judging shape by size rather than by the ratio of the sides."
+                },
+                {
+                  "id": "B",
+                  "text": "The shape changes, because the figure no longer fits its old outline.",
+                  "misconception": "Attaching the condition to the drawing rather than to the two factors."
+                },
+                {
+                  "id": "C",
+                  "text": "The shape is preserved, because the same amount was added to each side.",
+                  "misconception": "Reading a multiplication as an addition."
+                },
+                {
+                  "id": "D",
+                  "text": "The shape is preserved, because the two factors are equal."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The shape is preserved, because the two factors are equal."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The width factor is 3 and the height factor is 2.",
+              "Shape is kept exactly when those two factors are equal.",
+              "Here they differ, so the shape changes."
+            ],
+            "question": "A 6 by 11 figure stretched by 3 across and 2 down keeps its shape.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a pair of scale factors preserves the shape"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 4 to 12.",
+              "12 divided by 4 is 3, so the width factor is 3.",
+              "The height must take that same factor or the ratio moves.",
+              "7 times 3 is 21."
+            ],
+            "question": "A 4 by 7 figure is enlarged until its width is 12. What must its height become for the shape to be kept?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the missing side of a scaled figure from the width factor"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 21,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "21"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 5 to 20.",
+              "20 divided by 5 is 4, so the width factor is 4.",
+              "The height must take that same factor or the ratio moves.",
+              "9 times 4 is 36."
+            ],
+            "question": "A 5 by 9 figure is enlarged until its width is 20. What must its height become for the shape to be kept?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the missing side of a scaled figure from the width factor"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 36,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "36"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 3 to 21.",
+              "21 divided by 3 is 7, so the width factor is 7.",
+              "The height must take that same factor or the ratio moves.",
+              "8 times 7 is 56."
+            ],
+            "question": "A 3 by 8 figure is enlarged until its width is 21. What must its height become for the shape to be kept?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the missing side of a scaled figure from the width factor"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 56,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "56"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 6 to 24.",
+              "24 divided by 6 is 4, so the width factor is 4.",
+              "The height must take that same factor or the ratio moves.",
+              "5 times 4 is 20."
+            ],
+            "question": "A 6 by 5 figure is enlarged until its width is 24. What must its height become for the shape to be kept?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the missing side of a scaled figure from the width factor"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 20,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "20"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 8 to 40.",
+              "40 divided by 8 is 5, so the width factor is 5.",
+              "The height must take that same factor or the ratio moves.",
+              "3 times 5 is 15."
+            ],
+            "question": "A 8 by 3 figure is enlarged until its width is 40. To keep the shape its height must become ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the missing side of a scaled figure from the width factor"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "15"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Adding 4 to each side gives a figure 7 wide and 12 tall.",
+              "Cross multiply: 3 times 12 is 36.",
+              "And 8 times 7 is 56.",
+              "The products differ, so the shape changes."
+            ],
+            "question": "Adding 4 to each side of a 3 by 8 figure keeps its shape.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether adding a fixed amount to both sides preserves the shape"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Adding 3 to each side gives a figure 10 wide and 10 tall.",
+              "Cross multiply: 7 times 10 is 70.",
+              "And 7 times 10 is 70.",
+              "The products agree, so the shape is kept."
+            ],
+            "question": "Adding 3 to each side of a 7 by 7 figure keeps its shape.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether adding a fixed amount to both sides preserves the shape"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Adding 6 to each side gives a figure 11 wide and 15 tall.",
+              "Cross multiply: 5 times 15 is 75.",
+              "And 9 times 11 is 99.",
+              "The products differ, so the shape changes."
+            ],
+            "question": "Adding 6 to each side of a 5 by 9 figure keeps its shape.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether adding a fixed amount to both sides preserves the shape"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Adding 5 to each side gives a figure 9 wide and 9 tall.",
+              "Cross multiply: 4 times 9 is 36.",
+              "And 4 times 9 is 36.",
+              "The products agree, so the shape is kept."
+            ],
+            "question": "A 4 by 4 figure has 5 added to each side. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether adding a fixed amount to both sides preserves the shape"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The shape is kept, because adding the same amount always keeps it.",
+                  "misconception": "Generalising from the equal sided case to every figure."
+                },
+                {
+                  "id": "B",
+                  "text": "The shape changes, because adding never keeps a shape.",
+                  "misconception": "Missing the one case where the additive move happens to work."
+                },
+                {
+                  "id": "C",
+                  "text": "The shape changes, because the figure is larger now.",
+                  "misconception": "Judging shape by size rather than by the ratio of the sides."
+                },
+                {
+                  "id": "D",
+                  "text": "The shape is kept, because this figure had equal sides to begin with."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The shape is kept, because this figure had equal sides to begin with."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Adding 2 to each side gives a figure 8 wide and 13 tall.",
+              "Cross multiply: 6 times 13 is 78.",
+              "And 11 times 8 is 88.",
+              "The products differ, so the shape changes."
+            ],
+            "question": "A 6 by 11 figure has 2 added to each side. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether adding a fixed amount to both sides preserves the shape"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The shape changes, because adding moves the ratio of the sides."
+                },
+                {
+                  "id": "B",
+                  "text": "The shape is kept, because both sides grew by the same amount.",
+                  "misconception": "Enlargement understood as adding a fixed amount to each side."
+                },
+                {
+                  "id": "C",
+                  "text": "The shape is kept, because the difference between the sides is unchanged.",
+                  "misconception": "Reading the difference as the thing a shape preserves."
+                },
+                {
+                  "id": "D",
+                  "text": "The shape changes, because the sides are now both odd numbers.",
+                  "misconception": "Looking at the kind of number rather than at the ratio."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The shape changes, because adding moves the ratio of the sides."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 4 to 12.",
+              "12 divided by 4 is 3, so the width factor is 3.",
+              "The drawn height is 19, which does not follow that factor.",
+              "7 times 3 is 21.",
+              "So a height of 21 would put the shape back."
+            ],
+            "question": "A 4 by 7 figure has been stretched to 12 by 19, which is the wrong shape. Keeping the new width, what height restores the original shape?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Repair a distorted figure by restoring the height that matches the width factor"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 21,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "21"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 5 to 20.",
+              "20 divided by 5 is 4, so the width factor is 4.",
+              "The drawn height is 26, which does not follow that factor.",
+              "6 times 4 is 24.",
+              "So a height of 24 would put the shape back."
+            ],
+            "question": "A 5 by 6 figure has been stretched to 20 by 26, which is the wrong shape. Keeping the new width, what height restores the original shape?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Repair a distorted figure by restoring the height that matches the width factor"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 24,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "24"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The width went from 3 to 18.",
+              "18 divided by 3 is 6, so the width factor is 6.",
+              "The drawn height is 50, which does not follow that factor.",
+              "9 times 6 is 54.",
+              "So a height of 54 would put the shape back."
+            ],
+            "question": "A 3 by 9 figure has been stretched to 18 by 50, which is the wrong shape. Keeping the new width, what height restores the original shape?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Repair a distorted figure by restoring the height that matches the width factor"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 54,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "54"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Compare every width against its own height, as a fraction.",
+              "The 3 by 8 figure has the smallest width for its height.",
+              "The 9 by 4 figure has the largest."
+            ],
+            "question": "Put these figures in order of how wide each one is for its own height, narrowest first: 3 by 8, 4 by 5, 5 by 6, 9 by 4.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Repair a distorted figure by restoring the height that matches the width factor"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the 3 by 8 figure",
+                  "the 4 by 5 figure",
+                  "the 5 by 6 figure",
+                  "the 9 by 4 figure"
+                ]
+              }
+            },
+            "final_answer": "the 3 by 8 figure, the 4 by 5 figure, the 5 by 6 figure, the 9 by 4 figure"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "Compare every width against its own height, as a fraction.",
+              "The 2 by 7 figure has the smallest width for its height.",
+              "The 11 by 6 figure has the largest."
+            ],
+            "question": "Put these figures in order of how wide each one is for its own height, narrowest first: 2 by 7, 3 by 5, 7 by 8, 11 by 6.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Repair a distorted figure by restoring the height that matches the width factor"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the 2 by 7 figure",
+                  "the 3 by 5 figure",
+                  "the 7 by 8 figure",
+                  "the 11 by 6 figure"
+                ]
+              }
+            },
+            "final_answer": "the 2 by 7 figure, the 3 by 5 figure, the 7 by 8 figure, the 11 by 6 figure"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A shape is kept exactly when both sides are multiplied by the same factor.",
+              "Any other move, including adding a fixed amount, changes the ratio of the sides."
+            ],
+            "question": "In one sentence, state the condition for a scaled figure to keep its shape.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition for a scaled figure to keep its shape"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "both sides are multiplied by the same factor",
+                  "multiply the width and the height by the same number",
+                  "the two scale factors are equal"
+                ]
+              }
+            },
+            "final_answer": "Both sides are multiplied by the same factor"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A shape is kept exactly when both sides are multiplied by the same factor.",
+              "Any other move, including adding a fixed amount, changes the ratio of the sides."
+            ],
+            "question": "A classmate says a figure keeps its shape whenever both of its sides are made bigger. Say what the condition actually is.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition for a scaled figure to keep its shape"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "both sides are multiplied by the same factor",
+                  "multiply the width and the height by the same number",
+                  "the two scale factors are equal"
+                ]
+              }
+            },
+            "final_answer": "Both sides are multiplied by the same factor"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A shape is kept exactly when both sides are multiplied by the same factor.",
+              "Any other move, including adding a fixed amount, changes the ratio of the sides."
+            ],
+            "question": "Complete the sentence: a scaled figure keeps its shape exactly when ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition for a scaled figure to keep its shape"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "both sides are multiplied by the same factor",
+                  "multiply the width and the height by the same number",
+                  "the two scale factors are equal"
+                ]
+              }
+            },
+            "final_answer": "Both sides are multiplied by the same factor"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A shape is kept exactly when both sides are multiplied by the same factor.",
+              "Any other move, including adding a fixed amount, changes the ratio of the sides."
+            ],
+            "question": "Which of these keep a figure's shape? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition for a scaled figure to keep its shape"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "adding the same amount to both sides",
+                  "misconception": "Enlargement read as adding rather than multiplying."
+                },
+                {
+                  "id": "B",
+                  "text": "making the figure larger in both directions by any amounts",
+                  "misconception": "Judging shape by size rather than by the ratio of the sides."
+                },
+                {
+                  "id": "C",
+                  "text": "multiplying both sides by the same factor"
+                },
+                {
+                  "id": "D",
+                  "text": "multiplying both sides by a common factor below 1"
+                },
+                {
+                  "id": "E",
+                  "text": "leaving the ratio of the two sides where it was"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "multiplying both sides by the same factor; multiplying both sides by a common factor below 1; leaving the ratio of the two sides where it was"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A shape is kept exactly when both sides are multiplied by the same factor.",
+              "Any other move, including adding a fixed amount, changes the ratio of the sides."
+            ],
+            "question": "Which of these statements about stretching a figure are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the condition for a scaled figure to keep its shape"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "two factors that are nearly equal keep the shape",
+                  "misconception": "Reading the condition as nearness instead of equality."
+                },
+                {
+                  "id": "B",
+                  "text": "a square keeps its shape when the same amount is added to both sides"
+                },
+                {
+                  "id": "C",
+                  "text": "a 3 by 5 figure loses its shape when the same amount is added to both sides"
+                },
+                {
+                  "id": "D",
+                  "text": "locking the two sliders together does not by itself prove the shape was kept"
+                },
+                {
+                  "id": "E",
+                  "text": "adding the same amount to both sides always keeps the shape",
+                  "misconception": "Generalising from the square, where the ratio happens to survive."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a square keeps its shape when the same amount is added to both sides; a 3 by 5 figure loses its shape when the same amount is added to both sides; locking the two sliders together does not by itself prove the shape was kept"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "stretches the figure horizontally and updates its width ratio",
+        "control": "Slide width scale, 0.5 to 3"
+      },
+      {
+        "effect": "stretches the figure vertically and updates its height ratio",
+        "control": "Slide height scale, 0.5 to 3"
+      },
+      {
+        "effect": "moves both factors as one, without the indicator ever trusting the lock",
+        "control": "Lock the sliders together"
+      },
+      {
+        "effect": "displays the live ratios that decide the indicator",
+        "control": "Show side ratios"
+      },
+      {
+        "effect": "checks the enlargement judgement or the condition and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the shape indicator while a prediction is still open, and never derive it from the slider lock. An indicator that trusts the lock would teach the wrong condition.",
+      "scene": "A simple figure on a unit grid with its original outline kept as a faint ghost behind the scaled version. Matching sides carry matching colours and their ratios are printed beside the figure. The shape preserved indicator sits above the figure.",
+      "layout": "Figure fills the main panel with both sliders beneath and the ratio readouts to the right on a wide frame and under the sliders on a 390 px frame. Slider handles keep a 44 px hit target.",
+      "readouts": [
+        "Both scale factors, always on screen",
+        "Every matching side ratio, live",
+        "The comparison tolerance, whenever the indicator is deciding a near case"
+      ],
+      "animations": [
+        "Stretch: the figure deforms continuously with the ghost outline held, so the distortion is measured against the original rather than remembered.",
+        "Indicator flip: the shape indicator switches the instant the ratios part, so the student can find the exact slider position where it goes.",
+        "Additive contrast: adding a fixed amount grows both sides equally in length while the ratio readout visibly moves, which separates adding from multiplying."
+      ],
+      "scale_rule": "The figure is scaled to the panel so it fits at the maximum factor of 3 with its side labels legible; the grid rescales rather than the figure overflowing."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The distortion has to be watched happening while the two side ratios part, or the equal factors condition arrives as a sentence to remember rather than as a reading taken off the picture"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A figure keeps its shape when width and height are multiplied by the same factor",
+      "Matching sides of two figures of the same shape are in the same ratio",
+      "Adding the same length to both sides changes the ratio, because that length is a larger share of the shorter side",
+      "A common factor below 1 shrinks the figure and keeps its shape"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the original and scaled side lengths out of the question text and set the two scale factors from them. If the question names a target figure, load it as a ghost without setting the sliders. The figure drawn must carry every length the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "originalSides, the starting figure",
+        "widthScale and heightScale, the two multipliers",
+        "showSideRatios, on whenever the question is about the condition"
+      ],
+      "sceneless_rule": "A general claim with no figure in it ('why does adding to each side not keep the shape?') has nothing to stretch. Render an authored, self consistent case that exhibits the claim, in this tool a 3 by 5 figure with 2 added to each side beside the same figure scaled by 2, with both ratios printed, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "widthScale",
+        "step": 0.1,
+        "type": "number",
+        "range": "0.5 to 3",
+        "affects": "the horizontal stretch and the width side ratio",
+        "default": 1
+      },
+      {
+        "name": "heightScale",
+        "step": 0.1,
+        "type": "number",
+        "range": "0.5 to 3",
+        "affects": "the vertical stretch and the height side ratio",
+        "default": 1
+      },
+      {
+        "name": "slidersLocked",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the two factors move together",
+        "default": false
+      },
+      {
+        "name": "showSideRatios",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the deciding ratios are printed",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S3.T3.C10",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the figure's starting width and height, and predict whether widening it alone will keep its shape. 2. Move the width factor on its own and watch the two side ratios part. 3. Compare the indicator with the prediction you committed. 4. Move the height factor until the two factors agree, and watch the indicator come back on. 5. Set both factors below 1 and check whether shrinking behaves any differently. 6. Add the same amount to both sides instead of multiplying, and read what happens to the ratio. 7. State the condition for a figure to keep its shape, and let the tool test it at a matching pair and a non matching pair. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M1.S3.T3.C10.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S3.T3.C10.2D1', toolKey: 'scale_figure_stretcher' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S3.T3.C10.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "M1.S2.T2.C5.2D1",
+  "type": "2d_tool",
+  "title": "Equal Distance Finder",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Equal Distances: the Perpendicular Bisector). Slide P. Find points equally far from X and Y. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_pb_locus",
+  "tool_name": "Equal Distance Finder",
+  "concept_id": "M1.S2.T2.C5",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Equal Distance Finder. Slide P. Find points equally far from X and Y. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Every point that is the same distance from X and Y lies on one straight line: the perpendicular bisector of XY. The student discovers the line by placing points, not by being told.",
+    "title": "Equal Distance Finder",
+    "screen": "A segment XY on a grid; a draggable point P with live distances PX and PY; a Drop button that leaves a dot where PX equals PY; a toggle that draws the line through the dropped dots and marks its angle with XY.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_pb_locus",
+    "feedback": [
+      "A dropped dot where PX and PY differ is refused, with both distances shown in red.",
+      "When five dots line up, the line appears and the right angle mark flashes at the midpoint.",
+      "A point off the line shows which of X and Y it is nearer to."
+    ],
+    "done_when": "Six challenges done, with the line drawn and the 90° named.",
+    "challenges": [
+      "XY of 6 cm: drop five equal-distance points.",
+      "Find the equal-distance point that lies on XY itself (the midpoint).",
+      "Find two equal-distance points 5 cm from X and Y (one on each side).",
+      "XY turned slanting: drop equal-distance points again.",
+      "Test a point 4 cm from X and 5 cm from Y: is it on the line?",
+      "Say the angle between the line and XY (90°)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What must be true of PX and PY for a dot to be accepted?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Find the midpoint first, then look for equal-distance points straight above and below it."
+      },
+      {
+        "rung": "specific",
+        "text": "Keep P on the line through the midpoint at a right angle to XY and watch the two distances."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "All equal-distance points lie on the perpendicular bisector: through the midpoint, at 90° to XY."
+      }
+    ],
+    "shared_state": [
+      "X",
+      "Y",
+      "P",
+      "PX",
+      "PY",
+      "dots",
+      "lineShown",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Drag P until PX and PY read the same, then drop a dot.",
+      "Drop at least five such dots, above and below XY.",
+      "Predict the shape the dots make before turning on the line.",
+      "Check where the line meets XY and the angle it makes."
+    ],
+    "misconceptions": [
+      "M_EQUIDISTANT_OFF",
+      "M_MIDPOINT_ONLY"
+    ],
+    "tool_questions": [
+      "XY of 6 cm: drop five equal-distance points.",
+      "Find the equal-distance point that lies on XY itself (the midpoint).",
+      "Find two equal-distance points 5 cm from X and Y (one on each side).",
+      "XY turned slanting: drop equal-distance points again.",
+      "Test a point 4 cm from X and 5 cm from Y: is it on the line?",
+      "Say the angle between the line and XY (90°)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S2.T2.C5",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Every point that is the same distance from X and Y lies on one straight line: the perpendicular bisector of XY. The student discovers the line by placing points, not by being told.",
+  "toolId": "M1.S2.T2.C5.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S2.T2.C5.2D1', toolKey: 'equal_distance_finder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S2.T2.C5.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

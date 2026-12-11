@@ -1,0 +1,299 @@
+{
+  "id": "M2.S11.T11.C56.2D1",
+  "type": "2d_tool",
+  "title": "Pull Them Apart",
+  "context": "Class 7 NCERT Ganita Prakash ch 9 Geometric Twins (Triangles from their sides). Same facts, two triangles. Are they twins? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "geometry_explorer",
+  "tool_id": "tool_pull_them_apart",
+  "tool_name": "Pull Them Apart",
+  "concept_id": "M2.S11.T11.C56",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Pull Them Apart. Same facts, two triangles. Are they twins? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "doer": "PQ, the angle at P and the side from Q are given. The child slides Q to set PQ, turns the ray to the angle, pulls the pencil out to the radius and swings the arc from Q. Then the child drops R and S where the arc meets the ray, lays triangle PQS on PQR and answers a question. Round 5 is an arc that misses the ray. Round 6 lets the child choose the radius.",
+    "flow": [
+      "Guess",
+      "Do",
+      "See",
+      "Check"
+    ],
+    "tasks": [
+      "Slide Q to PQ = 6 cm. Turn the ray to 30 degrees. Draw an arc of 4 cm from Q. Drop R and S. Are PQR and PQS congruent?",
+      "PQ = 5 cm, angle 40 degrees, arc 4 cm. Which sides are not equal in the two triangles?",
+      "PQ = 6 cm, angle 45 degrees, arc 5 cm. Which two sides make the angle at P?",
+      "PQ = 4 cm, angle 35 degrees, arc 5 cm. Mark every meeting point. How many triangles can you make?",
+      "PQ = 6 cm, angle 30 degrees, arc 2 cm. How many triangles? Why does the arc miss the ray?",
+      "PQ = 6 cm, angle 40 degrees. Choose an arc radius that gives two triangles. Are the triangles always twins?"
+    ],
+    "family": "construction",
+    "screen": [
+      "A white stage inside a marigold frame with a cream cloth, in the shared Viral_V3 shell: header with points, hint, sound and home; task card with Check; message pill; step dots.",
+      "Build step: a ruler with the base PQ and a draggable Q; the ray from P with a draggable dot that shows its angle; a compass whose pencil is dragged in or out for the radius, and swung to draw the arc from Q.",
+      "Place step: two draggable points R and S that snap to where the arc meets the ray; then triangle PQS can be dragged onto triangle PQR to compare them.",
+      "Pick step: the finished figure beside the answer buttons."
+    ],
+    "minimal": false,
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_pull_them_apart",
+    "feedback": [
+      {
+        "text": "Right! Same facts, but not twins.",
+        "state": "round 1 answered: not congruent"
+      },
+      {
+        "text": "Right! The third sides are different.",
+        "state": "round 2 answered: PR and PS are not equal"
+      },
+      {
+        "text": "Right! ∠P is not between PQ and QR.",
+        "state": "round 3 answered: PQ and PR make the angle at P"
+      },
+      {
+        "text": "Right! The arc meets the ray once.",
+        "state": "round 4 answered: one triangle"
+      },
+      {
+        "text": "Right! The arc never meets the ray.",
+        "state": "round 5 answered: none"
+      },
+      {
+        "text": "Right! SSA can make two shapes.",
+        "state": "round 6 answered: not always twins"
+      },
+      {
+        "text": "On the ray, but not on the arc.",
+        "state": "a dropped point is on the ray only"
+      },
+      {
+        "text": "On the arc, but not on the ray.",
+        "state": "a dropped point is on the arc only"
+      },
+      {
+        "text": "Behind P. The ray starts at P.",
+        "state": "a dropped point is behind P"
+      },
+      {
+        "text": "The angle reads 25°. It must be 30°.",
+        "state": "Check pressed with the wrong angle (the numbers change per round)"
+      }
+    ],
+    "handover": "Same PQ, same angle at P, same side from Q: build it, mark every place the arc meets the ray, and tell me afterwards whether the two triangles are twins.",
+    "one_idea": "Two sides and an angle that is NOT between them (SSA) do not fix a triangle: the arc can meet the ray in two places, giving two different triangles with the same three facts.",
+    "done_when": "All six rounds are completed with the ray, the arc and the meeting points built, and the question of each round answered correctly.",
+    "free_play": "None. The six rounds are the whole tool; round 6 lets the child choose the arc radius.",
+    "invariant": "The arc is the set of points exactly the given side-length from Q, so it can meet the ray only where that distance meets the ray: twice if the side is between PQ times sin(angle) and PQ, once if it is longer than PQ, not at all if it is shorter than that distance.",
+    "placement": {
+      "beat": "Do",
+      "where": "practice concept of the topic, after the teaching"
+    },
+    "challenges": [
+      "Slide Q to PQ = 6 cm. Turn the ray to 30 degrees. Draw an arc of 4 cm from Q. Drop R and S. Are PQR and PQS congruent?",
+      "PQ = 5 cm, angle 40 degrees, arc 4 cm. Which sides are not equal in the two triangles?",
+      "PQ = 6 cm, angle 45 degrees, arc 5 cm. Which two sides make the angle at P?",
+      "PQ = 4 cm, angle 35 degrees, arc 5 cm. Mark every meeting point. How many triangles can you make?",
+      "PQ = 6 cm, angle 30 degrees, arc 2 cm. How many triangles? Why does the arc miss the ray?",
+      "PQ = 6 cm, angle 40 degrees. Choose an arc radius that gives two triangles. Are the triangles always twins?"
+    ],
+    "ai_operates": false,
+    "shared_state": {
+      "fields": [
+        "baseCm",
+        "angleDeg",
+        "radiusCm",
+        "arcDrawn",
+        "meetingPoints",
+        "pointsPlaced"
+      ]
+    },
+    "predict_first": "The arc from Q can cross the ray. Before you draw it, how many places do you think they meet?",
+    "values_policy": "Lesson values allowed",
+    "after_question": "When did the arc meet the ray twice, once, and not at all?",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the rounds above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "challenge_cards": [
+      {
+        "n": 1,
+        "card": "PQ = 6 cm, angle 30 degrees, arc 4 cm.",
+        "figures": "Two meeting points R and S on the ray.",
+        "expected": "Not congruent: two different triangles with the same three facts.",
+        "book_link": "two sides and an angle that is not between them",
+        "impossible": false
+      },
+      {
+        "n": 2,
+        "card": "PQ = 5 cm, angle 40 degrees, arc 4 cm.",
+        "figures": "Two meeting points R and S.",
+        "expected": "PR and PS are not equal.",
+        "book_link": "two sides and an angle that is not between them",
+        "impossible": false
+      },
+      {
+        "n": 3,
+        "card": "PQ = 6 cm, angle 45 degrees, arc 5 cm.",
+        "figures": "Two meeting points R and S.",
+        "expected": "PQ and PR make the angle at P.",
+        "book_link": "the included angle",
+        "impossible": false
+      },
+      {
+        "n": 4,
+        "card": "PQ = 4 cm, angle 35 degrees, arc 5 cm.",
+        "figures": "One meeting point on the ray; the other lies behind P.",
+        "expected": "One triangle.",
+        "book_link": "when the side is longer than PQ",
+        "impossible": false
+      },
+      {
+        "n": 5,
+        "card": "PQ = 6 cm, angle 30 degrees, arc 2 cm.",
+        "figures": "The arc misses the ray; Q is 3 cm from the ray.",
+        "expected": "No triangle: the side is too short to reach the ray.",
+        "book_link": "when the side is too short",
+        "impossible": false
+      },
+      {
+        "n": 6,
+        "card": "PQ = 6 cm, angle 40 degrees, a radius of the child's choice.",
+        "figures": "A radius from 4 cm to 5.5 cm gives two meeting points (the tool allows up to 5.5 cm).",
+        "expected": "Not always twins: SSA can make two shapes.",
+        "book_link": "SSA is not a congruence rule",
+        "impossible": false
+      }
+    ],
+    "impossible_cards": [],
+    "student_controls": [
+      {
+        "control": "Drag Q along the ruler",
+        "effect": "sets the base PQ in whole centimetres"
+      },
+      {
+        "control": "Drag the ray dot",
+        "effect": "turns the ray about P in steps of 5 degrees"
+      },
+      {
+        "control": "Drag the pencil in or out, then swing it",
+        "effect": "sets the radius and draws the arc from Q; dragging back rubs the ink out"
+      },
+      {
+        "control": "Drag R and S onto the meeting points",
+        "effect": "marks where the arc meets the ray; they snap close to a true point"
+      },
+      {
+        "control": "Drag triangle PQS onto triangle PQR",
+        "effect": "lays one triangle on the other to compare them"
+      },
+      {
+        "control": "Tap an answer, then Check",
+        "effect": "answers the question of the round"
+      }
+    ],
+    "van_hiele_required": 3,
+    "tutor_can_highlight": [
+      "ruler",
+      "ray",
+      "arc",
+      "meeting_points",
+      "triangle_pair",
+      "answer_buttons"
+    ],
+    "mode": "Rounds (no modes)"
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C56",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Drag Q along the ruler. Drag the ray dot to turn the ray. Drag the pencil in or out, then swing it to draw the arc. Drag R and S onto the points where the arc meets the ray. Drag triangle PQS onto PQR. Pick an answer, then press Check.",
+  "toolId": "M2.S11.T11.C56.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C56.2D1', toolKey: 'pull_them_apart' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C56.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

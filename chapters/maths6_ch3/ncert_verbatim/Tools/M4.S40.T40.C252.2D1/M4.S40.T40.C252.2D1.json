@@ -1,0 +1,659 @@
+{
+  "toolId": "M4.S40.T40.C252.2D1",
+  "toolKey": "tool_race_to_n_arena",
+  "title": "Race-to-N Arena",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M4.S40.T40.C252",
+  "conceptIds": [
+    "M4.S40.T40.C252"
+  ],
+  "objectiveIds": [
+    "M4.S15.T15"
+  ],
+  "description": "A board of numbered squares from 0 to the target, laid out as a snake so every square stays big enough to tap, fills the left of the stage; the right column shows the number said, the target, the move buttons (add 1 up to the largest move), a Mark safe pencil, new game, and the numbers each player has said. Phase 1 (NCERT Game #1, the game of 21, adding 1, 2 or 3): the child goes first against a computer that plays at random until the child has lost twice, then perfectly; a win counts only if the child took a safe number whenever one was in reach (1, then 5, 9, 13, 17, 21), and a loss or an unsafe win says why and asks for another game (the green rings are the answer, so they are not shown after a miss). After the winning game the child answers NCERT's two questions: which player can always win if they play correctly (the first player), then the pattern of numbers the winner should say, marked square by square with the pencil and checked (1, 5, 9, 13, 17, with 21 optional); the green rings appear only once the pattern is right. Phase 2 (NCERT Game #2, the race to 99 adding 1 to 10): the computer is perfect from the start, so the child, going first, loses; then the child answers that the second player can always win and marks the pattern 11, 22, 33, ..., 88 (99 optional). Phase 3 (end-of-chapter Figure it Out Q10, the race to 22 from 0 adding 1 to 3): win going first by adding 2, then the same two questions (the first player; 2, 6, 10, 14, 18). Phase 4 (make your own variation): set the target (10 to 100) and the largest move (2 to 10), predict whether the first or the second player can always win, then play it with either player first against the perfect computer; the green rings show the safe numbers. Two tries, then the answer: a first wrong answer says only why (an extra mark is named, a missing one is counted); a second wrong answer on the same question shows the answer, in the pill and on the board (a choice: the right one turns green and the next item opens; a pattern or a game: one working example appears small at the right end of the task card and the child makes it themselves, nothing of theirs moves). The finish is a celebration card (confetti, 'Well done!', the stars, play again); the old findings list and free play (reworked 2026-09-30) are no longer reachable from it, their code stays. One idea throughout: working backwards from the target, the safe numbers are spaced by the largest move plus one, and whoever can say them wins.",
+  "context": "CBSE Class 6, NCERT Ganita Prakash Ch.3 'Number Play', section 3.12 'Games and Winning Strategies' (book pages 71 to 72: Game #1, the game of 21; Game #2, the race to 99; making your own variations) and the end-of-chapter Figure it Out Q10 (page 73: the race to 22 from 0). The other end-of-chapter questions (Q1 to Q9) are on the chapter's other topics and belong to the sibling tools listed in ncertCoverage. Converted from the self-contained HTML build in output/maths/std6/cbse_eng_maths6_ch3_new (tool_race_to_n_arena, M4.S40.T40.C252.2D1.html); the screen is the same 1600 x 900 stage drawn by the same code, then extended for NCERT coverage (2026-09-29).",
+  "teachingNotes": [
+    "Phase 1 (game of 21, add 1 to 3): working back from 21 in steps of 4 gives the safe numbers 17, 13, 9, 5, 1. Whoever says one of them can always reach the next, because whatever the other player adds (1, 2 or 3), you add what makes 4. The first player can always win by saying 1. The computer plays at random until the child has lost twice, then perfectly; a win without keeping to the safe numbers is not accepted ('a better player would have beaten you'). Then: who can always win (the first player) and the pattern (1, 5, 9, 13, 17, 21), marked on the board.",
+    "Phase 2 (race to 99, add 1 to 10): the safe numbers are 11 apart: 11, 22, 33, ..., 88, 99. 99 is a multiple of 11, so the count back ends exactly at 0: the first player can never say a safe number first, and the second player, answering each move to make 11, always wins. The perfect computer shows it; the child names the second player and marks 11, 22, ..., 88.",
+    "Phase 3 (race to 22 from 0, add 1 to 3; end-of-chapter Q10): 22 counted back in fours gives 18, 14, 10, 6, 2. 22 is not a multiple of 4, so the first player wins by adding 2 first, then landing on 6, 10, 14, 18 and 22. NCERT's answer: 'Winning strategy is to be the first player.'",
+    "Phase 4 (your own variation): safe numbers are spaced by the largest move plus one. If the target is a multiple of (largest move + 1), the count back ends at 0 and the second player can always win; otherwise the first player can, starting with the remainder. The default 30 with largest move 4 is a second-player game (30 = 6 x 5). The prediction is judged for whatever target and move the child sets."
+  ],
+  "placement": {
+    "beat": "Explore",
+    "where": "Topic 'Games and Winning Strategies'. A self-paced lab the student plays from Start to the celebration card."
+  },
+  "modes": {
+    "order": [],
+    "note": "NO MODES, by design (the user's decision for this conversion): the tool keeps the HTML build's own flow, intro -> four steps -> celebration card. There is no ai/learn/practice/normal split, no step dots and no gotoStep. Every step can be opened directly from the step bar (the dots, bottom right)."
+  },
+  "flow": {
+    "screens": [
+      "intro",
+      "walk",
+      "finish",
+      "free"
+    ],
+    "phases": [
+      {
+        "id": "game21",
+        "kind": "win",
+        "N": 21,
+        "k": 3,
+        "first": "child",
+        "computer": "random until the child has lost twice, then perfect",
+        "items": [
+          "play",
+          "who",
+          "pattern"
+        ],
+        "answer": "first",
+        "pattern": [
+          1,
+          5,
+          9,
+          13,
+          17,
+          21
+        ],
+        "judgedKeys": [
+          "game21",
+          "game21:who",
+          "game21:pattern"
+        ]
+      },
+      {
+        "id": "race99",
+        "kind": "who",
+        "N": 99,
+        "k": 10,
+        "first": "child",
+        "computer": "perfect from the start",
+        "items": [
+          "play",
+          "who",
+          "pattern"
+        ],
+        "answer": "second",
+        "pattern": [
+          11,
+          22,
+          33,
+          44,
+          55,
+          66,
+          77,
+          88,
+          99
+        ],
+        "judgedKeys": [
+          "race99",
+          "race99:pattern"
+        ]
+      },
+      {
+        "id": "race22",
+        "kind": "win",
+        "N": 22,
+        "k": 3,
+        "first": "child",
+        "computer": "random until the child has lost twice, then perfect",
+        "items": [
+          "play",
+          "who",
+          "pattern"
+        ],
+        "answer": "first",
+        "pattern": [
+          2,
+          6,
+          10,
+          14,
+          18,
+          22
+        ],
+        "judgedKeys": [
+          "race22",
+          "race22:who",
+          "race22:pattern"
+        ]
+      },
+      {
+        "id": "design",
+        "kind": "design",
+        "N": 30,
+        "k": 4,
+        "min": 10,
+        "max": 100,
+        "kmin": 2,
+        "kmax": 10,
+        "computer": "perfect",
+        "items": [
+          "setup",
+          "predict",
+          "play"
+        ],
+        "judgedKeys": [
+          "predict"
+        ]
+      }
+    ],
+    "doneWhen": "The child wins 21 and 22 as first player, names who can always win and marks the pattern the winner says in the games of 21, 99 and 22, and predicts the winner of a game of their own.",
+    "doneWhenPhases": [
+      "game21",
+      "race99",
+      "race22",
+      "design"
+    ],
+    "finish": "The last step's button reads Finish and opens the celebration card (confetti, 'Well done!', stars from the share of judged questions right first time: 9 in a perfect run, the winning games of 21 and 22, the three who answers, the three patterns and the prediction; 90% or more gives 3 stars; a question answered after two misses counts as judged but not first time), with play again; there is no free play."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "target": "number: the number to reach (21, 99, 22, the child's own target in phase 4, 10 to 100 in free play)",
+      "maxMove": "number: the largest move (3, 10, 3, the child's own 2 to 10 in phase 4, 1 to 10 in free play)",
+      "firstPlayer": "'child' | 'comp': who started the current game",
+      "position": "number: the number said so far (0 before the first move)",
+      "history": "number[]: every number said in order, the players alternating from firstPlayer",
+      "markedSafe": "number[]: squares the child has marked with the pencil (the pattern answer while item is 'pattern')",
+      "wins": "number: games the child has won in this phase",
+      "losses": "number: games the computer has won in this phase",
+      "item": "'play' | 'who' | 'pattern': the open question in phases 1 to 3 ('play' in phase 4 and free play)",
+      "screen": "'intro' | 'walk' | 'free' (the celebration card is walk with done=true)",
+      "phaseDone": "boolean: the current phase is complete and Next is showing",
+      "done": "boolean: the celebration card is showing",
+      "lang": "'en' | 'hi' | 'gu'",
+      "startAt": "number: the number the game starts from (0 in phases 1 to 4; 0 to target - 1 in free play)",
+      "showSafe": "boolean: free play, the safe numbers are ringed on the board",
+      "alwaysWins": "'first' | 'second': which player can always win from the current target, largest move and start (first when (target - startAt) is not a multiple of largest move + 1)"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} on mount; commands sent before it are dropped. Messages go to window.parent only when the tool is framed."
+    },
+    "windowMethods": [
+      "getState() - returns the sharedState fields",
+      "start() - leaves the intro and opens phase 1",
+      "next() - after a phase is complete, moves to the next phase (or the celebration card after phase 4)",
+      "hint() - prints the next rung of the current phase's hint ladder",
+      "reset() - back to the intro, progress cleared",
+      "say(text) - prints one line in the caption bubble (the tool does not speak)",
+      "setLang(lang) - args: lang in validIds.langs; progress is kept",
+      "setParam('muted', value) - silences the sound effects"
+    ]
+  },
+  "studentControls": [
+    {
+      "control": "Move buttons 1 to the largest move (move:<m>)",
+      "effect": "on the child's turn, adds m to the number said; the computer answers after a moment"
+    },
+    {
+      "control": "Mark safe (tool:pencil), then board squares (sq:<n>)",
+      "effect": "pencil on: a tapped square gets (or loses) a pencil mark, the child's guess at a safe number"
+    },
+    {
+      "control": "new game (game:new)",
+      "effect": "after a game that did not finish the phase (a loss, or a win off the safe numbers), plays again"
+    },
+    {
+      "control": "the first player / the second player (who:first, who:second)",
+      "effect": "phases 1 to 3, after the game: which player can always win if they play correctly; a second wrong answer shows the answer (the right one turns green and the pill says it), then the pattern opens"
+    },
+    {
+      "control": "Board squares and Check (sq:<n>, pattern:check)",
+      "effect": "phases 1 to 3, after the who question: mark the pattern of numbers the winner should say, then check; the pencil is on by itself; a second wrong Check shows the numbers to mark small at the right end of the task card (the child's marks stay as they are)"
+    },
+    {
+      "control": "Target -10, -1, +1, +10 and Largest move -1, +1 (set:N:<d>, set:k:m1, set:k:p1)",
+      "effect": "phase 4: set up the game (target 10 to 100, largest move 2 to 10)"
+    },
+    {
+      "control": "the first player / the second player (pred:first, pred:second)",
+      "effect": "phase 4: predict which player can always win the game you set up; a second wrong prediction on the same setup shows the answer (green) and opens Play"
+    },
+    {
+      "control": "you / computer (play:child, play:comp)",
+      "effect": "phase 4 (after a right prediction): start the game with that player first"
+    },
+    {
+      "control": "Free play: Target -10, -1, +1, +10 (free:N:m10, free:N:m1, free:N:p1, free:N:p10) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "changes the target, 10 to 100; the game restarts at once and the answer and rings follow; at 10 or 100 the bubble says the limit"
+    },
+    {
+      "control": "Free play: Start at -10, -1, +1, +10 (free:S:m10, free:S:m1, free:S:p1, free:S:p10) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "changes the number the game starts from, 0 to target - 1; the piece moves to it and the game restarts; lowering the target pulls the start down with it"
+    },
+    {
+      "control": "Free play: Largest move -1, +1 (free:k:m1, free:k:p1) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "changes the largest move, 1 to 10; the +1..+k move buttons follow; the game restarts"
+    },
+    {
+      "control": "Free play: Goes first, you / computer (free:first:child, free:first:comp) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "chooses who moves first; the game restarts, and the computer opens after a moment when it goes first"
+    },
+    {
+      "control": "Free play: Safe numbers on / off (free:safe) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "shows or hides the green rings on the safe numbers and the line that names them; the game is not restarted"
+    },
+    {
+      "control": "Free play: random game (free:random) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "a fresh random scenario from the seeded rng: target 10 to 100, largest move 2 to 10, start 0 to 8, either player first; about a third are built so the start is a safe number (the second player wins)"
+    },
+    {
+      "control": "Free play: +1 .. +k (move:<1-maxMove>) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "on your turn adds that much to the number said; the computer answers after a moment; the game ends when someone reaches the target"
+    },
+    {
+      "control": "Free play: start over (free:again) (not reachable since the std-6 cleanup; code kept)",
+      "effect": "restarts the same target, start, largest move and first player"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "appears in the footer once a step is complete; it reads Finish on the last step and opens the celebration"
+    },
+    {
+      "control": "Step bar (the dots, bottom right) (core:phase:<0-3>)",
+      "effect": "open any step directly while a step is open (the dots give way to Next once the step is solved); that step starts fresh and its misses count again"
+    },
+    {
+      "control": "Celebration card: play again (core:again)",
+      "effect": "back to the intro"
+    },
+    {
+      "control": "Free play: back to the start (not reachable since the std-6 cleanup; code kept)",
+      "effect": "back to the intro"
+    },
+    {
+      "control": "Header: ? (hint), sound, home",
+      "effect": "hint ladder, sound effects on or off, back to the intro"
+    },
+    {
+      "control": "Keyboard",
+      "effect": "Enter starts and moves on; ? asks for a hint"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "phases": [
+      "game21",
+      "race99",
+      "race22",
+      "design"
+    ],
+    "items": [
+      "play",
+      "who",
+      "pattern"
+    ],
+    "players": [
+      "child",
+      "comp"
+    ],
+    "whoChoices": [
+      "first",
+      "second"
+    ],
+    "controls": [
+      "move:<1-10>",
+      "tool:pencil",
+      "sq:<1-target>",
+      "game:new",
+      "who:<first|second>",
+      "pattern:check",
+      "set:N:<-10|-1|1|10>",
+      "set:k:m1",
+      "set:k:p1",
+      "pred:<first|second>",
+      "play:<child|comp>",
+      "free:N:<m10|m1|p1|p10>",
+      "free:S:<m10|m1|p1|p10>",
+      "free:k:<m1|p1>",
+      "free:first:<child|comp>",
+      "free:safe",
+      "free:random",
+      "free:again",
+      "core:start",
+      "core:next",
+      "core:hint",
+      "core:sound",
+      "core:home",
+      "core:again",
+      "core:free",
+      "core:back",
+      "core:phase:<0-3>"
+    ],
+    "judgedKeys": [
+      "game21",
+      "game21:who",
+      "game21:pattern",
+      "race99",
+      "race99:pattern",
+      "race22",
+      "race22:who",
+      "race22:pattern",
+      "predict"
+    ],
+    "numericDomains": {
+      "target": {
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "integer": true,
+        "note": "phase 4 and free play (free play opens on 50); fixed at 21, 99 and 22 in phases 1 to 3"
+      },
+      "maxMove": {
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "integer": true,
+        "note": "phase 4 takes 2 to 10, free play 1 to 10; fixed at 3, 10 and 3 in phases 1 to 3"
+      },
+      "move": {
+        "min": 1,
+        "max": "maxMove (and no more than target - position)",
+        "integer": true
+      },
+      "markedSquare": {
+        "min": 1,
+        "max": "target",
+        "integer": true
+      },
+      "startAt": {
+        "min": 0,
+        "max": "target - 1",
+        "step": 1,
+        "integer": true,
+        "note": "free play only (opens on 0); the number the game starts from, 0 in phases 1 to 4"
+      }
+    }
+  },
+  "answerKey": {
+    "rule": "A number x is safe when target - x is a multiple of (largest move + 1): whoever says it can always reach the next safe number, and so the target, whatever the other player adds. The first player can always win exactly when the target is not a multiple of (largest move + 1); the first move is then target mod (largest move + 1). Otherwise the second player can always win.",
+    "game21": "Who can always win: the first player. Pattern: 1, 5, 9, 13, 17, 21 (first move 1). The phase's game counts only when the child wins going first and says a safe number whenever one is in reach.",
+    "race99": "Who can always win: the second player (99 = 9 x 11). Pattern: 11, 22, 33, 44, 55, 66, 77, 88, 99.",
+    "race22": "Who can always win: the first player. Pattern: 2, 6, 10, 14, 18, 22 (first move 2). NCERT answer section, end-of-chapter Q10: 'Winning strategy is to be the first player.'",
+    "design": "Judged for whatever the child sets: 'first' when target mod (largest move + 1) is not 0, else 'second'. The default 30 with largest move 4 is 'second' (30 = 6 x 5; safe numbers 5, 10, 15, 20, 25, 30).",
+    "patternCheck": "Accepted exactly when every safe number below the target is marked and no other square is (the target itself may be marked or not): game21 {1, 5, 9, 13, 17} (+21), race99 {11, 22, ..., 88} (+99), race22 {2, 6, 10, 14, 18} (+22). An extra mark is named ('3 is not one of them'); a missing one is counted ('1 more to mark').",
+    "finishQuestion": "Race to 50 adding 1 to 5: the first player can always win, saying 2 first, then 8, 14, 20, 26, 32, 38, 44, 50 (free play opens on exactly this game).",
+    "verifiedBy": "A full game-tree search (the player to move from x wins if some move reaches the target or leaves the other player a losing total) for 21/3, 99/10, 22/3, 30/4 and 50/5, and for every target 10 to 100 with every largest move 1 to 10: the tool's rule and safe numbers agree with the tree in every case. NCERT's answer section gives only Q10 for this section ('to be the first player'), which agrees. The play-through (real pointer input, en/hi/gu) accepts each answer first time and keeps each wrong one open with its reason."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "comparison": "exact integer equality; the pattern is compared as a set"
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "{ toolId, toolKey }"
+    },
+    {
+      "name": "phase_start",
+      "when": "a phase opens",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "phase_done",
+      "when": "a phase is complete (progress only, NOT terminal)",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "finished",
+      "when": "the celebration card opens (the last step's Finish button)",
+      "detail": "{ toolId, mediaId, doneId, score, maxScore, correctFirstTry, itemsAnswered, stars }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S40.T40.C252.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "reaching the celebration card (the last step's Finish button); emitted at most once per mount, even after play again"
+  },
+  "mathFacts": [
+    "In a race where each turn adds 1 up to k, the safe numbers are the target, then every (k + 1) counting back: whoever says one can always say the next.",
+    "Game of 21 adding 1 to 3: safe numbers 1, 5, 9, 13, 17, 21. The first player wins by saying 1, then answering each move to make 4.",
+    "Race to 99 adding 1 to 10: safe numbers 11, 22, ..., 99. 99 is a multiple of 11, so the second player can always win, answering each move to make 11.",
+    "Race to 22 from 0 adding 1 to 3: safe numbers 2, 6, 10, 14, 18, 22. The first player wins by adding 2 first.",
+    "If the target is a multiple of (largest move + 1), the second player can always win; otherwise the first player can."
+  ],
+  "notes": [
+    "Converted from output/maths/std6/cbse_eng_maths6_ch3_new/M4.S40.T40.C252.2D1/M4.S40.T40.C252.2D1.html (built from _core/core.js + _src/tool_race_to_n_arena.js + .data.json). The layout, colours, type tokens, controls, sounds, hints, stars, finish card and free play are that page's own code (the whole Number Play core, ported), run inside the TSX on a React-owned <svg>, one instance per mount.",
+    "Embedded font: the DejaVu Sans subset the HTML page used, as a data: URI, so measured widths match; Hindi and Gujarati fall through to Noto Sans Devanagari / Noto Sans Gujarati. Digits stay Latin in every language.",
+    "Voice removed (the user's decision): no speech synthesis and no voice toggle; every line is printed in the caption bubble as the page did with voice off, and the bubble is no longer tappable. Sound effects stay: the header sound toggle, props.muted and setParam('muted').",
+    "Not in this tool, deliberately: modes, step dots, gotoStep, a question bank, pictures (the players are a blue and a vermillion dot and the words You and Computer; no person is drawn, so no imagePrompts). The HTML build's test hooks (#test, #phase=, #screen=, #stress=, window.__tool, the tool's check and stress) are dropped; the postMessage command bus is kept.",
+    "Equivalence (stage 1, before the NCERT changes): the tool's perfect run played side by side against the original page gave the same text nodes (content, x, y, size, weight, fill, anchor) and the same shapes on all 9 screens at 844x390, 1366x768 and 1920x1080; the only differences are the header icons (the voice button is gone, the hint '?' moved from x 1300 to 1380) and the two UI rules below.",
+    "2026-09-29 NCERT coverage: after the games of 21, 99 and 22 the child now answers NCERT's 'Which player can always win if they play correctly?' and 'What is the pattern of numbers that the winning player should say?' (marked on the board, checked as a set). The green rings of the safe numbers now appear after the pattern is right rather than straight after a winning game (a lost or unsafe game still shows them). The race-to-99 finding was shortened: the original's finish card cut it after 'up to'. The free-play line was shortened so it keeps inside its card at 844x390.",
+    "2026-09-29 UI rules: no letterbox bars (the viewBox takes the frame's shape; the ground colour fills the extra room) and every step is clickable (step bar segments, intro chips including the number badge, and from the finish card).",
+    "Free Play reworked 2026-09-30 (educator feedback): every key parameter is always on screen and directly editable (target 10 to 100 with -10/-1/+1/+10, start 0 to target - 1 with the same four buttons, largest move 1 to 10 with -1/+1, who goes first), and any change starts a fresh game at once while the answer follows it: a card says which player can always win (and whether that is you), the board rings the safe numbers (toggle on/off), and the first number to say is named. The game gained a start number (the piece begins at the start; the safe numbers are the multiples of largest move + 1 back from the target that are at or after it, and the start itself is ringed when it is one). One 'random game' button draws a new scenario from the seeded rng, a third of them built so the second player wins. Limits are named in the bubble when hit. The pencil is gone from free play (the toggle replaces it). Phases 1 to 4 are unchanged (the shared game code only gained the start number and a per-game token on the computer's reply).",
+    "Std-6 kid cleanup and two tries (2026-10-02): white page, flat buttons, the step bar is a row of dots at the bottom right (any dot opens that step) beside a one-line caption pill, no kicker pill on the task card, and the intro is the name, the snake board 0 to 21 drawn large (two rows of 11, hops that land on 2, 4 and 7 so no safe number is picked out), one line ('Race the computer to 21. Can you find how to win?') and Start. The task card names the task the child is on: the game, then 'Who can always win the game of 21?', then 'Which numbers should the winner say?'. The caption says what to DO (tap 1, 2 or 3 to add; tap the player who can always win; tap the squares you think are safe, then Check; tap + or - to set your game) and never repeats the card title; step 1 opens with the rule, the instruction and the Mark safe cue. No text wraps in English, Hindi or Gujarati (the caption with and without the hint chip and the red cross, task card, buttons, the history rows, whose oldest numbers drop behind '...'); a closing lesson is up to three one-line sentences (learned, learned2, learned3). The working area runs down to y 806 (board squares up to 132 units, one number size for the whole board; the right column ends by y 784, clear of the progress line over the dots, and the set-up column was re-spaced). The green rings and the safe numbers are the answer, so a lost game or a win off the safe numbers no longer rings them. Two tries, then the answer, per question: the 1st wrong answer says only why (hint rung 1 never names a safe number); the 2nd on the same question shows the answer. A choice (which player can always win, the prediction) says it in the pill and turns the right choice green (who: the pattern opens after 2.4 s; prediction: Play opens). A pattern or a game shows ONE working example (the numbers the winner says) small at the right end of the task card with 'Here is one way, on the right. Now ... yourself.'; the child makes it, their marks and moves are never touched, the question completes when they do, and the example goes. A new game clears the miss line, so the replay is narrated again. Misses are counted per question and start again when a step is opened (the prediction's also when the target or the largest move changes). A question answered after two misses counts as judged but not right first time. The last step's button reads Finish and opens the celebration card (confetti, 'Well done!', the stars, play again); the old findings list and free play code are kept but unreachable."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "3.12 'Here is a famous game called 21. Play it with a classmate. Then try it at home with your family!'",
+      "where": "game21 (the computer stands in for the classmate); free play for as many games as wanted"
+    },
+    {
+      "item": "3.12 Game #1 (game of 21: the first player says 1, 2 or 3; then add 1, 2 or 3; first to reach 21 wins): play it several times, 'Are you starting to see the winning strategy?'",
+      "where": "game21 (play against the computer, Mark safe pencil, safe numbers ringed after each game; replay until won on the safe numbers); free play"
+    },
+    {
+      "item": "3.12 Game #1: 'Which player can always win if they play correctly?'",
+      "where": "game21 (who question)",
+      "answer": "the first player"
+    },
+    {
+      "item": "3.12 Game #1: 'What is the pattern of numbers that the winning player should say?'",
+      "where": "game21 (mark the pattern, Check)",
+      "answer": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21
+      ]
+    },
+    {
+      "item": "3.12 Game #2 (race to 99: say a number from 1 to 10, then add 1 to 10; first to reach 99 wins): play it several times, 'figure out the corresponding winning strategy'",
+      "where": "race99 (play first against the perfect computer); free play (target 99, largest move 10, computer first, to win as the second player)"
+    },
+    {
+      "item": "3.12 Game #2: 'Which player can always win?'",
+      "where": "race99 (who question)",
+      "answer": "the second player"
+    },
+    {
+      "item": "3.12 Game #2: 'What is the pattern of numbers that the winning player should say this time?'",
+      "where": "race99 (mark the pattern, Check)",
+      "answer": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ]
+    },
+    {
+      "item": "3.12 'Make your own variations of this game: decide how much one can add at each turn and the winning number, play several times, figure out the winning strategy and which player can always win'",
+      "where": "design (set target and largest move, predict the winner, play) and free play",
+      "answer": "second player when the target is a multiple of (largest move + 1), otherwise first"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q10: 'Starting with 0, players alternate adding numbers between 1 and 3. The first person to reach 22 wins. What is the winning strategy now?'",
+      "where": "race22 (win going first, who question, mark the pattern)",
+      "answer": "be the first player: add 2 first, then say 6, 10, 14, 18, 22 (NCERT: 'to be the first player')"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q1 (supercells, swap two digits)",
+      "where": "not in this tool: Supercell Builder (M1.S4.T4.C22.2D1)"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q2 (Kaprekar rounds for your year of birth)",
+      "where": "not in this tool: Kaprekar Machine (M3.S19.T19.C100.2D1)"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q3 (5-digit numbers between 35,000 and 75,000 with all digits odd)",
+      "where": "not in this tool: a place-value question, not a game (no sibling source names it)"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q4 and Q5 (estimate holidays in a year; litres in a mug, a bucket, a tank)",
+      "where": "not in this tool: estimation, Estimate Builder (M4.S32.T32.C187.2D1)"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q6 (one 5-digit and two 3-digit numbers summing to 18,670)",
+      "where": "not in this tool: Digit-Count Lab (M3.S24.T24.C140.2D1)"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q7 (a number pattern summing to a number between 210 and 390)",
+      "where": "not in this tool: Group-and-Sum Board (M3.S27.T27.C171.2D1)"
+    },
+    {
+      "item": "End-of-chapter Figure it Out Q8 and Q9 (Collatz for powers of 2 and for 100)",
+      "where": "not in this tool: Collatz Path Explorer (M3.S30.T30.C180.2D1)"
+    },
+    {
+      "item": "Finish-card question (not NCERT): race to 50 adding 1 to 5",
+      "where": "free play (opens on exactly this game)",
+      "answer": "first player, saying 2 first"
+    }
+  ],
+  "freePlay": {
+    "status": "Not reachable since the std-6 cleanup (2026-10-02): the celebration card has no free play button. The code and the controls below are kept.",
+    "opensOn": "target 50, largest move 5, start 0, you first, safe numbers shown: the finish card's question (the first player wins, saying 2 first)",
+    "judged": false,
+    "parameters": [
+      {
+        "id": "target",
+        "label": "Target",
+        "controls": [
+          "free:N:m10",
+          "free:N:m1",
+          "free:N:p1",
+          "free:N:p10"
+        ],
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "limit": "ui.limN on screen and the value turns warm"
+      },
+      {
+        "id": "startAt",
+        "label": "Start at",
+        "controls": [
+          "free:S:m10",
+          "free:S:m1",
+          "free:S:p1",
+          "free:S:p10"
+        ],
+        "min": 0,
+        "max": "target - 1",
+        "step": 1,
+        "default": 0,
+        "limit": "ui.limS on screen; lowering the target pulls the start down to target - 1"
+      },
+      {
+        "id": "maxMove",
+        "label": "Largest move",
+        "controls": [
+          "free:k:m1",
+          "free:k:p1"
+        ],
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 5,
+        "limit": "ui.limK on screen"
+      },
+      {
+        "id": "firstPlayer",
+        "label": "Goes first",
+        "controls": [
+          "free:first:child",
+          "free:first:comp"
+        ],
+        "values": [
+          "child",
+          "comp"
+        ],
+        "default": "child"
+      },
+      {
+        "id": "showSafe",
+        "label": "Safe numbers: on / off",
+        "controls": [
+          "free:safe"
+        ],
+        "values": [
+          true,
+          false
+        ],
+        "default": true
+      }
+    ],
+    "newCombination": {
+      "control": "free:random",
+      "rule": "seeded rng (NP.rint): largest move 2 to 10, start 0 to 8, target 10 to 100 (one time in three chosen so target - start is a multiple of largest move + 1), first player either; never Math.random"
+    },
+    "clear": {
+      "control": "free:again",
+      "effect": "start over with the same setup"
+    },
+    "game": {
+      "controls": "move:<1-maxMove> (buttons +1 .. +k)",
+      "computer": "perfect: it says the safe number whenever one is in reach, otherwise a random move",
+      "restart": "any parameter change (except the safe toggle) starts a fresh game at once; a computer reply is tied to the game that scheduled it, so rapid changes never stack moves"
+    },
+    "liveOutputs": [
+      {
+        "id": "alwaysWins",
+        "where": "the card above the controls",
+        "rule": "the first player when (target - start) is not a multiple of largest move + 1, else the second; followed by 'That is you' or 'That is the computer' for the chosen first player"
+      },
+      {
+        "id": "safeNumbers",
+        "where": "green rings on the board (toggle free:safe)",
+        "rule": "every x from the start to the target with (target - x) a multiple of largest move + 1; the start itself is ringed when it is one (then the second player wins)"
+      },
+      {
+        "id": "gap",
+        "where": "the line under the answer",
+        "rule": "safe numbers are (largest move + 1) apart"
+      },
+      {
+        "id": "firstNumber",
+        "where": "the line under the answer, when the first player wins",
+        "rule": "start + (target - start) mod (largest move + 1)"
+      },
+      {
+        "id": "position",
+        "where": "Number said",
+        "rule": "the last number said; equals the start before the first move"
+      },
+      {
+        "id": "history",
+        "where": "You / Computer card",
+        "rule": "the numbers each player has said"
+      }
+    ],
+    "removedFromFreePlay": "the pencil (Mark safe) and its marks: the safe-numbers toggle replaces it, since nothing is judged here"
+  }
+}

@@ -1,0 +1,2712 @@
+{
+  "id": "M5.S20.T20.C129.2D1",
+  "type": "2d_tool",
+  "title": "Power Comparison Duel",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Powers of 10). Two power cards face off. Pick the larger. Say why. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_power_comparison_duel",
+  "tool_name": "Power Comparison Duel",
+  "concept_id": "M5.S20.T20.C129",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Power Comparison Duel. Two power cards face off. Pick the larger. Say why. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 deals 2 to the 10 against 10 to the 3 with both values HIDDEN and asks which is larger and how the class knows. Beat 2 takes the committed reason and applies it, rewriting both cards onto a common footing. Beat 3 reveals both values, so the reason is seen to have decided the duel before the arithmetic did. The agent advances with next() / prev() / gotoStep and can compose a beat with dealPair, chooseReason, revealValues and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item deals its own pair, shows the question, then reveals the reason, the rewrite and both values together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student deals any pair in range, picks and reasons freely, and reveals the values whenever they choose. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each dealing its own pair. Pick the larger card and choose the reason that settles it. Scored on the reason, with a star finish and a Review phase that walks every item showing the student's pick, the student's reason, the valid reasons and both values."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class backs the card with the bigger base without computing either value, and both cards stay face down until a reason is given",
+      "setting": "A plain working ground with two power cards dealt side by side, their value panels blank, and a list of reasons beneath them",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's pick, the student's reason, the valid reasons, and both values."
+      },
+      "whatYouLearned": [
+        "With a shared base the larger exponent wins, and with a shared exponent the larger base wins",
+        "Rewriting a card onto a common footing turns a comparison into ordinary size",
+        "A bigger base on its own is not evidence about which value is larger"
+      ]
+    },
+    "inputs": [
+      "the two power cards, each a base and an exponent",
+      "which card the student picked as larger",
+      "the reason tag the student chose"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict and say why",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict and say why",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a pick and a reason while both values are still hidden",
+        "onScreen": "Two power cards dealt side by side, each showing a base and a raised exponent in large type with a blank value panel beneath. The picked card lifts and takes the primary accent. A reason list sits below, and a scoreboard of reasons used runs along the side. Predict: 2 to the 10 and 10 to the 3 are dealt with both values HIDDEN. The class commits which is larger and how they know, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both cards in power form, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Apply the reason"
+        ],
+        "title": "Apply the reason",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch a card rewrite until a base or an exponent is shared and the comparison becomes one of single numbers",
+        "onScreen": "The two cards, the reason list, the scoreboard, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Apply the reason: the committed reason is used, rewriting both cards onto a common base or exponent so the comparison becomes one of single numbers.",
+        "animation": "Rewrite: when a reason applies, one card transforms into its rewritten form over 320 ms with the shared base or exponent lighting up, which is the reason made visible.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The committed pick and the chosen reason, once each is made; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Reveal both values"
+        ],
+        "title": "Reveal both values",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the values arrive together and find that the reason had already settled it",
+        "onScreen": "The two cards, the reason list, the scoreboard, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Reveal: both values appear, 1024 against 1000, and the reason is seen to have settled the duel before the arithmetic was done.",
+        "animation": "Reveal: both value panels fill at the same instant so neither is read first, and the deciding field stays highlighted behind them.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The reasons used so far, as a record of method rather than of pace; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "Which card is larger, 2 to the power 7 or 5 to the power 3? A student picks 5 to the power 3 because 5 is the bigger base."
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A bigger base is not by itself evidence about the value of a card.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the dealt pair, the question, then the reason, the rewrite and both values together.",
+        "animation": "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The bases differ and the exponents differ, so neither number alone decides. | 2 to the power 7 is 128. | 5 to the power 3 is 125. | So the smaller base wins here, and the bigger base reading has it backwards. Answer: 2 to the power 7, at 128 against 125"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Which card is larger, 2 to the power 8 or 4 to the power 4?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Equal is a legitimate outcome, because two different writings can name one value.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the dealt pair, the question, then the reason, the rewrite and both values together.",
+        "animation": "Rewrite: when a reason applies, one card transforms into its rewritten form over 320 ms with the shared base or exponent lighting up, which is the reason made visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 4 can be rewritten as 2 to the power 2, so both cards can share a base. | That makes the second card 2 to the power 2, all raised to the power 4. | The exponents multiply, and 2 times 4 is 8. | Both cards are now 2 to the power 8, so neither is larger. Answer: Neither: both are 2 to the power 8, that is 256"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "When does the bigger exponent settle a duel, and when does the bigger base settle it?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Each shortcut needs a shared field, and without one neither number in a card is evidence.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the dealt pair, the question, then the reason, the rewrite and both values together.",
+        "animation": "Reveal: both value panels fill at the same instant so neither is read first, and the deciding field stays highlighted behind them.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: With the same base, the card with the bigger exponent holds more factors, so it is larger. | With the same exponent, the card with the bigger base has larger factors, so it is larger. | With neither field shared, one card must be rewritten before anything follows. | 3 to the power 4 is 81 and 2 to the power 5 is 32, so there the smaller exponent wins. Answer: The exponent decides on a shared base and the base decides on a shared exponent; otherwise rewrite first"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "Which is larger, 3 to the power 5 or 5 to the power 3, and is there a rewrite that settles it?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Some pairs have no common footing, and saying so is the method rather than a failure.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the dealt pair, the question, then the reason, the rewrite and both values together.",
+        "animation": "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Neither 3 nor 5 is a whole number power of the other, so no common base exists. | The exponents 5 and 3 differ, so there is no shared exponent either. | 3 to the power 5 is 243. | 5 to the power 3 is 125. | So the values must be found or bounded; no rewrite is available. Answer: 3 to the power 5, at 243 against 125, and only evaluation settles it"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student picks 2 to the power 5 over 5 to the power 2 and says it is larger because 5 is the bigger exponent. Is the pick right, and is the reason?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A correct pick with an invalid reason is only partly right, because the reason is what is graded.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the dealt pair, the question, then the reason, the rewrite and both values together.",
+        "animation": "Rewrite: when a reason applies, one card transforms into its rewritten form over 320 ms with the shared base or exponent lighting up, which is the reason made visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2 to the power 5 is 32. | 5 to the power 2 is 25. | So the pick is right. | Now test the reason on 2 to the power 5 against 3 to the power 4. | 3 to the power 4 is 81, so there the bigger exponent loses. | The reason does not survive, so a right pick can rest on an invalid reason. Answer: The pick is right and the reason is not: 3 to the power 4 beats 2 to the power 5"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "animation": "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Pick the larger of two cards that share a base and give its value. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "animation": "Rewrite: when a reason applies, one card transforms into its rewritten form over 320 ms with the shared base or exponent lighting up, which is the reason made visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge the claim that the bigger base names the larger card. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "animation": "Reveal: both value panels fill at the same instant so neither is read first, and the deciding field stays highlighted behind them.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Pick the larger of two cards that share an exponent and give its value. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "animation": "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about which field settles a duel and how it is scored. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "animation": "Rewrite: when a reason applies, one card transforms into its rewritten form over 320 ms with the shared base or exponent lighting up, which is the reason made visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Pick the larger card of a pair that shares no field and give its value. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "animation": "Reveal: both value panels fill at the same instant so neither is read first, and the deciding field stays highlighted behind them.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State how two powers are compared without evaluating them. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Tap the larger card",
+            "action": "commits a pick while both values stay hidden"
+          },
+          {
+            "label": "Choose your reason",
+            "action": "applies the reason to the pair and rewrites both cards where a common footing exists"
+          },
+          {
+            "label": "Reveal both values",
+            "action": "shows both exact values, available only after the reason is submitted"
+          },
+          {
+            "label": "Deal a new pair",
+            "action": "deals two fresh cards at the current difficulty and locks the reveal again"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the pick and the reason separately and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's pick, their reason, the valid reasons and both values"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Both cards, the reason list, the scoreboard, every control, no score and no question. 2 to the 10 against 10 to the 3 with values hidden and every control live.",
+        "animation": "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A card reads a to the n. Comparing cards means deciding which value is larger without necessarily computing either one.",
+      "statement": "Two powers can be compared without full evaluation by putting them on a common footing. With the same base, the larger exponent wins. With the same exponent, the larger base wins. Otherwise one card must be rewritten so that a base or an exponent is shared, and only then does a comparison follow. A bigger base alone and a bigger exponent alone decide nothing.",
+      "prerequisites": [
+        "the product law and the power of a power law",
+        "powers of ten and orders of magnitude"
+      ],
+      "misconceptions": [
+        "Comparing by the bigger base alone, so 10 to the 3 is taken as larger than 2 to the 10.",
+        "Comparing by the bigger exponent alone, without checking whether the bases are comparable."
+      ],
+      "why_it_is_true": "Powers grow by multiplication, so the two numbers in a card interact rather than competing separately. Rewriting to a common base or a common exponent makes one of them cancel out of the decision, and what is left is a comparison of single numbers, which can be settled by ordinary size. Without such a rewrite, neither number in the card is by itself evidence about the value.",
+      "worked_numbers": [
+        "2 to the 10 is 1024 and 10 to the 3 is 1000, so the smaller base wins, which the bigger base reading gets exactly backwards.",
+        "2 to the 8 against 4 to the 4: rewriting 4 as 2 squared gives 2 to the 8 on both sides, so they are equal.",
+        "3 times 10 to the 8 against 9 times 10 to the 7: a whole decade separates them, so the exponent settles it before the coefficient is looked at."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Two savings plans, one doubling for ten years and one growing tenfold for three",
+        "Two rumours, one told to two people a day and one told to ten people every third day",
+        "Two stacks of folded paper, folded different numbers of times from different starting thicknesses",
+        "Two colonies, one splitting in two every hour and one tripling every two hours",
+        "Two prize schemes, one paying a power of 3 and one a power of 9",
+        "Two file sizes written as powers of 2 and compared without expanding them"
+      ],
+      "textbook": [
+        "Two powers of ten compared by their exponents alone",
+        "A power of 2 compared with a power of ten of similar size",
+        "Two quantities in standard form compared exponent first",
+        "A power rewritten on a common base so two expressions can be set against each other"
+      ]
+    },
+    "toolName": "Power Comparison Duel",
+    "placement": {
+      "beat": "Decide",
+      "where": "Closes the chapter. Every law is now available, and the duel is where the student has to choose which one applies rather than being told."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict and say why",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Apply the reason",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Reveal both values",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A bigger base is not by itself evidence about the value of a card.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Equal is a legitimate outcome, because two different writings can name one value.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Each shortcut needs a shared field, and without one neither number in a card is evidence.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "Some pairs have no common footing, and saying so is the method rather than a failure.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A correct pick with an invalid reason is only partly right, because the reason is what is graded.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "dealPair": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "pickCard": [
+        "cardA",
+        "cardB",
+        "equal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "chooseReason": [
+        "same base so the larger exponent wins",
+        "same exponent so the larger base wins",
+        "rewrite to a common base",
+        "rewrite to a common exponent",
+        "no shared footing exists"
+      ],
+      "revealValues": [
+        "reveal"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setBaseA": {
+          "max": 12,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "setBaseB": {
+          "max": 12,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "setExponentA": {
+          "max": 40,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setExponentB": {
+          "max": 40,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "dealPairOutcomes": {
+        "easy": "a pair sharing a base or an exponent outright",
+        "hard": "a pair with large exponents where no rewrite exists and the values must be compared exactly",
+        "medium": "a pair where one card rewrites onto the other's base"
+      },
+      "highlightTargets": [
+        "cardA",
+        "cardB",
+        "cardBase",
+        "cardExponent",
+        "valuePanelA",
+        "valuePanelB",
+        "reasonList",
+        "chosenReason",
+        "scoreboard",
+        "predictionPad"
+      ],
+      "pickCardOutcomes": {
+        "cardA": "card A lifts and holds while both values stay hidden",
+        "cardB": "card B lifts and holds while both values stay hidden",
+        "equal": "both cards lift together, which is the right pick only where the two values match exactly"
+      },
+      "chooseReasonOutcomes": {
+        "no shared footing exists": "valid only for a pair where no rewrite exists, in which case both values are evaluated",
+        "rewrite to a common base": "one card transforms with the shared base lighting up, and the exponents are then compared",
+        "rewrite to a common exponent": "one card transforms with the shared exponent lighting up, and the bases are then compared",
+        "same base so the larger exponent wins": "valid only when the two bases already match; otherwise the tool says which condition failed",
+        "same exponent so the larger base wins": "valid only when the two exponents already match"
+      },
+      "revealValuesOutcomes": {
+        "reveal": "both value panels fill at the same instant, available only after a reason has been submitted"
+      }
+    },
+    "answer_key": {
+      "worked": "Compare the exponent first when the bases match and the base first when the exponents match; otherwise rewrite one card until something is shared, and only then decide.",
+      "practice": "Computed per item at runtime from the dealt pair: which card is larger by exact BigInt comparison, and whether the chosen reason is in the item's set of valid reason tags.",
+      "precision": "Both values are held as BigInt strings so a card such as 2 to the 40 compares exactly. No comparison is ever made on a float and no point is ever awarded for response time.",
+      "ground_truth": "value(a, n) = BigInt exponentiation. larger(cardA, cardB) = BigInt comparison of the two values, or 'equal'. validReasons(pair) = the tags that genuinely settle this pair, computed from whether the bases match, the exponents match, or a rewrite exists."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Two cards of equal value",
+        "tool_behaviour": "Equal is an allowed pick and the tool says so. Forcing a larger card would teach that two powers can never coincide, which 2 to the 8 against 4 to the 4 immediately disproves."
+      },
+      {
+        "case": "A correct pick with an invalid reason",
+        "tool_behaviour": "Scored as partially correct and a hint is triggered. The reason is the graded object, so a lucky pick cannot score full."
+      },
+      {
+        "case": "A pair where no rewrite exists",
+        "tool_behaviour": "Estimation is the only route and the tool says so, offering the bounding decade as the valid reason rather than pretending a rewrite is available."
+      },
+      {
+        "case": "Very large values",
+        "tool_behaviour": "Comparison is BigInt so 2 to the 40 style cards do not overflow, and the revealed values are printed in full rather than in exponential notation."
+      },
+      {
+        "case": "A student trying to reveal before reasoning",
+        "tool_behaviour": "Blocked. Values are never revealed before the reason is submitted, because the whole design is to make the reason precede the arithmetic."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 40,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'duel', a:[number,number], b:[number,number], validReasons:string[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingPair": {
+          "type": "[[number,number],[number,number]]",
+          "default": "[[2,10],[10,3]]",
+          "description": "The pair the duel opens on, each card a base and an exponent."
+        },
+        "showScoreboard": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the running record of which reasons have been used. The scoreboard records reasons, never time taken."
+        }
+      }
+    },
+    "constraints": [
+      "Values are never revealed before the reason is submitted. This is the invariant the whole tool rests on.",
+      "Comparison uses BigInt so cards such as 2 to the 40 compare exactly and never overflow.",
+      "Points come from the reason and never from speed. No timer contributes to the score and none is displayed as a target.",
+      "A correct pick with an invalid reason scores as partially correct and triggers a hint rather than being marked simply wrong.",
+      "The scoreboard records which reasons have been used, so the student's record is a picture of their methods rather than of their pace."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The two cards, the reason list, the scoreboard, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: 2 to the 10 and 10 to the 3 are dealt with both values HIDDEN. The class commits which is larger and how they know, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Apply the reason: the committed reason is used, rewriting both cards onto a common base or exponent so the comparison becomes one of single numbers.",
+          "Reveal: both values appear, 1024 against 1000, and the reason is seen to have settled the duel before the arithmetic was done."
+        ],
+        "done_when": "Beat 3 has been reached and both values are on screen beside the reason that predicted them. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Two cards reading 2 to the 10 and 10 to the 3 with both values hidden and no reason chosen, the predict pad open on 'Which is larger, 2 to the 10 or 10 to the 3? Choose and say how you know before revealing.'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A bigger base is not by itself evidence about the value of a card.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Comparing by the bigger base alone, so 5 to the power 3 is taken as the larger card."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Equal is a legitimate outcome, because two different writings can name one value.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a duel must always have a winner, so two powers are never allowed to coincide."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Each shortcut needs a shared field, and without one neither number in a card is evidence.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Comparing by the bigger exponent alone, without checking whether the bases are comparable."
+            },
+            {
+              "slot": "ML4",
+              "tests": "Some pairs have no common footing, and saying so is the method rather than a failure.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing every pair can be rewritten onto a common base, so a rewrite is invented."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A correct pick with an invalid reason is only partly right, because the reason is what is graded.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating a correct answer as proof that the method behind it was sound."
+            }
+          ]
+        },
+        "shows": "One worked item: the dealt pair, the question, then the reason, the rewrite and both values together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: a same base pair, a same exponent pair, 2 to the 10 against 10 to the 3, 2 to the 8 against 4 to the 4, and a pair where only estimation works.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its pair already dealt from the question's own cards."
+      },
+      "normal": {
+        "shows": "Both cards, the reason list, the scoreboard, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "2 to the 10 against 10 to the 3 with values hidden and every control live.",
+        "play_modes": [
+          "BASE TRAP: find three pairs where the card with the smaller base wins.",
+          "DEAD HEAT: deal pairs until you find two cards of exactly equal value, and say how you knew.",
+          "ONE REASON ONLY: settle four duels without ever using the same reason twice.",
+          "NO REWRITE: find a pair that no rewrite settles, and say what you used instead."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Pick the larger of two cards that share a base and give its value"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge the claim that the bigger base names the larger card"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Pick the larger of two cards that share an exponent and give its value"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about which field settles a duel and how it is scored"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Pick the larger card of a pair that shares no field and give its value"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State how two powers are compared without evaluating them"
+            }
+          ]
+        },
+        "shows": "The item's own pair, the question, the pick and reason affordances, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's pick, the student's reason, the valid reasons, and both values.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, pair dealt, values hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Tap the larger card",
+        "feedback": "Nothing is marked yet, because a pick without a reason is not an answer in this tool.",
+        "response": "The card lifts and is held as the committed pick, with both values still hidden."
+      },
+      {
+        "trigger": "Choose your reason",
+        "feedback": "A reason that does not settle this pair is named as not applying here, with the field it would have needed pointed at.",
+        "response": "The chosen reason is applied to the pair, rewriting both cards onto a common base or exponent where one exists."
+      },
+      {
+        "trigger": "Reveal both values",
+        "feedback": "The reason is shown to have decided the duel before the arithmetic, which is the point of holding the reveal back.",
+        "response": "Both values appear as exact BigInt strings once the reason has been submitted."
+      },
+      {
+        "trigger": "Deal a new pair",
+        "feedback": "The scoreboard shows which reasons have been used so far, so the student can see whether they are relying on one method.",
+        "response": "Two fresh cards are dealt at the current stage's difficulty and the reveal is locked again."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "A right pick with an invalid reason is reported as partially correct with a hint, so justification is what the score is made of.",
+        "response": "The pick and the reason are checked separately against the tool's own ground truth on the dealt pair."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "cardA",
+        "cardB",
+        "pick",
+        "reasonTag",
+        "validReasons",
+        "valuesRevealed",
+        "valueA",
+        "valueB",
+        "reasonsUsed",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "dealPair(a, b)",
+          "pickCard(which)",
+          "chooseReason(tag)",
+          "applyRewrite()",
+          "revealValues()",
+          "showScoreboard(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example dealing a pair a child proposes and applying the reason they offer to see whether it settles anything."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "dealPair(a, b)",
+        "pickCard(which)",
+        "chooseReason(tag)",
+        "applyRewrite()",
+        "revealValues()",
+        "showScoreboard(on)",
+        "predict(which)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Power Comparison Duel",
+      "learn": "Learn · Power Comparison Duel",
+      "normal": "Free Play · Power Comparison Duel",
+      "practice": "Practice · Power Comparison Duel"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M5.S20.T20.C129.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student decides which of two powers is larger and justifies the choice by rewriting to a common base or exponent rather than by guessing.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The bases differ and the exponents differ, so neither number alone decides.",
+              "2 to the power 7 is 128.",
+              "5 to the power 3 is 125.",
+              "So the smaller base wins here, and the bigger base reading has it backwards."
+            ],
+            "answer": "2 to the power 7, at 128 against 125",
+            "method": "Compare two cards where the smaller base carries the larger value",
+            "category": "Edge Case",
+            "question": "Which card is larger, 2 to the power 7 or 5 to the power 3? A student picks 5 to the power 3 because 5 is the bigger base.",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Compare two cards where the smaller base carries the larger value",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A bigger base is not by itself evidence about the value of a card.",
+            "difficulty": "Easy",
+            "misconception": "Comparing by the bigger base alone, so 5 to the power 3 is taken as the larger card.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "4 can be rewritten as 2 to the power 2, so both cards can share a base.",
+              "That makes the second card 2 to the power 2, all raised to the power 4.",
+              "The exponents multiply, and 2 times 4 is 8.",
+              "Both cards are now 2 to the power 8, so neither is larger."
+            ],
+            "answer": "Neither: both are 2 to the power 8, that is 256",
+            "method": "Rewrite one card onto the other's base and find that the two agree",
+            "category": "Edge Case",
+            "question": "Which card is larger, 2 to the power 8 or 4 to the power 4?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Rewrite one card onto the other's base and find that the two agree",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Equal is a legitimate outcome, because two different writings can name one value.",
+            "difficulty": "Medium",
+            "misconception": "Believing a duel must always have a winner, so two powers are never allowed to coincide.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "With the same base, the card with the bigger exponent holds more factors, so it is larger.",
+              "With the same exponent, the card with the bigger base has larger factors, so it is larger.",
+              "With neither field shared, one card must be rewritten before anything follows.",
+              "3 to the power 4 is 81 and 2 to the power 5 is 32, so there the smaller exponent wins."
+            ],
+            "answer": "The exponent decides on a shared base and the base decides on a shared exponent; otherwise rewrite first",
+            "method": "Say which shared field lets a duel be settled without evaluating",
+            "category": "Conceptual",
+            "question": "When does the bigger exponent settle a duel, and when does the bigger base settle it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Say which shared field lets a duel be settled without evaluating",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Each shortcut needs a shared field, and without one neither number in a card is evidence.",
+            "difficulty": "Medium",
+            "misconception": "Comparing by the bigger exponent alone, without checking whether the bases are comparable.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "Neither 3 nor 5 is a whole number power of the other, so no common base exists.",
+              "The exponents 5 and 3 differ, so there is no shared exponent either.",
+              "3 to the power 5 is 243.",
+              "5 to the power 3 is 125.",
+              "So the values must be found or bounded; no rewrite is available."
+            ],
+            "answer": "3 to the power 5, at 243 against 125, and only evaluation settles it",
+            "method": "Recognise a pair that no rewrite puts on a common footing",
+            "category": "Edge Case",
+            "question": "Which is larger, 3 to the power 5 or 5 to the power 3, and is there a rewrite that settles it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Recognise a pair that no rewrite puts on a common footing",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Some pairs have no common footing, and saying so is the method rather than a failure.",
+            "difficulty": "Hard",
+            "misconception": "Believing every pair can be rewritten onto a common base, so a rewrite is invented.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "2 to the power 5 is 32.",
+              "5 to the power 2 is 25.",
+              "So the pick is right.",
+              "Now test the reason on 2 to the power 5 against 3 to the power 4.",
+              "3 to the power 4 is 81, so there the bigger exponent loses.",
+              "The reason does not survive, so a right pick can rest on an invalid reason."
+            ],
+            "answer": "The pick is right and the reason is not: 3 to the power 4 beats 2 to the power 5",
+            "method": "Separate a correct pick from the reason offered for it",
+            "category": "Conceptual",
+            "question": "A student picks 2 to the power 5 over 5 to the power 2 and says it is larger because 5 is the bigger exponent. Is the pick right, and is the reason?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Separate a correct pick from the reason offered for it",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A correct pick with an invalid reason is only partly right, because the reason is what is graded.",
+            "difficulty": "Hard",
+            "misconception": "Treating a correct answer as proof that the method behind it was sound.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The bases match, so the card with more factors is the larger one.",
+              "6 is the larger exponent, so 2 to the power 6 is the larger card.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64."
+            ],
+            "question": "Two cards share the base 2: 2 to the power 6 and 2 to the power 4. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Pick the larger of two cards that share a base and give its value"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The bases match, so the card with more factors is the larger one.",
+              "4 is the larger exponent, so 3 to the power 4 is the larger card.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81."
+            ],
+            "question": "Two cards share the base 3: 3 to the power 4 and 3 to the power 2. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Pick the larger of two cards that share a base and give its value"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 81,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "81"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The bases match, so the card with more factors is the larger one.",
+              "3 is the larger exponent, so 5 to the power 3 is the larger card.",
+              "5 times 5 is 25.",
+              "25 times 5 is 125."
+            ],
+            "question": "Two cards share the base 5: 5 to the power 3 and 5 to the power 2. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Pick the larger of two cards that share a base and give its value"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 125,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "125"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The bases match, so the card with more factors is the larger one.",
+              "7 is the larger exponent, so 2 to the power 7 is the larger card.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128."
+            ],
+            "question": "Two cards share the base 2: 2 to the power 7 and 2 to the power 5. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Pick the larger of two cards that share a base and give its value"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 128,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "128"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The bases match, so the card with more factors is the larger one.",
+              "3 is the larger exponent, so 10 to the power 3 is the larger card.",
+              "10 times 10 is 100.",
+              "100 times 10 is 1000."
+            ],
+            "question": "Two cards share the base 10: 10 to the power 3 and 10 to the power 2. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Pick the larger of two cards that share a base and give its value"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 1200,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 1000,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1000"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "2 to the power 7 is 128.",
+              "5 to the power 3 is 125.",
+              "So 2 to the power 7 is the larger card, and the bigger base was not what decided it."
+            ],
+            "question": "Which card is larger, 2 to the power 7 or 5 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the bigger base names the larger card"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "2 to the power 7, because working the two values out puts it ahead."
+                },
+                {
+                  "id": "B",
+                  "text": "5 to the power 3, because it has the bigger base.",
+                  "misconception": "Comparing by the bigger base alone."
+                },
+                {
+                  "id": "C",
+                  "text": "They are equal, because a bigger base and a bigger exponent cancel each other out.",
+                  "misconception": "Treating the two fields as trading off exactly rather than as needing a common footing."
+                },
+                {
+                  "id": "D",
+                  "text": "Neither can be compared, because the two cards share nothing.",
+                  "misconception": "Believing a pair with no shared field cannot be settled at all."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "2 to the power 7, because working the two values out puts it ahead."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "2 to the power 9 is 512.",
+              "6 to the power 3 is 216.",
+              "So 2 to the power 9 is the larger card, and the bigger base was not what decided it."
+            ],
+            "question": "Which card is larger, 2 to the power 9 or 6 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the bigger base names the larger card"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "6 to the power 3, because it has the bigger base.",
+                  "misconception": "Comparing by the bigger base alone."
+                },
+                {
+                  "id": "B",
+                  "text": "2 to the power 9, because working the two values out puts it ahead."
+                },
+                {
+                  "id": "C",
+                  "text": "They are equal, because a bigger base and a bigger exponent cancel each other out.",
+                  "misconception": "Treating the two fields as trading off exactly rather than as needing a common footing."
+                },
+                {
+                  "id": "D",
+                  "text": "Neither can be compared, because the two cards share nothing.",
+                  "misconception": "Believing a pair with no shared field cannot be settled at all."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "2 to the power 9, because working the two values out puts it ahead."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "3 to the power 5 is 243.",
+              "7 to the power 2 is 49.",
+              "So 3 to the power 5 is the larger card, and the bigger base was not what decided it."
+            ],
+            "question": "Which card is larger, 3 to the power 5 or 7 to the power 2?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the bigger base names the larger card"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "7 to the power 2, because it has the bigger base.",
+                  "misconception": "Comparing by the bigger base alone."
+                },
+                {
+                  "id": "B",
+                  "text": "They are equal, because a bigger base and a bigger exponent cancel each other out.",
+                  "misconception": "Treating the two fields as trading off exactly rather than as needing a common footing."
+                },
+                {
+                  "id": "C",
+                  "text": "3 to the power 5, because working the two values out puts it ahead."
+                },
+                {
+                  "id": "D",
+                  "text": "Neither can be compared, because the two cards share nothing.",
+                  "misconception": "Believing a pair with no shared field cannot be settled at all."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "3 to the power 5, because working the two values out puts it ahead."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "2 to the power 11 is 2048.",
+              "10 to the power 3 is 1000.",
+              "So 2 to the power 11 is the larger card, and the bigger base was not what decided it."
+            ],
+            "question": "Which card is larger, 2 to the power 11 or 10 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the bigger base names the larger card"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "10 to the power 3, because it has the bigger base.",
+                  "misconception": "Comparing by the bigger base alone."
+                },
+                {
+                  "id": "B",
+                  "text": "They are equal, because a bigger base and a bigger exponent cancel each other out.",
+                  "misconception": "Treating the two fields as trading off exactly rather than as needing a common footing."
+                },
+                {
+                  "id": "C",
+                  "text": "Neither can be compared, because the two cards share nothing.",
+                  "misconception": "Believing a pair with no shared field cannot be settled at all."
+                },
+                {
+                  "id": "D",
+                  "text": "2 to the power 11, because working the two values out puts it ahead."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "2 to the power 11, because working the two values out puts it ahead."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "3 to the power 7 is 2187.",
+              "9 to the power 3 is 729.",
+              "So 3 to the power 7 is the larger card, and the bigger base was not what decided it."
+            ],
+            "question": "9 to the power 3 is larger than 3 to the power 7, because it has the bigger base.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the bigger base names the larger card"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: 3 to the power 7 is the larger card"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Both cards carry the exponent 4, so they hold the same number of factors.",
+              "The card with the larger factors is therefore the larger card.",
+              "5 is larger than 3, so 5 to the power 4 wins.",
+              "5 times 5 is 25.",
+              "25 times 5 is 125.",
+              "125 times 5 is 625."
+            ],
+            "question": "Two cards share the exponent 4: 3 to the power 4 and 5 to the power 4. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Pick the larger of two cards that share an exponent and give its value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 625,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "625"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Both cards carry the exponent 5, so they hold the same number of factors.",
+              "The card with the larger factors is therefore the larger card.",
+              "3 is larger than 2, so 3 to the power 5 wins.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81.",
+              "81 times 3 is 243."
+            ],
+            "question": "Two cards share the exponent 5: 2 to the power 5 and 3 to the power 5. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Pick the larger of two cards that share an exponent and give its value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 243,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "243"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Both cards carry the exponent 3, so they hold the same number of factors.",
+              "The card with the larger factors is therefore the larger card.",
+              "6 is larger than 4, so 6 to the power 3 wins.",
+              "6 times 6 is 36.",
+              "36 times 6 is 216."
+            ],
+            "question": "Two cards share the exponent 3: 4 to the power 3 and 6 to the power 3. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Pick the larger of two cards that share an exponent and give its value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 216,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "216"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Both cards carry the exponent 3, so they hold the same number of factors.",
+              "The card with the larger factors is therefore the larger card.",
+              "7 is larger than 5, so 7 to the power 3 wins.",
+              "7 times 7 is 49.",
+              "49 times 7 is 343."
+            ],
+            "question": "Two cards share the exponent 3: 7 to the power 3 and 5 to the power 3. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Pick the larger of two cards that share an exponent and give its value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 343,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "343"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Both cards carry the exponent 3, so they hold the same number of factors.",
+              "The card with the larger factors is therefore the larger card.",
+              "9 is larger than 7, so 9 to the power 3 wins.",
+              "9 times 9 is 81.",
+              "81 times 9 is 729."
+            ],
+            "question": "Two cards share the exponent 3: 9 to the power 3 and 7 to the power 3. The value of the larger card is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Pick the larger of two cards that share an exponent and give its value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "729"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "729"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Both cards multiply copies of the same number.",
+              "More copies of a number greater than 1 give a larger product.",
+              "So the exponent settles the duel on its own."
+            ],
+            "question": "When two cards share a base, the card with the larger exponent is the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about which field settles a duel and how it is scored"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "2 to the power 7 is 128.",
+              "5 to the power 3 is 125.",
+              "The bigger base loses here, so the claim fails on this pair alone."
+            ],
+            "question": "A card with the bigger base is always the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about which field settles a duel and how it is scored"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "4 to the power 4 rewrites as 2 to the power 2, all raised to the power 4.",
+              "The exponents multiply to give 2 to the power 8.",
+              "So that card and 2 to the power 8 are one value in two writings."
+            ],
+            "question": "Two cards written differently can name exactly the same value.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about which field settles a duel and how it is scored"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "A rewrite needs a base that is a whole number power of both.",
+              "No such base exists for this pair, so no common footing is available.",
+              "The values or their bounding decades must be found instead."
+            ],
+            "question": "A pair of cards shares no base and no exponent, and neither base is a power of the other. What is the valid method?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about which field settles a duel and how it is scored"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Rewrite one card anyway, using the nearest base that almost fits.",
+                  "misconception": "Inventing a rewrite where none exists rather than reporting that none does."
+                },
+                {
+                  "id": "B",
+                  "text": "Pick the card with the bigger base, since nothing else can be used.",
+                  "misconception": "Falling back on the bigger base reading when the shortcuts run out."
+                },
+                {
+                  "id": "C",
+                  "text": "Declare the pair impossible to compare.",
+                  "misconception": "Confusing the absence of a shortcut with the absence of an answer."
+                },
+                {
+                  "id": "D",
+                  "text": "Work out the values or bound them by decade, and say that no rewrite was available."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Work out the values or bound them by decade, and say that no rewrite was available."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "A revealed value turns the duel into arithmetic.",
+              "The tool exists to make the reason come before the arithmetic.",
+              "So the reveal is locked until the reason is in, and the reason is what is scored."
+            ],
+            "question": "Why are both values kept hidden until the reason has been submitted?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about which field settles a duel and how it is scored"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the reason is the graded object, and a revealed value would let arithmetic replace it."
+                },
+                {
+                  "id": "B",
+                  "text": "Because working the values out would take too long in a duel.",
+                  "misconception": "Reading the lock as a matter of speed, which the tool never scores."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the values are too large to display before the cards are rewritten.",
+                  "misconception": "Reading a display limit into a rule about method."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the student would otherwise pick the card with the bigger base.",
+                  "misconception": "Naming a misconception as the reason for a rule that is about order of work."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Because the reason is the graded object, and a revealed value would let arithmetic replace it."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 9 is 512.",
+              "3 to the power 5 is 243.",
+              "So 2 to the power 9 is the larger card."
+            ],
+            "question": "Two cards are dealt, 2 to the power 9 and 3 to the power 5. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Pick the larger card of a pair that shares no field and give its value"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 512,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "512"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 11 is 2048.",
+              "10 to the power 3 is 1000.",
+              "So 2 to the power 11 is the larger card."
+            ],
+            "question": "Two cards are dealt, 2 to the power 11 and 10 to the power 3. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Pick the larger card of a pair that shares no field and give its value"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2048,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2048"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "3 to the power 7 is 2187.",
+              "5 to the power 4 is 625.",
+              "So 3 to the power 7 is the larger card."
+            ],
+            "question": "Two cards are dealt, 3 to the power 7 and 5 to the power 4. Give the value of the larger card.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Pick the larger card of a pair that shares no field and give its value"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2187,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2187"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "No two cards share a base or an exponent, so each value has to be found.",
+              "The values are 49 for 7 to the power 2, 64 for 2 to the power 6, 81 for 3 to the power 4, 125 for 5 to the power 3."
+            ],
+            "question": "Deal these four cards and put them in order of value, smallest first: 2 to the power 6, 3 to the power 4, 5 to the power 3, 7 to the power 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Pick the larger card of a pair that shares no field and give its value"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "7 to the power 2",
+                  "2 to the power 6",
+                  "3 to the power 4",
+                  "5 to the power 3"
+                ]
+              }
+            },
+            "final_answer": "7 to the power 2, 2 to the power 6, 3 to the power 4, 5 to the power 3"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "No two cards share a base or an exponent, so each value has to be found.",
+              "The values are 625 for 5 to the power 4, 729 for 3 to the power 6, 1000 for 10 to the power 3, 1024 for 2 to the power 10."
+            ],
+            "question": "Deal these four cards and put them in order of value, smallest first: 2 to the power 10, 10 to the power 3, 3 to the power 6, 5 to the power 4.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Pick the larger card of a pair that shares no field and give its value"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "5 to the power 4",
+                  "3 to the power 6",
+                  "10 to the power 3",
+                  "2 to the power 10"
+                ]
+              }
+            },
+            "final_answer": "5 to the power 4, 3 to the power 6, 10 to the power 3, 2 to the power 10"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A duel is settled by putting both cards on a common base or a common exponent.",
+              "Only then does a comparison of single numbers follow, so the reason comes before the arithmetic."
+            ],
+            "question": "In one sentence, say how two powers can be compared without working either value out.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two powers are compared without evaluating them"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "rewrite them onto a common base or exponent",
+                  "put both cards on a common footing",
+                  "share a base or share an exponent",
+                  "rewrite one card so a field is shared"
+                ]
+              }
+            },
+            "final_answer": "Rewrite them onto a common base or a common exponent, then compare single numbers"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A duel is settled by putting both cards on a common base or a common exponent.",
+              "Only then does a comparison of single numbers follow, so the reason comes before the arithmetic."
+            ],
+            "question": "A classmate says the card with the bigger base always wins. Give a pair that breaks that and say what should be done instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two powers are compared without evaluating them"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "rewrite them onto a common base or exponent",
+                  "put both cards on a common footing",
+                  "share a base or share an exponent",
+                  "rewrite one card so a field is shared"
+                ]
+              }
+            },
+            "final_answer": "Rewrite them onto a common base or a common exponent, then compare single numbers"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A duel is settled by putting both cards on a common base or a common exponent.",
+              "Only then does a comparison of single numbers follow, so the reason comes before the arithmetic."
+            ],
+            "question": "Complete the sentence: to compare two cards that share nothing, you must first ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two powers are compared without evaluating them"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "rewrite them onto a common base or exponent",
+                  "put both cards on a common footing",
+                  "share a base or share an exponent",
+                  "rewrite one card so a field is shared"
+                ]
+              }
+            },
+            "final_answer": "Rewrite them onto a common base or a common exponent, then compare single numbers"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A duel is settled by putting both cards on a common base or a common exponent.",
+              "Only then does a comparison of single numbers follow, so the reason comes before the arithmetic."
+            ],
+            "question": "Which of these are valid reasons for picking one card over another? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two powers are compared without evaluating them"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "one card has the bigger base",
+                  "misconception": "Comparing by the bigger base alone."
+                },
+                {
+                  "id": "B",
+                  "text": "one card has the bigger exponent",
+                  "misconception": "Comparing by the bigger exponent alone, without a shared base."
+                },
+                {
+                  "id": "C",
+                  "text": "the bases match and one exponent is larger"
+                },
+                {
+                  "id": "D",
+                  "text": "the exponents match and one base is larger"
+                },
+                {
+                  "id": "E",
+                  "text": "one card rewrites onto the other's base"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the bases match and one exponent is larger; the exponents match and one base is larger; one card rewrites onto the other's base"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A duel is settled by putting both cards on a common base or a common exponent.",
+              "Only then does a comparison of single numbers follow, so the reason comes before the arithmetic."
+            ],
+            "question": "Which of these are true of this duel? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two powers are compared without evaluating them"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a faster answer scores more than a slower one",
+                  "misconception": "Believing the duel rewards pace, which no part of it scores."
+                },
+                {
+                  "id": "B",
+                  "text": "equal is an allowed outcome"
+                },
+                {
+                  "id": "C",
+                  "text": "a right pick with an invalid reason scores only partly"
+                },
+                {
+                  "id": "D",
+                  "text": "some pairs have no rewrite and must be evaluated"
+                },
+                {
+                  "id": "E",
+                  "text": "the card with the bigger numbers always wins",
+                  "misconception": "Reading the printed digits as evidence about the value."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "equal is an allowed outcome; a right pick with an invalid reason scores only partly; some pairs have no rewrite and must be evaluated"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "commits a pick while both values stay hidden",
+        "control": "Tap the larger card"
+      },
+      {
+        "effect": "applies the reason to the pair and rewrites both cards where a common footing exists",
+        "control": "Choose your reason"
+      },
+      {
+        "effect": "shows both exact values, available only after the reason is submitted",
+        "control": "Reveal both values"
+      },
+      {
+        "effect": "deals two fresh cards at the current difficulty and locks the reveal again",
+        "control": "Deal a new pair"
+      },
+      {
+        "effect": "checks the pick and the reason separately and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's pick, their reason, the valid reasons and both values",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not reveal either value before the reason is submitted, and never display or reward elapsed time. A revealed value turns the duel into arithmetic and a timer turns it into a race.",
+      "scene": "Two power cards dealt side by side, each showing a base and a raised exponent in large type with a blank value panel beneath. The picked card lifts and takes the primary accent. A reason list sits below, and a scoreboard of reasons used runs along the side.",
+      "layout": "Cards fill the upper main panel side by side, reason list directly beneath, scoreboard to the right on a wide frame and collapsed to a strip under the reasons on a 390 px frame. Every reason row keeps a 44 px hit target.",
+      "readouts": [
+        "Both cards in power form, always on screen",
+        "The committed pick and the chosen reason, once each is made",
+        "The reasons used so far, as a record of method rather than of pace"
+      ],
+      "animations": [
+        "Card lift: the picked card rises 8 px over 140 ms and holds, so a pick is felt as a commitment while the values are still hidden.",
+        "Rewrite: when a reason applies, one card transforms into its rewritten form over 320 ms with the shared base or exponent lighting up, which is the reason made visible.",
+        "Reveal: both value panels fill at the same instant so neither is read first, and the deciding field stays highlighted behind them."
+      ],
+      "scale_rule": "Card size is derived from the panel width so both cards fit side by side with the exponent legible at half size on a 390 px frame; revealed values wrap within the panel rather than shrinking the type."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "A reason has to be committed while both values are hidden, or the duel becomes arithmetic and the student learns to evaluate rather than to compare"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "With the same base, the larger exponent gives the larger value",
+      "With the same exponent, the larger base gives the larger value",
+      "With neither shared, one card must be rewritten before anything follows",
+      "A bigger base alone decides nothing: 2 to the power 10 is larger than 10 cubed"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read both cards out of the question text (each as a base and an exponent, or as a coefficient and a power of ten). Deal them without revealing either value. Read the valid reason tags from the item when it supplies them, otherwise compute them from whether the bases match, the exponents match or a rewrite exists.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "cardA and cardB, the two powers dealt",
+        "validReasons, the tags that genuinely settle this pair",
+        "valuesRevealed, always false until the reason is in"
+      ],
+      "sceneless_rule": "A general claim with no pair in it ('why is a bigger base not enough to decide?') has nothing to deal. Render an authored, self consistent case that exhibits the claim, in this tool 2 to the 10 against 10 to the 3 with both values revealed at 1024 and 1000, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "cardA",
+        "type": "[number,number]",
+        "range": "base 2 to 12, exponent 0 to 40",
+        "affects": "the first power dealt",
+        "default": [
+          2,
+          10
+        ]
+      },
+      {
+        "name": "cardB",
+        "type": "[number,number]",
+        "range": "base 2 to 12, exponent 0 to 40",
+        "affects": "the second power dealt",
+        "default": [
+          10,
+          3
+        ]
+      },
+      {
+        "name": "valuesRevealed",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether both values are shown; only ever true after a reason is submitted",
+        "default": false
+      },
+      {
+        "name": "showScoreboard",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the record of reasons used is on screen",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M5.S20.T20.C129",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read both cards, their bases and their exponents. 2. Tap the card you think is larger before either value is shown. 3. Choose the reason your pick rests on. 4. Watch the reason applied, and read the rewritten card. 5. Reveal both values and check them against your reason. 6. Deal a new pair and try a reason you have not used yet. 7. Find a pair where no rewrite exists and say what has to be done instead. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M5.S20.T20.C129.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M5.S20.T20.C129.2D1', toolKey: 'power_comparison_duel' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S20.T20.C129.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

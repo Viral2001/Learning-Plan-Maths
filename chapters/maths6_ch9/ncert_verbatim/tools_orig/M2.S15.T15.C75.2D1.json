@@ -1,0 +1,167 @@
+{
+  "id": "M2.S12.T12.C54.2D1",
+  "type": "2d_tool",
+  "title": "Radial Arms Builder",
+  "context": "Class 6 NCERT Ganita Prakash ch 9 'Symmetry' (Rotational Symmetry). Space the arms evenly so the shape turns onto itself. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s2t7c4",
+  "tool_name": "Radial Arms Builder",
+  "concept_id": "M2.S12.T12.C54",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Radial Arms Builder. Space the arms evenly so the shape turns onto itself. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Equal arms placed at equal angles of 360 ÷ n give exactly n angles of symmetry; unequal spacing leaves only 360°.",
+    "title": "Radial Arms Builder",
+    "screen": "A centre point with up to 8 identical arms; a number-of-arms stepper; sliders to set each angle between neighbours; a Turn button that rotates a copy over the fixed figure and counts matches; a list of angles of symmetry.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2s2t7c4",
+    "feedback": [
+      "Unequal angles show the copy failing to land on the figure, with the gap in red.",
+      "A wrong order shows the angles counted one by one along a clock face.",
+      "A solved card shows the angle between arms as 360 ÷ n."
+    ],
+    "done_when": "All six figures are built and read correctly.",
+    "challenges": [
+      "4 arms at 90° (90°, 180°, 270°, 360°).",
+      "4 arms where opposite arms are alike but the two pairs differ (180°, 360°).",
+      "3 arms at 120° (120°, 240°, 360°).",
+      "3 arms with angles 100°, 120° and 140° (360° only).",
+      "5 arms at 72° (72°, 144°, 216°, 288°, 360°).",
+      "6 arms at 60° (order 6)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many arms does the figure have, and are they all the same?"
+      },
+      {
+        "rung": "strategic",
+        "text": "For equal arms, share the full turn of 360° equally among the gaps."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide 360° by the number of arms to get the gap and the smallest angle."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The angles are shown on a clock face; count them for the order and a similar figure follows."
+      }
+    ],
+    "shared_state": [
+      "arms",
+      "gaps",
+      "turnAngle",
+      "order",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the angle of symmetry before turning.",
+      "Set the number of arms and the angles between them.",
+      "Turn the copy and read the angles and the order."
+    ],
+    "misconceptions": [
+      "M_ARMS_ENOUGH",
+      "M_ORDER_DISTINCT"
+    ],
+    "tool_questions": [
+      "4 arms at 90° (90°, 180°, 270°, 360°).",
+      "4 arms where opposite arms are alike but the two pairs differ (180°, 360°).",
+      "3 arms at 120° (120°, 240°, 360°).",
+      "3 arms with angles 100°, 120° and 140° (360° only).",
+      "5 arms at 72° (72°, 144°, 216°, 288°, 360°).",
+      "6 arms at 60° (order 6)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C54",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Equal arms placed at equal angles of 360 ÷ n give exactly n angles of symmetry; unequal spacing leaves only 360°.",
+  "toolId": "M2.S12.T12.C54.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C54.2D1', toolKey: 'radial_arms_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C54.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

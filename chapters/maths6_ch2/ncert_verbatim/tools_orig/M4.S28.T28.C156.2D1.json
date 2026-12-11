@@ -1,0 +1,167 @@
+{
+  "id": "M4.S28.T28.C156.2D1",
+  "type": "2d_tool",
+  "title": "Draw the Angle",
+  "context": "Class 6 NCERT Ganita Prakash ch 2 'Lines and Angles' (Drawing Angles and Types of Angles). Set the protractor on I, mark the number, then join. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m4t14c3",
+  "tool_name": "Draw the Angle",
+  "concept_id": "M4.S28.T28.C156",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Draw the Angle. Set the protractor on I, mark the number, then join. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "To draw an angle, draw one arm, set the protractor centre and the 0 mark on it, mark the measure, and join to the vertex.",
+    "title": "Draw the Angle",
+    "screen": "A sheet with a ray; a draggable protractor; a dot tool for the mark; a Join button; a check that reads the finished angle.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m4t14c3",
+    "feedback": [
+      "A mark on the wrong scale shows the angle that was drawn and its measure.",
+      "An arm not on 0 shows the offset between the arm and the mark.",
+      "A solved card shows the finished angle with its measure."
+    ],
+    "done_when": "All six angles are drawn within 2 degrees.",
+    "challenges": [
+      "Draw a 30 degree angle.",
+      "Draw a 75 degree angle.",
+      "Draw a 120 degree angle.",
+      "Draw an angle with the base arm on the right.",
+      "Draw an angle equal to a given angle.",
+      "Draw a 140 degree angle."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which arm is already drawn, and where is the 0 mark?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Mark the number on the scale that starts at 0 on your base arm."
+      },
+      {
+        "rung": "specific",
+        "text": "For 120, count from the 0 mark to the 120 mark and put the dot there."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The mark is shown on the scale; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "armPosition",
+      "mark",
+      "measure",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where on the scale the mark will go.",
+      "Put the protractor on the arm and mark the measure.",
+      "Join the vertex to the mark."
+    ],
+    "misconceptions": [
+      "M_WRONG_SCALE",
+      "M_START_AT_ONE",
+      "M_ANGLE_P"
+    ],
+    "tool_questions": [
+      "Draw a 30 degree angle.",
+      "Draw a 75 degree angle.",
+      "Draw a 120 degree angle.",
+      "Draw an angle with the base arm on the right.",
+      "Draw an angle equal to a given angle.",
+      "Draw a 140 degree angle."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S28.T28.C156",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "To draw an angle, draw one arm, set the protractor centre and the 0 mark on it, mark the measure, and join to the vertex.",
+  "toolId": "M4.S28.T28.C156.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S28.T28.C156.2D1', toolKey: 'draw_the_angle' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S28.T28.C156.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

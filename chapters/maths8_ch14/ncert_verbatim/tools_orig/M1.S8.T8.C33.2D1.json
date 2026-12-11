@@ -1,0 +1,170 @@
+{
+  "id": "M1.S8.T8.C33.2D1",
+  "type": "2d_tool",
+  "title": "Triangle Slider: Parallel Lines",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Rectangles, Squares and Triangles). Slide A along a parallel line. What changes, and what stays? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_triangle_slider",
+  "tool_name": "Triangle Slider: Parallel Lines",
+  "concept_id": "M1.S8.T8.C33",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Triangle Slider: Parallel Lines. Slide A along a parallel line. What changes, and what stays? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Triangles on the same base whose top vertex lies on a line parallel to the base all have the same height, so the same area. Their perimeters differ, and the smallest perimeter comes when the top vertex sits on the perpendicular bisector of the base, found by reflecting one end of the base in the line.",
+    "title": "Triangle Slider: Parallel Lines",
+    "screen": "A base BC on a grid, a line l parallel to it, a draggable top vertex A on l, live readouts of base, height, area and perimeter, and a Reflect button that draws the mirror image of C in l.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_triangle_slider",
+    "feedback": [
+      "If the student predicts a change in area, the height bar is highlighted as unchanged.",
+      "The perimeter readout leaves a trail so the lowest value can be seen.",
+      "The reflected path is drawn in a second colour and its length is shown."
+    ],
+    "done_when": "All six cards are done and A has been placed at the smallest perimeter position.",
+    "challenges": [
+      "Base 6, height 4: slide A and record the area at three places.",
+      "Where on l is the perimeter the largest that you can find?",
+      "Use the reflection to place A for the smallest perimeter.",
+      "Check that the smallest perimeter triangle has AB equal to AC.",
+      "Change the height to 3 and predict the new area before sliding.",
+      "Find the altitude from B when AX is 3, BC is 5 and AC is 4."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two measurements does the area of a triangle depend on?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Is the distance from A to the base changing as A slides along l?"
+      },
+      {
+        "rung": "specific",
+        "text": "Reflect C in l; the straight line from B to the image crosses l at the best A."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The best A is shown on the perpendicular bisector of BC and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "baseB",
+      "baseC",
+      "lineHeight",
+      "apexX",
+      "area",
+      "perimeter",
+      "reflected",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the area will change as A slides along l.",
+      "Drag A and watch the area stay fixed while the perimeter changes.",
+      "Press Reflect and draw the straight path from B to the image of C.",
+      "Place A where that straight path crosses l and read the perimeter."
+    ],
+    "misconceptions": [
+      "M_TOP_VERTEX",
+      "M_SLANT_HEIGHT"
+    ],
+    "tool_questions": [
+      "Base 6, height 4: slide A and record the area at three places.",
+      "Where on l is the perimeter the largest that you can find?",
+      "Use the reflection to place A for the smallest perimeter.",
+      "Check that the smallest perimeter triangle has AB equal to AC.",
+      "Change the height to 3 and predict the new area before sliding.",
+      "Find the altitude from B when AX is 3, BC is 5 and AC is 4."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S8.T8.C33",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Triangles on the same base whose top vertex lies on a line parallel to the base all have the same height, so the same area. Their perimeters differ, and the smallest perimeter comes when the top vertex sits on the perpendicular bisector of the base, found by reflecting one end of the base in the line.",
+  "toolId": "M1.S8.T8.C33.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S8.T8.C33.2D1', toolKey: 'triangle_slider' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S8.T8.C33.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

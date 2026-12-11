@@ -1,0 +1,145 @@
+{
+  "id": "M3.S21.T21.C141.2D1",
+  "type": "2d_tool",
+  "title": "Double Bar Graph Scale Chooser",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling), Visualising Data. A cricket scoreboard: choose a scale and build a double bar graph.",
+  "subtype": "interactive",
+  "tool_id": "tool_scale_chooser",
+  "tool_name": "Double Bar Graph Scale Chooser",
+  "concept_id": "M3.S21.T21.C141",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Double Bar Graph Scale Chooser. A cricket scoreboard shows the runs of two teams, the Tigers and the Hawks, in five overs, above a graph that is 10 units tall. The child first chooses what one unit stands for (1, 2 or 5 runs) and sees where the highest score would reach, then drags each of the ten bars up to the scoreboard value (a matched bar turns solid and its scoreboard cell turns green), then compares the same graph at the three scales, and finally taps the over where the gap between the teams is biggest. Next, Hint and Reset; English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_scale_chooser",
+    "title": "Double Bar Graph Scale Chooser",
+    "idea": "A good scale makes the largest value fit, uses most of the graph and lets the values fall on lines.",
+    "screen": "A cricket scoreboard above a 10-unit graph with one pair of bars per over; a side panel with the three scales, the step, and Next, Hint, Reset.",
+    "mode": "One guided activity in four steps (no modes, no question bank)",
+    "challenges": [
+      "Tigers 8, 12, 4, 18, 10 and Hawks 10, 6, 14, 14, 16 runs in overs 1 to 5."
+    ],
+    "tool_questions": [
+      "Which scale will you use to draw the runs of both teams?",
+      "Which graph is easiest to read?",
+      "In which over is the gap between the two teams the biggest?"
+    ],
+    "student_does": [
+      "Choose what one unit stands for.",
+      "Drag each bar to the scoreboard value.",
+      "Look at the graph at all three scales.",
+      "Tap the over with the biggest gap."
+    ],
+    "hint_ladder": [],
+    "feedback": [
+      "A scale that sends the highest score off the graph is named as such.",
+      "A matched bar turns solid and its scoreboard cell turns green.",
+      "A bar that this scale cannot show exactly says so.",
+      "A wrong over shows its own gap in runs."
+    ],
+    "misconceptions": [
+      "M_SCALE_IGNORE"
+    ],
+    "done_when": "All ten bars are matched, the three scales are looked at and the biggest-gap over is found.",
+    "shared_state": [
+      "step",
+      "scale",
+      "barsBuiltRuns",
+      "barsMatched",
+      "scalesSeen",
+      "overPicked"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "scoreboard and graph"
+      },
+      {
+        "id": "panel",
+        "role": "scale choice and controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child chooses the scale. 1 run per unit does not allow Next; 5 runs per unit does, on purpose: in step 2 the child finds it cannot show most scores.",
+    "A bar's number is not shown while it is dragged, so the child has to read the scale.",
+    "Hints appear only when Hint is pressed.",
+    "Next blinks until pressed (the house rule for this tool family)."
+  ],
+  "home_concept_id": "M3.S21.T21.C141",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Choose a scale, drag each bar to the runs on the scoreboard, compare the scales, then tap the over with the biggest gap.",
+  "toolId": "M3.S21.T21.C141.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S21.T21.C141.2D1', toolKey: 'double_bar_graph_scale_chooser' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, stage: choose|build|compare|read, step, index, total, scale, scoreboard, barsBuiltRuns, barsMatched, scalesSeen, overPicked, canGoNext, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "select(v)": "in steps 1-3 chooses the scale (1, 2 or 5 runs per unit); in step 4 taps over 1..5",
+      "gotoStep(i)": "0..3; goes back or forward only to a step the child has already reached, otherwise nothing",
+      "next()": "the Next / Finish button (only when the step is done)",
+      "prev()": "previous step",
+      "hint()": "the Hint button",
+      "reset()": "restarts from step 1; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S21.T21.C141.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Finish after the biggest-gap over is found (or the agent's finish() call); Play again / reset() re-arms it"
+  },
+  "mathFacts": [
+    "Highest score 18 runs: at 1 unit = 2 runs it is 9 units, and all ten scores fall on lines.",
+    "At 1 unit = 1 run, 5 of the 10 scores are above the 10-unit graph.",
+    "At 1 unit = 5 runs, 8 of the 10 scores fall between lines.",
+    "The biggest gap is in over 3: 14 − 4 = 10 runs."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Choose a scale, drag each bar to the runs on the scoreboard, compare the scales, then tap the over with the biggest gap.",
+  "teachingNotes": [
+    "The child chooses the scale. 1 run per unit does not allow Next; 5 runs per unit does, on purpose: in step 2 the child finds it cannot show most scores.",
+    "A bar's number is not shown while it is dragged, so the child has to read the scale.",
+    "Hints appear only when Hint is pressed.",
+    "Next blinks until pressed (the house rule for this tool family)."
+  ]
+}

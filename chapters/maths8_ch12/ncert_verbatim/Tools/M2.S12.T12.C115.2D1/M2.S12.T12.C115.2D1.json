@@ -1,0 +1,169 @@
+{
+  "id": "M2.S12.T12.C115.2D1",
+  "type": "2d_tool",
+  "title": "Line Graph Builder",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, Visualising and Interpreting Data). Pick a scale, plot dots, join them, read the line. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_line_graph_builder",
+  "tool_name": "Line Graph Builder",
+  "concept_id": "M2.S12.T12.C115",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Line Graph Builder. Pick a scale, plot dots, join them, read the line. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A line graph is built by choosing a scale that fits the values, plotting each time and value as a point, and joining the points in order of time.",
+    "title": "Line Graph Builder",
+    "screen": "A blank grid with editable axis labels and scale, a data table, a plot mode that places points, a join button and a second series with its own colour and mark.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_line_graph_builder",
+    "feedback": [
+      "A scale that cuts off values shows the points that do not fit.",
+      "A point placed in the wrong spot shows the table value it should match.",
+      "A finished graph asks for a one line summary of the trend."
+    ],
+    "done_when": "All six cards are done with a labelled graph and a summary sentence.",
+    "challenges": [
+      "Plot the customers who visited a shop across a week.",
+      "Add the customers who purchased and compare the two lines.",
+      "Plot Punjab's monthly highest temperature.",
+      "Choose a scale that is too small and see which points fall off the grid.",
+      "Plot three states from the salt price table.",
+      "Say which line rises most and why a line graph suits the data."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What goes along the bottom and what goes up the side?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Pick the scale so the biggest value fits and the points are not squeezed."
+      },
+      {
+        "rung": "specific",
+        "text": "Each row of the table is one point: time across, value up."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The points are placed and joined in order; the trend is described and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "axes",
+      "scale",
+      "points",
+      "series",
+      "joined",
+      "summary",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Label the axes and choose a scale that fits all the values.",
+      "Place a point for each row of the table.",
+      "Join the points in order of time.",
+      "Add a second series with a different mark and colour and describe both lines."
+    ],
+    "misconceptions": [
+      "M_AXIS",
+      "M_LINE_CAUSE"
+    ],
+    "tool_questions": [
+      "Plot the customers who visited a shop across a week.",
+      "Add the customers who purchased and compare the two lines.",
+      "Plot Punjab's monthly highest temperature.",
+      "Choose a scale that is too small and see which points fall off the grid.",
+      "Plot three states from the salt price table.",
+      "Say which line rises most and why a line graph suits the data."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C115",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A line graph is built by choosing a scale that fits the values, plotting each time and value as a point, and joining the points in order of time.",
+  "toolId": "M2.S12.T12.C115.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C115.2D1', toolKey: 'line_graph_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C115.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

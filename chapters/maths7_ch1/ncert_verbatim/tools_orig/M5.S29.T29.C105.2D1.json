@@ -1,0 +1,168 @@
+{
+  "id": "M5.S29.T29.C105.2D1",
+  "type": "2d_tool",
+  "title": "Digit Count Predictor",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (Patterns in Products). Predict how many digits a product has. Then check the smallest and the largest. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_digit_count_predictor",
+  "tool_name": "Digit Count Predictor",
+  "concept_id": "M5.S29.T29.C105",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Digit Count Predictor. Predict how many digits a product has. Then check the smallest and the largest. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "An m-digit number times an n-digit number has m plus n digits or one fewer, and the smallest and largest numbers of those lengths show both cases.",
+    "title": "Digit Count Predictor",
+    "screen": "Two digit-count pickers for the factors; a predicted digit count the student sets; the smallest product and the largest product computed from the smallest and largest numbers of those lengths and shown with their digit counts; a free multiply box to test more pairs.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_digit_count_predictor",
+    "feedback": [
+      "A prediction with the wrong count shows the smallest product beside it.",
+      "A tested pair that lies between the smallest and the largest is placed on a bar between them.",
+      "A correct answer states the rule with the two digit counts added."
+    ],
+    "done_when": "All six digit-count pairs are predicted correctly.",
+    "challenges": [
+      "2-digit times 2-digit (3 or 4 digits).",
+      "3-digit times 3-digit (5 or 6 digits).",
+      "4-digit times 2-digit (5 or 6 digits).",
+      "5-digit times 5-digit (9 or 10 digits).",
+      "8-digit times 3-digit (10 or 11 digits).",
+      "12-digit times 13-digit (24 or 25 digits)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which numbers give the smallest product and the largest product?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count the digits of the smallest product and of the largest product."
+      },
+      {
+        "rung": "specific",
+        "text": "Compare with the sum of the two digit counts."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The smallest and largest products are shown with their digits, and the rule is read out; a new pair follows."
+      }
+    ],
+    "shared_state": [
+      "digitsA",
+      "digitsB",
+      "predictedLow",
+      "predictedHigh",
+      "smallestProduct",
+      "largestProduct",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the digit counts of the product before the tool shows it.",
+      "Pick the digit counts of the two numbers.",
+      "Read the digit counts of the smallest and largest products.",
+      "Try your own pair of numbers in the multiply box."
+    ],
+    "misconceptions": [
+      "M_DIGIT_PRODUCT"
+    ],
+    "tool_questions": [
+      "2-digit times 2-digit (3 or 4 digits).",
+      "3-digit times 3-digit (5 or 6 digits).",
+      "4-digit times 2-digit (5 or 6 digits).",
+      "5-digit times 5-digit (9 or 10 digits).",
+      "8-digit times 3-digit (10 or 11 digits).",
+      "12-digit times 13-digit (24 or 25 digits)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M5.S29.T29.C105",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "An m-digit number times an n-digit number has m plus n digits or one fewer, and the smallest and largest numbers of those lengths show both cases.",
+  "toolId": "M5.S29.T29.C105.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M5.S29.T29.C105.2D1', toolKey: 'digit_count_predictor' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S29.T29.C105.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

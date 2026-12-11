@@ -1,0 +1,166 @@
+{
+  "id": "M2.S12.T12.C71.2D1",
+  "type": "2d_tool",
+  "title": "Base Grouping Builder",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Landmarks and Bases). Pour counters, group them, read the base. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s1t6c3",
+  "tool_name": "Base Grouping Builder",
+  "concept_id": "M2.S12.T12.C71",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Base Grouping Builder. Pour counters, group them, read the base. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "In a base-n system every n of one landmark are traded for one of the next landmark, so the landmarks are 1, n, n², n³ and so on, and no landmark is used n or more times.",
+    "title": "Base Grouping Builder",
+    "screen": "A base selector (2 to 10), a pile of loose unit counters, and a row of landmark bins labelled 1, n, n², n³. Grouping n counters in one bin fuses them into one counter in the next bin. A readout shows the number as counts of each landmark.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s1t6c3",
+    "feedback": [
+      "A bin holding n or more counters glows and asks for a group to be made.",
+      "A wrong read shows each bin's count times its landmark and the total.",
+      "Changing the base resets the bins and shows the new landmarks."
+    ],
+    "done_when": "All six cards are done with every bin below the base.",
+    "challenges": [
+      "In base 5, group 89 counters and read the counts.",
+      "In base 5, show 15, 50 and 137.",
+      "In base 3, group 50 counters.",
+      "In base 2, group 19 counters.",
+      "In base 5, show 651: which bin needs the wave?",
+      "Why can no bin keep 5 counters in base 5?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What are the landmark numbers in this base?"
+      },
+      {
+        "rung": "strategic",
+        "text": "How many counters make one counter in the next bin?"
+      },
+      {
+        "rung": "specific",
+        "text": "Keep grouping until every bin has fewer than the base."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The counters are grouped and the counts read out, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "base",
+      "bins",
+      "target",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose the base and read the landmark numbers it gives.",
+      "Pour the target number of unit counters into the 1s bin.",
+      "Group n counters at a time and push each group into the next bin.",
+      "Stop when every bin holds fewer than n counters, and read the counts."
+    ],
+    "misconceptions": [
+      "M_BASE_TEN_ONLY",
+      "M_TEN_SYMBOLS_OK"
+    ],
+    "tool_questions": [
+      "In base 5, group 89 counters and read the counts.",
+      "In base 5, show 15, 50 and 137.",
+      "In base 3, group 50 counters.",
+      "In base 2, group 19 counters.",
+      "In base 5, show 651: which bin needs the wave?",
+      "Why can no bin keep 5 counters in base 5?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C71",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "In a base-n system every n of one landmark are traded for one of the next landmark, so the landmarks are 1, n, n², n³ and so on, and no landmark is used n or more times.",
+  "toolId": "M2.S12.T12.C71.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C71.2D1', toolKey: 'base_grouping_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C71.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

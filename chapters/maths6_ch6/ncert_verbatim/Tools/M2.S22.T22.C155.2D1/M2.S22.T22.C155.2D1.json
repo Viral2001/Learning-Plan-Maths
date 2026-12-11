@@ -1,0 +1,126 @@
+{
+  "id": "M2.S22.T22.C155.2D1",
+  "type": "2d_tool",
+  "title": "Room Planner",
+  "context": "Class 6 NCERT Ganita Prakash ch 6 'Perimeter and Area' (Area: the covering inside). A room-planning activity on house plans.",
+  "subtype": "geometry_explorer",
+  "tool_id": "tool_room_planner",
+  "tool_name": "Room Planner",
+  "concept_id": "M2.S22.T22.C155",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Room Planner. The child first explores a house plan by tapping rooms and watching the floor fill with unit squares, then solves five challenges: drag a wall until a 15 ft wide bedroom covers 180 sq ft; find the area of the L-shaped hall; say which of two houses with equal area has the longer boundary; find the missing area in an area maze; and plan a 24 sq ft study room by dragging on a plot (any correct shape is accepted). The plan fills most of the screen, with the question in a side panel; three hint steps appear only when asked, and Next opens after each solved step. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_room_planner",
+    "one_idea": "Floor area is counted in rows of unit squares, and rooms of equal area can have different boundaries.",
+    "tasks": [
+      "Explore Sharan's house: tap rooms to see their floor counted.",
+      "Drag the wall until the 15 ft wide small bedroom covers 180 sq ft.",
+      "Find the area of the L-shaped hall.",
+      "Which of the two 1,050 sq ft houses has the longer boundary?",
+      "Find the missing area in the area maze.",
+      "Plan a study room of 24 sq ft."
+    ],
+    "student_controls": [
+      {
+        "control": "Tap a room",
+        "effect": "its floor fills with unit squares, row by row"
+      },
+      {
+        "control": "Drag the wall",
+        "effect": "changes the bedroom's length"
+      },
+      {
+        "control": "Answer chips",
+        "effect": "choose an answer, then Check"
+      },
+      {
+        "control": "Drag on the plot",
+        "effect": "draws a study room"
+      }
+    ],
+    "done_when": "All five challenges are solved."
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The tutor hands the tool over in one line and does not drive, demonstrate or narrate it.",
+    "Afterwards the tutor asks one question: Charan's and Sharan's houses were both 1,050 square feet. Was anything about them different?",
+    "Done when: All five challenges are solved."
+  ],
+  "home_concept_id": "M2.S22.T22.C155",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Tap rooms to measure them. Then drag a wall, pick answers and draw your own room.",
+  "toolId": "M2.S22.T22.C155.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S22.T22.C155.2D1', toolKey: 'room_planner' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: start|play|end, stage, index, total, passed, solved, hints, selected, roomTapped, wallLength, drawnRoom, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the sound cues",
+      "start()": "leaves the start page",
+      "next()": "the Next button (only after the step is solved)",
+      "prev()": "previous step",
+      "gotoStep(i)": "0 = explore, 1..5 = the five challenges",
+      "select(v)": "chooses an answer chip by value or position",
+      "submit()": "the Check button",
+      "hint()": "the next hint step",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "finish()": "shows the end page and sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S22.T22.C155.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Finish after the fifth challenge (or the agent's finish() call); restart / reset() re-arms it"
+  },
+  "mathFacts": [
+    "Charan's house 35 ft × 30 ft = 1,050 sq ft, boundary 130 ft",
+    "Sharan's house 42 ft × 25 ft = 1,050 sq ft, boundary 134 ft",
+    "L-shaped hall: 20 × 12 + 5 × 5 = 265 sq ft"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Tap rooms to measure them. Then drag a wall, pick answers and draw your own room.",
+  "teachingNotes": [
+    "The tutor hands the tool over in one line and does not drive, demonstrate or narrate it.",
+    "Afterwards the tutor asks one question: Charan's and Sharan's houses were both 1,050 square feet. Was anything about them different?",
+    "Done when: All five challenges are solved."
+  ]
+}

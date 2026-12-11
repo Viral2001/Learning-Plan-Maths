@@ -1,0 +1,171 @@
+{
+  "id": "M3.S26.T26.C184.2D1",
+  "type": "2d_tool",
+  "title": "Zero Filled Subtraction Column",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Locating, Comparing and Computing). Line up the points. Fill zeros. Subtract place by place. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_zero_filled_subtraction_column",
+  "tool_name": "Zero Filled Subtraction Column",
+  "concept_id": "M3.S26.T26.C184",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Zero Filled Subtraction Column. Line up the points. Fill zeros. Subtract place by place. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Decimals are subtracted like whole numbers once the points are lined up and the shorter number is filled with zeroes on the right, because a zero at the end of a decimal changes nothing.",
+    "title": "Zero Filled Subtraction Column",
+    "screen": "A vertical subtraction frame with a fixed decimal point column; digit tiles for the two numbers; ghost zero tiles that fill the shorter number; borrow arrows between neighbouring places; an estimate bar for the range the difference must lie in.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_zero_filled_subtraction_column",
+    "feedback": [
+      "Subtracting the smaller digit from the larger in each place is shown by the borrow arrows.",
+      "A missing zero tile in the shorter number is shown as a gap in the column.",
+      "A difference outside the estimate range is highlighted against the estimate bar."
+    ],
+    "done_when": "Six differences are found with every borrow drawn and the range check passed.",
+    "challenges": [
+      "3.5 − 2.7 (0.8).",
+      "84.691 − 77.345 (7.346).",
+      "17 − 16.198 (0.802).",
+      "17 − 0.05 (16.95).",
+      "34.505 − 18.1 (16.405).",
+      "9.9 − 9.09 (0.81)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Are the points in one line, and does the lower number have as many places as the upper?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Fill the short number with zeroes, then start from the right."
+      },
+      {
+        "rung": "specific",
+        "text": "If a digit is too small, borrow one from the left; it becomes ten in this place."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The column shows each borrow and the digits subtract; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "minuend",
+      "subtrahend",
+      "zerosFilled",
+      "borrows",
+      "estimateLow",
+      "estimateHigh",
+      "difference",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the difference from the whole number parts.",
+      "Line up the points and fill the shorter number with zero tiles.",
+      "Subtract from the right, borrowing from the next place when a digit is too small.",
+      "Check the difference lies in the estimate range."
+    ],
+    "misconceptions": [
+      "M_POINT_ALIGN",
+      "M_BORROW_ONE",
+      "M_RIGHT_ZERO"
+    ],
+    "tool_questions": [
+      "3.5 − 2.7 (0.8).",
+      "84.691 − 77.345 (7.346).",
+      "17 − 16.198 (0.802).",
+      "17 − 0.05 (16.95).",
+      "34.505 − 18.1 (16.405).",
+      "9.9 − 9.09 (0.81)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S26.T26.C184",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Decimals are subtracted like whole numbers once the points are lined up and the shorter number is filled with zeroes on the right, because a zero at the end of a decimal changes nothing.",
+  "toolId": "M3.S26.T26.C184.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S26.T26.C184.2D1', toolKey: 'zero_filled_subtraction_column' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S26.T26.C184.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

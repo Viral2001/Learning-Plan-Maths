@@ -1,0 +1,167 @@
+{
+  "id": "M3.S17.T17.C79.2D1",
+  "type": "2d_tool",
+  "title": "Shape Count Table",
+  "context": "Class 6 NCERT Ganita Prakash ch 1 'Patterns in Mathematics' (Patterns in Shapes). Count a part of each shape. Find the number pattern. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s2t10c3",
+  "tool_name": "Shape Count Table",
+  "concept_id": "M3.S17.T17.C79",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Shape Count Table. Count a part of each shape. Find the number pattern. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Counting a part of each shape in a sequence gives a number sequence, and the table shows which.",
+    "title": "Shape Count Table",
+    "screen": "A table with one row per shape and a count column; a Part picker (sides, corners, lines, little squares, little triangles, segments); a Fill In button; a Name It box.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m3s2t10c3",
+    "feedback": [
+      "A count that skips a shape is marked on the table row.",
+      "A wrong name puts the counts beside Table 1.",
+      "A solved card shows how each count comes from the one before."
+    ],
+    "done_when": "All six counts and names are right.",
+    "challenges": [
+      "Regular polygons, sides (3, 4, 5, 6, 7, counting numbers from 3).",
+      "Regular polygons, corners (3, 4, 5, 6, 7, the same).",
+      "Complete graphs, lines (1, 3, 6, 10, 15, triangular numbers).",
+      "Stacked squares, little squares (1, 4, 9, 16, 25).",
+      "Stacked triangles, rows of 1, 3, 5, 7, 9 (1, 4, 9, 16, 25).",
+      "Koch snowflake, segments (3, 12, 48, 192, 768)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which part of the shape are you counting?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Fill in the first few rows and look at the jumps."
+      },
+      {
+        "rung": "specific",
+        "text": "Compare the counts with the sequences in Table 1."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The counts are matched with a sequence and the reason is shown; a similar table follows."
+      }
+    ],
+    "shared_state": [
+      "part",
+      "counts",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the counts before filling in.",
+      "Pick the part and fill in the count for each shape.",
+      "Name the number sequence."
+    ],
+    "misconceptions": [
+      "M_SIDES_CORNERS",
+      "M_COMPLETE_SAME_ADD",
+      "M_STACK_ROWS_SAME",
+      "M_KOCH_ADDS"
+    ],
+    "tool_questions": [
+      "Regular polygons, sides (3, 4, 5, 6, 7, counting numbers from 3).",
+      "Regular polygons, corners (3, 4, 5, 6, 7, the same).",
+      "Complete graphs, lines (1, 3, 6, 10, 15, triangular numbers).",
+      "Stacked squares, little squares (1, 4, 9, 16, 25).",
+      "Stacked triangles, rows of 1, 3, 5, 7, 9 (1, 4, 9, 16, 25).",
+      "Koch snowflake, segments (3, 12, 48, 192, 768)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S17.T17.C79",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Counting a part of each shape in a sequence gives a number sequence, and the table shows which.",
+  "toolId": "M3.S17.T17.C79.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S17.T17.C79.2D1', toolKey: 'shape_count_table' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S17.T17.C79.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

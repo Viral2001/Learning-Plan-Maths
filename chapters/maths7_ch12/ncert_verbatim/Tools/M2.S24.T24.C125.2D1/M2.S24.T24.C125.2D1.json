@@ -1,0 +1,169 @@
+{
+  "id": "M2.S24.T24.C125.2D1",
+  "type": "2d_tool",
+  "title": "Remainder Cycle Tracker",
+  "context": "Class 7 NCERT Ganita Prakash ch 12 'Another Peek Beyond the Point' (Dividing Decimals). Run the division. Watch the remainders. Does it ever end? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_remainder_cycle_tracker",
+  "tool_name": "Remainder Cycle Tracker",
+  "concept_id": "M2.S24.T24.C125",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Remainder Cycle Tracker. Run the division. Watch the remainders. Does it ever end? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "In a long division by a whole number every remainder is less than the divisor, so a remainder must repeat within that many steps, and the quotient digits then repeat for ever.",
+    "title": "Remainder Cycle Tracker",
+    "screen": "A long division that runs one step per tap; a ring of slots numbered 0 up to one less than the divisor; each new remainder lights its slot; a repeat lights the ring and the repeating digits are underlined.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_remainder_cycle_tracker",
+    "feedback": [
+      "A claim that a division ends is tested by running to the first repeat or to remainder 0.",
+      "A remainder equal to or bigger than the divisor is flagged as a missed quotient digit.",
+      "The first repeated remainder is highlighted with the step where it first appeared."
+    ],
+    "done_when": "Each division is classed as ending or repeating, with its repeating block named.",
+    "challenges": [
+      "10 ÷ 3 (3.333..., remainder 1 repeats).",
+      "10 ÷ 9 (1.111...).",
+      "100 ÷ 11 (9.0909...).",
+      "1 ÷ 7 (0.142857 repeating, remainders 1, 3, 2, 6, 4, 5).",
+      "1 ÷ 17 (sixteen repeating digits).",
+      "13 ÷ 4 (3.25, ends with remainder 0)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What remainders are possible when dividing by this number?"
+      },
+      {
+        "rung": "strategic",
+        "text": "If a remainder comes back, the same steps follow again."
+      },
+      {
+        "rung": "specific",
+        "text": "Keep dividing and list the remainders until one repeats or one is 0."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The remainder ring shows the repeat and the repeating digits; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "dividend",
+      "divisor",
+      "remainders",
+      "digits",
+      "repeatAt",
+      "ends",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the division will end.",
+      "Tap to run one step and note the remainder.",
+      "Watch for a remainder that has already lit up.",
+      "Name the block of digits that repeats."
+    ],
+    "misconceptions": [
+      "M_EVERY_DIVISION_ENDS",
+      "M_REMAINDER_STOP"
+    ],
+    "tool_questions": [
+      "10 ÷ 3 (3.333..., remainder 1 repeats).",
+      "10 ÷ 9 (1.111...).",
+      "100 ÷ 11 (9.0909...).",
+      "1 ÷ 7 (0.142857 repeating, remainders 1, 3, 2, 6, 4, 5).",
+      "1 ÷ 17 (sixteen repeating digits).",
+      "13 ÷ 4 (3.25, ends with remainder 0)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S24.T24.C125",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "In a long division by a whole number every remainder is less than the divisor, so a remainder must repeat within that many steps, and the quotient digits then repeat for ever.",
+  "toolId": "M2.S24.T24.C125.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S24.T24.C125.2D1', toolKey: 'remainder_cycle_tracker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S24.T24.C125.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

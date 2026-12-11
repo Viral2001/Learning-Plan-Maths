@@ -1,0 +1,2695 @@
+{
+  "id": "M4.S13.T13.C54.2D1",
+  "type": "2d_tool",
+  "title": "Sides And Angles Lab",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 Quadrilaterals (Parallelograms and Rhombuses). Sweep the shape. See which marks never go out. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_sides_and_angles_lab",
+  "tool_name": "Sides And Angles Lab",
+  "concept_id": "M4.S13.T13.C54",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Sides And Angles Lab. Sweep the shape. See which marks never go out. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens on a parallelogram with the checklist HIDDEN and asks whether next door angles will add to 180 or be equal. Beat 2 sweeps the shape parameter while the equal sides hold their matching colours and the linking arcs on adjacent angles stay at 180. Beat 3 switches preset to a rectangle, where the same arcs now also read 90 each, so what the family adds is visible as a change in the marks. The agent advances with next() / prev() / gotoStep and can compose a beat with setFamily, sweep, revealRow and say. No drag: the agent sets the parameter by value, never by sweeping continuously.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the family and the measures from its own numbers, shows the question, then reveals the colour coding, the checklist and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student chooses any family preset, sweeps the shape parameter through its range, and reveals any checklist row after predicting it. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own figure. Give a missing side or angle in a named family, say which pairs are equal and which are supplementary, or write the minimum property set. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the marked figure that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says that next door angles in a parallelogram must be equal because the opposite ones are, and a slow sweep of the whole shape is asked to settle which pair is which",
+      "setting": "A single quadrilateral on a plain ground with a family selector above it and a property checklist standing beside it, the way one figure is marked up in a notebook margin",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the marked figure that explains it."
+      },
+      "whatYouLearned": [
+        "In a parallelogram opposite angles are equal and next door angles add to 180 degrees",
+        "A rectangle adds right angles to a parallelogram and a rhombus adds equal sides",
+        "The families differ by the relations they force, not by how they happen to look"
+      ]
+    },
+    "inputs": [
+      "the family preset, parallelogram, rhombus, rectangle, square or trapezium",
+      "the shape parameter being swept",
+      "which checklist rows the student has predicted"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the next door pair",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the next door pair",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit equal or adding to 180 for the adjacent angles, before a single arc is drawn",
+        "onScreen": "One quadrilateral with equal sides drawn in matching colours, equal angles in matching arcs, and each supplementary pair joined by a single linking arc labelled 180. A family selector runs above and a property checklist beside. Predict: a parallelogram is drawn with the checklist HIDDEN. The class commits add to 180 or equal for next door angles, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The family and the current parameter value, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Sweep the shape"
+        ],
+        "title": "Sweep the shape",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the equal pairs hold their colours and the linking arcs hold at 180 through every value of the parameter",
+        "onScreen": "The figure with its colour coding and arcs, the family selector, the property checklist, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Sweep: the shape parameter moves and the equal sides keep their colours while the linking arcs on adjacent angles hold at 180 throughout.",
+        "animation": "Family switch: the marks that the new family adds fade in over 320 ms after the shape settles, so the extra condition and its consequence are separated in time.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "All four sides and all four angles, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Change the family"
+        ],
+        "title": "Change the family",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the same marks read differently for a rectangle, so what the extra condition bought is visible in the marks themselves",
+        "onScreen": "The figure with its colour coding and arcs, the family selector, the property checklist, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Change family: the preset moves to a rectangle and the same arcs now read 90 each, so what the extra condition added is visible in the marks.",
+        "animation": "Row reveal: a checklist row fills beside its committed prediction, so agreement and disagreement are read per property.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Which pairs are currently equal and which are supplementary; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The parallelogram is swept until all four angles read 90 and the two diagonals read the same. Has the checklist gained two new properties?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A relation that holds at one point of the sweep is a position, not a property of the family.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the marks, the question, then the checklist and the answer together.",
+        "animation": "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The parallelogram construction forces 3 relations: the opposite sides are equal; the opposite angles are equal; next door angles add to 180. | Equal angles all round is not one of them. | This is one value of the sweep, where the figure sits in a rectangle position. | Sweeping on turns both of the new marks off again. | So they name a position and not a property of the family. Answer: No: they hold at this parameter value only, and sweeping on turns them off"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A rhombus is swept until every angle reaches 90 at once. What does the tool name, the position or the family?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Reaching a special position does not add a property to the family that was swept.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the marks, the question, then the checklist and the answer together.",
+        "animation": "Family switch: the marks that the new family adds fade in over 320 ms after the shape settles, so the extra condition and its consequence are separated in time.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A rhombus forces 4 relations, including all four sides equal. | All four angles equal is not among them. | At this parameter value the angles happen to arrive at 90 together. | Sweeping on moves them apart again while the side colours stay put. | So the tool names the position and leaves the family list alone. Answer: The position: the sides stay equal for the family, and the right angles belong to this value of the sweep"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "In a rectangle two next door angles are both equal and add to 180. Does that make equal and supplementary the same relation?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Equal and supplementary are different relations that coincide only at 90 degrees.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the marks, the question, then the checklist and the answer together.",
+        "animation": "Row reveal: a checklist row fills beside its committed prediction, so agreement and disagreement are read per property.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Next door angles in any parallelogram add to 180. | In a rectangle each of them measures 90. | 180 minus 90 is 90, so the supplement of one is the other. | The two relations agree here because 90 is its own supplement. | Sweep to a parallelogram with an angle of 70 and one reads 70 while the other reads 110. Answer: No: they agree only because 90 is its own supplement, and they part company as soon as the angle moves"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A trapezium with only one pair of parallel sides is loaded. Which angle pairs carry a linking arc, and why not the others?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A mark is a claim the family forces, so an unmarked pair is a pair nothing guarantees.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the marks, the question, then the checklist and the answer together.",
+        "animation": "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A linking arc marks a pair the family forces to add to 180. | Only the two legs run between the single pair of parallel sides. | So only the angle pairs on those legs are co-interior. | The remaining pairs are not forced by anything, so marking them would claim a property the family does not give. | The trapezium therefore forces 0 of the listed relations. Answer: Only the pairs on the two legs, because a mark the family cannot guarantee would be a false claim"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student proposes that one pair of equal opposite sides is enough to make a parallelogram. The tool draws a figure satisfying that and asks whether it belongs. What has that shown?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A proposed property set is refuted by one figure that satisfies it and sits outside the family.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the marks, the question, then the checklist and the answer together.",
+        "animation": "Family switch: the marks that the new family adds fade in over 320 ms after the shape settles, so the extra condition and its consequence are separated in time.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The proposed set is a claim that nothing outside the family can satisfy it. | The tool builds a figure that satisfies the set. | That figure has one pair of equal sides and no parallel pair at all. | It is outside the family, so the proposed set is too weak. | A set is minimum only when nothing outside the family can meet it. Answer: That the set is too weak, because a figure outside the family satisfies it"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find an opposite or a next door angle in a family from one given angle. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Family switch: the marks that the new family adds fade in over 320 ms after the shape settles, so the extra condition and its consequence are separated in time.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Classify a pair of angles or sides as equal, supplementary or unforced. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Row reveal: a checklist row fills beside its committed prediction, so agreement and disagreement are read per property.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute a perimeter or an angle sum from the relations a family forces. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge whether a relation belongs to the family or to the swept position. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Family switch: the marks that the new family adds fade in over 320 ms after the shape settles, so the extra condition and its consequence are separated in time.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the spread between the largest and smallest angle of a parallelogram. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Row reveal: a checklist row fills beside its committed prediction, so agreement and disagreement are read per property.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the angle relations a parallelogram forces. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Sweep the shape parameter",
+            "action": "moves the figure within its family while every mark recomputes"
+          },
+          {
+            "label": "Choose a family preset",
+            "action": "switches the construction and re-derives which relations are forced"
+          },
+          {
+            "label": "Predict then reveal each checklist row",
+            "action": "fills a property row only after a prediction has been committed for it"
+          },
+          {
+            "label": "Propose a minimum property set",
+            "action": "asks the tool to generate a figure satisfying the set so it can be tested"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing measure or the pair classification and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The figure, every mark, the checklist, every control, no score and no question. A parallelogram mid sweep with every family preset available and every control live.",
+        "animation": "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Equal sides are drawn in matching colours, equal angles carry matching arcs, and a supplementary pair is joined by a single linking arc labelled 180.",
+      "statement": "Each family fixes a particular pattern of equal and supplementary relations. In a parallelogram opposite sides are equal, opposite angles are equal and adjacent angles are supplementary. Adding one more condition moves you to a rectangle or a rhombus, and adding both gives a square, so the families differ by which relations they force and not by how they happen to look.",
+      "prerequisites": [
+        "measuring sides and angles",
+        "the angle sum of a quadrilateral"
+      ],
+      "misconceptions": [
+        "Opposite angles confused with adjacent ones, so the pair that is equal and the pair that is supplementary are swapped.",
+        "Equality assumed where supplementarity holds, so adjacent angles in a parallelogram are expected to be equal."
+      ],
+      "why_it_is_true": "In a parallelogram a pair of adjacent angles sits between the same two parallel sides, so they are co-interior and add to 180. The opposite angles are then each 180 minus the same value, so they are equal to each other. The colour coding and the linking arcs make those two different relations visually different, which is exactly where the confusion lives.",
+      "worked_numbers": [
+        "In a parallelogram with one angle of 70, the adjacent angle is 110 and the opposite angle is 70 again.",
+        "In a rectangle every one of those values is 90, so equal and supplementary agree by coincidence.",
+        "In a rhombus of side 6 all four sides share one colour, while the angles still split into two equal pairs."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A sliding gate whose slanted bars keep their next door angles adding to a straight angle",
+        "A folding ironing board whose opposite legs keep the same angle as it opens",
+        "A window blind whose slats stay parallel at every setting",
+        "A bicycle stand leaning over, with its opposite bars still equal",
+        "A hand held paper fan whose ribs keep two matching angles",
+        "A book held open at a slant, so the page corners are no longer square",
+        "A diamond shaped road sign with four equal sides and not one right angle",
+        "A carrom board and a chess board, both with four equal sides and four right angles",
+        "A wall tile pattern where every slanted tile shares the same pair of angles"
+      ],
+      "textbook": [
+        "Constructing a quadrilateral with two pairs of parallel sides that do not meet at right angles",
+        "Finding the remaining angles of a parallelogram when one of them is given",
+        "Finding the remaining angles of a trapezium from the angle already marked",
+        "Asking whether squares are the only quadrilaterals with all four sides equal",
+        "Finding all the sides and angles of the figure made by joining two equilateral triangles",
+        "Deciding what kind of quadrilateral has its opposite sides equal, using a diagonal and congruent triangles"
+      ]
+    },
+    "toolName": "Sides And Angles Lab",
+    "placement": {
+      "beat": "Distinguish",
+      "where": "Where the parallelogram's angle relations are separated from each other. Sweeping is what stops one drawn case from settling which pair is which."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the next door pair",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Sweep the shape",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Change the family",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A relation that holds at one point of the sweep is a position, not a property of the family.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Reaching a special position does not add a property to the family that was swept.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Equal and supplementary are different relations that coincide only at 90 degrees.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A mark is a claim the family forces, so an unmarked pair is a pair nothing guarantees.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A proposed property set is refuted by one figure that satisfies it and sits outside the family.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "showArcs": [
+        "on",
+        "off"
+      ],
+      "revealRow": [
+        "oppositeSidesEqual",
+        "oppositeAnglesEqual",
+        "adjacentAnglesSupplementary",
+        "allSidesEqual",
+        "allAnglesRight"
+      ],
+      "setFamily": [
+        "parallelogram",
+        "rhombus",
+        "rectangle",
+        "square",
+        "trapezium"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "sweepTo": {
+          "max": 100,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "revealRow": {
+          "max": 4,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "sweepFrom": {
+          "max": 100,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setParameter": {
+          "max": 100,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "figure",
+        "sideColourPairOne",
+        "sideColourPairTwo",
+        "angleArcPairOne",
+        "angleArcPairTwo",
+        "linkingArc",
+        "familySelector",
+        "propertyChecklist",
+        "checklistRowOppositeSides",
+        "checklistRowOppositeAngles",
+        "checklistRowAdjacentAngles",
+        "checklistRowAllSides",
+        "checklistRowAllAngles",
+        "parameterReadout",
+        "sideReadout",
+        "angleReadout",
+        "predictionPad"
+      ],
+      "showArcsOutcomes": {
+        "on": "matching arcs mark the equal angles and a single linking arc joins each supplementary pair",
+        "off": "the arcs are cleared so the angles have to be read from the numeric readout alone"
+      },
+      "revealRowOutcomes": {
+        "allSidesEqual": "ticks only for rhombus and square, which is the condition that separates them from the rectangle",
+        "allAnglesRight": "ticks only for rectangle and square, which is the condition that separates them from the rhombus",
+        "oppositeSidesEqual": "ticks for parallelogram, rhombus, rectangle and square, and stays empty for a general trapezium",
+        "oppositeAnglesEqual": "ticks for every parallelogram family and stays empty for a general trapezium",
+        "adjacentAnglesSupplementary": "ticks for every parallelogram family, and the linking arc prints 180 beside it"
+      },
+      "setFamilyOutcomes": {
+        "square": "one side colour and one angle arc value, because both extra conditions are in force at once",
+        "rhombus": "all four sides share one colour while the angles still split into two equal pairs",
+        "rectangle": "every angle arc reads 90, so the equal pair and the supplementary pair give the same number",
+        "trapezium": "only one pair of sides is parallel, so the opposite angles row never ticks and only one linking arc survives",
+        "parallelogram": "two side colours, two angle arc pairs and a linking arc reading 180 on each adjacent pair"
+      }
+    },
+    "answer_key": {
+      "worked": "In a parallelogram opposite angles are equal and adjacent angles add to 180, and the same two relations survive the whole sweep.",
+      "practice": "Computed per item at runtime from the drawn figure: the missing side or angle in the named family, or which pairs the marks currently join.",
+      "precision": "Presets are defined by construction rules rather than fixed coordinates, so every measure is derived and the family cannot be left by sweeping. Equality uses a tolerance of 0.5 degrees and 0.01 units.",
+      "ground_truth": "measures(family, parameter) = the sides, angles and diagonals produced by the construction. equalPairs(measures) and supplementaryPairs(measures) = the pairs the marks join, evaluated live. minimalSet(family) = the smallest condition set whose figures are exactly that family."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A parallelogram swept into a rectangle position",
+        "tool_behaviour": "The extra equalities light and the tool says they are true at this parameter value but not part of the family. Sweeping on turns them off again."
+      },
+      {
+        "case": "A rhombus swept into a square position",
+        "tool_behaviour": "Every side keeps one colour and the angles all reach 90 at once. The tool names the position rather than the family, so the coincidence is not mistaken for a property."
+      },
+      {
+        "case": "A trapezium with only one pair of parallel sides",
+        "tool_behaviour": "Only the co-interior pairs on the legs carry linking arcs. The tool never marks a relation that the family does not force."
+      },
+      {
+        "case": "A proposed minimal set that is too weak",
+        "tool_behaviour": "The tool generates a figure that satisfies the set but is outside the family and asks whether it belongs, so the set is tested rather than marked."
+      },
+      {
+        "case": "The end of a parameter sweep",
+        "tool_behaviour": "The sweep stops before the figure degenerates, with the reason on screen, because a flattened figure has no angles to mark."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 100,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'missing_measure', family:string, given:object} | {kind:'which_pairs', family:string} | {kind:'minimal_set', family:string} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "shapeParameter": {
+          "type": "number",
+          "default": "40",
+          "description": "Where the sweep starts within the family's legal range, as a percentage."
+        },
+        "startingFamily": {
+          "type": "string",
+          "default": "\"parallelogram\"",
+          "description": "The family preset the lab opens on."
+        }
+      }
+    },
+    "constraints": [
+      "The family constraint holds throughout the sweep. Presets are defined by construction rules and not by fixed coordinates, so sweeping cannot leave the family.",
+      "A checklist row fills only after the student has predicted it, so the tool never answers a question before it has been asked.",
+      "Equal sides are coloured and supplementary pairs are arced by two visually distinct devices, because the confusion the tool targets is between those two relations.",
+      "A relation that holds only at the current parameter value is named as a position and not as a property, and sweeping on turns it off.",
+      "The sweep stops before the figure degenerates, with the reason on screen, rather than rendering a flattened shape."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The figure with its colour coding and arcs, the family selector, the property checklist, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: a parallelogram is drawn with the checklist HIDDEN. The class commits add to 180 or equal for next door angles, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Sweep: the shape parameter moves and the equal sides keep their colours while the linking arcs on adjacent angles hold at 180 throughout.",
+          "Change family: the preset moves to a rectangle and the same arcs now read 90 each, so what the extra condition added is visible in the marks."
+        ],
+        "done_when": "Beat 3 has been reached and two families have been marked side by side. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A parallelogram with equal sides coloured, no arcs drawn and the checklist hidden, the predict pad open on 'In a parallelogram, will next door angles add to 180 or be equal?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A relation that holds at one point of the sweep is a position, not a property of the family.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "A property judged from the drawn case, so a parallelogram in a rectangle position is credited with right angles."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Reaching a special position does not add a property to the family that was swept.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Reading a coincidence at one parameter value as a new guaranteed property."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Equal and supplementary are different relations that coincide only at 90 degrees.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Equality assumed where supplementarity holds, so adjacent angles in a parallelogram are expected to be equal."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A mark is a claim the family forces, so an unmarked pair is a pair nothing guarantees.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Expecting every quadrilateral to carry the parallelogram marks, so a trapezium is read as one."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A proposed property set is refuted by one figure that satisfies it and sits outside the family.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing a set of properties that every member has is automatically enough to define the family."
+            }
+          ]
+        },
+        "shows": "One worked item: the figure, the marks, the question, then the checklist and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: a parallelogram, a rhombus, a rectangle, a square, and a trapezium.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its figure already constructed from the question's own family and measures."
+      },
+      "normal": {
+        "shows": "The figure, every mark, the checklist, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A parallelogram mid sweep with every family preset available and every control live.",
+        "play_modes": [
+          "NEVER FLICKERS: sweep a parallelogram from end to end and list every mark that never goes out.",
+          "POSITION HUNT: find the parameter value where a rhombus shows right angles, then sweep past it.",
+          "TOO WEAK: propose a property set, look at the figure the tool draws, and say what is missing.",
+          "FAMILY LADDER: switch from parallelogram to rectangle to square and name what each step bought."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Find an opposite or a next door angle in a family from one given angle"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Classify a pair of angles or sides as equal, supplementary or unforced"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Compute a perimeter or an angle sum from the relations a family forces"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge whether a relation belongs to the family or to the swept position"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Find the spread between the largest and smallest angle of a parallelogram"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the angle relations a parallelogram forces"
+            }
+          ]
+        },
+        "shows": "The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the marked figure that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, figure constructed, checklist hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Sweep the shape parameter",
+        "feedback": "Colours and arcs that belong to the family never flicker, so what survives the sweep is what the family guarantees.",
+        "response": "The figure changes within its family and every mark recomputes in the same frame."
+      },
+      {
+        "trigger": "Choose a family preset",
+        "feedback": "Marks that appear only in the new family are named as what the extra condition bought, rather than simply appearing.",
+        "response": "The construction changes and the marks are re-derived for the new family."
+      },
+      {
+        "trigger": "Predict then reveal a checklist row",
+        "feedback": "The committed prediction is held beside the revealed row, so the gap is visible per property rather than as a single score.",
+        "response": "The row fills only after a prediction has been committed for it."
+      },
+      {
+        "trigger": "Propose a minimum property set",
+        "feedback": "The student is asked whether the generated figure is in the family, so a set that is too weak is refuted by an object rather than marked wrong.",
+        "response": "The tool generates a figure that satisfies the proposed set."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the marked figure open as the explanation; wrong highlights the pair the student used and the pair they needed.",
+        "response": "The missing measure or the pair classification is checked against the tool's own ground truth on the drawn figure."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "family",
+        "shapeParameter",
+        "sideLengths",
+        "angles",
+        "equalPairs",
+        "supplementaryPairs",
+        "checklistRows",
+        "revealedRows",
+        "proposedMinimalSet",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setFamily(name)",
+          "setParameter(v)",
+          "sweep(from, to)",
+          "revealRow(i)",
+          "showColours(on)",
+          "showArcs(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example setting a parameter value a child names to test whether a relation survives it."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setFamily(name)",
+        "setParameter(v)",
+        "sweep(from, to)",
+        "revealRow(i)",
+        "showColours(on)",
+        "showArcs(on)",
+        "testMinimalSet(list)",
+        "predict(choice)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Sides And Angles Lab",
+      "learn": "Learn · Sides And Angles Lab",
+      "normal": "Free Play · Sides And Angles Lab",
+      "practice": "Practice · Sides And Angles Lab"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M4.S4.T4.C19.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student states which sides and angles are equal or supplementary in each named family, and writes the minimum set of properties that pins a family down.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The parallelogram construction forces 3 relations: the opposite sides are equal; the opposite angles are equal; next door angles add to 180.",
+              "Equal angles all round is not one of them.",
+              "This is one value of the sweep, where the figure sits in a rectangle position.",
+              "Sweeping on turns both of the new marks off again.",
+              "So they name a position and not a property of the family."
+            ],
+            "answer": "No: they hold at this parameter value only, and sweeping on turns them off",
+            "method": "Separate a relation that holds at one parameter value from one the family forces",
+            "category": "Edge Case",
+            "question": "The parallelogram is swept until all four angles read 90 and the two diagonals read the same. Has the checklist gained two new properties?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Separate a relation that holds at one parameter value from one the family forces",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A relation that holds at one point of the sweep is a position, not a property of the family.",
+            "difficulty": "Easy",
+            "misconception": "A property judged from the drawn case, so a parallelogram in a rectangle position is credited with right angles.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "A rhombus forces 4 relations, including all four sides equal.",
+              "All four angles equal is not among them.",
+              "At this parameter value the angles happen to arrive at 90 together.",
+              "Sweeping on moves them apart again while the side colours stay put.",
+              "So the tool names the position and leaves the family list alone."
+            ],
+            "answer": "The position: the sides stay equal for the family, and the right angles belong to this value of the sweep",
+            "method": "Decide what a rhombus in a square position has gained",
+            "category": "Edge Case",
+            "question": "A rhombus is swept until every angle reaches 90 at once. What does the tool name, the position or the family?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Decide what a rhombus in a square position has gained",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Reaching a special position does not add a property to the family that was swept.",
+            "difficulty": "Medium",
+            "misconception": "Reading a coincidence at one parameter value as a new guaranteed property.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Next door angles in any parallelogram add to 180.",
+              "In a rectangle each of them measures 90.",
+              "180 minus 90 is 90, so the supplement of one is the other.",
+              "The two relations agree here because 90 is its own supplement.",
+              "Sweep to a parallelogram with an angle of 70 and one reads 70 while the other reads 110."
+            ],
+            "answer": "No: they agree only because 90 is its own supplement, and they part company as soon as the angle moves",
+            "method": "Distinguish equal from supplementary where the two happen to agree",
+            "category": "Conceptual",
+            "question": "In a rectangle two next door angles are both equal and add to 180. Does that make equal and supplementary the same relation?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Distinguish equal from supplementary where the two happen to agree",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Equal and supplementary are different relations that coincide only at 90 degrees.",
+            "difficulty": "Medium",
+            "misconception": "Equality assumed where supplementarity holds, so adjacent angles in a parallelogram are expected to be equal.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "A linking arc marks a pair the family forces to add to 180.",
+              "Only the two legs run between the single pair of parallel sides.",
+              "So only the angle pairs on those legs are co-interior.",
+              "The remaining pairs are not forced by anything, so marking them would claim a property the family does not give.",
+              "The trapezium therefore forces 0 of the listed relations."
+            ],
+            "answer": "Only the pairs on the two legs, because a mark the family cannot guarantee would be a false claim",
+            "method": "Predict which marks a trapezium carries",
+            "category": "Edge Case",
+            "question": "A trapezium with only one pair of parallel sides is loaded. Which angle pairs carry a linking arc, and why not the others?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Predict which marks a trapezium carries",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A mark is a claim the family forces, so an unmarked pair is a pair nothing guarantees.",
+            "difficulty": "Hard",
+            "misconception": "Expecting every quadrilateral to carry the parallelogram marks, so a trapezium is read as one.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The proposed set is a claim that nothing outside the family can satisfy it.",
+              "The tool builds a figure that satisfies the set.",
+              "That figure has one pair of equal sides and no parallel pair at all.",
+              "It is outside the family, so the proposed set is too weak.",
+              "A set is minimum only when nothing outside the family can meet it."
+            ],
+            "answer": "That the set is too weak, because a figure outside the family satisfies it",
+            "method": "Test a proposed minimum property set against a figure outside the family",
+            "category": "Conceptual",
+            "question": "A student proposes that one pair of equal opposite sides is enough to make a parallelogram. The tool draws a figure satisfying that and asks whether it belongs. What has that shown?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test a proposed minimum property set against a figure outside the family",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A proposed property set is refuted by one figure that satisfies it and sits outside the family.",
+            "difficulty": "Hard",
+            "misconception": "Believing a set of properties that every member has is automatically enough to define the family.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a parallelogram sit between the same two parallel sides, so they add to 180.",
+              "180 minus 62 is 118."
+            ],
+            "question": "One angle of a parallelogram measures 62 degrees. What does the next door angle measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find an opposite or a next door angle in a family from one given angle"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 118,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "118"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a rhombus sit between the same two parallel sides, so they add to 180.",
+              "180 minus 105 is 75."
+            ],
+            "question": "One angle of a rhombus measures 105 degrees. What does the next door angle measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find an opposite or a next door angle in a family from one given angle"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 75,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "75"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Opposite angles of a parallelogram are equal.",
+              "So the opposite angle repeats the 137 degrees that was given."
+            ],
+            "question": "One angle of a parallelogram measures 137 degrees. What does the opposite angle measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find an opposite or a next door angle in a family from one given angle"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 137,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "137"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Opposite angles of a rhombus are equal.",
+              "So the opposite angle repeats the 74 degrees that was given."
+            ],
+            "question": "One angle of a rhombus measures 74 degrees. What does the opposite angle measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find an opposite or a next door angle in a family from one given angle"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 74,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "74"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a parallelogram sit between the same two parallel sides, so they add to 180.",
+              "180 minus 118 is 62."
+            ],
+            "question": "One angle of a parallelogram measures 118 degrees. What does the next door angle measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find an opposite or a next door angle in a family from one given angle"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 180,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 62,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "62"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Next door angles of a parallelogram are co-interior between the same two parallel sides.",
+              "Co-interior angles add to 180.",
+              "They are equal only when each of them is 90."
+            ],
+            "question": "In a parallelogram, what is guaranteed about two next door angles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Classify a pair of angles or sides as equal, supplementary or unforced"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "They add to 180 degrees, and they are equal only in the rectangle case."
+                },
+                {
+                  "id": "B",
+                  "text": "They are equal, because a parallelogram has equal angles.",
+                  "misconception": "Opposite angles confused with adjacent ones."
+                },
+                {
+                  "id": "C",
+                  "text": "They add to 360 degrees, because that is the total for the figure.",
+                  "misconception": "Applying the whole figure total to a single pair."
+                },
+                {
+                  "id": "D",
+                  "text": "Nothing is guaranteed, because the sweep can move them freely.",
+                  "misconception": "Reading a relation that survives the sweep as one that is free."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "They add to 180 degrees, and they are equal only in the rectangle case."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles of a parallelogram are equal.",
+              "Equal angles add to 180 only when each is 90.",
+              "So the pair that adds to 180 is the next door pair, not the opposite one."
+            ],
+            "question": "In a parallelogram with an angle of 70 degrees, what is the opposite angle?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Classify a pair of angles or sides as equal, supplementary or unforced"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "110 degrees, because opposite angles add to 180.",
+                  "misconception": "Swapping the pair that is equal with the pair that is supplementary."
+                },
+                {
+                  "id": "B",
+                  "text": "70 degrees, because opposite angles are equal."
+                },
+                {
+                  "id": "C",
+                  "text": "290 degrees, because the other three angles have to fit round.",
+                  "misconception": "Applying the whole figure total to one angle."
+                },
+                {
+                  "id": "D",
+                  "text": "It cannot be found without a second measurement.",
+                  "misconception": "Missing that one angle of a parallelogram fixes all four."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "70 degrees, because opposite angles are equal."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "A rhombus forces all four sides to be equal, so they share one colour.",
+              "It does not force the angles to be equal.",
+              "The angles still split into two equal pairs."
+            ],
+            "question": "A rhombus is swept from end to end. What happens to the side colours and to the angles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Classify a pair of angles or sides as equal, supplementary or unforced"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Both the sides and the angles stay fixed, because the family fixes everything.",
+                  "misconception": "Reading a family as fixing every measure rather than a pattern of relations."
+                },
+                {
+                  "id": "B",
+                  "text": "The side colours split into two pairs as soon as the sweep starts.",
+                  "misconception": "Forgetting that equal sides is what the rhombus construction forces."
+                },
+                {
+                  "id": "C",
+                  "text": "The four sides keep one colour throughout, while the angles stay in two equal pairs that change size."
+                },
+                {
+                  "id": "D",
+                  "text": "The angles become equal whenever the sides do.",
+                  "misconception": "Assuming equal sides drags the angles into equality as well."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The four sides keep one colour throughout, while the angles stay in two equal pairs that change size."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "A mark states a relation the family forces.",
+              "A trapezium has only one pair of parallel sides.",
+              "Only the angle pairs on the two legs are co-interior between that pair."
+            ],
+            "question": "Why does a trapezium carry linking arcs on only some of its angle pairs?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Classify a pair of angles or sides as equal, supplementary or unforced"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the other pairs are too far apart for the arc to be drawn.",
+                  "misconception": "Reading a deliberate refusal as a drawing limitation."
+                },
+                {
+                  "id": "B",
+                  "text": "Because a trapezium has only two angles worth marking.",
+                  "misconception": "Miscounting the corners rather than reading which pairs are forced."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the other pairs add to 180 only when the figure is symmetric.",
+                  "misconception": "Inventing a condition instead of reading which sides are parallel."
+                },
+                {
+                  "id": "D",
+                  "text": "Because only the pairs on the legs sit between the parallel sides, and a mark elsewhere would claim what the family does not force."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because only the pairs on the legs sit between the parallel sides, and a mark elsewhere would claim what the family does not force."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The colours and the arcs are attached to the pairs they mark.",
+              "A relation the family forces holds at every value of the sweep.",
+              "So a mark that never flickers is a mark of the family."
+            ],
+            "question": "A mark that stays on through the whole sweep is a relation the family forces.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Classify a pair of angles or sides as equal, supplementary or unforced"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: what survives the sweep is what the family guarantees"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a rhombus add to 180.",
+              "180 minus 74 is 106.",
+              "Both of the angles next to it measure 106 degrees.",
+              "106 plus 106 is 212."
+            ],
+            "question": "One angle of a rhombus measures 74 degrees. What is the sum of the two angles next to it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute a perimeter or an angle sum from the relations a family forces"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 212,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "212"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "A rhombus forces all four sides to be equal.",
+              "So each of the four sides measures 17 units.",
+              "17 times 4 is 68."
+            ],
+            "question": "One side of a rhombus measures 17 units. What is its perimeter?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute a perimeter or an angle sum from the relations a family forces"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 68,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "68"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a parallelogram add to 180.",
+              "180 minus 116 is 64.",
+              "Both of the angles next to it measure 64 degrees.",
+              "64 plus 64 is 128."
+            ],
+            "question": "One angle of a parallelogram measures 116 degrees. What is the sum of the two angles next to it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute a perimeter or an angle sum from the relations a family forces"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 128,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "128"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "A rectangle forces the opposite sides to be equal.",
+              "So the sides measuring 15 units and 8 units are each repeated.",
+              "15 plus 8 is 23.",
+              "23 times 2 is 46."
+            ],
+            "question": "Two sides meeting at a corner of a rectangle measure 15 units and 8 units. What is its perimeter?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute a perimeter or an angle sum from the relations a family forces"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 46,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "46"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "A parallelogram forces the opposite sides to be equal.",
+              "So the sides measuring 13 units and 9 units are each repeated.",
+              "13 plus 9 is 22.",
+              "22 times 2 is 44."
+            ],
+            "question": "Two sides meeting at a corner of a parallelogram measure 13 units and 9 units, so its perimeter is ___ units.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute a perimeter or an angle sum from the relations a family forces"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "44"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "44"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The checklist rows record what the construction forces.",
+              "Sweeping on moves the angles away from 90 again.",
+              "A relation the sweep can switch off names a position, not a property."
+            ],
+            "question": "A parallelogram swept into a position where all four angles read 90 has gained a new family property.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a relation belongs to the family or to the swept position"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it names a position on the sweep"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles are the pair that is equal.",
+              "Next door angles are the pair that adds to 180.",
+              "They coincide only when every angle is 90."
+            ],
+            "question": "In a parallelogram the pair of angles that is equal is the same pair that adds to 180.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a relation belongs to the family or to the swept position"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: those are two different pairs"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A square is built with four equal sides and four right angles.",
+              "That gives it the rhombus condition and the rectangle condition at once.",
+              "So its checklist carries 5 of the listed relations."
+            ],
+            "question": "A square forces every relation that a rectangle forces and every relation that a rhombus forces.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a relation belongs to the family or to the swept position"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: it carries both extra conditions"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The proposal claims nothing outside the family can meet the set.",
+              "A drawn figure meeting the set and sitting outside the family contradicts that.",
+              "So the set is refuted by an object rather than marked wrong."
+            ],
+            "question": "The tool answers a proposed minimum property set by drawing a figure that satisfies it. Why is that an answer?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a relation belongs to the family or to the swept position"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because a drawing is easier to read than a list of conditions.",
+                  "misconception": "Reading a refutation as a presentation choice."
+                },
+                {
+                  "id": "B",
+                  "text": "Because every proposed set has to be drawn before it can be marked.",
+                  "misconception": "Treating the generated figure as a step in the marking rather than as a counterexample."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the tool cannot compare two lists of conditions.",
+                  "misconception": "Believing the tool needs a picture to do what the definitions already do."
+                },
+                {
+                  "id": "D",
+                  "text": "Because a figure that meets the set and sits outside the family shows the set is too weak."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because a figure that meets the set and sits outside the family shows the set is too weak."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "The two relations are different: one is about sides being the same length.",
+              "The other is about two angles adding to a straight angle.",
+              "Giving them one visual device would blur exactly the pair the confusion lives in."
+            ],
+            "question": "Why are equal sides shown in colours while supplementary pairs get a linking arc?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge whether a relation belongs to the family or to the swept position"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because equality and supplementarity are different relations, and one device for both would hide the difference."
+                },
+                {
+                  "id": "B",
+                  "text": "Because sides and angles are drawn in different parts of the figure.",
+                  "misconception": "Explaining the choice by where the marks sit rather than what they mean."
+                },
+                {
+                  "id": "C",
+                  "text": "Because arcs are easier to draw across a corner than a colour is.",
+                  "misconception": "Offering a drawing convenience in place of the mathematics."
+                },
+                {
+                  "id": "D",
+                  "text": "Because colours are reserved for measures that never change.",
+                  "misconception": "Inventing a rule about colour instead of reading what each mark claims."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Because equality and supplementarity are different relations, and one device for both would hide the difference."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a parallelogram add to 180.",
+              "180 minus 68 is 112.",
+              "So the four angles are two of 68 degrees and two of 112 degrees.",
+              "112 minus 68 is 44."
+            ],
+            "question": "One angle of a parallelogram measures 68 degrees. What is the difference between its largest angle and its smallest angle?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the spread between the largest and smallest angle of a parallelogram"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 44,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "44"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a parallelogram add to 180.",
+              "180 minus 115 is 65.",
+              "So the four angles are two of 115 degrees and two of 65 degrees.",
+              "115 minus 65 is 50."
+            ],
+            "question": "One angle of a parallelogram measures 115 degrees. What is the difference between its largest angle and its smallest angle?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the spread between the largest and smallest angle of a parallelogram"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 50,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "50"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "Next door angles of a parallelogram add to 180.",
+              "180 minus 39 is 141.",
+              "So the four angles are two of 39 degrees and two of 141 degrees.",
+              "141 minus 39 is 102."
+            ],
+            "question": "One angle of a parallelogram measures 39 degrees. What is the difference between its largest angle and its smallest angle?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the spread between the largest and smallest angle of a parallelogram"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 102,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "102"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "A trapezium forces 0 of them.",
+              "A parallelogram forces 3 of them.",
+              "A rhombus forces 4 of them.",
+              "A square forces 5 of them."
+            ],
+            "question": "Order these families by how many of the 5 listed relations the family forces, fewest first: parallelogram; rhombus; square; trapezium.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the spread between the largest and smallest angle of a parallelogram"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "trapezium",
+                  "parallelogram",
+                  "rhombus",
+                  "square"
+                ]
+              }
+            },
+            "final_answer": "trapezium, parallelogram, rhombus, square"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "A square forces 5 of them.",
+              "A rectangle forces 4 of them.",
+              "A parallelogram forces 3 of them.",
+              "A trapezium forces 0 of them."
+            ],
+            "question": "Order these families by how many of the 5 listed relations the family forces, most first: parallelogram; rectangle; square; trapezium.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the spread between the largest and smallest angle of a parallelogram"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "square",
+                  "rectangle",
+                  "parallelogram",
+                  "trapezium"
+                ]
+              }
+            },
+            "final_answer": "square, rectangle, parallelogram, trapezium"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles of a parallelogram are equal and next door angles add to 180.",
+              "The two relations coincide only when every angle is 90."
+            ],
+            "question": "In one sentence, state the two angle relations a parallelogram forces.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the angle relations a parallelogram forces"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "opposite angles are equal and next door angles add to 180",
+                  "the equal pair is the opposite one and the supplementary pair is the next door one",
+                  "next door angles are supplementary while opposite angles are equal"
+                ]
+              }
+            },
+            "final_answer": "Opposite angles are equal and next door angles add to 180"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles of a parallelogram are equal and next door angles add to 180.",
+              "The two relations coincide only when every angle is 90."
+            ],
+            "question": "A classmate says the two angles next to each other in a parallelogram are equal. Say what is actually true of that pair.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the angle relations a parallelogram forces"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "opposite angles are equal and next door angles add to 180",
+                  "the equal pair is the opposite one and the supplementary pair is the next door one",
+                  "next door angles are supplementary while opposite angles are equal"
+                ]
+              }
+            },
+            "final_answer": "Opposite angles are equal and next door angles add to 180"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles of a parallelogram are equal and next door angles add to 180.",
+              "The two relations coincide only when every angle is 90."
+            ],
+            "question": "Complete the sentence: in a parallelogram the opposite angles are ___ while the next door angles ___. Name what fills the two gaps.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the angle relations a parallelogram forces"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "opposite angles are equal and next door angles add to 180",
+                  "the equal pair is the opposite one and the supplementary pair is the next door one",
+                  "next door angles are supplementary while opposite angles are equal"
+                ]
+              }
+            },
+            "final_answer": "Opposite angles are equal and next door angles add to 180"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles of a parallelogram are equal and next door angles add to 180.",
+              "The two relations coincide only when every angle is 90."
+            ],
+            "question": "Which of these does a parallelogram force? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the angle relations a parallelogram forces"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "next door angles are equal",
+                  "misconception": "Equality assumed where supplementarity holds."
+                },
+                {
+                  "id": "B",
+                  "text": "all four sides are equal",
+                  "misconception": "Reading the rhombus condition into every parallelogram."
+                },
+                {
+                  "id": "C",
+                  "text": "the opposite sides are equal"
+                },
+                {
+                  "id": "D",
+                  "text": "the opposite angles are equal"
+                },
+                {
+                  "id": "E",
+                  "text": "next door angles add to 180"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the opposite sides are equal; the opposite angles are equal; next door angles add to 180"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Opposite angles of a parallelogram are equal and next door angles add to 180.",
+              "The two relations coincide only when every angle is 90."
+            ],
+            "question": "Which of these are true about sweeping a family? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the angle relations a parallelogram forces"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the marks stay still while the figure changes",
+                  "misconception": "Forgetting that the marks travel with the pairs they belong to."
+                },
+                {
+                  "id": "B",
+                  "text": "a mark that never flickers is forced by the family"
+                },
+                {
+                  "id": "C",
+                  "text": "a mark that appears at one value only names a position"
+                },
+                {
+                  "id": "D",
+                  "text": "the sweep stops before the figure flattens"
+                },
+                {
+                  "id": "E",
+                  "text": "every mark that appears during a sweep is a family property",
+                  "misconception": "Reading a coincidence at one parameter value as a guaranteed property."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a mark that never flickers is forced by the family; a mark that appears at one value only names a position; the sweep stops before the figure flattens"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "moves the figure within its family while every mark recomputes",
+        "control": "Sweep the shape parameter"
+      },
+      {
+        "effect": "switches the construction and re-derives which relations are forced",
+        "control": "Choose a family preset"
+      },
+      {
+        "effect": "fills a property row only after a prediction has been committed for it",
+        "control": "Predict then reveal each checklist row"
+      },
+      {
+        "effect": "asks the tool to generate a figure satisfying the set so it can be tested",
+        "control": "Propose a minimum property set"
+      },
+      {
+        "effect": "checks the missing measure or the pair classification and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not fill a checklist row before its prediction is committed, and never mark a relation the family does not force. A mark the family cannot guarantee is a false property claim.",
+      "scene": "One quadrilateral with equal sides drawn in matching colours, equal angles in matching arcs, and each supplementary pair joined by a single linking arc labelled 180. A family selector runs above and a property checklist beside.",
+      "layout": "Figure fills the main panel with the checklist to the right on a wide frame and beneath on a 390 px frame. The family selector sits above the figure at both widths and the sweep control below it.",
+      "readouts": [
+        "The family and the current parameter value, always on screen",
+        "All four sides and all four angles, live",
+        "Which pairs are currently equal and which are supplementary"
+      ],
+      "animations": [
+        "Sweep: the figure changes continuously with the colours and arcs staying attached to their pairs, so the relations are seen to travel with the shape.",
+        "Family switch: the marks that the new family adds fade in over 320 ms after the shape settles, so the extra condition and its consequence are separated in time.",
+        "Row reveal: a checklist row fills beside its committed prediction, so agreement and disagreement are read per property."
+      ],
+      "scale_rule": "The figure is scaled so both linking arcs stay at least 24 px across at the smallest parameter value; the panel rescales rather than the arcs shrinking below that."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "Two relations that look alike in a single drawn case have to be watched through an entire sweep, because only a moving figure shows one pair staying equal while the other pair keeps adding to 180"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "In a parallelogram the opposite sides are equal and the opposite angles are equal",
+      "In a parallelogram each pair of adjacent angles adds to 180 degrees",
+      "A rectangle is a parallelogram with the added condition that every angle is a right angle",
+      "A rhombus is a parallelogram with the added condition that all four sides are equal"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the family out of the question text and load its preset. Read any stated side or angle and set the shape parameter so the figure carries it. When the question asks for a minimum set, load the family without revealing its checklist. The figure drawn must carry every measure the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "family, which preset is constructed",
+        "shapeParameter, where in the family's range the figure sits",
+        "revealedRows, which checklist entries are already open"
+      ],
+      "sceneless_rule": "A general claim with no family in it ('why are adjacent angles supplementary rather than equal?') has nothing to sweep. Render an authored, self consistent case that exhibits the claim, in this tool a parallelogram at 70 and 110 with the linking arc labelled 180 and the opposite pair sharing one arc, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "family",
+        "type": "string",
+        "range": "parallelogram, rhombus, rectangle, square or trapezium",
+        "affects": "which construction is used and which relations are forced",
+        "default": "parallelogram"
+      },
+      {
+        "name": "shapeParameter",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 100 as a percentage of the legal range",
+        "affects": "where in the family the figure currently sits",
+        "default": 40
+      },
+      {
+        "name": "showColours",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether equal sides are drawn in matching colours",
+        "default": true
+      },
+      {
+        "name": "showArcs",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether equal and supplementary angle pairs carry their marks",
+        "default": true
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S13.T13.C54",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Read the marks. Sides that carry the same hatch ticks are equal, angles that carry the same arcs are equal, and two angles joined by a linking arc add to the number printed on it. Drag the shape value to sweep the figure inside its family, and watch which marks never go out, those are the ones the family forces. A mark drawn with a dashed line is true only at the value you are looking at, and sweeping on turns it off. In Free Play, say Yes or No to a row before you open it, then test your own set of properties and see whether the tool can draw a figure that fits it and still sits outside the family.",
+  "toolId": "M4.S13.T13.C54.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S13.T13.C54.2D1', toolKey: 'sides_and_angles_lab' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S13.T13.C54.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "M3.S21.T21.C63.2D1",
+  "type": "2d_tool",
+  "title": "Projection Tilter: Sticks and Cards",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Projections, Shadows and Isometric Drawing). Tilt a stick or a card. Watch its shadow on the table. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_projection_tilter",
+  "tool_name": "Projection Tilter: Sticks and Cards",
+  "concept_id": "M3.S21.T21.C63",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Projection Tilter: Sticks and Cards. Tilt a stick or a card. Watch its shadow on the table. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The projection of a line on a plane is found by dropping perpendiculars, and it is never longer than the line: the line, its projection and the height difference make a right triangle. A flat card keeps parallel sides parallel when it is tilted, so a tilted parallelogram always projects to a parallelogram or a line.",
+    "title": "Projection Tilter: Sticks and Cards",
+    "screen": "A table plane with a stick or a card that can be tilted by dragging one end up, perpendicular drop lines to the table, a live projection drawn on the table, a read-out of the stick length, the height difference and the projection length, and a switch between Stick and Card.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_projection_tilter",
+    "feedback": [
+      "A projection drawn longer than the stick is rejected and the right triangle is shown with the stick as its longest side.",
+      "A card projection with sides that are not parallel is rejected and the matching pairs of parallel sides are highlighted.",
+      "A projection answer is checked by showing the right triangle with the stick, the height difference and the projection."
+    ],
+    "done_when": "All seven cards are answered with the prediction matching the live projection.",
+    "challenges": [
+      "A stick 17 cm long has one end 8 cm higher than the other: find the length of its projection.",
+      "A rod 25 cm long has one end 7 cm higher: find the length of its projection.",
+      "A stick 10 cm long has a projection of 6 cm: find the height difference of its ends.",
+      "Tilt the stick until its projection is as long as the stick: what is the height difference?",
+      "A square card of side 10 cm is tilted about one side so that the opposite side is 6 cm higher: find the projection.",
+      "A square card has diagonals of 16 cm and is tilted about one diagonal so that the other diagonal projects to 12 cm: find the shape and the side of the projection.",
+      "Try to tilt a parallelogram card so that its projection is a trapezium, and say what you find."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where do the perpendiculars from the two ends of the stick meet the table?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The stick, its projection and the height difference make a right triangle; which side is the longest?"
+      },
+      {
+        "rung": "specific",
+        "text": "The square of the longest side equals the sum of the squares of the other two sides."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The right triangle is shown with the projection length and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "mode",
+      "stickLength",
+      "heightDifference",
+      "projectionLength",
+      "tilt",
+      "cardShape",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the projection will be longer, shorter or equal before tilting.",
+      "Drag an end of the stick or an edge of the card up and watch the projection change.",
+      "Read the length of the stick, the height difference and the projection.",
+      "Compare the three numbers and write the rule in words."
+    ],
+    "misconceptions": [
+      "M_PROJ_LONGER",
+      "M_PROJ_ANY"
+    ],
+    "tool_questions": [
+      "A stick 17 cm long has one end 8 cm higher than the other: find the length of its projection.",
+      "A rod 25 cm long has one end 7 cm higher: find the length of its projection.",
+      "A stick 10 cm long has a projection of 6 cm: find the height difference of its ends.",
+      "Tilt the stick until its projection is as long as the stick: what is the height difference?",
+      "A square card of side 10 cm is tilted about one side so that the opposite side is 6 cm higher: find the projection.",
+      "A square card has diagonals of 16 cm and is tilted about one diagonal so that the other diagonal projects to 12 cm: find the shape and the side of the projection.",
+      "Try to tilt a parallelogram card so that its projection is a trapezium, and say what you find."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S21.T21.C63",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The projection of a line on a plane is found by dropping perpendiculars, and it is never longer than the line: the line, its projection and the height difference make a right triangle. A flat card keeps parallel sides parallel when it is tilted, so a tilted parallelogram always projects to a parallelogram or a line.",
+  "toolId": "M3.S21.T21.C63.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S21.T21.C63.2D1', toolKey: 'projection_tilter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S21.T21.C63.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

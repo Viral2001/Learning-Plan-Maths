@@ -1,0 +1,170 @@
+{
+  "id": "M1.S4.T4.C23.2D1",
+  "type": "2d_tool",
+  "title": "Perpendicular Bisector Bench",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Equal Distances: the Perpendicular Bisector). Set a radius. Draw two arcs. Join the crossings. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_pb_radius_bench",
+  "tool_name": "Perpendicular Bisector Bench",
+  "concept_id": "M1.S4.T4.C23",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Perpendicular Bisector Bench. Set a radius. Draw two arcs. Join the crossings. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two arcs of the same radius, more than half of AB, from A and from B cross at two points; the line through them is the perpendicular bisector. A radius that is too small gives no crossing.",
+    "title": "Perpendicular Bisector Bench",
+    "screen": "A segment AB with a length label; a virtual compass with a radius slider; tap A or B to draw an arc; the crossing points appear as dots; a ruler tool joins two dots; a check panel shows the angle and the two halves.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_pb_radius_bench",
+    "feedback": [
+      "A radius of half AB or less shows the arcs missing each other, with the gap highlighted.",
+      "Different radii from A and B give a line that misses the midpoint; the two halves show unequal lengths.",
+      "A correct construction shows both halves equal and the 90° mark."
+    ],
+    "done_when": "Six challenges done with the check panel green.",
+    "challenges": [
+      "AB of 5 cm: construct its perpendicular bisector.",
+      "AB of 5 cm with radius 2 cm: see why the arcs do not meet.",
+      "AB of 9.5 cm: construct the bisector and find the midpoint.",
+      "AB slanting at 30°: construct the bisector.",
+      "Arcs of 4 cm from A and 3 cm from B: is the line through the crossings still the bisector?",
+      "Mark points 4 cm and 6 cm from both A and B on the bisector."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What happens to the arcs if the radius is very small?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The radius must be more than half of AB, and the same from A and from B."
+      },
+      {
+        "rung": "specific",
+        "text": "For AB of 5 cm try a radius of 4 cm from both ends, then join the crossings."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Both arcs of radius more than half AB cross at two points; their line cuts AB in half at 90°."
+      }
+    ],
+    "shared_state": [
+      "A",
+      "B",
+      "ABlength",
+      "radiusA",
+      "radiusB",
+      "crossings",
+      "line",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Set a radius and draw an arc from A.",
+      "Draw an arc from B with the same radius and see whether they cross.",
+      "Join the two crossing points with the ruler.",
+      "Read the check panel: the two halves and the angle."
+    ],
+    "misconceptions": [
+      "M_RADIUS_SMALL",
+      "M_SAME_RADIUS_ALL"
+    ],
+    "tool_questions": [
+      "AB of 5 cm: construct its perpendicular bisector.",
+      "AB of 5 cm with radius 2 cm: see why the arcs do not meet.",
+      "AB of 9.5 cm: construct the bisector and find the midpoint.",
+      "AB slanting at 30°: construct the bisector.",
+      "Arcs of 4 cm from A and 3 cm from B: is the line through the crossings still the bisector?",
+      "Mark points 4 cm and 6 cm from both A and B on the bisector."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S4.T4.C23",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two arcs of the same radius, more than half of AB, from A and from B cross at two points; the line through them is the perpendicular bisector. A radius that is too small gives no crossing.",
+  "toolId": "M1.S4.T4.C23.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S4.T4.C23.2D1', toolKey: 'perpendicular_bisector_bench' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S4.T4.C23.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "M2.S20.T20.C73.2D1",
+  "type": "2d_tool",
+  "title": "Trapezium Joiner: Two Copies",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Polygons and Special Quadrilaterals). Copy it. Turn it. Join two trapeziums. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_trapezium_joiner",
+  "tool_name": "Trapezium Joiner: Two Copies",
+  "concept_id": "M2.S20.T20.C73",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Trapezium Joiner: Two Copies. Copy it. Turn it. Join two trapeziums. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two copies of a trapezium, one turned half way round and joined along a slanting side, make a parallelogram whose base is the sum of the parallel sides and whose height is the trapezium's height, so the trapezium is half of it: one half times height times the sum of the parallel sides.",
+    "title": "Trapezium Joiner: Two Copies",
+    "screen": "A trapezium with editable parallel sides a and b and height h, a Copy button, a rotate handle, snapping when a slanting side meets its twin, and readouts of the parallelogram base, height and area.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_trapezium_joiner",
+    "feedback": [
+      "A copy joined without turning shows a six sided figure and a hint to rotate.",
+      "When the copies snap, the long base is labelled a + b.",
+      "A result that forgets the half is shown next to the parallelogram's area."
+    ],
+    "done_when": "All six cards are done and the student has stated the half of base times height rule.",
+    "challenges": [
+      "Parallel sides 7 and 11, height 6: join and find the area.",
+      "Parallel sides 24 and 36, height 14: predict the parallelogram base first.",
+      "Change only the height and watch the area change.",
+      "Make a trapezium with area 144.",
+      "Turn a slanting trapezium (both slants leaning the same way) into a parallelogram too.",
+      "Break the trapezium into a rectangle and two triangles instead and compare."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What shape has opposite sides parallel and an easy area?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Turn the copy so its long side lines up with the short side of the first."
+      },
+      {
+        "rung": "specific",
+        "text": "The base becomes a + b and the height stays h, so the parallelogram is (a + b) × h."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The joined parallelogram and its half are shown and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "a",
+      "b",
+      "h",
+      "copied",
+      "rotation",
+      "snapped",
+      "area",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict what shape two copies will make when joined.",
+      "Copy the trapezium, turn the copy and snap it to a slanting side.",
+      "Read the base of the new parallelogram and compare with a plus b.",
+      "Halve the parallelogram's area to get the trapezium's area."
+    ],
+    "misconceptions": [
+      "M_TRAP_ONE_SIDE",
+      "M_SLANT_HEIGHT"
+    ],
+    "tool_questions": [
+      "Parallel sides 7 and 11, height 6: join and find the area.",
+      "Parallel sides 24 and 36, height 14: predict the parallelogram base first.",
+      "Change only the height and watch the area change.",
+      "Make a trapezium with area 144.",
+      "Turn a slanting trapezium (both slants leaning the same way) into a parallelogram too.",
+      "Break the trapezium into a rectangle and two triangles instead and compare."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S20.T20.C73",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two copies of a trapezium, one turned half way round and joined along a slanting side, make a parallelogram whose base is the sum of the parallel sides and whose height is the trapezium's height, so the trapezium is half of it: one half times height times the sum of the parallel sides.",
+  "toolId": "M2.S20.T20.C73.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S20.T20.C73.2D1', toolKey: 'trapezium_joiner' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S20.T20.C73.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

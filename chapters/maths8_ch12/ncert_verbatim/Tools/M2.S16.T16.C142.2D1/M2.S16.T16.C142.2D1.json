@@ -1,0 +1,167 @@
+{
+  "id": "M2.S16.T16.C142.2D1",
+  "type": "2d_tool",
+  "title": "Rain Map Compare",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, Visualising and Interpreting Data). Compare the rainy days of four cities, month by month. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_rain_map_compare",
+  "tool_name": "Rain Map Compare",
+  "concept_id": "M2.S16.T16.C142",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Rain Map Compare. Compare the rainy days of four cities, month by month. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Monthly average rainfall follows the coast and the monsoon: the west coast peaks in June to August, the south east coast in October to December, and January to March is dry for all six cities.",
+    "title": "Rain Map Compare",
+    "screen": "A map of India with six city pins, a line graph that shows any chosen cities, peak and low month markers, and a grouping panel.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_rain_map_compare",
+    "feedback": [
+      "A wrong peak month shows the highest point on that city's line.",
+      "A city dropped in the wrong place is returned to the map with its coast named.",
+      "A grouping is checked against the peak seasons."
+    ],
+    "done_when": "All six cards are done with cities placed and seasons grouped.",
+    "challenges": [
+      "Place Kovalam, Udupi and Mumbai and name their peak months.",
+      "Place Rameswaram, Chennai and Puri and name their peak months.",
+      "Find which city has the highest peak (Udupi, about 880 millimetres).",
+      "Find the dry months common to all six cities.",
+      "Group the cities by peak season.",
+      "Say why Puri differs from the other east coast cities."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which cities lie on the west coast and which on the east coast?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Look for the highest point on each line and read the month below it."
+      },
+      {
+        "rung": "specific",
+        "text": "Compare peak months across the six lines on one scale."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The peak months are shown on the map and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "cityPins",
+      "visibleLines",
+      "peaks",
+      "groups",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drop each city on the map.",
+      "Switch city lines on and off to compare them on one scale.",
+      "Mark the peak month and the driest months of each city.",
+      "Group the cities by when they get their rain."
+    ],
+    "misconceptions": [
+      "M_COAST",
+      "M_AXIS"
+    ],
+    "tool_questions": [
+      "Place Kovalam, Udupi and Mumbai and name their peak months.",
+      "Place Rameswaram, Chennai and Puri and name their peak months.",
+      "Find which city has the highest peak (Udupi, about 880 millimetres).",
+      "Find the dry months common to all six cities.",
+      "Group the cities by peak season.",
+      "Say why Puri differs from the other east coast cities."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S16.T16.C142",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Monthly average rainfall follows the coast and the monsoon: the west coast peaks in June to August, the south east coast in October to December, and January to March is dry for all six cities.",
+  "toolId": "M2.S16.T16.C142.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S16.T16.C142.2D1', toolKey: 'rain_map_compare' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S16.T16.C142.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

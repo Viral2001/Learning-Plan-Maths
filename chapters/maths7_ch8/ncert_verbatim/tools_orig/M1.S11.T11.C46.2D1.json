@@ -1,0 +1,169 @@
+{
+  "id": "M1.S11.T11.C46.2D1",
+  "type": "2d_tool",
+  "title": "Cancel Then Multiply",
+  "context": "Class 7 NCERT Ganita Prakash ch 8 'Working with Fractions' (Multiplying Fractions). Link a top to a bottom. Cancel. Then multiply. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_cancel_then_multiply",
+  "tool_name": "Cancel Then Multiply",
+  "concept_id": "M1.S11.T11.C46",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Cancel Then Multiply. Link a top to a bottom. Cancel. Then multiply. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Before multiplying two fractions, divide a numerator and a denominator by a factor they share; the product is then already in lowest form.",
+    "title": "Cancel Then Multiply",
+    "screen": "Two fractions side by side with the numerators on top and the denominators below; any numerator can be linked to any denominator; the shared factor is shown and the pair is divided by it; the remaining numbers are multiplied at the end.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_cancel_then_multiply",
+    "feedback": [
+      "A link between a numerator and a denominator with no common factor is refused with the factors listed.",
+      "A link between two numerators is refused, since only a top and a bottom can cancel.",
+      "The final product is checked against multiplying straight across."
+    ],
+    "done_when": "Five products are found by cancelling and one pair with nothing to cancel is found.",
+    "challenges": [
+      "12/7 × 5/24 (cancel 12 and 24, product 5/14).",
+      "14/15 × 25/42 (cancel 14 with 42 and 25 with 15, product 5/9).",
+      "15/4 × 48/5 (cancel 15 with 5 and 48 with 4, product 36).",
+      "9/10 × 25/27 (product 5/6).",
+      "8/21 × 14/16 (product 1/3).",
+      "Find a pair where nothing cancels."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which number on top shares a factor with a number below?"
+      },
+      {
+        "rung": "strategic",
+        "text": "List the factors of a numerator and of a denominator in the other fraction."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide both linked numbers by the biggest factor they share."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The link shows the factor; multiply what is left to see the lowest form."
+      }
+    ],
+    "shared_state": [
+      "leftNumerator",
+      "leftDenominator",
+      "rightNumerator",
+      "rightDenominator",
+      "links",
+      "product",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict which pairs of numbers share a factor.",
+      "Link a numerator and a denominator and divide both by their common factor.",
+      "Repeat until no pair shares a factor.",
+      "Multiply what is left and read the lowest form."
+    ],
+    "misconceptions": [
+      "M_CANCEL_SAME_FRACTION",
+      "M_ADD_ACROSS"
+    ],
+    "tool_questions": [
+      "12/7 × 5/24 (cancel 12 and 24, product 5/14).",
+      "14/15 × 25/42 (cancel 14 with 42 and 25 with 15, product 5/9).",
+      "15/4 × 48/5 (cancel 15 with 5 and 48 with 4, product 36).",
+      "9/10 × 25/27 (product 5/6).",
+      "8/21 × 14/16 (product 1/3).",
+      "Find a pair where nothing cancels."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S11.T11.C46",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Before multiplying two fractions, divide a numerator and a denominator by a factor they share; the product is then already in lowest form.",
+  "toolId": "M1.S11.T11.C46.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S11.T11.C46.2D1', toolKey: 'cancel_then_multiply' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S11.T11.C46.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

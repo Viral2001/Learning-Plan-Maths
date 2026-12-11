@@ -1,0 +1,167 @@
+{
+  "id": "M1.S10.T10.C79.2D1",
+  "type": "2d_tool",
+  "title": "Remainder Rows: Sums and Conditions",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Is This a Multiple Of?). Lay numbers in rows. Join the leftover dots. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_remainder_rows",
+  "tool_name": "Remainder Rows: Sums and Conditions",
+  "concept_id": "M1.S10.T10.C79",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Remainder Rows: Sums and Conditions. Lay numbers in rows. Join the leftover dots. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A number with remainder r on division by d is full rows of d dots and r dots left over. When numbers are added or subtracted only the leftovers matter, and a number that meets several remainder conditions at once repeats every LCM of the divisors.",
+    "title": "Remainder Rows: Sums and Conditions",
+    "screen": "A dot grid with a row length that can be set from 2 to 7. A number is laid out in full rows with its leftover dots marked; two numbers can be joined or one taken from the other, and the leftover dots regroup into a new row when they reach the row length. A strip of numbers can be sieved for up to three remainder conditions.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_remainder_rows",
+    "feedback": [
+      "A wrong prediction shows the leftover dots of both numbers joined before they regroup.",
+      "Leftover dots that reach the row length are circled as they form a new full row.",
+      "A sieve shows the repeat length of the numbers that pass every condition."
+    ],
+    "done_when": "All six cards are done with each remainder predicted before the join.",
+    "challenges": [
+      "Rows of 5: 17 leaves 2 and 24 leaves 4. What remainders do 17 + 24 and 24 − 17 leave?",
+      "Rows of 7: 661 leaves 3 and 4779 leaves 5. What remainders do 4779 + 661 and 4779 − 661 leave?",
+      "Sieve 2 to 60 for remainder 2 on division by 3 and by 4: list the first four numbers.",
+      "Join two numbers that each leave 2 on division by 6, then join a third such number: what remains?",
+      "Rows of 5 with 3 left over: do the numbers match 5k + 3 or 3k + 5?",
+      "Sieve 1 to 99 for remainder 1 on division by 2, 3 and 5: which number that passes is also a multiple of 7?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many dots are left over when the number fills rows of the given length?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Join only the leftover dots of the two numbers and regroup them into rows."
+      },
+      {
+        "rung": "specific",
+        "text": "5 leftover dots and 3 leftover dots make 8 in rows of 7, which is one full row and 1 left."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The leftover dots are shown regrouped with the remainder, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "rowLength",
+      "firstNumber",
+      "secondNumber",
+      "leftoverDots",
+      "sieveConditions",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose a row length and a number.",
+      "Read the full rows and the leftover dots.",
+      "Join or take away a second number and predict the leftover dots.",
+      "Sieve a strip of numbers for two or three remainder conditions at once."
+    ],
+    "misconceptions": [
+      "M_REMAINDER_FORM"
+    ],
+    "tool_questions": [
+      "Rows of 5: 17 leaves 2 and 24 leaves 4. What remainders do 17 + 24 and 24 − 17 leave?",
+      "Rows of 7: 661 leaves 3 and 4779 leaves 5. What remainders do 4779 + 661 and 4779 − 661 leave?",
+      "Sieve 2 to 60 for remainder 2 on division by 3 and by 4: list the first four numbers.",
+      "Join two numbers that each leave 2 on division by 6, then join a third such number: what remains?",
+      "Rows of 5 with 3 left over: do the numbers match 5k + 3 or 3k + 5?",
+      "Sieve 1 to 99 for remainder 1 on division by 2, 3 and 5: which number that passes is also a multiple of 7?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S10.T10.C79",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A number with remainder r on division by d is full rows of d dots and r dots left over. When numbers are added or subtracted only the leftovers matter, and a number that meets several remainder conditions at once repeats every LCM of the divisors.",
+  "toolId": "M1.S10.T10.C79.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S10.T10.C79.2D1', toolKey: 'remainder_rows' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S10.T10.C79.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

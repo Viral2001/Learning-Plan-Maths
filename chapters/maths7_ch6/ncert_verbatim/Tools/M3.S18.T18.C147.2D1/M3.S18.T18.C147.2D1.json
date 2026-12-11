@@ -1,0 +1,767 @@
+{
+  "toolId": "M3.S18.T18.C147.2D1",
+  "toolKey": "tool_find_the_34s",
+  "title": "Find the 34s",
+  "titleType": "observation_hunt",
+  "subtype": "observation_hunt",
+  "conceptId": "M3.S18.T18.C147",
+  "conceptIds": [
+    "M3.S8.T8.C23",
+    "M3.S8.T8.C24",
+    "M3.S18.T18.C147"
+  ],
+  "objectiveIds": [
+    "O22",
+    "O23",
+    "O24"
+  ],
+  "description": "Find the 34s. One idea: the Chautisa Yantra hides many groups of four that add to 34, and the yantras follow the rule magic sum = 3 × centre. No modes: an intro (bare mount only), then the session's questions, one step each, then Finish and the celebration. A hunt shows the 4 × 4 Chautisa Yantra with a running sum of the tapped cells and a shelf of found groups sorted by type (rows, columns, diagonals, corners, centre block, 2 × 2 blocks, broken diagonals, other patterns); a yantra question shows the Navagraha board of nine squares (or the Kubera square) with a keypad. The authored pool has 10 questions on the difficulty ladder: hunts for the lines, the corners and centre block, the book's 'other patterns', and 2 × 2 blocks with broken diagonals; the magic sums of Mercury, Venus and Saturn, of the Kubera square and of Rahu; the number added to the Sun square for Jupiter and for five grahas; and the book's 'Why Chautisa?' as a number answer.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.3 'The First-ever 4 × 4 Magic Square' and 'Magic Squares in History and Culture' (book file gegp106.pdf, pp.137-139, up to 6.4). Plan cbse_eng_maths7_ch6 v51, topic M3.S8.T8 'Magic Squares in History and Culture', the one Doer tool of the topic, placed at its end after the concept has been taught, worked through and watched: it applies the idea, it does not teach it for the first time.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: at least 20 different groups of 34 are found and four yantra magic sums are correct. The four hunts together ask for 21 groups (10 lines, the corners, the centre block, 5 blocks, 2 broken diagonals, 2 other patterns; the centre block may count for both of its steps, so at least 20 different) and the Navagraha and Kubera questions for 4 magic sums (Mercury, Venus, Saturn, Kubera); getState().doneWhen reports both counts. A session draws sessionSize questions from the pool (7 with props.defaults, which carry all seven of these), so a shorter session may not reach both counts.",
+    "The book's Ketu square prints 19 in its bottom-left cell; the tool shows 10. With 19 the bottom row, the first column and one diagonal add to 48, not 39; 10 = 2 + 8 makes it the Sun square + 8 like every other graha, and it is the only one-cell change that makes the square magic. If a student points at the book, agree: the book has a printing slip, and the magic sum shows which number it must be."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Magic Squares in History and Culture (6.3), after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only; a hosted mount with initialMode opens on step 1)",
+      "walk (the session's questions, one step each)",
+      "finish (the celebration)"
+    ],
+    "doneWhen": "the last question of the session is answered and Finish is pressed (the brief's done-when, 20 groups and 4 magic sums, is reported in getState().doneWhen)",
+    "finish": "Finish opens the celebration: confetti, the Well done card with three stars and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The brief's shared_state is tapped, found, tab, yantraIndex, answers.",
+    "fields": {
+      "mode": "always 'practice' (no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index, 0 to sessionSize - 1",
+      "questionKind": "'sequence' (a hunt: a group of cells) | 'integer' (a yantra question, or an integer bank row) | 'yes-no' | 'option-label' (a verdict or odd/even bank row) | 'none' off the walk screen",
+      "currentQuestionText": "the task as drawn",
+      "walkthrough": "{active, mode: 'practice', index, total, complete}",
+      "truth": "the tool-computed answer for the current question (a hunt's targets and finds, each square's magic sum / number added, or a bank row's answer); null while the question is open",
+      "solutionLines": "the worked lines of the current question; [] while it is open",
+      "tab": "the brief's 'tab', as the item kind: 'hunt' (the Chautisa Yantra) or 'yantra' (the 3 x 3 squares); 'none' otherwise",
+      "tapped": "the numbers of the tapped cells (a hunt)",
+      "tappedCells": "their cell indices, 0 = top-left, row-major",
+      "tappedSum": "the running sum",
+      "found": "the shelf: every group of 34 saved this session {cells, values, type}",
+      "foundCount": "how many",
+      "foundByType": "how many of each type",
+      "targets": "a hunt's targets [{key, types, need, have}]",
+      "foundThisStep": "groups found in this hunt",
+      "example": "the one-way group shown after a 2nd miss {cells, values}",
+      "lastMiss": "the last group that missed 34 {cells, values, sum, off}",
+      "yantraIndex": "the square whose row is focused (a yantra item), by name",
+      "answers": "a yantra item's rows [{square, ask ('sum' | 'offset'), typed, status ('open' | 'right' | 'shown'), value (null while open)}]",
+      "marked": "the line or cell a 1st miss marked {sq, line} | {sq, cell}",
+      "yantraSums": "the magic sums answered right this session {square: sum}",
+      "doneWhen": "{groupsFound, groupsGoal: 20, yantraSumsRight, yantraSumsGoal: 4, met}",
+      "squares": "every square on screen, by name, row-major",
+      "visibleNumbers": "the numbers on screen",
+      "printedValues": "always [] (no board of printed working)",
+      "boardLines": "always []",
+      "chosen": "a bank row's chosen answer",
+      "highlighted": "the lit group {cells} | line {line} | square {sq}, or null",
+      "revealed": "the same as checked",
+      "checked": "the current question is closed",
+      "phaseDone": "the current step is answered",
+      "score": "questions answered right (no help needed)",
+      "points": "the session's points",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: tapping cells, picking squares, typing on the keypad, Check, Next and Finish. The teacher agent moves between questions with gotoStep(index) and may point or give a hint; it never answers for the student.",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: step index, walkthrough, currentQuestion, truth, tapped, found, targets, answers, yantraIndex, yantraSums, doneWhen, squares; args: none",
+      "gotoStep(index) - the ABSOLUTE question step, clamped; leaves the intro if it is showing and draws that question fresh; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1); args: none",
+      "prev() - gotoStep(index - 1); args: none",
+      "reveal() - a hunt: shows one group it still asks for as a small picture (solves nothing, counts as help); a yantra question: opens every answer still open and closes it; a bank row: opens its answer and closes it; emits solution_revealed; args: none",
+      "select(value) - chooses without committing; args: a hunt's group (an array of up to 4 cell indices in validIds.cells), a square's name in validIds.select.yantra (focuses its row) or a whole number 0 to 999 (types it into the focused row), or a bank row's option in validIds.select (an option already tried is refused) or integer",
+      "submit() - Check: the same function as the task card's Check and the keypad's tick; args: none",
+      "reset() - restarts the tool (step 1 when hosted, else the intro), re-arms the finished event and emits reset; args: none",
+      "start() - leaves the intro for step 1; only while the intro shows; args: none",
+      "hint() - the next hint rung, then toggles the working card; the first use costs 50 points; args: none",
+      "say(line) - prints one line in the message pill (walk screen only); args: line, a short string",
+      "highlight(target) - outlines a line or group of the square on screen, or a square of the board; returns false on a bank row; args: target in validIds.highlightTargets",
+      "finish() - the same code path as the Finish button; only on the last step once it is answered; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(name, value) - host chrome: setParam('muted', bool); args: name 'muted', value true | false"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student operates every step. Move between questions with the absolute gotoStep(index), never next() where an index will do. Point with highlight('row:1') / highlight('diag:2') / highlight('corners') on the Chautisa Yantra, highlight('centre') on a 3 × 3 square, or highlight('Moon') on the board. Do not answer for the student; you may give one hint with hint(). The book prints 19 in the Ketu square's bottom-left cell; the tool shows 10, the value that makes it magic (see teachingNotes)."
+  },
+  "studentControls": [
+    {
+      "control": "Start (the intro, bare mount only)",
+      "effect": "opens step 1"
+    },
+    {
+      "control": "the step dots",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "tap a cell of the Chautisa Yantra (a hunt)",
+      "effect": "adds it to the group of four, or takes it out; a fifth cell starts a new group; the running sum under the square shows the total"
+    },
+    {
+      "control": "a square's row, or the square on the board (a yantra question)",
+      "effect": "picks that square; the keypad types into its slot"
+    },
+    {
+      "control": "the keypad (a yantra question)",
+      "effect": "digits, clear, and the tick, which is Check"
+    },
+    {
+      "control": "Check",
+      "effect": "a hunt: saves a group of 34 to the shelf and names it, or says how far off a group is; a yantra question: grades the picked square; a bank row: grades the chosen chip or number. Two tries, then help"
+    },
+    {
+      "control": "the option chips (an injected bank row)",
+      "effect": "choose a verdict, Yes / No or Odd / Even"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use costs 50 points"
+    },
+    {
+      "control": "Next / Finish (after a question is answered)",
+      "effect": "the next question; Finish on the last opens the celebration"
+    },
+    {
+      "control": "sound and home (top bar)",
+      "effect": "mute or unmute; home restarts the session (step 1 when hosted, else the intro)"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session on step 1"
+    },
+    {
+      "control": "keyboard",
+      "effect": "digits, Backspace, Enter (Check) and ? (hint)"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "hunt": "an array of up to 4 cell indices of the Chautisa Yantra, 0 = top-left, row-major (what tapping builds)",
+      "yantra": "a square's name ('Mercury', 'Venus', 'Jupiter', 'Saturn', 'Rahu', 'Ketu', 'Kubera') to pick its row, then a whole number 0 to 999 for its slot",
+      "statement": [
+        "always",
+        "sometimes",
+        "never"
+      ],
+      "yesNo": [
+        "yes",
+        "no"
+      ],
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "integer": "0 to 999 (a bank row with a number answer, such as P.chautisa)"
+    },
+    "highlightTargets": [
+      "row:1",
+      "row:2",
+      "row:3",
+      "row:4",
+      "col:1",
+      "col:2",
+      "col:3",
+      "col:4",
+      "diag:1",
+      "diag:2",
+      "block:1",
+      "block:2",
+      "block:3",
+      "block:4",
+      "block:5",
+      "block:6",
+      "block:7",
+      "block:8",
+      "broken:1",
+      "broken:2",
+      "broken:3",
+      "broken:4",
+      "broken:5",
+      "broken:6",
+      "corners",
+      "centre",
+      "Sun",
+      "Moon",
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn",
+      "Rahu",
+      "Ketu",
+      "none"
+    ],
+    "judgedKeys": [
+      "tappedCells",
+      "answers",
+      "chosen"
+    ],
+    "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "numericDomains": {
+      "groupSum": {
+        "min": 10,
+        "max": 58,
+        "integer": true,
+        "note": "four different numbers of 1 to 16: 1 + 2 + 3 + 4 to 13 + 14 + 15 + 16"
+      },
+      "magicSum": {
+        "min": 15,
+        "max": 72,
+        "integer": true
+      },
+      "numberAdded": {
+        "min": 1,
+        "max": 8,
+        "integer": true
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "Every row, column and diagonal of the Chautisa Yantra adds to 34 (its name); so do its four corners, its centre block, all nine 2 × 2 blocks and its six broken diagonals, and 60 more groups: 86 of the 1,820 groups of four. A 3 × 3 magic square's magic sum is 3 × its centre (the pairs through the centre make twice the centre). Each graha square of the Navagraha Yantra is the Sun square with one number added to every cell, so its magic sum is 15 + 3 × that number.",
+    "ground_truth": "groupSum(cells) = the sum of the four numbers; typeOf(cells) names a group by precedence row, column, diagonal, corners, centre block, 2 × 2 block, broken diagonal, else 'other'. magicSumOf(square) = the common sum of its 8 lines (null if they differ); offsetOf(square) = the number every cell exceeds the Sun square's by (null if not one number). The running sum, the shelf, the grade, the read-outs and truth all come from these.",
+    "practice": "A hunt: Check on four tapped cells; a group whose sum is 34 is right (saved to the shelf and named), one that is not is a miss that says how far off it is. The step is done when its targets are found (types as in each item's targets; the centre block also counts as a 2 × 2 block in the blocks step). Two misses in a row show one group it still asks for as a small picture; the child taps it. A yantra question: each square's typed number is right when it equals magicSumOf (or offsetOf); a 1st miss marks the top row (a magic sum) or the top-left cell beside the Sun's (a number added); a 2nd miss on that square opens its answer. A question scores right when it needed no help (no example, no opened answer), first time when it had no miss at all. A bank row (P.chautisa, or an injected row) is graded by its answer's shape.",
+    "items": [
+      {
+        "id": "P.lines",
+        "source": "NCERT 6.3 p.137 \"Every row, column and diagonal in this magic square adds up to 34.\" (the brief: find all 4 rows, 4 columns and 2 diagonals)",
+        "question": "Find all 4 rows, 4 columns and 2 diagonals.",
+        "answer": "4 rows, 4 columns and 2 diagonals: 10 groups of 34"
+      },
+      {
+        "id": "P.cornersCentre",
+        "source": "NCERT 6.3 p.137 \"Can you find other patterns of four numbers in the square that add up to 34?\" (the brief: the four corners and the centre block)",
+        "question": "Find the four corners and the centre block.",
+        "answer": "the four corners 7 + 14 + 9 + 4 = 34; the centre block 13 + 8 + 3 + 10 = 34"
+      },
+      {
+        "id": "P.other",
+        "source": "NCERT 6.3 p.137 \"Can you find other patterns of four numbers in the square that add up to 34?\" (verbatim): two patterns with no name on the shelf",
+        "question": "Can you find other patterns of four numbers in the square that add up to 34?",
+        "answer": "any 2 of the 60 other groups of 34, for example 7 + 1 + 16 + 10 = 34"
+      },
+      {
+        "id": "P.blocks",
+        "source": "NCERT 6.3 p.137 \"Can you find other patterns of four numbers in the square that add up to 34?\" (the brief: at least five 2 × 2 blocks and two broken diagonals)",
+        "question": "Find at least five 2 × 2 blocks and two broken diagonals.",
+        "answer": "any 5 of the 9 blocks of 2 × 2 (all make 34) and any 2 of the 6 broken diagonals"
+      },
+      {
+        "id": "P.navSums",
+        "source": "NCERT 6.3 p.138 the Navagraha Yantra: \"Notice that a different magic sum is associated with each graha.\" (the brief: the magic sums of three Navagraha squares)",
+        "question": "Give the magic sums of three Navagraha squares.",
+        "answer": "Mercury 24, Venus 30, Saturn 33"
+      },
+      {
+        "id": "P.kubera",
+        "source": "NCERT 6.3 p.139 \"A picture of a Kubera Yantra is shown below\" (the brief: the magic sum of the Kubera square)",
+        "question": "Give the magic sum of the Kubera Yantra.",
+        "answer": "72"
+      },
+      {
+        "id": "P.offsets",
+        "source": "NCERT 6.3 p.138 the Navagraha Yantra figure (the brief: find the number added to the Sun square to make each graha’s square)",
+        "question": "Find the number added to the Sun square for each graha.",
+        "answer": "Mercury = Sun + 3, Venus = Sun + 5, Saturn = Sun + 6, Rahu = Sun + 7, Ketu = Sun + 8"
+      },
+      {
+        "id": "P.chautisa",
+        "source": "NCERT 6.3 p.137 \"Chautis means 34. Why do you think they called it the Chautisa Yantra?\" (verbatim; authored fallback only, not in props.defaults)",
+        "question": "Why do you think they called it the Chautisa Yantra? Add any row, column or diagonal: what do you get?",
+        "answer": "34"
+      },
+      {
+        "id": "P.jupiter",
+        "source": "NCERT 6.3 p.138 the Navagraha Yantra figure (the Sun and Jupiter squares); authored fallback only, not in props.defaults",
+        "question": "Find the number added to the Sun square to make the Jupiter square.",
+        "answer": "4"
+      },
+      {
+        "id": "P.rahu",
+        "source": "NCERT 6.3 p.138 the Navagraha Yantra figure (the Rahu square); authored fallback only, not in props.defaults",
+        "question": "Give the magic sum of the Rahu square.",
+        "answer": "36"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_find34.py: all 1,820 groups of four, every 3 × 3 line, the Ketu correction, the targets and the 20-group minimum. The book's appended answer key (PDF pp.20-32) has no entries for pp.137-139."
+  },
+  "answerSurface": {
+    "shapes": [
+      "sequence",
+      "integer",
+      "option-label",
+      "yes-no"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "Always True",
+      "Only Sometimes True",
+      "Never True",
+      "Yes",
+      "No",
+      "Odd",
+      "Even"
+    ],
+    "note": "A hunt is a picture answer graded from the authored square: a group of four cells ('sequence': cell indices, row-major), right when it adds to 34 and is of the step's type. A yantra question is 'integer' (keypad). P.chautisa is an 'integer' bank row. The option chips (verdicts, yes/no, odd/even) appear only for a bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every number is a whole number; exact integer equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal()",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{ id, index, correct, answer } (answer: {cells, values, sum} for a hunt, {square, ask, value} for a yantra question, the chosen value for a bank row)"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a question is answered",
+      "detail": "{ index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last question of the session is answered (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "a cell is tapped or a group is saved (a hunt)",
+      "detail": "{ tapped, sum } | { found, type }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last question (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned, groupsFound, yantraSums }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S18.T18.C147.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; play again and home do not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "The Chautisa Yantra 7, 12, 1, 14 / 2, 13, 8, 11 / 16, 3, 10, 5 / 9, 6, 15, 4 (p.137): every row, column and diagonal adds to 34; 1 + 2 + … + 16 = 136 and 136 ÷ 4 = 34.",
+    "Of its 1,820 groups of four, 86 make 34 (as many as the 4-sets of 1 to 16 that make 34): 4 rows, 4 columns, 2 diagonals, the 4 corners, the centre block, 8 more 2 × 2 blocks, 6 broken diagonals and 60 other groups (among them the corners of the four 3 × 3 squares and the pairs in the top row with the pairs below them in the bottom row). All 16 2 × 2 blocks, wrapping round the edges, make 34, and each cell and the cell two along and two down (wrapping) make 17.",
+    "The Lo Shu 2, 7, 6 / 9, 5, 1 / 4, 3, 8 (p.138): magic sum 15 = 3 × 5; the pairs through the centre (2 and 8, 7 and 3, 6 and 4, 9 and 1) each make 10. It is the Sun square turned a quarter turn clockwise.",
+    "The Navagraha squares (p.138), each the Sun square 6, 1, 8 / 7, 5, 3 / 2, 9, 4 + a number: Moon 1, Mars 2, Mercury 3, Jupiter 4, Venus 5, Saturn 6, Rahu 7, Ketu 8; magic sums 15, 18, 21, 24, 27, 30, 33, 36, 39 (Sun to Ketu in that order), each 3 × its centre.",
+    "Ketu as printed (14, 9, 16 / 15, 13, 11 / 19, 17, 12) is not magic: row 3, column 1 and the diagonal 16 + 13 + 19 add to 48, the other lines to 39. Changing the 19 to 10 is the only one-cell change that makes it magic, and 10 = 2 + 8 is the Sun cell + 8.",
+    "The Kubera Yantra 27, 20, 25 / 22, 24, 26 / 23, 28, 21 (p.139): magic sum 72 = 3 × 24. It is not the Sun square + one number: it is the Sun square mirrored left to right, + 19."
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: everything on screen carries a digit or is maths (the squares, the groups, the shelf, the board), so it is SVG (STD_6_7 section 16). The book's photographs (the Khajuraho inscription, the turtle, the Palani pillar, the Navagraha and Kubera yantra art) are not reproduced.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.lines",
+          "kind": "hunt",
+          "task": "A.task",
+          "targets": [
+            {
+              "key": "row",
+              "types": [
+                "row"
+              ],
+              "n": 4
+            },
+            {
+              "key": "col",
+              "types": [
+                "col"
+              ],
+              "n": 4
+            },
+            {
+              "key": "diag",
+              "types": [
+                "diag"
+              ],
+              "n": 2
+            }
+          ],
+          "difficulty": "Easy",
+          "hints": [
+            "A.hint1",
+            "A.hint2"
+          ],
+          "source": "NCERT 6.3 p.137 \"Every row, column and diagonal in this magic square adds up to 34.\" (the brief: find all 4 rows, 4 columns and 2 diagonals)",
+          "question": "Find all 4 rows, 4 columns and 2 diagonals.",
+          "answer": "4 rows, 4 columns and 2 diagonals: 10 groups of 34",
+          "steps": [
+            "7 + 12 + 1 + 14 = 34",
+            "2 + 13 + 8 + 11 = 34",
+            "16 + 3 + 10 + 5 = 34",
+            "9 + 6 + 15 + 4 = 34",
+            "7 + 2 + 16 + 9 = 34",
+            "12 + 13 + 3 + 6 = 34",
+            "1 + 8 + 10 + 15 = 34",
+            "14 + 11 + 5 + 4 = 34",
+            "7 + 13 + 10 + 4 = 34",
+            "14 + 8 + 3 + 9 = 34"
+          ]
+        },
+        {
+          "id": "P.cornersCentre",
+          "kind": "hunt",
+          "task": "B.task",
+          "targets": [
+            {
+              "key": "corners",
+              "types": [
+                "corners"
+              ],
+              "n": 1
+            },
+            {
+              "key": "centre",
+              "types": [
+                "centre"
+              ],
+              "n": 1
+            }
+          ],
+          "difficulty": "Easy",
+          "hints": [
+            "B.hint1",
+            "B.hint2"
+          ],
+          "source": "NCERT 6.3 p.137 \"Can you find other patterns of four numbers in the square that add up to 34?\" (the brief: the four corners and the centre block)",
+          "question": "Find the four corners and the centre block.",
+          "answer": "the four corners 7 + 14 + 9 + 4 = 34; the centre block 13 + 8 + 3 + 10 = 34",
+          "steps": [
+            "The four corners: 7 + 14 + 9 + 4 = 34",
+            "The centre block: 13 + 8 + 3 + 10 = 34"
+          ]
+        },
+        {
+          "id": "P.other",
+          "kind": "hunt",
+          "task": "D.task",
+          "book": true,
+          "targets": [
+            {
+              "key": "other",
+              "types": [
+                "other"
+              ],
+              "n": 2
+            }
+          ],
+          "difficulty": "Medium",
+          "hints": [
+            "D.hint1",
+            "D.hint2"
+          ],
+          "source": "NCERT 6.3 p.137 \"Can you find other patterns of four numbers in the square that add up to 34?\" (verbatim): two patterns with no name on the shelf",
+          "question": "Can you find other patterns of four numbers in the square that add up to 34?",
+          "answer": "any 2 of the 60 other groups of 34, for example 7 + 1 + 16 + 10 = 34",
+          "steps": [
+            "The corners of a 3 × 3 square: 7 + 1 + 16 + 10 = 34",
+            "A pair in the top row and the pair below it in the bottom row: 7 + 12 + 9 + 6 = 34",
+            "In all, 86 groups of four make 34"
+          ]
+        },
+        {
+          "id": "P.blocks",
+          "kind": "hunt",
+          "task": "C.task",
+          "targets": [
+            {
+              "key": "block",
+              "types": [
+                "block",
+                "centre"
+              ],
+              "n": 5
+            },
+            {
+              "key": "broken",
+              "types": [
+                "broken"
+              ],
+              "n": 2
+            }
+          ],
+          "difficulty": "Hard",
+          "hints": [
+            "C.hint1",
+            "C.hint2"
+          ],
+          "source": "NCERT 6.3 p.137 \"Can you find other patterns of four numbers in the square that add up to 34?\" (the brief: at least five 2 × 2 blocks and two broken diagonals)",
+          "question": "Find at least five 2 × 2 blocks and two broken diagonals.",
+          "answer": "any 5 of the 9 blocks of 2 × 2 (all make 34) and any 2 of the 6 broken diagonals",
+          "steps": [
+            "13 + 8 + 3 + 10 = 34",
+            "7 + 12 + 2 + 13 = 34",
+            "12 + 1 + 13 + 8 = 34",
+            "1 + 14 + 8 + 11 = 34",
+            "2 + 13 + 16 + 3 = 34",
+            "12 + 8 + 5 + 9 = 34",
+            "7 + 11 + 10 + 6 = 34"
+          ]
+        },
+        {
+          "id": "P.navSums",
+          "kind": "entries",
+          "task": "N.task",
+          "entries": [
+            {
+              "sq": "Mercury",
+              "ask": "sum"
+            },
+            {
+              "sq": "Venus",
+              "ask": "sum"
+            },
+            {
+              "sq": "Saturn",
+              "ask": "sum"
+            }
+          ],
+          "difficulty": "Medium",
+          "hints": [
+            "N.hint1",
+            "N.hint2"
+          ],
+          "source": "NCERT 6.3 p.138 the Navagraha Yantra: \"Notice that a different magic sum is associated with each graha.\" (the brief: the magic sums of three Navagraha squares)",
+          "question": "Give the magic sums of three Navagraha squares.",
+          "answer": "Mercury 24, Venus 30, Saturn 33",
+          "steps": [
+            "Mercury: 9 + 4 + 11 = 24, and 3 × 8 = 24",
+            "Venus: 11 + 6 + 13 = 30, and 3 × 10 = 30",
+            "Saturn: 12 + 7 + 14 = 33, and 3 × 11 = 33"
+          ]
+        },
+        {
+          "id": "P.kubera",
+          "kind": "entries",
+          "task": "K.task",
+          "entries": [
+            {
+              "sq": "Kubera",
+              "ask": "sum"
+            }
+          ],
+          "difficulty": "Medium",
+          "hints": [
+            "N.hint1",
+            "N.hint2"
+          ],
+          "source": "NCERT 6.3 p.139 \"A picture of a Kubera Yantra is shown below\" (the brief: the magic sum of the Kubera square)",
+          "question": "Give the magic sum of the Kubera Yantra.",
+          "answer": "72",
+          "steps": [
+            "Row 1: 27 + 20 + 25 = 72",
+            "Every row, column and diagonal adds to 72",
+            "The centre is 24, and 3 × 24 = 72"
+          ]
+        },
+        {
+          "id": "P.offsets",
+          "kind": "entries",
+          "task": "O.task",
+          "entries": [
+            {
+              "sq": "Mercury",
+              "ask": "offset"
+            },
+            {
+              "sq": "Venus",
+              "ask": "offset"
+            },
+            {
+              "sq": "Saturn",
+              "ask": "offset"
+            },
+            {
+              "sq": "Rahu",
+              "ask": "offset"
+            },
+            {
+              "sq": "Ketu",
+              "ask": "offset"
+            }
+          ],
+          "difficulty": "Hard",
+          "hints": [
+            "O.hint1",
+            "O.hint2"
+          ],
+          "source": "NCERT 6.3 p.138 the Navagraha Yantra figure (the brief: find the number added to the Sun square to make each graha’s square)",
+          "question": "Find the number added to the Sun square for each graha.",
+          "answer": "Mercury = Sun + 3, Venus = Sun + 5, Saturn = Sun + 6, Rahu = Sun + 7, Ketu = Sun + 8",
+          "steps": [
+            "Mercury: 9 − 6 = 3",
+            "Venus: 11 − 6 = 5",
+            "Saturn: 12 − 6 = 6",
+            "Rahu: 13 − 6 = 7",
+            "Ketu: 14 − 6 = 8",
+            "The same number is added to every cell of the Sun square"
+          ]
+        }
+      ],
+      "sessionSize": 7
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md, on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then help, Finish into confetti). Converted to no modes 2026-10-03: intro, the questions, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) pp.137-139, every square read off the page images at high resolution (the extracted text garbles them). The answer key has no entries for these pages. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows) and no bank exists for this slot, so the book items and the brief's challenges are authored as the bank: 10 rows in the .tsx's AUTHORED_BANK, of which props.defaults carry the first 7 (P.chautisa, P.jupiter and P.rahu are authored fallback only). An injected bank would win and be graded by answer shape (verdict, yes/no, odd/even, integer); there is no known injected-bank risk today.",
+    "BOOK MISPRINT: the Navagraha figure prints 19 in the Ketu square's bottom-left cell. It breaks three lines (48, not 39). The tool shows 10 (the Sun's 2 + 8): the only one-cell change that makes Ketu magic, and the value the plan's own concept text implies (it gives Ketu's magic sum as 39). DATA keeps the printed value (ketuPrinted) and the check script proves all of this. If the user wants the book's figure exactly, Ketu must leave the 'number added' item and the board would show a square that is not magic.",
+    "'Chautisa' is written without the book's macrons (Chautīsā, Chautīs): the embedded face has no ī or ā, and the plan writes it the same way.",
+    "The brief's 'second tab with the nine Navagraha squares and the Kubera square' is three question kinds (the magic sums of Navagraha squares, the Kubera magic sum, the number added to the Sun square), never a tab; getState().tab reports the question kind.",
+    "Which grahas are asked: the magic sums of Mercury, Venus, Saturn and the Kubera (props.defaults), plus Rahu (authored fallback only); the numbers added for Mercury, Venus, Saturn, Rahu and Ketu (props.defaults), plus Jupiter (authored fallback only). The Sun, Moon and Mars squares are drawn on the board but no question asks their sums or numbers added, and the Lo Shu square is no longer drawn (DATA.loShu and DATA.beatSums are unused).",
+    "Hunt targets are kept apart by type so a full session finds the brief's 20 different groups: lines (10), corners and centre block (2), other patterns (2), 2 × 2 blocks (5) and broken diagonals (2); the centre block may count in both its steps, so at least 20. A group of 34 of a type the step does not ask for is still saved to the shelf (and counts toward 20) but not toward the step. A group found in an earlier step can be found again for a later step's target (the shelf does not duplicate it).",
+    "The book's own question 'Can you find other patterns of four numbers…?' is its own Medium item and asks for two patterns with no name on the shelf (the 60 'other' groups): the corners, centre block, blocks and broken diagonals are the other two items' targets, so this keeps the 20 different. Its hints point at the corners of a 3 × 3 square and the top-row pair with the pair below it in the bottom row.",
+    "Two tries: on a hunt there is no single answer to open, so the 2nd miss in a row shows one group the step still asks for as a small picture at the top right of the shelf card (not at the right end of the task card, where the Check button must stay live for the remaining groups); the child taps it and Checks. A find resets the run of misses. On a yantra item each square has two tries; the 2nd opens its answer. An item scores right when it needed no help, first time when it had no miss at all.",
+    "Session size: props.sessionSize (7 in props.defaults, which carry 7 of the 10 authored questions), else 6 of the 10 authored questions (unseen first). 7 dots at a 56.6-unit pitch are 24.5 px on the 844 × 390 phone, under the 28 px floor; the brief accepts up to 8 dots at 49.5.",
+    "A wrong magic sum marks the top row of that square (every line disagrees with a wrong sum) and says the marked row does not add to the typed number, without saying its sum; a wrong number added marks the top-left cell and the Sun's top-left cell and gives the addition that does not match.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style.",
+    "Not drawn: the Palani temple pillar's 3 × 3 square (a photograph in Tamil numerals that are not legible in the book; the text gives no numbers).",
+    "props.defaults still carries learnQuestions (L1.offset, L2.sum) from the old flow; the no-modes .tsx never reads it."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.3 p.137 'The First-ever 4 × 4 Magic Square': the Chautisa Yantra at the Parshvanath Jain temple, Khajuraho (10th century), 7, 12, 1, 14 / 2, 13, 8, 11 / 16, 3, 10, 5 / 9, 6, 15, 4",
+      "where": "the intro picture and every hunt (P.lines, P.cornersCentre, P.other, P.blocks)",
+      "answer": "the square, as printed"
+    },
+    {
+      "item": "6.3 p.137 'Chautis means 34. Why do you think they called it the Chautisa Yantra?'",
+      "where": "P.chautisa (Easy, number answer). Authored fallback only, not in props.defaults",
+      "answer": "34: every row, column and diagonal adds up to 34, its magic sum"
+    },
+    {
+      "item": "6.3 p.137 'Every row, column and diagonal in this magic square adds up to 34.'",
+      "where": "P.lines (Easy): find all 4 rows, 4 columns and 2 diagonals",
+      "answer": "the ten lines, each 34"
+    },
+    {
+      "item": "6.3 p.137 'Can you find other patterns of four numbers in the square that add up to 34?'",
+      "where": "P.cornersCentre (Easy): the four corners and the centre block; P.blocks (Hard): at least five 2 × 2 blocks and two broken diagonals; P.other (Medium, the book's question verbatim): two patterns with no name on the shelf",
+      "answer": "86 groups of four make 34: 10 lines, the corners, the centre block, 8 more 2 × 2 blocks, 6 broken diagonals and 60 others (for example the corners of any 3 × 3 square, 7 + 1 + 16 + 10 = 34)"
+    },
+    {
+      "item": "6.3 p.138 'Magic Squares in History and Culture': the Lo Shu Square, 2, 7, 6 / 9, 5, 1 / 4, 3, 8 ('The turtle carried a 3 × 3 grid on its back, with the numbers 1 to 9 arranged in a magical pattern.')",
+      "where": "Not carried by the no-modes tool: no question draws the Lo Shu; teacher talk only",
+      "answer": "magic sum 15 = 3 × 5"
+    },
+    {
+      "item": "6.3 p.138 'Magic squares were studied in different parts of the world … India, Japan, Central Asia, and Europe'; Indian methods for 3 × 3, 4 × 4, 5 × 5 and larger grids",
+      "where": "Not drawn; teacher talk only",
+      "answer": "history, no question to answer"
+    },
+    {
+      "item": "6.3 p.138 the 3 × 3 magic square on a pillar of the temple in Palani, Tamil Nadu (8th century CE), a photograph",
+      "where": "Not drawn: the photograph carries Tamil numerals that are not legible in the book, and the text does not give its numbers; teacher talk only",
+      "answer": "no question to answer"
+    },
+    {
+      "item": "6.3 p.138 'The Navagraha Yantra is one such example shown below.' (the nine graha squares)",
+      "where": "the board on every Navagraha question: P.navSums (Medium), P.offsets (Hard); P.jupiter and P.rahu (Easy) are authored fallback only, not in props.defaults",
+      "answer": "each graha square is the Sun square + a number: Moon 1, Mars 2, Mercury 3, Jupiter 4, Venus 5, Saturn 6, Rahu 7, Ketu 8"
+    },
+    {
+      "item": "6.3 p.139 'Notice that a different magic sum is associated with each graha.'",
+      "where": "P.navSums (Medium): Mercury, Venus, Saturn; P.rahu (Easy): Rahu, authored fallback only, not in props.defaults. The Sun, Moon, Mars, Jupiter and Ketu sums are not asked",
+      "answer": "Mercury 24, Venus 30, Saturn 33, Rahu 36 (each 3 × its centre; Sun 15, Moon 18, Mars 21, Jupiter 27, Ketu 39 for the teacher)"
+    },
+    {
+      "item": "6.3 p.139 'A picture of a Kubera Yantra is shown below': 27, 20, 25 / 22, 24, 26 / 23, 28, 21",
+      "where": "P.kubera (Medium): give the magic sum of the Kubera Yantra",
+      "answer": "72 = 3 × 24"
+    },
+    {
+      "item": "The brief's challenge 'Find the number added to the Sun square to make each graha's square.'",
+      "where": "P.offsets (Hard): Mercury, Venus, Saturn, Rahu, Ketu; P.jupiter (Easy): Jupiter, authored fallback only, not in props.defaults. Moon (1) and Mars (2) are not asked",
+      "answer": "Mercury 3, Venus 5, Saturn 6, Rahu 7, Ketu 8, Jupiter 4"
+    }
+  ]
+}

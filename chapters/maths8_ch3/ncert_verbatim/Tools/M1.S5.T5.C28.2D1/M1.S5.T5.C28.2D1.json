@@ -1,0 +1,167 @@
+{
+  "id": "M1.S5.T5.C28.2D1",
+  "type": "2d_tool",
+  "title": "Gumulgal Name Builder",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Counting Before Numerals). The Gumulgal counted in twos. Build number names from tiles. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s1t3c4",
+  "tool_name": "Gumulgal Name Builder",
+  "concept_id": "M1.S5.T5.C28",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Gumulgal Name Builder. The Gumulgal counted in twos. Build number names from tiles. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The Gumulgal counted in twos: ukasar is 2 and urapon is 1, so a number name is as many ukasars as fit and one urapon if 1 is left over. Counting in groups of one size shortens a long row of marks, and the same word can be repeated to extend the names past 6.",
+    "title": "Gumulgal Name Builder",
+    "screen": "Two tiles, ukasar worth 2 and urapon worth 1, a name row where tiles are placed left to right, and a count strip under the row that shows how many objects the name stands for once the row is complete.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m1s1t3c4",
+    "feedback": [
+      "A name with two urapons in a row is flagged because two 1s make one ukasar.",
+      "A wrong name shows its tiles counted as 2s and 1s next to the number that was asked for.",
+      "A name for a number above 6 in the original system is shown as ras, and the extended name is offered."
+    ],
+    "done_when": "All seven cards are done with every name matching its number.",
+    "challenges": [
+      "Build the name for 3.",
+      "Build the names for 5 and 6.",
+      "Try to build 7 with the original Gumulgal words and say what the Gumulgal would call it.",
+      "Read ukasar-ukasar-ukasar-ukasar-urapon as a number.",
+      "Extend the names to build 9 and 12.",
+      "Add ukasar-ukasar-ukasar-ukasar-urapon and ukasar-ukasar-ukasar-urapon, and say how many times ukasar is written in the answer.",
+      "Subtract ukasar-ukasar-ukasar from ukasar-ukasar-ukasar-ukasar-urapon."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many twos fit in the number on the card?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Use ukasar for each 2, and add urapon only if 1 is left over."
+      },
+      {
+        "rung": "specific",
+        "text": "Check by counting 2 for each ukasar and 1 for each urapon."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tiles are placed and the count shown, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "tiles",
+      "target",
+      "nameRow",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the number the card asks for and split it into twos and at most one extra one.",
+      "Drag ukasar tiles into the name row, then an urapon tile if one is left over.",
+      "Read a finished name back by counting 2 for each ukasar and 1 for each urapon.",
+      "Join or take away tiles to add and subtract numbers written in names."
+    ],
+    "misconceptions": [
+      "M_BASE_TEN_ONLY"
+    ],
+    "tool_questions": [
+      "Build the name for 3.",
+      "Build the names for 5 and 6.",
+      "Try to build 7 with the original Gumulgal words and say what the Gumulgal would call it.",
+      "Read ukasar-ukasar-ukasar-ukasar-urapon as a number.",
+      "Extend the names to build 9 and 12.",
+      "Add ukasar-ukasar-ukasar-ukasar-urapon and ukasar-ukasar-ukasar-urapon, and say how many times ukasar is written in the answer.",
+      "Subtract ukasar-ukasar-ukasar from ukasar-ukasar-ukasar-ukasar-urapon."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S5.T5.C28",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The Gumulgal counted in twos: ukasar is 2 and urapon is 1, so a number name is as many ukasars as fit and one urapon if 1 is left over. Counting in groups of one size shortens a long row of marks, and the same word can be repeated to extend the names past 6.",
+  "toolId": "M1.S5.T5.C28.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S5.T5.C28.2D1', toolKey: 'gumulgal_name_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S5.T5.C28.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

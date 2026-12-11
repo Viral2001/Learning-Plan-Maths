@@ -1,0 +1,166 @@
+{
+  "id": "M3.S9.T9.C71.2D1",
+  "type": "2d_tool",
+  "title": "Digit Arranger: The Largest Product",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 13 'Algebra Play' (plan cbse_eng_maths8_ch13 v27). Drag three digits into the frame, fill the table and find the rule. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_digit_arranger",
+  "tool_name": "Digit Arranger: The Largest Product",
+  "concept_id": "M3.S9.T9.C71",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Digit Arranger: The Largest Product. Drag three digits into the frame, fill the table and find the rule. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "With three different digits, the largest two digit by one digit product uses the largest digit as the multiplier and the other two digits, in decreasing order, as the two digit number.",
+    "title": "Digit Arranger: The Largest Product",
+    "screen": "Three digit tiles and a product frame of two boxes, a times sign and one box. A table records every arrangement tried with its product, grouped by multiplier.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_digit_arranger",
+    "feedback": [
+      "A wrong prediction shows the two products side by side with their place value parts.",
+      "The table marks the larger product of each pair with the same multiplier.",
+      "After all six, the largest is highlighted with the rule written out."
+    ],
+    "done_when": "All six cards are done with the predicted arrangement matching the largest in the table.",
+    "challenges": [
+      "Digits 2, 4, 6: find the largest product.",
+      "Digits 1, 5, 8: find the largest product.",
+      "Digits 3, 6, 9: is 93 × 6 or 63 × 9 larger?",
+      "Digits 2, 7, 9: find the smallest product.",
+      "Digits 4, 5, 6: predict first, then check all six.",
+      "Pick your own three digits and test the rule."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which box changes the product most: the tens box or the multiplier box?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare two arrangements with the same multiplier first."
+      },
+      {
+        "rung": "specific",
+        "text": "Put the largest digit as the multiplier and compare with it in the tens place."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The largest product uses the largest digit as multiplier; it is shown and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "digits",
+      "arrangement",
+      "tried",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drag the digits into the frame and read the product.",
+      "Try all six arrangements and watch the table fill.",
+      "Pair the arrangements with the same multiplier.",
+      "Predict the largest product before checking the table."
+    ],
+    "misconceptions": [
+      "M_BIG_TENS"
+    ],
+    "tool_questions": [
+      "Digits 2, 4, 6: find the largest product.",
+      "Digits 1, 5, 8: find the largest product.",
+      "Digits 3, 6, 9: is 93 × 6 or 63 × 9 larger?",
+      "Digits 2, 7, 9: find the smallest product.",
+      "Digits 4, 5, 6: predict first, then check all six.",
+      "Pick your own three digits and test the rule."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S9.T9.C71",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "With three different digits, the largest two digit by one digit product uses the largest digit as the multiplier and the other two digits, in decreasing order, as the two digit number.",
+  "toolId": "M3.S9.T9.C71.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S9.T9.C71.2D1', toolKey: 'digit_arranger' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S9.T9.C71.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

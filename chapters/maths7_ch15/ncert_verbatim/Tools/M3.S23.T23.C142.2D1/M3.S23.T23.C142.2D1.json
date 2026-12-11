@@ -1,0 +1,190 @@
+{
+  "id": "M3.S23.T23.C142.2D1",
+  "type": "2d_tool",
+  "title": "Step Detective",
+  "context": "Class 7 NCERT Ganita Prakash Part II ch 7 'Finding the Unknown' (platform chapter 15) (Equations at Work). Test the answer. Find the broken line. Mend it. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "diagnostic",
+  "tool_id": "tool_step_detective",
+  "tool_name": "Step Detective",
+  "concept_id": "M3.S23.T23.C142",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Step Detective. Test the answer. Find the broken line. Mend it. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "flow": [
+      "See",
+      "Predict",
+      "Manipulate",
+      "Observe",
+      "Compare",
+      "Conclude",
+      "Generalise",
+      "Formalise"
+    ],
+    "mode": "Rounds (no modes)",
+    "family": "step_checker",
+    "screen": "A written solution, one line per row; a test value box; a 'test line' button that substitutes the value into any line; a sign marker on each term; a mend area where the broken line is rewritten and the solution continued.",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ],
+    "tool_id": "tool_step_detective",
+    "feedback": [
+      "The first line whose solution differs is highlighted after testing.",
+      "The named move is checked against the actual break.",
+      "'No mistake' is accepted only when every line keeps the solution."
+    ],
+    "one_idea": "A broken step is a line whose solution differs from the line above it.",
+    "done_when": "All seven solutions are judged, with every broken line mended.",
+    "invariant": "Every correct line has the same solution as the first line.",
+    "placement": {
+      "beat": "Do",
+      "where": "last concept of the topic, after the recap and questions"
+    },
+    "challenges": [
+      "4(4q + 2) = 50.",
+      "−2(3 − 4x) = 14.",
+      "3(7y + 4) = 9 + 5y.",
+      "6x + 9 = 66.",
+      "14y + 24 = 36.",
+      "4x − 5 = 9x + 8.",
+      "A solution you break yourself for a friend."
+    ],
+    "sign_marker": "the sign of every term is tagged so a kept sign stands out",
+    "shared_state": {
+      "fields": [
+        "lines",
+        "suspect",
+        "testValue",
+        "brokenLine",
+        "moveName",
+        "mend",
+        "challengeIndex"
+      ]
+    },
+    "predict_first": "Before testing, tap the line you think is broken, or 'no mistake'.",
+    "values_policy": "Textbook values allowed",
+    "tool_questions": {
+      "note": "Questions are authored when the tool is built; the challenges above are the brief.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "placeholder",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "rejects_illegal": "A mended line that is still illegal is not accepted; the tool shows its solution against the first line's and asks for another try.",
+    "student_controls": [
+      {
+        "effect": "",
+        "control": "Tap the line you suspect, or 'no mistake'."
+      },
+      {
+        "effect": "",
+        "control": "Test the final answer in the first line, then line by line."
+      },
+      {
+        "effect": "",
+        "control": "Name the broken move from a short list (sign kept, part divided, bracket half-opened, upside-down division, unlike terms added)."
+      },
+      {
+        "effect": "",
+        "control": "Rewrite the broken line and finish the solution."
+      }
+    ],
+    "tutor_can_highlight": [
+      "solution_lines",
+      "sign_marker",
+      "test_value",
+      "broken_line",
+      "mend_area"
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S23.T23.C142",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Tap the line you suspect, or 'no mistake'. Test the final answer in the first line, then line by line. Name the broken move from a short list (sign kept, part divided, bracket half-opened, upside-down division, unlike terms added). Rewrite the broken line and finish the solution.",
+  "toolId": "M3.S23.T23.C142.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S23.T23.C142.2D1', toolKey: 'step_detective' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S23.T23.C142.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

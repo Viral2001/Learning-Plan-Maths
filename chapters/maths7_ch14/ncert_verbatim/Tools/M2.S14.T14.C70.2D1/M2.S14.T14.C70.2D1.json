@@ -1,0 +1,168 @@
+{
+  "id": "M2.S14.T14.C70.2D1",
+  "type": "2d_tool",
+  "title": "Angle Copier",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Bisecting and Copying Angles). Copy any angle with a compass. No protractor! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_angle_copier",
+  "tool_name": "Angle Copier",
+  "concept_id": "M2.S14.T14.C70",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Angle Copier. Copy any angle with a compass. No protractor! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Copying an angle means copying an arc and the chord across it: two triangles with three equal sides (SSS) give an equal angle in any position.",
+    "title": "Angle Copier",
+    "screen": "A given angle and a new ray that can be turned to any direction; a compass that keeps its last radius; steps: arc on the given angle, the same arc on the new ray, measure the chord, transfer the chord; an overlay that lifts the copy onto the original.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_angle_copier",
+    "feedback": [
+      "A changed radius on the second arc shows the copy too wide or too narrow, in red.",
+      "A correct copy lifts exactly onto the original with the SSS triangles shaded.",
+      "Arm length changes do not change the readout, which shows that angle does not depend on arm length."
+    ],
+    "done_when": "Six challenges done with the copies matching.",
+    "challenges": [
+      "Copy a 50° angle onto a horizontal ray.",
+      "Copy a 110° angle onto a slanting ray.",
+      "Copy an angle onto a ray pointing the other way.",
+      "Copy an angle twice side by side to double it.",
+      "Copy a sector angle along a line to start a sector row.",
+      "Copy an angle with a long arm and a short arm."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two lengths do you need to carry from the given angle to the new ray?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Keep the same arc radius on both, then carry the chord length."
+      },
+      {
+        "rung": "specific",
+        "text": "Set the compass on the two arc points of the given angle, then cut the new arc with it."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Same arc and same chord give congruent triangles by SSS, so the angles are equal."
+      }
+    ],
+    "shared_state": [
+      "givenAngle",
+      "newRay",
+      "radius",
+      "chord",
+      "copyAngle",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Draw an arc on the given angle and the same arc on the new ray.",
+      "Measure the chord across the given arc with the compass.",
+      "Transfer that chord to the new arc and draw the second arm.",
+      "Lift the copy onto the original to check."
+    ],
+    "misconceptions": [
+      "M_ARC_RADIUS_CHANGE",
+      "M_ANGLE_ARM_LENGTH"
+    ],
+    "tool_questions": [
+      "Copy a 50° angle onto a horizontal ray.",
+      "Copy a 110° angle onto a slanting ray.",
+      "Copy an angle onto a ray pointing the other way.",
+      "Copy an angle twice side by side to double it.",
+      "Copy a sector angle along a line to start a sector row.",
+      "Copy an angle with a long arm and a short arm."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S14.T14.C70",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Copying an angle means copying an arc and the chord across it: two triangles with three equal sides (SSS) give an equal angle in any position.",
+  "toolId": "M2.S14.T14.C70.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S14.T14.C70.2D1', toolKey: 'angle_copier' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S14.T14.C70.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

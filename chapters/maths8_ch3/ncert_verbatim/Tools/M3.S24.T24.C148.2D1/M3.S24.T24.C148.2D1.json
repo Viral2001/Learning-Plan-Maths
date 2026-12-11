@@ -1,0 +1,2689 @@
+{
+  "id": "M3.S24.T24.C148.2D1",
+  "type": "2d_tool",
+  "title": "Numeral System Sorter",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Place Value and Zero). One number, many ways to write it. Sort the cards. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_numeral_system_sorter",
+  "tool_name": "Numeral System Sorter",
+  "concept_id": "M3.S24.T24.C148",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Numeral System Sorter. One number, many ways to write it. Sort the cards. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the four cards face up, the grid EMPTY, and asks which system would make long addition easiest. Beat 2 sorts the cards into the two by two grid, so positional and has a zero separate into two independent questions. Beat 3 expands one card at a time to run the same addition in each system, and the column method is seen to need both properties. The agent advances with next() / prev() / gotoStep and can compose a beat with placeCard, expandCard, runAddition and say. No drag: the agent places a card by naming its cell.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the card set from its own systems, shows the question, then reveals the correct cells, the written forms and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sorts any card anywhere, expands any card to see how its numbers are written, and runs the addition demo in any system. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own cards. Sort a card into its cell, write a given quantity in two systems, or choose which property makes arithmetic easier and say why. Scored, with a star finish and a Review phase that walks every item showing the student's placement, the correct cell and the written forms that settle it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class cannot agree which way of writing a number makes long addition easiest, and the grid is asked to settle it on properties instead of on taste",
+      "setting": "A plain sorting table with a two by two grid above it, the way a set of cards is laid out and grouped on a desk",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct cell, and the written forms that explain it."
+      },
+      "whatYouLearned": [
+        "A system is positional when place decides value, and has a zero when a symbol holds an empty place",
+        "The two properties are independent, so four cells are needed and not two",
+        "Column arithmetic needs both properties, which is what makes one system easier than another",
+        "Changing the system changes the writing and never the quantity"
+      ]
+    },
+    "inputs": [
+      "the set of numeral system cards on the table",
+      "which cell of the two by two grid each card has been dropped into",
+      "the quantity written on the cards"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the easiest system",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the easiest system",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit one system before any card is sorted, so the guess is the thing being tested",
+        "onScreen": "A two by two grid labelled on both axes, with numeral system cards on a table beneath. Each card carries its system name and the quantity written in that system as inline SVG glyphs. An expanded card opens to show the writing rules; the addition demo runs in a panel beside the grid. Predict: the cards are face up and the grid is EMPTY. The class commits which system makes long addition easiest, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The quantity every card is writing, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Sort on two questions"
+        ],
+        "title": "Sort on two questions",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See positional and has a zero act as two separate axes, so the grid needs four cells and not two",
+        "onScreen": "The four cards, the two by two grid, the addition demo panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Sort: each card lands in its cell and the two questions, positional and has a zero, separate into the two axes.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and opens on arrival to show the property it fails.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many cards sit in each cell, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Run the same addition"
+        ],
+        "title": "Run the same addition",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See column addition succeed in one system and visibly fail in another, so the property is what decided it",
+        "onScreen": "The four cards, the two by two grid, the addition demo panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Add: the same addition runs in each system in turn, and only the positional system with a zero lines up into columns.",
+        "animation": "Addition demo: in a positional system the digits slide into columns and a carry travels left; in a non positional one the symbols pile up with nothing to align, and the failure is left on screen rather than cleared.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "For the expanded card: whether it is positional and whether it has a zero; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The tally card, the subtractive pair card, the Brahmi card and the ten digit place value card all write the same quantity. Which card shows the largest number?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A change of numeral system changes the writing and never the amount.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the grid, the question, then the correct cells, the written forms and the answer together.",
+        "animation": "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Every card on the table is writing one quantity, and the readout says so. | The tally card uses one mark for each unit, so it is the longest card. | The ten digit place value card uses one digit per column, so it is the shortest card. | Longest and shortest describe the writing, not the amount. | So no card shows a larger number than any other. Answer: None: all four write the same quantity, and only the writing differs"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Which cell does the base sixty card belong in, and why is that cell needed at all?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Position and a placeholder zero are independent properties, so a system can have one without the other.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the grid, the question, then the correct cells, the written forms and the answer together.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and opens on arrival to show the property it fails.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: In that system a mark's value depends on which sixty column it sits in, so it is positional. | It has no symbol that holds an empty column open, so it has no zero. | That puts it in the cell for positional and has no zero. | If the grid had only two cells this card would have nowhere to go. | So position and a zero are two separate inventions, not one. Answer: Positional and has no zero, which is why the grid needs four cells"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "The subtractive pair card writes a quantity in far fewer symbols than the tally card. Does being shorter make column addition possible?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Compactness is not position, so a shorter numeral is not automatically an easier one to compute with.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the grid, the question, then the correct cells, the written forms and the answer together.",
+        "animation": "Addition demo: in a positional system the digits slide into columns and a carry travels left; in a non positional one the symbols pile up with nothing to align, and the failure is left on screen rather than cleared.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Column addition needs each column to mean one fixed size of group. | In the subtractive pair system a letter carries the same value wherever it stands, so a column means nothing. | Being shorter only saves space on the page. | So the subtractive pair card is compact and still cannot be added in columns. Answer: No: compactness and position are different properties, and only position gives a column meaning"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "One cell of the grid, not positional and has a zero, stays empty. Why does no card land there?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The zero symbol only earns its place once position has already created the columns.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the grid, the question, then the correct cells, the written forms and the answer together.",
+        "animation": "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A zero is the symbol that holds a column open when nothing is in it. | In a system that is not positional there are no columns to hold open. | So a zero would have no job to do, and no system invents a symbol with no job. | That is why the fourth cell stays empty while the other three fill. Answer: A zero has nothing to hold open without columns, so that cell has no members"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student says the ten digit place value system is the easiest because it is the one we already know. Is that a reason the grid accepts?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A justification has to name one of the two properties the grid is built on.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the cards, the grid, the question, then the correct cells, the written forms and the answer together.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and opens on arrival to show the property it fails.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The grid sorts cards by two questions only: is it positional, and does it have a zero. | Being familiar is not either of those questions. | The addition demo lines up into columns for a positional system with a zero and for no other card. | So the reason must rest on position or on the zero, not on habit. Answer: No: familiarity is a preference, and the grid only accepts position or the zero as a reason"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count the symbols one numeral system uses for a given quantity. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and opens on arrival to show the property it fails.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Decide whether a named system is positional and say why. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Addition demo: in a positional system the digits slide into columns and a carry travels left; in a non positional one the symbols pile up with nothing to align, and the failure is left on screen rather than cleared.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count the carries a column addition needs in the positional system. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Place a system in the grid cell its two properties decide. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Card return: a wrong placement travels back over 220 ms and opens on arrival to show the property it fails.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compare the symbol counts two systems need for one quantity. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Addition demo: in a positional system the digits slide into columns and a carry travels left; in a non positional one the symbols pile up with nothing to align, and the failure is left on screen rather than cleared.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Name the two properties column addition depends on. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag a card into a cell",
+            "action": "sorts the system by positional or not and has a zero or not"
+          },
+          {
+            "label": "Tap a card to expand it",
+            "action": "shows the quantity written out in that system by its own rules"
+          },
+          {
+            "label": "Show an addition demo",
+            "action": "works the same sum in the current system so the method can be watched"
+          },
+          {
+            "label": "Choose which property makes arithmetic easier",
+            "action": "commits a property based justification rather than a preference"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the written form or the property and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct cell, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Every card, the grid, the addition demo, every control, no score and no question. Four cards on the table with an empty grid and every control live.",
+        "animation": "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "The grid axes are positional or not positional, and has a zero or has no zero. A system's cell is decided by those two questions and by nothing else.",
+      "statement": "Numeral systems differ in two independent ways. A positional system lets a symbol's place decide its value, so the same symbol means different amounts in different columns. A system with a zero has a symbol that holds an empty place. Column arithmetic needs both, which is why some systems make long addition easy and others do not.",
+      "prerequisites": [
+        "reading a quantity written in more than one way",
+        "counting and grouping"
+      ],
+      "misconceptions": [
+        "Belief that all numeral systems work like ours, so position is assumed everywhere.",
+        "Zero seen only as nothing rather than as a placeholder that holds a column open."
+      ],
+      "why_it_is_true": "Column addition works by adding like places and carrying into the next, which needs the places to be fixed by position and needs a symbol for an empty place so the columns stay lined up. A tally has neither, so there is nothing to add in columns. Subtractive pair numerals fix value by symbol rather than by place, so a column has no meaning. The two properties are independent, which is why the grid has four cells and not two.",
+      "worked_numbers": [
+        "Tally: not positional, no zero, so 27 is 27 separate marks and addition is recounting.",
+        "Subtractive pair: not positional, no zero, so XXVII carries its value in its symbols and column addition has nothing to line up.",
+        "Ten digit place value: positional with a zero, so 27 plus 45 is two column sums and one carry."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Cutting one notch on a stick for every run scored in a gully cricket match",
+        "A shopkeeper's tally sheet where every fifth stroke is drawn across the four before it",
+        "The numerals on an old wall clock, where a symbol carries its own value wherever it sits",
+        "Counting bricks one at a time against counting them in stacks of a hundred",
+        "A lift panel where the label on a button and the height of the floor are two different things",
+        "A house number where the digits matter and the order of the digits matters more",
+        "A cash memo where the same amount is written once in digits and once in words"
+      ],
+      "textbook": [
+        "One stick recorded for each object counted, the earliest way a count was written down",
+        "A table of landmark symbols standing for one, five, ten and the larger amounts above them",
+        "Writing a stated quantity without using our own digits or our own number names",
+        "A system that fixes value by place and still has no symbol for an empty place",
+        "Comparing two systems and naming the features that make one of them efficient"
+      ]
+    },
+    "toolName": "Numeral System Sorter",
+    "placement": {
+      "beat": "Compare",
+      "where": "Where the systems stop being a list and become a comparison. The student has met several ways of writing a number and now has to say what separates them."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the easiest system",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Sort on two questions",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Run the same addition",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A change of numeral system changes the writing and never the amount.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Position and a placeholder zero are independent properties, so a system can have one without the other.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Compactness is not position, so a shorter numeral is not automatically an easier one to compute with.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The zero symbol only earns its place once position has already created the columns.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A justification has to name one of the two properties the grid is built on.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "placeCard": [
+        "positionalWithZero",
+        "positionalNoZero",
+        "notPositionalWithZero",
+        "notPositionalNoZero"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "expandCard": [
+        "strokeCard",
+        "landmarkCard",
+        "earlyPositionalCard",
+        "modernPositionalCard"
+      ],
+      "runAddition": [
+        "positionalWithZero",
+        "positionalNoZero",
+        "notPositionalNoZero"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setQuantity": {
+          "max": 3999,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "grid",
+        "positionalAxis",
+        "zeroAxis",
+        "cellPositionalWithZero",
+        "cellPositionalNoZero",
+        "cellNotPositionalWithZero",
+        "cellNotPositionalNoZero",
+        "cardTable",
+        "expandedCard",
+        "additionPanel",
+        "quantityReadout",
+        "cellCountReadout",
+        "predictionPad"
+      ],
+      "placeCardOutcomes": {
+        "positionalNoZero": "the card locks; the cell stays occupied to show that place value arrived before the zero did",
+        "positionalWithZero": "the card locks and both axis labels brighten; this is the only cell whose column addition finishes",
+        "notPositionalNoZero": "the card locks; two cards belong here, the stroke card and the landmark symbol card",
+        "notPositionalWithZero": "the cell stays empty for every card on this table, and the tool says the combination is not represented here"
+      },
+      "expandCardOutcomes": {
+        "strokeCard": "opens to one mark per unit, the longest written form on the table",
+        "landmarkCard": "opens to a short string of value carrying symbols, with the value fixed by symbol and not by place",
+        "earlyPositionalCard": "opens to column digits with no symbol available for an empty column",
+        "modernPositionalCard": "opens to the shortest form, one digit per column, with a zero available"
+      },
+      "runAdditionOutcomes": {
+        "positionalNoZero": "the columns line up until an empty column is reached, and the writing becomes ambiguous",
+        "positionalWithZero": "the digits slide into columns, one carry travels left, and the sum lands",
+        "notPositionalNoZero": "the symbols pile up with nothing to align, and the failed attempt is left on screen"
+      }
+    },
+    "answer_key": {
+      "worked": "A system is positional when place decides value, and has a zero when a symbol holds an empty place. Column arithmetic needs both.",
+      "practice": "Computed per item at runtime from the drawn cards: the correct cell for each card, the written form of a quantity in a named system, or whether a stated reason cites position or zero.",
+      "precision": "Every written form is generated from the quantity by the system's own rules, never stored as a picture, so a card cannot show a form its system would not produce.",
+      "ground_truth": "properties(system) = {positional: boolean, hasZero: boolean}, held as data. cell(system) = the grid cell those two booleans name. writtenForm(quantity, system) = generated by the system's rules. reasonValid(text) = whether the reason cites position or zero rather than preference."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A system that is positional but has no zero",
+        "tool_behaviour": "It occupies its own cell and the tool keeps it there. The base sixty system is exactly this case, and collapsing the grid to two cells would hide why zero was a separate invention."
+      },
+      {
+        "case": "A card dropped in a cell it does not belong to",
+        "tool_behaviour": "It returns to the table with the property it failed named, rather than being marked wrong. The property is the reason."
+      },
+      {
+        "case": "A reason that says one system is easier because it is familiar",
+        "tool_behaviour": "Rejected as a preference rather than a property. The tool asks which of position or zero the reason rests on."
+      },
+      {
+        "case": "The same quantity across all four cards",
+        "tool_behaviour": "The quantity never changes when the card changes, and the tool says so, because the point is that the writing differs and the number does not."
+      },
+      {
+        "case": "An addition demo in a non positional system",
+        "tool_behaviour": "The demo runs and visibly fails to line up columns, rather than being disabled. Watching it not work is the argument."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 4,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "quantity": {
+          "type": "number",
+          "default": "27",
+          "description": "The quantity every card writes, so the comparison is between writings and not between numbers."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'sort_card', system:string} | {kind:'write_in', quantity:number, systems:string[]} | {kind:'which_property'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingCards": {
+          "type": "string[]",
+          "default": "[\"tally\", \"subtractive pair\", \"Brahmi\", \"ten digit place value\"]",
+          "description": "The systems on the table, chosen so more than one cell of the grid is occupied."
+        }
+      }
+    },
+    "constraints": [
+      "Each card has exactly one correct cell, decided by its two property booleans and by nothing else.",
+      "Every glyph is an inline SVG path, never a font or an image, so the tool carries no external asset.",
+      "Written forms are generated from the quantity by each system's own rules, so a card can never display a form its system would not produce.",
+      "The addition demo runs in every system, including the ones where it fails, because watching a method not work is the evidence.",
+      "A reason that appeals to familiarity or preference is rejected and the student is asked which property it rests on."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The four cards, the two by two grid, the addition demo panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the cards are face up and the grid is EMPTY. The class commits which system makes long addition easiest, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Sort: each card lands in its cell and the two questions, positional and has a zero, separate into the two axes.",
+          "Add: the same addition runs in each system in turn, and only the positional system with a zero lines up into columns."
+        ],
+        "done_when": "Beat 3 has been reached and the addition has run in at least two systems. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Four cards showing 27 in tally, subtractive pair, Brahmi and ten digit place value with an empty two by two grid, the predict pad open on 'Which of these systems would make long addition easiest?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A change of numeral system changes the writing and never the amount.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Reading a longer written form as a larger number."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Position and a placeholder zero are independent properties, so a system can have one without the other.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Treating position and zero as a single package that a system either has or lacks."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Compactness is not position, so a shorter numeral is not automatically an easier one to compute with.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Reading a compact written form as evidence that the system supports column arithmetic."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The zero symbol only earns its place once position has already created the columns.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Zero seen only as nothing, so it is expected to appear in any system that counts."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A justification has to name one of the two properties the grid is built on.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing all numeral systems work like ours, so familiarity is mistaken for a property."
+            }
+          ]
+        },
+        "shows": "One worked item: the cards, the grid, the question, then the correct cells, the written forms and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: tally, subtractive pair, ten digit place value, a positional system with no zero, and the property question.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its cards already laid out from the question's own systems."
+      },
+      "normal": {
+        "shows": "Every card, the grid, the addition demo, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Four cards on the table with an empty grid and every control live.",
+        "play_modes": [
+          "EMPTY CELL HUNT: try to find any system that is not positional and still has a zero, then say why the search fails.",
+          "SAME QUANTITY: set one quantity, expand all four cards, and find the card that uses the most symbols and the one that uses the fewest.",
+          "BROKEN COLUMNS: run the addition demo in a system that is not positional and describe exactly where the columns stop lining up.",
+          "PROPERTY OR PREFERENCE: write a reason one system is easier, then check whether it names position or the zero."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Count the symbols one numeral system uses for a given quantity"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Decide whether a named system is positional and say why"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Count the carries a column addition needs in the positional system"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Place a system in the grid cell its two properties decide"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Compare the symbol counts two systems need for one quantity"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "Name the two properties column addition depends on"
+            }
+          ]
+        },
+        "shows": "The item's own cards, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct cell, and the written forms that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, cards on the table, grid empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a card into a cell",
+        "feedback": "The return names the property the system fails, so the reason is a property and not a mark.",
+        "response": "A correct placement locks the card; a wrong one returns it to the table."
+      },
+      {
+        "trigger": "Tap a card to expand it",
+        "feedback": "The quantity is the same on every card, which is stated, so the difference is located in the writing.",
+        "response": "The card opens to show the quantity written out in that system, generated by its own rules."
+      },
+      {
+        "trigger": "Show the addition demo",
+        "feedback": "In a non positional system the columns visibly fail to line up, which is the argument the sorting was building towards.",
+        "response": "The same sum is worked in the current system, step by step."
+      },
+      {
+        "trigger": "Choose which property makes arithmetic easier",
+        "feedback": "An answer citing familiarity is rejected and the tool asks which of position or zero it rests on.",
+        "response": "The chosen property is checked against the demo just run."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the grid open as the explanation; wrong replays the addition in the system the student chose.",
+        "response": "The cell, the written form or the property choice is checked against the tool's own ground truth on the drawn cards."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "quantity",
+        "cards",
+        "placements",
+        "expandedCard",
+        "additionSystem",
+        "additionSteps",
+        "propertyChoice",
+        "reasonText",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setQuantity(n)",
+          "placeCard(system, cell)",
+          "expandCard(system)",
+          "runAddition(system)",
+          "resetGrid()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example running the addition in a system a child champions and letting the columns settle it."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setQuantity(n)",
+        "placeCard(system, cell)",
+        "expandCard(system)",
+        "runAddition(system)",
+        "resetGrid()",
+        "chooseProperty(name)",
+        "predict(system)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Numeral System Sorter",
+      "learn": "Learn · Numeral System Sorter",
+      "normal": "Free Play · Numeral System Sorter",
+      "practice": "Practice · Numeral System Sorter"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S24.T24.C148.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student classifies numeral systems by whether they are positional and whether they have a zero, and justifies which property makes arithmetic easier.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Every card on the table is writing one quantity, and the readout says so.",
+              "The tally card uses one mark for each unit, so it is the longest card.",
+              "The ten digit place value card uses one digit per column, so it is the shortest card.",
+              "Longest and shortest describe the writing, not the amount.",
+              "So no card shows a larger number than any other."
+            ],
+            "answer": "None: all four write the same quantity, and only the writing differs",
+            "method": "Compare four cards that all write the same quantity",
+            "category": "Edge Case",
+            "question": "The tally card, the subtractive pair card, the Brahmi card and the ten digit place value card all write the same quantity. Which card shows the largest number?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Compare four cards that all write the same quantity",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A change of numeral system changes the writing and never the amount.",
+            "difficulty": "Easy",
+            "misconception": "Reading a longer written form as a larger number.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "In that system a mark's value depends on which sixty column it sits in, so it is positional.",
+              "It has no symbol that holds an empty column open, so it has no zero.",
+              "That puts it in the cell for positional and has no zero.",
+              "If the grid had only two cells this card would have nowhere to go.",
+              "So position and a zero are two separate inventions, not one."
+            ],
+            "answer": "Positional and has no zero, which is why the grid needs four cells",
+            "method": "Place a system that is positional but has no zero",
+            "category": "Edge Case",
+            "question": "Which cell does the base sixty card belong in, and why is that cell needed at all?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Place a system that is positional but has no zero",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Position and a placeholder zero are independent properties, so a system can have one without the other.",
+            "difficulty": "Medium",
+            "misconception": "Treating position and zero as a single package that a system either has or lacks.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Column addition needs each column to mean one fixed size of group.",
+              "In the subtractive pair system a letter carries the same value wherever it stands, so a column means nothing.",
+              "Being shorter only saves space on the page.",
+              "So the subtractive pair card is compact and still cannot be added in columns."
+            ],
+            "answer": "No: compactness and position are different properties, and only position gives a column meaning",
+            "method": "Decide whether a shorter written form makes column arithmetic possible",
+            "category": "Conceptual",
+            "question": "The subtractive pair card writes a quantity in far fewer symbols than the tally card. Does being shorter make column addition possible?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a shorter written form makes column arithmetic possible",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Compactness is not position, so a shorter numeral is not automatically an easier one to compute with.",
+            "difficulty": "Medium",
+            "misconception": "Reading a compact written form as evidence that the system supports column arithmetic.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "A zero is the symbol that holds a column open when nothing is in it.",
+              "In a system that is not positional there are no columns to hold open.",
+              "So a zero would have no job to do, and no system invents a symbol with no job.",
+              "That is why the fourth cell stays empty while the other three fill."
+            ],
+            "answer": "A zero has nothing to hold open without columns, so that cell has no members",
+            "method": "Reason about the empty cell of the two by two grid",
+            "category": "Edge Case",
+            "question": "One cell of the grid, not positional and has a zero, stays empty. Why does no card land there?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reason about the empty cell of the two by two grid",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The zero symbol only earns its place once position has already created the columns.",
+            "difficulty": "Hard",
+            "misconception": "Zero seen only as nothing, so it is expected to appear in any system that counts.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The grid sorts cards by two questions only: is it positional, and does it have a zero.",
+              "Being familiar is not either of those questions.",
+              "The addition demo lines up into columns for a positional system with a zero and for no other card.",
+              "So the reason must rest on position or on the zero, not on habit."
+            ],
+            "answer": "No: familiarity is a preference, and the grid only accepts position or the zero as a reason",
+            "method": "Test a reason for ease against the grid's two properties",
+            "category": "Conceptual",
+            "question": "A student says the ten digit place value system is the easiest because it is the one we already know. Is that a reason the grid accepts?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test a reason for ease against the grid's two properties",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A justification has to name one of the two properties the grid is built on.",
+            "difficulty": "Hard",
+            "misconception": "Believing all numeral systems work like ours, so familiarity is mistaken for a property.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "38 written in the subtractive pair system is XXXVIII.",
+              "The symbols in it are X, X, X, V, I, I, I.",
+              "Counting them gives 7 symbols."
+            ],
+            "question": "The subtractive pair card is writing 38. How many symbols does it use?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the symbols one numeral system uses for a given quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "44 written in the subtractive pair system is XLIV.",
+              "The symbols in it are X, L, I, V.",
+              "Counting them gives 4 symbols."
+            ],
+            "question": "The subtractive pair card is writing 44. How many symbols does it use?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the symbols one numeral system uses for a given quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "67 written in the subtractive pair system is LXVII.",
+              "The symbols in it are L, X, V, I, I.",
+              "Counting them gives 5 symbols."
+            ],
+            "question": "The subtractive pair card is writing 67. How many symbols does it use?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the symbols one numeral system uses for a given quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "89 written in the subtractive pair system is LXXXIX.",
+              "The symbols in it are L, X, X, X, I, X.",
+              "Counting them gives 6 symbols."
+            ],
+            "question": "The subtractive pair card is writing 89. How many symbols does it use?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the symbols one numeral system uses for a given quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "96 written in the subtractive pair system is XCVI.",
+              "The symbols in it are X, C, V, I.",
+              "Counting them gives 4 symbols."
+            ],
+            "question": "The subtractive pair card is writing 96. How many symbols does it use?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Count the symbols one numeral system uses for a given quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 15,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "On the tally card, every mark stands for one unit wherever it is written.",
+              "A positional system lets the place decide the value.",
+              "So the tally card is not positional."
+            ],
+            "question": "Is the tally card positional? Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a named system is positional and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because every mark stands for one unit wherever it is written."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because it can write large quantities without running out of room.",
+                  "misconception": "Confusing how compact a system is with whether place decides value."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it has no symbol for an empty place.",
+                  "misconception": "Answering the zero question when the position question was asked."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because anyone in the class can already read it.",
+                  "misconception": "Judging a system by how familiar it is rather than by a property."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No, because every mark stands for one unit wherever it is written."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "On the subtractive pair card, each letter carries a fixed value wherever it stands.",
+              "A positional system lets the place decide the value.",
+              "So the subtractive pair card is not positional."
+            ],
+            "question": "Is the subtractive pair card positional? Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a named system is positional and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because it can write large quantities without running out of room.",
+                  "misconception": "Confusing how compact a system is with whether place decides value."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because each letter carries a fixed value wherever it stands."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it has no symbol for an empty place.",
+                  "misconception": "Answering the zero question when the position question was asked."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because anyone in the class can already read it.",
+                  "misconception": "Judging a system by how familiar it is rather than by a property."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "No, because each letter carries a fixed value wherever it stands."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "On the base sixty card, a mark's value depends on which sixty column it sits in.",
+              "A positional system lets the place decide the value.",
+              "So the base sixty card is positional."
+            ],
+            "question": "Is the base sixty card positional? Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a named system is positional and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because it can write large quantities without running out of room.",
+                  "misconception": "Confusing how compact a system is with whether place decides value."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because it has no symbol for an empty place.",
+                  "misconception": "Answering the zero question when the position question was asked."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because a mark's value depends on which sixty column it sits in."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because anyone in the class can already read it.",
+                  "misconception": "Judging a system by how familiar it is rather than by a property."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "Yes, because a mark's value depends on which sixty column it sits in."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "On the Brahmi card, a separate sign is used for each number rather than for each place.",
+              "A positional system lets the place decide the value.",
+              "So the Brahmi card is not positional."
+            ],
+            "question": "Is the Brahmi card positional? Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a named system is positional and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because it can write large quantities without running out of room.",
+                  "misconception": "Confusing how compact a system is with whether place decides value."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because it has no symbol for an empty place.",
+                  "misconception": "Answering the zero question when the position question was asked."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because anyone in the class can already read it.",
+                  "misconception": "Judging a system by how familiar it is rather than by a property."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because a separate sign is used for each number rather than for each place."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "No, because a separate sign is used for each number rather than for each place."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "On the repeated tens sign card, a sign is repeated as often as it is needed, wherever it is drawn.",
+              "A positional system lets the place decide the value.",
+              "So the repeated tens sign card is not positional."
+            ],
+            "question": "The repeated tens sign card is positional.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a named system is positional and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Ones: 4 plus 2 is 6.",
+              "Tens: 3 plus 5 is 8.",
+              "The addition needed 0 carries in all."
+            ],
+            "question": "The ten digit place value card adds 34 and 52 in columns. How many carries does the addition need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count the carries a column addition needs in the positional system"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 0,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "0"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Ones: 3 plus 8 is 11.",
+              "That reaches ten or more, so one unit carries into the next column.",
+              "Tens: 6 plus 1 plus the carry 1 is 8.",
+              "Hundreds: 2 plus 4 is 6.",
+              "The addition needed 1 carries in all."
+            ],
+            "question": "The ten digit place value card adds 263 and 418 in columns. How many carries does the addition need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count the carries a column addition needs in the positional system"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Ones: 7 plus 5 is 12.",
+              "That reaches ten or more, so one unit carries into the next column.",
+              "Tens: 4 plus 8 plus the carry 1 is 13.",
+              "That reaches ten or more, so one unit carries into the next column.",
+              "Hundreds: 0 plus 0 plus the carry 1 is 1.",
+              "The addition needed 2 carries in all."
+            ],
+            "question": "The ten digit place value card adds 47 and 85 in columns. How many carries does the addition need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count the carries a column addition needs in the positional system"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Ones: 6 plus 7 is 13.",
+              "That reaches ten or more, so one unit carries into the next column.",
+              "Tens: 9 plus 4 plus the carry 1 is 14.",
+              "That reaches ten or more, so one unit carries into the next column.",
+              "Hundreds: 5 plus 7 plus the carry 1 is 13.",
+              "That reaches ten or more, so one unit carries into the next column.",
+              "Thousands: 0 plus 0 plus the carry 1 is 1.",
+              "The addition needed 3 carries in all."
+            ],
+            "question": "The ten digit place value card adds 596 and 747 in columns. How many carries does the addition need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count the carries a column addition needs in the positional system"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Ones: 8 plus 1 is 9.",
+              "Tens: 2 plus 4 is 6.",
+              "Hundreds: 1 plus 3 is 4.",
+              "The addition needed 0 carries in all."
+            ],
+            "question": "Adding 128 and 341 in columns needs ___ carries.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count the carries a column addition needs in the positional system"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "0"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The ten digit place value card is positional.",
+              "It has a symbol that holds an empty place open.",
+              "Those two answers put it in the cell for positional and has a zero."
+            ],
+            "question": "The ten digit place value card belongs in the cell for positional systems that have a zero.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Place a system in the grid cell its two properties decide"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "The base sixty card is positional.",
+              "It does not have a symbol that holds an empty place open.",
+              "Those two answers put it in the cell for positional and has no zero."
+            ],
+            "question": "The base sixty card belongs in the cell for positional systems that have a zero.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Place a system in the grid cell its two properties decide"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "The repeated tens sign card is not positional.",
+              "It does not have a symbol that holds an empty place open.",
+              "Those two answers put it in the cell for not positional and has no zero."
+            ],
+            "question": "The repeated tens sign card belongs in the cell for positional systems that have a zero.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Place a system in the grid cell its two properties decide"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The tally card is not positional.",
+              "It does not have a symbol that holds an empty place open.",
+              "Those two answers put it in the cell for not positional and has no zero."
+            ],
+            "question": "Which cell of the grid does the tally card belong in?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Place a system in the grid cell its two properties decide"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Positional and has a zero, by the two questions on the axes.",
+                  "misconception": "Assuming every numeral system works the way ours does."
+                },
+                {
+                  "id": "B",
+                  "text": "Positional and has no zero, by the two questions on the axes.",
+                  "misconception": "Reading a symbol's fixed value as a value given by its place."
+                },
+                {
+                  "id": "C",
+                  "text": "Not positional and has a zero, by the two questions on the axes.",
+                  "misconception": "Reading the absence of a placeholder symbol as the presence of one."
+                },
+                {
+                  "id": "D",
+                  "text": "Not positional and has no zero, by the two questions on the axes."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Not positional and has no zero, by the two questions on the axes."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "The subtractive pair card is not positional.",
+              "It does not have a symbol that holds an empty place open.",
+              "Those two answers put it in the cell for not positional and has no zero."
+            ],
+            "question": "Which cell of the grid does the subtractive pair card belong in?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Place a system in the grid cell its two properties decide"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Not positional and has no zero, by the two questions on the axes."
+                },
+                {
+                  "id": "B",
+                  "text": "Positional and has a zero, by the two questions on the axes.",
+                  "misconception": "Assuming every numeral system works the way ours does."
+                },
+                {
+                  "id": "C",
+                  "text": "Positional and has no zero, by the two questions on the axes.",
+                  "misconception": "Reading a symbol's fixed value as a value given by its place."
+                },
+                {
+                  "id": "D",
+                  "text": "Not positional and has a zero, by the two questions on the axes.",
+                  "misconception": "Reading the absence of a placeholder symbol as the presence of one."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Not positional and has no zero, by the two questions on the axes."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "273 written in the subtractive pair system is CCLXXIII.",
+              "That subtractive pair form uses 8 symbols.",
+              "The ten digit place value card writes the same quantity with 3 digits.",
+              "8 minus 3 is 5."
+            ],
+            "question": "Both cards are writing 273. How many more symbols does the subtractive pair card use than the ten digit place value card?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compare the symbol counts two systems need for one quantity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "848 written in the subtractive pair system is DCCCXLVIII.",
+              "That subtractive pair form uses 10 symbols.",
+              "The ten digit place value card writes the same quantity with 3 digits.",
+              "10 minus 3 is 7."
+            ],
+            "question": "Both cards are writing 848. How many more symbols does the subtractive pair card use than the ten digit place value card?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compare the symbol counts two systems need for one quantity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "1946 written in the subtractive pair system is MCMXLVI.",
+              "That subtractive pair form uses 7 symbols.",
+              "The ten digit place value card writes the same quantity with 4 digits.",
+              "7 minus 4 is 3."
+            ],
+            "question": "Both cards are writing 1946. How many more symbols does the subtractive pair card use than the ten digit place value card?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compare the symbol counts two systems need for one quantity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The symbol counts are 76 for tally, 5 for subtractive pair, 13 for repeated tens sign, 2 for ten digit place value.",
+              "No two counts are equal, so the order is settled."
+            ],
+            "question": "Every card is writing 76. Put these four cards in order of how many symbols they use, fewest first: tally, subtractive pair, repeated tens sign, ten digit place value.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compare the symbol counts two systems need for one quantity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "ten digit place value",
+                  "subtractive pair",
+                  "repeated tens sign",
+                  "tally"
+                ]
+              }
+            },
+            "final_answer": "ten digit place value, subtractive pair, repeated tens sign, tally"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The symbol counts are 94 for tally, 4 for subtractive pair, 13 for repeated tens sign, 2 for ten digit place value.",
+              "No two counts are equal, so the order is settled."
+            ],
+            "question": "Every card is writing 94. Put these four cards in order of how many symbols they use, fewest first: tally, subtractive pair, repeated tens sign, ten digit place value.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compare the symbol counts two systems need for one quantity"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "ten digit place value",
+                  "subtractive pair",
+                  "repeated tens sign",
+                  "tally"
+                ]
+              }
+            },
+            "final_answer": "ten digit place value, subtractive pair, repeated tens sign, tally"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Column addition adds like places and carries into the next place.",
+              "That needs the place to fix the value, which is what a positional system does.",
+              "It also needs a symbol for an empty place, so the columns stay lined up.",
+              "A system missing either property cannot be added in columns."
+            ],
+            "question": "In one sentence, name the two properties a system needs before column addition will work.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two properties column addition depends on"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "position and a zero",
+                  "it must be positional and have a zero",
+                  "place value and a placeholder zero",
+                  "both position and zero"
+                ]
+              }
+            },
+            "final_answer": "It must be positional and it must have a zero"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Column addition adds like places and carries into the next place.",
+              "That needs the place to fix the value, which is what a positional system does.",
+              "It also needs a symbol for an empty place, so the columns stay lined up.",
+              "A system missing either property cannot be added in columns."
+            ],
+            "question": "A classmate says a system is easy to add in because its symbols are short. Say what a system actually needs before column addition will work.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two properties column addition depends on"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "position and a zero",
+                  "it must be positional and have a zero",
+                  "place value and a placeholder zero",
+                  "both position and zero"
+                ]
+              }
+            },
+            "final_answer": "It must be positional and it must have a zero"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Column addition adds like places and carries into the next place.",
+              "That needs the place to fix the value, which is what a positional system does.",
+              "It also needs a symbol for an empty place, so the columns stay lined up.",
+              "A system missing either property cannot be added in columns."
+            ],
+            "question": "Complete the sentence: column addition needs a system that is ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two properties column addition depends on"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "position and a zero",
+                  "it must be positional and have a zero",
+                  "place value and a placeholder zero",
+                  "both position and zero"
+                ]
+              }
+            },
+            "final_answer": "It must be positional and it must have a zero"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Column addition adds like places and carries into the next place.",
+              "That needs the place to fix the value, which is what a positional system does.",
+              "It also needs a symbol for an empty place, so the columns stay lined up.",
+              "A system missing either property cannot be added in columns."
+            ],
+            "question": "Which of these does a system need before column addition will work? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two properties column addition depends on"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the symbols must be short to write",
+                  "misconception": "Confusing compactness with the properties the grid sorts on."
+                },
+                {
+                  "id": "B",
+                  "text": "the system must be the one the class already uses",
+                  "misconception": "Judging a system by familiarity rather than by a property."
+                },
+                {
+                  "id": "C",
+                  "text": "the place a symbol sits in must decide its value"
+                },
+                {
+                  "id": "D",
+                  "text": "there must be a symbol that holds an empty place open"
+                },
+                {
+                  "id": "E",
+                  "text": "like places must be able to line up under each other"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the place a symbol sits in must decide its value; there must be a symbol that holds an empty place open; like places must be able to line up under each other"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Column addition adds like places and carries into the next place.",
+              "That needs the place to fix the value, which is what a positional system does.",
+              "It also needs a symbol for an empty place, so the columns stay lined up.",
+              "A system missing either property cannot be added in columns."
+            ],
+            "question": "Which of these statements about the sorting grid are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the two properties column addition depends on"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the shortest written form belongs to the largest number",
+                  "misconception": "Reading a longer written form as a larger number."
+                },
+                {
+                  "id": "B",
+                  "text": "a system can be positional and still have no zero"
+                },
+                {
+                  "id": "C",
+                  "text": "the cell for not positional with a zero stays empty"
+                },
+                {
+                  "id": "D",
+                  "text": "every card on the table is writing the same quantity"
+                },
+                {
+                  "id": "E",
+                  "text": "a card with no zero cannot be placed on the grid at all",
+                  "misconception": "Treating position and zero as a single inseparable package."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a system can be positional and still have no zero; the cell for not positional with a zero stays empty; every card on the table is writing the same quantity"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "sorts the system by positional or not and has a zero or not",
+        "control": "Drag a card into a cell"
+      },
+      {
+        "effect": "shows the quantity written out in that system by its own rules",
+        "control": "Tap a card to expand it"
+      },
+      {
+        "effect": "works the same sum in the current system so the method can be watched",
+        "control": "Show an addition demo"
+      },
+      {
+        "effect": "commits a property based justification rather than a preference",
+        "control": "Choose which property makes arithmetic easier"
+      },
+      {
+        "effect": "checks the cell, the written form or the property and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's placement, the correct cell, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not pre-place any card while a prediction is still open, and never draw a glyph the system's own rules would not produce. An invented glyph would make the comparison meaningless.",
+      "scene": "A two by two grid labelled on both axes, with numeral system cards on a table beneath. Each card carries its system name and the quantity written in that system as inline SVG glyphs. An expanded card opens to show the writing rules; the addition demo runs in a panel beside the grid.",
+      "layout": "Grid fills the upper main panel, card table beneath, addition demo to the right on a wide frame and below the table on a 390 px frame. Every card keeps a 44 px hit target.",
+      "readouts": [
+        "The quantity every card is writing, always on screen",
+        "How many cards sit in each cell, live",
+        "For the expanded card: whether it is positional and whether it has a zero"
+      ],
+      "animations": [
+        "Card lock: a correct placement settles into its cell over 160 ms and both axis labels brighten, so the two properties are seen to be what decided it.",
+        "Card return: a wrong placement travels back over 220 ms and opens on arrival to show the property it fails.",
+        "Addition demo: in a positional system the digits slide into columns and a carry travels left; in a non positional one the symbols pile up with nothing to align, and the failure is left on screen rather than cleared."
+      ],
+      "scale_rule": "Card size is derived from the panel width and the card count so every glyph stays at least 16 px; the table scrolls horizontally rather than shrinking cards below a 44 px hit target."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The cards have to be seen separating along two independent axes before positional and has a zero are named, or the two properties collapse into one vague feeling that some systems are modern and others are not"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A system is positional when the place of a symbol decides its value",
+      "A system has a zero when one of its symbols holds an empty place open",
+      "The two properties are independent, which is why the grid has four cells and not two",
+      "Column addition needs both properties, so a system with neither has nothing to line up"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the systems out of the question text and lay a card for each. Read the quantity the question names and generate every card's written form from it. When the question names a target cell, load it without revealing which cards belong there.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "cards, the systems on the table",
+        "quantity, the number every card writes",
+        "additionSystem, when the question is about doing arithmetic"
+      ],
+      "sceneless_rule": "A general claim with no systems in it ('why does column addition need a zero?') has nothing to sort. Render an authored, self consistent case that exhibits the claim, in this tool the same sum worked in ten digit place value and in subtractive pair side by side, one in columns and one not, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "quantity",
+        "step": 1,
+        "type": "number",
+        "range": "1 to 3999 so every system can write it",
+        "affects": "what each card displays",
+        "default": 27
+      },
+      {
+        "name": "cards",
+        "type": "string[]",
+        "range": "any systems in the tool's rule set",
+        "affects": "which systems are available to sort",
+        "default": [
+          "tally",
+          "subtractive pair",
+          "Brahmi",
+          "ten digit place value"
+        ]
+      },
+      {
+        "name": "additionSystem",
+        "type": "string|null",
+        "range": "any card on the table",
+        "affects": "which system the addition demo runs in",
+        "default": null
+      },
+      {
+        "name": "expandedCard",
+        "type": "string|null",
+        "range": "any card on the table",
+        "affects": "which card shows its writing rules",
+        "default": null
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S24.T24.C148",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Ask each card two questions and only two. Does the PLACE a symbol sits in decide its value? Is there a symbol that holds an empty place open? Those two answers name the card's cell, nothing else does, and how old or how familiar a system looks is not one of the questions. Open a card to see the quantity written out one symbol at a time, and count the symbols by pointing at them. Then run the addition in a system and watch what happens: where the places are fixed and an empty place can be held open, the digits stand in columns and a carry moves left; where they are not, the symbols simply pile up with nothing to line up under anything.",
+  "toolId": "M3.S24.T24.C148.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S24.T24.C148.2D1', toolKey: 'numeral_system_sorter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S24.T24.C148.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

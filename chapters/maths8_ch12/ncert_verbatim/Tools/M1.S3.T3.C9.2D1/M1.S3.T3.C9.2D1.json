@@ -1,0 +1,171 @@
+{
+  "id": "M1.S3.T3.C9.2D1",
+  "type": "2d_tool",
+  "title": "Data Explorer: Balance and Change",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, The Balancing Act: Mean and Median). Add, remove and move dots. Watch the mean keep the balance! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_data_explorer",
+  "tool_name": "Data Explorer: Balance and Change",
+  "concept_id": "M1.S3.T3.C9",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Data Explorer: Balance and Change. Add, remove and move dots. Watch the mean keep the balance! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The mean is the balance point of a dot plot: the distances to the left add up to the distances on the right. Adding a value above the mean raises it, adding one below lowers it, and shifting or scaling every value shifts or scales the mean.",
+    "title": "Data Explorer: Balance and Change",
+    "screen": "A dot plot on a number line with draggable dots, a triangle marking the mean, left and right distance totals, an Add a value button, and a transform panel with plus k, minus k and times k.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_data_explorer",
+    "feedback": [
+      "A wrong prediction shows the two distance totals so the student sees which side is heavier.",
+      "Adding a value equal to the mean shows both totals growing by zero.",
+      "A plus k or times k result is checked against the old mean with the arithmetic shown."
+    ],
+    "done_when": "All six cards are done with the prediction matched to the displayed mean.",
+    "challenges": [
+      "Mean of 3, 5, 6, 8, 13 is 7: check the two distance totals are equal.",
+      "Add a value of 10 to that set and say whether the mean rises or falls.",
+      "Add a value equal to the mean and check it does not change.",
+      "Add 4 to every value and predict the new mean.",
+      "Multiply every value by 3 and predict the new mean.",
+      "Move one dot so the mean becomes 8."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where would a see-saw under the dots have to sit to stay level?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare the total distance on the left with the total distance on the right."
+      },
+      {
+        "rung": "specific",
+        "text": "Added value above the mean: the left side gets longer, so the balance point moves right."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The mean is the point where the two distance totals are equal; the value is shown and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "values",
+      "mean",
+      "leftTotal",
+      "rightTotal",
+      "added",
+      "transform",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where the mean will sit before pressing anything.",
+      "Drag a dot and watch the left and right distance totals and the mean move.",
+      "Add a value above or below the mean and note the direction of the change.",
+      "Apply plus k or times k to every value and compare the new mean with the old."
+    ],
+    "misconceptions": [
+      "M_MID_ENDS",
+      "M_ADD_NO_CHANGE",
+      "M_SHIFT_MEDIAN_ONLY",
+      "M_DOUBLE_ADD"
+    ],
+    "tool_questions": [
+      "Mean of 3, 5, 6, 8, 13 is 7: check the two distance totals are equal.",
+      "Add a value of 10 to that set and say whether the mean rises or falls.",
+      "Add a value equal to the mean and check it does not change.",
+      "Add 4 to every value and predict the new mean.",
+      "Multiply every value by 3 and predict the new mean.",
+      "Move one dot so the mean becomes 8."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S3.T3.C9",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The mean is the balance point of a dot plot: the distances to the left add up to the distances on the right. Adding a value above the mean raises it, adding one below lowers it, and shifting or scaling every value shifts or scales the mean.",
+  "toolId": "M1.S3.T3.C9.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S3.T3.C9.2D1', toolKey: 'data_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S3.T3.C9.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

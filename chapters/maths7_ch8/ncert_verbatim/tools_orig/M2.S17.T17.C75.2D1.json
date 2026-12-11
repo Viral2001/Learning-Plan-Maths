@@ -1,0 +1,168 @@
+{
+  "id": "M2.S17.T17.C75.2D1",
+  "type": "2d_tool",
+  "title": "Reciprocal Flipper",
+  "context": "Class 7 NCERT Ganita Prakash ch 8 'Working with Fractions' (Dividing Fractions). Flip the divisor. Turn ÷ into ×. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_reciprocal_flipper",
+  "tool_name": "Reciprocal Flipper",
+  "concept_id": "M2.S17.T17.C75",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Reciprocal Flipper. Flip the divisor. Turn ÷ into ×. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "To divide by a fraction, turn the divisor over to get its reciprocal and multiply the dividend by it; a fraction times its reciprocal is 1.",
+    "title": "Reciprocal Flipper",
+    "screen": "A division a/b ÷ c/d with the dividend and the divisor as cards; a flip control that turns the divisor into its reciprocal and changes the sign to a multiplication; a check line that multiplies the divisor by its reciprocal to show 1; the product is written with cancelling and as a mixed fraction.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_reciprocal_flipper",
+    "feedback": [
+      "Flipping the dividend is shown to give a wrong check line.",
+      "Flipping both fractions is shown to leave the answer unchecked.",
+      "A mixed fraction is changed to a fraction before the flip."
+    ],
+    "done_when": "Five divisions are done by flipping the divisor and one self-reciprocal number is found.",
+    "challenges": [
+      "1 ÷ (2/3) (3/2).",
+      "3 ÷ (2/3) (9/2).",
+      "1/5 ÷ (1/2) (2/5).",
+      "2/3 ÷ (3/5) (10/9).",
+      "3 2/3 ÷ 1 3/8 (change mixed fractions first, 8/3).",
+      "Find a divisor whose reciprocal is the same number."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which of the two fractions do we turn over?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Turn over the divisor, the fraction after the division sign."
+      },
+      {
+        "rung": "specific",
+        "text": "Change the sign to a multiplication and multiply the dividend by the flipped divisor."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The check line shows divisor times quotient; a similar division follows."
+      }
+    ],
+    "shared_state": [
+      "dividend",
+      "divisor",
+      "flipped",
+      "quotient",
+      "checkProduct",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the reciprocal of the divisor.",
+      "Flip the divisor card and watch the division turn into a multiplication.",
+      "Cancel common factors and multiply.",
+      "Check that the quotient times the divisor gives the dividend."
+    ],
+    "misconceptions": [
+      "M_FLIP_DIVIDEND",
+      "M_FLIP_BOTH"
+    ],
+    "tool_questions": [
+      "1 ÷ (2/3) (3/2).",
+      "3 ÷ (2/3) (9/2).",
+      "1/5 ÷ (1/2) (2/5).",
+      "2/3 ÷ (3/5) (10/9).",
+      "3 2/3 ÷ 1 3/8 (change mixed fractions first, 8/3).",
+      "Find a divisor whose reciprocal is the same number."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S17.T17.C75",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "To divide by a fraction, turn the divisor over to get its reciprocal and multiply the dividend by it; a fraction times its reciprocal is 1.",
+  "toolId": "M2.S17.T17.C75.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S17.T17.C75.2D1', toolKey: 'reciprocal_flipper' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S17.T17.C75.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

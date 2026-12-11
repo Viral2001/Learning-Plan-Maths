@@ -1,0 +1,2691 @@
+{
+  "id": "M2.S13.T13.C106.2D1",
+  "type": "2d_tool",
+  "title": "Divisibility Rule Bench",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Checking Divisibility Quickly). Light the testers. See which digits each rule reads. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_divisibility_rule_bench",
+  "tool_name": "Divisibility Rule Bench",
+  "concept_id": "M2.S13.T13.C106",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Divisibility Rule Bench. Light the testers. See which digits each rule reads. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the number on screen, every tester DARK, and asks which rules could change if the thousands digit were edited. Beat 2 lights the testers one at a time, each highlighting only the digits it reads, so the scope of each rule is visible. Beat 3 edits the thousands digit and only the testers that were reading it move, settling the prediction. The agent advances with next() / prev() / gotoStep and can compose a beat with setNumber, editDigit, showTester and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the number and the divisor set from its own values, shows the question, then reveals the highlighted digits, the verdicts and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student edits any digit, chooses which testers are visible, and steps the number up or down by one. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own number. Give the verdict for a divisor, name which digits a rule reads, or predict which testers change when a digit is edited. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the highlighted digits that settle it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A digit of the number is about to change, and the bench is asked which of its rules could possibly notice",
+      "setting": "A bench of divisibility testers set beneath one large number, the way a row of instruments sits under the thing being measured",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the digits each rule read."
+      },
+      "whatYouLearned": [
+        "Each divisibility rule reads only the places that are not already multiples of its divisor",
+        "The rule for 4 needs two digits and the rule for 8 needs three, for that reason",
+        "A digit a rule does not read cannot change that rule's answer"
+      ]
+    },
+    "inputs": [
+      "the number, as a digit string",
+      "which testers are visible",
+      "which digit is being edited"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict what could move",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict what could move",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a list of rules before any bracket is drawn, so the guess is about scope and not about the answer",
+        "onScreen": "The number in large digits across the top, each digit a separate editable cell. Beneath it a row of testers, one per divisor, each drawing a bracket up to the digits it reads and carrying a verdict chip. The digits a lit tester reads take the primary accent. Predict: the number is on screen and every tester is DARK. The class commits which rules could change if the thousands digit were edited, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The number, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Light the bench"
+        ],
+        "title": "Light the bench",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch each tester bracket exactly the digits it reads, so every rule's scope is visible at once",
+        "onScreen": "The number with its digits, the row of testers, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Light them: each tester turns on in turn, highlighting only the digits it reads, so the scope of every rule is visible at once.",
+        "animation": "Digit edit: the edited digit pulses and every tester reading it re-runs its bracket, while the others stay completely still, which is the demonstration in one movement.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Each visible tester's verdict, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Edit one digit"
+        ],
+        "title": "Edit one digit",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Change a digit and watch only the testers that read it move, with the committed list held beside the result",
+        "onScreen": "The number with its digits, the row of testers, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Edit: the thousands digit changes and only the testers reading it move, with the committed prediction held beside the result.",
+        "animation": "Verdict flip: a chip that changes state flips over 140 ms, so a change is noticed without scanning the row.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Which testers changed after the last edit; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The number 5324 is on the bench. If the thousands digit is changed, which of the testers for 2, 4, 5, 8 and 10 can change their verdict?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule that does not read a digit cannot be affected by changing it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the number, the testers, the question, then the highlights, the verdicts and the answer together.",
+        "animation": "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The testers for 2, for 5 and for 10 read the units digit only. | The tester for 4 reads the last two digits. | The tester for 8 reads the last three digits. | The thousands digit sits outside every one of those brackets. | A rule that never reads a digit cannot be moved by changing it. Answer: None of them: the thousands digit sits outside every one of those brackets"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A number passes the testers for 2 and for 4. Must it pass the tester for 8?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Passing two rules does not give their product when the divisors share a factor.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the number, the testers, the question, then the highlights, the verdicts and the answer together.",
+        "animation": "Digit edit: the edited digit pulses and every tester reading it re-runs its bracket, while the others stay completely still, which is the demonstration in one movement.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Put 5324 on the bench and read the last three digits, which make 324. | 324 divided by 8 is 40 with 4 left over, so the tester for 8 fails. | The last two digits make 24, which divides by 4, so that tester passes. | The units digit is even, so the tester for 2 passes. | So a number can pass 2 and 4 and still fail 8. Answer: No: 5324 passes the testers for 2 and 4 and fails the tester for 8"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Why does the rule for 4 read the last two digits and no more?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule reads exactly the places that are not already multiples of the divisor.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the number, the testers, the question, then the highlights, the verdicts and the answer together.",
+        "animation": "Verdict flip: a chip that changes state flips over 140 ms, so a change is noticed without scanning the row.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Every place from the hundreds upward is a whole number of hundreds. | 100 divided by 4 is 25, so every hundred is already a multiple of 4. | Those places can leave nothing over on division by 4. | Only the last two digits are left to decide the verdict. Answer: Because every place from the hundreds up is already a multiple of 4, so only the last two digits can decide"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The tester for 8 reads the last three digits. What does it read when the number on the bench is 96?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rule short of digits reads the whole number rather than inventing leading zeros.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the number, the testers, the question, then the highlights, the verdicts and the answer together.",
+        "animation": "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 96 has two digits, fewer than the three the rule reads. | The rule then reads the whole number rather than padding it. | 96 divided by 8 is 12, so the tester passes. Answer: It reads the whole number 96, which divides by 8, so the tester passes"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A number passes the testers for 2 and for 3. Must it pass the tester for 6?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Two rules combine exactly when their divisors share no common factor above 1.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the number, the testers, the question, then the highlights, the verdicts and the answer together.",
+        "animation": "Digit edit: the edited digit pulses and every tester reading it re-runs its bracket, while the others stay completely still, which is the demonstration in one movement.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Passing the tester for 2 puts a factor of 2 into the number. | Passing the tester for 3 puts a factor of 3 into it. | 2 and 3 share no common factor above 1, so those demands do not overlap. | 2 times 3 is 6, so the number carries a factor of 6. | The pair 2 and 4 is different, because one factor of 2 can serve both tests. Answer: Yes: 2 and 3 share no factor, so their two demands add up to 6"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Read the number a divisibility rule takes from a given number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Digit edit: the edited digit pulses and every tester reading it re-runs its bracket, while the others stay completely still, which is the demonstration in one movement.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Name the digits a divisibility rule reads and say why. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Verdict flip: a chip that changes state flips over 140 ms, so a change is noticed without scanning the row.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Count how many testers on the bench pass for a given number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge what an edit or a pair of passes settles. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Digit edit: the edited digit pulses and every tester reading it re-runs its bracket, while the others stay completely still, which is the demonstration in one movement.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the next number passing two rules at once. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Verdict flip: a chip that changes state flips over 140 ms, so a change is noticed without scanning the row.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State what fixes how many digits a divisibility rule reads. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Edit any digit",
+            "action": "changes the number and recomputes every tester"
+          },
+          {
+            "label": "Choose which testers are visible",
+            "action": "shows one divisor's rule at a time or all of them together"
+          },
+          {
+            "label": "Step the number up or down by one",
+            "action": "moves to the neighbouring number and reports which verdicts flipped"
+          },
+          {
+            "label": "Predict which testers will change",
+            "action": "commits a list before a digit is edited"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the verdicts or the digits read and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The number, every tester, every control, no score and no question. 7316 with all six testers lit and every digit editable.",
+        "animation": "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Each tester is labelled with its divisor and highlights the digits it reads. A rule that reads nothing outside its highlight cannot be affected by a change outside it.",
+      "statement": "A divisibility rule reads only part of a number, and which part follows from place value. The rules for 2, 5 and 10 read the units digit; the rule for 4 reads the last two digits and the rule for 8 the last three, because 100 and 1000 are already multiples of 4 and 8. The rule for 11 reads every digit with alternating signs. Changing a digit a rule does not read cannot change its verdict.",
+      "prerequisites": [
+        "place value and powers of ten",
+        "divisibility and remainders"
+      ],
+      "misconceptions": [
+        "Rules applied to the wrong digits, so the rule for 4 is tried on the units digit alone.",
+        "Divisible by 2 and by 4 assumed to give divisible by 8, and divisible by 2 and 3 assumed not to give 6."
+      ],
+      "why_it_is_true": "Every place from the hundreds upward is a multiple of 4, so only the last two digits can affect a remainder on division by 4. Every place from the thousands upward is a multiple of 8, so only the last three matter there. The rule reads exactly the places that are not already multiples of the divisor, which is why the highlight is not arbitrary and why a digit outside it is genuinely irrelevant.",
+      "worked_numbers": [
+        "For 4 the rule reads the last two digits: 7316 passes because 16 is a multiple of 4.",
+        "For 8 the rule reads the last three: 7316 fails because 316 is not a multiple of 8.",
+        "Editing the thousands digit of 7316 changes the verdicts for 11 and for 9 but not for 2, 4, 5, 8 or 10."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Reading only the last digit of a bill total to see whether it splits in two",
+        "Checking the last two digits of a seat number to see whether it splits into fours",
+        "Deciding whether a crate count packs into eights by reading its last three digits",
+        "Testing an amount for divisibility by 5 from its final digit alone",
+        "Reading a jersey number for divisibility by 10 and ignoring every other digit",
+        "Alternating the signs of the digits of a long ticket number to test it for 11"
+      ],
+      "textbook": [
+        "The printed revisit of the shortcuts for 2, 4, 5, 8 and 10 in the Indian number system",
+        "The printed general form of a number, written with letter numbers, that explains why the units digit decides 10, 5 and 2",
+        "The printed place value argument that carries the rule for 4 to the last two digits and the rule for 8 to the last three",
+        "The printed place table for 11, in which each place is one more or one less than a multiple of 11"
+      ]
+    },
+    "toolName": "Divisibility Rule Bench",
+    "placement": {
+      "beat": "Scope",
+      "where": "Where the rules stop being a list to memorise. Seeing which digits each rule reads is what turns them into consequences of place value."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict what could move",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Light the bench",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Edit one digit",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A rule that does not read a digit cannot be affected by changing it.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Passing two rules does not give their product when the divisors share a factor.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A rule reads exactly the places that are not already multiples of the divisor.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A rule short of digits reads the whole number rather than inventing leading zeros.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Two rules combine exactly when their divisors share no common factor above 1.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "showTester": [
+        "2",
+        "4",
+        "5",
+        "8",
+        "10",
+        "11"
+      ],
+      "stepNumber": [
+        "-1",
+        "1"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "stepNumber": {
+          "max": 1,
+          "min": -1,
+          "step": 1,
+          "integer": true
+        },
+        "editDigitIndex": {
+          "max": 7,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "editDigitValue": {
+          "max": 9,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setNumberLength": {
+          "max": 8,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "number",
+        "digitCell",
+        "tester2",
+        "tester4",
+        "tester5",
+        "tester8",
+        "tester10",
+        "tester11",
+        "bracket",
+        "verdictChip",
+        "changedList"
+      ],
+      "showTesterOutcomes": {
+        "2": "brackets the units digit and reports whether it is even",
+        "4": "brackets the last two digits and tests them as a pair",
+        "5": "brackets the units digit and looks for 0 or 5",
+        "8": "brackets the last three digits and tests them as a group",
+        "10": "brackets the units digit and looks for 0 alone",
+        "11": "brackets every digit and reads them with alternating signs"
+      },
+      "stepNumberOutcomes": {
+        "1": "moves to the number above and marks every verdict that flipped",
+        "-1": "moves to the number below and marks every verdict that flipped"
+      }
+    },
+    "answer_key": {
+      "worked": "Each rule reads only the places that are not already multiples of its divisor, which is why the rule for 4 needs two digits and the rule for 8 needs three.",
+      "practice": "Computed per item at runtime from the drawn number: the verdict for each divisor and the digit indices its rule read.",
+      "precision": "Each rule is a pure function taking the digit array and returning a verdict plus the indices used, so the highlight is derived from the same code that decides. Exact integer arithmetic only.",
+      "ground_truth": "rule(divisor)(digits) = {verdict, indicesUsed}. changedTesters(digitIndex) = the divisors whose indicesUsed contains that index, computed rather than listed."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Editing a digit no tester reads",
+        "tool_behaviour": "Every verdict stays exactly as it was, and the tool says which testers were unaffected and why. This is the whole demonstration and is never skipped."
+      },
+      {
+        "case": "A number passing 2 and 4 but failing 8",
+        "tool_behaviour": "Kept in the bank on purpose, because it breaks the assumption that passing two rules gives their product."
+      },
+      {
+        "case": "A number passing 2 and 3",
+        "tool_behaviour": "It always passes 6, and the tool says why: 2 and 3 share no common factor. The contrast with the 2 and 4 case is the point."
+      },
+      {
+        "case": "A number with fewer digits than a rule reads",
+        "tool_behaviour": "The rule reads the whole number and the tool says so, rather than padding with leading zeros silently."
+      },
+      {
+        "case": "Stepping the number by one",
+        "tool_behaviour": "Every tester recomputes and the ones whose highlighted digits changed are marked, so a single step shows the scope of each rule again."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 9,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'verdicts', number:string, divisors:number[]} | {kind:'which_digits', divisor:number} | {kind:'predict_change', number:string, digitIndex:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingNumber": {
+          "type": "string",
+          "default": "\"7316\"",
+          "description": "The number the bench opens on, as a digit string."
+        },
+        "visibleTesters": {
+          "type": "number[]",
+          "default": "[2, 4, 5, 8, 10, 11]",
+          "description": "Which divisor testers are shown. One at a time at the first stage, all at once at the second."
+        }
+      }
+    },
+    "constraints": [
+      "Each tester reads only the digits it highlights. The highlight and the verdict come from the same pure function, so they can never disagree.",
+      "Editing a digit outside a tester's highlight never changes that tester's verdict, and the tool states which testers were unaffected.",
+      "Rules are implemented as pure functions on the digit array returning a verdict plus the indices used, so nothing is hard coded per number.",
+      "A number shorter than a rule reads is handled by reading the whole number, with that stated, rather than by padding with leading zeros.",
+      "Exact integer arithmetic on the digit array; no verdict is ever computed from a parsed float."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The number with its digits, the row of testers, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the number is on screen and every tester is DARK. The class commits which rules could change if the thousands digit were edited, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Light them: each tester turns on in turn, highlighting only the digits it reads, so the scope of every rule is visible at once.",
+          "Edit: the thousands digit changes and only the testers reading it move, with the committed prediction held beside the result."
+        ],
+        "done_when": "Beat 3 has been reached and the edit has settled the prediction. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The number 7316 with every tester dark and no digits highlighted, the predict pad open on 'If you change the thousands digit, which of these rules could change their answer?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A rule that does not read a digit cannot be affected by changing it.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Rules applied to the wrong digits, so the scope of a rule is treated as vague."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Passing two rules does not give their product when the divisors share a factor.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Divisible by 2 and by 4 assumed to give divisible by 8."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A rule reads exactly the places that are not already multiples of the divisor.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Divisibility rules treated as arbitrary tricks, so the digits read look like a choice."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A rule short of digits reads the whole number rather than inventing leading zeros.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing a rule must fail or pad with zeros when the number is too short."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Two rules combine exactly when their divisors share no common factor above 1.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Divisible by 2 and 3 assumed not to give 6, by analogy with the failure of 2 and 4."
+            }
+          ]
+        },
+        "shows": "One worked item: the number, the testers, the question, then the highlights, the verdicts and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: the rule for 4 on 7316, the rule for 8 on the same number, the rule for 11, all testers at once, and a digit edit prediction.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its number already loaded and its testers set."
+      },
+      "normal": {
+        "shows": "The number, every tester, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "7316 with all six testers lit and every digit editable.",
+        "play_modes": [
+          "SILENT EDIT: change one digit so that not a single tester moves, then say why that digit was safe.",
+          "TWO PASS TRAP: find a number that passes 2 and 4 and fails 8, then one that passes 2 and 3 and passes 6.",
+          "SHORT NUMBER: put a two digit number on the bench and say what the tester for 8 reads.",
+          "ONE STEP: step the number up by one and predict which verdicts flip before you look."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Read the number a divisibility rule takes from a given number"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Name the digits a divisibility rule reads and say why"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Count how many testers on the bench pass for a given number"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge what an edit or a pair of passes settles"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Find the next number passing two rules at once"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State what fixes how many digits a divisibility rule reads"
+            }
+          ]
+        },
+        "shows": "The item's own number, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the digits each rule read.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, number shown, verdicts hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Edit a digit",
+        "feedback": "Testers that did not read that digit are named as unaffected, so the scope of each rule is confirmed by an experiment.",
+        "response": "Every tester recomputes and the ones whose highlighted digits changed are marked."
+      },
+      {
+        "trigger": "Show or hide a tester",
+        "feedback": "With one tester on, the highlight is unambiguous, which is why the first stage runs them one at a time.",
+        "response": "That divisor's tester appears or disappears along with its highlight."
+      },
+      {
+        "trigger": "Step the number up or down by one",
+        "feedback": "Which verdicts flipped is reported, so a single step becomes a fast test of several rules at once.",
+        "response": "The digits change and every tester recomputes."
+      },
+      {
+        "trigger": "Predict which testers will change",
+        "feedback": "The committed list sits beside the list that actually moved, so the gap is per rule rather than a single mark.",
+        "response": "The prediction is stored and only then is the digit edited."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the highlights open as the explanation; wrong highlights the digits the student's rule would have read.",
+        "response": "The verdicts or the digit indices are checked against the tool's own rule functions on the drawn number."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "digits",
+        "visibleTesters",
+        "verdicts",
+        "indicesUsed",
+        "lastEditedIndex",
+        "changedTesters",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setNumber(text)",
+          "editDigit(i, d)",
+          "stepNumber(delta)",
+          "showTester(divisor, on)",
+          "showAllTesters(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example editing a digit a child names to test their claim about a rule's scope."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setNumber(text)",
+        "editDigit(i, d)",
+        "stepNumber(delta)",
+        "showTester(divisor, on)",
+        "showAllTesters(on)",
+        "predict(list)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Divisibility Rule Bench",
+      "learn": "Learn · Divisibility Rule Bench",
+      "normal": "Free Play · Divisibility Rule Bench",
+      "practice": "Practice · Divisibility Rule Bench"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S13.T13.C106.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student applies the correct rule for each divisor and states which part of the number that rule needs.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The testers for 2, for 5 and for 10 read the units digit only.",
+              "The tester for 4 reads the last two digits.",
+              "The tester for 8 reads the last three digits.",
+              "The thousands digit sits outside every one of those brackets.",
+              "A rule that never reads a digit cannot be moved by changing it."
+            ],
+            "answer": "None of them: the thousands digit sits outside every one of those brackets",
+            "method": "Predict which testers a digit outside their brackets can move",
+            "category": "Edge Case",
+            "question": "The number 5324 is on the bench. If the thousands digit is changed, which of the testers for 2, 4, 5, 8 and 10 can change their verdict?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Predict which testers a digit outside their brackets can move",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule that does not read a digit cannot be affected by changing it.",
+            "difficulty": "Easy",
+            "misconception": "Rules applied to the wrong digits, so the scope of a rule is treated as vague.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Put 5324 on the bench and read the last three digits, which make 324.",
+              "324 divided by 8 is 40 with 4 left over, so the tester for 8 fails.",
+              "The last two digits make 24, which divides by 4, so that tester passes.",
+              "The units digit is even, so the tester for 2 passes.",
+              "So a number can pass 2 and 4 and still fail 8."
+            ],
+            "answer": "No: 5324 passes the testers for 2 and 4 and fails the tester for 8",
+            "method": "Test whether passing two rules gives the product of their divisors",
+            "category": "Edge Case",
+            "question": "A number passes the testers for 2 and for 4. Must it pass the tester for 8?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Test whether passing two rules gives the product of their divisors",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Passing two rules does not give their product when the divisors share a factor.",
+            "difficulty": "Medium",
+            "misconception": "Divisible by 2 and by 4 assumed to give divisible by 8.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Every place from the hundreds upward is a whole number of hundreds.",
+              "100 divided by 4 is 25, so every hundred is already a multiple of 4.",
+              "Those places can leave nothing over on division by 4.",
+              "Only the last two digits are left to decide the verdict."
+            ],
+            "answer": "Because every place from the hundreds up is already a multiple of 4, so only the last two digits can decide",
+            "method": "Explain from place value how many digits a rule reads",
+            "category": "Conceptual",
+            "question": "Why does the rule for 4 read the last two digits and no more?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Explain from place value how many digits a rule reads",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule reads exactly the places that are not already multiples of the divisor.",
+            "difficulty": "Medium",
+            "misconception": "Divisibility rules treated as arbitrary tricks, so the digits read look like a choice.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "96 has two digits, fewer than the three the rule reads.",
+              "The rule then reads the whole number rather than padding it.",
+              "96 divided by 8 is 12, so the tester passes."
+            ],
+            "answer": "It reads the whole number 96, which divides by 8, so the tester passes",
+            "method": "Apply a rule to a number with fewer digits than the rule reads",
+            "category": "Edge Case",
+            "question": "The tester for 8 reads the last three digits. What does it read when the number on the bench is 96?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Apply a rule to a number with fewer digits than the rule reads",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rule short of digits reads the whole number rather than inventing leading zeros.",
+            "difficulty": "Hard",
+            "misconception": "Believing a rule must fail or pad with zeros when the number is too short.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Passing the tester for 2 puts a factor of 2 into the number.",
+              "Passing the tester for 3 puts a factor of 3 into it.",
+              "2 and 3 share no common factor above 1, so those demands do not overlap.",
+              "2 times 3 is 6, so the number carries a factor of 6.",
+              "The pair 2 and 4 is different, because one factor of 2 can serve both tests."
+            ],
+            "answer": "Yes: 2 and 3 share no factor, so their two demands add up to 6",
+            "method": "Decide when two rules may be combined by multiplying their divisors",
+            "category": "Conceptual",
+            "question": "A number passes the testers for 2 and for 3. Must it pass the tester for 6?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Decide when two rules may be combined by multiplying their divisors",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Two rules combine exactly when their divisors share no common factor above 1.",
+            "difficulty": "Hard",
+            "misconception": "Divisible by 2 and 3 assumed not to give 6, by analogy with the failure of 2 and 4.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 4 reads the last two digits.",
+              "In 5324 the tester ignores every other digit.",
+              "The digits it reads make 24."
+            ],
+            "question": "The tester for 4 is on the bench with 5324. What number do the digits it reads make?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read the number a divisibility rule takes from a given number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 24,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "24"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 8 reads the last three digits.",
+              "In 9176 the tester ignores every other digit.",
+              "The digits it reads make 176."
+            ],
+            "question": "The tester for 8 is on the bench with 9176. What number do the digits it reads make?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read the number a divisibility rule takes from a given number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 176,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "176"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 2 reads the units digit.",
+              "In 4538 the tester ignores every other digit.",
+              "The digits it reads make 8."
+            ],
+            "question": "The tester for 2 is on the bench with 4538. What number do the digits it reads make?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read the number a divisibility rule takes from a given number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 4 reads the last two digits.",
+              "In 7192 the tester ignores every other digit.",
+              "The digits it reads make 92."
+            ],
+            "question": "The tester for 4 is on the bench with 7192. What number do the digits it reads make?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read the number a divisibility rule takes from a given number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 92,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "92"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 8 reads the last three digits.",
+              "In 6483 those digits make 483.",
+              "Nothing outside that bracket can move this verdict."
+            ],
+            "question": "Tap the digits the tester for 8 reads in 6483.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Read the number a divisibility rule takes from a given number"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "hotspot",
+              "tool_kind": "spot",
+              "answer_key": {
+                "region": "last_three_digits"
+              }
+            },
+            "final_answer": "the digits that make 483"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Every place from the hundreds up is already a multiple of 4.",
+              "The tens place is not, because 10 is not a multiple of 4.",
+              "So the tens digit has to be read as well as the units digit."
+            ],
+            "question": "A student tests divisibility by 4 by looking at the units digit alone. What is wrong with that?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the digits a divisibility rule reads and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The rule for 4 reads the last two digits, because the tens place is not a multiple of 4."
+                },
+                {
+                  "id": "B",
+                  "text": "Nothing is wrong, because 4 is even and only even units digits matter.",
+                  "misconception": "Reading the rule for 2 in place of the rule for 4."
+                },
+                {
+                  "id": "C",
+                  "text": "The rule for 4 should read the last three digits like the rule for 8.",
+                  "misconception": "Copying the scope of one rule onto another."
+                },
+                {
+                  "id": "D",
+                  "text": "The rule for 4 should read every digit like the rule for 11.",
+                  "misconception": "Treating every rule as reading the whole number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The rule for 4 reads the last two digits, because the tens place is not a multiple of 4."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "1000 divided by 8 is 125, so every thousand is a multiple of 8.",
+              "The hundreds place is not a multiple of 8, because 100 is not.",
+              "So the bracket has to reach one place further than the bracket for 4."
+            ],
+            "question": "Why does the rule for 8 read three digits when the rule for 4 reads only two?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the digits a divisibility rule reads and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because 8 is larger than 4, so its rule needs more digits.",
+                  "misconception": "Reading the bracket width off the size of the divisor."
+                },
+                {
+                  "id": "B",
+                  "text": "Because every place from the thousands up is a multiple of 8, and the hundreds place is not."
+                },
+                {
+                  "id": "C",
+                  "text": "Because 8 is a cube and cubes need three places.",
+                  "misconception": "Inventing a reason from the shape of the number rather than from place value."
+                },
+                {
+                  "id": "D",
+                  "text": "Because three digits are needed to see whether the number is even.",
+                  "misconception": "Confusing the rule for 8 with the rule for 2."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "Because every place from the thousands up is a multiple of 8, and the hundreds place is not."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The tester for 11 draws its bracket over the whole number.",
+              "It adds the digits with alternating signs from the units end.",
+              "So any digit at all can move its verdict."
+            ],
+            "question": "What does the tester for 11 read on the bench?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the digits a divisibility rule reads and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The last two digits, like the tester for 4.",
+                  "misconception": "Copying the bracket of a rule that reads a fixed number of places."
+                },
+                {
+                  "id": "B",
+                  "text": "The units digit, like the testers for 2, 5 and 10.",
+                  "misconception": "Assuming every rule reads the units digit."
+                },
+                {
+                  "id": "C",
+                  "text": "Every digit, taken with alternating signs from the units end."
+                },
+                {
+                  "id": "D",
+                  "text": "The first two digits, because 11 has two digits.",
+                  "misconception": "Reading the bracket width off the divisor's own digits."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "Every digit, taken with alternating signs from the units end."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The verdict and the bracket come from the same rule.",
+              "That rule never looked at the edited digit.",
+              "So the verdict is exactly what it was."
+            ],
+            "question": "A digit outside a tester's bracket is edited. What happens to that tester's verdict?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the digits a divisibility rule reads and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It flips, because every edit changes every verdict.",
+                  "misconception": "Treating a rule as reading the whole number whatever its bracket says."
+                },
+                {
+                  "id": "B",
+                  "text": "It becomes unknown until the whole number is divided out.",
+                  "misconception": "Distrusting the bracket that the rule itself defines."
+                },
+                {
+                  "id": "C",
+                  "text": "It stays the same only if the edited digit was a zero.",
+                  "misconception": "Making the scope of a rule depend on the value of the digit."
+                },
+                {
+                  "id": "D",
+                  "text": "It stays exactly as it was, because the rule never read that digit."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It stays exactly as it was, because the rule never read that digit."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The tester for 5 reads the units digit.",
+              "The tester for 10 reads the units digit too.",
+              "They read the same digit and reach different verdicts on it."
+            ],
+            "question": "The tester for 10 and the tester for 5 read the same digits of a number.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Name the digits a divisibility rule reads and say why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: both read the units digit only"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 2 reads the units digit and passes.",
+              "The tester for 4 reads the last two digits and passes.",
+              "The tester for 5 reads the units digit and fails.",
+              "The tester for 8 reads the last three digits and passes.",
+              "The tester for 10 reads the units digit and fails.",
+              "The tester for 11 reads every digit with alternating signs and fails.",
+              "Counting the passing testers gives 3."
+            ],
+            "question": "How many of the testers for 2, 4, 5, 8, 10 and 11 pass on 3512?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count how many testers on the bench pass for a given number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 2 reads the units digit and passes.",
+              "The tester for 4 reads the last two digits and passes.",
+              "The tester for 5 reads the units digit and passes.",
+              "The tester for 8 reads the last three digits and fails.",
+              "The tester for 10 reads the units digit and passes.",
+              "The tester for 11 reads every digit with alternating signs and passes.",
+              "Counting the passing testers gives 5."
+            ],
+            "question": "How many of the testers for 2, 4, 5, 8, 10 and 11 pass on 4620?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count how many testers on the bench pass for a given number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 2 reads the units digit and fails.",
+              "The tester for 4 reads the last two digits and fails.",
+              "The tester for 5 reads the units digit and passes.",
+              "The tester for 8 reads the last three digits and fails.",
+              "The tester for 10 reads the units digit and fails.",
+              "The tester for 11 reads every digit with alternating signs and fails.",
+              "Counting the passing testers gives 1."
+            ],
+            "question": "How many of the testers for 2, 4, 5, 8, 10 and 11 pass on 7305?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count how many testers on the bench pass for a given number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 2 reads the units digit and passes.",
+              "The tester for 4 reads the last two digits and passes.",
+              "The tester for 5 reads the units digit and fails.",
+              "The tester for 8 reads the last three digits and passes.",
+              "The tester for 10 reads the units digit and fails.",
+              "The tester for 11 reads every digit with alternating signs and passes.",
+              "Counting the passing testers gives 4."
+            ],
+            "question": "How many of the testers for 2, 4, 5, 8, 10 and 11 pass on 9856?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count how many testers on the bench pass for a given number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The tester for 2 reads the units digit and fails.",
+              "The tester for 4 reads the last two digits and fails.",
+              "The tester for 5 reads the units digit and fails.",
+              "The tester for 8 reads the last three digits and fails.",
+              "The tester for 10 reads the units digit and fails.",
+              "The tester for 11 reads every digit with alternating signs and passes.",
+              "Counting the passing testers gives 1."
+            ],
+            "question": "Of the testers for 2, 4, 5, 8, 10 and 11 on 2431, ___ of them pass.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Count how many testers on the bench pass for a given number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "1"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The tester for 4 reads the last two digits.",
+              "The hundreds digit sits outside that bracket.",
+              "So the verdict for 4 cannot move."
+            ],
+            "question": "Editing the hundreds digit of a number can change the verdict of the tester for 4.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what an edit or a pair of passes settles"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: the tester for 4 never reads the hundreds digit"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "The tester for 8 reads the last three digits.",
+              "The hundreds digit is inside that bracket.",
+              "So the verdict for 8 can move."
+            ],
+            "question": "Editing the hundreds digit of a number can change the verdict of the tester for 8.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what an edit or a pair of passes settles"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the hundreds digit is inside the bracket for 8"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Passing 2 puts a factor of 2 into the number.",
+              "Passing 3 puts a factor of 3 into it.",
+              "2 and 3 share no factor, so the number carries a factor of 6."
+            ],
+            "question": "A number that passes the testers for 2 and for 3 always passes the tester for 6.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what an edit or a pair of passes settles"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: 2 and 3 share no common factor above 1"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The two divisors 2 and 4 share the factor 2.",
+              "One factor of 2 in the number can satisfy both tests.",
+              "8 needs the factor 2 three times over."
+            ],
+            "question": "A number passes the testers for 2 and for 4. What follows about the tester for 8?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what an edit or a pair of passes settles"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It must pass the tester for 8, because 2 times 4 is 8.",
+                  "misconception": "Divisibility rules combined by multiplying the divisors regardless of shared factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It must fail the tester for 8, because two rules never combine.",
+                  "misconception": "Turning one failed combination into a rule against all of them."
+                },
+                {
+                  "id": "C",
+                  "text": "It must pass the tester for 8 whenever the number is above 100.",
+                  "misconception": "Making the combination depend on the size of the number."
+                },
+                {
+                  "id": "D",
+                  "text": "Nothing follows: 2 and 4 share the factor 2, so passing both can still fall short of 8."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Nothing follows: 2 and 4 share the factor 2, so passing both can still fall short of 8."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Stepping by one changes the number from even to odd or from odd to even.",
+              "The tester for 2 reads exactly that.",
+              "Every other tester may or may not move."
+            ],
+            "question": "The number on the bench is stepped up by one. Which tester is certain to change its verdict?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what an edit or a pair of passes settles"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The tester for 2, because two consecutive numbers never share a parity."
+                },
+                {
+                  "id": "B",
+                  "text": "The tester for 11, because it reads every digit.",
+                  "misconception": "Reading a wide bracket as a guarantee of change."
+                },
+                {
+                  "id": "C",
+                  "text": "The tester for 10, because the units digit always changes.",
+                  "misconception": "Confusing a change in the digit with a change in the verdict."
+                },
+                {
+                  "id": "D",
+                  "text": "None of them, because a step of one is too small to matter.",
+                  "misconception": "Judging the effect of an edit by its size rather than by the rule."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The tester for 2, because two consecutive numbers never share a parity."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "A number passing both testers is a multiple of 8 and a multiple of 11.",
+              "8 and 11 share no common factor, so it must be a multiple of 88.",
+              "3512 divided by 88 is 39 with 80 left over.",
+              "The next multiple of 88 is 40 lots of 88.",
+              "40 times 88 is 3520."
+            ],
+            "question": "What is the smallest number above 3512 that passes both the tester for 8 and the tester for 11?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the next number passing two rules at once"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3520,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3520"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "A number passing both testers is a multiple of 8 and a multiple of 11.",
+              "8 and 11 share no common factor, so it must be a multiple of 88.",
+              "4620 divided by 88 is 52 with 44 left over.",
+              "The next multiple of 88 is 53 lots of 88.",
+              "53 times 88 is 4664."
+            ],
+            "question": "What is the smallest number above 4620 that passes both the tester for 8 and the tester for 11?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the next number passing two rules at once"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4664,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4664"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "A number passing both testers is a multiple of 8 and a multiple of 11.",
+              "8 and 11 share no common factor, so it must be a multiple of 88.",
+              "7305 divided by 88 is 83 with 1 left over.",
+              "The next multiple of 88 is 84 lots of 88.",
+              "84 times 88 is 7392."
+            ],
+            "question": "What is the smallest number above 7305 that passes both the tester for 8 and the tester for 11?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the next number passing two rules at once"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7392,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7392"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The pass counts are 1 for 7305, 3 for 3512, 4 for 9856, 5 for 4620.",
+              "No two of these counts are equal, so the order is settled."
+            ],
+            "question": "Put these numbers in order of how many of the six testers each passes, fewest first: 7305, 3512, 9856 and 4620.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the next number passing two rules at once"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "7305",
+                  "3512",
+                  "9856",
+                  "4620"
+                ]
+              }
+            },
+            "final_answer": "7305, 3512, 9856, 4620"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The pass counts are 1 for 2431, 2 for 1236, 5 for 3160, 6 for 5280.",
+              "No two of these counts are equal, so the order is settled."
+            ],
+            "question": "Put these numbers in order of how many of the six testers each passes, fewest first: 2431, 1236, 3160 and 5280.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the next number passing two rules at once"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "2431",
+                  "1236",
+                  "3160",
+                  "5280"
+                ]
+              }
+            },
+            "final_answer": "2431, 1236, 3160, 5280"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Each rule draws a bracket over the places that are not already multiples of its divisor.",
+              "Every place above that bracket is a multiple of the divisor and leaves nothing over.",
+              "So only the digits inside the bracket can decide the verdict.",
+              "A digit outside the bracket can be changed freely without moving the answer."
+            ],
+            "question": "In one sentence, say what decides how many digits a divisibility rule reads.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what fixes how many digits a divisibility rule reads"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it reads only the places that are not already multiples of the divisor",
+                  "the places above the bracket are already multiples of the divisor",
+                  "only the digits inside the bracket can change the verdict"
+                ]
+              }
+            },
+            "final_answer": "Place value: the rule reads the places that are not already multiples of the divisor"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Each rule draws a bracket over the places that are not already multiples of its divisor.",
+              "Every place above that bracket is a multiple of the divisor and leaves nothing over.",
+              "So only the digits inside the bracket can decide the verdict.",
+              "A digit outside the bracket can be changed freely without moving the answer."
+            ],
+            "question": "A classmate says a rule reads whichever digits look useful. Say what actually fixes how many digits a rule reads.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what fixes how many digits a divisibility rule reads"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it reads only the places that are not already multiples of the divisor",
+                  "the places above the bracket are already multiples of the divisor",
+                  "only the digits inside the bracket can change the verdict"
+                ]
+              }
+            },
+            "final_answer": "Place value: the rule reads the places that are not already multiples of the divisor"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Each rule draws a bracket over the places that are not already multiples of its divisor.",
+              "Every place above that bracket is a multiple of the divisor and leaves nothing over.",
+              "So only the digits inside the bracket can decide the verdict.",
+              "A digit outside the bracket can be changed freely without moving the answer."
+            ],
+            "question": "Complete the sentence: the rule for 8 reads the last three digits because ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what fixes how many digits a divisibility rule reads"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it reads only the places that are not already multiples of the divisor",
+                  "the places above the bracket are already multiples of the divisor",
+                  "only the digits inside the bracket can change the verdict"
+                ]
+              }
+            },
+            "final_answer": "Place value: the rule reads the places that are not already multiples of the divisor"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Each rule draws a bracket over the places that are not already multiples of its divisor.",
+              "Every place above that bracket is a multiple of the divisor and leaves nothing over.",
+              "So only the digits inside the bracket can decide the verdict.",
+              "A digit outside the bracket can be changed freely without moving the answer."
+            ],
+            "question": "Which of these statements about the testers are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what fixes how many digits a divisibility rule reads"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the tester for 4 reads the units digit alone",
+                  "misconception": "Rules applied to the wrong digits."
+                },
+                {
+                  "id": "B",
+                  "text": "every tester reads the whole number",
+                  "misconception": "Treating the brackets as decoration rather than as scope."
+                },
+                {
+                  "id": "C",
+                  "text": "the tester for 4 reads the last two digits"
+                },
+                {
+                  "id": "D",
+                  "text": "the tester for 8 reads the last three digits"
+                },
+                {
+                  "id": "E",
+                  "text": "the tester for 11 reads every digit"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the tester for 4 reads the last two digits; the tester for 8 reads the last three digits; the tester for 11 reads every digit"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Each rule draws a bracket over the places that are not already multiples of its divisor.",
+              "Every place above that bracket is a multiple of the divisor and leaves nothing over.",
+              "So only the digits inside the bracket can decide the verdict.",
+              "A digit outside the bracket can be changed freely without moving the answer."
+            ],
+            "question": "Which of these statements about combining two testers are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what fixes how many digits a divisibility rule reads"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "no two rules can ever be combined",
+                  "misconception": "Turning one failed combination into a rule against all of them."
+                },
+                {
+                  "id": "B",
+                  "text": "passing 2 and passing 3 gives 6"
+                },
+                {
+                  "id": "C",
+                  "text": "passing 2 and passing 4 need not give 8"
+                },
+                {
+                  "id": "D",
+                  "text": "two rules combine when their divisors share no factor above 1"
+                },
+                {
+                  "id": "E",
+                  "text": "passing 2 and passing 4 gives 8",
+                  "misconception": "Divisibility rules combined by multiplying the divisors."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "passing 2 and passing 3 gives 6; passing 2 and passing 4 need not give 8; two rules combine when their divisors share no factor above 1"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "hotspot": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "changes the number and recomputes every tester",
+        "control": "Edit any digit"
+      },
+      {
+        "effect": "shows one divisor's rule at a time or all of them together",
+        "control": "Choose which testers are visible"
+      },
+      {
+        "effect": "moves to the neighbouring number and reports which verdicts flipped",
+        "control": "Step the number up or down by one"
+      },
+      {
+        "effect": "commits a list before a digit is edited",
+        "control": "Predict which testers will change"
+      },
+      {
+        "effect": "checks the verdicts or the digits read and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not light any tester while a prediction is still open, and never highlight a digit a rule does not read. A false highlight would misstate the rule's scope, which is the only thing the tool teaches.",
+      "scene": "The number in large digits across the top, each digit a separate editable cell. Beneath it a row of testers, one per divisor, each drawing a bracket up to the digits it reads and carrying a verdict chip. The digits a lit tester reads take the primary accent.",
+      "layout": "Number across the upper main panel, testers stacked beneath. On a 390 px frame the testers scroll vertically as a list while the number stays pinned above, because the highlight must stay visible.",
+      "readouts": [
+        "The number, always on screen",
+        "Each visible tester's verdict, live",
+        "Which testers changed after the last edit"
+      ],
+      "animations": [
+        "Tester light: the bracket grows from the tester up to the digits it reads over 200 ms, so the scope arrives before the verdict.",
+        "Digit edit: the edited digit pulses and every tester reading it re-runs its bracket, while the others stay completely still, which is the demonstration in one movement.",
+        "Verdict flip: a chip that changes state flips over 140 ms, so a change is noticed without scanning the row."
+      ],
+      "scale_rule": "Digit cells are derived from the panel width so each stays at least 20 px and keeps a 44 px hit target; the tester list scrolls rather than the digits shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The scope of a rule has to be watched before the rule is recited, or every rule looks like a separate trick and the last two digits become a thing to remember rather than a consequence of place value"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "The rules for 2, 5 and 10 read the units digit and nothing else",
+      "The rule for 4 reads the last two digits because 100 is a multiple of 4, and the rule for 8 reads the last three because 1000 is a multiple of 8",
+      "Changing a digit that a rule does not read cannot change that rule's verdict"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the number out of the question text as a digit string and the divisor set from the item. Show only the testers the question names, or all of them when it names none. The number drawn must contain every digit the question refers to.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "digits, the number under test",
+        "visibleTesters, which divisors are shown",
+        "lastEditedIndex, when the question is about a digit change"
+      ],
+      "sceneless_rule": "A general claim with no number in it ('why does the rule for 4 read two digits?') has nothing to test. Render an authored, self consistent case that exhibits the claim, in this tool 7316 with the rule for 4 bracketing 16 and the hundreds place labelled as already a multiple of 4, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "digits",
+        "type": "string",
+        "range": "2 to 8 digits",
+        "affects": "the number every tester reads",
+        "default": "7316"
+      },
+      {
+        "name": "visibleTesters",
+        "type": "number[]",
+        "range": "any subset of 2, 4, 5, 8, 10, 11",
+        "affects": "which rules are on the bench",
+        "default": [
+          2,
+          4,
+          5,
+          8,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "lastEditedIndex",
+        "type": "number|null",
+        "range": "0 to the digit count minus 1",
+        "affects": "which testers are marked as changed",
+        "default": null
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast the testers light in turn",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C106",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Each tester on the bench reads only part of the number, and the bracket shows you exactly which part. Tap a digit and give it a new value, or step the number up or down by one, and watch which testers move: a rule that never read that digit cannot possibly change its mind. In Practice you answer first and the bench shows its verdicts afterwards.",
+  "toolId": "M2.S13.T13.C106.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C106.2D1', toolKey: 'divisibility_rule_bench' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C106.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

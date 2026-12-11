@@ -1,0 +1,564 @@
+{
+  "toolId": "M2.S10.T10.C62.2D1",
+  "toolKey": "tool_digit_hunt_grid",
+  "title": "Digit Hunt Grid",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M2.S10.T10.C62",
+  "conceptIds": [
+    "M2.S10.T10.C62"
+  ],
+  "objectiveIds": [
+    "M2.S5.T5"
+  ],
+  "description": "A hundred grid of the numbers 1 to 100 fills the left of the stage. Phase 1: the child taps a row of the grid to open it as a large zoomed strip, then taps every digit 7 on the digit itself (77 needs two taps, one for each place); three place counters (ones, tens, hundreds) and a sum add up to 10 + 10 + 0 = 20, and Done with a 7 still missing says only that some hide; the 2nd Done with 7s still missing makes them glow until they are tapped. Phase 2: for each place of the numbers 1 to 1000 the child types a prediction on the keypad, then a place wheel (a four-digit odometer) runs from 1 to 1000 and tallies that place hundred by hundred on a number line; a prediction that is not yet right runs the wheel through the first hundred only (up to 720 for the hundreds place) as the reason; a 2nd miss on the same place gives the answer 100 and the wheel counts it, and the three places add to 100 + 100 + 100 = 300. Phase 3: the child switches on the digits that can stand in the tens place (1 to 9) and in the ones place (0 to 9) of a 2-digit number, taps Check, then types 9 × 10 = 90 on the keypad. Phase 4 (NCERT's table): with the nine 1-digit numbers given, the child taps each empty cell of the table and types how many numbers have 2, 3, 4 and 5 digits on the keypad (90, 900, 9000, 90000); a solved cell shows its range (from 10 to 99 ...) and a × 10 chip links neighbours, and a value that is not yet right keeps the cell open with a reason. Phase 5: the child chooses digits to see where each is written on the grid and how often (a table of counts from 1 to 100) and answers that 0 is written least often (11 times); the surprise follows: 1 is written most often, 21 times, because of the 1 in 100. The finish card lists what each phase showed, then free play (reworked 2026-09-30): the child picks the digit (0 to 9) and sets the first and the last number counted (1 to 1000) with -100 -10 -1 / +1 +10 +100 buttons, or presses 'surprise me' for a fresh random digit and range, and everything follows at once: up to 100 the hundred grid shows every copy of the digit in its place colour (numbers outside the range fade), past 100 an odometer of the last number and a range bar take its place; the ones, tens, hundreds (and thousands) counters, the sum and a live sentence ('From 1 to 100, the digit 7 is written 20 times.') update on every change. Nothing is judged. One idea throughout: a digit is counted place by place, and each place adds its own share.",
+  "context": "CBSE Class 6, NCERT Ganita Prakash Ch.3 'Number Play', section 3.4 'Playing with Digits' (the table of how many 1- to 5-digit numbers there are, and Digit Detectives, book pages 60 to 61). The digit-sum questions of 3.4 ('Digit sums of numbers', Figure it Out Q1 to Q3) belong to the separate Digit-Sum Dials tool and are deliberately not in this one. Converted from the self-contained HTML build in output/maths/std6/cbse_eng_maths6_ch3_new (tool_digit_hunt_grid, M2.S10.T10.C62.2D1.html); the screen is the same 1600 x 900 stage drawn by the same code.",
+  "teachingNotes": [
+    "Phase 1 (hunt the 7s, 1 to 100): 10 sevens in the ones place (7, 17, ..., 97) and 10 in the tens place (70 to 79): 10 + 10 = 20, none in the hundreds place. 77 is two taps, one per place. Done with 7s missing: the 1st time the pill says only that some 7s hide (no count, no place); from the 2nd time they glow and the child finishes by tapping them (her own success, not a reveal).",
+    "Phase 2 (the 1 to 1000 wheel): each place shows a 7 exactly 100 times and 1000 has no 7: 100 + 100 + 100 = 300. A prediction that is not yet right replays the first hundred (1 to 99, or 1 to 720 for the hundreds place) as the reason, then the child types again.",
+    "Phase 3 (2-digit numbers): the tens digit can be 1 to 9 (a 2-digit number cannot start with 0: 07 is just 7), the ones digit 0 to 9, so 9 × 10 = 90 two-digit numbers, from 10 to 99.",
+    "Phase 4 (NCERT's table, page 60): 1-digit numbers 9 (given in the book), 2-digit 90 (10 to 99), 3-digit 900 (100 to 999), 4-digit 9000 (1000 to 9999), 5-digit 90000 (10000 to 99999): largest minus smallest plus 1, and each extra digit gives 10 times as many. A cell that is not yet right asks for the smallest and largest k-digit number; the ladder then gives the example 100 and 999, the rule largest - smallest + 1, and the × 10 pattern.",
+    "Phase 5 (least and most, 1 to 100): 0 is written least often, 11 times (10 in the ones place, from 10 to 100, and the 0 in the tens place of 100); 1 is written most often, 21 times, because of the 1 in 100; every other digit is written 20 times."
+  ],
+  "placement": {
+    "beat": "Explore",
+    "where": "Topic 'Counting with Place Value'. A self-paced lab the student plays from Start to the finish card, then free play."
+  },
+  "modes": {
+    "order": [],
+    "note": "NO MODES, by design (the user's decision for this conversion): the tool keeps the HTML build's own flow, intro -> four phases -> finish card -> free play. There is no ai/learn/practice/normal split, no step dots and no gotoStep."
+  },
+  "flow": {
+    "screens": [
+      "intro",
+      "walk",
+      "finish",
+      "free"
+    ],
+    "phases": [
+      {
+        "id": "hunt",
+        "kind": "hunt",
+        "digit": 7,
+        "lo": 1,
+        "hi": 100,
+        "answer": {
+          "ones": 10,
+          "tens": 10,
+          "hundreds": 0,
+          "total": 20
+        }
+      },
+      {
+        "id": "wheel",
+        "kind": "wheel",
+        "digit": 7,
+        "lo": 1,
+        "hi": 1000,
+        "demo": [
+          [
+            1,
+            99
+          ],
+          [
+            1,
+            99
+          ],
+          [
+            1,
+            720
+          ]
+        ],
+        "answer": [
+          100,
+          100,
+          100
+        ],
+        "total": 300
+      },
+      {
+        "id": "two",
+        "kind": "two",
+        "answer": {
+          "tens": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "ones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "total": 90
+        }
+      },
+      {
+        "id": "table",
+        "kind": "table",
+        "given": {
+          "1": 9
+        },
+        "answer": {
+          "2": 90,
+          "3": 900,
+          "4": 9000,
+          "5": 90000
+        },
+        "ranges": {
+          "1": [
+            1,
+            9
+          ],
+          "2": [
+            10,
+            99
+          ],
+          "3": [
+            100,
+            999
+          ],
+          "4": [
+            1000,
+            9999
+          ],
+          "5": [
+            10000,
+            99999
+          ]
+        }
+      },
+      {
+        "id": "least",
+        "kind": "least",
+        "lo": 1,
+        "hi": 100,
+        "answer": {
+          "least": 0,
+          "leastCount": 11,
+          "most": 1,
+          "mostCount": 21,
+          "others": 20
+        }
+      }
+    ],
+    "doneWhen": "The child reaches 20 and 300, completes the 2-digit choice boxes and fills the digit table.",
+    "doneWhenPhases": [
+      "hunt",
+      "wheel",
+      "two",
+      "table"
+    ],
+    "finish": "Finish after phase 5 opens the finish card: stars from the share of judged events right first time (12 in a perfect run: hunt, three wheel places, tens box, ones box, the 2-digit total, the four table cells, least), then free play."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "digit": "number: the digit being counted (7 in phases 1 to 3, the digit being viewed in phase 5, the chosen digit in free play)",
+      "range": "number: the last number counted (100 in phases 1 and 5, 1000 in phase 2; in free play the 'last' value, 1 to 1000)",
+      "tappedOnes": "number: phase 1 the 7s found in the ones place; phase 2 the ones place's counted total (0 until counted); phase 3 the ones digits switched on; phase 5 the viewed digit's count in the ones place from 1 to 100; free play the chosen digit's count in the ones place from 'from' to 'to'",
+      "tappedTens": "number: the same for the tens place",
+      "placeWheel": "{ place: 'ones'|'tens'|'hundreds' (phase 2, the selected place) | 'all' (free play with 'to' above 100) | null, at: number (phase 2 the wheel's position, 1 to 1000; free play 'to'), count: number (phase 2 the tally so far for that place; free play the total), counts: [ones, tens, hundreds], each null until counted (phase 2) }",
+      "total": "number: phase 1 the 7s found; phase 2 the sum of the counted places; phase 3 the typed 2-digit count once it is right (0 before); phase 4 how many of the 4 table cells are filled; phase 5 how often the viewed digit is written from 1 to 100; free play the chosen digit's count from 'from' to 'to'",
+      "screen": "'intro' | 'walk' | 'free' (the finish card is walk with done=true)",
+      "phaseDone": "boolean: the current phase is complete and Next is showing",
+      "done": "boolean: the finish card is showing",
+      "lang": "'en' | 'hi' | 'gu'",
+      "table": "number|null[5]: phase 4 only, the table's cells for 1- to 5-digit numbers, [9, null, null, null, null] at the start, [9, 90, 900, 9000, 90000] when filled",
+      "from": "number: free play only, the first number counted (1 to 1000, never above 'to')",
+      "to": "number: free play only, the last number counted (1 to 1000, never below 'from'); equal to range",
+      "counts": "number[4]: free play only, the chosen digit's count in the [ones, tens, hundreds, thousands] places from 'from' to 'to'; total is their sum"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} on mount; commands sent before it are dropped. Messages go to window.parent only when the tool is framed."
+    },
+    "windowMethods": [
+      "getState() - returns the sharedState fields",
+      "start() - leaves the intro and opens phase 1",
+      "next() - after a phase is complete, moves to the next phase (or the finish card after phase 5)",
+      "hint() - prints the next rung of the current phase's hint ladder",
+      "reset() - back to the intro, progress cleared",
+      "say(text) - prints one line in the caption bubble (the tool does not speak)",
+      "setLang(lang) - args: lang in validIds.langs; progress is kept",
+      "setParam('muted', value) - silences the sound effects"
+    ]
+  },
+  "studentControls": [
+    {
+      "control": "Tap a row of the hundred grid (phase 1)",
+      "effect": "opens that row, ten numbers, as the zoomed strip on the right"
+    },
+    {
+      "control": "Tap a digit in the zoomed strip (phase 1)",
+      "effect": "a 7 is counted in its own place's counter; any other digit prints what it is; a 7 already counted says so"
+    },
+    {
+      "control": "Done (phase 1)",
+      "effect": "ends the hunt when every 7 is found; otherwise the 1st time only a line says some 7s hide, and from the 2nd time the missed 7s glow in the grid and the strip"
+    },
+    {
+      "control": "Place chips ones / tens / hundreds (phase 2)",
+      "effect": "choose which place the wheel counts next"
+    },
+    {
+      "control": "Keypad 0 to 9, clear, enter, and the entry slot (phases 2, 3 and 4)",
+      "effect": "type a prediction for the selected place (phase 2), how many 2-digit numbers there are (phase 3), or the count in the selected table cell (phase 4)"
+    },
+    {
+      "control": "Digit tiles 0 to 9 in the tens box and the ones box (phase 3)",
+      "effect": "tap to switch a digit on or off, or drag across tiles to paint several"
+    },
+    {
+      "control": "Check (phase 3)",
+      "effect": "checks both boxes; a box that is right locks; a wrong box says why with no digit named, and a 2nd miss shows one working pair of boxes small at the right end of the task card"
+    },
+    {
+      "control": "Table cells for 2-, 3-, 4- and 5-digit numbers (phase 4)",
+      "effect": "tap an empty cell to type into it; the next empty cell is chosen for you after each right answer"
+    },
+    {
+      "control": "Digit choices 0 to 9 (phase 5)",
+      "effect": "show where that digit is written on the grid, its place counts and its count in the table"
+    },
+    {
+      "control": "'<digit> is written least often' (phase 5)",
+      "effect": "answers with the digit being viewed"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "appears in the footer once a phase is complete"
+    },
+    {
+      "control": "Finish card: play again, free play",
+      "effect": "back to the intro, or the free-play sandbox"
+    },
+    {
+      "control": "Free play: digit chips 0 to 9",
+      "effect": "choose the digit being counted; the grid, the place counters, the sum and the sentence change at once"
+    },
+    {
+      "control": "Free play: 'first' and 'last' steppers (-100 -10 -1 / +1 +10 +100 each)",
+      "effect": "set the first and the last number counted, 1 to 1000; a step that would pass a limit stops at it (first cannot pass last, nothing below 1 or above 1000) and a warm limit line says so; up to 100 the grid fades the numbers outside the range, past 100 the odometer shows the last number and the range bar shows the span"
+    },
+    {
+      "control": "Free play: 'surprise me'",
+      "effect": "a fresh random digit and range from the seeded generator, always one whose place counts differ from the current ones"
+    },
+    {
+      "control": "Free play: 'reset'",
+      "effect": "back to the digit 7 from 1 to 100 (dimmed while already there)"
+    },
+    {
+      "control": "Free play: back to the start",
+      "effect": "the footer button returns to the intro"
+    },
+    {
+      "control": "Header: ? (hint), sound, home",
+      "effect": "hint ladder, sound effects on or off, back to the intro"
+    },
+    {
+      "control": "Step bar / intro step chips",
+      "effect": "tap to jump to any step"
+    },
+    {
+      "control": "Keyboard",
+      "effect": "Enter starts and moves on; ? asks for a hint; digits, Backspace, Escape/Delete and Enter type into the keypad entry; ArrowUp / ArrowDown move the zoomed row in phase 1"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "phases": [
+      "hunt",
+      "wheel",
+      "two",
+      "table",
+      "least"
+    ],
+    "places": {
+      "0": "ones",
+      "1": "tens",
+      "2": "hundreds",
+      "3": "thousands"
+    },
+    "controls": [
+      "row:<0-9>",
+      "dg:<number>:<place>",
+      "hunt:done",
+      "place:<0-2>",
+      "key:<0-9|clear|enter>",
+      "tile:<tens|ones>:<0-9>",
+      "two:check",
+      "tcell:<1-4>",
+      "pick:<0-9>",
+      "least:go",
+      "fd:<0-9>",
+      "lo:<m|p><1|10|100>",
+      "hi:<m|p><1|10|100>",
+      "free:new",
+      "free:reset",
+      "core:start",
+      "core:next",
+      "core:hint",
+      "core:sound",
+      "core:home",
+      "core:again",
+      "core:free",
+      "core:back"
+    ],
+    "judgedKeys": [
+      "hunt",
+      "wheel0",
+      "wheel1",
+      "wheel2",
+      "tensSet",
+      "onesSet",
+      "total",
+      "tab2",
+      "tab3",
+      "tab4",
+      "tab5",
+      "least"
+    ],
+    "numericDomains": {
+      "wheelPrediction": {
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "integer": true,
+        "maxDigits": 4
+      },
+      "twoDigitCount": {
+        "min": 0,
+        "max": 999,
+        "step": 1,
+        "integer": true,
+        "maxDigits": 3
+      },
+      "digit": {
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "integer": true
+      },
+      "tableCell": {
+        "min": 0,
+        "max": 999999,
+        "step": 1,
+        "integer": true,
+        "maxDigits": 6
+      },
+      "freeFirst": {
+        "min": 1,
+        "max": 1000,
+        "step": 1,
+        "integer": true,
+        "control": "lo:<m|p><1|10|100> (steps of 1, 10, 100; never above freeLast)"
+      },
+      "freeLast": {
+        "min": 1,
+        "max": 1000,
+        "step": 1,
+        "integer": true,
+        "control": "hi:<m|p><1|10|100> (steps of 1, 10, 100; never below freeFirst)"
+      },
+      "freeDigit": {
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "integer": true,
+        "control": "fd:<0-9>"
+      }
+    }
+  },
+  "answerKey": {
+    "rule": "A digit is counted once for every place it is written in: count each place separately, then add.",
+    "hunt": "The digit 7 from 1 to 100: 10 in the ones place (7, 17, 27, ..., 97) and 10 in the tens place (70 to 79), 0 in the hundreds place: 10 + 10 = 20. 77 is two targets, 77:0 and 77:1.",
+    "wheel": "The digit 7 from 1 to 1000: ones place 100, tens place 100, hundreds place 100 (700 to 799), 1000 has none: 100 + 100 + 100 = 300. The three predictions are 100, 100 and 100. NCERT answer section: 20 times (1 to 100) and 300 times (1 to 1000).",
+    "two": "Tens digits 1 to 9 (not 0), ones digits 0 to 9; there are 9 × 10 = 90 two-digit numbers, from 10 to 99. The typed total is 90.",
+    "least": "From 1 to 100, 0 is written least often: 11 times. 1 is written most often: 21 times (the extra 1 is in 100). Every other digit is written 20 times.",
+    "verifiedBy": "_src/tool_digit_hunt_grid.recompute.py (no errors against the data) and the side-by-side perfect run, where the tool accepts each answer first time. Table and 7-counts re-checked 2026-09-29 against the NCERT answer section (Section 3.4, pages 60 and 61) and by brute-force count: 7 occurs 20 times in 1..100 and 300 times in 1..1000; k-digit counts 9, 90, 900, 9000, 90000.",
+    "table": "NCERT 3.4 table (answer section: 9, 90, 900, 9,000, 90,000). 1-digit 9 is given. 2-digit 90 (10 to 99), 3-digit 900 (100 to 999), 4-digit 9000 (1000 to 9999), 5-digit 90000 (10000 to 99999); the tool accepts exactly want = (10^k - 1) - 10^(k-1) + 1 per cell. Displayed with the book's grouping through NP.fmt.num (10,000 to 99,999; 90,000); typed entries are plain digits, and a grouped form (90,000) is accepted too."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "comparison": "exact integer equality"
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "{ toolId, toolKey }"
+    },
+    {
+      "name": "phase_start",
+      "when": "a phase opens",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "phase_done",
+      "when": "a phase is complete (progress only, NOT terminal)",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "finished",
+      "when": "the finish card opens after phase 5",
+      "detail": "{ toolId, mediaId, doneId, score, maxScore, correctFirstTry, itemsAnswered, stars }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S10.T10.C62.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "reaching the finish card after phase 5; emitted at most once per mount, even after play again"
+  },
+  "mathFacts": [
+    "A digit is counted place by place: from 1 to 100 the digit 7 is in the ones place 10 times and in the tens place 10 times, 20 times in all.",
+    "77 is written with two 7s, so it counts once in each place.",
+    "From 1 to 1000 each of the ones, tens and hundreds places shows a 7 exactly 100 times, and 1000 has no 7: 300 in all.",
+    "A 2-digit number cannot start with 0: 9 choices for the tens digit and 10 for the ones digit give 9 × 10 = 90 two-digit numbers, from 10 to 99.",
+    "There are 9 one-digit, 90 two-digit, 900 three-digit, 9000 four-digit and 90000 five-digit numbers: the k-digit numbers run from 10^(k-1) to 10^k - 1, and each extra digit gives 10 times as many.",
+    "From 1 to 100, 0 is written least often (11 times) and 1 most often (21 times, the extra 1 being in 100); every other digit is written 20 times.",
+    "Free play: the number of times a digit is written from a to b is the sum of its counts in the ones, tens, hundreds (and thousands) places; a 0 is never written in the leading place, so it is counted only where a number has that place."
+  ],
+  "notes": [
+    "Converted from output/maths/std6/cbse_eng_maths6_ch3_new/M2.S10.T10.C62.2D1/M2.S10.T10.C62.2D1.html (built from _core/core.js + _src/tool_digit_hunt_grid.js + .data.json). The layout, colours, type tokens, controls, keypad and keyboard entry, sounds, hints, stars, finish card and free play are that page's own code (the whole Number Play core, ported), run inside the TSX on a React-owned <svg>, one instance per mount.",
+    "Embedded font: the DejaVu Sans subset the HTML page used, as a data: URI, so measured widths match; Hindi and Gujarati fall through to Noto Sans Devanagari / Noto Sans Gujarati. Digits stay Latin in every language.",
+    "Voice removed (the user's decision): no speech synthesis and no voice toggle; every line is printed in the caption bubble as the page did with voice off, and the bubble is no longer tappable. Sound effects stay: the header sound toggle, props.muted and setParam('muted').",
+    "Not in this tool, deliberately: modes, step dots, gotoStep, a question bank. The HTML build's test hooks (#test, #phase=, #screen=, #stress=, window.__tool, the tool's check, locate and stress) are dropped; the postMessage command bus is kept.",
+    "Equivalence: the tool's perfect run (105 steps) played side by side against the original page gives the same text nodes, shapes, controls and state on all 15 screens; the only differences are the header icons (the voice button is gone and the hint '?' moved from x 1300 to 1380).",
+    "2026-09-29 NCERT coverage update: added phase 4 'table' (NCERT 3.4's table of 1- to 5-digit counts, keypad entry per cell, per-cell judging); the least/most phase moved to phase 5. Digit-sum questions left to the Digit-Sum Dials tool.",
+    "Free Play reworked 2026-09-30 (educator feedback): the child now sets the digit (0 to 9) and the first and the last number counted (1 to 1000, steppers of 1, 10 and 100) directly, or presses 'surprise me' (seeded random digit + range) or 'reset'; the counters, the sum, the picture (grid to 100, odometer + range bar past 100) and a live sentence update at once, and a limit is stated on screen in a warm line. The old fixed choice 1 to 100 / 1 to 1000 and the animated 'count again' wheel are gone (the result must show immediately); the steps (phases) are untouched. Frameless: BOX_STAGE widened from x 28..1572 to x 16..1584 (coordinator's shared fix) so the header home button (disc, edge and outline, right edge x 1572) is not clipped at a width-bound frame such as 882 x 582.",
+    "Two tries, then the answer (2026-10-02): the 1st wrong answer to any question only says why and keeps the answer hidden (also in getState); the 2nd wrong answer on the same question shows the answer (wheel counts it, table cell fills in, product shown, least digit shown), the pill says 'The answer: ...', and the question closes with no tick, sparks or confetti. The two questions the child BUILDS (hunt the 7s, the two digit boxes) are never solved for her: the 2nd miss makes the hiding 7s glow, or shows one working pair of digit boxes small at the right end of the task card, and her own finish is celebrated. A revealed question counts in 'x of y first time' as not first time. Std-6 kid cleanup 2026-10-01: one-line captions in en/hi/gu (the card shows the goal, the pill says what to do), no kicker pill on the task card, one short intro line ('Can you hunt down every 7?'), a larger grid and working area down to y 816, the step bar as dots with a short progress line above it; steps, answers, judging, hints and Free Play behaviour are unchanged."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "3.4 Playing with Digits: table, 1-digit numbers (From 1 to 9: 9, given)",
+      "where": "table",
+      "answer": 9
+    },
+    {
+      "item": "3.4 table: how many 2-digit numbers",
+      "where": "two (built as 9 × 10) and table",
+      "answer": 90
+    },
+    {
+      "item": "3.4 table: how many 3-digit numbers",
+      "where": "table",
+      "answer": 900
+    },
+    {
+      "item": "3.4 table: how many 4-digit numbers",
+      "where": "table",
+      "answer": 9000
+    },
+    {
+      "item": "3.4 table: how many 5-digit numbers",
+      "where": "table",
+      "answer": 90000
+    },
+    {
+      "item": "3.4 Digit Detectives: among 1 to 100, how many times does the digit 7 occur",
+      "where": "hunt",
+      "answer": 20
+    },
+    {
+      "item": "3.4 Digit Detectives: among 1 to 1000, how many times does the digit 7 occur",
+      "where": "wheel",
+      "answer": 300
+    },
+    {
+      "item": "3.4 Digit sums of numbers, Figure it Out Q1 (a to d), Q2, Q3",
+      "where": "not in this tool: the separate Digit-Sum Dials tool (a distinct sub-section of 3.4)"
+    },
+    {
+      "item": "Extension (not an NCERT question): least and most written digit 1 to 100",
+      "where": "least"
+    },
+    {
+      "item": "Exploring any digit over any range from 1 to 1000 (extension of the Digit Detectives counts)",
+      "where": "free play"
+    }
+  ],
+  "freePlay": {
+    "reworked": "2026-09-30 (educator feedback: change the key parameters freely, generate new combinations, see the output change at once)",
+    "parameters": [
+      {
+        "name": "digit",
+        "control": "fd:<0-9> chips",
+        "range": [
+          0,
+          9
+        ],
+        "default": 7
+      },
+      {
+        "name": "first",
+        "control": "lo:m100 lo:m10 lo:m1 lo:p1 lo:p10 lo:p100",
+        "range": [
+          1,
+          1000
+        ],
+        "default": 1,
+        "limit": "cannot pass 'last'; at a limit the value stops and a warm line says so"
+      },
+      {
+        "name": "last",
+        "control": "hi:m100 hi:m10 hi:m1 hi:p1 hi:p10 hi:p100",
+        "range": [
+          1,
+          1000
+        ],
+        "default": 100,
+        "limit": "cannot go below 'first'; 1000 is the top"
+      }
+    ],
+    "newCombination": {
+      "control": "free:new ('surprise me')",
+      "how": "seeded NP.rint: digit 0 to 9, last number about a third of the time 10 to 100, half 101 to 999, a sixth exactly 1000; first number 1 half the time, else 1 to last - 9; retried until the place counts differ from the current ones"
+    },
+    "reset": {
+      "control": "free:reset",
+      "sets": {
+        "digit": 7,
+        "first": 1,
+        "last": 100
+      }
+    },
+    "liveOutputs": [
+      "the place counters: ones, tens, hundreds (and thousands when last is 1000), each the number of copies of the digit in that place from first to last",
+      "the sum of the counters (the total times the digit is written) as coloured pills",
+      "the live sentence: the digit {d} is written {total} times, {first} to {last}.",
+      "up to last 100: the hundred grid marks every copy in its place colour and fades the numbers outside first..last; past 100: an odometer of the last number (digits equal to the chosen digit lit in their place colour), the range bar first..last on 0 to 1000 and 'Numbers counted: n'"
+    ],
+    "state": "getState() in free play: digit, range, from, to, tappedOnes, tappedTens, counts[4], total, placeWheel (past 100)",
+    "judged": false
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "M2.S15.T15.C88.2D1",
+  "type": "2d_tool",
+  "title": "Column Regrouping Board",
+  "context": "Class 8 NCERT Ganita Prakash ch 3 A Story of Numbers (Landmarks and Bases). Put counters in columns. Trade 10 for 1. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s1t7c5",
+  "tool_name": "Column Regrouping Board",
+  "concept_id": "M2.S15.T15.C88",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Column Regrouping Board. Put counters in columns. Trade 10 for 1. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Adding on a counting board puts counters for both numbers in the same columns; 10 counters in a column are traded for 1 in the next column, so adding in a base needs only regrouping. Multiplying by 10 moves every counter one column to the left.",
+    "title": "Column Regrouping Board",
+    "screen": "A board with columns for 1s, 10s, 100s, 1000s and 10000s, two colours of counters for the two numbers, and a regroup button that trades 10 counters in a column for one in the next.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s1t7c5",
+    "feedback": [
+      "A column with 10 or more counters is highlighted until it is regrouped.",
+      "A wrong reading shows the count in each column times its landmark.",
+      "A shift that misses a column is undone with the column named."
+    ],
+    "done_when": "All six cards are done with every column holding at most 9 counters.",
+    "challenges": [
+      "Show 3426 on the board.",
+      "Add 87 and 78 and regroup.",
+      "Add 9608 and 507.",
+      "Add 1080 and 46.",
+      "Multiply 522 by 10 by shifting the counters.",
+      "Why does the sum never need more than 9 counters in a column?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which column does each digit go in?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count the counters in each column after both numbers are placed."
+      },
+      {
+        "rung": "specific",
+        "text": "Trade 10 counters in a column for 1 in the next column."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The counters are regrouped and the sum read off, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "columns",
+      "addendA",
+      "addendB",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Place counters for the first number in the columns.",
+      "Place counters for the second number in a second colour.",
+      "Trade every 10 counters in a column for 1 in the column to the left.",
+      "Read the sum from the columns, and try multiplying by 10 by shifting every counter left."
+    ],
+    "misconceptions": [
+      "M_TEN_SYMBOLS_OK",
+      "M_LANDMARK_PRODUCT"
+    ],
+    "tool_questions": [
+      "Show 3426 on the board.",
+      "Add 87 and 78 and regroup.",
+      "Add 9608 and 507.",
+      "Add 1080 and 46.",
+      "Multiply 522 by 10 by shifting the counters.",
+      "Why does the sum never need more than 9 counters in a column?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S15.T15.C88",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Adding on a counting board puts counters for both numbers in the same columns; 10 counters in a column are traded for 1 in the next column, so adding in a base needs only regrouping. Multiplying by 10 moves every counter one column to the left.",
+  "toolId": "M2.S15.T15.C88.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S15.T15.C88.2D1', toolKey: 'column_regrouping_board' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S15.T15.C88.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

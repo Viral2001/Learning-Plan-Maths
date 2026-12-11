@@ -1,0 +1,2682 @@
+{
+  "id": "M3.S13.T13.C51.2D1",
+  "type": "2d_tool",
+  "title": "Double Number Line",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (The Rule of Three). Move a dot on one line. The other line follows. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_double_number_line",
+  "tool_name": "Double Number Line",
+  "concept_id": "M3.S13.T13.C51",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Double Number Line. Move a dot on one line. The other line follows. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with 3 kilograms marked against 90 rupees and asks where 7 kilograms will fall. Beat 2 drags the marker to 7 and its partner lands at 210, with the multiplier printed between the two pairs. Beat 3 halves the known pair instead, showing that the same locking works downwards and for fractions. The agent advances with next() / prev() / gotoStep and can compose a beat with setBasePair, moveMarker, showMultiplier and say. No drag: the agent moves a marker by value.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the known pair and the target from its own numbers, shows the question, then reveals the partner value, the multiplier and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags either marker, adds labelled ticks, and sets the base ratio. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own lines. Find a partner value, name the multiplier, or find the unit value. Scored, with a star finish and a Review phase that walks every item showing the student's placement, the correct partner and the multiplier that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class marks a new amount by adding the same number to both quantities, and the locked lines are asked to draw it",
+      "setting": "Two parallel horizontal lines drawn one above the other on a plain ground, their ticks locked in vertical columns",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct partner, and the multiplier that explains it."
+      },
+      "whatYouLearned": [
+        "Two quantities that scale together can be drawn as two locked number lines",
+        "Moving one quantity multiplies the other by the same factor",
+        "The multiplier has no unit, which is why one number moves both lines",
+        "The unit value is reached by dividing, with no new rule needed"
+      ]
+    },
+    "inputs": [
+      "the base pair that fixes the scale",
+      "the position of the marker on either line",
+      "any extra labelled ticks the student adds"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the position",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the position",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit where the new amount falls, before its partner is drawn",
+        "onScreen": "Two parallel horizontal lines, one per quantity, with ticks that line up vertically. A draggable marker rides each line and the two are joined by a vertical connector so the pair is one object. The multiplier is printed in the gap between the known pair and the current one. Predict: 3 kilograms is marked against 90 rupees and the target is not placed. The class commits where 7 kilograms will fall, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The base pair, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Scale up"
+        ],
+        "title": "Scale up",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch both markers travel together while the multiplier writes itself between the pairs",
+        "onScreen": "Both lines with their locked ticks, both markers, the multiplier readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Scale up: the marker moves to 7 and its partner lands at 210, with the multiplier 7 over 3 printed between the pairs.",
+        "animation": "Rescale: when a target lies outside the range both lines stretch together and every tick keeps its partner, which shows the lock surviving a change of scale.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both current values, live, with fractions shown exactly; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Scale down"
+        ],
+        "title": "Scale down",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the same lock work for a multiplier below 1",
+        "onScreen": "Both lines with their locked ticks, both markers, the multiplier readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Scale down: the known pair is halved, giving 1.5 and 45, so the same locking is seen working for a fraction.",
+        "animation": "Multiplier print: the multiplier writes itself into the gap as the marker settles, so the method arrives with the answer.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The multiplier from the base pair to the current position; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A student drags the rupees marker and wants the kilograms marker to stay where it is. The tool will not draw it. Why not?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The pairing is built into the picture, which is why the thinking goes into the multiplier.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both lines, the question, then the partner value, the multiplier and the answer together.",
+        "animation": "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The two lines are locked by one scale factor, fixed by the base pair. | A position on the pair of lines names one value on each line at once. | Moving one marker moves the position, so the other value has to move too. | A pair that is not in the ratio has no position to sit at, so it cannot be drawn. Answer: Because the two lines share one position, so a wrong pairing has nowhere to be drawn"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "4 kilograms of rice cost 72 rupees. A student marks 7 kilograms by adding 3 to both numbers, giving 75 rupees. Is that right?"
+        ],
+        "title": "ML2 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Steps along the lines are multiplications, so the same number cannot be added to both.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both lines, the question, then the partner value, the multiplier and the answer together.",
+        "animation": "Rescale: when a target lies outside the range both lines stretch together and every tick keeps its partner, which shows the lock surviving a change of scale.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Adding 3 to the kilograms and 3 to the rupees treats the two lines as one scale. | The multiplier from 4 to 7 is 7 over 4. | Cross multiply the two pairs: 4 times 75 is 300. | And 72 times 7 is 504. | The two products differ, so 7 and 75 is not a pair on these lines. | The true partner is 126 rupees, from 18 rupees a kilogram. Answer: No: 7 kilograms cost 126 rupees, not 75"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "6 kilograms of rice cost 96 rupees. Is finding the cost of 1 kilogram a different kind of move from finding the cost of 12?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The unit value is reached by dividing, which is the same locking rule with a multiplier below 1.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both lines, the question, then the partner value, the multiplier and the answer together.",
+        "animation": "Multiplier print: the multiplier writes itself into the gap as the marker settles, so the method arrives with the answer.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Going to 12 kilograms uses the multiplier 2. | Going to 1 kilogram uses the multiplier 1 over 6. | 96 divided by 6 is 16, so 1 kilogram costs 16 rupees. | Both moves are the same move with different multipliers, so the unit value is an ordinary tick. Answer: No: 1 kilogram costs 16 rupees, found by the multiplier 1 over 6"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A student sets the base pair to 0 kilograms and 0 rupees. Why can the tool not lock the lines from it?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A base pair has to name a real amount on each line before it can lock anything.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both lines, the question, then the partner value, the multiplier and the answer together.",
+        "animation": "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The lock is the number of rupees that goes with one kilogram. | That number comes from dividing the second value of the base pair by the first. | Dividing 0 by 0 names no number at all, so no scale is fixed. | Every pair of lines would then fit the base pair equally well. | So the tool blocks it and says a base pair needs a real amount on each line. Answer: Because 0 and 0 fixes no scale, so every pair of lines would fit it"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Why is the multiplier from one pair to the next the same on both lines, when one line counts kilograms and the other counts rupees?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The multiplier carries no unit, which is why one number moves both lines.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both lines, the question, then the partner value, the multiplier and the answer together.",
+        "animation": "Rescale: when a target lies outside the range both lines stretch together and every tick keeps its partner, which shows the lock surviving a change of scale.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A position on the lines means the same share of the way along on both. | Moving to a position that is 3 times as far along multiplies the first quantity by 3. | It multiplies the second by 3 as well, because it is the same position. | The units differ but the multiplier is a pure number and carries no unit. | That is why naming the multiplier is the whole of the method. Answer: Because a multiplier is a pure number, so it acts on the position and not on the units"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Scale a base pair by a whole number multiplier along the two lines. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rescale: when a target lies outside the range both lines stretch together and every tick keeps its partner, which shows the lock surviving a change of scale.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge an additive step taken along the two lines. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Multiplier print: the multiplier writes itself into the gap as the marker settles, so the method arrives with the answer.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find a partner value across a multiplier that is not a whole number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether a proposed pair sits on the locked lines. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rescale: when a target lies outside the range both lines stretch together and every tick keeps its partner, which shows the lock surviving a change of scale.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Recover the quantity that matches a given amount of money. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Multiplier print: the multiplier writes itself into the gap as the marker settles, so the method arrives with the answer.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State how the two lines are tied together. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag a marker on either line",
+            "action": "moves both markers together by the locked scale factor"
+          },
+          {
+            "label": "Add a labelled tick",
+            "action": "marks a paired position with both values printed"
+          },
+          {
+            "label": "Set the base ratio",
+            "action": "rescales both lines and repositions every tick"
+          },
+          {
+            "label": "Name the multiplier",
+            "action": "commits the method, graded separately from the partner value"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the partner, the multiplier or the unit value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's placement, the correct partner, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Both lines, both markers, the multiplier, every control, no score and no question. Two locked lines on the base pair 3 and 90 with both markers draggable.",
+        "animation": "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A double number line has one line per quantity with matched ticks. Two values at the same position are a pair in the ratio.",
+      "statement": "Two quantities that scale together can be drawn on parallel lines whose ticks are locked by the ratio. Moving to a new value on one line multiplies the other by the same factor, so the unknown is found by naming that multiplier rather than by adding along the line.",
+      "prerequisites": [
+        "equivalent ratios",
+        "reading a value from a number line"
+      ],
+      "misconceptions": [
+        "Building up by repeated addition without noticing the multiplier.",
+        "Treating the two lines as independent, so a value is read off one without its partner."
+      ],
+      "why_it_is_true": "The lines are locked to one scale factor, so a position means the same proportion on both. Multiplying the first quantity by k moves the position by k, which multiplies the second by k as well. That is why naming the multiplier is the whole method, and why a mismatched placement cannot be drawn at all.",
+      "worked_numbers": [
+        "3 kilograms at 90 rupees: the multiplier to 7 kilograms is 7 over 3, so the cost is 210.",
+        "Halving the pair gives 1.5 kilograms at 45 rupees, using a multiplier of one half.",
+        "The unit value is 1 kilogram at 30 rupees, reached by dividing both by 3."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Petrol bought in litres against the distance a scooter covers",
+        "The price of one length of ribbon used to price a longer length",
+        "Time taken to fill a bucket used to find the time for a drum",
+        "Steps walked against the distance covered at a steady pace",
+        "The weight of one notebook used to find the weight of a stack",
+        "Seats per bench used to find the seats in a full row",
+        "Water used per bucket of mortar scaled to a day's work",
+        "Thread used per metre of stitching scaled to a whole garment",
+        "Chalk sticks used per week scaled to a term"
+      ],
+      "textbook": [
+        "The mid day meal problem, where fewer students at school means less rice by the same factor",
+        "The bus problem, where a larger number of travellers needs a larger number of full buses",
+        "The mason's wall, where the bricks needed for ten feet fix the bricks needed for the whole house",
+        "The mass of equal volumes of two substances, given as a ratio, used to find the mass of one litre",
+        "The ancient trading problem, where the cost of a stated weight fixes the weight bought for a stated sum",
+        "The neck to body ratio used to work out one part of a given height"
+      ]
+    },
+    "toolName": "Double Number Line",
+    "placement": {
+      "beat": "Scale",
+      "where": "The representation that makes scaling a movement. It sits between the mixer's felt sense and the table's arithmetic."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the position",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Scale up",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Scale down",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The pairing is built into the picture, which is why the thinking goes into the multiplier.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Steps along the lines are multiplications, so the same number cannot be added to both.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The unit value is reached by dividing, which is the same locking rule with a multiplier below 1.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A base pair has to name a real amount on each line before it can lock anything.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The multiplier carries no unit, which is why one number moves both lines.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "lines": [
+        "upper",
+        "lower"
+      ],
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "goToUnit": [
+        "upper",
+        "lower"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "linesOutcomes": {
+        "lower": "the money line; dragging here multiplies the quantity line by the same factor",
+        "upper": "the quantity line; dragging here multiplies the money line by the same factor"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "addTick": {
+          "max": 500,
+          "min": 0,
+          "step": 0.5,
+          "integer": false
+        },
+        "moveMarker": {
+          "max": 500,
+          "min": 0,
+          "step": 0.5,
+          "integer": false
+        },
+        "setBasePairTerm": {
+          "max": 500,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "showMultiplier": [
+        "on",
+        "off"
+      ],
+      "goToUnitOutcomes": {
+        "lower": "both markers travel until the lower line reads 1, and the upper line shows how much one rupee buys",
+        "upper": "both markers travel until the upper line reads 1, and the lower line shows the value of one unit"
+      },
+      "highlightTargets": [
+        "upperLine",
+        "lowerLine",
+        "upperMarker",
+        "lowerMarker",
+        "connector",
+        "basePair",
+        "multiplierReadout",
+        "labelledTick",
+        "predictionPad"
+      ],
+      "showMultiplierOutcomes": {
+        "on": "the factor from the base pair to the current pair is printed in the gap between them",
+        "off": "the pair is shown with the factor hidden, so it has to be named"
+      }
+    },
+    "answer_key": {
+      "worked": "From 3 kilograms at 90 rupees, 7 kilograms costs 210, using the multiplier 7 over 3.",
+      "practice": "Computed per item at runtime from the drawn lines: the partner value as an exact fraction, the multiplier between the pairs, and the unit value.",
+      "precision": "The ratio is stored as a numerator and denominator pair. Pixel positions are derived and never stored, so resizing cannot introduce drift.",
+      "ground_truth": "partner(base, value) = value times the base ratio, as an exact fraction. multiplier(from, to) = the exact ratio between them. unitValue(base) = the second quantity per one of the first."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A fractional multiplier",
+        "tool_behaviour": "Handled exactly and displayed as a fraction, so finding a half batch is a normal move rather than an awkward one."
+      },
+      {
+        "case": "A target beyond the drawn range",
+        "tool_behaviour": "The lines rescale together so the target fits, and the tool says the scale changed rather than silently redrawing."
+      },
+      {
+        "case": "An attempt to move one marker alone",
+        "tool_behaviour": "Impossible by construction, because the lines are locked. The partner always moves, which is what makes a wrong placement undrawable."
+      },
+      {
+        "case": "The unit value",
+        "tool_behaviour": "Reached by dividing rather than by a separate rule, and the tool marks it as a tick like any other so it is not treated as a special case."
+      },
+      {
+        "case": "A base pair with zero in it",
+        "tool_behaviour": "Blocked with the reason on screen, since a zero cannot fix a scale between the two lines."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 500,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "basePair": {
+          "type": "number[]",
+          "default": "[3, 90]",
+          "description": "The known pair that fixes the scale between the two lines."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'find_partner', base:number[], target:number} | {kind:'name_multiplier', from:number, to:number} | {kind:'unit_value', base:number[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showMultiplier": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Print the multiplier between the known pair and the current position, which is the quantity the method rests on."
+        }
+      }
+    },
+    "constraints": [
+      "The two lines are always locked to the same scale factor, so a marker cannot be placed without its partner moving.",
+      "The ratio is stored as a numerator and denominator pair, and pixel positions are derived rather than stored, so resizing introduces no drift.",
+      "Partner values are exact fractions and are displayed as fractions rather than rounded decimals.",
+      "A base pair containing zero is blocked with the reason on screen, since it cannot fix a scale.",
+      "When a target lies outside the drawn range the lines rescale together and the tool says the scale changed."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "Both lines with their locked ticks, both markers, the multiplier readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: 3 kilograms is marked against 90 rupees and the target is not placed. The class commits where 7 kilograms will fall, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Scale up: the marker moves to 7 and its partner lands at 210, with the multiplier 7 over 3 printed between the pairs.",
+          "Scale down: the known pair is halved, giving 1.5 and 45, so the same locking is seen working for a fraction."
+        ],
+        "done_when": "Beat 3 has been reached and a fractional multiplier has been used. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Two locked lines with 3 marked against 90 and no target placed, the predict pad open on 'If 3 kilograms cost 90 rupees, mark where 7 kilograms will fall before you drag.'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The pairing is built into the picture, which is why the thinking goes into the multiplier.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Treating the two lines as independent, so a value is read off one without its partner."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Steps along the lines are multiplications, so the same number cannot be added to both.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Building up by repeated addition without noticing the multiplier."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The unit value is reached by dividing, which is the same locking rule with a multiplier below 1.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing the unit value needs a rule of its own."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A base pair has to name a real amount on each line before it can lock anything.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing any pair of matching values can serve as a base pair."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The multiplier carries no unit, which is why one number moves both lines.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing kilograms and rupees need different multipliers because they measure different things."
+            }
+          ]
+        },
+        "shows": "One worked item: both lines, the question, then the partner value, the multiplier and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 3 to 90 scaled to 7, halved, the unit value, a target beyond the range, and a multiplier naming question.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its base pair already marked."
+      },
+      "normal": {
+        "shows": "Both lines, both markers, the multiplier, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Two locked lines on the base pair 3 and 90 with both markers draggable.",
+        "play_modes": [
+          "UNIT TICK: find the pair where the first line reads 1 and say what multiplier took you there.",
+          "OFF THE RANGE: drag a marker past the end of the drawn line and say what the tool did to the scale.",
+          "FRACTION HUNT: find three targets whose multiplier is not a whole number and write each as a fraction.",
+          "BLOCKED BASE: find a base pair the tool refuses and say what it could not fix."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Scale a base pair by a whole number multiplier along the two lines"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge an additive step taken along the two lines"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Find a partner value across a multiplier that is not a whole number"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether a proposed pair sits on the locked lines"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Recover the quantity that matches a given amount of money"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State how the two lines are tied together"
+            }
+          ]
+        },
+        "shows": "The item's own lines, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's placement, the correct partner, and the multiplier that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, lines drawn, target unplaced, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a marker on either line",
+        "feedback": "A wrong pairing is physically impossible, so the student's attention goes to the multiplier rather than to the placement.",
+        "response": "Its partner moves on the other line by the locked scale factor."
+      },
+      {
+        "trigger": "Add a labelled tick",
+        "feedback": "The two labels appear together, which keeps the pair visible as a single fact.",
+        "response": "A tick is placed on both lines at that position with both values printed."
+      },
+      {
+        "trigger": "Set the base ratio",
+        "feedback": "The ticks stay paired through the rescale, so the lock is seen to be a property of the lines and not of the drawing.",
+        "response": "Both lines rescale and every existing tick moves to its new position."
+      },
+      {
+        "trigger": "Name the multiplier",
+        "feedback": "A right partner value with a wrong multiplier is reported, so the method is graded as well as the answer.",
+        "response": "The typed multiplier is compared with the exact ratio between the two pairs."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the paired ticks open as the explanation; wrong shows the student's pair beside the true one.",
+        "response": "The partner, the multiplier or the unit value is checked against the tool's own ground truth on the drawn lines."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "basePair",
+        "scaleFactor",
+        "markerPosition",
+        "topValue",
+        "bottomValue",
+        "multiplier",
+        "labelledTicks",
+        "unitValue",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setBasePair(a, b)",
+          "moveMarker(line, value)",
+          "addTick(value)",
+          "showMultiplier(on)",
+          "goToUnit()",
+          "reset()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example moving to a value a child names and printing the multiplier it needed."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setBasePair(a, b)",
+        "moveMarker(line, value)",
+        "addTick(value)",
+        "showMultiplier(on)",
+        "goToUnit()",
+        "nameMultiplier(text)",
+        "predict(value)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Double Number Line",
+      "learn": "Learn · Double Number Line",
+      "normal": "Free Play · Double Number Line",
+      "practice": "Practice · Double Number Line"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S5.T5.C19.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student places matched values on a double number line, finds an unknown by scaling, and names the multiplier used.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The two lines are locked by one scale factor, fixed by the base pair.",
+              "A position on the pair of lines names one value on each line at once.",
+              "Moving one marker moves the position, so the other value has to move too.",
+              "A pair that is not in the ratio has no position to sit at, so it cannot be drawn."
+            ],
+            "answer": "Because the two lines share one position, so a wrong pairing has nowhere to be drawn",
+            "method": "Reason about why one marker cannot be moved on its own",
+            "category": "Edge Case",
+            "question": "A student drags the rupees marker and wants the kilograms marker to stay where it is. The tool will not draw it. Why not?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Reason about why one marker cannot be moved on its own",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The pairing is built into the picture, which is why the thinking goes into the multiplier.",
+            "difficulty": "Easy",
+            "misconception": "Treating the two lines as independent, so a value is read off one without its partner.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Adding 3 to the kilograms and 3 to the rupees treats the two lines as one scale.",
+              "The multiplier from 4 to 7 is 7 over 4.",
+              "Cross multiply the two pairs: 4 times 75 is 300.",
+              "And 72 times 7 is 504.",
+              "The two products differ, so 7 and 75 is not a pair on these lines.",
+              "The true partner is 126 rupees, from 18 rupees a kilogram."
+            ],
+            "answer": "No: 7 kilograms cost 126 rupees, not 75",
+            "method": "Test an additive step along a double number line",
+            "category": "Conceptual",
+            "question": "4 kilograms of rice cost 72 rupees. A student marks 7 kilograms by adding 3 to both numbers, giving 75 rupees. Is that right?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Test an additive step along a double number line",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Steps along the lines are multiplications, so the same number cannot be added to both.",
+            "difficulty": "Medium",
+            "misconception": "Building up by repeated addition without noticing the multiplier.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Going to 12 kilograms uses the multiplier 2.",
+              "Going to 1 kilogram uses the multiplier 1 over 6.",
+              "96 divided by 6 is 16, so 1 kilogram costs 16 rupees.",
+              "Both moves are the same move with different multipliers, so the unit value is an ordinary tick."
+            ],
+            "answer": "No: 1 kilogram costs 16 rupees, found by the multiplier 1 over 6",
+            "method": "Reach the unit value by dividing rather than by a separate rule",
+            "category": "Edge Case",
+            "question": "6 kilograms of rice cost 96 rupees. Is finding the cost of 1 kilogram a different kind of move from finding the cost of 12?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Reach the unit value by dividing rather than by a separate rule",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The unit value is reached by dividing, which is the same locking rule with a multiplier below 1.",
+            "difficulty": "Medium",
+            "misconception": "Believing the unit value needs a rule of its own.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The lock is the number of rupees that goes with one kilogram.",
+              "That number comes from dividing the second value of the base pair by the first.",
+              "Dividing 0 by 0 names no number at all, so no scale is fixed.",
+              "Every pair of lines would then fit the base pair equally well.",
+              "So the tool blocks it and says a base pair needs a real amount on each line."
+            ],
+            "answer": "Because 0 and 0 fixes no scale, so every pair of lines would fit it",
+            "method": "Reason about a base pair that contains zero",
+            "category": "Edge Case",
+            "question": "A student sets the base pair to 0 kilograms and 0 rupees. Why can the tool not lock the lines from it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reason about a base pair that contains zero",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A base pair has to name a real amount on each line before it can lock anything.",
+            "difficulty": "Hard",
+            "misconception": "Believing any pair of matching values can serve as a base pair.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "A position on the lines means the same share of the way along on both.",
+              "Moving to a position that is 3 times as far along multiplies the first quantity by 3.",
+              "It multiplies the second by 3 as well, because it is the same position.",
+              "The units differ but the multiplier is a pure number and carries no unit.",
+              "That is why naming the multiplier is the whole of the method."
+            ],
+            "answer": "Because a multiplier is a pure number, so it acts on the position and not on the units",
+            "method": "Explain why one multiplier serves both lines at once",
+            "category": "Conceptual",
+            "question": "Why is the multiplier from one pair to the next the same on both lines, when one line counts kilograms and the other counts rupees?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Explain why one multiplier serves both lines at once",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The multiplier carries no unit, which is why one number moves both lines.",
+            "difficulty": "Hard",
+            "misconception": "Believing kilograms and rupees need different multipliers because they measure different things.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "12 divided by 4 is 3, so the multiplier is 3.",
+              "Both lines move by that same multiplier.",
+              "84 times 3 is 252.",
+              "So 12 kilograms cost 252 rupees."
+            ],
+            "question": "4 kilograms of rice cost 84 rupees. What do 12 kilograms cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale a base pair by a whole number multiplier along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 252,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "252"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "20 divided by 5 is 4, so the multiplier is 4.",
+              "Both lines move by that same multiplier.",
+              "65 times 4 is 260.",
+              "So 20 kilograms cost 260 rupees."
+            ],
+            "question": "5 kilograms of rice cost 65 rupees. What do 20 kilograms cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale a base pair by a whole number multiplier along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 260,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "260"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "9 divided by 3 is 3, so the multiplier is 3.",
+              "Both lines move by that same multiplier.",
+              "51 times 3 is 153.",
+              "So 9 kilograms cost 153 rupees."
+            ],
+            "question": "3 kilograms of rice cost 51 rupees. What do 9 kilograms cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale a base pair by a whole number multiplier along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 153,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "153"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "18 divided by 6 is 3, so the multiplier is 3.",
+              "Both lines move by that same multiplier.",
+              "78 times 3 is 234.",
+              "So 18 kilograms cost 234 rupees."
+            ],
+            "question": "6 kilograms of rice cost 78 rupees. What do 18 kilograms cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale a base pair by a whole number multiplier along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 234,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "234"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "14 divided by 7 is 2, so the multiplier is 2.",
+              "Both lines move by that same multiplier.",
+              "91 times 2 is 182.",
+              "So 14 kilograms cost 182 rupees."
+            ],
+            "question": "7 kilograms of rice cost 91 rupees. What do 14 kilograms cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Scale a base pair by a whole number multiplier along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 400,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 182,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "182"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The student added 3 to the kilograms and 3 to the rupees.",
+              "The multiplier from 4 to 7 is 7 over 4.",
+              "Both lines take that multiplier, not an added amount.",
+              "So the true partner of 7 kilograms is 147 rupees, not 87."
+            ],
+            "question": "4 kilograms cost 84 rupees. A student marks 7 kilograms by adding 3 to both numbers, giving 87 rupees. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an additive step taken along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+                },
+                {
+                  "id": "B",
+                  "text": "The move is right, because the same amount was added on both lines.",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                },
+                {
+                  "id": "C",
+                  "text": "The move is right, because both quantities went up together.",
+                  "misconception": "Reading any joint increase as the locking rule."
+                },
+                {
+                  "id": "D",
+                  "text": "The move is wrong, because the marker was dragged too far along the line.",
+                  "misconception": "Locating the error in the drawing rather than in the operation."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The student added 4 to the kilograms and 4 to the rupees.",
+              "The multiplier from 5 to 9 is 9 over 5.",
+              "Both lines take that multiplier, not an added amount.",
+              "So the true partner of 9 kilograms is 117 rupees, not 69."
+            ],
+            "question": "5 kilograms cost 65 rupees. A student marks 9 kilograms by adding 4 to both numbers, giving 69 rupees. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an additive step taken along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The move is right, because the same amount was added on both lines.",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                },
+                {
+                  "id": "B",
+                  "text": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+                },
+                {
+                  "id": "C",
+                  "text": "The move is right, because both quantities went up together.",
+                  "misconception": "Reading any joint increase as the locking rule."
+                },
+                {
+                  "id": "D",
+                  "text": "The move is wrong, because the marker was dragged too far along the line.",
+                  "misconception": "Locating the error in the drawing rather than in the operation."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The student added 5 to the kilograms and 5 to the rupees.",
+              "The multiplier from 3 to 8 is 8 over 3.",
+              "Both lines take that multiplier, not an added amount.",
+              "So the true partner of 8 kilograms is 136 rupees, not 56."
+            ],
+            "question": "3 kilograms cost 51 rupees. A student marks 8 kilograms by adding 5 to both numbers, giving 56 rupees. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an additive step taken along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The move is right, because the same amount was added on both lines.",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                },
+                {
+                  "id": "B",
+                  "text": "The move is right, because both quantities went up together.",
+                  "misconception": "Reading any joint increase as the locking rule."
+                },
+                {
+                  "id": "C",
+                  "text": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+                },
+                {
+                  "id": "D",
+                  "text": "The move is wrong, because the marker was dragged too far along the line.",
+                  "misconception": "Locating the error in the drawing rather than in the operation."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The student added 4 to the kilograms and 4 to the rupees.",
+              "The multiplier from 6 to 10 is 5 over 3.",
+              "Both lines take that multiplier, not an added amount.",
+              "So the true partner of 10 kilograms is 130 rupees, not 82."
+            ],
+            "question": "6 kilograms cost 78 rupees. A student marks 10 kilograms by adding 4 to both numbers, giving 82 rupees. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an additive step taken along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The move is right, because the same amount was added on both lines.",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                },
+                {
+                  "id": "B",
+                  "text": "The move is right, because both quantities went up together.",
+                  "misconception": "Reading any joint increase as the locking rule."
+                },
+                {
+                  "id": "C",
+                  "text": "The move is wrong, because the marker was dragged too far along the line.",
+                  "misconception": "Locating the error in the drawing rather than in the operation."
+                },
+                {
+                  "id": "D",
+                  "text": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The move is wrong, because the two lines are locked by a multiplier and not by an added amount."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The two lines are locked by one scale factor.",
+              "A position names one value on each line at once, so both markers move together.",
+              "A pair that is not in the ratio has no position to be drawn at."
+            ],
+            "question": "On a double number line one marker can be moved while the other stays where it is.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an additive step taken along the two lines"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The multiplier from 8 to 5 is 5 over 8.",
+              "Cross multiply: 5 times 208 is 1040.",
+              "1040 divided by 8 is 130.",
+              "So 5 kilograms cost 130 rupees."
+            ],
+            "question": "8 kilograms of wheat cost 208 rupees. What do 5 kilograms cost, given that the multiplier is not a whole number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find a partner value across a multiplier that is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 130,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "130"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The multiplier from 6 to 4 is 2 over 3.",
+              "Cross multiply: 4 times 144 is 576.",
+              "576 divided by 6 is 96.",
+              "So 4 kilograms cost 96 rupees."
+            ],
+            "question": "6 kilograms of wheat cost 144 rupees. What do 4 kilograms cost, given that the multiplier is not a whole number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find a partner value across a multiplier that is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 96,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "96"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The multiplier from 10 to 4 is 2 over 5.",
+              "Cross multiply: 4 times 235 is 940.",
+              "940 divided by 10 is 94.",
+              "So 4 kilograms cost 94 rupees."
+            ],
+            "question": "10 kilograms of wheat cost 235 rupees. What do 4 kilograms cost, given that the multiplier is not a whole number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find a partner value across a multiplier that is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 94,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "94"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The multiplier from 12 to 8 is 2 over 3.",
+              "Cross multiply: 8 times 186 is 1488.",
+              "1488 divided by 12 is 124.",
+              "So 8 kilograms cost 124 rupees."
+            ],
+            "question": "12 kilograms of wheat cost 186 rupees. What do 8 kilograms cost, given that the multiplier is not a whole number?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find a partner value across a multiplier that is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 124,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "124"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The multiplier from 9 to 6 is 2 over 3.",
+              "Cross multiply: 6 times 153 is 918.",
+              "918 divided by 9 is 102.",
+              "So 6 kilograms cost 102 rupees."
+            ],
+            "question": "9 kilograms of wheat cost 153 rupees, so 6 kilograms cost ___ rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find a partner value across a multiplier that is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "102"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "102"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 6 times 180 is 1080.",
+              "And 90 times 12 is 1080.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "If 6 kilograms cost 90 rupees, then 12 kilograms cost 180 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a proposed pair sits on the locked lines"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 5 times 230 is 1150.",
+              "And 80 times 15 is 1200.",
+              "The two products differ, so the ratios are not the same."
+            ],
+            "question": "If 5 kilograms cost 80 rupees, then 15 kilograms cost 230 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a proposed pair sits on the locked lines"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 4 times 130 is 520.",
+              "And 52 times 10 is 520.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "If 4 kilograms cost 52 rupees, then 10 kilograms cost 130 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a proposed pair sits on the locked lines"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 8 times 250 is 2000.",
+              "And 96 times 20 is 1920.",
+              "The two products differ, so the ratios are not the same."
+            ],
+            "question": "8 kilograms cost 96 rupees, and a student marks 20 kilograms against 250 rupees. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a proposed pair sits on the locked lines"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The pair sits on the lines, because both numbers went up.",
+                  "misconception": "Reading any joint increase as the locking rule."
+                },
+                {
+                  "id": "B",
+                  "text": "The pair sits on the lines, because the same amount was added to both numbers.",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                },
+                {
+                  "id": "C",
+                  "text": "The pair sits on the lines, because a marker can be placed anywhere.",
+                  "misconception": "Treating the two lines as independent."
+                },
+                {
+                  "id": "D",
+                  "text": "The pair does not sit on the lines, because the two cross products disagree."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The pair does not sit on the lines, because the two cross products disagree."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 7 times 36 is 252.",
+              "And 84 times 3 is 252.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "7 kilograms cost 84 rupees, and a student marks 3 kilograms against 36 rupees. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a proposed pair sits on the locked lines"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The pair sits on the lines, because the two cross products agree."
+                },
+                {
+                  "id": "B",
+                  "text": "The pair is wrong, because the numbers are not in the times table of the first pair.",
+                  "misconception": "Requiring a whole number multiplier before a pair can be drawn."
+                },
+                {
+                  "id": "C",
+                  "text": "The pair is wrong, because the second value is much larger than the first.",
+                  "misconception": "Comparing the two lines against each other instead of comparing the two pairs."
+                },
+                {
+                  "id": "D",
+                  "text": "The pair sits on the lines, because the same amount was added to both numbers.",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The pair sits on the lines, because the two cross products agree."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "84 divided by 4 is 21, so one kilogram costs 21 rupees.",
+              "The unknown weight is the money divided by the cost of one kilogram.",
+              "273 divided by 21 is 13.",
+              "So 273 rupees buy 13 kilograms."
+            ],
+            "question": "4 kilograms of sugar cost 84 rupees. At the same rate, how many kilograms cost 273 rupees?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the quantity that matches a given amount of money"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "13"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "102 divided by 6 is 17, so one kilogram costs 17 rupees.",
+              "The unknown weight is the money divided by the cost of one kilogram.",
+              "255 divided by 17 is 15.",
+              "So 255 rupees buy 15 kilograms."
+            ],
+            "question": "6 kilograms of sugar cost 102 rupees. At the same rate, how many kilograms cost 255 rupees?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the quantity that matches a given amount of money"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "115 divided by 5 is 23, so one kilogram costs 23 rupees.",
+              "The unknown weight is the money divided by the cost of one kilogram.",
+              "322 divided by 23 is 14.",
+              "So 322 rupees buy 14 kilograms."
+            ],
+            "question": "5 kilograms of sugar cost 115 rupees. At the same rate, how many kilograms cost 322 rupees?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the quantity that matches a given amount of money"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Divide each price by its own weight to get the cost of one kilogram.",
+              "The cheapest per kilogram is the offer of 3 kilograms for 54 rupees.",
+              "The dearest is the offer of 6 kilograms for 150 rupees."
+            ],
+            "question": "Put these offers in order of cost per kilogram, cheapest first: 4 kilograms for 84 rupees, 5 kilograms for 110 rupees, 3 kilograms for 54 rupees, 6 kilograms for 150 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the quantity that matches a given amount of money"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "3 kilograms for 54 rupees",
+                  "4 kilograms for 84 rupees",
+                  "5 kilograms for 110 rupees",
+                  "6 kilograms for 150 rupees"
+                ]
+              }
+            },
+            "final_answer": "3 kilograms for 54 rupees, 4 kilograms for 84 rupees, 5 kilograms for 110 rupees, 6 kilograms for 150 rupees"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "Divide each price by its own weight to get the cost of one kilogram.",
+              "The cheapest per kilogram is the offer of 4 kilograms for 72 rupees.",
+              "The dearest is the offer of 6 kilograms for 126 rupees."
+            ],
+            "question": "Put these offers in order of cost per kilogram, cheapest first: 5 kilograms for 95 rupees, 4 kilograms for 72 rupees, 6 kilograms for 126 rupees, 8 kilograms for 160 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the quantity that matches a given amount of money"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "4 kilograms for 72 rupees",
+                  "5 kilograms for 95 rupees",
+                  "8 kilograms for 160 rupees",
+                  "6 kilograms for 126 rupees"
+                ]
+              }
+            },
+            "final_answer": "4 kilograms for 72 rupees, 5 kilograms for 95 rupees, 8 kilograms for 160 rupees, 6 kilograms for 126 rupees"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Both lines move by the same multiplier, which is a pure number carrying no unit.",
+              "The unknown is found by naming that multiplier, not by adding along a line."
+            ],
+            "question": "In one sentence, say how the two lines of a double number line are tied together.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the two lines are tied together"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply both lines by the same number",
+                  "name the multiplier between the two pairs",
+                  "both quantities take the same multiplier"
+                ]
+              }
+            },
+            "final_answer": "Both lines take the same multiplier"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Both lines move by the same multiplier, which is a pure number carrying no unit.",
+              "The unknown is found by naming that multiplier, not by adding along a line."
+            ],
+            "question": "A classmate finds the partner value by adding along the line. Say what has to be done to both lines instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the two lines are tied together"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply both lines by the same number",
+                  "name the multiplier between the two pairs",
+                  "both quantities take the same multiplier"
+                ]
+              }
+            },
+            "final_answer": "Both lines take the same multiplier"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Both lines move by the same multiplier, which is a pure number carrying no unit.",
+              "The unknown is found by naming that multiplier, not by adding along a line."
+            ],
+            "question": "Complete the sentence: to find the partner of a new value you ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the two lines are tied together"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply both lines by the same number",
+                  "name the multiplier between the two pairs",
+                  "both quantities take the same multiplier"
+                ]
+              }
+            },
+            "final_answer": "Both lines take the same multiplier"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Both lines move by the same multiplier, which is a pure number carrying no unit.",
+              "The unknown is found by naming that multiplier, not by adding along a line."
+            ],
+            "question": "Which of these describe how a double number line works? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the two lines are tied together"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "each line can be moved on its own",
+                  "misconception": "Treating the two lines as independent."
+                },
+                {
+                  "id": "B",
+                  "text": "you step along by adding the same amount to both lines",
+                  "misconception": "Building up by repeated addition without noticing the multiplier."
+                },
+                {
+                  "id": "C",
+                  "text": "the two lines are locked by one scale factor"
+                },
+                {
+                  "id": "D",
+                  "text": "the same multiplier acts on both quantities"
+                },
+                {
+                  "id": "E",
+                  "text": "the unit value is reached by dividing, like any other tick"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the two lines are locked by one scale factor; the same multiplier acts on both quantities; the unit value is reached by dividing, like any other tick"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Both lines move by the same multiplier, which is a pure number carrying no unit.",
+              "The unknown is found by naming that multiplier, not by adding along a line."
+            ],
+            "question": "Which of these statements about the multiplier are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the two lines are tied together"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "kilograms and rupees need different multipliers",
+                  "misconception": "Believing the units change the multiplier."
+                },
+                {
+                  "id": "B",
+                  "text": "a multiplier below 1 moves the pair back towards zero"
+                },
+                {
+                  "id": "C",
+                  "text": "a multiplier can be a fraction and still be exact"
+                },
+                {
+                  "id": "D",
+                  "text": "the multiplier carries no unit of its own"
+                },
+                {
+                  "id": "E",
+                  "text": "the multiplier must be a whole number",
+                  "misconception": "Believing only whole steps can be drawn on the lines."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a multiplier below 1 moves the pair back towards zero; a multiplier can be a fraction and still be exact; the multiplier carries no unit of its own"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "moves both markers together by the locked scale factor",
+        "control": "Drag a marker on either line"
+      },
+      {
+        "effect": "marks a paired position with both values printed",
+        "control": "Add a labelled tick"
+      },
+      {
+        "effect": "rescales both lines and repositions every tick",
+        "control": "Set the base ratio"
+      },
+      {
+        "effect": "commits the method, graded separately from the partner value",
+        "control": "Name the multiplier"
+      },
+      {
+        "effect": "checks the partner, the multiplier or the unit value and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's placement, the correct partner, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the partner value while a prediction is still open, and never let the two lines move independently. Independent lines would make a wrong pairing drawable.",
+      "scene": "Two parallel horizontal lines, one per quantity, with ticks that line up vertically. A draggable marker rides each line and the two are joined by a vertical connector so the pair is one object. The multiplier is printed in the gap between the known pair and the current one.",
+      "layout": "Lines fill the main panel one above the other with the readouts beneath. On a 390 px frame the lines rescale rather than scrolling, so both markers stay visible.",
+      "readouts": [
+        "The base pair, always on screen",
+        "Both current values, live, with fractions shown exactly",
+        "The multiplier from the base pair to the current position"
+      ],
+      "animations": [
+        "Marker drag: both markers and the connector move as one, so the pairing is felt rather than inferred.",
+        "Rescale: when a target lies outside the range both lines stretch together and every tick keeps its partner, which shows the lock surviving a change of scale.",
+        "Multiplier print: the multiplier writes itself into the gap as the marker settles, so the method arrives with the answer."
+      ],
+      "scale_rule": "Line scale is derived from the panel width and the largest value so ticks stay at least 24 px apart; the lines rescale together rather than scrolling."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The pairing has to be built into the picture before the multiplier is named, or the student keeps reading one line at a time and building up by addition without ever noticing the factor"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Two quantities that scale together sit on parallel lines whose ticks are locked by one factor",
+      "Moving to a new value on one line multiplies the other by the same factor",
+      "The multiplier carries no unit, which is why one number moves both lines",
+      "The unit value is reached by dividing, using the same rule with a multiplier below 1"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the known pair and the target out of the question text and set the base pair, leaving the target unplaced. If the question asks for a unit value, set the target to one of the first quantity. The lines drawn must reach every value the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "basePair, the pair that fixes the scale",
+        "the target value, held unplaced until the student acts",
+        "labelledTicks, when the question freezes a part built line"
+      ],
+      "sceneless_rule": "A general claim with no pair in it ('why is scaling a multiplication rather than an addition?') has nothing to drag. Render an authored, self consistent case that exhibits the claim, in this tool 3 to 90 with 7 to 210 marked and the multiplier 7 over 3 printed between them, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "basePair",
+        "type": "number[]",
+        "range": "each value 1 to 500",
+        "affects": "the scale factor locking the two lines",
+        "default": [
+          3,
+          90
+        ]
+      },
+      {
+        "name": "markerPosition",
+        "type": "number",
+        "range": "0 to the line maximum",
+        "affects": "both current values",
+        "default": 3
+      },
+      {
+        "name": "showMultiplier",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the multiplier is printed between the pairs",
+        "default": true
+      },
+      {
+        "name": "labelledTicks",
+        "type": "number[]",
+        "range": "any values in range",
+        "affects": "which paired positions are permanently marked",
+        "default": []
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S13.T13.C51",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The top line counts kilograms and the bottom line counts rupees, and they are locked together, so a mark on one line always brings its partner. In Practice, read the base pair off the screen, work out what the new amount is a multiple of, and use that same multiplier on the other line, then check. In Free Play, drag either marker and watch both move, drop a labelled tick to keep a pair on screen, change the base pair to rescale both lines at once, jump to 1 kg to see the cost of one kilogram, and type the multiplier to have your method checked on its own.",
+  "toolId": "M3.S13.T13.C51.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S13.T13.C51.2D1', toolKey: 'double_number_line' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S13.T13.C51.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

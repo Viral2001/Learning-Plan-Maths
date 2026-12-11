@@ -1,0 +1,166 @@
+{
+  "id": "M2.S6.T6.C33.2D1",
+  "type": "2d_tool",
+  "title": "Shape Grid Solver: Find Each Shape",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 13 'Algebra Play' (plan cbse_eng_maths8_ch13 v27). Every shape is one number. Join the rows and find each shape. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_shape_grid",
+  "tool_name": "Shape Grid Solver: Find Each Shape",
+  "concept_id": "M2.S6.T6.C33",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Shape Grid Solver: Find Each Shape. Every shape is one number. Join the rows and find each shape. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "In an algebra grid every shape is a fixed number and each row shows a sum. A row with one kind of shape gives it at once; otherwise rows can be added or taken apart to free one shape at a time.",
+    "title": "Shape Grid Solver: Find Each Shape",
+    "screen": "A grid of rows made from shapes, each row ending in its sum. A value box sits beside every shape, and each row turns green when the values typed in make its sum true.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_shape_grid",
+    "feedback": [
+      "A row whose sum is wrong stays red, and the shapes it uses are marked.",
+      "Adding two rows shows how many times each shape now appears.",
+      "A shape value is confirmed only when every row it appears in is true."
+    ],
+    "done_when": "All six cards are done with every row of the grid true.",
+    "challenges": [
+      "Three triangles make 21 and two circles with a triangle make 19: find both shapes.",
+      "Two stars with a diamond make 22 and three diamonds make 18: find both shapes.",
+      "Two squares with a circle make 23 and two circles with a square make 22: find both shapes.",
+      "With the square and circle from the card before, fill the sum of three squares with a circle.",
+      "Two stars with a circle make 16 and two circles with a star make 14: find both shapes.",
+      "A square with a circle make 12 and a square with two circles make 19: find both and check that they differ."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which row is easiest to solve first?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Look for a row with one kind of shape, or add two rows so each shape appears the same number of times."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the two rows, divide by the number of times each shape appears, then use one row to free a shape."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Both shapes are found and put into every row to check; a new grid follows."
+      }
+    ],
+    "shared_state": [
+      "rows",
+      "shapeValues",
+      "rowChecks",
+      "combinedRows",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read each row and decide which one to solve first.",
+      "Type a value for a shape and watch every row it appears in.",
+      "Add two rows to see the combined sum.",
+      "Check every row once all the shapes have values."
+    ],
+    "misconceptions": [
+      "M_SHAPE_SAME"
+    ],
+    "tool_questions": [
+      "Three triangles make 21 and two circles with a triangle make 19: find both shapes.",
+      "Two stars with a diamond make 22 and three diamonds make 18: find both shapes.",
+      "Two squares with a circle make 23 and two circles with a square make 22: find both shapes.",
+      "With the square and circle from the card before, fill the sum of three squares with a circle.",
+      "Two stars with a circle make 16 and two circles with a star make 14: find both shapes.",
+      "A square with a circle make 12 and a square with two circles make 19: find both and check that they differ."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S6.T6.C33",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "In an algebra grid every shape is a fixed number and each row shows a sum. A row with one kind of shape gives it at once; otherwise rows can be added or taken apart to free one shape at a time.",
+  "toolId": "M2.S6.T6.C33.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S6.T6.C33.2D1', toolKey: 'shape_grid_solver' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S6.T6.C33.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "M1.S15.T15.C61.2D1",
+  "type": "2d_tool",
+  "title": "Two Circles Explorer",
+  "context": "Class 7 NCERT Ganita Prakash ch 7 A Tale of Three Intersecting Lines (Triangles from Three Lengths). Drag the radii. Do the circles touch, miss or cross? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_two_circles_explorer",
+  "tool_name": "Two Circles Explorer",
+  "concept_id": "M1.S15.T15.C61",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Two Circles Explorer. Drag the radii. Do the circles touch, miss or cross? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two circles drawn from the ends of the base cross in two points exactly when the base is less than the sum of the radii and more than their difference, which matches the triangle inequality.",
+    "title": "Two Circles Explorer",
+    "screen": "A base AB with a draggable radius for each end; the two circles drawn on the base; the number of common points shown; the base length, the sum of the radii and the difference of the radii as readouts.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_two_circles_explorer",
+    "feedback": [
+      "Touching circles show the touching point on the base line.",
+      "Missing circles show the gap.",
+      "Crossing circles show both crossing points as the possible third vertices."
+    ],
+    "done_when": "All six cards are answered with the number of common points.",
+    "challenges": [
+      "Base 8 with radii 3 and 5: the circles touch.",
+      "Base 8 with radii 2 and 5: the circles miss.",
+      "Base 8 with radii 5 and 6: the circles cross twice.",
+      "Base 9 with radii 3.5 and 6: the circles touch.",
+      "Base 11 with radii 4 and 7: the circles touch.",
+      "Choose radii that make the circles cross for a base of 7."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Where do the two circles end up relative to each other?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare the base with the sum of the two radii."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the radii and see whether the total is more than the base."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The sum and the number of common points are shown, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "baseLen",
+      "radiusA",
+      "radiusB",
+      "points",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drag each radius and watch the two circles.",
+      "Note whether they miss, touch or cross.",
+      "Read the sum of the radii against the base.",
+      "Find the radii at which the circles first touch."
+    ],
+    "misconceptions": [
+      "M_SUM_EQUALS",
+      "M_ANY_LENGTHS"
+    ],
+    "tool_questions": [
+      "Base 8 with radii 3 and 5: the circles touch.",
+      "Base 8 with radii 2 and 5: the circles miss.",
+      "Base 8 with radii 5 and 6: the circles cross twice.",
+      "Base 9 with radii 3.5 and 6: the circles touch.",
+      "Base 11 with radii 4 and 7: the circles touch.",
+      "Choose radii that make the circles cross for a base of 7."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S15.T15.C61",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two circles drawn from the ends of the base cross in two points exactly when the base is less than the sum of the radii and more than their difference, which matches the triangle inequality.",
+  "toolId": "M1.S15.T15.C61.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S15.T15.C61.2D1', toolKey: 'two_circles_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S15.T15.C61.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

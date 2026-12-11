@@ -1,0 +1,201 @@
+{
+  "id": "M2.S19.T19.C159.2D1",
+  "type": "2d_tool",
+  "title": "Infographic Map: Rice and Wheat",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12), Infographics: rice or wheat? Per-person rice minus wheat preference by state, 68th NSS 2011-12, boundaries as in 2011.",
+  "subtype": "simulation",
+  "tool_id": "tool_infographic_map",
+  "tool_name": "Infographic Map: Rice and Wheat",
+  "concept_id": "M2.S19.T19.C159",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "A large vertical map of India with the textbook's −100 to +100 colour scale beside it and a question panel on the right. Step 1: tap the colour bar or a state to see what a shade means (+100 is the strongest preference for rice, not 'no wheat'). Step 2: tap states to read and compare their values; a red line shows where preference changes from wheat to rice. Step 3: four questions, one at a time: guess Karnataka's hidden value, the top five rice states, the top five wheat states, and the states where preference is balanced; states are chosen directly on the map with immediate feedback. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A colour scale from −100 to +100 shows how much a state prefers rice over wheat. Values near zero are balanced, and a hidden value can be estimated from its neighbours.",
+    "title": "Infographic Map: Rice and Wheat",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_infographic_map",
+    "misconceptions": [
+      "M_INFOG_100",
+      "M_AXIS"
+    ],
+    "screen": "Two columns: a large vertical map of India with state names, the −100 to +100 colour bar beside it, and a right-hand panel with the three step tabs, short instructions, one question at a time, Back / Next / Check / Hint.",
+    "flow": [
+      "Read the colour scale",
+      "Explore the map",
+      "Map challenge"
+    ],
+    "mode": "Three steps (no modes)",
+    "doer": "tap the colour bar or a state to read a shade; tap states to compare them; answer four questions by tapping states on the map or placing a guess on the colour bar",
+    "regions": [
+      {
+        "id": "map",
+        "role": "map of India, one tappable shape per state"
+      },
+      {
+        "id": "bar",
+        "role": "the textbook colour scale, tappable"
+      },
+      {
+        "id": "panel",
+        "role": "step, instructions, question, controls"
+      }
+    ],
+    "feedback": [
+      "A wrong pick is ringed red and the right ones are locked green; after two misses the answer is shown with the values.",
+      "The Karnataka guess is checked against its neighbours (the textbook does not give the value), never against an invented number.",
+      "A claim that +100 means only rice is corrected by the note on the scale: it is the strongest preference, not the only grain eaten."
+    ],
+    "challenges": [
+      "Guess the hidden value for Karnataka from its neighbours.",
+      "Select the top five states where rice is most preferred.",
+      "Select the top five states where wheat is most preferred.",
+      "Select every state where rice and wheat are nearly balanced (−20 to +20)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Look at the marked part of the colour bar, or at Karnataka's ringed neighbours."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Where in India the answer lies, or the neighbours' values."
+      }
+    ],
+    "done_when": "All four challenge questions are closed (right, or answered after two tries).",
+    "invariant": "The textbook's map and values only; Karnataka's value is never shown as known.",
+    "shared_state": {
+      "fields": [
+        "stage",
+        "currentQuestion",
+        "selectedStates",
+        "marker",
+        "redLine",
+        "checked",
+        "score",
+        "firstTry",
+        "finished",
+        "lang"
+      ]
+    },
+    "student_does": [
+      "Tap a state or the colour bar and read its value and meaning.",
+      "Compare two states.",
+      "Pick the top-five rice and wheat states and the balanced states on the map.",
+      "Place a guess for the hidden state on the colour bar."
+    ],
+    "tool_questions": {
+      "note": "Four authored questions inside the tool, computed from the textbook values; there is no separate question bank.",
+      "learn": {
+        "count": 0,
+        "items": []
+      },
+      "status": "none",
+      "practice": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "student_controls": [
+      {
+        "control": "map",
+        "effect": "select a state"
+      },
+      {
+        "control": "colour bar",
+        "effect": "read a shade / place the Karnataka guess"
+      },
+      {
+        "control": "Check / Next / Back / Hint",
+        "effect": "closes a question, moves on, steps back, or shows a hint"
+      }
+    ],
+    "tutor_can_highlight": [
+      "map",
+      "bar"
+    ],
+    "nonprototypical_figures": false
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "Use the textbook's map and values only; Karnataka's value is hidden in the textbook and is never presented as known.",
+    "The red line is a rough guide, not a border."
+  ],
+  "home_concept_id": "M2.S19.T19.C159",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A colour scale from −100 to +100 shows how much a state prefers rice over wheat. Values near zero are balanced, and a hidden value can be estimated from its neighbours.",
+  "toolId": "M2.S19.T19.C159.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S19.T19.C159.2D1', toolKey: 'rice_wheat_map' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on getState",
+    "methods": {
+      "getState": "returns and emits the state snapshot (stage, currentQuestion, selectedStates, marker, redLine, checked, score, firstTry, finished, lang, walkthrough); the answer (`truth`) appears only once the question is closed",
+      "gotoStep(i)": "0 = read the colour scale, 1 = explore the map, 2 = map challenge (restarts at question 1)",
+      "next()": "next step; in the challenge, the next question once one is closed",
+      "prev()": "previous step",
+      "select(stateName)": "taps a state by its data name, e.g. 'Karnataka' or 'Andhra Pradesh (undivided)'",
+      "submit()": "the Check button",
+      "hint()": "shows the next hint for the open question",
+      "reveal()": "shows the answer to the open question (counts as not solved)",
+      "say(text)": "no-op",
+      "highlight()": "no-op",
+      "finish()": "ends the challenge: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "start()": "leaves the start page (any other verb that acts on the tool also starts it)",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S19.T19.C159.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish on the last question (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

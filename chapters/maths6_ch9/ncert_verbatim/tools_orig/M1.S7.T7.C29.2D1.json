@@ -1,0 +1,165 @@
+{
+  "id": "M1.S6.T6.C20.2D1",
+  "type": "2d_tool",
+  "title": "Mirror Completer",
+  "context": "Class 6 NCERT Ganita Prakash ch 9 'Symmetry' (Line Symmetry). Complete the shape across the mirror line. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s2t4c3",
+  "tool_name": "Mirror Completer",
+  "concept_id": "M1.S6.T6.C20",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Mirror Completer. Complete the shape across the mirror line. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A figure is completed by reflecting each point in the line of symmetry: the mirror partner is the same distance from the line on the other side.",
+    "title": "Mirror Completer",
+    "screen": "A square grid with one blue mirror line and a half-figure on one side; dots for the corners; a Reflect button that drops the mirror partner of each dot with a dashed link crossing the line at right angles; a second blue line on later cards.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m1s2t4c3",
+    "feedback": [
+      "A partner on the wrong side shows the dashed link and the unequal distances to the line.",
+      "A point on the line is shown staying fixed.",
+      "A solved card shows the completed figure with its line, or lines, as dashed lines."
+    ],
+    "done_when": "All six figures are completed.",
+    "challenges": [
+      "A vertical line with a 3-square L-shape on one side.",
+      "A horizontal line with a triangle touching it.",
+      "A diagonal line with a one-square staircase.",
+      "A vertical line where the figure crosses the line.",
+      "Two lines, vertical and horizontal, with a small shape in one corner (4 copies in all).",
+      "Two diagonal lines with a small shape in one gap (4 copies in all)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which side of the line is the figure on now?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each point goes to the other side at the same distance from the line."
+      },
+      {
+        "rung": "specific",
+        "text": "Count the squares from the point to the line, and count the same number on the other side."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The partner is shown with its dashed link; a similar figure follows."
+      }
+    ],
+    "shared_state": [
+      "mirrorLine",
+      "points",
+      "placed",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where the mirror partner of a corner will land.",
+      "Tap or drag a corner to its partner position, or press Reflect to check.",
+      "Join the dots to finish the figure."
+    ],
+    "misconceptions": [
+      "M_REFLECT_STAYS"
+    ],
+    "tool_questions": [
+      "A vertical line with a 3-square L-shape on one side.",
+      "A horizontal line with a triangle touching it.",
+      "A diagonal line with a one-square staircase.",
+      "A vertical line where the figure crosses the line.",
+      "Two lines, vertical and horizontal, with a small shape in one corner (4 copies in all).",
+      "Two diagonal lines with a small shape in one gap (4 copies in all)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S6.T6.C20",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A figure is completed by reflecting each point in the line of symmetry: the mirror partner is the same distance from the line on the other side.",
+  "toolId": "M1.S6.T6.C20.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S6.T6.C20.2D1', toolKey: 'mirror_completer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S6.T6.C20.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

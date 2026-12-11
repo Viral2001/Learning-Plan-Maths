@@ -1,0 +1,167 @@
+{
+  "id": "M3.S19.T19.C131.2D1",
+  "type": "2d_tool",
+  "title": "Monthly to Daily Daylight Converter",
+  "context": "Class 7 NCERT Ganita Prakash ch 13 Connecting the Dots (data handling) (Visualising Data). Divide each month's hours by its days. Watch the bars grow. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_daylight",
+  "tool_name": "Monthly to Daily Daylight Converter",
+  "concept_id": "M3.S19.T19.C131",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Monthly to Daily Daylight Converter. Divide each month's hours by its days. Watch the bars grow. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A monthly total becomes an average per day when it is divided by the number of days in that month. Drawing the daily values for two cities shows opposite patterns, the sign of opposite hemispheres.",
+    "title": "Monthly to Daily Daylight Converter",
+    "screen": "A twelve-month table of monthly daylight hours for two cities; a calculator strip that divides by the chosen number of days; a clustered bar chart that grows as each daily value is entered; a 24-hour bar beside it for comparison; a pattern panel asking where each city peaks.",
+    "same_as": null,
+    "subtype": "exploration",
+    "tool_id": "tool_daylight",
+    "feedback": [
+      "Dividing by the wrong number of days shows the month's calendar with the days counted.",
+      "A daily value over 24 is refused, with the 24-hour bar highlighted.",
+      "A pattern answer that misses the opposite peaks shows both cities' bars with their peaks circled."
+    ],
+    "done_when": "All twelve months are converted for both cities and the peaks are named.",
+    "challenges": [
+      "June, City 1: 564 hours in 30 days gives 18.8 hours a day.",
+      "June, City 2: 276 hours in 30 days gives 9.2 hours a day.",
+      "December, City 1: 186 hours in 31 days gives 6 hours a day.",
+      "February, City 1: 257 hours in 28 days, about 9.18 hours a day.",
+      "Which fraction of a 24-hour day is 18 hours? (three quarters)",
+      "Both cities complete: where does each peak, and what does that say about where they are?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many days does this month have?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Daylight per day is the month's total shared over its days."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide the monthly total by 28, 30 or 31, whichever fits the month."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The daily value is filled in for you and its bar is drawn. A new month follows."
+      }
+    ],
+    "shared_state": [
+      "month",
+      "days",
+      "dailyCity1",
+      "dailyCity2",
+      "peakAnswers"
+    ],
+    "student_does": [
+      "Pick a month and choose its number of days.",
+      "Divide the monthly total and enter the daily value for both cities.",
+      "Watch the bars grow and compare them with the 24-hour bar.",
+      "Name the peak and the lowest month for each city and say what the patterns suggest."
+    ],
+    "misconceptions": [
+      "M_SCALE_IGNORE",
+      "M_MEAN_IN_DATA"
+    ],
+    "tool_questions": [
+      "June, City 1: 564 hours in 30 days gives 18.8 hours a day.",
+      "June, City 2: 276 hours in 30 days gives 9.2 hours a day.",
+      "December, City 1: 186 hours in 31 days gives 6 hours a day.",
+      "February, City 1: 257 hours in 28 days, about 9.18 hours a day.",
+      "Which fraction of a 24-hour day is 18 hours? (three quarters)",
+      "Both cities complete: where does each peak, and what does that say about where they are?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S19.T19.C131",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A monthly total becomes an average per day when it is divided by the number of days in that month. Drawing the daily values for two cities shows opposite patterns, the sign of opposite hemispheres.",
+  "toolId": "M3.S19.T19.C131.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S19.T19.C131.2D1', toolKey: 'monthly_to_daily_daylight_converter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S19.T19.C131.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

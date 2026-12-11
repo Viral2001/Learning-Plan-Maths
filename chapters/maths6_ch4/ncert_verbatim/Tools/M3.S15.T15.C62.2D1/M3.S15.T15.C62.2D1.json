@@ -1,0 +1,165 @@
+{
+  "id": "M3.S15.T15.C62.2D1",
+  "type": "2d_tool",
+  "title": "Bar Graph Reader",
+  "context": "Class 6 NCERT Ganita Prakash ch 4 'Data Handling and Presentation' (Bar Graphs). Read the scale. Tap a bar. Turn its units into a value. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s1t7c4",
+  "tool_name": "Bar Graph Reader",
+  "concept_id": "M3.S15.T15.C62",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Bar Graph Reader. Read the scale. Tap a bar. Turn its units into a value. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A bar's length in units times the scale gives the frequency, and totals and differences come from the readings.",
+    "title": "Bar Graph Reader",
+    "screen": "A bar graph with equally spaced guide lines and a scale label such as 1 unit = 100; bars tap to show their length in units; a question strip; a number entry.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m3s1t7c4",
+    "feedback": [
+      "Typing the bar's unit length instead of the value shows the scale label beside the bar.",
+      "A bar of no height is labelled 0 so the empty class is seen.",
+      "A solved card shows units times scale as a short sum."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Scale 1 unit = 1 student, Class 2 bar of 5 units (5).",
+      "Scale 1 unit = 100 vehicles, bar of 12 units (1200).",
+      "Which bar is the longest, and which is the shortest in the absent-students graph? (Class 8 and Class 5)",
+      "Add two bars read at 1000 and 800 vehicles (1800).",
+      "Population bars 36 and 102 crores: the increase (66).",
+      "Scale 1 unit = 10 crores, bar of 8 units (80)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does one unit of bar length stand for?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count the units to the top of the bar."
+      },
+      {
+        "rung": "specific",
+        "text": "Multiply the units by the scale."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The sum is shown with the bar highlighted and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "scale",
+      "barUnits",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the scale label first.",
+      "Tap a bar to see its length in units.",
+      "Type the value, total or difference."
+    ],
+    "misconceptions": [
+      "M_BAR_HEIGHT_IS_VALUE",
+      "M_SCALE_UNEQUAL"
+    ],
+    "tool_questions": [
+      "Scale 1 unit = 1 student, Class 2 bar of 5 units (5).",
+      "Scale 1 unit = 100 vehicles, bar of 12 units (1200).",
+      "Which bar is the longest, and which is the shortest in the absent-students graph? (Class 8 and Class 5)",
+      "Add two bars read at 1000 and 800 vehicles (1800).",
+      "Population bars 36 and 102 crores: the increase (66).",
+      "Scale 1 unit = 10 crores, bar of 8 units (80)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S15.T15.C62",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A bar's length in units times the scale gives the frequency, and totals and differences come from the readings.",
+  "toolId": "M3.S15.T15.C62.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S15.T15.C62.2D1', toolKey: 'bar_graph_reader' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S15.T15.C62.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

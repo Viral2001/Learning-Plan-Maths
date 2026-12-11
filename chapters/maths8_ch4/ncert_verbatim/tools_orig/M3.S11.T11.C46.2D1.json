@@ -1,0 +1,2748 @@
+{
+  "id": "M3.S11.T11.C46.2D1",
+  "type": "2d_tool",
+  "title": "Angle Sum Folder",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 Quadrilaterals (Angles in a Quadrilateral). Tear the four corners. Fit them round one point. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_angle_sum_folder",
+  "tool_name": "Angle Sum Folder",
+  "concept_id": "M3.S11.T11.C46",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Angle Sum Folder. Tear the four corners. Fit them round one point. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with a quadrilateral, its corners untorn and the total HIDDEN, and asks whether the four angles will exactly fill a full turn, leave a gap or overlap. Beat 2 tears the corners and snaps them edge to edge at a point, closing the turn at 360. Beat 3 draws a diagonal instead, splitting the figure into two triangles for 180 plus 180, and then reshapes the original so the class can see which route survived the change. The agent advances with next() / prev() / gotoStep and can compose a beat with tearCorner, placeCorner, drawDiagonal and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the angles from its own numbers, shows the question, then reveals the tearing or the triangle split and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student reshapes the quadrilateral, tears and replaces any corner, draws or removes the diagonal, and watches the total hold at 360. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own quadrilateral. Give the fourth angle from three, judge whether a stated set can be a quadrilateral, or say which route proves the result. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the closed turn that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class carries the triangle total straight across and says a quadrilateral makes 180 degrees, and four torn corners are asked to settle it",
+      "setting": "A working sheet with the quadrilateral drawn on one side and a bare meeting point waiting on the other, the way torn paper corners are gathered around a single dot",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the closed turn or the triangle split that explains it."
+      },
+      "whatYouLearned": [
+        "The four angles of any quadrilateral add to 360 degrees",
+        "A diagonal splits any quadrilateral into two triangles, giving 180 plus 180",
+        "A demonstration on one figure is not a proof for every figure"
+      ]
+    },
+    "inputs": [
+      "the four vertices of the quadrilateral",
+      "which corners have been torn and where they have been placed",
+      "whether the diagonal is drawn"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the fit",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the fit",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit fill exactly, leave a gap or overlap, before a single corner is torn",
+        "onScreen": "The quadrilateral with arc marked corners on one side and a meeting point on the other. A torn corner is a coloured wedge carrying its measure. Placed wedges fan out from the meeting point in the primary accent, and the remaining gap is drawn in the second accent until it closes. Predict: the quadrilateral is drawn with its corners untorn and the total HIDDEN. The class commits fill exactly, leave a gap or overlap, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The four interior angles, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Tear and gather"
+        ],
+        "title": "Tear and gather",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the four corners close a full turn, so 360 degrees arrives as a closed circle rather than as a stated total",
+        "onScreen": "The quadrilateral, the meeting point, the torn corners, the total readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Tear: the four corners come off and snap edge to edge at a common point, closing a full turn, and the readout lands on 360.",
+        "animation": "Snap: a dragged wedge rotates into contact over 160 ms and the running total ticks, so the turn closes as an accumulating sum.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The running total of the placed corners, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Cut it into two triangles"
+        ],
+        "title": "Cut it into two triangles",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the diagonal argument still hold after the figure is reshaped, so the general result stands apart from the demonstration",
+        "onScreen": "The quadrilateral, the meeting point, the torn corners, the total readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Two triangles: a diagonal splits the original into two triangles for 180 plus 180, and the figure is then reshaped to show which route survived.",
+        "animation": "Diagonal cut: the figure separates into two triangles over 280 ms with the four original angles distributed between them, which is the proof in one gesture.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The gap still to be filled, whenever the turn is incomplete; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A set of 95, 95, 95 and 90 degrees is typed in and the tool refuses to draw anything. Why?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The total is a test a set of angles either passes or fails, and a failing set describes no figure at all.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the question, then the tearing or the triangle split and the answer together.",
+        "animation": "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The four angles of any quadrilateral add to 360 degrees. | 95 plus 95 is 190. | 190 plus 95 is 285. | 285 plus 90 is 375. | 375 minus 360 is 15. | The set overshoots the full turn by 15 degrees, so the corners would overlap. | No quadrilateral has those four angles, so there is nothing to draw. Answer: Because they total 375 degrees, which is 15 more than a full turn"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The figure is bent until one corner points inward. Do the four angles still add to 360 degrees?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The result holds for concave figures too, because the two triangle argument never used convexity.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the question, then the tearing or the triangle split and the answer together.",
+        "animation": "Snap: a dragged wedge rotates into contact over 160 ms and the running total ticks, so the turn closes as an accumulating sum.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A diagonal still cuts the figure into two triangles. | Each triangle still has an angle sum of 180 degrees. | 180 plus 180 is 360. | The reflex corner is measured as a reflex angle and is one of the four. | So the total is unchanged by bending the figure inward. Answer: Yes: the two triangles still give 360 degrees, with the inward corner read as a reflex angle"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "The torn corners of this figure closed a full turn exactly. Which route shows the same thing for every quadrilateral, and why?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A demonstration on one figure and a proof about every figure are different acts, and only one survives reshaping.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the question, then the tearing or the triangle split and the answer together.",
+        "animation": "Diagonal cut: the figure separates into two triangles over 280 ms with the four original angles distributed between them, which is the proof in one gesture.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Tearing measures the corners of the figure that was torn. | Reshaping the figure means the tearing has to be done again. | The diagonal route says any quadrilateral splits into two triangles. | Two triangles give 180 plus 180 whatever the figure looked like. | So the triangle route argues about all of them and the tearing route about one. Answer: The two triangle route, because nothing in it depends on which quadrilateral was drawn"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "Three corners of 88, 104 and 61 degrees have been snapped round the meeting point and the fourth is still on the figure. What does the gap readout show, and why is it not closed automatically?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "An unfinished turn is a legal state whose gap measures exactly the missing angle.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the question, then the tearing or the triangle split and the answer together.",
+        "animation": "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The placed corners are added as they land. | 88 plus 104 is 192. | 192 plus 61 is 253. | 360 minus 253 is 107. | So the gap measures 107 degrees. | Closing it automatically would supply the very thing the student is meant to notice. Answer: 107 degrees, and it is left open because the size of the gap is the evidence"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student says a quadrilateral is made of triangles, so its angles add to 180 degrees. Where does that argument go wrong?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The diagonal produces two triangles whose angles reassemble into the four original ones.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the figure, the question, then the tearing or the triangle split and the answer together.",
+        "animation": "Snap: a dragged wedge rotates into contact over 160 ms and the running total ticks, so the turn closes as an accumulating sum.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A diagonal cuts the quadrilateral into two triangles, not one. | Each triangle contributes 180 degrees. | 180 plus 180 is 360. | The six triangle angles are exactly the four original angles, with two of them split by the diagonal. | Nothing is gained or lost by the cut, so the total is 360 degrees. Answer: It counts one triangle instead of two: the diagonal makes two, giving 360 degrees"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the fourth angle of a quadrilateral from the other three. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Snap: a dragged wedge rotates into contact over 160 ms and the running total ticks, so the turn closes as an accumulating sum.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge a claim about the angle total and about what a demonstration shows. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Diagonal cut: the figure separates into two triangles over 280 ms with the four original angles distributed between them, which is the proof in one gesture.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find two equal angles of a quadrilateral from the other two. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge what each route to the angle total establishes. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Snap: a dragged wedge rotates into contact over 160 ms and the running total ticks, so the turn closes as an accumulating sum.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find an angle of a quadrilateral whose four angles are given as a ratio. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Diagonal cut: the figure separates into two triangles over 280 ms with the four original angles distributed between them, which is the proof in one gesture.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the two triangle argument for the angle total. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Tap a corner to tear",
+            "action": "detaches that corner carrying its exact angle measure"
+          },
+          {
+            "label": "Drag a torn corner to the meeting point",
+            "action": "snaps it edge to edge and raises the running total"
+          },
+          {
+            "label": "Draw a diagonal",
+            "action": "splits the figure into two triangles, each with its angle sum labelled"
+          },
+          {
+            "label": "Reshape the original quadrilateral",
+            "action": "changes the figure so both routes can be tested again"
+          },
+          {
+            "label": "Choose which route proves it",
+            "action": "commits a justification that is graded separately from the total"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the missing angle or the validity verdict and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The figure, the meeting point, the total readout, every control, no score and no question. A reshapeable quadrilateral with all corners intact and every control live.",
+        "animation": "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Angles are marked with arcs at the vertices and keep their measures when torn. A full turn is 360 degrees and is drawn as the complete circle the four corners close.",
+      "statement": "The four angles of any quadrilateral add to 360 degrees. Tearing the corners and fitting them round a point shows it for the figure in front of you. Cutting the figure with a diagonal into two triangles shows it for every quadrilateral at once, because every quadrilateral splits that way and every triangle has an angle sum of 180.",
+      "prerequisites": [
+        "the angle sum of a triangle is 180 degrees",
+        "a full turn is 360 degrees"
+      ],
+      "misconceptions": [
+        "Angle sum recalled as 180 by carry over from triangles.",
+        "A demonstration on one figure taken as a proof for all figures."
+      ],
+      "why_it_is_true": "A diagonal cuts any quadrilateral into two triangles whose angles together are exactly the four angles of the original, split between them. Two triangles give 180 plus 180, which is 360. Nothing in that argument depends on which quadrilateral was drawn, which is what makes it a proof rather than a demonstration. The tearing route is convincing but only about the figure that was torn.",
+      "worked_numbers": [
+        "Angles 100, 80, 100 and 80 add to 360 and the torn corners close exactly.",
+        "Three angles of 90, 85 and 100 leave a fourth of 85, because the total is fixed.",
+        "A set of 90, 90, 90 and 100 sums to 370, so no quadrilateral has those angles."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "The four corners of a kite torn off and fitted around a single pin",
+        "Four floor tiles meeting at one point and leaving no gap between them",
+        "A clock hand sweeping a full turn in four separate moves",
+        "A paper napkin folded so that its four corners meet at the centre",
+        "A field with four straight fences, where you turn at every corner and end up facing the way you started",
+        "A window frame with three square corners, where the fourth corner is already decided",
+        "A hand fan opened until its blades close a complete circle",
+        "A road that turns four times and brings you back onto your original heading",
+        "A pizza cut once along a diagonal into two triangular halves"
+      ],
+      "textbook": [
+        "Asking whether a quadrilateral can have three right angles and a fourth angle that is not right",
+        "Finding the remaining angle of a quadrilateral when the other three are given",
+        "Finding all the missing angles inside a given rectangle",
+        "Finding the remaining angles of a trapezium from the ones already marked",
+        "Checking that a quadrilateral bent inward still has an angle sum of 360 degrees",
+        "Drawing a diagonal and adding the angle sums of the two triangles it makes"
+      ]
+    },
+    "toolName": "Angle Sum Folder",
+    "placement": {
+      "beat": "Prove",
+      "where": "The chapter's first general result. The student has been dragging figures and now needs something that holds for all of them at once."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the fit",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Tear and gather",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Cut it into two triangles",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The total is a test a set of angles either passes or fails, and a failing set describes no figure at all.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The result holds for concave figures too, because the two triangle argument never used convexity.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A demonstration on one figure and a proof about every figure are different acts, and only one survives reshaping.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "An unfinished turn is a legal state whose gap measures exactly the missing angle.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The diagonal produces two triangles whose angles reassemble into the four original ones.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "tearCorner": [
+        "cornerA",
+        "cornerB",
+        "cornerC",
+        "cornerD"
+      ],
+      "chooseRoute": [
+        "tearing",
+        "twoTriangles"
+      ],
+      "drawDiagonal": [
+        "on",
+        "off"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setAngle": {
+          "max": 357,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "tearCorner": {
+          "max": 3,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "reshapeVertexX": {
+          "max": 20,
+          "min": 0,
+          "step": 0.5,
+          "integer": false
+        },
+        "reshapeVertexY": {
+          "max": 20,
+          "min": 0,
+          "step": 0.5,
+          "integer": false
+        }
+      },
+      "highlightTargets": [
+        "quadrilateral",
+        "cornerA",
+        "cornerB",
+        "cornerC",
+        "cornerD",
+        "meetingPoint",
+        "placedWedges",
+        "remainingGap",
+        "diagonal",
+        "triangleOne",
+        "triangleTwo",
+        "angleReadout",
+        "runningTotalReadout",
+        "gapReadout",
+        "predictionPad"
+      ],
+      "tearCornerOutcomes": {
+        "cornerA": "the first corner lifts away as a coloured wedge carrying its own measure, and the figure keeps its arc at that vertex",
+        "cornerB": "the second wedge lifts, and the running total on the meeting point climbs by that angle when it is placed",
+        "cornerC": "the third wedge lifts, and the gap readout shows how much of the turn is still open",
+        "cornerD": "the last wedge lifts, and placing it closes the turn exactly and the gap readout falls to zero"
+      },
+      "chooseRouteOutcomes": {
+        "tearing": "the tool accepts it as a demonstration for this figure and says plainly that it has to be repeated for any other figure",
+        "twoTriangles": "the tool accepts it as a proof for every quadrilateral, because the argument never used which quadrilateral was drawn"
+      },
+      "drawDiagonalOutcomes": {
+        "on": "one diagonal is drawn and the figure separates visibly into two triangles, each with its own angle sum shown",
+        "off": "the diagonal is removed and the quadrilateral is whole again with its four arcs intact"
+      }
+    },
+    "answer_key": {
+      "worked": "The four angles add to 360 degrees, because a diagonal splits any quadrilateral into two triangles of 180 each.",
+      "practice": "Computed per item at runtime from the drawn figure: the missing fourth angle, or whether a stated set of four angles can belong to a quadrilateral at all.",
+      "precision": "Torn corners are rotated with exact transform matrices so the measured angles do not drift during a drag. Angle sets are validated as exact sums.",
+      "ground_truth": "angleSum(vertices) = the four interior angles, computed from the points, which always total 360. missingAngle(three) = 360 minus their sum. isValidSet(four) = every angle strictly positive and the total exactly 360."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A stated set that does not sum to 360",
+        "tool_behaviour": "Rejected before any figure is drawn, with the shortfall or excess stated. The tool never renders a quadrilateral whose angles could not exist."
+      },
+      {
+        "case": "A non positive angle in a stated set",
+        "tool_behaviour": "Rejected with the reason on screen. A zero or negative angle is not a corner, so there is nothing to tear."
+      },
+      {
+        "case": "A concave quadrilateral",
+        "tool_behaviour": "Still sums to 360 and the tool allows it, with the reflex corner drawn as a reflex arc. Excluding it would suggest the result needs convexity."
+      },
+      {
+        "case": "A corner dragged away and back",
+        "tool_behaviour": "The torn corner keeps its exact measure throughout, so replacing it restores the figure exactly. No measure is recomputed from the dragged position."
+      },
+      {
+        "case": "Three corners placed and one missing",
+        "tool_behaviour": "The gap is shown and measured rather than the turn being closed automatically. An unfinished turn is a legal state and the size of the gap is informative."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 360,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'missing_angle', given:number[]} | {kind:'is_valid_set', angles:number[]} | {kind:'which_route'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showDiagonal": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Draw the diagonal that splits the figure into two triangles. Off until the second route."
+        },
+        "startingAngles": {
+          "type": "number[]",
+          "default": "[100, 80, 100, 80]",
+          "description": "The four interior angles the figure opens with, which must total exactly 360."
+        }
+      }
+    },
+    "constraints": [
+      "Torn corners keep their exact measures during the drag, rotated with exact transform matrices so no angle drifts by a fraction of a degree.",
+      "Angle sets that do not total exactly 360, or that contain a non positive angle, are rejected before a figure is drawn.",
+      "The turn is never closed automatically. A gap left by a missing corner is drawn and measured, because the gap is the evidence.",
+      "The two routes are held as separate arguments with separate state, so the student can compare them rather than seeing them merge.",
+      "The original figure can be reshaped at any time and the tool recomputes both routes, so a claim about all quadrilaterals is testable on the spot."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The quadrilateral, the meeting point, the torn corners, the total readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the quadrilateral is drawn with its corners untorn and the total HIDDEN. The class commits fill exactly, leave a gap or overlap, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Tear: the four corners come off and snap edge to edge at a common point, closing a full turn, and the readout lands on 360.",
+          "Two triangles: a diagonal splits the original into two triangles for 180 plus 180, and the figure is then reshaped to show which route survived."
+        ],
+        "done_when": "Beat 3 has been reached and the reshaped figure still gives 360 by the triangle route. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A quadrilateral with all four corners intact, an empty meeting point and no total shown, the predict pad open on 'Do you think the four angles will exactly fill a full turn, leave a gap or overlap?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The total is a test a set of angles either passes or fails, and a failing set describes no figure at all.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing any four angles can be drawn as a quadrilateral if the figure is squashed enough."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The result holds for concave figures too, because the two triangle argument never used convexity.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing the angle sum result only applies to figures that bulge outward everywhere."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A demonstration on one figure and a proof about every figure are different acts, and only one survives reshaping.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "A demonstration on one figure taken as a proof for all figures."
+            },
+            {
+              "slot": "ML4",
+              "tests": "An unfinished turn is a legal state whose gap measures exactly the missing angle.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Expecting the tool to complete the turn, so the missing corner is never measured."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The diagonal produces two triangles whose angles reassemble into the four original ones.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Angle sum recalled as 180 by carry over from triangles."
+            }
+          ]
+        },
+        "shows": "One worked item: the figure, the question, then the tearing or the triangle split and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 100, 80, 100 and 80; three angles with the fourth missing; an invalid set summing to 370; a concave figure; and the choice between the two routes.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its figure already built from the question's own angles."
+      },
+      "normal": {
+        "shows": "The figure, the meeting point, the total readout, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A reshapeable quadrilateral with all corners intact and every control live.",
+        "play_modes": [
+          "GAP HUNT: tear three corners only and predict the gap before the readout shows it.",
+          "BEND IT IN: drag a corner inward and check the total again with the reflex angle counted.",
+          "IMPOSSIBLE SET: type four angles the tool refuses, then say by how much they miss.",
+          "RESHAPE AND RETEST: reshape the figure three times and watch which of the two routes has to be redone."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Find the fourth angle of a quadrilateral from the other three"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge a claim about the angle total and about what a demonstration shows"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Find two equal angles of a quadrilateral from the other two"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge what each route to the angle total establishes"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Find an angle of a quadrilateral whose four angles are given as a ratio"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the two triangle argument for the angle total"
+            }
+          ]
+        },
+        "shows": "The item's own figure, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the closed turn or the triangle split that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, figure drawn, total hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Tap a corner to tear",
+        "feedback": "The torn corner's measure is printed on it, so the student can see that tearing moved the angle rather than changing it.",
+        "response": "That corner detaches carrying its exact angle measure and the figure keeps a notch where it was."
+      },
+      {
+        "trigger": "Drag a torn corner to the meeting point",
+        "feedback": "The running total of the placed angles is shown, so the turn closes as a sum rather than as a picture.",
+        "response": "It snaps edge to edge against whatever is already there."
+      },
+      {
+        "trigger": "Draw a diagonal",
+        "feedback": "The four original angles are shown distributed between the two triangles, so nothing is gained or lost by the cut.",
+        "response": "The quadrilateral splits into two triangles, each with its angle sum labelled."
+      },
+      {
+        "trigger": "Reshape the original quadrilateral",
+        "feedback": "The tearing route has to be redone while the triangle route holds unchanged, which is the difference between the two arguments.",
+        "response": "Both routes recompute for the new figure."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the closed turn open as the explanation; wrong replays the placement with the student's angle shown alongside the true one.",
+        "response": "The missing angle or the validity verdict is checked against the tool's own ground truth on the drawn figure."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "vertices",
+        "angles",
+        "tornCorners",
+        "placedCorners",
+        "placedTotal",
+        "gapRemaining",
+        "showDiagonal",
+        "triangleSums",
+        "routeChosen",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setAngles(list)",
+          "tearCorner(i)",
+          "placeCorner(i)",
+          "tearAll()",
+          "drawDiagonal(on)",
+          "reshape(vertices)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example reshaping the figure to a shape a child suggests and letting the triangle route hold."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setAngles(list)",
+        "tearCorner(i)",
+        "placeCorner(i)",
+        "tearAll()",
+        "drawDiagonal(on)",
+        "reshape(vertices)",
+        "chooseRoute(name)",
+        "predict(choice)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Angle Sum Folder",
+      "learn": "Learn · Angle Sum Folder",
+      "normal": "Free Play · Angle Sum Folder",
+      "practice": "Practice · Angle Sum Folder"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S3.T3.C15.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student shows the four angles fit together around a point, and chooses which of the two routes argues for every quadrilateral rather than for this one.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "95 plus 95 is 190.",
+              "190 plus 95 is 285.",
+              "285 plus 90 is 375.",
+              "375 minus 360 is 15.",
+              "The set overshoots the full turn by 15 degrees, so the corners would overlap.",
+              "No quadrilateral has those four angles, so there is nothing to draw."
+            ],
+            "answer": "Because they total 375 degrees, which is 15 more than a full turn",
+            "method": "Test a stated angle set against the total before any figure is drawn",
+            "category": "Edge Case",
+            "question": "A set of 95, 95, 95 and 90 degrees is typed in and the tool refuses to draw anything. Why?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Test a stated angle set against the total before any figure is drawn",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The total is a test a set of angles either passes or fails, and a failing set describes no figure at all.",
+            "difficulty": "Easy",
+            "misconception": "Believing any four angles can be drawn as a quadrilateral if the figure is squashed enough.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "A diagonal still cuts the figure into two triangles.",
+              "Each triangle still has an angle sum of 180 degrees.",
+              "180 plus 180 is 360.",
+              "The reflex corner is measured as a reflex angle and is one of the four.",
+              "So the total is unchanged by bending the figure inward."
+            ],
+            "answer": "Yes: the two triangles still give 360 degrees, with the inward corner read as a reflex angle",
+            "method": "Reason about the angle total of a concave quadrilateral",
+            "category": "Edge Case",
+            "question": "The figure is bent until one corner points inward. Do the four angles still add to 360 degrees?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Reason about the angle total of a concave quadrilateral",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The result holds for concave figures too, because the two triangle argument never used convexity.",
+            "difficulty": "Medium",
+            "misconception": "Believing the angle sum result only applies to figures that bulge outward everywhere.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Tearing measures the corners of the figure that was torn.",
+              "Reshaping the figure means the tearing has to be done again.",
+              "The diagonal route says any quadrilateral splits into two triangles.",
+              "Two triangles give 180 plus 180 whatever the figure looked like.",
+              "So the triangle route argues about all of them and the tearing route about one."
+            ],
+            "answer": "The two triangle route, because nothing in it depends on which quadrilateral was drawn",
+            "method": "Choose between a demonstration on one figure and an argument about all figures",
+            "category": "Conceptual",
+            "question": "The torn corners of this figure closed a full turn exactly. Which route shows the same thing for every quadrilateral, and why?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Choose between a demonstration on one figure and an argument about all figures",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A demonstration on one figure and a proof about every figure are different acts, and only one survives reshaping.",
+            "difficulty": "Medium",
+            "misconception": "A demonstration on one figure taken as a proof for all figures.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The placed corners are added as they land.",
+              "88 plus 104 is 192.",
+              "192 plus 61 is 253.",
+              "360 minus 253 is 107.",
+              "So the gap measures 107 degrees.",
+              "Closing it automatically would supply the very thing the student is meant to notice."
+            ],
+            "answer": "107 degrees, and it is left open because the size of the gap is the evidence",
+            "method": "Measure the gap left when one corner has not been placed",
+            "category": "Edge Case",
+            "question": "Three corners of 88, 104 and 61 degrees have been snapped round the meeting point and the fourth is still on the figure. What does the gap readout show, and why is it not closed automatically?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Measure the gap left when one corner has not been placed",
+              "mandatory_learn": true
+            },
+            "checkpoint": "An unfinished turn is a legal state whose gap measures exactly the missing angle.",
+            "difficulty": "Hard",
+            "misconception": "Expecting the tool to complete the turn, so the missing corner is never measured.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "A diagonal cuts the quadrilateral into two triangles, not one.",
+              "Each triangle contributes 180 degrees.",
+              "180 plus 180 is 360.",
+              "The six triangle angles are exactly the four original angles, with two of them split by the diagonal.",
+              "Nothing is gained or lost by the cut, so the total is 360 degrees."
+            ],
+            "answer": "It counts one triangle instead of two: the diagonal makes two, giving 360 degrees",
+            "method": "Explain why two triangles give 360 rather than 180",
+            "category": "Conceptual",
+            "question": "A student says a quadrilateral is made of triangles, so its angles add to 180 degrees. Where does that argument go wrong?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Explain why two triangles give 360 rather than 180",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The diagonal produces two triangles whose angles reassemble into the four original ones.",
+            "difficulty": "Hard",
+            "misconception": "Angle sum recalled as 180 by carry over from triangles.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "95 plus 85 is 180.",
+              "180 plus 110 is 290.",
+              "360 minus 290 is 70."
+            ],
+            "question": "Three corners of a quadrilateral measure 95, 85 and 110 degrees. What does the fourth measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the fourth angle of a quadrilateral from the other three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 70,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "70"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "120 plus 60 is 180.",
+              "180 plus 95 is 275.",
+              "360 minus 275 is 85."
+            ],
+            "question": "Three corners of a quadrilateral measure 120, 60 and 95 degrees. What does the fourth measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the fourth angle of a quadrilateral from the other three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 85,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "85"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "78 plus 102 is 180.",
+              "180 plus 64 is 244.",
+              "360 minus 244 is 116."
+            ],
+            "question": "Three corners of a quadrilateral measure 78, 102 and 64 degrees. What does the fourth measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the fourth angle of a quadrilateral from the other three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 116,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "116"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "135 plus 45 is 180.",
+              "180 plus 88 is 268.",
+              "360 minus 268 is 92."
+            ],
+            "question": "Three corners of a quadrilateral measure 135, 45 and 88 degrees. What does the fourth measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the fourth angle of a quadrilateral from the other three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 92,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "92"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "100 plus 70 is 170.",
+              "170 plus 95 is 265.",
+              "360 minus 265 is 95."
+            ],
+            "question": "Three corners of a quadrilateral measure 100, 70 and 95 degrees. What does the fourth measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the fourth angle of a quadrilateral from the other three"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 360,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 95,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "95"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal cuts a quadrilateral into two triangles.",
+              "Each of those triangles has an angle sum of 180 degrees.",
+              "180 plus 180 is 360."
+            ],
+            "question": "A student writes that the four angles of a quadrilateral add to 180 degrees. What went wrong?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about the angle total and about what a demonstration shows"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "One triangle was counted where the diagonal makes two, and two triangles give 360 degrees."
+                },
+                {
+                  "id": "B",
+                  "text": "Nothing: 180 degrees is the total for any figure with straight sides.",
+                  "misconception": "Carrying the triangle result across to every straight sided figure."
+                },
+                {
+                  "id": "C",
+                  "text": "The angles were measured on the outside of the figure instead of the inside.",
+                  "misconception": "Blaming the measurement for a total that was recalled rather than derived."
+                },
+                {
+                  "id": "D",
+                  "text": "The figure was drawn too small for the corners to be read.",
+                  "misconception": "Reading a wrong total as a drawing problem."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "One triangle was counted where the diagonal makes two, and two triangles give 360 degrees."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Tearing the corners settles the figure that was torn.",
+              "Reshaping the figure means the corners have to be torn again.",
+              "The diagonal argument never mentions which quadrilateral was drawn."
+            ],
+            "question": "The torn corners of one quadrilateral closed a full turn. What has that shown?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about the angle total and about what a demonstration shows"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "That every quadrilateral has an angle total of 360 degrees.",
+                  "misconception": "A demonstration on one figure taken as a proof for all figures."
+                },
+                {
+                  "id": "B",
+                  "text": "That this figure has an angle total of 360 degrees, with the general claim still to be argued."
+                },
+                {
+                  "id": "C",
+                  "text": "That the four angles of this figure are all equal.",
+                  "misconception": "Reading a closed turn as a statement about the individual corners."
+                },
+                {
+                  "id": "D",
+                  "text": "That this figure must be a parallelogram.",
+                  "misconception": "Reading a total that holds for every quadrilateral as a family test."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "That this figure has an angle total of 360 degrees, with the general claim still to be argued."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal still splits a concave quadrilateral into two triangles.",
+              "Two triangles still give 180 plus 180.",
+              "The inward corner is read as a reflex angle and counted like any other."
+            ],
+            "question": "One corner of the figure is dragged inward until it points into the shape. What happens to the total?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about the angle total and about what a demonstration shows"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It drops below 360 degrees, because one corner now points the wrong way.",
+                  "misconception": "Believing a reflex corner subtracts from the total."
+                },
+                {
+                  "id": "B",
+                  "text": "The tool refuses the figure, because a quadrilateral cannot be bent inward.",
+                  "misconception": "Expecting concave figures to be excluded from the result."
+                },
+                {
+                  "id": "C",
+                  "text": "It stays 360 degrees, with the inward corner read as a reflex angle."
+                },
+                {
+                  "id": "D",
+                  "text": "It rises above 360 degrees, because the reflex angle is larger than a right angle.",
+                  "misconception": "Reading the size of one angle as a change in the total."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It stays 360 degrees, with the inward corner read as a reflex angle."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The tool checks the total before it draws anything.",
+              "A set that misses 360 describes no quadrilateral at all.",
+              "Drawing it would show a figure whose corners do not close."
+            ],
+            "question": "Why does the tool refuse a typed angle set before drawing rather than drawing it and marking it wrong?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about the angle total and about what a demonstration shows"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the tool can only draw angles it has drawn before.",
+                  "misconception": "Reading a mathematical refusal as a limit of the drawing."
+                },
+                {
+                  "id": "B",
+                  "text": "Because the tearing animation would take too long for such a set.",
+                  "misconception": "Offering a fact about the animation in place of a fact about the figure."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the fourth angle has to be worked out by the student first.",
+                  "misconception": "Treating a refusal as a rule about the order of the task."
+                },
+                {
+                  "id": "D",
+                  "text": "Because a set that misses 360 degrees describes no quadrilateral, so there is nothing honest to draw."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because a set that misses 360 degrees describes no quadrilateral, so there is nothing honest to draw."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "Every quadrilateral splits into two triangles along a diagonal.",
+              "Each triangle contributes 180 degrees.",
+              "180 plus 180 is 360, whatever the figure looks like."
+            ],
+            "question": "The two triangle argument works for a quadrilateral nobody has drawn yet.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge a claim about the angle total and about what a demonstration shows"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: it never mentions which figure was drawn"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "88 plus 112 is 200.",
+              "360 minus 200 is 160.",
+              "That 160 degrees is shared equally between the two remaining angles.",
+              "160 divided by 2 is 80."
+            ],
+            "question": "Two angles of a quadrilateral are 88 and 112 degrees, and the other two are equal to each other. What does each of those two measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find two equal angles of a quadrilateral from the other two"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 80,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "80"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "105 plus 65 is 170.",
+              "360 minus 170 is 190.",
+              "That 190 degrees is shared equally between the two remaining angles.",
+              "190 divided by 2 is 95."
+            ],
+            "question": "Two angles of a quadrilateral are 105 and 65 degrees, and the other two are equal to each other. What does each of those two measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find two equal angles of a quadrilateral from the other two"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 95,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "95"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "140 plus 70 is 210.",
+              "360 minus 210 is 150.",
+              "That 150 degrees is shared equally between the two remaining angles.",
+              "150 divided by 2 is 75."
+            ],
+            "question": "Two angles of a quadrilateral are 140 and 70 degrees, and the other two are equal to each other. What does each of those two measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find two equal angles of a quadrilateral from the other two"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 75,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "75"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "96 plus 84 is 180.",
+              "360 minus 180 is 180.",
+              "That 180 degrees is shared equally between the two remaining angles.",
+              "180 divided by 2 is 90."
+            ],
+            "question": "Two angles of a quadrilateral are 96 and 84 degrees, and the other two are equal to each other. What does each of those two measure?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find two equal angles of a quadrilateral from the other two"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 90,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "90"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "118 plus 102 is 220.",
+              "360 minus 220 is 140.",
+              "That 140 degrees is shared equally between the two remaining angles.",
+              "140 divided by 2 is 70."
+            ],
+            "question": "Two angles of a quadrilateral are 118 and 102 degrees, and the other two are equal to each other. Each of those two measures ___ degrees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find two equal angles of a quadrilateral from the other two"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "70"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "70"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The tearing used the measures of the figure that was torn.",
+              "A reshaped figure has different measures and has to be torn again.",
+              "Only the two triangle argument covers a figure that has not been drawn."
+            ],
+            "question": "Once the corners of one quadrilateral have been torn and closed a full turn, the same has been shown for every quadrilateral.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what each route to the angle total establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: tearing settles the torn figure only"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "A concave figure still splits into two triangles along a diagonal.",
+              "So its four angles still total 360 degrees.",
+              "A set that totals more than that describes no quadrilateral, concave or not."
+            ],
+            "question": "A set of four angles totalling more than 360 degrees can still be drawn if the figure is made concave.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what each route to the angle total establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: concave figures total 360 degrees as well"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "The corner is moved by an exact transform, not remeasured from its new position.",
+              "So the wedge that lands carries the angle that was torn.",
+              "That is what makes the closed turn a fair test."
+            ],
+            "question": "A torn corner keeps its exact measure while it is dragged to the meeting point.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what each route to the angle total establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the torn corner carries its exact measure"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The gap measures exactly the corner that has not been placed.",
+              "Closing it would supply that measure instead of showing it.",
+              "An unfinished turn is a legal state with something to read."
+            ],
+            "question": "Three corners are placed and the fourth is still on the figure. Why does the tool leave the gap open?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what each route to the angle total establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the tool cannot rotate the last wedge into place.",
+                  "misconception": "Reading a deliberate design as a limitation."
+                },
+                {
+                  "id": "B",
+                  "text": "Because three corners are enough to settle the total.",
+                  "misconception": "Believing the total can be read without the fourth corner."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the last corner belongs to a different triangle.",
+                  "misconception": "Inventing a distinction between the corners of one figure."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the gap measures the missing corner, and closing it would hand over the very thing to be noticed."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because the gap measures the missing corner, and closing it would hand over the very thing to be noticed."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Every quadrilateral has a diagonal that splits it into two triangles.",
+              "Every triangle has an angle sum of 180 degrees.",
+              "Neither of those facts mentions the figure on screen."
+            ],
+            "question": "What makes the two triangle route an argument about every quadrilateral rather than about this one?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge what each route to the angle total establishes"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because every step of it holds for any quadrilateral, so the drawn figure is never used."
+                },
+                {
+                  "id": "B",
+                  "text": "Because it uses a diagonal, and diagonals are longer than sides.",
+                  "misconception": "Offering a fact about the drawing in place of the structure of the argument."
+                },
+                {
+                  "id": "C",
+                  "text": "Because it was demonstrated after the tearing route.",
+                  "misconception": "Reading the order of the beats as the reason one route is general."
+                },
+                {
+                  "id": "D",
+                  "text": "Because it gives the same answer as the tearing route did.",
+                  "misconception": "Treating agreement between two routes as a proof of generality."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Because every step of it holds for any quadrilateral, so the drawn figure is never used."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The parts stand for the four angles, and the angles add to 360 degrees.",
+              "2 plus 3 is 5.",
+              "5 plus 4 is 9.",
+              "9 plus 6 is 15.",
+              "360 divided by 15 is 24.",
+              "24 times 6 is 144."
+            ],
+            "question": "The four angles of a quadrilateral are in the ratio 2 to 3 to 4 to 6. What is the largest of them, in degrees?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an angle of a quadrilateral whose four angles are given as a ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 144,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "144"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The parts stand for the four angles, and the angles add to 360 degrees.",
+              "1 plus 2 is 3.",
+              "3 plus 3 is 6.",
+              "6 plus 4 is 10.",
+              "360 divided by 10 is 36.",
+              "36 times 4 is 144."
+            ],
+            "question": "The four angles of a quadrilateral are in the ratio 1 to 2 to 3 to 4. What is the largest of them, in degrees?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an angle of a quadrilateral whose four angles are given as a ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 144,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "144"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The parts stand for the four angles, and the angles add to 360 degrees.",
+              "3 plus 4 is 7.",
+              "7 plus 5 is 12.",
+              "12 plus 6 is 18.",
+              "360 divided by 18 is 20.",
+              "20 times 6 is 120."
+            ],
+            "question": "The four angles of a quadrilateral are in the ratio 3 to 4 to 5 to 6. What is the largest of them, in degrees?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an angle of a quadrilateral whose four angles are given as a ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 120,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "120"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "70 plus 130 is 200.",
+              "200 plus 65 is 265.",
+              "360 minus 265 is 95.",
+              "So the four angles are 65 degrees; 70 degrees; 95 degrees; 130 degrees."
+            ],
+            "question": "Three angles of a quadrilateral are 70, 130 and 65 degrees. Work out the fourth, then put all four in order, smallest first.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an angle of a quadrilateral whose four angles are given as a ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "65 degrees",
+                  "70 degrees",
+                  "95 degrees",
+                  "130 degrees"
+                ]
+              }
+            },
+            "final_answer": "65 degrees, 70 degrees, 95 degrees, 130 degrees"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The four angles of any quadrilateral add to 360 degrees.",
+              "48 plus 132 is 180.",
+              "180 plus 96 is 276.",
+              "360 minus 276 is 84.",
+              "So the four angles are 48 degrees; 84 degrees; 96 degrees; 132 degrees."
+            ],
+            "question": "Three angles of a quadrilateral are 48, 132 and 96 degrees. Work out the fourth, then put all four in order, smallest first.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an angle of a quadrilateral whose four angles are given as a ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "48 degrees",
+                  "84 degrees",
+                  "96 degrees",
+                  "132 degrees"
+                ]
+              }
+            },
+            "final_answer": "48 degrees, 84 degrees, 96 degrees, 132 degrees"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal splits any quadrilateral into two triangles.",
+              "Two triangles give 180 plus 180, and that argument never names the figure."
+            ],
+            "question": "In one sentence, say why the angle total of a quadrilateral is 360 degrees for every such figure.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the two triangle argument for the angle total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "a diagonal splits it into two triangles of 180 degrees each",
+                  "every quadrilateral cuts into two triangles, and two triangles give 360",
+                  "the two triangle argument works for any figure"
+                ]
+              }
+            },
+            "final_answer": "A diagonal splits it into two triangles of 180 degrees each"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal splits any quadrilateral into two triangles.",
+              "Two triangles give 180 plus 180, and that argument never names the figure."
+            ],
+            "question": "A classmate says the corners fitted round a point once, so it works for every quadrilateral. Say what argument would actually cover every one.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the two triangle argument for the angle total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "a diagonal splits it into two triangles of 180 degrees each",
+                  "every quadrilateral cuts into two triangles, and two triangles give 360",
+                  "the two triangle argument works for any figure"
+                ]
+              }
+            },
+            "final_answer": "A diagonal splits it into two triangles of 180 degrees each"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal splits any quadrilateral into two triangles.",
+              "Two triangles give 180 plus 180, and that argument never names the figure."
+            ],
+            "question": "Complete the sentence: the four angles of any quadrilateral add to 360 degrees because ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the two triangle argument for the angle total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "a diagonal splits it into two triangles of 180 degrees each",
+                  "every quadrilateral cuts into two triangles, and two triangles give 360",
+                  "the two triangle argument works for any figure"
+                ]
+              }
+            },
+            "final_answer": "A diagonal splits it into two triangles of 180 degrees each"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal splits any quadrilateral into two triangles.",
+              "Two triangles give 180 plus 180, and that argument never names the figure."
+            ],
+            "question": "Which of these hold for every quadrilateral? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the two triangle argument for the angle total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the four angles add to 180 degrees",
+                  "misconception": "Angle sum recalled as 180 by carry over from triangles."
+                },
+                {
+                  "id": "B",
+                  "text": "the result fails once a corner is bent inward",
+                  "misconception": "Believing the result needs the figure to bulge outward everywhere."
+                },
+                {
+                  "id": "C",
+                  "text": "the four angles add to 360 degrees"
+                },
+                {
+                  "id": "D",
+                  "text": "a diagonal splits it into two triangles"
+                },
+                {
+                  "id": "E",
+                  "text": "an angle set that misses 360 degrees describes no such figure"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the four angles add to 360 degrees; a diagonal splits it into two triangles; an angle set that misses 360 degrees describes no such figure"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A diagonal splits any quadrilateral into two triangles.",
+              "Two triangles give 180 plus 180, and that argument never names the figure."
+            ],
+            "question": "Which of these are true about the two routes to the angle total? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the two triangle argument for the angle total"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the two routes are the same argument written twice",
+                  "misconception": "Missing that one route is about a figure and the other about a family."
+                },
+                {
+                  "id": "B",
+                  "text": "tearing settles the figure that was torn"
+                },
+                {
+                  "id": "C",
+                  "text": "the two triangle route survives reshaping the figure"
+                },
+                {
+                  "id": "D",
+                  "text": "the two triangle route never uses the measures on screen"
+                },
+                {
+                  "id": "E",
+                  "text": "tearing one figure proves the result for all figures",
+                  "misconception": "A demonstration on one figure taken as a proof for all figures."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "tearing settles the figure that was torn; the two triangle route survives reshaping the figure; the two triangle route never uses the measures on screen"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "detaches that corner carrying its exact angle measure",
+        "control": "Tap a corner to tear"
+      },
+      {
+        "effect": "snaps it edge to edge and raises the running total",
+        "control": "Drag a torn corner to the meeting point"
+      },
+      {
+        "effect": "splits the figure into two triangles, each with its angle sum labelled",
+        "control": "Draw a diagonal"
+      },
+      {
+        "effect": "changes the figure so both routes can be tested again",
+        "control": "Reshape the original quadrilateral"
+      },
+      {
+        "effect": "commits a justification that is graded separately from the total",
+        "control": "Choose which route proves it"
+      },
+      {
+        "effect": "checks the missing angle or the validity verdict and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the total while a prediction is still open, and never close the turn automatically. An automatic close would remove the only thing the student is meant to notice.",
+      "scene": "The quadrilateral with arc marked corners on one side and a meeting point on the other. A torn corner is a coloured wedge carrying its measure. Placed wedges fan out from the meeting point in the primary accent, and the remaining gap is drawn in the second accent until it closes.",
+      "layout": "Figure left and meeting point right on a wide frame, figure above and meeting point below on a 390 px frame. The total readout sits beside the meeting point at both widths.",
+      "readouts": [
+        "The four interior angles, always on screen",
+        "The running total of the placed corners, live",
+        "The gap still to be filled, whenever the turn is incomplete"
+      ],
+      "animations": [
+        "Tear: the wedge lifts off the figure over 200 ms leaving a visible notch, so the angle is seen to move rather than to be copied.",
+        "Snap: a dragged wedge rotates into contact over 160 ms and the running total ticks, so the turn closes as an accumulating sum.",
+        "Diagonal cut: the figure separates into two triangles over 280 ms with the four original angles distributed between them, which is the proof in one gesture."
+      ],
+      "scale_rule": "The figure and the meeting point are scaled so a wedge stays at least 44 px across at its arc; the panel splits rather than either half shrinking below that."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The corners have to be seen closing a full turn before the diagonal argument is offered, because the tearing is what makes the total believable and the diagonal is then needed only to make it general"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "The four interior angles of any quadrilateral add to 360 degrees",
+      "One diagonal cuts any quadrilateral into two triangles",
+      "Each of those triangles has an angle sum of 180 degrees, and together they carry exactly the four original angles",
+      "A set of four angles that does not total 360 degrees belongs to no quadrilateral at all"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the angles out of the question text and set them, rejecting any set that does not total exactly 360 or that contains a non positive value. If the question gives three angles, compute the fourth and build the figure from all four. The figure drawn must carry every angle the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "angles, the four interior angles",
+        "showDiagonal, on when the question is about the triangle route",
+        "tornCorners, when the question freezes a part torn state"
+      ],
+      "sceneless_rule": "A general claim with no angles in it ('why is the triangle route stronger than the tearing route?') has nothing to tear. Render an authored, self consistent case that exhibits the claim, in this tool one figure torn and closed beside the same figure reshaped and split by a diagonal, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "angles",
+        "type": "number[]",
+        "range": "four positive angles totalling exactly 360",
+        "affects": "the shape of the figure and the size of every torn wedge",
+        "default": [
+          100,
+          80,
+          100,
+          80
+        ]
+      },
+      {
+        "name": "showDiagonal",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the two triangle route is drawn",
+        "default": false
+      },
+      {
+        "name": "tornCorners",
+        "type": "number[]",
+        "range": "any subset of the four corner indices",
+        "affects": "which wedges are off the figure and available to place",
+        "default": []
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast an auto tear works round the figure",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S11.T11.C46",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the four angles and say whether they will fill a turn, leave a gap or overlap. 2. Tap a corner to tear it off. 3. Drag the torn corner to the meeting point and read the running total. 4. Repeat until all four corners are placed and the gap closes. 5. Draw a diagonal and name the two triangles it makes. 6. Reshape the original quadrilateral and see which route still works without being redone. 7. Choose the route that proves it for every quadrilateral and say why. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S11.T11.C46.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S11.T11.C46.2D1', toolKey: 'angle_sum_folder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S11.T11.C46.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

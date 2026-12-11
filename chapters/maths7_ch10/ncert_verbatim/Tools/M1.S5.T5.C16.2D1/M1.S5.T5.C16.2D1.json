@@ -1,0 +1,412 @@
+{
+ "toolId": "M1.S5.T5.C16.2D1",
+ "toolKey": "carrom-strike-line",
+ "title": "Carrom Strike Line",
+ "titleType": "simulation",
+ "subtype": "simulation",
+ "conceptId": "M1.S5.T5.C16",
+ "conceptIds": [
+  "M1.S5.T5.C16"
+ ],
+ "objectiveIds": [
+  "M1.S3.T3.O3",
+  "M1.S3.T3.O4",
+  "M1.S3.T3.O5"
+ ],
+ "description": "A carrom coin sits at 0 on a number line from -12 to 12. A strike moves it right (a positive movement) or left (a negative movement), and its final position is P = a + b. Five book questions: where the coin stops after two strikes, the missing second strike, a long chain of strikes, and two of the book's jump pictures where the sizes of a and b are compared. The child taps or drags on the line (or uses the - and + buttons) to place the coin, then Check; the coin then travels its real jumps.",
+ "context": "CBSE Class 7, NCERT Ganita Prakash Part 2, Chapter 2 'Operations with Integers', section 2.1 'Carrom Coin Integers' (pp. 25 to 27). Chapter id cbse_eng_maths7_ch10.",
+ "teachingNotes": [
+  "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+  "Right is positive, left is negative: every movement is an integer with a sign, and P = a + b.",
+  "On a missing strike (q2) the target flag shows where the coin must stop; the child sets b and watches the orange jump land.",
+  "On the figures (q4, q5) the line shows only 0, -ve and +ve, as in the book: the child compares the jump sizes by where P lands."
+ ],
+ "placement": {
+  "beat": "Practice",
+  "where": "Topic M1.S3.T3, after the carrom coin recap: the class has seen two strikes add as P = a + b."
+ },
+ "modes": {
+  "order": [],
+  "note": "No modes: intro, the questions, Finish."
+ },
+ "flow": {
+  "screens": [
+   "intro",
+   "play",
+   "done"
+  ],
+  "doneWhen": "Every question is closed (right, or revealed after two tries) and the student presses Finish.",
+  "finish": "Finish on the last question opens the celebration with stars from first-try answers; Play again restarts.",
+  "session": "sessionSize questions (default 5), drawn from the bank by a seeded deck, closest to the current level (Easy/Medium/Hard) first.",
+  "tries": "Two tries: a 1st miss says 'Not yet.' with a reason; a 2nd miss reveals the answer.",
+  "surface": "integer: tap or drag on the line, or the - and + buttons beside the answer box. option-label: three option chips for a figure."
+ },
+ "sharedState": {
+  "note": "Exactly what getState() returns and what rides every {type:'state'} emit. Numbers are plain integers; the screen shows the minus as U+2212. The asked quantity is null until the question closes.",
+  "fields": {
+   "screen": "'intro' | 'play' | 'done'",
+   "currentQuestion": "index of the open step (0 based)",
+   "questionKind": "'final' | 'second' | 'chain' | 'fig'",
+   "currentQuestionText": "the question in English",
+   "level": "'Easy' | 'Medium' | 'Hard'",
+   "truth": "the answer as text, NULL while the question is open",
+   "checked": "the question is closed",
+   "revealed": "closed by a reveal",
+   "tries": "misses so far on this step (0 or 1)",
+   "chosen": "the child's current pick as text",
+   "hintRung": "0, 1 or 2",
+   "a": "the first movement (final, second), else null",
+   "b": "final: the second movement; second: the child's pick until closed, then the answer; else null",
+   "P": "second: the target; final/chain: the final position, null until closed",
+   "prediction": "final/chain: where the child put the coin",
+   "landing": "second: where the coin stops with the child's b",
+   "strikes": "the movements in order; second: [a, null] until closed",
+   "cardIndex": "same as currentQuestion",
+   "figure": "fig: the book's figure number",
+   "values": "the given numbers (empty for a figure)",
+   "visibleNumbers": "the numbers on screen in the question",
+   "options": "fig: the three option labels",
+   "score": "right on either try",
+   "firstTry": "right on the first try",
+   "correctFirstTry": "same as firstTry",
+   "itemsAnswered": "closed steps",
+   "results": "per step: 'right' | 'revealed' | null",
+   "points": "points shown in the header (floored at 0)",
+   "solutionLines": "the worked lines, [] until the question closes",
+   "finished": "Finish was pressed",
+   "total": "session size",
+   "walkthrough": "{active, mode, index, total, complete}",
+   "lastAnswerCorrect": "true/false after a check, null before",
+   "toolId": "the tool id",
+   "toolKey": "'carrom-strike-line'",
+   "mediaId": "same as toolId",
+   "mode": "'practice' (constant)",
+   "lang": "'en' | 'hi' | 'gu'",
+   "total_items": "same as total",
+   "names": "[] (unused)"
+  }
+ },
+ "agentControl": {
+  "postmessage": {
+   "in": "{type:'command', id, method, args}",
+   "out": [
+    "{type:'ready', toolId, toolKey}",
+    "{type:'state', state}",
+    "{type:'event', name, detail}",
+    "{type:'response', id, result}"
+   ],
+   "note": "The tool emits ready on mount; every windowMethod is a command method and args are positional."
+  },
+  "operator_note": "The student operates every step: places the coin, sets b or picks an option, presses Check, Next and Finish.",
+  "windowMethods": [
+   "getState() - returns the shared state and emits it; args: none",
+   "gotoStep(index) - opens that question (absolute); a closed one opens closed; args: index in validIds.stepIndex",
+   "next() - opens the next question; args: none",
+   "prev() - opens the previous question; args: none",
+   "reveal() - closes the open question and shows its answer; args: none",
+   "select(value) - sets the pick: an integer for final/chain (the stop) or second (b), or an option for fig; args: value in validIds.select",
+   "submit() - checks the pick (Check); args: none",
+   "reset() - starts the questions again from step 0; args: none",
+   "start() - leaves the intro (or restarts after Finish); args: none",
+   "hint() - the next hint rung; after the question closes it toggles the working card; args: none",
+   "say(text) - shows text in the message pill; args: text, a short string",
+   "highlight(target) - rings a part of the screen for 2.6 s; args: target in validIds.highlightTargets",
+   "finish() - ends the activity and emits finished once; args: none",
+   "setLang(lang) - switches the language; args: lang in validIds.langs",
+   "setParam(key, value) - 'muted' turns sound off or on; args: key 'muted', value true or false"
+  ],
+  "hostMethods": []
+ },
+ "agentInstructions": {
+  "teacherToolInstruction": "The student drives this tool. To move to a question use the absolute gotoStep(index), never next() where an index works. Ask a question, not the answer: 'Which way does a negative strike move the coin?', 'Where is P compared with 0?'. Read numbers only from getState(): truth and solutionLines are null or empty until the question closes, so never state an answer before it closes. Use highlight('line') to point at the carrom line and highlight('check') at Check."
+ },
+ "studentControls": [
+  {
+   "control": "Tap or drag on the carrom line",
+   "effect": "final/chain: puts the dashed coin where the child thinks it stops; second: sets b so the orange jump ends there"
+  },
+  {
+   "control": "- and + buttons beside the answer box",
+   "effect": "one less or one more (the tap alternative to the line)"
+  },
+  {
+   "control": "Option chips (figures)",
+   "effect": "picks 'Jump a is longer', 'Jump b is longer' or 'Same size'"
+  },
+  {
+   "control": "Check",
+   "effect": "grades the pick; right or the 2nd miss closes the question and the coin travels its jumps"
+  },
+  {
+   "control": "? (hint)",
+   "effect": "hint rung 1, then 2 (the first costs 50 points once); after closing, toggles the working card"
+  },
+  {
+   "control": "Step dots",
+   "effect": "open that question"
+  },
+  {
+   "control": "Next",
+   "effect": "opens the next question after this one closes"
+  },
+  {
+   "control": "Finish",
+   "effect": "on the last question: ends the activity and shows the stars"
+  },
+  {
+   "control": "Play again",
+   "effect": "restarts"
+  },
+  {
+   "control": "Sound and Home icons",
+   "effect": "sound on or off; Home goes back to the intro"
+  },
+  {
+   "control": "Start",
+   "effect": "leaves the intro"
+  }
+ ],
+ "validIds": {
+  "modes": [],
+  "langs": [
+   "en",
+   "hi",
+   "gu"
+  ],
+  "operatorModes": [
+   "ai",
+   "student"
+  ],
+  "stepIndex": "0 to sessionSize minus 1",
+  "select": {
+   "final": "an integer -12 to 12 (the stop)",
+   "chain": "an integer -12 to 12 (the stop)",
+   "second": "an integer b with -12 <= a + b <= 12",
+   "fig": [
+    "a",
+    "b",
+    "eq",
+    0,
+    1,
+    2,
+    "Jump a is longer",
+    "Jump b is longer",
+    "Same size"
+   ]
+  },
+  "highlightTargets": [
+   "check",
+   "line",
+   "answer",
+   "next"
+  ],
+  "judgedKeys": [
+   "chosen"
+  ],
+  "numericDomains": {
+   "stop": {
+    "min": -12,
+    "max": 12,
+    "step": 1,
+    "integer": true
+   },
+   "b": {
+    "min": -24,
+    "max": 24,
+    "step": 1,
+    "integer": true,
+    "note": "held so the coin stays on the line"
+   }
+  }
+ },
+ "answerKey": {
+  "worked": "final: P = a + b. second: b = P - a. chain: P = the sum of the movements. fig: compare the sizes of a and b; the longer jump decides the side of 0 where P lands.",
+  "ground_truth": "answerFor(row) in the tsx: second -> v[1] - v[0]; fig -> 'a' if |a| > |b|, 'b' if |b| > |a|, else 'eq'; otherwise sum(v).",
+  "practice": "exact integer equality for final/second/chain; the picked option index must name the answer for fig.",
+  "note": "q1 = -2, q2 = 9, q3 = -5, q4 = Jump b is longer, q5 = Same size."
+ },
+ "answerSurface": {
+  "shapes": [
+   "integer",
+   "option-label"
+  ],
+  "integerRange": {
+   "min": -12,
+   "max": 16
+  },
+  "needsScene": true,
+  "optionLabels": [
+   "Jump a is longer",
+   "Jump b is longer",
+   "Same size"
+  ],
+  "note": "integer: there is no keypad; the answer box is set by tapping or dragging on the carrom line, or with the - and + buttons (each a tap). For 'second' the box holds b and the range is held so the coin stays on -12 to 12 (q2: -8 to 16). option-label: the three figure chips. The figures need the scene (the jump picture)."
+ },
+ "precision": {
+  "displayDecimals": 0,
+  "tolerance": 0,
+  "note": "integers only; equality is exact"
+ },
+ "events": [
+  {
+   "name": "ready",
+   "when": "mounted",
+   "detail": "{ toolId, toolKey }"
+  },
+  {
+   "name": "answer_checked",
+   "when": "Check grades a pick",
+   "detail": "{ index, id, kind, correct, answer, attempt }"
+  },
+  {
+   "name": "answer_correct",
+   "when": "the pick was right",
+   "detail": "{ index, id, kind, firstTry }"
+  },
+  {
+   "name": "answer_incorrect",
+   "when": "the pick did not match",
+   "detail": "{ index, id, kind, attempt }"
+  },
+  {
+   "name": "solution_revealed",
+   "when": "2nd miss or reveal()",
+   "detail": "{ index, id, answer, steps }"
+  },
+  {
+   "name": "step_done",
+   "when": "a question closes (progress only)",
+   "detail": "{ index, id, kind, outcome, firstTry }"
+  },
+  {
+   "name": "bank_done",
+   "when": "every step is closed (progress only, not terminal)",
+   "detail": "{ score, total, points }"
+  },
+  {
+   "name": "reset",
+   "when": "reset or Home",
+   "detail": "{}"
+  },
+  {
+   "name": "finished",
+   "when": "Finish is pressed; TERMINAL, once",
+   "detail": "{ toolId, doneId, score, firstTry, total, points, stars, results }"
+  }
+ ],
+ "terminalEvent": {
+  "name": "finished",
+  "doneId": "M1.S5.T5.C16.2D1.DONE",
+  "emittedOnce": true,
+  "firedBy": "the student pressing Finish",
+  "note": "Guarded by a one-shot ref that only reset re-arms. Never 'completed'."
+ },
+ "mathFacts": [
+  "Right is positive and left is negative; a movement is an integer with a sign (NCERT p.25 to 26).",
+  "Final position P = a + b for two strikes from 0 (NCERT p.25).",
+  "5 + (-7) = -2 (NCERT p.26).",
+  "-4 + b = 5 gives b = 9 (NCERT p.26 Q1).",
+  "1 + (-2) + 3 + (-4) + ... + (-10) = -5: the stops are 1, -1, 2, -2, 3, -3, 4, -4, 5, -5 (NCERT p.27 Q2).",
+  "Figure 1 (p.27): a right, b left, P left of 0, so b has the greater size. Figure 3: a left, b right, P back at 0, so the sizes are equal."
+ ],
+ "imagePrompts": {},
+ "props": {
+  "defaults": {
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "final",
+     "v": [
+      5,
+      -7
+     ],
+     "d": 0,
+     "q": "Suppose the first strike moves the coin rightward by 5 units from 0, and the second strike leftward by 7 units. What is the final position of the coin?"
+    },
+    {
+     "id": "q2",
+     "kind": "second",
+     "v": [
+      -4,
+      5
+     ],
+     "d": 1,
+     "q": "If the first movement is -4 and the final position is 5, what is the second movement?"
+    },
+    {
+     "id": "q3",
+     "kind": "chain",
+     "v": [
+      1,
+      -2,
+      3,
+      -4,
+      5,
+      -6,
+      7,
+      -8,
+      9,
+      -10
+     ],
+     "d": 2,
+     "q": "If there are multiple strikes causing movements in the order 1, -2, 3, -4, ..., -10, what is the final position of the coin?"
+    },
+    {
+     "id": "q4",
+     "kind": "fig",
+     "fig": 1,
+     "v": [
+      3,
+      -5
+     ],
+     "d": 0,
+     "q": "Figure 1: what can you conclude about the magnitudes of a and b compared to each other, and what are their directions? Remember to start from 0."
+    },
+    {
+     "id": "q5",
+     "kind": "fig",
+     "fig": 3,
+     "v": [
+      -4,
+      4
+     ],
+     "d": 1,
+     "q": "Figure 3: what can you conclude about the magnitudes of a and b compared to each other, and what are their directions? Remember to start from 0."
+    }
+   ],
+   "sessionSize": 5
+  }
+ },
+ "notes": [
+  "Built new for live plan v58 on the no-modes Number Play shell of M1.S1.T1.C3.2D1.",
+  "Left out: p.25 '4 + 3 = 7' (routine, same tap-the-stop interaction as q1); p.27 Figure 2 (the mirror of Figure 1, same interaction); the 'write a formula P = a + b' prompts (shown in the sentence strip, not gradable).",
+  "The plan's 'six cards' are cut to five per the user's at-most-5 rule; predictions are the placed coin."
+ ],
+ "ncertCoverage": [
+  {
+   "item": "p.26 first strike rightward 5, second leftward 7: final position?",
+   "where": "q1 (final)",
+   "answer": "-2"
+  },
+  {
+   "item": "p.26 Q1 first movement -4, final position 5: second movement?",
+   "where": "q2 (second)",
+   "answer": "9"
+  },
+  {
+   "item": "p.27 Q2 movements 1, -2, 3, -4, ..., -10: final position?",
+   "where": "q3 (chain)",
+   "answer": "-5"
+  },
+  {
+   "item": "p.27 Try This, Figure 1: compare the magnitudes of a and b",
+   "where": "q4 (fig)",
+   "answer": "b has the greater magnitude; a right, b left"
+  },
+  {
+   "item": "p.27 Try This, Figure 3: compare the magnitudes of a and b",
+   "where": "q5 (fig)",
+   "answer": "equal magnitudes; a left, b right, P = 0"
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+{
+  "toolId": "M3.S6.T6.C19.2D1",
+  "toolKey": "tool_magic_square_builder",
+  "title": "Magic Square Builder",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M3.S6.T6.C19",
+  "conceptIds": [
+    "M3.S6.T6.C16",
+    "M3.S6.T6.C17",
+    "M3.S6.T6.C18",
+    "M3.S6.T6.C19"
+  ],
+  "objectiveIds": [
+    "O15",
+    "O16",
+    "O17",
+    "O18"
+  ],
+  "description": "Magic Square Builder. One idea: the magic sum 15, the centre 5 and the middle places of 1 and 9 fix a 3 × 3 magic square; adding to or multiplying every cell keeps it magic. A 3 × 3 grid with live sums on all eight lines (green at the magic sum, red once a line can no longer reach it), a tray of tiles, rotate and reflect buttons, Yes / No, number chips, change chips and a keypad. No modes: an intro (the key's square with its eight sums), then the session's questions, one step each, on the difficulty ladder, then Finish. The authored pool is the book's items: the other centres, 9 in a corner, completing a square, all 8 squares (Q1), 2 to 10 (Q2), +1 and doubling with the new magic sum typed (Q3) and 9 to 17 (Q5), plus (authored fallback only) the magic sum, centre 9, centre 1, 1 in a corner, the other positions of 1 and 9, and other operations (Q4).",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.3 'Some Explorations in Grids', the magic square part (book file gegp106.pdf, pp.134-136, from the definition to 'Generalising a 3 × 3 Magic Square', which belongs to the next slot) and its Figure it Out Q1 to Q5. Plan cbse_eng_maths7_ch6 v51, topic M3.S6.T6 'Making a 3 × 3 Magic Square', the one Doer tool of the topic, placed at its end after the concept has been taught, worked and watched.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: a magic square is built, all 8 versions are found and two transforms are predicted correctly (the finished event's detail carries doneWhen: squareBuilt, allEightFound, transformsPredicted).",
+    "The generalised square (m + 3, m − 4, …; magic sum 3 × m) is the next slot's: this tool stops before it."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Making a 3 × 3 Magic Square (6.3), after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only: the title, the key's square 8, 1, 6 / 3, 5, 7 / 4, 9, 2 with its eight sums, the line 'Nine numbers, eight lines. Can every line make the same sum?' and Start)",
+      "walk (the session's questions, one step each; a hosted mount, with initialMode present, opens straight on step 1)",
+      "finish (the celebration)"
+    ],
+    "session": "sessionSize questions (props.defaults: 8, the whole pool of 8 book items); without a sessionSize the tool serves 6, clamped to the pool. Drawn from the injected bank when one is given (props.questions, top level first), else from the authored bank of 14 rows; unseen rows first, seeded from exampleSeed.",
+    "ladder": "Easy, then Medium, then Hard (props.defaults: Easy: 9 in a corner, complete the square, +1; Medium: which other centres fail, all 8 by rotating and reflecting, doubling; Hard: 2 to 10, 9 to 17).",
+    "surface": "Tiles are dragged (or tapped, then a cell tapped); number chips are marked; Yes / No and change chips are chosen; rotate and reflect turn the square; the keypad types a number. Check grades.",
+    "tries": "Two tries per question, then the answer. A square is never built for the child: after the 2nd miss one way is shown small on the right and the child builds it. A 1st miss says only why the answer does not fit.",
+    "doneWhen": "the last slot is answered and Finish is pressed",
+    "finish": "Finish opens the celebration: confetti, the Well done card with three stars and play again (play again starts a fresh session at step 1 and does not re-arm the finished event)"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The brief's shared_state keys are cells, lineSums, found, transformLog, challengeIndex.",
+    "fields": {
+      "mode": "'practice' (fixed: there are no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the slot index (0 to sessionSize minus 1; -1 on the intro)",
+      "challengeIndex": "the slot index",
+      "questionKind": "'option-label' (which centres fail; which changes keep it magic; a bank row's options) | 'yes-no' (9 in a corner; centre 9, centre 1, 1 in a corner) | 'integer' (a new magic sum typed, or a bank row's number) | 'sequence' (a square built, the positions of 1 and 9, or the squares found) | 'none' (no question on screen)",
+      "currentQuestionText": "the task as drawn",
+      "walkthrough": "{active, mode: 'practice', index, total (= sessionSize), complete}",
+      "truth": "the tool-computed answer for the current question; null until it is checked",
+      "solutionLines": "the worked lines of the current question; [] until it is checked",
+      "cells": "the main grid, row-major, null for an empty cell (null on a bank row and the operations question)",
+      "lineSums": "{rows, cols, diagonals, states}: the eight live sums; states[k] is 'good' (green, the magic sum), 'dead' (red, cannot reach it) or 'open'; diagonal 1 from the top-left, 2 from the top-right",
+      "magicSum": "the magic sum the chips judge against when it is on screen (15; after a transform, the new one); null on a square to build until Check",
+      "found": "all 8 (P.eight): {count, squares} found so far by rotating and reflecting",
+      "transformLog": "all 8 (P.eight): the 'rot' / 'ref' presses in order; a new-magic-sum item after Check: the operation carried out",
+      "operation": "a predict item: '+ 1' or '× 2'",
+      "givens": "locked cells",
+      "tray": "tiles still in the tray",
+      "selectedTile": "the tile picked by a tap",
+      "marked": "which other centres fail: the numbers marked (1 and 9 come marked); which changes keep it magic: the change ids marked",
+      "chosen": "the answer chosen, not yet checked",
+      "example": "the one-way square shown after a 2nd miss",
+      "ghosts": "centre 9 / centre 1 / 1 in a corner, after Check: the numbers the tool works out in empty cells [{cell, value, usable}]",
+      "litLines": "the line indices lit (an agent highlight, or a corner tried with the smallest or largest tile)",
+      "visibleNumbers": "the numbers in the main grid",
+      "boardLines": "the lines the board prints after Check (centre 9 / centre 1 / 1 in a corner, the positions of 1 and 9, the operations)",
+      "highlighted": "the highlight target or null",
+      "verdict": "set once the slot is answered",
+      "revealed": "the current question has been checked (false while unchecked)",
+      "checked": "the question has been graded",
+      "phaseDone": "the slot is answered",
+      "score": "slots answered right (either try)",
+      "points": "points (the first hint on a slot costs 50)",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: the agent narrates, asks and may give one hint; it never answers for the student.",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: mode 'practice', screen, step index, walkthrough, questionKind, truth (null until checked), cells, lineSums (rows, cols, diagonals, states), magicSum, found, transformLog, marked, chosen, challengeIndex, boardLines; args: none",
+      "gotoStep(index) - the ABSOLUTE slot (0 to sessionSize minus 1), clamped; leaves the intro, closes the celebration and draws that slot fresh (the same index is not an arrival); args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1); args: none",
+      "prev() - gotoStep(index - 1); args: none",
+      "reveal() - opens the current question: a square to build or the positions of 1 and 9 show one way small on the right for the child to build; any other question scores a miss and shows its answer (all 8 drawn faint, the change applied, the right changes marked) and closes the slot; emits solution_revealed; args: none",
+      "select(value) - chooses without committing; args: per question kind in validIds.select (a grid of 9, 'mark:n' / 'marks:2,3,4', 'ops:sub1,mul3' / 'op:id', 'yes' / 'no', 'rotate' / 'reflect', a number, or a bank row's verdict / yes-no / odd-even / integer)",
+      "submit() - Check: the same function as the task card's Check and the keypad's enter; two tries, then the answer; args: none",
+      "reset() - restarts the tool and re-arms the finished event; emits reset; args: none",
+      "start() - leaves the intro for step 1 (bare mount only); args: none",
+      "hint() - the next hint rung, then toggles the working card; the first use on a slot costs 50 points; args: none",
+      "say(line) - prints one line in the message pill; args: line, a short string",
+      "highlight(target) - lights one line or a set of lines of the grid (a grid question only); args: target in validIds.highlightTargets",
+      "finish() - the same code path as the Finish button: only on the last slot once it is answered; args: none",
+      "setLang(lang) - host chrome: switches the language; args: lang in validIds.langs",
+      "setParam('muted', bool) - host chrome: sound on or off; args: 'muted' and a boolean"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool: they place tiles, mark chips, choose Yes / No, rotate and reflect, type on the keypad and press Check. Read the task card aloud and ask a question; do not answer for them. To move to a question, use the absolute gotoStep(index), never next() where an index works. You may point at a line with highlight('row:k'), highlight('col:k'), highlight('diag:1'|'diag:2'), highlight('centre') or highlight('corner:k') on a grid question (then highlight('none')), and give one hint with hint(). Speak only numbers from getState() or answerKey."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, bare mount only)",
+      "effect": "opens step 1"
+    },
+    {
+      "control": "the step dots",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "drag a tile into a cell, or tap a tile then a cell (a square to build, the positions of 1 and 9)",
+      "effect": "places the tile; a tile already there swaps; dropped on the tray (or tapped, then the tray tapped) it goes back"
+    },
+    {
+      "control": "the number chips 1 to 9 (which other centres fail)",
+      "effect": "mark or unmark a number that cannot be at the centre (1 and 9 come marked)"
+    },
+    {
+      "control": "Yes / No (9 in a corner; centre 9, centre 1, 1 in a corner)",
+      "effect": "chooses the answer"
+    },
+    {
+      "control": "the change chips (which changes keep it magic)",
+      "effect": "mark or unmark a change; the grid shows the square after the change last tapped"
+    },
+    {
+      "control": "rotate / reflect (all 8 squares)",
+      "effect": "turns the square a quarter turn clockwise, or flips it left to right; a new magic square joins the found ones"
+    },
+    {
+      "control": "the keypad 0 to 9, clear, enter (the new magic sum; a number answer)",
+      "effect": "types the number; enter is Check"
+    },
+    {
+      "control": "the verdict / Odd / Even chips (an injected bank row only)",
+      "effect": "chooses the answer"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the answer: two tries, then the answer"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use on a slot costs 50 points"
+    },
+    {
+      "control": "the sound button",
+      "effect": "sound on or off"
+    },
+    {
+      "control": "home",
+      "effect": "back to the start (the intro on a bare mount, step 1 when hosted)"
+    },
+    {
+      "control": "Next / Finish (after a question is answered)",
+      "effect": "the next slot; Finish on the last opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session at step 1"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "grid": "an array of 9 numbers, row-major, null for an empty cell; locked cells stay, every other number is a tray tile used once (a square to build, which centres fail's test grid, 9 in a corner, the positions of 1 and 9)",
+      "centres": "'mark:n' toggles n (1 to 9; 1 and 9 are locked), 'marks:2,3,4' sets the marked numbers",
+      "ops": "'ops:sub1,mul3,…' sets the marked changes; 'op:id' or 'mark:id' or 'id' toggles one; ids: sub1, one, mul3, div2, swap, rot, ref",
+      "yesNo": [
+        "yes",
+        "no"
+      ],
+      "turns": [
+        "rotate",
+        "rot",
+        "reflect",
+        "ref"
+      ],
+      "newMagicSum": "0 to 999 (the typed magic sum after + 1 or × 2)",
+      "statement": [
+        "always",
+        "sometimes",
+        "never"
+      ],
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "integer": "0 to 999 (a number answer: the magic sum, or an injected bank row)"
+    },
+    "highlightTargets": [
+      "row:1",
+      "row:2",
+      "row:3",
+      "col:1",
+      "col:2",
+      "col:3",
+      "diag:1",
+      "diag:2",
+      "centre",
+      "corner:1",
+      "corner:2",
+      "corner:3",
+      "corner:4",
+      "none"
+    ],
+    "judgedKeys": [
+      "cells",
+      "marked",
+      "chosen",
+      "found"
+    ],
+    "tiles": {
+      "1to9": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "2to10": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "9to17": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "numericDomains": {
+      "magicSum": {
+        "values": {
+          "1 to 9": 15,
+          "2 to 10": 18,
+          "3 to 11": 21,
+          "9 to 17": 39
+        },
+        "note": "the set total ÷ 3 = 3 × the middle number"
+      },
+      "predicted": {
+        "min": 0,
+        "max": 999,
+        "step": 1,
+        "integer": true
+      }
+    },
+    "opsIds": {
+      "sub1": "Subtract 1 from each number (keeps it magic)",
+      "one": "Add 1 to one number only (does not)",
+      "mul3": "Multiply each number by 3 (keeps it magic)",
+      "div2": "Divide each number by 2 (keeps it magic)",
+      "swap": "Swap two corner numbers (does not)",
+      "rot": "Rotate the square (keeps it magic)",
+      "ref": "Reflect the square (keeps it magic)"
+    }
+  },
+  "answerKey": {
+    "worked": "The nine numbers 1 to 9 add to 45 and the three equal rows share it: the magic sum is 15. Every line through the centre pairs two numbers making 15 − centre; only 5 lets every number from 1 to 9 have a partner (1 + 9, 2 + 8, 3 + 7, 4 + 6). A corner is on 3 lines and 1 (or 9) can make 15 only 2 ways, so 1 and 9 sit in middles, opposite each other across 5. The 8 magic squares are one square turned and flipped. Adding k to every number adds 3k to the magic sum; multiplying by k multiplies it by k.",
+    "ground_truth": "lineStates(cells, tiles, m): each line 'good' when full and equal to m, 'dead' when no choice of unused tiles can bring it to m, else 'open'; m = the tile set's total ÷ 3. solveMagic(tiles, given): every magic square (backtracking). centreBreak(c): the first number whose line through the centre c needs a third number not available. waysWith(v): pairs making m − v. applyOp: + k, × k, ÷ k, rotate, reflect.",
+    "practice": "Which other centres fail (P.centre): right when the marked set is exactly 1, 2, 3, 4, 6, 7, 8, 9 (1 and 9 come marked). Can 9 be in a corner (P.corner9), centre 9 (L1.centre9), centre 1 (L2.centre1), 1 in a corner (L3.corner1): right on No. A square to build (P.complete, P.two10, P.nine17): right when every one of the eight lines has the same sum (the set's total ÷ 3: 15, 18, 39), any of the squares that fit. The positions of 1 and 9 (L4.positions): right when 1 and 9 face each other across 5 in a position the book does not show (9, 5, 1 across or 9, 5, 1 down). Which changes keep it magic (L5.ops): right when the marked changes are exactly sub1, mul3, div2, rot, ref. All 8 (P.eight): right when every one of the 8 magic squares has been found by rotating and reflecting. New magic sum (P.plus1, P.double): right when the typed magic sum is 18 (+1) or 30 (×2). The magic sum (B.sum): right on 15. An injected bank row is graded by its answer's shape (verdict, yes / no, odd / even, integer).",
+    "items": [
+      {
+        "id": "B.sum",
+        "source": "NCERT 6.3 p.134 \"What can the magic sum be? Can it be any number?\" (authored fallback only)",
+        "question": "What can the magic sum be? Can it be any number? Type the magic sum of a 1 to 9 magic square.",
+        "answer": "15"
+      },
+      {
+        "id": "L1.centre9",
+        "source": "NCERT 6.3 p.135 \"Can the central number be 9?\" (authored fallback only)",
+        "question": "Can the central number be 9?",
+        "answer": "No: 8 + 9 + (−2) = 15, and −2 is not in 1 to 9"
+      },
+      {
+        "id": "L2.centre1",
+        "source": "NCERT 6.3 p.135 \"Can the central number be 1?\" (authored fallback only)",
+        "question": "Can the central number be 1?",
+        "answer": "No: 2 + 1 + 12 = 15, and 12 is not in 1 to 9"
+      },
+      {
+        "id": "L3.corner1",
+        "source": "NCERT 6.3 p.136 \"Can 1 occur in a corner position? … Is any other combination possible?\" (authored fallback only)",
+        "question": "Can 1 occur in a corner position? If yes, then there should exist three ways of adding 1 with two other numbers to give 15. We have 1 + 5 + 9 = 1 + 6 + 8 = 15. Is any other combination possible?",
+        "answer": "No: only 1 + 5 + 9 and 1 + 6 + 8 make 15"
+      },
+      {
+        "id": "L4.positions",
+        "source": "NCERT 6.3 p.136 \"Can you find the other possible positions for 1 and 9?\" (authored fallback only)",
+        "question": "Can you find the other possible positions for 1 and 9? Place 1 and 9 in a new way.",
+        "answer": "9, 5, 1 across the middle row or 9, 5, 1 down the middle column (with the book's two, 4 positions in all)"
+      },
+      {
+        "id": "L5.ops",
+        "source": "NCERT Figure it Out (6.3) Q4, p.136 (Math Talk) (authored fallback only)",
+        "question": "What other operations can be performed on a magic square to yield another magic square? Mark every one that keeps it magic.",
+        "answer": "subtract 1 from each, multiply each by 3, divide each by 2, rotate, reflect (not: add 1 to one number only, swap two corners); magic sums 12, 45, 7.5, 15, 15"
+      },
+      {
+        "id": "P.centre",
+        "source": "NCERT 6.3 p.135 \"Using such reasoning, find out which other numbers 1 to 9 cannot occur at the centre.\"",
+        "question": "Using such reasoning, find out which other numbers 1 to 9 cannot occur at the centre.",
+        "answer": "2, 3, 4, 6, 7, 8 cannot (only 5 can)"
+      },
+      {
+        "id": "P.corner9",
+        "source": "NCERT 6.3 p.136 \"Similarly, can 9 can be placed in a corner position?\"",
+        "question": "Similarly, can 9 be placed in a corner position?",
+        "answer": "No"
+      },
+      {
+        "id": "P.complete",
+        "source": "NCERT 6.3 p.136 \"Now, we have one full row or column of the magic square! Try completing it!\" (1 5 9 across the middle, the book's first figure)",
+        "question": "Now, we have one full row or column of the magic square! Try completing it!",
+        "answer": "6, 7, 2 / 1, 5, 9 / 8, 3, 4 or 8, 3, 4 / 1, 5, 9 / 6, 7, 2"
+      },
+      {
+        "id": "P.eight",
+        "source": "NCERT Figure it Out (6.3) Q1, p.136 (Math Talk)",
+        "question": "How many different magic squares can be made using the numbers 1 to 9?",
+        "answer": "8"
+      },
+      {
+        "id": "P.two10",
+        "source": "NCERT Figure it Out (6.3) Q2, p.136",
+        "question": "Create a magic square using the numbers 2 to 10. What strategy would you use for this? Compare it with the magic squares made using 1 to 9.",
+        "answer": "any of the 8 magic squares with 2 to 10, e.g. 9, 2, 7 / 4, 6, 8 / 5, 10, 3 (magic sum 18)"
+      },
+      {
+        "id": "P.plus1",
+        "source": "NCERT Figure it Out (6.3) Q3(a), p.136",
+        "question": "Take a magic square, and (a) increase each number by 1. Is the resulting grid also a magic square? How does the magic sum change?",
+        "answer": "18"
+      },
+      {
+        "id": "P.double",
+        "source": "NCERT Figure it Out (6.3) Q3(b), p.136",
+        "question": "Take a magic square, and (b) double each number. Is the resulting grid also a magic square? How does the magic sum change?",
+        "answer": "30"
+      },
+      {
+        "id": "P.nine17",
+        "source": "NCERT Figure it Out (6.3) Q5, p.136 (Math Talk): 9 to 17 is built",
+        "question": "Discuss ways of creating a magic square using any set of 9 consecutive numbers (like 2 to 10, 3 to 11, 9 to 17, etc.).",
+        "answer": "any of the 8 magic squares with 9 to 17, e.g. 16, 9, 14 / 11, 13, 15 / 12, 17, 10 (magic sum 39)"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_magic_builder.py over all 362,880 fillings of 1 to 9, 2 to 10, 3 to 11 and 9 to 17."
+  },
+  "answerSurface": {
+    "shapes": [
+      "sequence",
+      "option-label",
+      "yes-no",
+      "integer"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "Yes",
+      "No",
+      "Subtract 1 from each number",
+      "Add 1 to one number only",
+      "Multiply each number by 3",
+      "Divide each number by 2",
+      "Swap two corner numbers",
+      "Rotate the square",
+      "Reflect the square",
+      "Always True",
+      "Only Sometimes True",
+      "Never True",
+      "Odd",
+      "Even"
+    ],
+    "note": "A square built by dragging tiles is a picture answer ('sequence': the cells, row-major), graded from the authored items; the positions of 1 and 9 likewise; Q1 is the set of squares found (rotate / reflect). Which other centres fail: the number chips 1 to 9 ('option-label', several marked); which changes keep it magic: the seven change chips ('option-label', several marked). 9 in a corner, centre 9, centre 1, 1 in a corner: Yes / No. Q3 and the magic sum: a number on the keypad ('integer'). The verdict and Odd / Even chips exist only for an injected bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 1,
+    "tolerance": 0,
+    "note": "every typed or built number is a whole number (exact equality); only the operations question's ÷ 2 square (L5.ops, authored fallback) shows halves (0.5 to 4.5, magic sum 7.5)"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current question",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{ id, index, correct, answer }"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a slot is answered",
+      "detail": "{ index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last slot is answered (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "a tile moves, a centre chip or a change chip is marked, or the square is rotated or reflected",
+      "detail": "{ cells, lineSums } | { marked } | { cells, found, transform }"
+    },
+    {
+      "name": "reset",
+      "when": "reset() (the api's; it re-arms the finished event)",
+      "detail": "{ what }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last slot (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, doneWhen, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S6.T6.C19.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; play again does not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "9! = 3,62,880 fillings of the 3 × 3 grid with 1 to 9 (p.134); brute force over all of them finds exactly 8 magic squares, all with magic sum 15 (Observation 1) and centre 5 (Observation 2), with 1, 3, 7, 9 only in middles and 2, 4, 6, 8 only in corners (Observation 3).",
+    "The 8 are the four rotations of one square and of its mirror image (rotations alone give 4); the key's 8, 1, 6 / 3, 5, 7 / 4, 9, 2 is one of them (key: 'one unique magic square, if we ignore rotations and reflections').",
+    "Centre c fails when some number has no partner on its line through c: 9 (8 needs −2, the book), 1 (2 needs 12, the book), 8 and 7 (9 needs −2, −1), 6 (9 needs 0), 4, 3, 2 (1 needs 10, 11, 12).",
+    "14 = 5 + 9 = 6 + 8 only (pairs of different numbers from 2 to 9); 6 = 1 + 5 = 2 + 4 only (from 1 to 8): a corner, on 3 lines, cannot take 1 or 9.",
+    "With 1, 5, 9 across the middle the square completes in exactly two ways: 6, 7, 2 / 1, 5, 9 / 8, 3, 4 and 8, 3, 4 / 1, 5, 9 / 6, 7, 2.",
+    "2 to 10: 8 magic squares, magic sum 18, centre 6, each a 1 to 9 square plus 1 (the key's 9, 2, 7 / 4, 6, 8 / 5, 10, 3 is one); 3 to 11: 21; 9 to 17: 39 = 3 × 13, each a 1 to 9 square plus 8.",
+    "Adding k to every number adds 3k to every line (+1: 18); multiplying by k multiplies every line by k (×2: 30, the key's 16, 2, 12 / 6, 10, 14 / 8, 18, 4); − 1: 12; × 3: 45; ÷ 2: 7.5; rotating and reflecting keep 15."
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: everything on screen carries a digit or is maths (grids, tiles, sums, small grids), so it is SVG (STD_6_7 section 16).",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.centre",
+          "kind": "centre",
+          "task": "p1.task",
+          "difficulty": "Medium",
+          "source": "NCERT 6.3 p.135 \"Using such reasoning, find out which other numbers 1 to 9 cannot occur at the centre.\"",
+          "question": "Using such reasoning, find out which other numbers 1 to 9 cannot occur at the centre.",
+          "answer": "2, 3, 4, 6, 7, 8 cannot (only 5 can)",
+          "hints": [
+            "centre.hint1",
+            "centre.hint2"
+          ],
+          "steps": [
+            "Put a number at the centre and look at the lines through it",
+            "2 at the centre: 1 + 2 + 12 = 15, and 12 is not one of 1 to 9",
+            "3 at the centre: 1 + 3 + 11 = 15, and 11 is not one of 1 to 9",
+            "4 at the centre: 1 + 4 + 10 = 15, and 10 is not one of 1 to 9",
+            "6 at the centre: 9 + 6 + 0 = 15, and 0 is not one of 1 to 9",
+            "7 at the centre: 9 + 7 + −1 = 15, and −1 is not one of 1 to 9",
+            "8 at the centre: 9 + 8 + −2 = 15, and −2 is not one of 1 to 9",
+            "Only 5 is left: 1 + 5 + 9, 2 + 5 + 8, 3 + 5 + 7, 4 + 5 + 6 all make 15"
+          ]
+        },
+        {
+          "id": "P.corner9",
+          "kind": "corner",
+          "task": "p2.task",
+          "difficulty": "Easy",
+          "source": "NCERT 6.3 p.136 \"Similarly, can 9 can be placed in a corner position?\"",
+          "question": "Similarly, can 9 be placed in a corner position?",
+          "answer": "No",
+          "hints": [
+            "corner.hint1",
+            "corner.hint2"
+          ],
+          "steps": [
+            "A corner is on 3 lines, so 9 in a corner needs three ways to make 15",
+            "15 − 9 = 6, and two different numbers make 6 only as 1 + 5 and 2 + 4",
+            "Only 2 ways: 9 cannot be in a corner; it goes in a middle position"
+          ]
+        },
+        {
+          "id": "P.complete",
+          "kind": "square",
+          "set": "complete",
+          "task": "p3.task",
+          "difficulty": "Easy",
+          "source": "NCERT 6.3 p.136 \"Now, we have one full row or column of the magic square! Try completing it!\" (1 5 9 across the middle, the book's first figure)",
+          "question": "Now, we have one full row or column of the magic square! Try completing it!",
+          "answer": "6, 7, 2 / 1, 5, 9 / 8, 3, 4 or 8, 3, 4 / 1, 5, 9 / 6, 7, 2",
+          "hints": [
+            "complete.hint1",
+            "complete.hint2"
+          ],
+          "steps": [
+            "The middle row is 1, 5, 9",
+            "The column with 1 needs two corners that add to 14: 6 and 8",
+            "The column with 9 needs two corners that add to 6: 2 and 4",
+            "Each diagonal is 15 with 5 in the middle, so opposite corners add to 10: 8 with 2, 6 with 4",
+            "So: 6, 7, 2 / 1, 5, 9 / 8, 3, 4, or flipped top to bottom, 8, 3, 4 / 1, 5, 9 / 6, 7, 2"
+          ]
+        },
+        {
+          "id": "P.eight",
+          "kind": "turns",
+          "task": "p4.task",
+          "difficulty": "Medium",
+          "source": "NCERT Figure it Out (6.3) Q1, p.136 (Math Talk)",
+          "question": "How many different magic squares can be made using the numbers 1 to 9?",
+          "answer": "8",
+          "hints": [
+            "turns.hint1",
+            "turns.hint2"
+          ],
+          "steps": [
+            "Rotate the square a quarter turn at a time: 4 different squares",
+            "Reflect it, then rotate again: 4 more",
+            "Every magic square made with 1 to 9 is one of these: 8 in all, or just one if turning and flipping are not counted"
+          ]
+        },
+        {
+          "id": "P.two10",
+          "kind": "square",
+          "set": "q2",
+          "task": "p5.task",
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out (6.3) Q2, p.136",
+          "question": "Create a magic square using the numbers 2 to 10. What strategy would you use for this? Compare it with the magic squares made using 1 to 9.",
+          "answer": "any of the 8 magic squares with 2 to 10, e.g. 9, 2, 7 / 4, 6, 8 / 5, 10, 3 (magic sum 18)",
+          "hints": [
+            "q2.hint1",
+            "q2.hint2",
+            "q2.hint3"
+          ],
+          "steps": [
+            "2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 54, and 54 ÷ 3 = 18: the magic sum",
+            "Strategy: add 1 to every number of a 1 to 9 magic square",
+            "8, 1, 6 / 3, 5, 7 / 4, 9, 2 becomes 9, 2, 7 / 4, 6, 8 / 5, 10, 3",
+            "Compared with 1 to 9: the magic sum is 3 more (18, not 15) and the centre is 1 more (6, not 5)"
+          ]
+        },
+        {
+          "id": "P.plus1",
+          "kind": "predict",
+          "set": "add1",
+          "task": "p6.task",
+          "difficulty": "Easy",
+          "source": "NCERT Figure it Out (6.3) Q3(a), p.136",
+          "question": "Take a magic square, and (a) increase each number by 1. Is the resulting grid also a magic square? How does the magic sum change?",
+          "answer": "18",
+          "hints": [
+            "pred.hint1",
+            "add.hint2"
+          ],
+          "steps": [
+            "Each line has 3 numbers and each one grows by 1",
+            "So every line sum grows by 1 + 1 + 1 = 3",
+            "15 + 3 = 18: every line makes 18, so it is still a magic square"
+          ]
+        },
+        {
+          "id": "P.double",
+          "kind": "predict",
+          "set": "double",
+          "task": "p7.task",
+          "difficulty": "Medium",
+          "source": "NCERT Figure it Out (6.3) Q3(b), p.136",
+          "question": "Take a magic square, and (b) double each number. Is the resulting grid also a magic square? How does the magic sum change?",
+          "answer": "30",
+          "hints": [
+            "pred.hint1",
+            "mul.hint2"
+          ],
+          "steps": [
+            "Each number becomes 2 times as big",
+            "So every line sum becomes 2 times as big",
+            "2 × 15 = 30: every line makes 30, so it is still a magic square"
+          ]
+        },
+        {
+          "id": "P.nine17",
+          "kind": "square",
+          "set": "q5",
+          "task": "p8.task",
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out (6.3) Q5, p.136 (Math Talk): 9 to 17 is built",
+          "question": "Discuss ways of creating a magic square using any set of 9 consecutive numbers (like 2 to 10, 3 to 11, 9 to 17, etc.).",
+          "answer": "any of the 8 magic squares with 9 to 17, e.g. 16, 9, 14 / 11, 13, 15 / 12, 17, 10 (magic sum 39)",
+          "hints": [
+            "q5.hint1",
+            "q5.hint2"
+          ],
+          "steps": [
+            "9 to 17 is 1 to 9 with 8 added to each number",
+            "So add 8 to every number of a 1 to 9 magic square",
+            "Every line grows by 3 × 8 = 24: 15 + 24 = 39, and the centre is 5 + 8 = 13",
+            "The same works for any 9 consecutive numbers: 3 to 11 has the magic sum 15 + 6 = 21"
+          ]
+        }
+      ],
+      "sessionSize": 8
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md, on the Line-Up Builder core and the Sum Grid Solver grid (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to the no-modes contract: intro, the session's questions, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.3 pp.134-136 and its Figure it Out Q1 to Q5, every figure read off the page images; key PDF pp.25-27 ('Page No- 136'). The key has no entries for the running-text questions of pp.134-136; their answers are worked out by the check script. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows) and no bank exists for this slot, so the book items are authored as the bank (props.defaults). An injected bank would win and be graded by answer shape (verdict, yes/no, integer, odd/even); there is no known injected-bank risk today.",
+    "Book wording on the task cards, with four deliberate edits: the book's dash in '1 – 9' / '2 – 10' is written '1 to 9' (no dashes in the tool's strings, as in Sum Grid Solver); the printing slip 'can 9 can be placed' reads 'can 9 be placed'; Q3 is split over two items, '(a) increase each number by 1' and '(b) double each number', each asking 'How does the magic sum change?'; Q5's task card is the book's, and the pill adds 'Make one with 9 to 17'.",
+    "Brief vs book: the brief's transform buttons (add k, multiply by k, rotate, reflect) are item kinds, not a free panel: rotate and reflect are Q1's item, + 1 and × 2 are Q3's two new-magic-sum items, and the operations question (L5.ops, authored fallback) offers − 1, × 3, ÷ 2, rotate, reflect and two changes that break the square for Q4. The brief's 'show why 9 and 1 cannot be in the centre' is the centre 9 and centre 1 questions (L1, L2, authored fallback; the book works them) and the test grid of which other centres fail, where any centre can be tried.",
+    "Answer key vs maths: no disagreement. Q1 'one unique magic square if we ignore rotations and reflections' agrees with the 8 found (one square, turned and flipped). Q4's 'addition, subtraction, multiplication and division' holds for division only by a number other than 0, and division can give fractions (÷ 2: 0.5 to 4.5, magic sum 7.5); the key leaves out rotation and reflection, which also keep a square magic (L5.ops counts both). Multiplying by 0 gives nine zeros: every line equal, but not nine different numbers.",
+    "Feedback: a line sum turns green at the magic sum and red once no choice of the unused tiles can bring it there (a line judged on its own: two lines needing the same last tile both stay grey until one takes it). On the 1 to 9 grids the pill says why in numbers ('8 + 9 + (−2) = 15: −2 is not in 1 to 9'); on 2 to 10 and 9 to 17 only the colour shows, since the words would print the magic sum the child is working out. The smallest or largest tile placed in a corner lights the three lines through it in amber and the pill says the corner needs 3 ways.",
+    "Which other centres fail: the answer is a set, marked on nine chips (1 and 9 come marked, the book's two); the test grid beside it lets the child try any centre and see the line break, but never marks a chip itself. A 1st miss says only why the marking does not fit (5 works, or an unmarked number also fails), never which number.",
+    "Q1 is graded by the squares found, not by a typed 8: Check is right when all 8 have been made with rotate and reflect (the brief's 'all 8 versions are found'); after two misses the missing ones appear faint and the pill says 'The answer: 8 magic squares'.",
+    "Q3: the transform is carried out only after Check (a right answer, or the 2nd miss), so the new numbers and the new magic sum are not on screen, nor in getState(), while the child predicts.",
+    "After a 2nd miss on a square to build, 'one way' is drawn as a small grid under the tray on the right (Sum Grid Solver's precedent), not at the right end of the task card: a 3 × 3 grid of digits does not fit legibly in that 70-unit slot. It is the magic square nearest the child's own grid; the child's own tiles never move.",
+    "Session 8 = the whole pool: one sitting serves every book item (unseen first). 8 dots shrink the pitch to 49.5 units, about 21 px on the 844 × 390 phone, under the 28 px target; accepted for 8 items as for the other ch6 tools.",
+    "The book's definition and the magic square with all eight sums are the intro picture; the count 3,62,880 (p.134) is in mathFacts only and is not drawn. The magic sum 15, the centre 5 and corners on 3 lines / middles on 2 are carried by the questions (B.sum, P.centre, P.corner9, L3.corner1), their hints and their worked lines.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style.",
+    "The generalised square (m + 3, m − 4, …; magic sum 3 × m) and its Figure it Out belong to the next slot ('Generalising a 3 × 3 Magic Square'); this tool stops before it."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.3 p.134 'A square grid of numbers is called a magic square if each row, each column and each diagonal, add up to the same number. This number is called the magic sum. Diagonals are shown in the picture.'",
+      "where": "the intro picture (bare mount): the key's square with all eight line sums, the diagonals drawn",
+      "answer": "the definition; 8, 1, 6 / 3, 5, 7 / 4, 9, 2 shown with every line 15"
+    },
+    {
+      "item": "6.3 p.134 '1. What can the magic sum be? Can it be any number?' and Observation 1 (p.135)",
+      "where": "B.sum (keypad; authored fallback only, not in props.defaults); also the worked lines of every 1 to 9 question",
+      "answer": "15 (1 + … + 9 = 45, 45 ÷ 3 = 15)"
+    },
+    {
+      "item": "6.3 p.135 '2. What are the possible numbers that could occur at the centre of a magic square?' and Observation 2",
+      "where": "P.centre (props.defaults, Medium): its right answer and worked lines",
+      "answer": "the centre must be 5"
+    },
+    {
+      "item": "6.3 p.135 'Can the central number be 9? … we must have 8 + 9 + other number = 15. But this is not possible!'",
+      "where": "L1.centre9 (Yes / No on the book's grid; authored fallback only)",
+      "answer": "No: the other number would be −2"
+    },
+    {
+      "item": "6.3 p.135 'Can the central number be 1? … 2 + 1 + other number = 15. But this is not possible'",
+      "where": "L2.centre1 (Yes / No on the book's grid; authored fallback only)",
+      "answer": "No: the other number would be 12"
+    },
+    {
+      "item": "6.3 p.135 'Using such reasoning, find out which other numbers 1 – 9 cannot occur at the centre.'",
+      "where": "P.centre (props.defaults, Medium): a test grid and nine number chips to mark, 1 and 9 marked already",
+      "answer": "2, 3, 4, 6, 7 and 8 (only 5 can)"
+    },
+    {
+      "item": "6.3 p.135 'Let us classify these positions into two categories' (the corner and middle figures)",
+      "where": "P.corner9 (props.defaults) and L3.corner1 (authored fallback): the three lines through the corner are lit; hint 'A corner is on a row, a column and a diagonal.'",
+      "answer": "a corner is on 3 lines, a middle on 2"
+    },
+    {
+      "item": "6.3 p.136 'Can 1 occur in a corner position? … three ways of adding 1 with two other numbers to give 15. We have 1 + 5 + 9 = 1 + 6 + 8 = 15. Is any other combination possible?'",
+      "where": "L3.corner1 (Yes / No; authored fallback only)",
+      "answer": "No: 14 = 5 + 9 = 6 + 8 only (7 + 7 repeats), so 1 cannot be in a corner"
+    },
+    {
+      "item": "6.3 p.136 'Similarly, can 9 can be placed in a corner position?' and Observation 3",
+      "where": "P.corner9 (props.defaults, Easy): 9 locked in a corner and 5 at the centre, the three lines through the corner lit, a test tray and Yes / No",
+      "answer": "No: only 9 + 1 + 5 and 9 + 2 + 4; 1 and 9 sit in middle positions"
+    },
+    {
+      "item": "6.3 p.136 'Can you find the other possible positions for 1 and 9?'",
+      "where": "L4.positions (drag 1 and 9 around a fixed 5, not the book's positions; authored fallback only)",
+      "answer": "9, 5, 1 across and 9, 5, 1 down (with the book's 1, 5, 9 across and down: 4 positions)"
+    },
+    {
+      "item": "6.3 p.136 'Now, we have one full row or column of the magic square! Try completing it! [Hint: First fill the row or columns containing 1 and 9]'",
+      "where": "P.complete (props.defaults, Easy): 1, 5, 9 locked across the middle row; the book's hint is hint rung 1",
+      "answer": "6, 7, 2 / 1, 5, 9 / 8, 3, 4 or 8, 3, 4 / 1, 5, 9 / 6, 7, 2"
+    },
+    {
+      "item": "Figure it Out 6.3 Q1 (Math Talk) 'How many different magic squares can be made using the numbers 1 – 9?'",
+      "where": "P.eight (props.defaults, Medium): rotate and reflect buttons; every new magic square joins the found ones; right when all are found",
+      "answer": "8 (one square, turned 4 ways and flipped); the key: one, if rotations and reflections are ignored"
+    },
+    {
+      "item": "Figure it Out 6.3 Q2 'Create a magic square using the numbers 2 – 10. What strategy would you use for this? Compare it with the magic squares made using 1 – 9.'",
+      "where": "P.two10 (props.defaults, Hard): tiles 2 to 10; the right answer prints the comparison",
+      "answer": "add 1 to every number of a 1 to 9 square, e.g. 9, 2, 7 / 4, 6, 8 / 5, 10, 3 (the key's); magic sum 18 (3 more), centre 6"
+    },
+    {
+      "item": "Figure it Out 6.3 Q3(a) 'Take a magic square, and increase each number by 1 … is the resulting grid also a magic square? How do the magic sums change?'",
+      "where": "P.plus1 (props.defaults, Easy): the new magic sum is typed on the keypad first; Check then adds 1 to every cell and every line turns green",
+      "answer": "still magic; 15 + 3 = 18"
+    },
+    {
+      "item": "Figure it Out 6.3 Q3(b) 'double each number …'",
+      "where": "P.double (props.defaults, Medium): the same, doubling",
+      "answer": "still magic; 15 × 2 = 30"
+    },
+    {
+      "item": "Figure it Out 6.3 Q4 (Math Talk) 'What other operations can be performed on a magic square to yield another magic square?'",
+      "where": "L5.ops (mark every change that keeps it magic among seven change chips; authored fallback only)",
+      "answer": "subtract 1 from each, multiply each by 3, divide each by 2 (not by 0), rotate, reflect; in general adding or subtracting the same number and multiplying or dividing by the same number"
+    },
+    {
+      "item": "Figure it Out 6.3 Q5 (Math Talk) 'Discuss ways of creating a magic square using any set of 9 consecutive numbers (like 2 – 10, 3 – 11, 9 – 17, etc.).'",
+      "where": "P.nine17 (props.defaults, Hard): tiles 9 to 17 (2 to 10 is Q2; 3 to 11 is in mathFacts)",
+      "answer": "add 8 to every number of a 1 to 9 square, e.g. 16, 9, 14 / 11, 13, 15 / 12, 17, 10; magic sum 39; 3 to 11: add 2, magic sum 21"
+    },
+    {
+      "item": "6.3 p.134 'there are exactly 3,62,880 such ways' (the count of fillings)",
+      "where": "not drawn: a statement, not a question; kept in mathFacts",
+      "answer": "3,62,880 = 9 × 8 × … × 1"
+    }
+  ]
+}

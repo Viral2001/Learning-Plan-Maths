@@ -1,0 +1,164 @@
+{
+  "id": "M2.S11.T11.C87.2D1",
+  "type": "2d_tool",
+  "title": "Polygon Splitter: Parts or Cut Out",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Polygons and Special Quadrilaterals). Split the figure into parts, or cut the corners out of a rectangle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_polygon_splitter",
+  "tool_name": "Polygon Splitter: Parts or Cut Out",
+  "concept_id": "M2.S11.T11.C87",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Polygon Splitter: Parts or Cut Out. Split the figure into parts, or cut the corners out of a rectangle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "The area of a polygon on a grid comes from splitting it into triangles and rectangles whose areas add, or from enclosing it in a rectangle and taking the corner pieces away, and both routes give the same area.",
+    "title": "Polygon Splitter: Parts or Cut Out",
+    "screen": "A grid with a polygon whose corners sit on grid points, split lines drawn corner to corner with each part's area shown, and an enclosing rectangle with the corner pieces that can be lifted off one at a time.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_polygon_splitter",
+    "feedback": [
+      "A split that leaves a gap or an overlap shades the squares that are wrong.",
+      "Each part carries its own area as it is marked.",
+      "When the two routes agree the matching totals are shown side by side."
+    ],
+    "done_when": "All six cards are done and the student has used both routes on one figure.",
+    "challenges": [
+      "A quadrilateral with a diagonal of 14 and a height of 4 on one side and 2 on the other: split and add.",
+      "A house shaped pentagon: a 6 by 4 rectangle with a triangle of height 3 on the side of 6.",
+      "A figure inside a 10 by 6 rectangle with two corner triangles removed, each with legs 4 and 3.",
+      "An 8 by 5 rectangle with a 2 by 2 notch cut out of one edge.",
+      "A quadrilateral with a diagonal of 12 and heights of 5 and 3 on either side.",
+      "A figure inside a 12 by 9 rectangle with two corner triangles removed, each with legs 6 and 3: use both routes and compare."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which route would you try first, splitting or cutting out of a rectangle?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Split into pieces whose areas you can find, or enclose the figure and take away the corners."
+      },
+      {
+        "rung": "specific",
+        "text": "For the quadrilateral with diagonal 14, find the two triangle areas from the diagonal and its heights."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The two triangles are 1/2 × 14 × 4 = 28 and 1/2 × 14 × 2 = 14, so the area is 42 square units and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "corners",
+      "splitLines",
+      "enclosingRectangle",
+      "removedPieces",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose a route before drawing anything.",
+      "Draw split lines and read each part's area as it is marked.",
+      "Draw the enclosing rectangle and lift off each corner piece.",
+      "Compare the two totals and say why they agree."
+    ],
+    "misconceptions": [],
+    "tool_questions": [
+      "A quadrilateral with a diagonal of 14 and a height of 4 on one side and 2 on the other: split and add.",
+      "A house shaped pentagon: a 6 by 4 rectangle with a triangle of height 3 on the side of 6.",
+      "A figure inside a 10 by 6 rectangle with two corner triangles removed, each with legs 4 and 3.",
+      "An 8 by 5 rectangle with a 2 by 2 notch cut out of one edge.",
+      "A quadrilateral with a diagonal of 12 and heights of 5 and 3 on either side.",
+      "A figure inside a 12 by 9 rectangle with two corner triangles removed, each with legs 6 and 3: use both routes and compare."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C87",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "The area of a polygon on a grid comes from splitting it into triangles and rectangles whose areas add, or from enclosing it in a rectangle and taking the corner pieces away, and both routes give the same area.",
+  "toolId": "M2.S11.T11.C87.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C87.2D1', toolKey: 'polygon_splitter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C87.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

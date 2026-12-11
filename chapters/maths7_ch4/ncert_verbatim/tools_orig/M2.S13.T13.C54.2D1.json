@@ -1,0 +1,166 @@
+{
+  "id": "M2.S13.T13.C56.2D1",
+  "type": "2d_tool",
+  "title": "Like Term Gatherer and Equality Tester",
+  "context": "Class 7 NCERT Ganita Prakash ch 4 'Expressions using Letter-Numbers' (Simplifying Expressions). Sort the cards into bins. Add. Test the values. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_like_term_gatherer",
+  "tool_name": "Like Term Gatherer and Equality Tester",
+  "concept_id": "M2.S13.T13.C56",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Like Term Gatherer and Equality Tester. Sort the cards into bins. Add. Test the values. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Terms that share the same letter-numbers can be gathered and added into one term, and the gathered expression is checked equal to the original by comparing values for several numbers.",
+    "title": "Like Term Gatherer and Equality Tester",
+    "screen": "An expression made of coloured term cards; bins labelled by letter-number; a button to add each bin into one term; an equality tester with a number dial that shows both expressions' values side by side.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_like_term_gatherer",
+    "feedback": [
+      "Putting terms with different letter-numbers in one bin is refused, with the two letters shown.",
+      "Adding 3a and 2b into 5 is shown with the tester: the values differ for most numbers.",
+      "A card with no number in front is read as 1 times the letter-number."
+    ],
+    "done_when": "All six expressions are gathered into the simplest form and each passes the equality tester.",
+    "challenges": [
+      "5c + 3c + 10c (18c).",
+      "4d + 6d + d (11d).",
+      "18c + 11d (already simplest).",
+      "12n − 4n (8n).",
+      "3p + 2q + p − q (4p + q).",
+      "6a − 2b − a + 5b + 3 (5a + 3b + 3)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which terms have the same letter-numbers?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Put like terms in one bin and add the numbers in front of them."
+      },
+      {
+        "rung": "specific",
+        "text": "A term such as d has the number 1 in front. Terms with different letters stay in separate bins."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The terms are gathered into bins, each bin is added, the tester confirms the values match, and a new expression follows."
+      }
+    ],
+    "shared_state": [
+      "terms",
+      "bins",
+      "result",
+      "testValue",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drag each term card into the bin that has its letter-number.",
+      "Add the numbers in front of the cards in each bin to get one term per bin.",
+      "Use the equality tester with three different numbers to compare the original and the gathered expression.",
+      "Say if the result can be simplified further."
+    ],
+    "misconceptions": [
+      "M_UNLIKE_ADD"
+    ],
+    "tool_questions": [
+      "5c + 3c + 10c (18c).",
+      "4d + 6d + d (11d).",
+      "18c + 11d (already simplest).",
+      "12n − 4n (8n).",
+      "3p + 2q + p − q (4p + q).",
+      "6a − 2b − a + 5b + 3 (5a + 3b + 3)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C56",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Terms that share the same letter-numbers can be gathered and added into one term, and the gathered expression is checked equal to the original by comparing values for several numbers.",
+  "toolId": "M2.S13.T13.C56.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C56.2D1', toolKey: 'like_term_gatherer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C56.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

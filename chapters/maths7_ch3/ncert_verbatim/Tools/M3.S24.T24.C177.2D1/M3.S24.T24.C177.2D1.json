@@ -1,0 +1,169 @@
+{
+  "id": "M3.S24.T24.C177.2D1",
+  "type": "2d_tool",
+  "title": "Point Aligned Addition Column",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Locating, Comparing and Computing). Line up the points. Add column by column. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_point_aligned_addition_column",
+  "tool_name": "Point Aligned Addition Column",
+  "concept_id": "M3.S24.T24.C177",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Point Aligned Addition Column. Line up the points. Add column by column. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Decimals are added like whole numbers once their decimal points are in one vertical line, so that tenths are added to tenths, hundredths to hundredths, and each ten in a place carries to the place on its left.",
+    "title": "Point Aligned Addition Column",
+    "screen": "A vertical addition frame with a fixed decimal point column; digit tiles for two addends that snap into place columns; carry boxes above each column; an estimate bar that shows the sum of the whole number parts and that sum plus 2.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_point_aligned_addition_column",
+    "feedback": [
+      "Numbers lined up at the right end instead of the point are flagged by the tile columns.",
+      "A missed carry is shown by a column that holds ten or more.",
+      "A sum outside the estimate range is highlighted against the estimate bar."
+    ],
+    "done_when": "Six sums are done with the points lined up and every carry shown.",
+    "challenges": [
+      "2.7 + 3.5 (6.2).",
+      "75.345 + 86.691 (162.036).",
+      "18 + 8.8 (26.8).",
+      "9.01 + 9.10 (18.11).",
+      "0.934 + 0.6 (1.534).",
+      "6.236 + 0.487 (6.723)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Are the decimal points one under the other?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Start at the smallest place on the right and carry any ten to the next place."
+      },
+      {
+        "rung": "specific",
+        "text": "Add tenths to tenths and hundredths to hundredths; the point stays where it was."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The column adds step by step and the carries are drawn; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "addendA",
+      "addendB",
+      "carries",
+      "estimateLow",
+      "estimateHigh",
+      "sum",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the sum: write the whole number parts and their total.",
+      "Snap the two numbers into the frame with the points lined up.",
+      "Add column by column from the right, carrying when a column reaches ten.",
+      "Check the sum lies in the estimate range."
+    ],
+    "misconceptions": [
+      "M_POINT_ALIGN",
+      "M_EST_RANGE"
+    ],
+    "tool_questions": [
+      "2.7 + 3.5 (6.2).",
+      "75.345 + 86.691 (162.036).",
+      "18 + 8.8 (26.8).",
+      "9.01 + 9.10 (18.11).",
+      "0.934 + 0.6 (1.534).",
+      "6.236 + 0.487 (6.723)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S24.T24.C177",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Decimals are added like whole numbers once their decimal points are in one vertical line, so that tenths are added to tenths, hundredths to hundredths, and each ten in a place carries to the place on its left.",
+  "toolId": "M3.S24.T24.C177.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S24.T24.C177.2D1', toolKey: 'point_aligned_addition_column' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S24.T24.C177.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

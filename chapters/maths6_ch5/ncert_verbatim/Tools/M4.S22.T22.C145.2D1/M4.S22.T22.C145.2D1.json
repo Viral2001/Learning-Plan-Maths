@@ -1,0 +1,165 @@
+{
+  "id": "M4.S22.T22.C145.2D1",
+  "type": "2d_tool",
+  "title": "Last Digit Lens",
+  "context": "Class 6 NCERT Ganita Prakash ch 5 'Prime Time' (Divisibility Tests and Fun with Numbers). Look at the last digit. Light the tests for 10, 5 and 2. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m4s1t9c4",
+  "tool_name": "Last Digit Lens",
+  "concept_id": "M4.S22.T22.C145",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Last Digit Lens. Look at the last digit. Light the tests for 10, 5 and 2. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A number is divisible by 10, 5 or 2 when its last digit says so, and the lens shows the last digit without any division.",
+    "title": "Last Digit Lens",
+    "screen": "A number box; a lens that highlights only the last digit; three test lights for 10, 5 and 2 that turn green or stay off; a Check by division button that shows the remainders for comparison.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m4s1t9c4",
+    "feedback": [
+      "The lens shows the last digit and the rule for each light in a word.",
+      "A wrong prediction shows the remainder from the division.",
+      "A solved card shows the last digit and the three lights."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "8560: which of 10, 5 and 2 divide it (all three).",
+      "125: which of 10, 5 and 2 divide it (5 only).",
+      "682: which of 10, 5 and 2 divide it (2 only).",
+      "173: which of 10, 5 and 2 divide it (none).",
+      "Find the largest number below 399 divisible by 5 (395).",
+      "Remainders of 2345 on dividing by 10, 5 and 2 (5, 0 and 1)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which digit does the lens show?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The last digit alone decides 10, 5 and 2."
+      },
+      {
+        "rung": "specific",
+        "text": "Check whether it is 0, whether it is 0 or 5, and whether it is even."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The lights are lit and the remainders shown; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "number",
+      "lastDigit",
+      "lights",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Type a number.",
+      "Predict which lights come on from the last digit.",
+      "Press Check by division."
+    ],
+    "misconceptions": [
+      "M_FIVE_ONLY_ENDS_FIVE"
+    ],
+    "tool_questions": [
+      "8560: which of 10, 5 and 2 divide it (all three).",
+      "125: which of 10, 5 and 2 divide it (5 only).",
+      "682: which of 10, 5 and 2 divide it (2 only).",
+      "173: which of 10, 5 and 2 divide it (none).",
+      "Find the largest number below 399 divisible by 5 (395).",
+      "Remainders of 2345 on dividing by 10, 5 and 2 (5, 0 and 1)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S22.T22.C145",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A number is divisible by 10, 5 or 2 when its last digit says so, and the lens shows the last digit without any division.",
+  "toolId": "M4.S22.T22.C145.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S22.T22.C145.2D1', toolKey: 'last_digit_lens' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S22.T22.C145.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

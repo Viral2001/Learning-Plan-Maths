@@ -1,0 +1,166 @@
+{
+  "id": "M2.S12.T12.C50.2D1",
+  "type": "2d_tool",
+  "title": "Pictograph Builder",
+  "context": "Class 6 NCERT Ganita Prakash ch 4 'Data Handling and Presentation' (Pictographs). Pick a key. Drop symbols in the rows. Check. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s2t6c3",
+  "tool_name": "Pictograph Builder",
+  "concept_id": "M2.S12.T12.C50",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Pictograph Builder. Pick a key. Drop symbols in the rows. Check. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A key is chosen so that each frequency becomes a few symbols, and a half symbol shows half of the key.",
+    "title": "Pictograph Builder",
+    "screen": "A table of categories and numbers; a key picker for 1, 2, 5, 10 and 100; empty rows into which symbols and half symbols are dropped; a check strip that multiplies the symbols by the key.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2s2t6c3",
+    "feedback": [
+      "A key that leaves a remainder other than half a key shows the leftover and asks for a better key.",
+      "Too many symbols in a row show a crowded warning that suggests a bigger key.",
+      "A solved card shows symbols times the key beside the table number."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Draw dogs 18, 36, 12, 48, 18, 24 with the key 6 (3, 6, 2, 8, 3, 4 symbols).",
+      "Draw kites 250, 300, 100 with the key 100 (2 and a half, 3, 1 symbols).",
+      "Draw 25 students with the key 10 (2 symbols and a half).",
+      "Why is the key 10 a poor choice for 33 students? (3 students cannot be shown)",
+      "Pick a good key for 20, 30, 45 (5 or 15).",
+      "Draw 7 books with the key 2 (3 symbols and a half)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which key divides most of the numbers?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Frequency divided by the key gives the symbols; half a key is a half symbol."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide each number by the key you chose and place that many symbols."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The symbols are placed for you and checked against the table; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "key",
+      "rows",
+      "symbolsPlaced",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Pick a key that suits the numbers.",
+      "Drop symbols and half symbols into each row.",
+      "Press Check to compare with the table."
+    ],
+    "misconceptions": [
+      "M_HALF_SYMBOL",
+      "M_ONE_SYMBOL_ONE"
+    ],
+    "tool_questions": [
+      "Draw dogs 18, 36, 12, 48, 18, 24 with the key 6 (3, 6, 2, 8, 3, 4 symbols).",
+      "Draw kites 250, 300, 100 with the key 100 (2 and a half, 3, 1 symbols).",
+      "Draw 25 students with the key 10 (2 symbols and a half).",
+      "Why is the key 10 a poor choice for 33 students? (3 students cannot be shown)",
+      "Pick a good key for 20, 30, 45 (5 or 15).",
+      "Draw 7 books with the key 2 (3 symbols and a half)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C50",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A key is chosen so that each frequency becomes a few symbols, and a half symbol shows half of the key.",
+  "toolId": "M2.S12.T12.C50.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C50.2D1', toolKey: 'pictograph_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C50.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

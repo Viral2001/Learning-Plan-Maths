@@ -1,0 +1,166 @@
+{
+  "id": "M2.S29.T29.C123.2D1",
+  "type": "2d_tool",
+  "title": "Divisor Size Quotient Predictor",
+  "context": "Class 7 NCERT Ganita Prakash ch 12 'Another Peek Beyond the Point' (Dividing Decimals). Guess the quotient, then divide to check. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_quotient_size_predictor",
+  "tool_name": "Divisor Size Quotient Predictor",
+  "concept_id": "M2.S29.T29.C123",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Divisor Size Quotient Predictor. Guess the quotient, then divide to check. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Dividing by a number greater than 1 gives a quotient smaller than the dividend; dividing by a number between 0 and 1 gives a quotient bigger than the dividend.",
+    "title": "Divisor Size Quotient Predictor",
+    "screen": "A dividend bar; a divisor slider from 0.1 to 10 with 1 marked; the quotient bar redrawn as the slider moves; bins labelled quotient bigger than dividend, equal, smaller.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_quotient_size_predictor",
+    "feedback": [
+      "A wrong bin replays the division as how many divisors fit inside the dividend.",
+      "A quotient bar that crosses the dividend bar is pointed out as the divisor passes 1.",
+      "A correct bin is confirmed with the quotient value."
+    ],
+    "done_when": "Six cards are binned correctly with the quotient checked.",
+    "challenges": [
+      "128 ÷ 4 (32, smaller).",
+      "128 ÷ 0.4 (320, bigger).",
+      "2.4 ÷ 0.003 (800, bigger).",
+      "1.872 ÷ 0.1 (18.72, bigger).",
+      "15.6 ÷ 0.1 (156, bigger).",
+      "12.5 ÷ 2.5 (5, smaller)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Is the divisor greater than 1 or less than 1?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count how many of the divisor fit into the dividend."
+      },
+      {
+        "rung": "specific",
+        "text": "A divisor below 1 fits more times than the dividend itself."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The bars show the quotient against the dividend; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "dividend",
+      "divisor",
+      "chosenBin",
+      "quotient",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Bin each card before dividing.",
+      "Move the divisor across 1 and watch the quotient bar.",
+      "Press Check to see the quotient.",
+      "Explain the bin with how many divisors fit into the dividend."
+    ],
+    "misconceptions": [
+      "M_QUOTIENT_SMALLER"
+    ],
+    "tool_questions": [
+      "128 ÷ 4 (32, smaller).",
+      "128 ÷ 0.4 (320, bigger).",
+      "2.4 ÷ 0.003 (800, bigger).",
+      "1.872 ÷ 0.1 (18.72, bigger).",
+      "15.6 ÷ 0.1 (156, bigger).",
+      "12.5 ÷ 2.5 (5, smaller)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S29.T29.C123",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Dividing by a number greater than 1 gives a quotient smaller than the dividend; dividing by a number between 0 and 1 gives a quotient bigger than the dividend.",
+  "toolId": "M2.S29.T29.C123.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S29.T29.C123.2D1', toolKey: 'divisor_size_quotient_predictor' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S29.T29.C123.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

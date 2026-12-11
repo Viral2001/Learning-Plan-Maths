@@ -1,0 +1,166 @@
+{
+  "id": "M3.S28.T28.C84.2D1",
+  "type": "2d_tool",
+  "title": "Isometric Grid Builder",
+  "context": "Class 8 maths ch 11 Exploring Some Geometric Themes (Projections, Shadows and Isometric Drawing). Build solids on dot paper. Count the units. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_iso_grid_builder",
+  "tool_name": "Isometric Grid Builder",
+  "concept_id": "M3.S28.T28.C84",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Isometric Grid Builder. Build solids on dot paper. Count the units. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "On an isometric grid the three directions of length, depth and height are drawn along three families of parallel lines with equal unit lengths, so a solid made of cubes can be drawn by counting edges.",
+    "title": "Isometric Grid Builder",
+    "screen": "An isometric dot grid with a cube stamp that snaps to the grid, a line pen that draws along the three directions only, an axis key for length, depth and height, and a hidden line eraser.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_iso_grid_builder",
+    "feedback": [
+      "An edge drawn off the three directions is rejected and the nearest direction is shown.",
+      "A hidden line left in place flashes until it is erased.",
+      "A drawing with the wrong number of units on an edge is compared with the 3D solid."
+    ],
+    "done_when": "All six cards are drawn with every visible edge correct.",
+    "challenges": [
+      "Draw a 1 by 1 by 1 cube edge by edge.",
+      "Draw a 2 by 2 by 2 cube.",
+      "Draw a row of four cubes along the depth axis.",
+      "Draw the L shaped tetris piece as cubes.",
+      "Draw the T shaped tetris piece as cubes.",
+      "Glue four cubes in a shape that is not flat and draw it."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which direction on the grid is height, which is length and which is depth?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Count units along one direction at a time."
+      },
+      {
+        "rung": "specific",
+        "text": "Draw the front vertical edges first, then the top, then the side."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The finished drawing is shown and the next card follows."
+      }
+    ],
+    "shared_state": [
+      "cubes",
+      "edges",
+      "hidden",
+      "axis",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict how many units each edge needs before drawing.",
+      "Stamp cubes or draw edge by edge along the three directions.",
+      "Erase hidden lines so only the visible edges remain.",
+      "Compare the drawing with the solid shown in 3D."
+    ],
+    "misconceptions": [
+      "M_ISO_PERSPECTIVE"
+    ],
+    "tool_questions": [
+      "Draw a 1 by 1 by 1 cube edge by edge.",
+      "Draw a 2 by 2 by 2 cube.",
+      "Draw a row of four cubes along the depth axis.",
+      "Draw the L shaped tetris piece as cubes.",
+      "Draw the T shaped tetris piece as cubes.",
+      "Glue four cubes in a shape that is not flat and draw it."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S28.T28.C84",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "On an isometric grid the three directions of length, depth and height are drawn along three families of parallel lines with equal unit lengths, so a solid made of cubes can be drawn by counting edges.",
+  "toolId": "M3.S28.T28.C84.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S28.T28.C84.2D1', toolKey: 'isometric_grid_builder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S28.T28.C84.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

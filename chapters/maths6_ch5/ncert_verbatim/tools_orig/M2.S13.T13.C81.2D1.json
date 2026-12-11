@@ -1,0 +1,166 @@
+{
+  "id": "M2.S13.T13.C81.2D1",
+  "type": "2d_tool",
+  "title": "Thread Art Co-prime Check",
+  "context": "Class 6 NCERT Ganita Prakash ch 5 'Prime Time' (Primes and Co-primes). Thread round the pegs. Does it touch every peg? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s2t6c4",
+  "tool_name": "Thread Art Co-prime Check",
+  "concept_id": "M2.S13.T13.C81",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Thread Art Co-prime Check. Thread round the pegs. Does it touch every peg? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A thread tied to every gap-th peg of a circle reaches every peg exactly when the number of pegs and the gap are co-prime.",
+    "title": "Thread Art Co-prime Check",
+    "screen": "A circle of pegs with a stepper for the number of pegs from 6 to 24 and a stepper for the thread gap from 1 to 12; a Draw button that ties the thread peg by peg; pegs reached turn gold; a read-out of the pegs reached and a co-prime tick.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m2s2t6c4",
+    "feedback": [
+      "Pegs missed stay grey so the missed pegs show the common factor.",
+      "A wrong co-prime answer shows the common factor of the two numbers.",
+      "A solved card shows the pegs reached and the co-prime tick."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "12 pegs, gap 4: does the thread reach every peg (no, 12 and 4 share 4).",
+      "13 pegs, gap 4: does the thread reach every peg (yes, 13 and 4 are co-prime).",
+      "12 pegs, gap 5: every peg or not (every peg).",
+      "Find a gap below 12 for 12 pegs that reaches every peg (5, 7 or 11).",
+      "10 pegs, gap 4: how many pegs are reached (5).",
+      "Which of 18 and 35, 15 and 37, 30 and 415 are co-prime (18 and 35, 15 and 37)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which pegs does the thread touch?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The thread reaches every peg when the two numbers have no common factor other than 1."
+      },
+      {
+        "rung": "specific",
+        "text": "List the factors of both numbers and look for one besides 1."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The common factor is shown and the pegs it misses; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "pegs",
+      "gap",
+      "reached",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict whether the thread reaches every peg.",
+      "Choose the pegs and the gap and press Draw.",
+      "Say co-prime or not for the pair."
+    ],
+    "misconceptions": [
+      "M_COPRIME_BOTH_PRIME",
+      "M_ONE_PAIR_ENOUGH"
+    ],
+    "tool_questions": [
+      "12 pegs, gap 4: does the thread reach every peg (no, 12 and 4 share 4).",
+      "13 pegs, gap 4: does the thread reach every peg (yes, 13 and 4 are co-prime).",
+      "12 pegs, gap 5: every peg or not (every peg).",
+      "Find a gap below 12 for 12 pegs that reaches every peg (5, 7 or 11).",
+      "10 pegs, gap 4: how many pegs are reached (5).",
+      "Which of 18 and 35, 15 and 37, 30 and 415 are co-prime (18 and 35, 15 and 37)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C81",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A thread tied to every gap-th peg of a circle reaches every peg exactly when the number of pegs and the gap are co-prime.",
+  "toolId": "M2.S13.T13.C81.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C81.2D1', toolKey: 'thread_art_coprime_check' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C81.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

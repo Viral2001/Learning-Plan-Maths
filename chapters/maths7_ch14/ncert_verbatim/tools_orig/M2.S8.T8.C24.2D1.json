@@ -1,0 +1,169 @@
+{
+  "id": "M2.S8.T8.C25.2D1",
+  "type": "2d_tool",
+  "title": "Angle Halver",
+  "context": "Class 7 NCERT Ganita Prakash ch 14 Constructions and Tilings (Bisecting and Copying Angles). Draw arcs. Split an angle into equal halves. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_angle_halver",
+  "tool_name": "Angle Halver",
+  "concept_id": "M2.S8.T8.C25",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Angle Halver. Draw arcs. Split an angle into equal halves. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Equal arcs from the vertex and then from the two arm points give a point whose line to the vertex splits the angle into two equal angles (SSS). Halving again gives quarter angles.",
+    "title": "Angle Halver",
+    "screen": "An angle with a size slider; a virtual compass and ruler; a step list that ticks off: arc from the vertex, arcs from the two arm points, join to the vertex; a readout of the two halves; a petal-design canvas.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_angle_halver",
+    "feedback": [
+      "Arcs from the two arm points with different radii give unequal halves, shown in red.",
+      "A correct bisector shows both halves equal, with the SSS triangles shaded.",
+      "An unreachable angle such as 65.5° shows the nearest halving results."
+    ],
+    "done_when": "Six challenges done with equal halves each time.",
+    "challenges": [
+      "Bisect a 90° angle to get 45°.",
+      "Bisect 120° to get 60°.",
+      "Bisect 70° and check both halves read 35°.",
+      "Make 22.5° by halving twice from 90°.",
+      "Decide whether 65.5° can be made by halving from 90° and 60°.",
+      "Build the 8-petal design from four 45° lines."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two points do the second pair of arcs start from?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Use one radius from both arm points so the two triangles have three equal sides."
+      },
+      {
+        "rung": "specific",
+        "text": "For 90°, arcs from both arm points cross on the line that makes 45° with each arm."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Equal arcs give congruent triangles by SSS, so the line splits the angle into equal halves."
+      }
+    ],
+    "shared_state": [
+      "angle",
+      "arcRadius",
+      "armPoints",
+      "crossing",
+      "halves",
+      "level",
+      "challengeIndex"
+    ],
+    "student_does": [
+      "Draw an arc from the vertex cutting both arms.",
+      "From the two cut points draw arcs of one radius that cross.",
+      "Join the crossing to the vertex and read the two halves.",
+      "Halve again to reach quarter angles, or use the result in a design."
+    ],
+    "misconceptions": [
+      "M_ARC_RADIUS_CHANGE",
+      "M_ANY_ANGLE_BISECT"
+    ],
+    "tool_questions": [
+      "Bisect a 90° angle to get 45°.",
+      "Bisect 120° to get 60°.",
+      "Bisect 70° and check both halves read 35°.",
+      "Make 22.5° by halving twice from 90°.",
+      "Decide whether 65.5° can be made by halving from 90° and 60°.",
+      "Build the 8-petal design from four 45° lines."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S8.T8.C25",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Equal arcs from the vertex and then from the two arm points give a point whose line to the vertex splits the angle into two equal angles (SSS). Halving again gives quarter angles.",
+  "toolId": "M2.S8.T8.C25.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S8.T8.C25.2D1', toolKey: 'angle_halver' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S8.T8.C25.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "M3.S12.T12.C58.2D1",
+  "type": "2d_tool",
+  "title": "Swap Counter: Heads and Legs",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 13 'Algebra Play' (plan cbse_eng_maths8_ch13 v27). Swap counters one by one and watch the total climb to the target. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_swap_counter",
+  "tool_name": "Swap Counter: Heads and Legs",
+  "concept_id": "M3.S12.T12.C58",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Swap Counter: Heads and Legs. Swap counters one by one and watch the total climb to the target. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "When every item is of the lighter kind the total is too small. Swapping one item for the heavier kind adds the same difference each time, so the number of swaps is the shortfall divided by that difference.",
+    "title": "Swap Counter: Heads and Legs",
+    "screen": "A row of counters for the total heads, a table of two kinds with their legs, wheels or rupees, and a running total. Each tap swaps one counter to the other kind and the total changes. A letter view writes the equation.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_swap_counter",
+    "feedback": [
+      "A total that cannot be reached by whole swaps is flagged with the amount left over.",
+      "Each swap shows the difference it adds, so the same step can be seen every time.",
+      "A solution is checked by counting the heads and the total again."
+    ],
+    "done_when": "All six cards are done with each answer checked against the heads and the total.",
+    "challenges": [
+      "12 heads and 34 legs: find the hens and the horses.",
+      "30 heads and 84 legs: find the hens and the horses.",
+      "15 cycles with 38 wheels, bicycles with 2 and tricycles with 3: find each kind.",
+      "20 coins worth 70 rupees, each a 2 rupee or a 5 rupee coin: find how many of each.",
+      "10 heads and 25 legs of hens and horses: can this happen?",
+      "25 heads and 70 legs: let h be the horses, write the equation and solve it."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What would the total be if every counter were of the lighter kind?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Find how far that total is from the target and how much one swap adds."
+      },
+      {
+        "rung": "specific",
+        "text": "Divide the shortfall by what one swap adds to get the number of swaps."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The swaps are made and both kinds are counted; a new card follows."
+      }
+    ],
+    "shared_state": [
+      "heads",
+      "kinds",
+      "swaps",
+      "total",
+      "letterView",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Start with all counters of the lighter kind and read the total.",
+      "Swap counters one at a time and watch the total climb.",
+      "Stop when the total matches the target and read how many were swapped.",
+      "Switch on the letter view to see the equation."
+    ],
+    "misconceptions": [
+      "M_STORY_ORDER"
+    ],
+    "tool_questions": [
+      "12 heads and 34 legs: find the hens and the horses.",
+      "30 heads and 84 legs: find the hens and the horses.",
+      "15 cycles with 38 wheels, bicycles with 2 and tricycles with 3: find each kind.",
+      "20 coins worth 70 rupees, each a 2 rupee or a 5 rupee coin: find how many of each.",
+      "10 heads and 25 legs of hens and horses: can this happen?",
+      "25 heads and 70 legs: let h be the horses, write the equation and solve it."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S12.T12.C58",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "When every item is of the lighter kind the total is too small. Swapping one item for the heavier kind adds the same difference each time, so the number of swaps is the shortfall divided by that difference.",
+  "toolId": "M3.S12.T12.C58.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S12.T12.C58.2D1', toolKey: 'swap_counter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S12.T12.C58.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

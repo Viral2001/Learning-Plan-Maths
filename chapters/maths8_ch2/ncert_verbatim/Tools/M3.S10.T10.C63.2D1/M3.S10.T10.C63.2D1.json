@@ -1,0 +1,167 @@
+{
+  "id": "M3.S10.T10.C63.2D1",
+  "type": "2d_tool",
+  "title": "Pairing Bench",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Multiplying Powers). Pair up blocks. Make one power. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_pairing_bench",
+  "tool_name": "Pairing Bench",
+  "concept_id": "M3.S10.T10.C63",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Pairing Bench. Pair up blocks. Make one power. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "When two powers have the same exponent, the factors can be regrouped in pairs, one from each base: m to the power a times n to the power a is (m × n) to the power a, and m to the power a divided by n to the power a is (m ÷ n) to the power a.",
+    "title": "Pairing Bench",
+    "screen": "Two rows of factor blocks of different bases on a bench, and pair slots between them. A pair snaps together into one block that shows the product or the quotient of its two bases, and the paired blocks are read as one power.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_pairing_bench",
+    "feedback": [
+      "Rows with different counts leave blocks unpaired, and the left over blocks are shown outside the pairs.",
+      "A rule that multiplies the exponents is tested on 2 squared × 3 squared and shown to fail.",
+      "A pair of different bases and different counts is refused with the reason shown."
+    ],
+    "done_when": "All six cards are done with the pairs counted before they are made.",
+    "challenges": [
+      "Pair 2 to the power 3 with 5 to the power 3: write the product as one power and find its value.",
+      "Write 3 to the power 4 × 4 to the power 4 as one power and find its value.",
+      "Write 2 to the power 5 × 3 to the power 5 as one power and find its value.",
+      "12 to the power 3 ÷ 4 to the power 3: write it as one power and find its value.",
+      "15 squared ÷ 3 squared: write it as one power and find its value.",
+      "2 to the power 4 × 3 to the power 5: how many pairs can be made, and what is left over?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many blocks are in each row, and are the two counts equal?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each pair holds one block of each base, and every pair is the same new block."
+      },
+      {
+        "rung": "specific",
+        "text": "Multiply the two bases for one pair, then count the pairs to get the exponent."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The pairs are made and written as one power with its value, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "rowA",
+      "rowB",
+      "pairs",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the base and the count of each row.",
+      "Predict how many pairs can be made.",
+      "Drag one block from each row into a pair slot and watch the pair become one block.",
+      "Read the paired blocks as a single power and find its value."
+    ],
+    "misconceptions": [
+      "M_ADD_EXP_MULT",
+      "M_DIV_EXP"
+    ],
+    "tool_questions": [
+      "Pair 2 to the power 3 with 5 to the power 3: write the product as one power and find its value.",
+      "Write 3 to the power 4 × 4 to the power 4 as one power and find its value.",
+      "Write 2 to the power 5 × 3 to the power 5 as one power and find its value.",
+      "12 to the power 3 ÷ 4 to the power 3: write it as one power and find its value.",
+      "15 squared ÷ 3 squared: write it as one power and find its value.",
+      "2 to the power 4 × 3 to the power 5: how many pairs can be made, and what is left over?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S10.T10.C63",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "When two powers have the same exponent, the factors can be regrouped in pairs, one from each base: m to the power a times n to the power a is (m × n) to the power a, and m to the power a divided by n to the power a is (m ÷ n) to the power a.",
+  "toolId": "M3.S10.T10.C63.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S10.T10.C63.2D1', toolKey: 'pairing_bench' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S10.T10.C63.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

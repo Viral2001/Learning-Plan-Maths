@@ -1,0 +1,168 @@
+{
+  "id": "M1.S9.T9.C51.2D1",
+  "type": "2d_tool",
+  "title": "Letter Slot Loader",
+  "context": "Class 7 NCERT Ganita Prakash ch 4 'Expressions using Letter-Numbers' (Letter-Numbers and Expressions). Load a number into every slot. Find the value. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_letter_slot_loader",
+  "tool_name": "Letter Slot Loader",
+  "concept_id": "M1.S9.T9.C51",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Letter Slot Loader. Load a number into every slot. Find the value. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Replacing a letter-number by a number means loading that number into every slot where the letter stands, then working the expression by the usual order of operations.",
+    "title": "Letter Slot Loader",
+    "screen": "An expression card with a slot under every letter-number; a number dial for each letter; a working strip showing the expression with numbers loaded; a value display.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_letter_slot_loader",
+    "feedback": [
+      "Joining digits, such as 7 and 4 read as 74 for 7k, is shown as a product with the right value beside it.",
+      "A missed bracket round a negative number gives a different value, shown beside the correct one.",
+      "Doing addition before multiplication in 5m + 3 is flagged with the correct order highlighted."
+    ],
+    "done_when": "All six cards have the right value, and the same expression gives different values for different numbers.",
+    "challenges": [
+      "7k with k = 4 (28).",
+      "5m + 3 with m = 2 (13).",
+      "10 − a with a = −4 (14).",
+      "3(m + 1) with m = −6 (−15).",
+      "3s − 2 with s = 7 (19).",
+      "2r + 1 with r = 8 (17)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which letter-numbers are in the expression, and how many slots does each have?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Put the number in every slot, with brackets round a negative number."
+      },
+      {
+        "rung": "specific",
+        "text": "Multiply before you add, and work inside the brackets first."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The number is loaded into each slot, the expression is worked step by step to its value, and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "expression",
+      "letterValue",
+      "slots",
+      "value",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose the number for the letter-number on the dial.",
+      "Watch the number load into every slot of the expression.",
+      "Work the expression in order and type the value.",
+      "Change the dial and see the value change."
+    ],
+    "misconceptions": [
+      "M_JOIN_DIGITS",
+      "M_ORDER_OPS",
+      "M_SIGN_VALUE"
+    ],
+    "tool_questions": [
+      "7k with k = 4 (28).",
+      "5m + 3 with m = 2 (13).",
+      "10 − a with a = −4 (14).",
+      "3(m + 1) with m = −6 (−15).",
+      "3s − 2 with s = 7 (19).",
+      "2r + 1 with r = 8 (17)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S9.T9.C51",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Replacing a letter-number by a number means loading that number into every slot where the letter stands, then working the expression by the usual order of operations.",
+  "toolId": "M1.S9.T9.C51.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S9.T9.C51.2D1', toolKey: 'letter_slot_loader' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S9.T9.C51.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

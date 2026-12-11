@@ -1,0 +1,2691 @@
+{
+  "id": "M2.S5.T5.C22.2D1",
+  "type": "2d_tool",
+  "title": "Exponent Tower",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Exponential Notation). Guess a power. Build its blocks. Count the factors. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_exponent_tower",
+  "tool_name": "Exponent Tower",
+  "concept_id": "M2.S5.T5.C22",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Exponent Tower. Guess a power. Build its blocks. Count the factors. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with 2 to the 5 in the power panel and the other two panels EMPTY, and asks whether the value is 10 or 32. Beat 2 expands the power into five factor blocks and multiplies them one at a time so the value climbs to 32. Beat 3 drags the exponent up by one and a single block is added, so the exponent is seen to count blocks and not to scale the base. The agent advances with next() / prev() / gotoStep and can compose a beat with setBase, setExponent, expand and say. No drag: the agent cannot sweep a continuous control with finite calls.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the base and exponent from its own numbers, shows the question, then reveals the expanded blocks, the running product and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets any base and exponent in range, types into any of the three panels, and watches the other two follow. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own tower. Give the value of a power, give the exponent for a stated value, or give the expanded form. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the block product that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class splits over whether 2 to the power 5 is ten or thirty two, and the strip of factor blocks is asked to settle it",
+      "setting": "A plain working ground carrying three linked panels side by side, the way a shorthand, its expansion and its value are written across one line of a notebook",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the block product that explains it."
+      },
+      "whatYouLearned": [
+        "a to the n is the base a used as a factor n times",
+        "The exponent counts factors, so it is never the number the base is multiplied by",
+        "One more in the exponent multiplies the value by the base once more"
+      ]
+    },
+    "inputs": [
+      "the base, 2 to 10",
+      "the exponent, 0 to 10",
+      "an optional typed value, checked against the block product"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the value",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the value",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a value while the expanded strip and the value panel are still empty, so the guess is the thing being tested",
+        "onScreen": "Three panels side by side on a wide frame, stacked on a phone: the power form in large type, the expanded form as a strip of factor blocks each carrying the base, and the value. The block being multiplied in carries the second accent; blocks already used carry the primary accent. Predict: the power panel shows 2 to the 5 and the expanded and value panels are EMPTY. The class commits 10 or 32 out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Base and exponent, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Expand it block by block"
+        ],
+        "title": "Expand it block by block",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the value arrive as one multiplication per block rather than as a finished number",
+        "onScreen": "The three linked panels, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Expand: five factor blocks appear and multiply one at a time, 2, 4, 8, 16, 32, with the committed guess held beside the result.",
+        "animation": "Product step: the running product moves block by block with each partial value held briefly, which is what turns 2, 4, 8, 16, 32 into a process rather than a list.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many factor blocks are drawn, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Add one more factor"
+        ],
+        "title": "Add one more factor",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See an exponent step add exactly one block, so the value is multiplied by the base and not increased by it",
+        "onScreen": "The three linked panels, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. One more: the exponent moves to 6 and exactly one block is added, so the value doubles rather than growing by two.",
+        "animation": "Disagreement replay: when a typed value parts from the blocks, the product recomputes from the first block with the student's value pinned above it, so the divergence point is visible.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The running product as it is built, and the final value once the prediction has been committed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A student says 2 to the power 5 is 10. Is that right?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The exponent counts equal factors; it does not multiply the base.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the three panels, the question, then the full solution and answer together.",
+        "animation": "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2 to the power 5 means five factors of 2 multiplied together. | 2 times 2 is 4. | 4 times 2 is 8. | 8 times 2 is 16. | 16 times 2 is 32. | 10 is what you get from 2 times 5, which multiplies the base by the exponent instead of counting factors. Answer: No: it is 32, and 10 is 2 times 5"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "What is 7 to the power 1, and how tall is its tower?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A power with exponent 1 is the base itself, and the tower still has a block in it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the three panels, the question, then the full solution and answer together.",
+        "animation": "Product step: the running product moves block by block with each partial value held briefly, which is what turns 2, 4, 8, 16, 32 into a process rather than a list.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: An exponent of 1 means one factor of the base. | One factor of 7 is 7. | The tower is one block high, so the power form and the value look the same. Answer: 7, from a tower one block high"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Is there any base and exponent where base times exponent gives the same answer as the power?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The two operations agree in a handful of cases and differ everywhere else.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the three panels, the question, then the full solution and answer together.",
+        "animation": "Disagreement replay: when a typed value parts from the blocks, the product recomputes from the first block with the student's value pinned above it, so the divergence point is visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: With exponent 1 the power is the base itself, and the base times 1 is also the base, so every base works. | With exponent 2 the power is the base times itself, and base times 2 is the base doubled. | Those agree only when the base is 2. | 2 times 2 is 4, and the power 2 to the power 2 is also 4. | For exponent 3 or more the power runs ahead and never comes back. Answer: Yes, but only exponent 1 for any base, and the single case 2 to the power 2"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "What is 1 to the power 9, and what happens to the tower as the exponent grows?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Base 1 is the one base whose power does not grow with the exponent.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the three panels, the question, then the full solution and answer together.",
+        "animation": "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 1 to the power 9 means nine factors of 1. | 1 times 1 is 1, and multiplying by 1 again changes nothing. | So the value stays 1 however tall the tower is built. Answer: 1, and the value never changes as the tower grows"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Is 2 to the power 10 the same as 10 to the power 2?"
+        ],
+        "title": "ML5 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The base and the exponent do different jobs, so their order is not free.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the three panels, the question, then the full solution and answer together.",
+        "animation": "Product step: the running product moves block by block with each partial value held briefly, which is what turns 2, 4, 8, 16, 32 into a process rather than a list.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 2 to the power 10 is ten factors of 2, which is 1024. | 10 to the power 2 is two factors of 10, which is 100. | 1024 is more than ten times 100, so swapping the two numbers changes the value. Answer: No: 1024 against 100"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Evaluate a power by expanding it into its factors. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Product step: the running product moves block by block with each partial value held briefly, which is what turns 2, 4, 8, 16, 32 into a process rather than a list.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge the claim that a power is the base times the exponent. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Disagreement replay: when a typed value parts from the blocks, the product recomputes from the first block with the student's value pinned above it, so the divergence point is visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Evaluate a larger power. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether a stated value is a power of a stated base. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Product step: the running product moves block by block with each partial value held briefly, which is what turns 2, 4, 8, 16, 32 into a process rather than a list.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Evaluate a power beyond the drawn tower. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Disagreement replay: when a typed value parts from the blocks, the product recomputes from the first block with the student's value pinned above it, so the divergence point is visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State what the exponent counts. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag the exponent, 0 to 10",
+            "action": "adds or removes one factor block and recomputes the value from the blocks"
+          },
+          {
+            "label": "Drag or type the base, 2 to 10",
+            "action": "redraws every block with the new base and runs the product again"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the typed value against the block product and refuses one no exponent gives"
+          },
+          {
+            "label": "Step the product",
+            "action": "multiplies the blocks one at a time so the value is built rather than announced"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the value, the exponent or the expanded form and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "All three panels, every control, no score and no question. 2 to the 3 with all three panels filled and every control live.",
+        "animation": "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write a to the n. The raised n is the exponent and it counts how many copies of the base are multiplied. It is not a factor of the answer.",
+      "statement": "A power a to the n means the base a used as a factor n times. So 2 to the 5 is 2 times 2 times 2 times 2 times 2, which is 32. The exponent counts factors; it never multiplies the base, which is why 2 to the 5 is not 10.",
+      "prerequisites": [
+        "repeated multiplication",
+        "square and cube numbers from Chapter 1"
+      ],
+      "misconceptions": [
+        "Base times exponent read as the value, so 2 to the 5 is taken as 10.",
+        "The exponent read as a multiplier rather than as a count of equal factors."
+      ],
+      "why_it_is_true": "The expanded panel is the definition made visible: n blocks, each holding the base. Multiplying them left to right produces the value, and adding one to the exponent adds exactly one more block, so the value is multiplied by the base once more rather than increased by it. Reading the three panels together makes the difference between counting factors and scaling a number impossible to miss.",
+      "worked_numbers": [
+        "2 to the 5 is 32, not 10: five blocks each holding a 2.",
+        "3 to the 4 is 81, and 3 times 4 is 12, so the two readings are far apart even for small numbers.",
+        "2 to the 0 has no blocks at all and the empty product is 1, which is where the zero exponent will be settled."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "One cell that splits into two every hour, counted hour by hour",
+        "A message every reader passes on to two more, counted round by round",
+        "A cloth whose layers double with each fold",
+        "Grains placed on a board, doubling from one square to the next",
+        "A knockout tournament read backwards from the final, the count of teams doubling each round back",
+        "An amount that triples every year for a few years",
+        "A drawing reduced by the same factor on each pass through a copier"
+      ],
+      "textbook": [
+        "The sheet of paper whose thickness doubles at every fold, written as a power of 2",
+        "The thickness after a long run of folds, read off the power instead of by multiplying step after step",
+        "Three fours multiplied, written in the shorthand as 4 cubed",
+        "Three fours added set beside three fours multiplied, so the two readings are not confused",
+        "A whole number written as a product of its prime factors, each prime carrying an exponent"
+      ]
+    },
+    "toolName": "Exponent Tower",
+    "placement": {
+      "beat": "Define",
+      "where": "Opens the chapter's machinery. Nothing else in Power Play can be derived until the exponent is firmly a count of factors."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the value",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Expand it block by block",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Add one more factor",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The exponent counts equal factors; it does not multiply the base.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "A power with exponent 1 is the base itself, and the tower still has a block in it.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The two operations agree in a handful of cases and differ everywhere else.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "Base 1 is the one base whose power does not grow with the exponent.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The base and the exponent do different jobs, so their order is not free.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setBase": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "setExponent": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setBase": {
+          "max": 10,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "setExponent": {
+          "max": 10,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "commitPrediction": {
+          "max": 10000000000,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setBaseOutcomes": {
+        "2": "every block carries a 2 and the running product doubles at each block",
+        "3": "every block carries a 3 and the product triples at each block",
+        "5": "every block carries a 5, so the product ends in 5 at every block",
+        "10": "every block carries a 10, so the value gains one zero per block"
+      },
+      "highlightTargets": [
+        "powerPanel",
+        "expandedStrip",
+        "factorBlock",
+        "valuePanel",
+        "runningProduct",
+        "baseControl",
+        "exponentControl",
+        "predictionPad"
+      ],
+      "setExponentOutcomes": {
+        "0": "no blocks at all and the value panel reads 1 as the empty product",
+        "1": "one block, and the value equals the base",
+        "5": "five blocks; at base 2 the product runs 2, 4, 8, 16, 32",
+        "6": "six blocks; one more than the opening tower, so the value is multiplied by the base once more",
+        "10": "ten blocks, the tallest strip drawn before the ellipsis form takes over"
+      }
+    },
+    "answer_key": {
+      "worked": "a to the n is the base a used as a factor n times. The exponent counts factors and never multiplies the base.",
+      "practice": "Computed per item at runtime from the drawn tower: the value from the block product, the exponent from the block count, or the expanded form from the base and exponent.",
+      "precision": "Exact integer arithmetic, moving to BigInt once the value exceeds 2 to the 53. No value the student is marked against is ever held as a float.",
+      "ground_truth": "value(a, n) = a multiplied by itself n times, accumulated as BigInt when the running product exceeds Number.MAX_SAFE_INTEGER. factorCount(a, n) = n. expanded(a, n) = the list of n copies of a. value(a, 0) = 1 as the empty product."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Exponent 0",
+        "tool_behaviour": "The expanded panel holds no blocks and the value panel reads 1 as the empty product. The tool says the product of no factors is 1 rather than leaving the panel blank, which is the case tool five will justify from the pattern."
+      },
+      {
+        "case": "Exponent 1",
+        "tool_behaviour": "One block, and the value equals the base. Students read this as 'no power at all', so the tool keeps the single block drawn rather than collapsing the panel."
+      },
+      {
+        "case": "A value beyond 2 to the 53",
+        "tool_behaviour": "The running product switches to BigInt and the value is printed in full, never in exponential notation and never rounded. The tool states that the value is exact."
+      },
+      {
+        "case": "More than 12 factor blocks",
+        "tool_behaviour": "The block strip switches to an ellipsis form showing the first few, the count and the last, with the count stated on screen. The blocks are never shrunk below a readable size."
+      },
+      {
+        "case": "A typed value that disagrees with the blocks",
+        "tool_behaviour": "The three panels are never allowed to disagree. The block product recomputes step by step on screen so the student sees where their value parted from it, rather than the panel simply turning red."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 10,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'find_value', base:number, exp:number} | {kind:'find_exponent', base:number, value:string} | {kind:'expand', base:number, exp:number} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "startingBase": {
+          "type": "number",
+          "default": "2",
+          "description": "The base the tower opens on, clamped 2 to 10."
+        },
+        "hideValuePanel": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Make the value panel type only rather than displayed. Turned on as accuracy rises so the value has to be produced rather than read."
+        },
+        "startingExponent": {
+          "type": "number",
+          "default": "3",
+          "description": "The exponent the tower opens on, clamped 0 to 10."
+        }
+      }
+    },
+    "constraints": [
+      "The three panels are never allowed to disagree. Any edit recomputes the other two before the frame is drawn.",
+      "Values use BigInt once the result exceeds 2 to the 53, so no graded value is ever a rounded float.",
+      "At most 12 factor blocks are rendered; above that the strip switches to an ellipsis form carrying the exact count.",
+      "The base is restricted to 2 to 10 and the exponent to 0 to 10, so every value stays exactly printable on a 390 px frame.",
+      "The value is always built by multiplying the drawn blocks, never by a power function, so the picture and the number cannot drift apart."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The three linked panels, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the power panel shows 2 to the 5 and the expanded and value panels are EMPTY. The class commits 10 or 32 out loud and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Expand: five factor blocks appear and multiply one at a time, 2, 4, 8, 16, 32, with the committed guess held beside the result.",
+          "One more: the exponent moves to 6 and exactly one block is added, so the value doubles rather than growing by two."
+        ],
+        "done_when": "Beat 3 has been reached and the sixth block is on screen. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The power panel reading 2 to the 5, the expanded and value panels empty, the predict pad open on 'Is 2 to the 5 equal to 10 or to 32?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The exponent counts equal factors; it does not multiply the base.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Base times exponent read as the value, so 2 to the power 5 is taken as 10."
+            },
+            {
+              "slot": "ML2",
+              "tests": "A power with exponent 1 is the base itself, and the tower still has a block in it.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing an exponent of 1 does nothing, or that it should give 1."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The two operations agree in a handful of cases and differ everywhere else.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Base times exponent read as the value, which survives because a few cases agree."
+            },
+            {
+              "slot": "ML4",
+              "tests": "Base 1 is the one base whose power does not grow with the exponent.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing a taller tower always means a bigger value."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The base and the exponent do different jobs, so their order is not free.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Reading a power as a symmetric operation on two numbers."
+            }
+          ]
+        },
+        "shows": "One worked item: the three panels, the question, then the full solution and answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 2 to the 5, 3 to the 4, 10 to the 3, 5 to the 1, and 2 to the 0.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its base and exponent already set from the question's own numbers."
+      },
+      "normal": {
+        "shows": "All three panels, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "2 to the 3 with all three panels filled and every control live.",
+        "play_modes": [
+          "SAME ANSWER HUNT: find a base and an exponent where base times exponent equals the power, then say why the list is short.",
+          "FLAT TOWER: find the one base whose tower never grows however tall you build it.",
+          "SWAP TEST: pick a power, swap its base and exponent, and say which is larger and why.",
+          "BUILD YOUR OWN: set any base and exponent in range, predict the value, then expand to check."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Evaluate a power by expanding it into its factors"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge the claim that a power is the base times the exponent"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Evaluate a larger power"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether a stated value is a power of a stated base"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Evaluate a power beyond the drawn tower"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State what the exponent counts"
+            }
+          ]
+        },
+        "shows": "The item's own tower, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the block product that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, power panel filled, value hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag the exponent up or down",
+        "feedback": "The value is shown multiplying or dividing by the base once, so a change of one in the exponent reads as one more factor and not as one more unit.",
+        "response": "One factor block is added or removed and the value panel recomputes from the blocks."
+      },
+      {
+        "trigger": "Change the base",
+        "feedback": "The block count stays fixed while the value moves, which separates the two numbers in the power form.",
+        "response": "Every block redraws with the new base and the product runs again from the start."
+      },
+      {
+        "trigger": "Type a value into the value panel",
+        "feedback": "A value that disagrees with the blocks triggers the block product recomputing step by step, so the student sees where their number left the sequence.",
+        "response": "The tool searches for the exponent that produces it at the current base, and refuses a value that no exponent gives."
+      },
+      {
+        "trigger": "Say what the exponent counts",
+        "feedback": "An answer that says the exponent multiplies the base is rejected with the blocks pointed at, because the count is the whole content of the definition.",
+        "response": "The typed answer is checked for the idea of how many times the base is used."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the expanded panel open as the explanation; wrong replays the product with the student's value shown alongside the true one.",
+        "response": "The value, the exponent or the expanded form is checked against the tool's own ground truth on the drawn tower."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "base",
+        "exponent",
+        "blocks",
+        "value",
+        "runningProduct",
+        "typedValue",
+        "panelsAgree",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setBase(a)",
+          "setExponent(n)",
+          "expand()",
+          "collapse()",
+          "stepProduct()",
+          "hideValuePanel(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example expanding a power a child names and stepping the product to settle whether the answer is base times exponent."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setBase(a)",
+        "setExponent(n)",
+        "expand()",
+        "collapse()",
+        "stepProduct()",
+        "hideValuePanel(on)",
+        "predict(choice)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Exponent Tower",
+      "learn": "Learn · Exponent Tower",
+      "normal": "Free Play · Exponent Tower",
+      "practice": "Practice · Exponent Tower"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S5.T5.C22.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student expands a power into its factors and evaluates it, and says that the exponent counts how many times the base is used rather than multiplying it.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "2 to the power 5 means five factors of 2 multiplied together.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "10 is what you get from 2 times 5, which multiplies the base by the exponent instead of counting factors."
+            ],
+            "answer": "No: it is 32, and 10 is 2 times 5",
+            "method": "Expand a power into its factors and compare it with base times exponent",
+            "category": "Edge Case",
+            "question": "A student says 2 to the power 5 is 10. Is that right?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Expand a power into its factors and compare it with base times exponent",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The exponent counts equal factors; it does not multiply the base.",
+            "difficulty": "Easy",
+            "misconception": "Base times exponent read as the value, so 2 to the power 5 is taken as 10.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "An exponent of 1 means one factor of the base.",
+              "One factor of 7 is 7.",
+              "The tower is one block high, so the power form and the value look the same."
+            ],
+            "answer": "7, from a tower one block high",
+            "method": "Evaluate a power whose exponent is 1",
+            "category": "Edge Case",
+            "question": "What is 7 to the power 1, and how tall is its tower?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a power whose exponent is 1",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A power with exponent 1 is the base itself, and the tower still has a block in it.",
+            "difficulty": "Medium",
+            "misconception": "Believing an exponent of 1 does nothing, or that it should give 1.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "With exponent 1 the power is the base itself, and the base times 1 is also the base, so every base works.",
+              "With exponent 2 the power is the base times itself, and base times 2 is the base doubled.",
+              "Those agree only when the base is 2.",
+              "2 times 2 is 4, and the power 2 to the power 2 is also 4.",
+              "For exponent 3 or more the power runs ahead and never comes back."
+            ],
+            "answer": "Yes, but only exponent 1 for any base, and the single case 2 to the power 2",
+            "method": "Search for a base and exponent where multiplying them matches the power",
+            "category": "Edge Case",
+            "question": "Is there any base and exponent where base times exponent gives the same answer as the power?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Search for a base and exponent where multiplying them matches the power",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The two operations agree in a handful of cases and differ everywhere else.",
+            "difficulty": "Medium",
+            "misconception": "Base times exponent read as the value, which survives because a few cases agree.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "1 to the power 9 means nine factors of 1.",
+              "1 times 1 is 1, and multiplying by 1 again changes nothing.",
+              "So the value stays 1 however tall the tower is built."
+            ],
+            "answer": "1, and the value never changes as the tower grows",
+            "method": "Reason about a base that never grows however tall the tower",
+            "category": "Edge Case",
+            "question": "What is 1 to the power 9, and what happens to the tower as the exponent grows?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reason about a base that never grows however tall the tower",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Base 1 is the one base whose power does not grow with the exponent.",
+            "difficulty": "Hard",
+            "misconception": "Believing a taller tower always means a bigger value.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "2 to the power 10 is ten factors of 2, which is 1024.",
+              "10 to the power 2 is two factors of 10, which is 100.",
+              "1024 is more than ten times 100, so swapping the two numbers changes the value."
+            ],
+            "answer": "No: 1024 against 100",
+            "method": "Compare a power with the power obtained by swapping base and exponent",
+            "category": "Edge Case",
+            "question": "Is 2 to the power 10 the same as 10 to the power 2?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Compare a power with the power obtained by swapping base and exponent",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The base and the exponent do different jobs, so their order is not free.",
+            "difficulty": "Hard",
+            "misconception": "Reading a power as a symmetric operation on two numbers.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 4 means 4 factors of 2.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16."
+            ],
+            "question": "What is 2 to the power 4?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Evaluate a power by expanding it into its factors"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 16,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "16"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "3 to the power 3 means 3 factors of 3.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27."
+            ],
+            "question": "What is 3 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Evaluate a power by expanding it into its factors"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 27,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "27"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "5 to the power 2 means 2 factors of 5.",
+              "5 times 5 is 25."
+            ],
+            "question": "What is 5 to the power 2?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Evaluate a power by expanding it into its factors"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 25,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "25"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 6 means 6 factors of 2.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64."
+            ],
+            "question": "What is 2 to the power 6?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Evaluate a power by expanding it into its factors"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "7 to the power 2 means 2 factors of 7.",
+              "7 times 7 is 49."
+            ],
+            "question": "What is 7 to the power 2?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Evaluate a power by expanding it into its factors"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 200,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 49,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "49"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "2 to the power 3 means 3 factors of 2.",
+              "Multiplying those factors gives 8.",
+              "2 times 3 is 6, which is a different operation."
+            ],
+            "question": "A student says 2 to the power 3 is 6. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that a power is the base times the exponent"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 8, because the exponent counts 3 factors of 2."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 6, because the base is multiplied by the exponent.",
+                  "misconception": "Reading the exponent as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 5, because the base is added to itself.",
+                  "misconception": "Reading the power as an addition of the two numbers."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 3, because the exponent is the answer.",
+                  "misconception": "Dropping the base and reporting the exponent."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It is 8, because the exponent counts 3 factors of 2."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "3 to the power 2 means 2 factors of 3.",
+              "Multiplying those factors gives 9.",
+              "3 times 2 is 6, which is a different operation."
+            ],
+            "question": "A student says 3 to the power 2 is 6. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that a power is the base times the exponent"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 6, because the base is multiplied by the exponent.",
+                  "misconception": "Reading the exponent as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 9, because the exponent counts 2 factors of 3."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 5, because the base is added to itself.",
+                  "misconception": "Reading the power as an addition of the two numbers."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 2, because the exponent is the answer.",
+                  "misconception": "Dropping the base and reporting the exponent."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "It is 9, because the exponent counts 2 factors of 3."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "4 to the power 2 means 2 factors of 4.",
+              "Multiplying those factors gives 16.",
+              "4 times 2 is 8, which is a different operation."
+            ],
+            "question": "A student says 4 to the power 2 is 8. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that a power is the base times the exponent"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 8, because the base is multiplied by the exponent.",
+                  "misconception": "Reading the exponent as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 6, because the base is added to itself.",
+                  "misconception": "Reading the power as an addition of the two numbers."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 16, because the exponent counts 2 factors of 4."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 2, because the exponent is the answer.",
+                  "misconception": "Dropping the base and reporting the exponent."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It is 16, because the exponent counts 2 factors of 4."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "2 to the power 5 means 5 factors of 2.",
+              "Multiplying those factors gives 32.",
+              "2 times 5 is 10, which is a different operation."
+            ],
+            "question": "A student says 2 to the power 5 is 10. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that a power is the base times the exponent"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is 10, because the base is multiplied by the exponent.",
+                  "misconception": "Reading the exponent as a multiplier rather than as a count of equal factors."
+                },
+                {
+                  "id": "B",
+                  "text": "It is 7, because the base is added to itself.",
+                  "misconception": "Reading the power as an addition of the two numbers."
+                },
+                {
+                  "id": "C",
+                  "text": "It is 5, because the exponent is the answer.",
+                  "misconception": "Dropping the base and reporting the exponent."
+                },
+                {
+                  "id": "D",
+                  "text": "It is 32, because the exponent counts 5 factors of 2."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It is 32, because the exponent counts 5 factors of 2."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "5 to the power 3 means 3 factors of 5.",
+              "Multiplying those factors gives 125.",
+              "5 times 3 is 15, which is a different operation."
+            ],
+            "question": "5 to the power 3 is equal to 15, because the base is multiplied by the exponent.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that a power is the base times the exponent"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is 125"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 7 means 7 factors of 2.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128."
+            ],
+            "question": "What is 2 to the power 7?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a larger power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 128,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "128"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "3 to the power 4 means 4 factors of 3.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81."
+            ],
+            "question": "What is 3 to the power 4?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a larger power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 81,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "81"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "5 to the power 3 means 3 factors of 5.",
+              "5 times 5 is 25.",
+              "25 times 5 is 125."
+            ],
+            "question": "What is 5 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a larger power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 125,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "125"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 8 means 8 factors of 2.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128.",
+              "128 times 2 is 256."
+            ],
+            "question": "What is 2 to the power 8?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a larger power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 256,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "256"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "6 to the power 3 means 3 factors of 6.",
+              "6 times 6 is 36.",
+              "36 times 6 is 216."
+            ],
+            "question": "6 to the power 3 is equal to ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a larger power"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "216"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "216"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Multiply 2 by itself and watch for 64.",
+              "6 factors of 2 give 64."
+            ],
+            "question": "64 can be written as a power of 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated value is a power of a stated base"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: it is 2 to the power 6"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Multiply 10 by itself and watch for 100.",
+              "2 factors of 10 give 100."
+            ],
+            "question": "100 can be written as a power of 10.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated value is a power of a stated base"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: it is 10 to the power 2"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Multiply 2 by itself and watch for 30.",
+              "The powers of 2 step past 30 without landing on it."
+            ],
+            "question": "30 can be written as a power of 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated value is a power of a stated base"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Multiply 3 by itself and watch for 81.",
+              "4 factors of 3 give 81."
+            ],
+            "question": "Can 81 be written as a power of 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated value is a power of a stated base"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because 81 is bigger than 3.",
+                  "misconception": "Judging by size rather than by repeated multiplication."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, with exponent 27, because that is 81 divided by 3.",
+                  "misconception": "Dividing to find the exponent instead of counting factors."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because it is not in the times table on screen.",
+                  "misconception": "Treating the visible table as the whole of the mathematics."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, it is 3 to the power 4."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, it is 3 to the power 4."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Multiply 5 by itself and watch for 50.",
+              "The powers of 5 step past 50 without landing on it."
+            ],
+            "question": "Can 50 be written as a power of 5?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether a stated value is a power of a stated base"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, the powers of 5 step past 50."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because 50 is a whole number.",
+                  "misconception": "Assuming every whole number is a power of every base."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because 50 is bigger than 5.",
+                  "misconception": "Judging by size rather than by repeated multiplication."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, with exponent 10, because that is 50 divided by 5.",
+                  "misconception": "Dividing to find the exponent instead of counting factors."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No, the powers of 5 step past 50."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "2 to the power 9 means 9 factors of 2.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32.",
+              "32 times 2 is 64.",
+              "64 times 2 is 128.",
+              "128 times 2 is 256.",
+              "256 times 2 is 512."
+            ],
+            "question": "The tower is too tall to draw. What is 2 to the power 9?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Evaluate a power beyond the drawn tower"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 512,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "512"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "3 to the power 5 means 5 factors of 3.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81.",
+              "81 times 3 is 243."
+            ],
+            "question": "The tower is too tall to draw. What is 3 to the power 5?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Evaluate a power beyond the drawn tower"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 243,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "243"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "7 to the power 3 means 3 factors of 7.",
+              "7 times 7 is 49.",
+              "49 times 7 is 343."
+            ],
+            "question": "The tower is too tall to draw. What is 7 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Evaluate a power beyond the drawn tower"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 343,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "343"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The values are 512 for 2 to the power 9, 243 for 3 to the power 5, 625 for 5 to the power 4, 343 for 7 to the power 3."
+            ],
+            "question": "Put these powers in order of value, smallest first: 2 to the power 9, 3 to the power 5, 5 to the power 4, 7 to the power 3.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Evaluate a power beyond the drawn tower"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "3 to the power 5",
+                  "7 to the power 3",
+                  "2 to the power 9",
+                  "5 to the power 4"
+                ]
+              }
+            },
+            "final_answer": "3 to the power 5, 7 to the power 3, 2 to the power 9, 5 to the power 4"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The values are 256 for 2 to the power 8, 81 for 3 to the power 4, 125 for 5 to the power 3, 121 for 11 to the power 2."
+            ],
+            "question": "Put these powers in order of value, smallest first: 2 to the power 8, 3 to the power 4, 5 to the power 3, 11 to the power 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Evaluate a power beyond the drawn tower"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "3 to the power 4",
+                  "11 to the power 2",
+                  "5 to the power 3",
+                  "2 to the power 8"
+                ]
+              }
+            },
+            "final_answer": "3 to the power 4, 11 to the power 2, 5 to the power 3, 2 to the power 8"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "The raised number counts how many equal factors are multiplied.",
+              "It does not multiply the base and it is not added to it."
+            ],
+            "question": "In one sentence, say what the exponent in a power counts.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what the exponent counts"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it counts how many equal factors are multiplied",
+                  "the number of times the base is used as a factor",
+                  "how many copies of the base are multiplied together"
+                ]
+              }
+            },
+            "final_answer": "It counts how many equal factors of the base are multiplied"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "The raised number counts how many equal factors are multiplied.",
+              "It does not multiply the base and it is not added to it."
+            ],
+            "question": "A classmate says the exponent tells you what to multiply the base by. Say what it actually does.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what the exponent counts"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it counts how many equal factors are multiplied",
+                  "the number of times the base is used as a factor",
+                  "how many copies of the base are multiplied together"
+                ]
+              }
+            },
+            "final_answer": "It counts how many equal factors of the base are multiplied"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "The raised number counts how many equal factors are multiplied.",
+              "It does not multiply the base and it is not added to it."
+            ],
+            "question": "Complete the sentence: in a power, the raised number ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what the exponent counts"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it counts how many equal factors are multiplied",
+                  "the number of times the base is used as a factor",
+                  "how many copies of the base are multiplied together"
+                ]
+              }
+            },
+            "final_answer": "It counts how many equal factors of the base are multiplied"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "The raised number counts how many equal factors are multiplied.",
+              "It does not multiply the base and it is not added to it."
+            ],
+            "question": "Which of these describe what the exponent does? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what the exponent counts"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "it multiplies the base",
+                  "misconception": "Reading the exponent as a multiplier."
+                },
+                {
+                  "id": "B",
+                  "text": "it is added to the base",
+                  "misconception": "Reading the power as an addition."
+                },
+                {
+                  "id": "C",
+                  "text": "it counts how many equal factors are multiplied"
+                },
+                {
+                  "id": "D",
+                  "text": "it says how many copies of the base are used"
+                },
+                {
+                  "id": "E",
+                  "text": "it sets the height of the tower of factors"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "it counts how many equal factors are multiplied; it says how many copies of the base are used; it sets the height of the tower of factors"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "The raised number counts how many equal factors are multiplied.",
+              "It does not multiply the base and it is not added to it."
+            ],
+            "question": "Which of these statements about powers are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State what the exponent counts"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the base and the exponent can be swapped freely",
+                  "misconception": "Reading a power as symmetric in its two numbers."
+                },
+                {
+                  "id": "B",
+                  "text": "a power with exponent 1 is the base itself"
+                },
+                {
+                  "id": "C",
+                  "text": "1 raised to any exponent is 1"
+                },
+                {
+                  "id": "D",
+                  "text": "swapping the base and the exponent usually changes the value"
+                },
+                {
+                  "id": "E",
+                  "text": "a taller tower always means a bigger value",
+                  "misconception": "Forgetting that base 1 never grows."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a power with exponent 1 is the base itself; 1 raised to any exponent is 1; swapping the base and the exponent usually changes the value"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "adds or removes one factor block and recomputes the value from the blocks",
+        "control": "Drag the exponent, 0 to 10"
+      },
+      {
+        "effect": "redraws every block with the new base and runs the product again",
+        "control": "Drag or type the base, 2 to 10"
+      },
+      {
+        "effect": "checks the typed value against the block product and refuses one no exponent gives",
+        "control": "Type the value"
+      },
+      {
+        "effect": "multiplies the blocks one at a time so the value is built rather than announced",
+        "control": "Step the product"
+      },
+      {
+        "effect": "checks the value, the exponent or the expanded form and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not fill the value panel while a prediction is still open. The value IS the answer.",
+      "scene": "Three panels side by side on a wide frame, stacked on a phone: the power form in large type, the expanded form as a strip of factor blocks each carrying the base, and the value. The block being multiplied in carries the second accent; blocks already used carry the primary accent.",
+      "layout": "Power panel top left, expanded strip centre, value panel right on a wide frame. On a 390 px frame the three stack vertically with the block strip scrolling horizontally rather than shrinking the blocks. Nothing scrolls inside the tool as a whole.",
+      "readouts": [
+        "Base and exponent, always on screen",
+        "How many factor blocks are drawn, live",
+        "The running product as it is built, and the final value once the prediction has been committed"
+      ],
+      "animations": [
+        "Block add: one factor block slides onto the end of the strip over 160 ms and the value multiplies by the base in a single counted step, so an exponent change is one factor and not one unit.",
+        "Product step: the running product moves block by block with each partial value held briefly, which is what turns 2, 4, 8, 16, 32 into a process rather than a list.",
+        "Disagreement replay: when a typed value parts from the blocks, the product recomputes from the first block with the student's value pinned above it, so the divergence point is visible."
+      ],
+      "scale_rule": "Block size is derived from the panel width and the block count so every base digit stays at least 16 px; above 12 blocks the strip switches to an ellipsis form carrying the exact count rather than shrinking further."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The blocks have to be counted before a to the n is written down, or the raised number arrives as a second number beside the base and gets read as a multiplier"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "a to the n means the base a used as a factor n times",
+      "The exponent counts factors and never multiplies the base, which is why 2 to the power 5 is 32 and not 10",
+      "Raising the exponent by 1 adds one factor, so the value is multiplied by the base once more",
+      "The product of no factors is 1, which is what an exponent of 0 leaves on the strip"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the base and the exponent out of the question text (the first integer described as a base, and the raised or stated power). If the question states a value instead, read it and search for the exponent at the stated base, refusing the item when no whole exponent gives it. The tower drawn must carry every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "base, the number in each block",
+        "exponent, the number of blocks",
+        "hideValuePanel, on when the question asks the student to produce the value"
+      ],
+      "sceneless_rule": "A general claim with no power in it ('what does the exponent count?') has nothing to expand. Render an authored, self consistent case that exhibits the claim, in this tool 2 to the 5 expanded to five blocks with the value 32 and the wrong reading 10 shown beside it as a single product, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "base",
+        "step": 1,
+        "type": "number",
+        "range": "2 to 10",
+        "affects": "the number written in every factor block",
+        "default": 2
+      },
+      {
+        "name": "exponent",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 10",
+        "affects": "how many factor blocks are drawn and so the value",
+        "default": 3
+      },
+      {
+        "name": "hideValuePanel",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the value is displayed or has to be typed",
+        "default": false
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast the running product steps from block to block",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S5.T5.C22",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the base and the exponent in the power panel. 2. Type your predicted value before any block is drawn. 3. Expand the power and watch one block at a time join the strip. 4. Step the product and read each partial value as it lands. 5. Compare your prediction with the value that lands beside it. 6. Drag the exponent up by one and say what happened to the value. 7. Change the base and watch the block count hold still while the value moves. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M2.S5.T5.C22.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S5.T5.C22.2D1', toolKey: 'exponent_tower' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "prediction_made",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "value_changed",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S5.T5.C22.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

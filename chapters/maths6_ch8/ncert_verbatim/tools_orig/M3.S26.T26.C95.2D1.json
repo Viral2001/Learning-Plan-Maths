@@ -1,0 +1,167 @@
+{
+  "id": "M3.S26.T26.C95.2D1",
+  "type": "2d_tool",
+  "title": "Diagonal Explorer",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (Diagonals of Rectangles). Draw both diagonals. Compare. Find a pattern. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s12c3",
+  "tool_name": "Diagonal Explorer",
+  "concept_id": "M3.S26.T26.C95",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Diagonal Explorer. Draw both diagonals. Compare. Find a pattern. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "In every rectangle the two diagonals are equal, and each diagonal splits a corner into two angles that add up to 90°; the two angles are equal only for a square.",
+    "title": "Diagonal Explorer",
+    "screen": "A rectangle with two side sliders; both diagonals drawn and labelled with their lengths; the eight small angles marked with read-outs; a corner total read-out.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m3s12c3",
+    "feedback": [
+      "Expecting a longer diagonal for a longer side pair: the tool shows both diagonals equal.",
+      "Expecting equal corner angles: the tool shows them equal only when the two sides are equal.",
+      "A solved card shows both diagonals and the corner angles."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Rectangle 6 cm by 4 cm: diagonal, to the nearest tenth. (7.2 cm)",
+      "Rectangle 8 cm by 6 cm: diagonal? (10 cm)",
+      "One angle at a corner is 50°: the other angle? (40°)",
+      "Rectangle 12 cm by 5 cm: diagonal? (13 cm)",
+      "Square of side 5 cm: each small angle at a corner? (45°)",
+      "Rectangle 4 cm by 3 cm: how long is the second diagonal? (5 cm, the same as the first)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does the card ask: a length or an angle?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The two diagonals are equal, and the two angles at a corner add up to 90°."
+      },
+      {
+        "rung": "specific",
+        "text": "Set the sides from the card and read the diagonal or take the angle from 90°."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows the diagonals and the angles; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "lengthSide",
+      "breadthSide",
+      "diagonal",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the diagonal or an angle before moving the sliders.",
+      "Change the sides and read both diagonals and the angles.",
+      "Type the length or the missing angle."
+    ],
+    "misconceptions": [
+      "M_DIAG_EQUAL_SQUARE",
+      "M_DIAG_BISECT_ANGLES",
+      "M_SQUARE_NOT_RECT"
+    ],
+    "tool_questions": [
+      "Rectangle 6 cm by 4 cm: diagonal, to the nearest tenth. (7.2 cm)",
+      "Rectangle 8 cm by 6 cm: diagonal? (10 cm)",
+      "One angle at a corner is 50°: the other angle? (40°)",
+      "Rectangle 12 cm by 5 cm: diagonal? (13 cm)",
+      "Square of side 5 cm: each small angle at a corner? (45°)",
+      "Rectangle 4 cm by 3 cm: how long is the second diagonal? (5 cm, the same as the first)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S26.T26.C95",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "In every rectangle the two diagonals are equal, and each diagonal splits a corner into two angles that add up to 90°; the two angles are equal only for a square.",
+  "toolId": "M3.S26.T26.C95.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S26.T26.C95.2D1', toolKey: 'diagonal_explorer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S26.T26.C95.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

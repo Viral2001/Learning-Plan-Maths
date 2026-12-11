@@ -1,0 +1,434 @@
+{
+ "toolId": "M3.S7.T7.C20.2D1",
+ "toolKey": "mine-shaft-elevator",
+ "title": "Mine Shaft Elevator",
+ "titleType": "tool",
+ "subtype": "simulation",
+ "conceptId": "M3.S7.T7.C20",
+ "conceptIds": [
+  "M3.S7.T7.C20"
+ ],
+ "objectiveIds": [
+  "M3.S7.T7"
+ ],
+ "description": "A vertical number line in one panel: up is positive, down is negative. Each question sets a start, a signed rate and a count (a mine shaft lift, a thermometer, or a cement profit and loss tally). The student types the end value on the keypad with its sign, or picks the matching expression; when the question closes the lift car, the mercury or the coin runs from the start to the end and the line shows start, the student's value and the end side by side.",
+ "context": "NCERT Ganita Prakash Class 7 Part 2, Chapter 2 Operations with Integers, section 2.2 (multiplication of integers in context): Example 2 (the mining shaft elevator, p 36), Figure it Out Q3 (cement profit and loss, p 39) and End-of-chapter Q8 (temperature expression, p 43). The one Doer tool of the topic 'Marks, Lifts and Temperatures', placed on its last concept.",
+ "teachingNotes": [
+  "Only after the teaching and worked examples. Let the student operate the tool; step in with a question, not an answer.",
+  "Ask which way the change goes, up or down, profit or loss, before any number is typed.",
+  "The misconception to watch: dropping the sign of a rate. A drop of 5 °C each hour is a rate of −5.",
+  "After a close, the run on the line shows the start, the student's value and the end; ask why they differ when they do."
+ ],
+ "placement": {
+  "beat": "Do",
+  "where": "last concept of the topic 'Marks, Lifts and Temperatures', after the teaching, worked examples and videos"
+ },
+ "flow": {
+  "screens": [
+   "intro: a mini shaft and a thermometer on one scale, one line, and Start",
+   "the questions, one per step dot: read the givens card, type the end (± for the sign) or pick the expression, Check; two tries, then the answer opens and the run plays on the line",
+   "Finish: Well done, stars for first-try answers, Play again"
+  ],
+  "doneWhen": "Every question is closed (right, or opened after two tries) and the student presses Finish on the last one.",
+  "finish": "The Finish button replaces Next on the last question once it is closed; it emits finished once."
+ },
+ "sharedState": {
+  "note": "getState() returns these fields. truth, rate, end (except for a count question, whose end is the stated goal), count (count question only) and solutionLines stay null/empty while the question is open.",
+  "fields": [
+   "toolId",
+   "toolKey",
+   "mediaId",
+   "mode",
+   "screen",
+   "lang",
+   "currentQuestion",
+   "questionKind",
+   "currentQuestionText",
+   "level",
+   "walkthrough",
+   "truth",
+   "revealed",
+   "checked",
+   "tries",
+   "chosen",
+   "hintRung",
+   "score",
+   "firstTry",
+   "total",
+   "points",
+   "finished",
+   "solutionLines",
+   "context",
+   "start",
+   "legs",
+   "rate",
+   "count",
+   "unitRate",
+   "end",
+   "prediction",
+   "predictionValue",
+   "cardIndex",
+   "lastAnswerCorrect",
+   "total_items",
+   "options"
+  ]
+ },
+ "agentControl": {
+  "postmessage": "window.postMessage({type:'command', method, args, id}, '*'); the tool answers {type:'response', id, result} and emits {type:'state'} and {type:'event'} messages.",
+  "operator_note": "The student operates every step: the keypad and ± key, or the expression rows, and Check. The agent asks questions and may highlight a part of the screen.",
+  "windowMethods": [
+   "getState() - returns the shared state; args: none",
+   "gotoStep(index) - opens question index; args: index in validIds.stepIndex",
+   "next() - opens the next question; args: none",
+   "prev() - opens the previous question; args: none",
+   "reveal() - opens the answer of the open question; args: none",
+   "select(value) - sets the entry: a signed integer for a number question, or an option index / expression label for an expression question; args: value in validIds.select",
+   "submit() - checks the entry, same as Check; args: none",
+   "reset() - starts the session again from question 1; args: none",
+   "start() - leaves the intro and opens question 1; args: none",
+   "hint() - gives the next hint rung, or toggles the working card once the question is closed; args: none",
+   "say(text) - shows text in the footer bubble; args: text, a string",
+   "highlight(target) - rings a part of the screen for 2.6 s; args: target in validIds.highlightTargets",
+   "finish() - ends the session and shows Finish; args: none",
+   "setLang(lang) - switches language; args: lang in validIds.langs",
+   "setParam(key, value) - sets muted; args: key 'muted', value true or false"
+  ],
+  "hostMethods": []
+ },
+ "agentInstructions": {
+  "teacherToolInstruction": "The student drives. Ask them to say which way the change goes (up or down, profit or loss) and to give the rate a sign before they type. To move to a question use gotoStep(index) with the absolute index. After a first miss, ask for the sign of count × rate before giving a hint. Use highlight('givens') to point at the facts, highlight('line') at the number line, highlight('answer') at the keypad or expression rows and highlight('check') at Check."
+ },
+ "studentControls": [
+  {
+   "control": "keypad 0 to 9, clear and enter",
+   "effect": "type the answer (up to 5 digits); clear empties it; enter checks"
+  },
+  {
+   "control": "± key",
+   "effect": "switches the sign of the typed number"
+  },
+  {
+   "control": "expression rows (expression question)",
+   "effect": "pick one of four expressions"
+  },
+  {
+   "control": "Check (in the question card)",
+   "effect": "checks the answer"
+  },
+  {
+   "control": "? button",
+   "effect": "gives a hint (the first one costs 50 pts); after the question closes it opens the working"
+  },
+  {
+   "control": "step dots",
+   "effect": "open a question"
+  },
+  {
+   "control": "Next / Finish",
+   "effect": "go to the next question; Finish on the last one"
+  },
+  {
+   "control": "Play again",
+   "effect": "starts a new session"
+  }
+ ],
+ "validIds": {
+  "modes": [],
+  "langs": [
+   "en",
+   "hi",
+   "gu"
+  ],
+  "operatorModes": [
+   "ai",
+   "student"
+  ],
+  "stepIndex": "0 to sessionSize minus 1",
+  "select": "a signed integer string from −99999 to 99999 (e.g. '-180' or '−120'), or for an expression question the option index 0 to 3 or its exact label",
+  "highlightTargets": [
+   "check",
+   "answer",
+   "line",
+   "givens",
+   "next"
+  ],
+  "judgedKeys": [
+   "chosen",
+   "truth",
+   "end"
+  ],
+  "numericDomains": {
+   "answer": "integer, −99999 to 99999",
+   "start": "integer",
+   "rate": "non-zero integer per minute, hour or bag",
+   "count": "positive integer",
+   "options": "0 to 3"
+  }
+ },
+ "answerKey": {
+  "worked": "End = start + count × rate, with the rate signed (down, a drop or a loss is negative). For two legs the changes are added. For a count question the unknown count n solves start + Σ count × rate + n × unit = goal.",
+  "ground_truth": "answerFor(row): end kind and ledger kind = start + Σ count × rate; count kind = (target − start − Σ count × rate) ÷ unit; expr kind = the option whose label is start + count × (rate). All computed in code from the row.",
+  "practice": "A typed entry is right when it equals that integer exactly; an expression is right when the picked option is the one built as start + count × (signed rate).",
+  "note": "q1 60 × (−3) = −180; q2 15 + 45 × (−3) = −120; q3 8 + 4 × (−5) = −12; q4 3000 × 8 + 5000 × (−5) = −1000; q5 6400 × (−5) = −32000, 32000 ÷ 8 = 4000."
+ },
+ "answerSurface": {
+  "shapes": [
+   "integer",
+   "option-label"
+  ],
+  "integerRange": [
+   -99999,
+   99999
+  ],
+  "needsScene": false,
+  "note": "A keypad with ± and clear types a signed integer; select(value) sets the entry. The expression question offers four labelled rows."
+ },
+ "precision": {
+  "displayDecimals": 0,
+  "tolerance": 0,
+  "note": "Integers only."
+ },
+ "events": [
+  {
+   "name": "ready",
+   "when": "the tool has mounted",
+   "detail": "toolId, toolKey"
+  },
+  {
+   "name": "answer_checked",
+   "when": "Check is pressed with a complete entry",
+   "detail": "index, id, kind, correct, answer, attempt"
+  },
+  {
+   "name": "answer_correct",
+   "when": "the entry is right",
+   "detail": "index, id, kind, firstTry"
+  },
+  {
+   "name": "answer_incorrect",
+   "when": "the entry does not match",
+   "detail": "index, id, kind, attempt"
+  },
+  {
+   "name": "solution_revealed",
+   "when": "the answer opens after two tries or reveal()",
+   "detail": "index, id, answer, steps"
+  },
+  {
+   "name": "step_done",
+   "when": "a question closes",
+   "detail": "index, id, kind, outcome, firstTry"
+  },
+  {
+   "name": "bank_done",
+   "when": "every question is closed",
+   "detail": "score, total, points"
+  },
+  {
+   "name": "reset",
+   "when": "the session restarts",
+   "detail": "{}"
+  },
+  {
+   "name": "finished",
+   "when": "the student presses Finish",
+   "detail": "toolId, doneId, score, firstTry, total, points, stars, results"
+  }
+ ],
+ "terminalEvent": {
+  "name": "finished",
+  "doneId": "M3.S7.T7.C20.2D1.DONE",
+  "emittedOnce": true,
+  "firedBy": "the student pressing Finish",
+  "note": "Guarded by a ref, so it fires once per session; Play again resets the guard."
+ },
+ "mathFacts": [
+  {
+   "fact": "Going down, a drop in temperature and a loss are negative; going up, a rise and a profit are positive.",
+   "source": "NCERT Ganita Prakash 7 Part 2, ch 2, section 2.2."
+  },
+  {
+   "fact": "A signed rate times a count gives the signed change; end = start + change.",
+   "source": "NCERT Ganita Prakash 7 Part 2, ch 2, Example 2."
+  },
+  {
+   "fact": "Neither profit nor loss means the total is 0.",
+   "source": "NCERT Ganita Prakash 7 Part 2, ch 2, Figure it Out Q3."
+  }
+ ],
+ "imagePrompts": {},
+ "props": {
+  "defaults": {
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "end",
+     "ctx": "shaft",
+     "start": 0,
+     "legs": [
+      [
+       60,
+       -3
+      ]
+     ],
+     "hour": true,
+     "d": 0,
+     "difficulty": "easy",
+     "source": "Example 2 (a), p 36",
+     "q": {
+      "en": "The elevator moves 3 metres per minute. If it descends into the shaft from the ground level (0), what will be its position after one hour?",
+      "hi": "लिफ्ट 3 मीटर प्रति मिनट चलती है। यदि यह ज़मीन के स्तर (0) से खदान में नीचे उतरती है, तो एक घंटे बाद इसकी स्थिति क्या होगी?",
+      "gu": "લિફ્ટ દર મિનિટે 3 મીટર ચાલે છે. જો તે જમીનના સ્તર (0) થી ખાણમાં નીચે ઊતરે, તો એક કલાક પછી તેનું સ્થાન શું હશે?"
+     },
+     "question": "The elevator moves 3 metres per minute. If it descends into the shaft from the ground level (0), what will be its position after one hour?",
+     "prompt": "The elevator moves 3 metres per minute. If it descends into the shaft from the ground level (0), what will be its position after one hour?",
+     "answer": "-180"
+    },
+    {
+     "id": "q2",
+     "kind": "end",
+     "ctx": "shaft",
+     "start": 15,
+     "legs": [
+      [
+       45,
+       -3
+      ]
+     ],
+     "d": 1,
+     "difficulty": "medium",
+     "source": "Example 2 (b), p 36",
+     "q": {
+      "en": "The elevator moves 3 metres per minute. If it begins to descend from 15 m above the ground, what will be its position after 45 minutes?",
+      "hi": "लिफ्ट 3 मीटर प्रति मिनट चलती है। यदि यह ज़मीन से 15 m ऊपर से नीचे उतरना शुरू करे, तो 45 मिनट बाद इसकी स्थिति क्या होगी?",
+      "gu": "લિફ્ટ દર મિનિટે 3 મીટર ચાલે છે. જો તે જમીનથી 15 m ઉપરથી નીચે ઊતરવાનું શરૂ કરે, તો 45 મિનિટ પછી તેનું સ્થાન શું હશે?"
+     },
+     "question": "The elevator moves 3 metres per minute. If it begins to descend from 15 m above the ground, what will be its position after 45 minutes?",
+     "prompt": "The elevator moves 3 metres per minute. If it begins to descend from 15 m above the ground, what will be its position after 45 minutes?",
+     "answer": "-120"
+    },
+    {
+     "id": "q3",
+     "kind": "expr",
+     "ctx": "thermo",
+     "start": 8,
+     "legs": [
+      [
+       4,
+       -5
+      ]
+     ],
+     "d": 1,
+     "difficulty": "medium",
+     "source": "End-of-chapter Q8, p 43",
+     "q": {
+      "en": "Imagine you're in a place where the temperature drops by 5°C each hour. If the temperature is currently at 8°C, write an expression which denotes the temperature after 4 hours.",
+      "hi": "कल्पना कीजिए कि आप ऐसी जगह हैं जहाँ तापमान हर घंटे 5°C गिरता है। यदि अभी तापमान 8°C है, तो 4 घंटे बाद के तापमान को दर्शाने वाला व्यंजक लिखिए।",
+      "gu": "કલ્પના કરો કે તમે એવી જગ્યાએ છો જ્યાં તાપમાન દર કલાકે 5°C ઘટે છે. જો હમણાં તાપમાન 8°C હોય, તો 4 કલાક પછીનું તાપમાન દર્શાવતી પદાવલિ લખો."
+     },
+     "question": "Imagine you're in a place where the temperature drops by 5°C each hour. If the temperature is currently at 8°C, write an expression which denotes the temperature after 4 hours.",
+     "prompt": "Imagine you're in a place where the temperature drops by 5°C each hour. If the temperature is currently at 8°C, write an expression which denotes the temperature after 4 hours.",
+     "answer": "8 + 4 × (−5)",
+     "value": "-12"
+    },
+    {
+     "id": "q4",
+     "kind": "ledger",
+     "ctx": "ledger",
+     "start": 0,
+     "legs": [
+      [
+       3000,
+       8
+      ],
+      [
+       5000,
+       -5
+      ]
+     ],
+     "d": 2,
+     "difficulty": "hard",
+     "source": "Figure it Out Q3 (a), p 39",
+     "q": {
+      "en": "A cement company earns a profit of ₹8 per bag of white cement sold and a loss of ₹5 per bag of grey cement sold. The company sells 3,000 bags of white cement and 5,000 bags of grey cement in a month. What is its profit or loss?",
+      "hi": "एक सीमेंट कंपनी सफ़ेद सीमेंट के हर बिके बैग पर ₹8 का लाभ और ग्रे सीमेंट के हर बिके बैग पर ₹5 की हानि कमाती है। कंपनी एक महीने में सफ़ेद सीमेंट के 3,000 बैग और ग्रे सीमेंट के 5,000 बैग बेचती है। उसका लाभ या हानि क्या है?",
+      "gu": "એક સિમેન્ટ કંપની સફેદ સિમેન્ટની દરેક વેચાયેલી થેલી પર ₹8 નફો અને ગ્રે સિમેન્ટની દરેક વેચાયેલી થેલી પર ₹5 ખોટ મેળવે છે. કંપની એક મહિનામાં સફેદ સિમેન્ટની 3,000 થેલી અને ગ્રે સિમેન્ટની 5,000 થેલી વેચે છે. તેનો નફો કે ખોટ કેટલી છે?"
+     },
+     "qs": {
+      "en": "The company sells 3,000 bags of white cement and 5,000 bags of grey cement in a month. What is its profit or loss?",
+      "hi": "कंपनी एक महीने में सफ़ेद सीमेंट के 3,000 बैग और ग्रे सीमेंट के 5,000 बैग बेचती है। उसका लाभ या हानि क्या है?",
+      "gu": "કંપની એક મહિનામાં સફેદ સિમેન્ટની 3,000 થેલી અને ગ્રે સિમેન્ટની 5,000 થેલી વેચે છે. તેનો નફો કે ખોટ કેટલી છે?"
+     },
+     "question": "A cement company earns a profit of ₹8 per bag of white cement sold and a loss of ₹5 per bag of grey cement sold. The company sells 3,000 bags of white cement and 5,000 bags of grey cement in a month. What is its profit or loss?",
+     "prompt": "A cement company earns a profit of ₹8 per bag of white cement sold and a loss of ₹5 per bag of grey cement sold. The company sells 3,000 bags of white cement and 5,000 bags of grey cement in a month. What is its profit or loss?",
+     "answer": "-1000"
+    },
+    {
+     "id": "q5",
+     "kind": "count",
+     "ctx": "ledger",
+     "start": 0,
+     "legs": [
+      [
+       6400,
+       -5
+      ]
+     ],
+     "unit": 8,
+     "target": 0,
+     "d": 2,
+     "difficulty": "hard",
+     "source": "Figure it Out Q3 (b), p 39",
+     "q": {
+      "en": "A cement company earns a profit of ₹8 per bag of white cement sold and a loss of ₹5 per bag of grey cement sold. If the number of bags of grey cement sold is 6,400 bags, what is the number of bags of white cement the company must sell to have neither profit nor loss.",
+      "hi": "एक सीमेंट कंपनी सफ़ेद सीमेंट के हर बिके बैग पर ₹8 का लाभ और ग्रे सीमेंट के हर बिके बैग पर ₹5 की हानि कमाती है। यदि ग्रे सीमेंट के 6,400 बैग बिकते हैं, तो न लाभ न हानि होने के लिए कंपनी को सफ़ेद सीमेंट के कितने बैग बेचने होंगे?",
+      "gu": "એક સિમેન્ટ કંપની સફેદ સિમેન્ટની દરેક વેચાયેલી થેલી પર ₹8 નફો અને ગ્રે સિમેન્ટની દરેક વેચાયેલી થેલી પર ₹5 ખોટ મેળવે છે. જો ગ્રે સિમેન્ટની 6,400 થેલી વેચાય, તો ન નફો ન ખોટ થાય તે માટે કંપનીએ સફેદ સિમેન્ટની કેટલી થેલી વેચવી પડે?"
+     },
+     "qs": {
+      "en": "If the number of bags of grey cement sold is 6,400 bags, what is the number of bags of white cement the company must sell to have neither profit nor loss.",
+      "hi": "यदि ग्रे सीमेंट के 6,400 बैग बिकते हैं, तो न लाभ न हानि होने के लिए कंपनी को सफ़ेद सीमेंट के कितने बैग बेचने होंगे?",
+      "gu": "જો ગ્રે સિમેન્ટની 6,400 થેલી વેચાય, તો ન નફો ન ખોટ થાય તે માટે કંપનીએ સફેદ સિમેન્ટની કેટલી થેલી વેચવી પડે?"
+     },
+     "question": "A cement company earns a profit of ₹8 per bag of white cement sold and a loss of ₹5 per bag of grey cement sold. If the number of bags of grey cement sold is 6,400 bags, what is the number of bags of white cement the company must sell to have neither profit nor loss.",
+     "prompt": "A cement company earns a profit of ₹8 per bag of white cement sold and a loss of ₹5 per bag of grey cement sold. If the number of bags of grey cement sold is 6,400 bags, what is the number of bags of white cement the company must sell to have neither profit nor loss.",
+     "answer": "4000"
+    }
+   ],
+   "sessionSize": 5
+  }
+ },
+ "modes": {
+  "order": [],
+  "note": "No modes: intro, the questions, Finish."
+ },
+ "notes": [
+  "Left out: Example 1 (Mala's marks) and End-of-chapter Q6 (Anita and Anil) repeat Figure it Out Q3 (a)'s two-rate tally; Figure it Out Q2 (freezing at 5 °C an hour from 32 °C) is the same start + count × rate run as Example 2 (b); Figure it Out Q1 and Q4 are routine products with nothing to run on the line."
+ ],
+ "ncertCoverage": [
+  {
+   "item": "Example 2 (a): elevator descends 3 m per minute from ground level (0), position after one hour",
+   "where": "section 2.2, p 36",
+   "answer": "−180 m"
+  },
+  {
+   "item": "Example 2 (b): elevator descends 3 m per minute from 15 m above the ground, position after 45 minutes",
+   "where": "section 2.2, p 36",
+   "answer": "−120 m"
+  },
+  {
+   "item": "End-of-chapter Q8: temperature drops 5 °C each hour from 8 °C, expression after 4 hours",
+   "where": "Figure it Out (end of chapter), p 43",
+   "answer": "8 + 4 × (−5) = −12 °C"
+  },
+  {
+   "item": "Figure it Out Q3 (a): 3,000 white bags at ₹8 profit and 5,000 grey bags at ₹5 loss",
+   "where": "section 2.2, p 39",
+   "answer": "−1000, a loss of ₹1000"
+  },
+  {
+   "item": "Figure it Out Q3 (b): white bags to balance 6,400 grey bags",
+   "where": "section 2.2, p 39",
+   "answer": "4000 bags"
+  }
+ ]
+}

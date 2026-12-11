@@ -1,0 +1,576 @@
+{
+  "toolId": "M3.S7.T7.C22.2D1",
+  "toolKey": "tool_magic_square_generator",
+  "title": "Magic Square Generator",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M3.S7.T7.C22",
+  "conceptIds": [
+    "M3.S7.T7.C20",
+    "M3.S7.T7.C21",
+    "M3.S7.T7.C22"
+  ],
+  "objectiveIds": [
+    "O19",
+    "O20",
+    "O21"
+  ],
+  "description": "Magic Square Generator. One idea: every 3 × 3 magic square of this kind is m plus or minus fixed amounts, so its magic sum is 3m. A 3 × 3 grid shows each cell both as a number and as its term (m + 3, m − 4, …); a centre dial (m) and a spacing dial generate the square, and a badge at the end of each of the eight lines shows its sum as a term (3m) and as a number. No modes: an intro, then the session's questions one step each, then Finish. The book's four challenges are dial questions (centre 25, magic sum 60, magic sum 0 with negative numbers, nine non-consecutive numbers); the authored fallback bank adds the book's 'express how other numbers are related to m', Q2 and Q3 (a) and (b) as three-option choices (A, B, C) beside the generalised form.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 'Generalising a 3 × 3 Magic Square' (book file gegp106.pdf pp.136-137, book pages 136-137) with its Figure it Out Q1 to Q5, and the end-of-chapter Figure it Out Q4 (p.144); answer key pp.27-28, 30 of the same file. Plan cbse_eng_maths7_ch6 v51, topic M3.S7.T7, the one Doer tool of the topic, placed at its end after the concept has been taught (C20), worked through and watched (C21's videos).",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: every question of the session is answered (two tries, then the answer) and Finish is pressed.",
+    "The dials are the answer on a magic-square question: the eight line sums stay hidden until Check, so the class predicts aloud before the student checks."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Generalising a 3 × 3 Magic Square, after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (only on a bare mount; a hosted mount, initialMode present, opens on step 1)",
+      "walk (one step per question)",
+      "finish"
+    ],
+    "session": "sessionSize questions (props.sessionSize, default 6, clamped to the pool). The pool is the injected bank (rows the tool can draw and grade) when one is sent, else the 8 AUTHORED_BANK rows: F.relate, F.sum, F.add1, F.double (three-option choices) and P.centre25, P.sum60, P.sum0, P.spread (dial questions). props.defaults carries the four P.* rows with sessionSize 4.",
+    "ladder": "Easy, Medium, Hard: the session opens Easy, a right answer moves one level up, a miss one level down; each level is a seeded (mulberry32) shuffled deck that prefers rows not yet served.",
+    "surface": "a dial question: the centre dial (−10, −1, +1, +10) and the spacing dial (−1, +1), then Check; a form question: options A, B, C beside the reference square; an injected bank row: verdict, odd / even or yes / no chips, or a keypad for a whole number.",
+    "tries": "two tries: a miss shakes red and says why; after the 2nd miss a dial question shows the book's square as a dial setting ('m = 20, spacing 1') to set (scored as missed), a choice question shows the answer and closes. Points: 100 on the first try, 50 on the second; the first hint on a question costs 50.",
+    "doneWhen": "the last question of the session is answered and Finish is pressed",
+    "finish": "Finish opens the celebration: confetti, the Well done card with three stars and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The line sums, truth and solutionLines stay null / [] until Check, as on screen.",
+    "fields": {
+      "centre": "the centre m on screen (the centre dial on a dial question; the reference square's m on a form question); null with no scene",
+      "spacing": "the spacing dial (null with no scene)",
+      "cells": "the nine numbers on the grid, row by row ([] with no scene)",
+      "targetSum": "the magic sum a dial question asks for (60 or 0), else null",
+      "challengeIndex": "which of the book's four dial challenges is on screen (0 centre 25, 1 magic sum 60, 2 magic sum 0, 3 non-consecutive), else null",
+      "mode": "always 'practice'",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index, 0 to sessionSize minus 1 (-1 on the intro)",
+      "questionKind": "'integer' for a dial question (see answerSurface.note), 'option-label' for a form question, 'option-label' / 'yes-no' / 'integer' for a bank row; 'none' off the walk screen",
+      "currentQuestionText": "the question as drawn",
+      "walkthrough": "{active, mode: 'practice', index, total: sessionSize, complete}",
+      "truth": "null until Check; then the tool-computed answer: a form question its right option's terms, the centre 25 question the nine numbers, a target the centre it needs (20, 0), nine non-consecutive numbers 'yes', a bank row its answer",
+      "solutionLines": "the worked lines of the current question; [] until Check",
+      "expressions": "each cell's term as drawn (m + 3, 2m − 8, …)",
+      "lineIds": "the order of lineSums: row1-3, col1-3, diag1, diag2",
+      "lineSums": "the eight line sums as drawn (null until Check, and again after a dial is turned)",
+      "lineSumExpression": "the line sum as a term (3m), null while hidden",
+      "magicSum": "the magic sum on screen (null while hidden)",
+      "visibleNumbers": "the cells, then the line sums when shown",
+      "printedValues": "always []",
+      "example": "after a 2nd miss: the book's own square as a dial setting {centre, spacing}",
+      "spacingLocked": "true on the centre 25 item (this generalised form: spacing 1)",
+      "chosen": "the selected answer: a form option id ('a' | 'b' | 'c') or a bank row's answer",
+      "highlighted": "the line or cell the teacher highlighted, or null",
+      "revealed": "true once the current question is checked",
+      "checked": "the current question has been graded",
+      "phaseDone": "the current question is closed (answered, or revealed after two tries)",
+      "score": "questions answered right (either try)",
+      "points": "points (100 first try, 50 second, the first hint on a question costs 50)",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: the dials, the options, Check, Next and Finish. The teacher agent moves steps with gotoStep and may highlight a line or give a hint; it never answers for the student.",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: step index, walkthrough, questionKind, truth (null until Check), centre, spacing, cells, expressions, lineSums (null until Check); args: none",
+      "gotoStep(index) - the ABSOLUTE step (one question each), clamped; leaves the intro or the celebration and restages that question; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1); args: none",
+      "prev() - gotoStep(index - 1); args: none",
+      "reveal() - opens the current question: a dial question shows the book's square as a dial setting for the student to set (scored as missed), a form or bank question shows its answer and closes; emits solution_revealed; args: none",
+      "select(value) - chooses an answer without checking it; args: [centre, spacing] (or {centre, spacing}, or a centre alone) on a dial question, 'a' | 'b' | 'c' on a form question, a verdict, parity, yes / no or whole number on a bank row, in validIds.select",
+      "submit() - Check, the same function as the task card's Check and the keypad's enter; on a dial question checks all eight lines; args: none",
+      "reset() - restarts the tool and re-arms the finished event; args: none",
+      "start() - leaves the intro for step 1 (a bare mount only); args: none",
+      "hint() - the next hint rung, then the working card; the first use on a question costs 50 points; args: none",
+      "say(line) - prints one line in the message pill; args: line, a short string",
+      "highlight(target) - rings one line of the grid (diag1 = top left to bottom right, diag2 = top right to bottom left) or the centre cell; 'none' clears; works on a question with a grid; args: target in validIds.highlightTargets",
+      "finish() - the same code path as the Finish button (only once the last question is answered); args: none",
+      "setLang(lang) - switches the language, progress kept; args: lang in validIds.langs",
+      "setParam(name, value) - only 'muted'; args: 'muted', a boolean",
+      "setCentre(m) - sets the centre dial on a dial question (clamped -50..99), the same path as the dial buttons; args: m in validIds.setCentre",
+      "setSpacing(d) - sets the spacing dial on a dial question (clamped 1..9; fixed at 1 on the centre 25 question); args: d in validIds.setSpacing"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool: they turn the dials or pick an option and press Check. To move to a question, call the absolute gotoStep(index), one per message, and wait for the class. You may highlight('row1') to highlight('diag2') or highlight('centre') to point at a line while the class adds it up, and give one hint with hint(). Do not answer for the student and do not call submit or reveal unless the student is stuck after both tries."
+  },
+  "studentControls": [
+    {
+      "control": "the step dots",
+      "effect": "jump to that question"
+    },
+    {
+      "control": "the centre dial: −10, −1, +1, +10 (dial questions); arrow up / down and page up / down on a keyboard",
+      "effect": "changes m; every cell updates; any line sums already shown hide again"
+    },
+    {
+      "control": "the spacing dial: −1, +1 (dial questions; fixed at 1 on the centre 25 question); arrow left / right on a keyboard",
+      "effect": "spreads the amounts out (spacing 2 gives m ± 2, 4, …), so the nine numbers stop being consecutive"
+    },
+    {
+      "control": "options A, B, C (form questions)",
+      "effect": "chooses that generalised form or expression; a tried wrong option cannot be chosen again"
+    },
+    {
+      "control": "verdict, odd / even or yes / no chips, or the keypad (digits, clear, enter) (an injected bank row)",
+      "effect": "chooses or types the answer"
+    },
+    {
+      "control": "Check (Enter on a keyboard)",
+      "effect": "grades the answer; on a dial question each badge shows its line sum as 3m and as a number; two tries, then the answer"
+    },
+    {
+      "control": "the hint ? (? on a keyboard)",
+      "effect": "the next hint rung, then the working card; the first use on a question costs 50 points"
+    },
+    {
+      "control": "Next / Finish (after a question is answered)",
+      "effect": "the next question; Finish on the last opens the celebration"
+    },
+    {
+      "control": "Start (intro)",
+      "effect": "step 1"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "dialItem": "[centre, spacing] with centre -50 to 99 and spacing 1 to 9 (or {centre, spacing}, or a centre alone)",
+      "formItem": [
+        "a",
+        "b",
+        "c"
+      ],
+      "verdict": [
+        "always",
+        "sometimes",
+        "never"
+      ],
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "yesNo": [
+        "yes",
+        "no"
+      ],
+      "integer": "0 to 999 (an injected bank row)"
+    },
+    "setCentre": {
+      "min": -50,
+      "max": 99,
+      "step": 1
+    },
+    "setSpacing": {
+      "min": 1,
+      "max": 9,
+      "step": 1
+    },
+    "highlightTargets": [
+      "row1",
+      "row2",
+      "row3",
+      "col1",
+      "col2",
+      "col3",
+      "diag1",
+      "diag2",
+      "centre",
+      "none"
+    ],
+    "judgedKeys": [
+      "centre",
+      "spacing",
+      "chosen"
+    ],
+    "numericDomains": {
+      "centre": {
+        "min": -50,
+        "max": 99,
+        "step": 1,
+        "integer": true
+      },
+      "spacing": {
+        "min": 1,
+        "max": 9,
+        "step": 1,
+        "integer": true
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "The generalised form (book key p.27): m + 3, m − 4, m + 1 / m − 2, m, m + 2 / m − 1, m + 4, m − 3. Every row, column and diagonal adds to 3m, so the magic sum is 3 × the centre and the centre is the magic sum ÷ 3.",
+    "ground_truth": "cell i = m + spacing × amounts[i], amounts = [3, −4, 1, −2, 0, 2, −1, 4, −3]; a line's sum = the sum of its three terms (3m for every dial square). A form question's options are terms built from the same amounts: the right one is the generalised form (F.relate), 3m (F.sum), m + amount + 1 (F.add1, Q3 (a)) or 2m + 2 × amount (F.double, Q3 (b)).",
+    "practice": "A dial question is right when: centre 25 - centre 25 with spacing 1 (the spacing dial is fixed at 1), square 28, 21, 26 / 23, 25, 27 / 24, 29, 22, magic sum 75; magic sum 60 - centre 20, any spacing (spacing 1 gives the key's 23, 16, 21 / 18, 20, 22 / 19, 24, 17); magic sum 0 - centre 0, any spacing (spacing 1 gives the key's 3, −4, 1 / −2, 0, 2 / −1, 4, −3); nine non-consecutive numbers - any centre with spacing 2 or more (centre 15, spacing 3 gives the key's 24, 3, 18 / 9, 15, 21 / 12, 27, 6), the answer to 'is it possible?' being yes. A form question is right on its one right option: F.relate C (m + 3, m − 4, m + 1 / m − 2, m, m + 2 / m − 1, m + 4, m − 3), F.sum B (3m), F.add1 A (m + 4, m − 3, m + 2 / m − 1, m + 1, m + 3 / m, m + 5, m − 2), F.double B (2m + 6, 2m − 8, 2m + 2 / 2m − 4, 2m, 2m + 4 / 2m − 2, 2m + 8, 2m − 6). An injected bank row is graded by its answer's shape (verdict, odd / even, yes / no, a whole number 0 to 999).",
+    "items": [
+      {
+        "id": "F.relate",
+        "source": "NCERT p.137",
+        "question": "Choose any magic square that you have made so far using consecutive numbers. If m is the letter-number of the number in the centre, express how other numbers are related to m, how much more or less than m.",
+        "answer": "C: m + 3, m − 4, m + 1 / m − 2, m, m + 2 / m − 1, m + 4, m − 3"
+      },
+      {
+        "id": "F.sum",
+        "source": "NCERT Figure it Out Q2 p.137",
+        "question": "What is the expression obtained by adding the 3 terms of any row, column or diagonal?",
+        "answer": "B: 3m"
+      },
+      {
+        "id": "F.add1",
+        "source": "NCERT Figure it Out Q3(a) p.137",
+        "question": "Write the result obtained by (a) adding 1 to every term in the generalised form.",
+        "answer": "A: m + 4, m − 3, m + 2 / m − 1, m + 1, m + 3 / m, m + 5, m − 2"
+      },
+      {
+        "id": "F.double",
+        "source": "NCERT Figure it Out Q3(b) p.137",
+        "question": "Write the result obtained by (b) doubling every term in the generalised form.",
+        "answer": "B: 2m + 6, 2m − 8, 2m + 2 / 2m − 4, 2m, 2m + 4 / 2m − 2, 2m + 8, 2m − 6"
+      },
+      {
+        "id": "P.centre25",
+        "challenge": 0,
+        "source": "NCERT Figure it Out Q1 p.137",
+        "question": "Using this generalised form, find a magic square if the centre number is 25.",
+        "answer": "28, 21, 26 / 23, 25, 27 / 24, 29, 22 (magic sum 75)",
+        "example": {
+          "centre": 25,
+          "spacing": 1
+        }
+      },
+      {
+        "id": "P.spread",
+        "challenge": 3,
+        "source": "NCERT Figure it Out Q5 p.137",
+        "question": "Is it possible to get a magic square by filling nine non-consecutive numbers?",
+        "answer": "Yes, for example 24, 3, 18 / 9, 15, 21 / 12, 27, 6",
+        "example": {
+          "centre": 15,
+          "spacing": 3
+        }
+      },
+      {
+        "id": "P.sum60",
+        "challenge": 1,
+        "source": "NCERT Figure it Out Q4 p.137",
+        "question": "Create a magic square whose magic sum is 60.",
+        "answer": "23, 16, 21 / 18, 20, 22 / 19, 24, 17 (centre 20)",
+        "example": {
+          "centre": 20,
+          "spacing": 1
+        }
+      },
+      {
+        "id": "P.sum0",
+        "challenge": 2,
+        "source": "NCERT Figure it Out (end of chapter) Q4 p.144",
+        "question": "Make a 3 × 3 magic square with 0 as the magic sum. All numbers can not be zero. Use negative numbers, as needed.",
+        "answer": "3, −4, 1 / −2, 0, 2 / −1, 4, −3 (centre 0)",
+        "example": {
+          "centre": 0,
+          "spacing": 1
+        }
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_magic_generator.py from the DATA block in the tsx: every line = 3m for m −500..500 and spacing −20..20, every dial setting checked against each item's rule, each example = the key's printed square. The four F.* form rows live only in the tsx's AUTHORED_BANK (the fallback when no bank is injected)."
+  },
+  "answerSurface": {
+    "shapes": [
+      "integer",
+      "option-label",
+      "yes-no"
+    ],
+    "integerRange": {
+      "min": -50,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "Always True",
+      "Only Sometimes True",
+      "Never True",
+      "Odd",
+      "Even",
+      "Yes",
+      "No",
+      "A",
+      "B",
+      "C"
+    ],
+    "note": "The four book dial questions are answered on two integer dials (the centre m, -50 to 99, and the spacing, 1 to 9), not a keypad: 'integer' is the closest shape of the closed set. select([centre, spacing]) sets both at once. A form question is 'option-label': three option cards lettered A, B, C. 'option-label' (verdict or odd / even chips), 'yes-no' and 'integer' on a keypad (0 to 999) also serve an injected bank row whose answer has that shape; a negative integer answer cannot be typed and is skipped at the draw."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every number is a whole number; exact integer equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current question",
+      "detail": "{ mode: 'practice', index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{ id, index, correct, answer } (answer = {centre, spacing, cells} on a dial question, else the chosen value)"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a question is answered",
+      "detail": "{ mode: 'practice', index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last question of the session is answered (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "a dial turns",
+      "detail": "{ centre, spacing, cells }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what: 'tool' }"
+    },
+    {
+      "name": "finished",
+      "when": "the student pressing Finish on the last question (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S7.T7.C22.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; play again does not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "The generalised form of the 1 to 9 magic square with centre m: m + 3, m − 4, m + 1 / m − 2, m, m + 2 / m − 1, m + 4, m − 3. (book p.137; answer key p.27)",
+    "Every row, column and diagonal of it adds to 3m: the amounts in each line cancel (3 − 4 + 1 = 0, …). (Figure it Out Q2; key p.28: 3 × m)",
+    "Adding 1 to every term gives m + 4, m − 3, m + 2 / m − 1, m + 1, m + 3 / m, m + 5, m − 2, every line 3m + 3; doubling gives 2m + 6, 2m − 8, 2m + 2 / 2m − 4, 2m, 2m + 4 / 2m − 2, 2m + 8, 2m − 6, every line 6m. (Q3, key p.28)",
+    "Centre 25: 28, 21, 26 / 23, 25, 27 / 24, 29, 22, magic sum 75. (Q1, key p.27)",
+    "Magic sum 60 needs the centre 60 ÷ 3 = 20: 23, 16, 21 / 18, 20, 22 / 19, 24, 17. (Q4, key p.28)",
+    "Nine non-consecutive numbers can make a magic square: the form with every amount × 3 and centre 15 gives 24, 3, 18 / 9, 15, 21 / 12, 27, 6. (Q5, key p.28)",
+    "Magic sum 0 needs the centre 0; with the form the numbers are 3, −4, 1 / −2, 0, 2 / −1, 4, −3, not all zero. (end Q4 p.144, key p.30)",
+    "With one spacing d every cell is m + d × amount, so every line is 3m for every d; the nine numbers are distinct for every d ≥ 1 and consecutive only when d = 1. (brute force)",
+    "Every 3 × 3 magic square of nine distinct numbers is m + a, m − a − b, m + b / m − a + b, m, m + a − b / m − b, m + a + b, m − a, with magic sum 3m (all 8 squares of 1 to 9, −4 to 4, 0 to 8 and 2 to 18 even checked); its nine numbers are distinct exactly when a, b ≠ 0, a ≠ ±b, a ≠ ±2b and b ≠ ±2a. The book's form is a = 3, b = 1; the spacing dial gives a = 3d, b = d. (brute force)"
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: everything this tool shows carries a number (grid, terms, dials, badges) and is SVG.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.centre25",
+          "kind": "magic",
+          "item": "centre25",
+          "challenge": 0,
+          "difficulty": "Easy",
+          "source": "NCERT Figure it Out Q1 p.137",
+          "question": "Using this generalised form, find a magic square if the centre number is 25.",
+          "answer": "28, 21, 26 / 23, 25, 27 / 24, 29, 22 (magic sum 75)",
+          "hints": [
+            "h.centre1",
+            "h.centre2"
+          ],
+          "steps": [
+            "The centre number is m, so m = 25",
+            "m + 3 = 28, m − 4 = 21, m + 1 = 26",
+            "m − 2 = 23, m = 25, m + 2 = 27",
+            "m − 1 = 24, m + 4 = 29, m − 3 = 22",
+            "Every row, column and diagonal: 3m = 3 × 25 = 75"
+          ]
+        },
+        {
+          "id": "P.spread",
+          "kind": "magic",
+          "item": "spread",
+          "challenge": 3,
+          "difficulty": "Medium",
+          "source": "NCERT Figure it Out Q5 p.137",
+          "question": "Is it possible to get a magic square by filling nine non-consecutive numbers?",
+          "answer": "Yes, for example 24, 3, 18 / 9, 15, 21 / 12, 27, 6",
+          "hints": [
+            "h.spread1",
+            "h.spread2"
+          ],
+          "steps": [
+            "Spacing 1 gives nine consecutive numbers, m − 4 to m + 4",
+            "Use the amounts times 3: m + 9, m − 12, m + 3 / m − 6, m, m + 6 / m − 3, m + 12, m − 9",
+            "With m = 15: 24, 3, 18 / 9, 15, 21 / 12, 27, 6",
+            "Every row, column and diagonal: 3m = 45, so yes, it is possible"
+          ]
+        },
+        {
+          "id": "P.sum60",
+          "kind": "magic",
+          "item": "sum60",
+          "challenge": 1,
+          "difficulty": "Medium",
+          "source": "NCERT Figure it Out Q4 p.137",
+          "question": "Create a magic square whose magic sum is 60.",
+          "answer": "23, 16, 21 / 18, 20, 22 / 19, 24, 17 (centre 20)",
+          "hints": [
+            "h.sum1",
+            {
+              "k": "h.sum2",
+              "v": {
+                "t": 60
+              }
+            }
+          ],
+          "steps": [
+            "Every row, column and diagonal adds up to 3m",
+            "3m = 60",
+            "m = 60 ÷ 3 = 20",
+            "With m = 20: 23, 16, 21 / 18, 20, 22 / 19, 24, 17"
+          ]
+        },
+        {
+          "id": "P.sum0",
+          "kind": "magic",
+          "item": "sum0",
+          "challenge": 2,
+          "difficulty": "Hard",
+          "source": "NCERT Figure it Out (end of chapter) Q4 p.144",
+          "question": "Make a 3 × 3 magic square with 0 as the magic sum. All numbers can not be zero. Use negative numbers, as needed.",
+          "answer": "3, −4, 1 / −2, 0, 2 / −1, 4, −3 (centre 0)",
+          "hints": [
+            "h.sum1",
+            {
+              "k": "h.sum2",
+              "v": {
+                "t": 0
+              }
+            },
+            "h.sum3"
+          ],
+          "steps": [
+            "Every row, column and diagonal adds up to 3m",
+            "3m = 0",
+            "m = 0 ÷ 3 = 0",
+            "With m = 0: 3, −4, 1 / −2, 0, 2 / −1, 4, −3",
+            "Not all are zero: the amounts make the other eight numbers"
+          ]
+        }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md, on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to the no-modes contract: intro, the questions, Finish; this sidecar was brought in line with it the same day.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) pp.136-137 and p.144, read off the page images; the generalised form itself is printed only in the appended answer key (p.27): the book's page shows an empty grid with m in the centre. Plan v51: the slot's tool_questions are a placeholder (0 rows) and no injected bank exists for this slot, so the book's four dial challenges are authored as the bank (props.defaults.questions).",
+    "The tsx's AUTHORED_BANK holds 8 rows: the four dial challenges and four form rows (the 'express how other numbers are related to m' question, Q2, Q3 (a) and (b)). The form rows are served only when no bank is injected. props.defaults also still carries a legacy learnQuestions list (Q3 (a), (b)) that the tsx does not read; it is kept unchanged because props.defaults is frozen.",
+    "One spacing dial (as the brief names it): cell = m + spacing × the book's amount. Spacing 1 is the book's form, spacing 3 with centre 15 is the key's Q5 square, spacing 2 is Q3(b)'s doubled square around 2m. The dial starts at 1 and never reaches 0 (spacing 0 would make all nine numbers equal, all zero at m = 0), so end Q4's 'All numbers can not be zero' cannot fail in this tool; the hint and the working card still say it. A second, independent spacing (the full a, b family) is not built: nine distinct numbers then need a, b ≠ 0, a ≠ ±b, a ≠ ±2b, b ≠ ±2a (brute force); the one dial always gives a = 3d, b = d.",
+    "Centre 25 is 'using this generalised form', so its spacing dial is fixed at 1 (drawn disabled); magic sum 60 and 0 accept any spacing (the sum depends only on the centre); nine non-consecutive numbers accept any centre with spacing 2 or more.",
+    "Each line's sum is a badge holding the term (3m) above the number: columns are 160 units apart, too narrow for '3m + 3' and its number side by side, so the two sit stacked in one badge for all eight lines alike.",
+    "A dial question hides all eight line sums (and the magic sum on the card, for the centre 25 and non-consecutive items) until Check; a dial turned after a Check hides them again. After a wrong centre on a target, the card shows 'Your square: 90' beside the target and the pill says 'Centre 30 makes magic sum 90, not 60' (the brief's 'shows the magic sum reached instead'). On F.relate the reference square hides its terms ('?') until the question closes; F.sum shows the line badges after it closes.",
+    "After a 2nd miss on a dial question the book's own square appears as its dial setting ('m = 20, spacing 1') at the task card's right end: a 3 × 3 grid of numbers is not legible in that slot, and the child sets the dials and sees the grid themselves. The question then completes the moment the dials answer it (the child's own success, so it celebrates; the slot scores as missed). The Check / example slot is 360 units wide (the house 330 cannot hold 'm = 25, spacing 1' at micro).",
+    "questionKind / answerSurface use 'integer' for the dial items: the closed set has no 'dial setting' shape. select([centre, spacing]), setCentre and setSpacing drive the dials; the probes that type on a keypad will not find one on these items.",
+    "The 8-move stuck hint counts dial turns that do not answer the question (turns that do answer never trigger it); the 50 s idle hint is unchanged.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "p.136 'Generalising a 3 × 3 Magic Square: We can describe how the numbers within the magic square are related to each other, i.e., the structure of the magic square.' (statement)",
+      "where": "AUTHORED_BANK F.relate (form, Easy): the reference square and its terms (authored fallback only: in the tsx's AUTHORED_BANK, not in props.defaults)",
+      "answer": "(introduces the generalised form)"
+    },
+    {
+      "item": "p.137 'Choose any magic square that you have made so far using consecutive numbers. If m is the letter-number of the number in the centre, express how other numbers are related to m, how much more or less than m.' [Hint: the 2 × 2 calendar grid]",
+      "where": "AUTHORED_BANK F.relate (form, Easy), option C (authored fallback only: in the tsx's AUTHORED_BANK, not in props.defaults)",
+      "answer": "m + 3, m − 4, m + 1 / m − 2, m, m + 2 / m − 1, m + 4, m − 3 (key p.27)"
+    },
+    {
+      "item": "p.137 Math Talk 'Once the generalised form is obtained, share your observations with the class.'",
+      "where": "no graded row: the line-sum badges (every line 3m) shown after Check on every dial question and after F.sum closes, plus F.sum's working lines; discussion led by the teacher",
+      "answer": "discussion"
+    },
+    {
+      "item": "Figure it Out Q1 'Using this generalised form, find a magic square if the centre number is 25.'",
+      "where": "P.centre25 (dial, Easy, challenge 0): props.defaults.questions and AUTHORED_BANK",
+      "answer": "28, 21, 26 / 23, 25, 27 / 24, 29, 22; magic sum 75 (key p.27)"
+    },
+    {
+      "item": "Figure it Out Q2 'What is the expression obtained by adding the 3 terms of any row, column or diagonal?'",
+      "where": "AUTHORED_BANK F.sum (form, Easy), option B (authored fallback only: in the tsx's AUTHORED_BANK, not in props.defaults)",
+      "answer": "3m (key p.28: 3 × m)"
+    },
+    {
+      "item": "Figure it Out Q3(a) 'Write the result obtained by adding 1 to every term in the generalised form.'",
+      "where": "AUTHORED_BANK F.add1 (form, Medium), option A (authored fallback only: in the tsx's AUTHORED_BANK, not in props.defaults)",
+      "answer": "m + 4, m − 3, m + 2 / m − 1, m + 1, m + 3 / m, m + 5, m − 2 (key p.28)"
+    },
+    {
+      "item": "Figure it Out Q3(b) 'Write the result obtained by doubling every term in the generalised form.'",
+      "where": "AUTHORED_BANK F.double (form, Medium), option B (authored fallback only: in the tsx's AUTHORED_BANK, not in props.defaults)",
+      "answer": "2m + 6, 2m − 8, 2m + 2 / 2m − 4, 2m, 2m + 4 / 2m − 2, 2m + 8, 2m − 6 (key p.28)"
+    },
+    {
+      "item": "Figure it Out Q4 'Create a magic square whose magic sum is 60.'",
+      "where": "P.sum60 (dial, Medium, challenge 1): props.defaults.questions and AUTHORED_BANK",
+      "answer": "centre 20: 23, 16, 21 / 18, 20, 22 / 19, 24, 17 (key p.28)"
+    },
+    {
+      "item": "Figure it Out Q5 'Is it possible to get a magic square by filling nine non-consecutive numbers?'",
+      "where": "P.spread (dial, Medium, challenge 3): props.defaults.questions and AUTHORED_BANK",
+      "answer": "Yes: 24, 3, 18 / 9, 15, 21 / 12, 27, 6 (key p.28)"
+    },
+    {
+      "item": "Figure it Out (end of chapter) Q4 p.144 'Make a 3 × 3 magic square with 0 as the magic sum. All numbers can not be zero. Use negative numbers, as needed.'",
+      "where": "P.sum0 (dial, Hard, challenge 2): props.defaults.questions and AUTHORED_BANK",
+      "answer": "centre 0: 3, −4, 1 / −2, 0, 2 / −1, 4, −3 (key p.30)"
+    }
+  ]
+}

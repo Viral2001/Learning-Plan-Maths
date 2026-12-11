@@ -1,0 +1,2711 @@
+{
+  "id": "M3.S16.T16.C92.2D1",
+  "type": "2d_tool",
+  "title": "Unit Rate Finder",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (The Rule of Three). Cut each offer into equal parts. Find the cost of one. Pick the better buy. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_unit_rate_finder",
+  "tool_name": "Unit Rate Finder",
+  "concept_id": "M3.S16.T16.C92",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Unit Rate Finder. Cut each offer into equal parts. Find the cost of one. Pick the better buy. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with two offers drawn as bars and both unit rates HIDDEN, and asks which looks better before any calculation. Beat 2 splits each bar into equal segments so the cost of one item appears under each. Beat 3 changes the quantity for both offers and the ranking does not move, so the rate is shown to be what decides. The agent advances with next() / prev() / gotoStep and can compose a beat with setOffers, splitBar, compare and say. No drag: the agent splits by count.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the offers from its own numbers, shows the question, then reveals both splits, both rates and the ranking together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets any offers, splits either bar, types rates, and changes the comparison quantity. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own offers. Compute a unit rate, rank two or three offers, or choose which unit to compare in and say why. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the split bars that settle it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class picks the cheaper looking of two offers of different sizes, and the two bars are split to find out what one item costs",
+      "setting": "Two horizontal tape bars on the working ground, one per offer, each labelled with its quantity and its price",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the split bars that explain it."
+      },
+      "whatYouLearned": [
+        "A unit rate is the price of one item, found by dividing the price by the quantity",
+        "Offers of different sizes are compared by their rates and never by their totals",
+        "The ranking the rates give does not change with the quantity bought",
+        "Two offers can be exactly equal value, and that is a real answer"
+      ]
+    },
+    "inputs": [
+      "the offers, each a quantity and a price",
+      "how many equal segments each bar has been split into",
+      "the unit chosen for the comparison"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the better offer",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the better offer",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a choice with both rates hidden, before any calculation",
+        "onScreen": "Two horizontal tape bars, one per offer, labelled with quantity and price. Split segments are drawn with equal widths and tick separators, and the unit rate sits under each bar. The better offer takes the primary accent once the comparison is made. Predict: two offers are drawn as bars with both rates HIDDEN. The class commits which looks better before any calculation, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Each offer's quantity and price, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Split both bars"
+        ],
+        "title": "Split both bars",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch each bar divide into equal parts and the cost of one item land beneath it",
+        "onScreen": "Both offer bars, the split segments, the rate readouts, the comparison panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Split: each bar divides into equal segments and the cost of one item appears under each.",
+        "animation": "Rate landing: the unit rate writes itself under the bar as the last segment lands, so the rate arrives from the split.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Each unit rate, once computed, as an exact fraction with any rounding rule stated; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Change the quantity"
+        ],
+        "title": "Change the quantity",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See both offers recosted at a new amount with the ranking refusing to move",
+        "onScreen": "Both offer bars, the split segments, the rate readouts, the comparison panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Change the quantity: both offers are recomputed at a different amount and the ranking does not move.",
+        "animation": "Quantity change: both bars restretch to the new quantity while the ranking indicator holds still, which is the invariance made watchable.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The ranking and the quantity it was checked at; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "One shop sells 4 pens for 60 rupees and another sells 6 pens for 90 rupees. Which is the better value?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Equal value is a real answer, and the tool does not force a winner.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both bars, the question, then the splits, the rates and the ranking together.",
+        "animation": "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 60 divided by 4 is 15, so the first shop charges 15 rupees a pen. | 90 divided by 6 is 15, so the second charges 15 rupees a pen as well. | The two rates are equal, so neither offer beats the other. | The totals differ because the sizes differ, and that is not a difference in value. Answer: Neither: both work out at 15 rupees a pen"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Pack A costs 50 rupees and pack B costs 80 rupees. Is pack A the better value?"
+        ],
+        "title": "ML2 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A price on its own is not a rate, and only a rate compares two offers.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both bars, the question, then the splits, the rates and the ranking together.",
+        "animation": "Rate landing: the unit rate writes itself under the bar as the last segment lands, so the rate arrives from the split.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The two prices are the totals paid, not the cost of one item. | Neither pack has been said to hold anything, so no rate can be worked out. | If A holds 2 items it costs 25 each, and if B holds 8 it costs 10 each. | The same prices with different sizes reverse the answer. | So the totals alone settle nothing. Answer: It cannot be decided: the sizes are missing, so no rate can be found"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "One shop sells 4 soaps for 90 rupees and another sells 6 for 132 rupees. Does the first shop's rate having a half in it stop the comparison?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A rate that is not a whole number is compared exactly, never after rounding.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both bars, the question, then the splits, the rates and the ranking together.",
+        "animation": "Quantity change: both bars restretch to the new quantity while the ranking indicator holds still, which is the invariance made watchable.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 90 divided by 4 is 22.5, so the first shop charges 22.5 rupees a soap. | 132 divided by 6 is 22, so the second charges 22 rupees a soap. | The exact values are kept, so nothing is decided by a rounded number. | 22 is less than 22.5, so the second shop is the better value. Answer: No: the rates are 22.5 and 22, so the second shop is better"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "One offer is 5 books for 100 rupees and another is 4 books for 92 rupees. Compared in books per rupee instead of rupees per book, does the better offer change?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The unit decides which number is larger, and never decides which offer is better.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both bars, the question, then the splits, the rates and the ranking together.",
+        "animation": "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 100 divided by 5 is 20, so the first offer is 20 rupees a book. | 92 divided by 4 is 23, so the second is 23 rupees a book. | In the other unit the first offer gives 1 book for every 20 rupees. | The second gives 1 book for every 23 rupees, which is fewer books for the money. | The first offer wins in both units, but the larger number wins in one and the smaller in the other. Answer: No: the first offer wins either way, though the direction of the comparison flips"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "One offer is 5 pens for 60 rupees and another is 8 pens for 88 rupees. Could the second offer stop being the better value if a very large number of pens were bought?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The ranking is a property of the rates, which is why a rate is the right thing to compare.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both bars, the question, then the splits, the rates and the ranking together.",
+        "animation": "Rate landing: the unit rate writes itself under the bar as the last segment lands, so the rate arrives from the split.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 60 divided by 5 is 12, so the first offer is 12 rupees a pen. | 88 divided by 8 is 11, so the second is 11 rupees a pen. | The cost of any amount is the rate multiplied by that amount. | At 40 pens the first costs 480 rupees and the second costs 440 rupees. | Multiplying both rates by the same amount cannot change which is smaller. Answer: No: the ranking is fixed by the rates and never moves with the quantity"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find a unit rate by dividing a price by its quantity. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rate landing: the unit rate writes itself under the bar as the last segment lands, so the rate arrives from the split.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Choose the better value of two offers from their unit rates. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Quantity change: both bars restretch to the new quantity while the ranking indicator holds still, which is the invariance made watchable.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute both unit rates and report the lower one. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about what decides better value. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Rate landing: the unit rate writes itself under the bar as the last segment lands, so the rate arrives from the split.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Cost a quantity at the better of two unit rates. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Quantity change: both bars restretch to the new quantity while the ranking indicator holds still, which is the invariance made watchable.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State how two offers of different sizes are compared. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag to split a bar into equal parts",
+            "action": "divides an offer into equal segments and computes the segment value"
+          },
+          {
+            "label": "Type the unit rate",
+            "action": "checks the entry against the exact fraction for that offer"
+          },
+          {
+            "label": "Compare",
+            "action": "highlights the better offer, available only once both rates are in"
+          },
+          {
+            "label": "Change the quantity for both offers",
+            "action": "recomputes both totals so the ranking can be checked again"
+          },
+          {
+            "label": "Choose your unit and say why",
+            "action": "switches the comparison unit for both offers and records the justification"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the rate, the ranking or the unit choice and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Both bars, the segments, the rates, the comparison panel, every control, no score and no question. The default two offers unsplit with every control live.",
+        "animation": "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A unit rate is the cost of one item, or the number of items per rupee. Either unit can be used, but the comparison must use the same one for both offers.",
+      "statement": "Two offers of different sizes cannot be compared by their totals. Splitting each into equal parts gives the cost of one item, and the offer with the lower cost per item is better value whatever quantity is bought. The ranking does not change with quantity, which is what makes a rate the right thing to compare.",
+      "prerequisites": [
+        "division as sharing into equal parts",
+        "comparing two fractions"
+      ],
+      "misconceptions": [
+        "Comparing totals rather than rates, so the cheaper pack is called better value.",
+        "Choosing the larger quantity as automatically better value."
+      ],
+      "why_it_is_true": "Cost is proportional to quantity within an offer, so the cost of any amount is the unit rate times that amount. Comparing two offers at the same amount therefore comes down to comparing their unit rates, and that comparison does not depend on which amount was chosen. Changing the quantity for both offers leaves the ranking untouched, which the tool lets the student check.",
+      "worked_numbers": [
+        "5 pens for 60 rupees is 12 rupees each.",
+        "8 pens for 88 rupees is 11 rupees each, so the second offer is better.",
+        "At 40 pens the first costs 480 and the second 440, the same ranking."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Two packets of biscuits of different weights priced side by side",
+        "Notebooks sold singly and in a bundle of six",
+        "Rice bought by the kilogram and by the sack",
+        "Two brands of soap sold in bars of different sizes",
+        "Milk sold in a half litre packet and a litre packet",
+        "Pencils sold loose and in a box of ten",
+        "Two bus fares compared per kilometre travelled",
+        "Two mobile plans compared per minute of talk time"
+      ],
+      "textbook": [
+        "The two teas compared to decide which is the more expensive",
+        "The sachet, the small bottle and the large bottle priced against their volumes",
+        "The shop survey comparing the price of the same product at three different measures",
+        "The observation that some products are priced proportionally to the measure and others are not"
+      ]
+    },
+    "toolName": "Unit Rate Finder",
+    "placement": {
+      "beat": "Compare",
+      "where": "Where a ratio becomes a single number that can be ranked. It is the step from describing a relationship to using one to decide something."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the better offer",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Split both bars",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Change the quantity",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Equal value is a real answer, and the tool does not force a winner.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "A price on its own is not a rate, and only a rate compares two offers.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A rate that is not a whole number is compared exactly, never after rounding.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The unit decides which number is larger, and never decides which offer is better.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The ranking is a property of the rates, which is why a rate is the right thing to compare.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "offers": [
+        "A",
+        "B"
+      ],
+      "compare": [
+        "run"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "splitBar": {
+          "max": 24,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setOfferPrice": {
+          "max": 1000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setOfferQuantity": {
+          "max": 1000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setComparisonQuantity": {
+          "max": 1000,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "offersOutcomes": {
+        "A": "the upper bar, the first offer, split into its own quantity of equal segments",
+        "B": "the lower bar, the second offer, split into its own quantity of equal segments"
+      },
+      "compareOutcomes": {
+        "run": "the better offer takes the primary accent, but only once both rates have been computed"
+      },
+      "highlightTargets": [
+        "barA",
+        "barB",
+        "segment",
+        "rateA",
+        "rateB",
+        "comparisonPanel",
+        "rankingReadout",
+        "quantityControl",
+        "predictionPad"
+      ],
+      "setComparisonUnit": [
+        "cost per item",
+        "items per rupee"
+      ],
+      "setComparisonUnitOutcomes": {
+        "cost per item": "the lower number is the better offer, and both rates are printed under their bars",
+        "items per rupee": "the higher number is the better offer, and the tool states that the ranking has not moved"
+      }
+    },
+    "answer_key": {
+      "worked": "5 pens for 60 rupees is 12 each and 8 for 88 is 11 each, so the second offer is better value at any quantity.",
+      "practice": "Computed per item at runtime from the drawn bars: each unit rate as an exact fraction and the ranking of the offers.",
+      "precision": "Rates are kept as fractions and rounded only for display, with the rounding rule stated on screen.",
+      "ground_truth": "unitRate(quantity, price) = price over quantity, as an exact fraction. ranking(offers) = the offers ordered by unit rate. itemsPerRupee(offer) = the reciprocal, offered as the alternative unit."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A rate that is not a whole number",
+        "tool_behaviour": "Kept as a fraction and rounded only for display, with the rounding rule stated, so the comparison is never decided by a rounded value."
+      },
+      {
+        "case": "Two offers with the same rate",
+        "tool_behaviour": "Reported as equal value rather than forced into a ranking, which is a real answer and not a failure."
+      },
+      {
+        "case": "An unequal split attempted",
+        "tool_behaviour": "Prevented, because the split is always into equal parts. A unit rate from unequal parts would not be a rate at all."
+      },
+      {
+        "case": "The alternative unit chosen",
+        "tool_behaviour": "Items per rupee reverses which number is larger, and the tool says the ranking is unchanged while the comparison direction flips."
+      },
+      {
+        "case": "A change of comparison quantity",
+        "tool_behaviour": "Both offers are recomputed at the new quantity and the ranking is shown not to move, which is the confirmation the stage is built on."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 1000,
+        "min": 1
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "offers": {
+          "type": "object[]",
+          "default": "[{quantity: 5, price: 60}, {quantity: 8, price: 88}]",
+          "description": "The offers to compare, each a quantity and a price."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'unit_rate', quantity:number, price:number} | {kind:'rank', offers:object[]} | {kind:'choose_unit', offers:object[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "comparisonUnit": {
+          "type": "string",
+          "default": "\"cost per item\"",
+          "description": "Which unit the comparison uses, cost per item or items per rupee."
+        }
+      }
+    },
+    "constraints": [
+      "The split is always into equal parts and the tool prevents unequal segments, since a rate from unequal parts is not a rate.",
+      "The cheaper offer is highlighted only after both unit rates have been computed, so the comparison cannot be made by eye.",
+      "Rates are kept as exact fractions and rounded only for display, with the rounding rule stated on screen.",
+      "Both offers use the same comparison unit at all times; switching the unit switches it for both.",
+      "Changing the comparison quantity recomputes both offers, and the ranking is reported as unchanged rather than assumed."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "Both offer bars, the split segments, the rate readouts, the comparison panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: two offers are drawn as bars with both rates HIDDEN. The class commits which looks better before any calculation, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Split: each bar divides into equal segments and the cost of one item appears under each.",
+          "Change the quantity: both offers are recomputed at a different amount and the ranking does not move."
+        ],
+        "done_when": "Beat 3 has been reached and the ranking has held at two quantities. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Two bars, 5 pens for 60 rupees and 8 pens for 88 rupees, unsplit and with no rates shown, the predict pad open on 'Which offer looks better to you before any calculation? Note it down, then check.'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "Equal value is a real answer, and the tool does not force a winner.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a comparison must always name a better one."
+            },
+            {
+              "slot": "ML2",
+              "tests": "A price on its own is not a rate, and only a rate compares two offers.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Comparing totals rather than rates, so the cheaper pack is called better value."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A rate that is not a whole number is compared exactly, never after rounding.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a rate has to be a whole number before it can be used."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The unit decides which number is larger, and never decides which offer is better.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the bigger number always marks the better offer."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The ranking is a property of the rates, which is why a rate is the right thing to compare.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the better buy depends on how much is bought."
+            }
+          ]
+        },
+        "shows": "One worked item: both bars, the question, then the splits, the rates and the ranking together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 5 for 60 against 8 for 88, a pair with non whole rates, two offers of equal rate, a three offer ranking, and a choose the unit case.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its offers already drawn as bars."
+      },
+      "normal": {
+        "shows": "Both bars, the segments, the rates, the comparison panel, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "The default two offers unsplit with every control live.",
+        "play_modes": [
+          "EQUAL VALUE: build two offers of different sizes that come out exactly equal, and say how you did it.",
+          "FLIP THE UNIT: compare a pair in items per rupee and say which number is bigger and which offer is better.",
+          "CHANGE THE AMOUNT: cost two offers at three different quantities and watch whether the ranking ever moves.",
+          "HALF RATE: build an offer whose cost per item is not a whole number and compare it without rounding."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Find a unit rate by dividing a price by its quantity"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Choose the better value of two offers from their unit rates"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Compute both unit rates and report the lower one"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about what decides better value"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Cost a quantity at the better of two unit rates"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State how two offers of different sizes are compared"
+            }
+          ]
+        },
+        "shows": "The item's own offers, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the split bars that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, bars drawn, rates hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag to split a bar into equal parts",
+        "feedback": "Unequal segments are impossible, so the student cannot produce a rate that is not one.",
+        "response": "The bar divides into that many equal segments and the segment value is computed."
+      },
+      {
+        "trigger": "Type the unit rate",
+        "feedback": "An equivalent fraction is accepted, and the rounding rule is stated whenever a decimal is shown.",
+        "response": "The entry is checked against the exact fraction for that offer."
+      },
+      {
+        "trigger": "Compare",
+        "feedback": "The highlight is withheld until then, so the comparison cannot be made by looking at the bars.",
+        "response": "The cheaper offer is highlighted, but only once both rates are in."
+      },
+      {
+        "trigger": "Change the quantity for both offers",
+        "feedback": "The ranking is reported as unchanged, which confirms that the rate and not the amount is what decides.",
+        "response": "Both totals are recomputed at the new quantity."
+      },
+      {
+        "trigger": "Choose which unit to use",
+        "feedback": "The direction of the comparison flips while the ranking holds, and the student is asked to justify their choice of unit.",
+        "response": "The comparison switches to items per rupee for both offers."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "offers",
+        "splitCounts",
+        "unitRates",
+        "comparisonUnit",
+        "ranking",
+        "comparisonQuantity",
+        "totalsAtQuantity",
+        "unitReason",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setOffers(list)",
+          "splitBar(index, parts)",
+          "compare()",
+          "setComparisonUnit(unit)",
+          "setComparisonQuantity(q)",
+          "reset()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example recomputing at a quantity a child names and showing the ranking hold."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setOffers(list)",
+        "splitBar(index, parts)",
+        "compare()",
+        "setComparisonUnit(unit)",
+        "setComparisonQuantity(q)",
+        "typeRate(index, value)",
+        "predict(index)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Unit Rate Finder",
+      "learn": "Learn · Unit Rate Finder",
+      "normal": "Free Play · Unit Rate Finder",
+      "practice": "Practice · Unit Rate Finder"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S16.T16.C92.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student computes a unit rate, uses it to compare two offers, and chooses which unit to compare in with a reason.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "60 divided by 4 is 15, so the first shop charges 15 rupees a pen.",
+              "90 divided by 6 is 15, so the second charges 15 rupees a pen as well.",
+              "The two rates are equal, so neither offer beats the other.",
+              "The totals differ because the sizes differ, and that is not a difference in value."
+            ],
+            "answer": "Neither: both work out at 15 rupees a pen",
+            "method": "Compare two offers whose unit rates are equal",
+            "category": "Edge Case",
+            "question": "One shop sells 4 pens for 60 rupees and another sells 6 pens for 90 rupees. Which is the better value?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Compare two offers whose unit rates are equal",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Equal value is a real answer, and the tool does not force a winner.",
+            "difficulty": "Easy",
+            "misconception": "Believing a comparison must always name a better one.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The two prices are the totals paid, not the cost of one item.",
+              "Neither pack has been said to hold anything, so no rate can be worked out.",
+              "If A holds 2 items it costs 25 each, and if B holds 8 it costs 10 each.",
+              "The same prices with different sizes reverse the answer.",
+              "So the totals alone settle nothing."
+            ],
+            "answer": "It cannot be decided: the sizes are missing, so no rate can be found",
+            "method": "Decide what a pair of totals alone can settle",
+            "category": "Conceptual",
+            "question": "Pack A costs 50 rupees and pack B costs 80 rupees. Is pack A the better value?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Decide what a pair of totals alone can settle",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A price on its own is not a rate, and only a rate compares two offers.",
+            "difficulty": "Medium",
+            "misconception": "Comparing totals rather than rates, so the cheaper pack is called better value.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "90 divided by 4 is 22.5, so the first shop charges 22.5 rupees a soap.",
+              "132 divided by 6 is 22, so the second charges 22 rupees a soap.",
+              "The exact values are kept, so nothing is decided by a rounded number.",
+              "22 is less than 22.5, so the second shop is the better value."
+            ],
+            "answer": "No: the rates are 22.5 and 22, so the second shop is better",
+            "method": "Compare two offers exactly when one unit rate is not a whole number",
+            "category": "Edge Case",
+            "question": "One shop sells 4 soaps for 90 rupees and another sells 6 for 132 rupees. Does the first shop's rate having a half in it stop the comparison?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Compare two offers exactly when one unit rate is not a whole number",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A rate that is not a whole number is compared exactly, never after rounding.",
+            "difficulty": "Medium",
+            "misconception": "Believing a rate has to be a whole number before it can be used.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "100 divided by 5 is 20, so the first offer is 20 rupees a book.",
+              "92 divided by 4 is 23, so the second is 23 rupees a book.",
+              "In the other unit the first offer gives 1 book for every 20 rupees.",
+              "The second gives 1 book for every 23 rupees, which is fewer books for the money.",
+              "The first offer wins in both units, but the larger number wins in one and the smaller in the other."
+            ],
+            "answer": "No: the first offer wins either way, though the direction of the comparison flips",
+            "method": "Compare the same two offers in the other unit",
+            "category": "Edge Case",
+            "question": "One offer is 5 books for 100 rupees and another is 4 books for 92 rupees. Compared in books per rupee instead of rupees per book, does the better offer change?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Compare the same two offers in the other unit",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The unit decides which number is larger, and never decides which offer is better.",
+            "difficulty": "Hard",
+            "misconception": "Believing the bigger number always marks the better offer.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "60 divided by 5 is 12, so the first offer is 12 rupees a pen.",
+              "88 divided by 8 is 11, so the second is 11 rupees a pen.",
+              "The cost of any amount is the rate multiplied by that amount.",
+              "At 40 pens the first costs 480 rupees and the second costs 440 rupees.",
+              "Multiplying both rates by the same amount cannot change which is smaller."
+            ],
+            "answer": "No: the ranking is fixed by the rates and never moves with the quantity",
+            "method": "Test whether the ranking of two offers depends on the quantity compared at",
+            "category": "Conceptual",
+            "question": "One offer is 5 pens for 60 rupees and another is 8 pens for 88 rupees. Could the second offer stop being the better value if a very large number of pens were bought?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test whether the ranking of two offers depends on the quantity compared at",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The ranking is a property of the rates, which is why a rate is the right thing to compare.",
+            "difficulty": "Hard",
+            "misconception": "Believing the better buy depends on how much is bought.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The bar is split into 6 equal parts, one for each notebook.",
+              "72 divided by 6 is 12.",
+              "So one notebook costs 12 rupees."
+            ],
+            "question": "6 notebooks cost 72 rupees. What does one notebook cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find a unit rate by dividing a price by its quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The bar is split into 9 equal parts, one for each notebook.",
+              "117 divided by 9 is 13.",
+              "So one notebook costs 13 rupees."
+            ],
+            "question": "9 notebooks cost 117 rupees. What does one notebook cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find a unit rate by dividing a price by its quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "13"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The bar is split into 4 equal parts, one for each notebook.",
+              "68 divided by 4 is 17.",
+              "So one notebook costs 17 rupees."
+            ],
+            "question": "4 notebooks cost 68 rupees. What does one notebook cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find a unit rate by dividing a price by its quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 17,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "17"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The bar is split into 7 equal parts, one for each notebook.",
+              "98 divided by 7 is 14.",
+              "So one notebook costs 14 rupees."
+            ],
+            "question": "7 notebooks cost 98 rupees. What does one notebook cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find a unit rate by dividing a price by its quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The bar is split into 5 equal parts, one for each notebook.",
+              "95 divided by 5 is 19.",
+              "So one notebook costs 19 rupees."
+            ],
+            "question": "5 notebooks cost 95 rupees. What does one notebook cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find a unit rate by dividing a price by its quantity"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 50,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 19,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "19"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "72 divided by 6 is 12, so the first offer is 12 rupees an item.",
+              "99 divided by 9 is 11, so the second offer is 11 rupees an item.",
+              "The second offer has the lower cost per item, so it is the better value."
+            ],
+            "question": "One offer is 6 items for 72 rupees and another is 9 items for 99 rupees. Which is the better value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Choose the better value of two offers from their unit rates"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The second offer, because each item costs less there."
+                },
+                {
+                  "id": "B",
+                  "text": "The offer holding more items, because a bigger pack always gives more for the money.",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "C",
+                  "text": "The offer costing less in total, because less money leaves your pocket.",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "D",
+                  "text": "Neither, because the two offers hold different numbers of items.",
+                  "misconception": "Believing offers of different sizes cannot be compared at all."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The second offer, because each item costs less there."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "96 divided by 8 is 12, so the first offer is 12 rupees an item.",
+              "65 divided by 5 is 13, so the second offer is 13 rupees an item.",
+              "The first offer has the lower cost per item, so it is the better value."
+            ],
+            "question": "One offer is 8 items for 96 rupees and another is 5 items for 65 rupees. Which is the better value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Choose the better value of two offers from their unit rates"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The offer holding more items, because a bigger pack always gives more for the money.",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "B",
+                  "text": "The first offer, because each item costs less there."
+                },
+                {
+                  "id": "C",
+                  "text": "The offer costing less in total, because less money leaves your pocket.",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "D",
+                  "text": "Neither, because the two offers hold different numbers of items.",
+                  "misconception": "Believing offers of different sizes cannot be compared at all."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The first offer, because each item costs less there."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "60 divided by 4 is 15, so the first offer is 15 rupees an item.",
+              "98 divided by 7 is 14, so the second offer is 14 rupees an item.",
+              "The second offer has the lower cost per item, so it is the better value."
+            ],
+            "question": "One offer is 4 items for 60 rupees and another is 7 items for 98 rupees. Which is the better value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Choose the better value of two offers from their unit rates"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The offer holding more items, because a bigger pack always gives more for the money.",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "B",
+                  "text": "The offer costing less in total, because less money leaves your pocket.",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "C",
+                  "text": "The second offer, because each item costs less there."
+                },
+                {
+                  "id": "D",
+                  "text": "Neither, because the two offers hold different numbers of items.",
+                  "misconception": "Believing offers of different sizes cannot be compared at all."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The second offer, because each item costs less there."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "108 divided by 9 is 12, so the first offer is 12 rupees an item.",
+              "78 divided by 6 is 13, so the second offer is 13 rupees an item.",
+              "The first offer has the lower cost per item, so it is the better value."
+            ],
+            "question": "One offer is 9 items for 108 rupees and another is 6 items for 78 rupees. Which is the better value?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Choose the better value of two offers from their unit rates"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The offer holding more items, because a bigger pack always gives more for the money.",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "B",
+                  "text": "The offer costing less in total, because less money leaves your pocket.",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "C",
+                  "text": "Neither, because the two offers hold different numbers of items.",
+                  "misconception": "Believing offers of different sizes cannot be compared at all."
+                },
+                {
+                  "id": "D",
+                  "text": "The first offer, because each item costs less there."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The first offer, because each item costs less there."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "75 divided by 5 is 15, so the first offer is 15 rupees an item.",
+              "91 divided by 7 is 13, so the second offer is 13 rupees an item.",
+              "The second offer has the lower cost per item, so it is the better value."
+            ],
+            "question": "In the offer of 5 items for 75 rupees, each item costs less than in the offer of 7 for 91.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Choose the better value of two offers from their unit rates"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "84 divided by 7 is 12, so the first offer is 12 rupees an item.",
+              "55 divided by 5 is 11, so the second offer is 11 rupees an item.",
+              "The better value is the lower of those two rates.",
+              "So one item costs 11 rupees in the better offer."
+            ],
+            "question": "Offer A is 7 for 84 rupees and offer B is 5 for 55 rupees. What does one item cost in the better of the two?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute both unit rates and report the lower one"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 11,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "11"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "102 divided by 6 is 17, so the first offer is 17 rupees an item.",
+              "144 divided by 9 is 16, so the second offer is 16 rupees an item.",
+              "The better value is the lower of those two rates.",
+              "So one item costs 16 rupees in the better offer."
+            ],
+            "question": "Offer A is 6 for 102 rupees and offer B is 9 for 144 rupees. What does one item cost in the better of the two?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute both unit rates and report the lower one"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 16,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "16"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "120 divided by 8 is 15, so the first offer is 15 rupees an item.",
+              "80 divided by 5 is 16, so the second offer is 16 rupees an item.",
+              "The better value is the lower of those two rates.",
+              "So one item costs 15 rupees in the better offer."
+            ],
+            "question": "Offer A is 8 for 120 rupees and offer B is 5 for 80 rupees. What does one item cost in the better of the two?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute both unit rates and report the lower one"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "144 divided by 12 is 12, so the first offer is 12 rupees an item.",
+              "91 divided by 7 is 13, so the second offer is 13 rupees an item.",
+              "The better value is the lower of those two rates.",
+              "So one item costs 12 rupees in the better offer."
+            ],
+            "question": "Offer A is 12 for 144 rupees and offer B is 7 for 91 rupees. What does one item cost in the better of the two?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute both unit rates and report the lower one"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "76 divided by 4 is 19, so the first offer is 19 rupees an item.",
+              "108 divided by 6 is 18, so the second offer is 18 rupees an item.",
+              "The better value is the lower of those two rates.",
+              "So one item costs 18 rupees in the better offer."
+            ],
+            "question": "Offer A is 4 for 76 rupees and offer B is 6 for 108 rupees. In the better offer one item costs ___ rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute both unit rates and report the lower one"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "18"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "18"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Value is decided by the cost of one item, not by the total paid.",
+              "The cost of any amount is that rate multiplied by the amount.",
+              "A smaller total may buy far fewer items, so the cost of one item decides it."
+            ],
+            "question": "The offer that costs less in total is always the better value.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what decides better value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Value is decided by the cost of one item, not by the total paid.",
+              "The cost of any amount is that rate multiplied by the amount.",
+              "The cost of any amount is the rate times that amount, so equal rates never part."
+            ],
+            "question": "Two offers with the same cost per item are equally good value however many you buy.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what decides better value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Value is decided by the cost of one item, not by the total paid.",
+              "The cost of any amount is that rate multiplied by the amount.",
+              "A larger pack can carry a higher cost per item, which the rate exposes."
+            ],
+            "question": "The larger pack is always the better value.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what decides better value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "90 divided by 5 is 18, so the small pack is 18 rupees a kilogram.",
+              "228 divided by 12 is 19, so the large pack is 19 rupees a kilogram.",
+              "The smaller pack has the lower cost per kilogram, so it is the better value."
+            ],
+            "question": "A shop sells 5 kilograms for 90 rupees and 12 kilograms for 228 rupees. A student says the large pack must be better because it is bigger. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what decides better value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The large pack is the better value, because a bigger pack always gives more for the money.",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "B",
+                  "text": "The large pack is the better value, because it costs more in total.",
+                  "misconception": "Reading a bigger total as a better deal."
+                },
+                {
+                  "id": "C",
+                  "text": "Neither can be compared, because the packs are different sizes.",
+                  "misconception": "Believing offers of different sizes cannot be compared at all."
+                },
+                {
+                  "id": "D",
+                  "text": "The small pack is the better value, because each kilogram costs less in it."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The small pack is the better value, because each kilogram costs less in it."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Two offers with the same cost per item charge the same for any amount.",
+              "The cost of an amount is the rate multiplied by that amount.",
+              "Multiplying both rates by the same amount keeps them equal."
+            ],
+            "question": "Two offers have the same cost per item but hold different numbers of items. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what decides better value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "They are equal value, and the ranking does not change with the amount bought."
+                },
+                {
+                  "id": "B",
+                  "text": "The larger offer is better, because it holds more items.",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "C",
+                  "text": "The smaller offer is better, because it costs less in total.",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "D",
+                  "text": "The larger offer becomes better once enough items are bought.",
+                  "misconception": "Believing the ranking of two rates can move with the quantity."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "They are equal value, and the ranking does not change with the amount bought."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "105 divided by 7 is 15, so offer A is 15 rupees an item.",
+              "168 divided by 12 is 14, so offer B is 14 rupees an item.",
+              "The better rate is 14 rupees an item.",
+              "14 times 84 is 1176."
+            ],
+            "question": "Offer A is 7 for 105 rupees and offer B is 12 for 168 rupees. What would 84 items cost at the better of the two rates?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Cost a quantity at the better of two unit rates"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1176,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1176"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "144 divided by 9 is 16, so offer A is 16 rupees an item.",
+              "102 divided by 6 is 17, so offer B is 17 rupees an item.",
+              "The better rate is 16 rupees an item.",
+              "16 times 54 is 864."
+            ],
+            "question": "Offer A is 9 for 144 rupees and offer B is 6 for 102 rupees. What would 54 items cost at the better of the two rates?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Cost a quantity at the better of two unit rates"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 864,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "864"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "152 divided by 8 is 19, so offer A is 19 rupees an item.",
+              "90 divided by 5 is 18, so offer B is 18 rupees an item.",
+              "The better rate is 18 rupees an item.",
+              "18 times 40 is 720."
+            ],
+            "question": "Offer A is 8 for 152 rupees and offer B is 5 for 90 rupees. What would 40 items cost at the better of the two rates?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Cost a quantity at the better of two unit rates"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 720,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "720"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Divide each price by its own quantity to get the cost of one item.",
+              "The best value here is the offer of 7 for 98 rupees.",
+              "The worst is the offer of 4 for 68 rupees."
+            ],
+            "question": "Put these offers in order of value, best value first: 4 for 68 rupees, 6 for 90 rupees, 5 for 80 rupees, 7 for 98 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Cost a quantity at the better of two unit rates"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "7 for 98 rupees",
+                  "6 for 90 rupees",
+                  "5 for 80 rupees",
+                  "4 for 68 rupees"
+                ]
+              }
+            },
+            "final_answer": "7 for 98 rupees, 6 for 90 rupees, 5 for 80 rupees, 4 for 68 rupees"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "Divide each price by its own quantity to get the cost of one item.",
+              "The best value here is the offer of 6 for 102 rupees.",
+              "The worst is the offer of 4 for 80 rupees."
+            ],
+            "question": "Put these offers in order of value, best value first: 5 for 95 rupees, 8 for 144 rupees, 6 for 102 rupees, 4 for 80 rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Cost a quantity at the better of two unit rates"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "6 for 102 rupees",
+                  "8 for 144 rupees",
+                  "5 for 95 rupees",
+                  "4 for 80 rupees"
+                ]
+              }
+            },
+            "final_answer": "6 for 102 rupees, 8 for 144 rupees, 5 for 95 rupees, 4 for 80 rupees"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A unit rate is the price divided by the quantity, which is the cost of one item.",
+              "The offer with the lower cost per item is the better value at any quantity."
+            ],
+            "question": "In one sentence, say how to decide which of two offers is the better value.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two offers of different sizes are compared"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "divide the price by the quantity to get the cost of one item",
+                  "compare the cost of one item in each offer",
+                  "work out the unit rate of each offer and take the lower one"
+                ]
+              }
+            },
+            "final_answer": "Compare the cost of one item in each offer"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A unit rate is the price divided by the quantity, which is the cost of one item.",
+              "The offer with the lower cost per item is the better value at any quantity."
+            ],
+            "question": "A classmate compares two offers by looking at which costs less in total. Say what should be compared instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two offers of different sizes are compared"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "divide the price by the quantity to get the cost of one item",
+                  "compare the cost of one item in each offer",
+                  "work out the unit rate of each offer and take the lower one"
+                ]
+              }
+            },
+            "final_answer": "Compare the cost of one item in each offer"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A unit rate is the price divided by the quantity, which is the cost of one item.",
+              "The offer with the lower cost per item is the better value at any quantity."
+            ],
+            "question": "Complete the sentence: to compare two offers of different sizes you ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two offers of different sizes are compared"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "divide the price by the quantity to get the cost of one item",
+                  "compare the cost of one item in each offer",
+                  "work out the unit rate of each offer and take the lower one"
+                ]
+              }
+            },
+            "final_answer": "Compare the cost of one item in each offer"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A unit rate is the price divided by the quantity, which is the cost of one item.",
+              "The offer with the lower cost per item is the better value at any quantity."
+            ],
+            "question": "Which of these settle which of two offers is the better value? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two offers of different sizes are compared"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the total price of each offer",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "B",
+                  "text": "the number of items in each pack",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                },
+                {
+                  "id": "C",
+                  "text": "the cost of one item in each offer"
+                },
+                {
+                  "id": "D",
+                  "text": "the cost of the same number of items from each offer"
+                },
+                {
+                  "id": "E",
+                  "text": "the number of items each offer gives for one rupee"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the cost of one item in each offer; the cost of the same number of items from each offer; the number of items each offer gives for one rupee"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A unit rate is the price divided by the quantity, which is the cost of one item.",
+              "The offer with the lower cost per item is the better value at any quantity."
+            ],
+            "question": "Which of these statements about unit rates are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how two offers of different sizes are compared"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the offer with the smaller total price is the better value",
+                  "misconception": "Comparing totals rather than rates."
+                },
+                {
+                  "id": "B",
+                  "text": "two offers can be equal value, and that is a real answer"
+                },
+                {
+                  "id": "C",
+                  "text": "a unit rate that is not a whole number is compared exactly"
+                },
+                {
+                  "id": "D",
+                  "text": "the ranking of two offers does not change with the amount bought"
+                },
+                {
+                  "id": "E",
+                  "text": "the offer with the bigger pack is the better value",
+                  "misconception": "Choosing the larger quantity as automatically better value."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "two offers can be equal value, and that is a real answer; a unit rate that is not a whole number is compared exactly; the ranking of two offers does not change with the amount bought"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "divides an offer into equal segments and computes the segment value",
+        "control": "Drag to split a bar into equal parts"
+      },
+      {
+        "effect": "checks the entry against the exact fraction for that offer",
+        "control": "Type the unit rate"
+      },
+      {
+        "effect": "highlights the better offer, available only once both rates are in",
+        "control": "Compare"
+      },
+      {
+        "effect": "recomputes both totals so the ranking can be checked again",
+        "control": "Change the quantity for both offers"
+      },
+      {
+        "effect": "switches the comparison unit for both offers and records the justification",
+        "control": "Choose your unit and say why"
+      },
+      {
+        "effect": "checks the rate, the ranking or the unit choice and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not highlight either offer while a prediction is still open or before both rates are computed, and never draw unequal segments. Unequal segments would produce a number that is not a rate.",
+      "scene": "Two horizontal tape bars, one per offer, labelled with quantity and price. Split segments are drawn with equal widths and tick separators, and the unit rate sits under each bar. The better offer takes the primary accent once the comparison is made.",
+      "layout": "Bars stacked in the main panel with their rates beneath and the comparison panel under both. On a 390 px frame the bars keep full width and segments never fall below 12 px.",
+      "readouts": [
+        "Each offer's quantity and price, always on screen",
+        "Each unit rate, once computed, as an exact fraction with any rounding rule stated",
+        "The ranking and the quantity it was checked at"
+      ],
+      "animations": [
+        "Split: segment separators appear left to right over 220 ms with equal spacing, so equality is seen being imposed.",
+        "Rate landing: the unit rate writes itself under the bar as the last segment lands, so the rate arrives from the split.",
+        "Quantity change: both bars restretch to the new quantity while the ranking indicator holds still, which is the invariance made watchable."
+      ],
+      "scale_rule": "Bar length is proportional to quantity so the two offers are visually comparable; segments never fall below 12 px, and above 24 segments the bar shows a grouped count instead."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The split into equal parts has to be watched before the division is written, or the unit rate is a formula rather than the value of one of the pieces the bar was actually cut into"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A unit rate is the price of one item, found by dividing the price by the quantity",
+      "Two offers of different sizes are compared by their rates, never by their totals",
+      "The ranking given by the rates does not change with the quantity bought",
+      "Two offers with the same rate are equal value, which is a real answer and not a failure"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read every offer out of the question text as a quantity and a price and draw a bar for each, unsplit. If the question names a comparison quantity, load it without computing totals. The bars drawn must carry every number the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "offers, the quantity and price of each",
+        "comparisonUnit, when the question specifies one",
+        "comparisonQuantity, when the question sets one"
+      ],
+      "sceneless_rule": "A general claim with no offers in it ('why compare rates rather than totals?') has nothing to split. Render an authored, self consistent case that exhibits the claim, in this tool 5 for 60 and 8 for 88 with both totals larger for the second offer and its rate lower, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "offers",
+        "type": "object[]",
+        "range": "2 or 3 offers, quantity and price each 1 to 1000",
+        "affects": "the bars drawn and the rates computed",
+        "default": [
+          {
+            "price": 60,
+            "quantity": 5
+          },
+          {
+            "price": 88,
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "name": "splitCounts",
+        "type": "number[]",
+        "range": "1 to the offer quantity",
+        "affects": "how many equal segments each bar shows",
+        "default": []
+      },
+      {
+        "name": "comparisonUnit",
+        "type": "string",
+        "range": "cost per item or items per rupee",
+        "affects": "which direction the comparison runs",
+        "default": "cost per item"
+      },
+      {
+        "name": "comparisonQuantity",
+        "type": "number|null",
+        "range": "1 to 1000",
+        "affects": "the amount both offers are costed at",
+        "default": null
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S16.T16.C92",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read both offers and predict which is the better value before you calculate anything. 2. Split each bar into equal parts and read the cost of one item under each. 3. Type each unit rate and let the tool check it against the exact fraction. 4. Press Compare and see which offer is better value. 5. Change the quantity for both offers and check whether the ranking moves. 6. Switch to items per rupee and say which number is now the larger one. 7. Say why you chose the unit you compared in. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S16.T16.C92.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S16.T16.C92.2D1', toolKey: 'unit_rate_finder' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S16.T16.C92.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "M3.S28.T28.C121.2D1",
+  "type": "2d_tool",
+  "title": "Token Taker",
+  "context": "Class 6 NCERT Ganita Prakash ch 10 (title from plan) (Tokens, Money, Heights and Temperatures). Pick the answer. Then watch the tokens take away. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m3s2t10c4",
+  "tool_name": "Token Taker",
+  "concept_id": "M3.S28.T28.C121",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Token Taker. Pick the answer. Then watch the tokens take away. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "To subtract, take tokens away, and when there are not enough of the kind to take, add zero pairs first.",
+    "title": "Token Taker",
+    "screen": "A board of green and red tokens; a Take Away area for the tokens to remove; an Add Zero Pair button that adds one green and one red token; a total readout.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m3s2t10c4",
+    "feedback": [
+      "Not enough tokens: the Take Away area shows how many are missing and the button glows.",
+      "A zero pair added is shown to leave the total unchanged.",
+      "A solved card shows the pairs added and the tokens taken."
+    ],
+    "done_when": "All six cards are right.",
+    "challenges": [
+      "(+5) − (+4) (+1).",
+      "(−7) − (−5) (−2).",
+      "(+5) − (+6) (−1).",
+      "(+4) − (−6) (+10).",
+      "(−3) − (+2) (−5).",
+      "(−2) − (−6) (+4)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Are there enough tokens of the kind you must take away?"
+      },
+      {
+        "rung": "strategic",
+        "text": "If not, add zero pairs; they do not change the total."
+      },
+      {
+        "rung": "specific",
+        "text": "Add the number of zero pairs you need, then take the tokens away."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The zero pairs and the taken tokens are shown; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "greenCount",
+      "redCount",
+      "pairsAdded",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the result.",
+      "Add zero pairs if tokens are missing.",
+      "Drag the tokens to Take Away and read what is left."
+    ],
+    "misconceptions": [
+      "M_ZERO_PAIR_CHANGES",
+      "M_SUB_NEG_SMALLER",
+      "M_SUB_SMALLER"
+    ],
+    "tool_questions": [
+      "(+5) − (+4) (+1).",
+      "(−7) − (−5) (−2).",
+      "(+5) − (+6) (−1).",
+      "(+4) − (−6) (+10).",
+      "(−3) − (+2) (−5).",
+      "(−2) − (−6) (+4)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S28.T28.C121",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "To subtract, take tokens away, and when there are not enough of the kind to take, add zero pairs first.",
+  "toolId": "M3.S28.T28.C121.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S28.T28.C121.2D1', toolKey: 'token_taker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S28.T28.C121.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "M2.S18.T18.C78.2D1",
+  "type": "2d_tool",
+  "title": "Number Line Walker",
+  "context": "Class 6 NCERT Ganita Prakash ch 10 (title from plan) (Subtracting, Big Numbers and the Number Line). Walk along the line. Find the movement. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m2s1t7c3",
+  "tool_name": "Number Line Walker",
+  "concept_id": "M2.S18.T18.C78",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Number Line Walker. Walk along the line. Find the movement. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "On a number line, right is positive and left is negative, and a walk from one number to another is the movement that makes Start + Movement = Target.",
+    "title": "Number Line Walker",
+    "screen": "A horizontal number line from −10 to +10 with a walker marker; a drag handle for Start and for Target; an arrow showing the movement; the sum Start + Movement = Target filling in.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m2s1t7c3",
+    "feedback": [
+      "A wrong movement shows the walker's real path and its length.",
+      "A walk to the left is shown in red with a minus sign on the movement.",
+      "A solved card shows Start + Movement = Target."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "From 3 to 8 (+5).",
+      "From 9 to 3 (−6).",
+      "From 3 to −2 (−5).",
+      "From −4 to −9 (−5).",
+      "From −7 to 2 (+9).",
+      "Place −3, 0, −8 and 4 in order, smallest on the left."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Is the target to the left or to the right of the start?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Right is positive and left is negative; the movement takes the sign of the direction."
+      },
+      {
+        "rung": "specific",
+        "text": "Count the steps from the start to the target."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The walker's path is shown with the movement; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "start",
+      "target",
+      "movement",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the movement.",
+      "Drag Start and Target to two numbers.",
+      "Read the arrow and the sum."
+    ],
+    "misconceptions": [
+      "M_DISTANCE_ONLY",
+      "M_START_MINUS_TARGET",
+      "M_BIGGER_DIGIT"
+    ],
+    "tool_questions": [
+      "From 3 to 8 (+5).",
+      "From 9 to 3 (−6).",
+      "From 3 to −2 (−5).",
+      "From −4 to −9 (−5).",
+      "From −7 to 2 (+9).",
+      "Place −3, 0, −8 and 4 in order, smallest on the left."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S18.T18.C78",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "On a number line, right is positive and left is negative, and a walk from one number to another is the movement that makes Start + Movement = Target.",
+  "toolId": "M2.S18.T18.C78.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S18.T18.C78.2D1', toolKey: 'number_line_walker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S18.T18.C78.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

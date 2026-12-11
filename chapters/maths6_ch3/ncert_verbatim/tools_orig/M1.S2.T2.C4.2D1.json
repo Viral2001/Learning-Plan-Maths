@@ -1,0 +1,533 @@
+{
+  "toolId": "M1.S2.T2.C4.2D1",
+  "toolKey": "tool_line_up_lab",
+  "title": "Line-Up Lab",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M1.S2.T2.C4",
+  "conceptIds": [
+    "M1.S2.T2.C4"
+  ],
+  "objectiveIds": [
+    "M1.S2.T2"
+  ],
+  "description": "Children of different heights stand on one ground line with their heights in centimetres at their feet. A bubble over each head shows how many of that child's neighbours are taller, and it updates live while a child is dragged along the line. Eight cards cover every question of NCERT 3.1, in order: find out what the numbers mean (six children in a park line saying 0, 2, 1, 1, 0, 1, answered by choosing the meaning); make the line say 1, 1, 1, 1, 0 (Q4); make it say 0, 1, 2, 1, 0 (Q6); get as many children as possible to say 2 (Q7, the most is 2); make both end children say 2 (Q1) and make every child say 1 (Q5), both impossible, answered with Impossible? and the right reason; can all the children say only 0s (Q2, answered 'Yes, if all the children are the same height', after which the five children stand at one height and all say 0); and make two neighbours say the same number (Q3). The finish card lists what each card showed, then free play lets the child change every input and watch the output at once: which three to six of six children stand in the line, each child's height (90 to 150 cm in steps of 5), their order (drag), and a fresh random line, with nothing to get right. One idea throughout: the number each child says is the count of taller neighbours, and it describes the POSITION, not the child.",
+  "context": "CBSE Class 6, NCERT Ganita Prakash Ch.3 'Number Play', section 3.1 'Numbers can Tell us Things'. Converted from the self-contained HTML build in output/maths/std6/Tools (tool_line_up_lab); the screen is the same 1600 x 900 stage drawn by the same code, with the children now real pictures.",
+  "teachingNotes": [
+    "Card 1 (NCERT p.55 'What do you think these numbers mean?'): six children in a park line say 0, 2, 1, 1, 0, 1 (the first five are the book's picture). The child drags them around (NCERT's 'the children now rearrange themselves') and chooses the meaning from three options; hint rung one is the book's own hint, 'Could their heights be playing a role?'. Only after this card does the tool state the rule.",
+    "Card 2 (Q4, 1, 1, 1, 1, 0): shortest to tallest; the tallest child always says 0.",
+    "Card 3 (Q6, 0, 1, 2, 1, 0): a short child in the middle, taller children at the ends.",
+    "Card 4 (Q7, most 2s): at most 2 of 5 children can say 2 (tall, short, tall, short, tall); the count of 2s under the ground updates live.",
+    "Card 5 (Q1, both ends say 2): impossible, reason 'An end child has only one neighbour.'",
+    "Card 6 (Q5, everyone says 1): impossible, reason 'The tallest child always says 0.'; the tallest child's bubble looks like every other bubble, so the child has to find the tallest by height.",
+    "Card 7 (Q2, all say only 0s): the child can try with five different heights first (it never works: the shortest child always has a taller neighbour), then answers. NCERT's answer is 'Yes, if all the children are the same height'; on the right answer the five children stand at 132 cm each and every bubble says 0.",
+    "Card 8 (Q3, neighbours match): two neighbours can say the same number, like the 1, 1 in the park line of card 1."
+  ],
+  "placement": {
+    "beat": "Explore",
+    "where": "Topic 'Numbers that Tell us Things' (NCERT 3.1). A self-paced lab the student plays from Start to the finish card, then free play."
+  },
+  "modes": {
+    "order": [],
+    "note": "NO MODES, by design: the tool keeps the HTML build's own flow, intro -> eight cards -> finish card -> free play. There is no ai/learn/practice/normal split, no step dots and no gotoStep."
+  },
+  "flow": {
+    "screens": [
+      "intro",
+      "walk",
+      "finish",
+      "free"
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "ncert": "p.55 What do these numbers mean?",
+        "kind": "choice",
+        "people": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "heights": [
+          101,
+          112,
+          117,
+          125,
+          132,
+          150
+        ],
+        "start": [
+          2,
+          0,
+          3,
+          4,
+          5,
+          1
+        ],
+        "startSays": [
+          0,
+          2,
+          1,
+          1,
+          0,
+          1
+        ],
+        "options": [
+          "taller",
+          "shorter",
+          "place"
+        ],
+        "correct": "taller"
+      },
+      {
+        "id": "c1",
+        "ncert": "Q4",
+        "kind": "pattern",
+        "target": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "start": [
+          4,
+          0,
+          3,
+          1,
+          2
+        ],
+        "demo": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "c2",
+        "ncert": "Q6",
+        "kind": "pattern",
+        "target": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "start": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "demo": [
+          4,
+          2,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "c3",
+        "ncert": "Q7",
+        "kind": "most2",
+        "target": 2,
+        "start": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "demo": [
+          4,
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "c4",
+        "ncert": "Q1",
+        "kind": "impossible",
+        "reason": "end",
+        "start": [
+          2,
+          0,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "c5",
+        "ncert": "Q5",
+        "kind": "impossible",
+        "reason": "tallest",
+        "start": [
+          1,
+          3,
+          0,
+          4,
+          2
+        ]
+      },
+      {
+        "id": "c7",
+        "ncert": "Q2",
+        "kind": "choice",
+        "start": [
+          2,
+          0,
+          4,
+          1,
+          3
+        ],
+        "options": [
+          "same",
+          "order",
+          "never"
+        ],
+        "correct": "same",
+        "sameHeight": 132
+      },
+      {
+        "id": "c6",
+        "ncert": "Q3",
+        "kind": "sameNeighbours",
+        "start": [
+          4,
+          0,
+          3,
+          1,
+          2
+        ],
+        "demo": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "heights": [
+      101,
+      112,
+      125,
+      132,
+      150
+    ],
+    "doneWhen": "All eight cards are completed: the two choice cards with the right option, the two impossible ones with the correct reason.",
+    "heightsNote": "Cards 2 to 8 use five children (101, 112, 125, 132, 150 cm; child ids 0-4 index this list). Card 1 uses all six pictures (101, 112, 117, 125, 132, 150 cm)."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "heights": "number[]: the heights in cm, in line order (as the line would stand if the dragged child were dropped now). In Free Play each child's height is changed with its own -5 / +5",
+      "order": "number[]: child ids in line order",
+      "numbers": "number[]: what each child says (count of taller neighbours), in line order",
+      "tallestIndex": "number: position of the tallest child in the line",
+      "cardIndex": "number: 0-based index of the current card (0-7)",
+      "cardsDone": "number: cards completed this run",
+      "screen": "'intro' | 'walk' | 'free' (the finish card is walk with done=true)",
+      "phaseDone": "boolean: the current card is met and Next is showing",
+      "done": "boolean: the finish card is showing",
+      "lang": "'en' | 'hi' | 'gu'",
+      "counts": "number[3]: how many children say 0, 1 and 2 right now (the three read-outs in Free Play, and the count under the ground on card 4 is the same number of 2s)"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} on mount; commands sent before it are dropped."
+    },
+    "windowMethods": [
+      "getState() - returns the sharedState fields",
+      "start() - leaves the intro and opens card 1",
+      "next() - after a card is met, moves to the next card (or the finish card after card 8)",
+      "hint() - prints the next rung of the current card's hint ladder",
+      "reset() - back to the intro, progress cleared",
+      "say(text) - prints one line in the caption bubble (the tool does not speak)",
+      "setLang(lang) - args: lang in validIds.langs; progress is kept",
+      "setParam('muted', value) - silences the sound effects"
+    ]
+  },
+  "studentControls": [
+    {
+      "control": "Drag a child",
+      "effect": "moves that child to the slot it is dropped on (insert, not swap); the bubbles update live while dragging"
+    },
+    {
+      "control": "Tap a child, then tap another child or a slot",
+      "effect": "the tap alternative to dragging: the first tap selects (dashed outline), the second moves it there"
+    },
+    {
+      "control": "Impossible?",
+      "effect": "opens two reasons to choose from; the right reason completes cards 4 and 5, a reason on a card that can be done shows 'One way that works'"
+    },
+    {
+      "control": "Answer",
+      "effect": "on cards 1 and 7, opens three options below the bubbles (the numbers stay in view); the right option completes the card, any other prints why it does not fit and the child can choose again"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "appears in the footer once a card is met"
+    },
+    {
+      "control": "Header: ? (hint), sound, home",
+      "effect": "hint ladder, sound effects on or off, back to the intro"
+    },
+    {
+      "control": "Free play: children buttons (six round faces)",
+      "effect": "tap a face to bring that child into the line (it joins at the end, at its own height) or send it out; the line always keeps three to six children, and asking for a fourth child to leave a line of three says so in the caption"
+    },
+    {
+      "control": "Free play: -5 / +5 under each child",
+      "effect": "changes THAT child's height by 5 cm (limits 90 and 150 cm, said in the caption when a limit is hit); the child, its cm label, every bubble, the three counts and the caption update at once"
+    },
+    {
+      "control": "Free play: drag a child, or tap a child then tap a place",
+      "effect": "changes the order; the bubbles follow the line while the child is still being dragged"
+    },
+    {
+      "control": "Free play: new line",
+      "effect": "a fresh random line with the same number of children: who stands in it, how tall each is (distinct heights) and in what order; never the same numbers as the line before"
+    },
+    {
+      "control": "Free play: reset",
+      "effect": "puts the line back as it was when it was last made (heights, who, order), undoing every edit since"
+    },
+    {
+      "control": "Step bar / intro step chips",
+      "effect": "tap to jump to any step"
+    },
+    {
+      "control": "Keyboard",
+      "effect": "Enter starts and moves on, ? asks for a hint"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "cards": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c7",
+      "c6"
+    ],
+    "reasons": [
+      "tallest",
+      "end"
+    ],
+    "reasonOutcomes": {
+      "c4": {
+        "end": "complete",
+        "tallest": "hint"
+      },
+      "c5": {
+        "tallest": "complete",
+        "end": "hint"
+      }
+    },
+    "numericDomains": {
+      "freeChildren": {
+        "min": 3,
+        "max": 6,
+        "step": 1,
+        "integer": true,
+        "note": "how many children stand in the line = how many of the six faces are on"
+      },
+      "freeHeightCm": {
+        "min": 90,
+        "max": 150,
+        "step": 5,
+        "integer": true,
+        "unit": "cm",
+        "note": "one height per child, changed with its own -5 / +5"
+      }
+    },
+    "options": {
+      "c0": [
+        "taller",
+        "shorter",
+        "place"
+      ],
+      "c7": [
+        "same",
+        "order",
+        "never"
+      ]
+    },
+    "optionOutcomes": {
+      "c0": {
+        "taller": "complete",
+        "shorter": "retry",
+        "place": "retry"
+      },
+      "c7": {
+        "same": "complete",
+        "order": "retry",
+        "never": "retry"
+      }
+    },
+    "freeChildIds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "freeChildIdsNote": "Free Play child ids are the picture numbers 0-5 (the six children); state.order lists the ids standing in the line"
+  },
+  "answerKey": {
+    "rule": "Each child says how many of the children standing next to it are taller: 0, 1 or 2. An end child has one neighbour, so it says 0 or 1.",
+    "c0": "p.55: the numbers are how many of each child's neighbours are taller. Check: heights 117, 101, 125, 132, 150, 112 say 0, 2, 1, 1, 0, 1.",
+    "c1": "Q4: yes. Stand shortest to tallest: 118, 126, 134, 142, 150 says 1, 1, 1, 1, 0. (NCERT: yes, standing in ascending order of height.)",
+    "c2": "Q6: yes, possible. Tallest at one end, a short child in the middle, e.g. heights 150, 134, 118, 126, 142 says 0, 1, 2, 1, 0.",
+    "c3": "Q7: 2 is the most: tall, short, tall, short, tall, e.g. 150, 118, 142, 126, 134 says 0, 2, 0, 2, 0. (NCERT: at most 2 children can say 2.)",
+    "c4": "Q1: no. Impossible, because an end child has only one neighbour. (NCERT: there is no one on the other side of the end child.)",
+    "c5": "Q5: no. Impossible, because the tallest child always says 0. (NCERT: the tallest child cannot say 1.)",
+    "c7": "Q2: yes, if all the children are the same height (NCERT). With different heights it is never possible: the shortest child always has a taller neighbour. Shortest to tallest gives 1, 1, 1, 1, 0.",
+    "c6": "Q3: yes. Possible, e.g. shortest to tallest gives 1, 1, 1, 1, 0. (NCERT: yes, see the picture on p.55, where two neighbours both say 1.)"
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "comparison": "exact integer equality"
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "{ toolId, toolKey }"
+    },
+    {
+      "name": "phase_start",
+      "when": "a card opens",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "phase_done",
+      "when": "a card is met (progress only, NOT terminal)",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "finished",
+      "when": "the finish card opens after card 8",
+      "detail": "{ toolId, mediaId, doneId, score, maxScore, correctFirstTry, itemsAnswered, stars }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S2.T2.C4.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "reaching the finish card after card 8; emitted at most once per mount, even after play again"
+  },
+  "mathFacts": [
+    "The number a child says is the count of its neighbours that are taller: it describes the child's place in the line, not the child.",
+    "An end child has only one neighbour, so it can say 0 or 1, never 2.",
+    "Children of different heights can never all say 0 (the shortest has a taller neighbour); only children all of the same height all say 0.",
+    "Nobody is taller than the tallest child, so the tallest child always says 0.",
+    "Two neighbours cannot both say 2: one of the pair is the taller of the two.",
+    "In a line of 5 children, at most 2 can say 2."
+  ],
+  "imagePrompts": {
+    "cutout_child_standing_1": "A single Indian school girl of about eleven with two neat plaits, standing straight in a school uniform with her arms relaxed at her sides, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow.",
+    "cutout_child_standing_2": "A single Indian school boy of about eleven with short cropped hair, standing straight in a school uniform with his arms relaxed at his sides, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow.",
+    "cutout_child_standing_3": "A single Indian school girl of about eleven with a high ponytail and a school bag strap on one shoulder, standing straight in a school uniform, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow.",
+    "cutout_child_standing_4": "A single Indian school boy of about eleven wearing a small turban and a school uniform, standing straight with his arms relaxed at his sides, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow.",
+    "cutout_child_standing_5": "A single Indian school girl of about eleven with short bobbed hair and round spectacles, standing straight in a school uniform, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow.",
+    "cutout_child_standing_6": "A single Indian school boy of about eleven with wavy hair and a buttoned uniform shirt tucked in, standing straight with his arms relaxed at his sides, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow.",
+    "cutout_child_standing_7": "A single Indian school girl of about eleven with a single side plait and a ribbon, standing straight in a school uniform, looking ahead. Full body from head to feet, standing straight, the soles of both feet resting exactly on the very bottom edge of the frame and the top of the head just touching the top edge, centred horizontally, on a fully transparent background with no ground and no shadow."
+  },
+  "imagePromptsNote": "Every child is a real picture: a transparent cut-out drawn at the height the centimetres give (h = cm x 2.2 stage units: one scale for every child, true to life), feet on the ground line, in a square box with preserveAspectRatio='xMidYMax meet'. Each child id keeps one face on every screen (line, drag ghost, 'One way that works' picture, intro). The pictures are the same seven renders the sibling Height Line Caller (cbse_eng_maths6_ch3/M1.S2.T2.C2.2D1) ships, reused so both tools show the same children. The hand-drawn child of the HTML build is the fallback whenever TOOL_IMAGES is empty or a picture fails to load. Free Play also draws each child's head and shoulders in a round face button (the same pictures, cropped by a circle).",
+  "notes": [
+    "Converted from output/maths/std6/cbse_eng_maths6_ch3_new/M1.S2.T2.C4.2D1/M1.S2.T2.C4.2D1.html (built from _core/core.js + _src/tool_line_up_lab.js + .data.json). The layout, colours, type tokens, controls, sounds, hints, stars and finish card are that page's own code, run inside the TSX on a React-owned <svg>.",
+    "Embedded font: the DejaVu Sans subset the HTML page used, as a data: URI, so measured widths match; Hindi and Gujarati fall through to Noto Sans Devanagari / Noto Sans Gujarati.",
+    "Not in this tool, deliberately: modes, step dots, gotoStep, a question bank. The HTML build's test hooks (#test, #phase=, window.__tool) are dropped; the postMessage command bus is kept.",
+    "Changed 2026-09-29 (the user): the voice is removed (no speech, no voice toggle; the caption is printed only and is no longer tappable, and space no longer repeats a line); the sound effects and the sound toggle stay. The tallest child is no longer marked: its number bubble has no yellow ring and no pin.",
+    "Changed 2026-09-29 (NCERT coverage): added card 1 (what the numbers mean, p.55) and card 7 (Q2, all say only 0s) as 'choice' cards with an Answer button; the intro and blurb no longer state the rule, since card 1 asks for it; the says lines dropped their 'Card N.' prefixes (the kicker numbers the card); the intro chips use four columns and the finish card four rows per column for eight cards.",
+    "Free Play reworked 2026-09-30 (educator feedback): every key parameter of the tool can now be changed in Free Play with a simple control, and the output follows at once. Who stands in the line (six round face buttons, three to six on), each child's height (-5 / +5 under its feet, 90 to 150 cm), the order (drag, as before), a random new line (same number of children, new who/heights/order) and a reset; the read-outs are the bubbles, the three counts (say 0 / 1 / 2) and a live caption sentence. The old count -1/+1 stepper is replaced by the face buttons; free play no longer uses the cards' fixed heights (101 to 150 cm). The ground is lifted to y 620 in Free Play to make room for the height steppers."
+  ],
+  "ncertCoverage": {
+    "3.1 p.55 Math Talk 'What do you think these numbers mean?' (park line, children rearrange)": "c0 (card 1)",
+    "3.1 p.56 'Did you figure out what these numbers represent? Hint: heights'": "c0 hint rung 1 + learned line",
+    "3.1 Q1 Can the children at the ends say 2?": "c4 (card 5, Impossible? + reason)",
+    "3.1 Q2 Can all the children say only 0s?": "c7 (card 7, choice; then all same height say 0)",
+    "3.1 Q3 Can two neighbours say the same number?": "c6 (card 8)",
+    "3.1 Q4 Five children: four say 1 and the last says 0? Why or why not?": "c1 (card 2, build it; learned line gives why)",
+    "3.1 Q5 Is 1, 1, 1, 1, 1 possible?": "c5 (card 6, Impossible? + reason)",
+    "3.1 Q6 Is 0, 1, 2, 1, 0 possible? Why or why not?": "c2 (card 3, build it; learned line gives why)",
+    "3.1 Q7 Arrange five children so the most say 2": "c3 (card 4, live count, target 2)",
+    "3.1 exploring other lines of 3 to 6 children": "free play",
+    "Ch.3 opening Math Talk 'List five situations in which numbers are used'": "not in this tool: it precedes 3.1 and is a class discussion, not about the line"
+  },
+  "freePlay": {
+    "purpose": "Explore the one idea with no task: what each child says is the count of its taller neighbours, so it depends on the height and the place, not on who the child is.",
+    "parameters": [
+      {
+        "id": "who",
+        "control": "six round face buttons",
+        "range": "3 to 6 children on",
+        "default": 5,
+        "effect": "which children stand in the line, and so how many"
+      },
+      {
+        "id": "height",
+        "control": "-5 / +5 under each child",
+        "range": "90 to 150 cm, step 5",
+        "default": "random distinct heights",
+        "effect": "that child's height; equal heights are possible"
+      },
+      {
+        "id": "order",
+        "control": "drag a child, or tap a child then a place",
+        "range": "any order of the children in the line",
+        "default": "shuffled",
+        "effect": "who stands next to whom"
+      }
+    ],
+    "newButton": {
+      "id": "free:shuffle",
+      "label": "new line",
+      "effect": "random who, heights and order (seeded, NP.rint) with the same number of children, never the same numbers as before"
+    },
+    "reset": {
+      "id": "free:reset",
+      "label": "reset",
+      "effect": "back to the line as last made"
+    },
+    "liveOutputs": [
+      "the number bubble over every child (what that child says)",
+      "three count cards: how many say 0, say 1, say 2",
+      "the caption: 'The line says 0, 1, 2, 1, 0. Change a height or move a child.'; when every child is the same height it says so and that all say 0; when a limit is hit it names the limit"
+    ],
+    "limits": "heights 90 to 150 cm; 3 to 6 children; each limit is said in the caption when a press hits it, nothing is judged",
+    "extremes": "six children at 150 cm (longest labels) and at 90 cm, the tallest child's bubble clears the control bar",
+    "judged": false
+  }
+}

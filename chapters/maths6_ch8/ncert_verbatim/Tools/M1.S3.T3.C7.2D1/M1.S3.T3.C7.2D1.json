@@ -1,0 +1,167 @@
+{
+  "id": "M1.S3.T3.C7.2D1",
+  "type": "2d_tool",
+  "title": "Compass Circle Maker",
+  "context": "Class 6 NCERT Ganita Prakash ch 8 'Playing with Constructions' (The Compass and Circles). Fix the compass point. Swing the pencil. Draw a circle. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s2c4",
+  "tool_name": "Compass Circle Maker",
+  "concept_id": "M1.S3.T3.C7",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Compass Circle Maker. Fix the compass point. Swing the pencil. Draw a circle. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A compass keeps one distance fixed, so every point it draws is the same distance, the radius, from the centre; the radius is half of the width across.",
+    "title": "Compass Circle Maker",
+    "screen": "A sheet with a ruler along the bottom; a compass whose opening is set against the ruler; a centre point that can be dragged; a pencil that sweeps round; a radius read-out and a width-across read-out.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_m1s2c4",
+    "feedback": [
+      "Setting the opening from the end of the ruler instead of its zero mark shows the true opening beside the one typed, so the slip is seen.",
+      "Typing the width across as the radius shows the radius as half of that width.",
+      "A solved card shows the centre, the radius line and the finished circle."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Radius 3 cm: how wide is the circle across? (6 cm)",
+      "A circle 10 cm across: what radius do you set? (5 cm)",
+      "Two circles of radius 2 cm touch: how far apart are the centres? (4 cm)",
+      "Two circles share a centre, radii 2 cm and 4 cm: how wide is the gap between them? (2 cm)",
+      "Two circles of radius 3 cm overlap with centres 4 cm apart: is the centre of one inside the other? (yes)",
+      "Radius 2.5 cm: how wide across? (5 cm)"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What does the compass opening stand for?"
+      },
+      {
+        "rung": "strategic",
+        "text": "The opening is the radius, and the width across is two radii."
+      },
+      {
+        "rung": "specific",
+        "text": "Read the radius or the width in the card and halve or double it."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tool shows the radius line and the width across; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "radius",
+      "centre",
+      "opening",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the radius or the width across before drawing.",
+      "Set the compass opening against the ruler and fix the centre.",
+      "Sweep the pencil, then type the radius or the width across."
+    ],
+    "misconceptions": [
+      "M_FREEHAND_CIRCLE",
+      "M_RULER_END",
+      "M_RADIUS_DIAMETER"
+    ],
+    "tool_questions": [
+      "Radius 3 cm: how wide is the circle across? (6 cm)",
+      "A circle 10 cm across: what radius do you set? (5 cm)",
+      "Two circles of radius 2 cm touch: how far apart are the centres? (4 cm)",
+      "Two circles share a centre, radii 2 cm and 4 cm: how wide is the gap between them? (2 cm)",
+      "Two circles of radius 3 cm overlap with centres 4 cm apart: is the centre of one inside the other? (yes)",
+      "Radius 2.5 cm: how wide across? (5 cm)"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S3.T3.C7",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A compass keeps one distance fixed, so every point it draws is the same distance, the radius, from the centre; the radius is half of the width across.",
+  "toolId": "M1.S3.T3.C7.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S3.T3.C7.2D1', toolKey: 'compass_circle_maker' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S3.T3.C7.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

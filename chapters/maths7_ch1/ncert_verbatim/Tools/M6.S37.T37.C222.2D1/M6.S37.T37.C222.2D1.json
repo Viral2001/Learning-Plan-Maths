@@ -1,0 +1,157 @@
+{
+  "id": "M6.S37.T37.C222.2D1",
+  "type": "2d_tool",
+  "title": "Matchstick Builder",
+  "context": "Class 7 NCERT Ganita Prakash ch 1 'Large Numbers Around Us' (Did You Ever Wonder, Toothpick Digits). A wooden-table matchstick number puzzle.",
+  "subtype": "interactive",
+  "tool_id": "tool_matchstick_builder",
+  "tool_name": "Matchstick Builder",
+  "concept_id": "M6.S37.T37.C222",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Matchstick Builder. Real matchsticks on a wooden table form seven-segment digits; a live counter shows the sticks used and the number updates as sticks move. Build and Count: build 5,108 and 42,019 and see the sticks per digit add up. Add and Rearrange: add 2 sticks to 42,019, then move at most 4 sticks of 63,890, to make bigger numbers. 24-Stick Challenge: use exactly 24 sticks and find the biggest and the smallest number. Drag or tap to place; Undo, Reset, Hint and Next (nothing advances by itself). English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_matchstick_builder",
+    "title": "Matchstick Builder",
+    "idea": "Each digit takes a fixed number of sticks, so adding or moving sticks changes one digit into another.",
+    "screen": "A wooden table with seven-segment grooves and a matchbox, the current number above it, a stick counter on top and a side panel with the task, the sticks-per-digit chart and Next, Hint, Undo, Reset.",
+    "mode": "Five puzzles in three activities (no modes, no question bank)",
+    "challenges": [
+      "Build 5,108.",
+      "Build 42,019.",
+      "Add exactly 2 sticks to 42,019 to make a bigger number.",
+      "Move at most 4 sticks of 63,890 to make a bigger number.",
+      "Use all 24 sticks: find the biggest and the smallest number."
+    ],
+    "tool_questions": [
+      "Build 5,108.",
+      "Build 42,019.",
+      "Add exactly 2 sticks to 42,019 to make a bigger number.",
+      "Move at most 4 sticks of 63,890 to make a bigger number.",
+      "Use all 24 sticks: find the biggest and the smallest number."
+    ],
+    "student_does": [
+      "Drag sticks from the matchbox onto the grooves.",
+      "Add or move sticks to turn digits into bigger digits.",
+      "Compare the new number with the starting number.",
+      "Find the biggest and smallest 24-stick numbers."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many sticks does each digit need?"
+      },
+      {
+        "rung": "strategic",
+        "text": "To make a bigger number, change digits near the front first, or add a digit."
+      }
+    ],
+    "feedback": [
+      "A shape that is not a digit is named by its place.",
+      "A number that is not bigger is said so.",
+      "A solved build shows the sticks per digit adding up."
+    ],
+    "misconceptions": [
+      "M_PRESS_COUNT"
+    ],
+    "done_when": "Finish is pressed on the solved 24-stick puzzle; the score says how many of the five puzzles were solved (tabs allow skipping).",
+    "shared_state": [
+      "number",
+      "sticks",
+      "index",
+      "solved"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "wooden table"
+      },
+      {
+        "id": "panel",
+        "role": "task and controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child places every stick; the tool never builds the answer.",
+    "Hint text appears only when Hint is pressed.",
+    "The book says 'rearrange exactly four sticks'; this tool accepts at most four, so 99,999 (three moves) counts."
+  ],
+  "home_concept_id": "M6.S37.T37.C222",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Drag matchsticks to build numbers. Add or move sticks to make bigger numbers, then use all 24 sticks.",
+  "toolId": "M6.S37.T37.C222.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M6.S37.T37.C222.2D1', toolKey: 'matchstick_builder' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: play|finish, index, total, activity, number, sticks, boxLeft, added, moved, solved, completed, foundBiggest, foundSmallest, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the sound cues",
+      "gotoStep(i)": "0..4 = 5,108 · 42,019 · add 2 sticks · move sticks · 24 sticks (a fresh board for that puzzle)",
+      "next()": "the Next / Finish button (only when the puzzle is solved)",
+      "prev()": "previous puzzle",
+      "undo()": "the Undo button",
+      "hint()": "the next hint",
+      "reset()": "back to the first puzzle with nothing solved; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M6.S37.T37.C222.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Finish on the solved 24-stick puzzle (or the agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [
+    "Sticks per digit: 0=6, 1=2, 2=5, 3=5, 4=4, 5=5, 6=6, 7=3, 8=7, 9=6.",
+    "5108 uses 20 sticks.",
+    "42,019 uses 23 sticks.",
+    "The biggest number with 24 sticks is 111111111111 (twelve 1s).",
+    "The smallest number using all 24 sticks is 2008."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Drag matchsticks to build numbers. Add or move sticks to make bigger numbers, then use all 24 sticks.",
+  "teachingNotes": [
+    "The child places every stick; the tool never builds the answer.",
+    "Hint text appears only when Hint is pressed.",
+    "The book says 'rearrange exactly four sticks'; this tool accepts at most four, so 99,999 (three moves) counts."
+  ]
+}

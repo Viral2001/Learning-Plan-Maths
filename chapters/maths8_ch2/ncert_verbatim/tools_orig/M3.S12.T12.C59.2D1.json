@@ -1,0 +1,166 @@
+{
+  "id": "M3.S12.T12.C59.2D1",
+  "type": "2d_tool",
+  "title": "Code Lock Counter",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Multiplying Powers). Set the slots. Predict. Open the tree. Count the codes. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_code_lock_counter",
+  "tool_name": "Code Lock Counter",
+  "concept_id": "M3.S12.T12.C59",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Code Lock Counter. Set the slots. Predict. Open the tree. Count the codes. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Each slot of a code multiplies the number of codes by the number of choices for that slot, so equal slots give a power: n slots of 10 digits give 10 to the power n codes.",
+    "title": "Code Lock Counter",
+    "screen": "A lock with slots in a row. Each slot can be set to digits (10 choices), letters (26 choices) or both (36 choices), and a tree of choices opens under the first slots with a running count of codes beside each slot.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_code_lock_counter",
+    "feedback": [
+      "A count made by adding the numbers of choices is shown beside the tree and is much smaller.",
+      "Each slot shows the count before it and the count after it, so the multiplying step is visible.",
+      "Slots with the same number of choices are shown together as one power."
+    ],
+    "done_when": "All six cards are done with each prediction checked against the tree of choices.",
+    "challenges": [
+      "A shop has 5 shirts, 4 trousers and 2 pairs of shoes: how many outfits?",
+      "A lock has 4 digit slots: how many codes, written as a power of 10?",
+      "A lock has 3 letter slots, each A to Z: how many codes?",
+      "A lock has 2 digit slots and 2 letter slots: how many codes?",
+      "A code has 3 slots, each a letter or a digit: how many codes, written as a power?",
+      "A 5 digit lock gets one more digit slot: by what factor does the number of codes grow?"
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many choices does each slot have?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Each choice in one slot can go with every choice in the next slot, so the counts multiply."
+      },
+      {
+        "rung": "specific",
+        "text": "Multiply the choices slot by slot, and write equal slots as a power."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The tree is opened and the codes counted, then a new card follows."
+      }
+    ],
+    "shared_state": [
+      "slots",
+      "choicesPerSlot",
+      "codes",
+      "prediction",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read how many choices each slot has.",
+      "Predict the number of codes before opening the next slot of the tree.",
+      "Add a slot and watch the count of codes multiplied.",
+      "Write equal slots as a power."
+    ],
+    "misconceptions": [
+      "M_COMB_ADD"
+    ],
+    "tool_questions": [
+      "A shop has 5 shirts, 4 trousers and 2 pairs of shoes: how many outfits?",
+      "A lock has 4 digit slots: how many codes, written as a power of 10?",
+      "A lock has 3 letter slots, each A to Z: how many codes?",
+      "A lock has 2 digit slots and 2 letter slots: how many codes?",
+      "A code has 3 slots, each a letter or a digit: how many codes, written as a power?",
+      "A 5 digit lock gets one more digit slot: by what factor does the number of codes grow?"
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S12.T12.C59",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Each slot of a code multiplies the number of codes by the number of choices for that slot, so equal slots give a power: n slots of 10 digits give 10 to the power n codes.",
+  "toolId": "M3.S12.T12.C59.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S12.T12.C59.2D1', toolKey: 'code_lock_counter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S12.T12.C59.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

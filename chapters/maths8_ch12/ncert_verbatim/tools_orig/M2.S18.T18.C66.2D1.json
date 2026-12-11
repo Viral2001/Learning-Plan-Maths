@@ -1,0 +1,169 @@
+{
+  "id": "M2.S11.T11.C44.2D1",
+  "type": "2d_tool",
+  "title": "Graph Interpreter",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, Visualising and Interpreting Data). Read real graphs, tap the points and test each claim. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_graph_interpreter",
+  "tool_name": "Graph Interpreter",
+  "concept_id": "M2.S11.T11.C44",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Graph Interpreter. Read real graphs, tap the points and test each claim. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A line graph is read in two steps: say what is given, then decide which statements the graph really supports. A steeper segment means a bigger change, and a missing series says nothing.",
+    "title": "Graph Interpreter",
+    "screen": "A multi series line graph with a tap to read a value, a ruler to compare two segments, and a statement panel where each statement is marked Valid or Not valid.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_graph_interpreter",
+    "feedback": [
+      "A wrong mark shows the part of the graph that supports or breaks the statement.",
+      "A read value is accepted if it is near the graph value.",
+      "A missing series prompts the student to say the graph cannot decide the statement."
+    ],
+    "done_when": "All six cards are done with correct readings and correct valid or not valid marks.",
+    "challenges": [
+      "Read the world count of objects launched in 2023.",
+      "Compare the rise of the United States from 2022 to 2023 with 2023 to 2024.",
+      "Find two consecutive years where the world count doubled.",
+      "Mark four statements about the graph as valid or not valid.",
+      "Say why the three countries do not add up to the world line.",
+      "Read a rural and urban lighting graph and mark statements."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What are the axes and what does each line stand for?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Find the value on the line and read across to the scale."
+      },
+      {
+        "rung": "specific",
+        "text": "Compare how steep the two segments are; the steeper one is the bigger change."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The reading and the steepness are shown, the statement is judged and a new card follows."
+      }
+    ],
+    "shared_state": [
+      "tappedPoint",
+      "readValue",
+      "compared",
+      "statementMarks",
+      "summary",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Tap a point to read its value as about a number.",
+      "Compare two segments using the steepness ruler.",
+      "Mark each statement as valid or not valid.",
+      "Write one summary sentence for the graph."
+    ],
+    "misconceptions": [
+      "M_LINE_CAUSE",
+      "M_LINE_COUNTRIES",
+      "M_AXIS"
+    ],
+    "tool_questions": [
+      "Read the world count of objects launched in 2023.",
+      "Compare the rise of the United States from 2022 to 2023 with 2023 to 2024.",
+      "Find two consecutive years where the world count doubled.",
+      "Mark four statements about the graph as valid or not valid.",
+      "Say why the three countries do not add up to the world line.",
+      "Read a rural and urban lighting graph and mark statements."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C44",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A line graph is read in two steps: say what is given, then decide which statements the graph really supports. A steeper segment means a bigger change, and a missing series says nothing.",
+  "toolId": "M2.S11.T11.C44.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C44.2D1', toolKey: 'graph_interpreter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C44.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

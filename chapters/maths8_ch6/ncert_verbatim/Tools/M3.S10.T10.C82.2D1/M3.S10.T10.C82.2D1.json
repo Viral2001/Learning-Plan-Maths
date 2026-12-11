@@ -1,0 +1,2746 @@
+{
+  "id": "M3.S10.T10.C82.2D1",
+  "type": "2d_tool",
+  "title": "Square Of Sum Tiles",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Special Products). Cut a square. Count its four tiles. Find the missing area. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_square_of_sum_tiles",
+  "tool_name": "Square Of Sum Tiles",
+  "concept_id": "M3.S10.T10.C82",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Square Of Sum Tiles. Cut a square. Count its four tiles. Find the missing area. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the square drawn, unsplit, and asks whether the square of a plus b equals a squared plus b squared. Beat 2 splits both sides together, giving four tiles, and the two ab tiles are lit as exactly what the wrong answer leaves out. Beat 3 overlays the wrong version, whose area is visibly smaller by those two tiles, and pins them in the corner reminder. The agent advances with next() / prev() / gotoStep and can compose a beat with setSplit, labelTile, showWrongOverlay and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets a and b from its own numbers, shows the question, then reveals the four tiles, the assembled expression and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags the split, labels tiles, assembles, and turns the wrong version overlay on and off. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own square. Give the expansion, give a missing tile, or judge a stated identity. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the four tiles that settle it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class writes the square of a sum as the sum of the squares, and the tiles are asked to measure exactly what that leaves out",
+      "setting": "A plain working ground with one square on a unit grid, both of its edges cut at the same mark",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the four tiles that explain it."
+      },
+      "whatYouLearned": [
+        "The square of a plus b is a squared plus 2ab plus b squared",
+        "The middle term is doubled because the picture holds the same rectangle twice",
+        "Writing it as a squared plus b squared leaves out an area you can measure"
+      ]
+    },
+    "inputs": [
+      "a and b, the two parts of the side",
+      "the labels typed on each of the four tiles",
+      "whether the wrong version overlay is shown"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the shortfall",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the shortfall",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit whether the square of a sum is the sum of the squares, before the square is cut at all",
+        "onScreen": "A square with both edges split at the same point, giving an a by a corner, a b by b corner and two a by b rectangles. The two ab tiles carry the second accent; the corner squares carry the primary. The wrong version overlay is a translucent shape covering only the two corner squares. Predict: the square of side a plus b is drawn unsplit. The class commits whether the square of a plus b equals a squared plus b squared, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The two side parts and the whole side, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Cut both edges together"
+        ],
+        "title": "Cut both edges together",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See four tiles, two of them the same rectangle, so the middle term is doubled by the picture",
+        "onScreen": "The square, its four tiles, the corner reminder, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Split: both edges split together, giving four tiles, and the two ab rectangles are lit.",
+        "animation": "Overlay: the wrong version fades in over the square leaving two rectangles uncovered, and their combined area is measured on screen rather than described.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Each tile's area once labelled, and their running sum; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Measure what the short version misses"
+        ],
+        "title": "Measure what the short version misses",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Read the shortfall as the area of the two lit tiles, a measurement rather than an opinion",
+        "onScreen": "The square, its four tiles, the corner reminder, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Overlay: the wrong version is drawn over the square and its shortfall is exactly the two lit tiles, which pin into the corner reminder.",
+        "animation": "Pin: a tapped ab tile shrinks into the corner reminder and stays, which makes the missing area a persistent object rather than a moment.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The area the wrong version misses, once the overlay is shown; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A square has side 6 plus 0. What are the four tile areas, and what is the total?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The four tile structure survives even when two of the tiles have no area.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the four tiles, the assembly and the answer together.",
+        "animation": "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Both edges are still split at the same point, so there are still four tiles. | 6 squared is 36. | The two rectangle tiles are 6 by 0, so they have no area. | 0 squared is 0. | The two empty tiles are drawn as outlines rather than removed. Answer: 36, 0, 0 and 0, giving a total of 36"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The split on a square of side 14 is dragged to the middle, so both parts are 7. What is the total, and what does the two term version claim?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "When the two parts are equal the wrong version claims exactly half the square.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the four tiles, the assembly and the answer together.",
+        "animation": "Overlay: the wrong version fades in over the square leaving two rectangles uncovered, and their combined area is measured on screen rather than described.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: All four tiles are now the same size. | 7 squared is 49. | There are four such tiles. | 4 times 49 is 196. | The two term version keeps only the two corner squares. | 49 plus 49 is 98. | 98 is exactly half of 196. Answer: 196, while the two term version claims 98, exactly half"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A student expands the square of a plus b as a squared plus ab plus b squared. Which tile is missing, and how much is that at a equal to 9 and b equal to 5?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The middle term counts two congruent rectangles, which is why it is doubled.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the four tiles, the assembly and the answer together.",
+        "animation": "Pin: a tapped ab tile shrinks into the corner reminder and stays, which makes the missing area a persistent object rather than a moment.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Splitting both edges at the same point makes two rectangle tiles, not one. | They sit on opposite corners and are the same size. | 9 times 5 is 45. | The student has counted one of those tiles and left the other out. | So the answer is short by 45. Answer: One of the two rectangle tiles, which is 45 here"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A square has side 8 plus 3. How much area does the two term version miss, and where is it on the picture?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The wrong identity is short by a measurable region, and that region is always the two ab tiles.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the four tiles, the assembly and the answer together.",
+        "animation": "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 8 plus 3 is 11. | 11 squared is 121. | 8 squared is 64. | 3 squared is 9. | 64 plus 9 is 73. | 121 minus 73 is 48. | The overlay leaves exactly the two rectangle tiles uncovered. Answer: 48 square units, which is the two rectangle tiles left uncovered"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "With letters on the sides, is there any square of a plus b where the two term version is right?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The two forms differ by a fixed quantity, so they agree only in the degenerate case.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the square, the question, then the four tiles, the assembly and the answer together.",
+        "animation": "Overlay: the wrong version fades in over the square leaving two rectangles uncovered, and their combined area is measured on screen rather than described.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The true area is the four tiles together. | The two term version keeps only the two corner squares. | What it drops is the two rectangle tiles, which measure 2ab. | The two forms agree only when 2ab is zero. | That happens only when a is zero or b is zero, which is a square with nothing added. Answer: Only when a or b is 0, because the two forms differ by 2ab"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the area of a square of a sum by adding its four tiles. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Overlay: the wrong version fades in over the square leaving two rectangles uncovered, and their combined area is measured on screen rather than described.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge the claim that the square of a sum is the sum of the squares. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Pin: a tapped ab tile shrinks into the corner reminder and stays, which makes the missing area a persistent object rather than a moment.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the total area of the two rectangle tiles from the two parts of the side. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide what the two term version fails to count in a given square. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Overlay: the wrong version fades in over the square leaving two rectangles uncovered, and their combined area is measured on screen rather than described.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Recover the second part of the side, then find the two rectangle tiles. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Pin: a tapped ab tile shrinks into the corner reminder and stays, which makes the missing area a persistent object rather than a moment.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the area the two term version misses and why. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag the split point on the top edge",
+            "action": "splits both edges together so the figure stays a square"
+          },
+          {
+            "label": "Type each tile area",
+            "action": "labels a tile, checked symbolically against its true area"
+          },
+          {
+            "label": "Assemble",
+            "action": "reassembles the square, allowed only when all four labels are right"
+          },
+          {
+            "label": "Show the wrong version overlay",
+            "action": "draws the two corner squares alone, to scale, over the full square"
+          },
+          {
+            "label": "Tap the two ab tiles",
+            "action": "pins them into the corner reminder, which closes the reasoning stage"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion, the missing tile or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The square, its tiles, the corner reminder, every control, no score and no question. A square of side 3 plus 4 with the split free to drag and every control live.",
+        "animation": "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "The square of a plus b is written with the whole sum in brackets. Its expansion has four terms, two of which are equal and collect into 2ab.",
+      "statement": "A square of side a plus b splits into four tiles: a by a, b by b, and two a by b rectangles. So the square of the sum is a squared plus 2ab plus b squared. Writing it as a squared plus b squared leaves out both ab tiles, which is an area you can point at and measure.",
+      "prerequisites": [
+        "the distributive rule as an area split",
+        "area of a square and of a rectangle"
+      ],
+      "misconceptions": [
+        "The linear extrapolation error, where the square of a sum is written as the sum of the squares.",
+        "Believing the two ab tiles are one tile, so the middle term is written as ab rather than 2ab."
+      ],
+      "why_it_is_true": "Splitting the side at the same point on both edges cuts the square into exactly four pieces, and every piece has to be counted. Two of them are congruent rectangles of area ab, sitting on opposite corners, which is why the middle term is doubled. The wrong identity keeps only the two corner squares, so the area it claims is short by precisely those two rectangles.",
+      "worked_numbers": [
+        "Side 3 plus 4: the tiles are 9, 12, 12 and 16, totalling 49, which is 7 squared.",
+        "The wrong answer gives 9 plus 16, which is 25, short by the two tiles of 12.",
+        "Side a plus b: the tiles are a squared, ab, ab and b squared."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A square field enlarged by a few metres along both edges, costed patch by patch",
+        "A square rangoli given a border of equal width along two adjoining edges",
+        "A square photograph mounted with an extra strip of card on two sides"
+      ],
+      "textbook": [
+        "A square of side 60 plus 5 split into a square of side 60, a square of side 5 and two rectangles of 60 by 5",
+        "The area of that square read off as 3600 plus 300 plus 300 plus 25",
+        "The general square of a plus b drawn as four regions and written as four terms",
+        "The middle two regions collected into one term because they are the same rectangle",
+        "A square number near a round anchor found by taking the anchor as a and the small part as b"
+      ]
+    },
+    "toolName": "Square Of Sum Tiles",
+    "placement": {
+      "beat": "Refute",
+      "where": "The chapter's highest value reasoning moment. The commonest algebra error in the syllabus is refuted here by a measurable area rather than by a correction."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the shortfall",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Cut both edges together",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Measure what the short version misses",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The four tile structure survives even when two of the tiles have no area.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "When the two parts are equal the wrong version claims exactly half the square.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The middle term counts two congruent rectangles, which is why it is doubled.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The wrong identity is short by a measurable region, and that region is always the two ab tiles.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The two forms differ by a fixed quantity, so they agree only in the degenerate case.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setSplit": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "useLetters": [
+        "on",
+        "off"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setSideA": {
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setSideB": {
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "wholeSquare",
+        "cornerSquareA",
+        "cornerSquareB",
+        "abTileTop",
+        "abTileSide",
+        "splitMark",
+        "wrongOverlay",
+        "shortfallReadout",
+        "cornerReminder",
+        "predictionPad"
+      ],
+      "setSplitOutcomes": {
+        "0": "one part is zero, the b tile vanishes and both ab tiles have zero width",
+        "3": "parts 3 and 4, tiles of 9, 12, 12 and 16, the opening case",
+        "4": "parts 4 and 3, the same four areas with the two corner squares exchanged",
+        "6": "the mirror boundary, where the other part is zero"
+      },
+      "showWrongOverlay": [
+        "on",
+        "off"
+      ],
+      "useLettersOutcomes": {
+        "on": "the grid squares dissolve and the tiles are named a squared, ab, ab and b squared",
+        "off": "the unit grid returns and every tile area can be counted"
+      },
+      "showWrongOverlayOutcomes": {
+        "on": "a translucent shape covers only the two corner squares and the uncovered area is read out",
+        "off": "the overlay lifts and all four tiles are visible again"
+      }
+    },
+    "answer_key": {
+      "worked": "The square of a plus b is a squared plus 2ab plus b squared. The wrong version omits both ab tiles.",
+      "practice": "Computed per item at runtime from the drawn square: the four tile expressions, their sum, and the difference between the true area and the wrong version.",
+      "precision": "Tile labels are parsed expressions compared by symbolic normalisation, so ab and ba both pass. Exact integer arithmetic in the numeric stage.",
+      "ground_truth": "tiles(a, b) = [a*a, a*b, a*b, b*b]. assembled(a, b) = a squared plus 2ab plus b squared. missingArea(a, b) = 2*a*b, which is exactly what the wrong identity drops."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "a equal to b",
+        "tool_behaviour": "All four tiles are congruent and the total is four a squared. The tool says so, because it is the case where the wrong answer is most visibly half the truth."
+      },
+      {
+        "case": "b equal to 0",
+        "tool_behaviour": "Two tiles vanish and the identity reduces to a squared. Drawn as empty outlines rather than removed, so the four tile structure survives."
+      },
+      {
+        "case": "A middle term written as ab rather than 2ab",
+        "tool_behaviour": "The assemble is refused and both ab tiles are lit, so the student is shown two rectangles where they counted one."
+      },
+      {
+        "case": "A label typed as ba",
+        "tool_behaviour": "Accepted, because comparison is by symbolic normalisation. Form is not confused with correctness."
+      },
+      {
+        "case": "The corner reminder across stages",
+        "tool_behaviour": "The two ab tiles stay pinned in the corner through stage transitions, held as component state, so the missing area is not forgotten when the picture changes."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 12,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "sideA": {
+          "type": "number",
+          "default": "3",
+          "description": "The first part of the side, clamped 0 to 12."
+        },
+        "sideB": {
+          "type": "number",
+          "default": "4",
+          "description": "The second part of the side, clamped 0 to 12."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'expand', a:number|string, b:number|string} | {kind:'missing_tile', a:number, b:number, which:number} | {kind:'judge_identity', statement:string} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "useLetters": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Label the sides with letters, so the tile areas cannot be counted and must be written."
+        }
+      }
+    },
+    "constraints": [
+      "The figure stays a square and both splits move together, so an unequal split can never be created.",
+      "The tiles cannot be assembled until all four labels are correct and sum to the whole square, so a missing middle term cannot pass.",
+      "Tile labels are parsed expressions compared by symbolic normalisation, so ab and ba both pass.",
+      "The corner reminder holding the two ab tiles is component state that survives stage transitions.",
+      "The wrong version overlay is drawn to scale, so the shortfall is an area rather than a caption."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The square, its four tiles, the corner reminder, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the square of side a plus b is drawn unsplit. The class commits whether the square of a plus b equals a squared plus b squared, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Split: both edges split together, giving four tiles, and the two ab rectangles are lit.",
+          "Overlay: the wrong version is drawn over the square and its shortfall is exactly the two lit tiles, which pin into the corner reminder."
+        ],
+        "done_when": "Beat 3 has been reached and the two ab tiles are pinned in the reminder. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A square of side 3 plus 4 drawn whole with no split and no tile labels, the predict pad open on 'Do you think the square of a plus b equals a squared plus b squared?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The four tile structure survives even when two of the tiles have no area.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a zero part removes the structure, so the identity stops applying."
+            },
+            {
+              "slot": "ML2",
+              "tests": "When the two parts are equal the wrong version claims exactly half the square.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "The linear extrapolation error, where the square of a sum is written as the sum of the squares."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The middle term counts two congruent rectangles, which is why it is doubled.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing the two ab tiles are one tile, so the middle term is written as ab."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The wrong identity is short by a measurable region, and that region is always the two ab tiles.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating the two term version as a rounding or a shortcut rather than as a missing area."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The two forms differ by a fixed quantity, so they agree only in the degenerate case.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the two forms are the same rule written two different ways."
+            }
+          ]
+        },
+        "shows": "One worked item: the square, the question, then the four tiles, the assembly and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 3 plus 4, a equal to b, b equal to 0, a letter case, and a judgement on the wrong identity.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its square already sized from the question's own numbers."
+      },
+      "normal": {
+        "shows": "The square, its tiles, the corner reminder, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A square of side 3 plus 4 with the split free to drag and every control live.",
+        "play_modes": [
+          "HALF THE SQUARE: drag the split until the two term version claims exactly half the area, and say why that happens there.",
+          "SHRINK TO NOTHING: drag one part to 0 and say which tiles vanish and which term of the identity goes with them.",
+          "OVERLAY HUNT: turn on the wrong version overlay at five different splits and record the uncovered area each time.",
+          "PIN THE PAIR: find the two tiles that are always the same size, pin them, and say why they are always a matching pair."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Find the area of a square of a sum by adding its four tiles"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge the claim that the square of a sum is the sum of the squares"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Find the total area of the two rectangle tiles from the two parts of the side"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide what the two term version fails to count in a given square"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Recover the second part of the side, then find the two rectangle tiles"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the area the two term version misses and why"
+            }
+          ]
+        },
+        "shows": "The item's own square, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the four tiles that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, square drawn, tiles unlabelled, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag the split point on the top edge",
+        "feedback": "The mirroring is visible, so the student sees that a square forces both splits to agree.",
+        "response": "The side split mirrors it, so the figure stays a square and four tiles are formed."
+      },
+      {
+        "trigger": "Type a tile area",
+        "feedback": "Both ab tiles must be labelled separately, so counting one is caught at the point it happens.",
+        "response": "The label is checked symbolically against that tile."
+      },
+      {
+        "trigger": "Assemble",
+        "feedback": "A refusal lights the tile whose label is missing or wrong, so the shortfall is located rather than announced.",
+        "response": "The four tiles come together, but only when all four labels are right and sum to the whole square."
+      },
+      {
+        "trigger": "Show the wrong version overlay",
+        "feedback": "The uncovered area is exactly the two ab tiles, so the wrong identity is refuted by a measurable region.",
+        "response": "The two corner squares are drawn alone, to scale, over the full square."
+      },
+      {
+        "trigger": "Tap the two ab tiles",
+        "feedback": "Tapping both is what closes the stage, so the student has to locate the missing area rather than name it.",
+        "response": "They pin into the corner reminder and stay there across stages."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "sideA",
+        "sideB",
+        "tiles",
+        "tileLabels",
+        "assembled",
+        "showWrongOverlay",
+        "missingArea",
+        "cornerReminder",
+        "useLetters",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setSides(a, b)",
+          "setSplit(a)",
+          "labelTile(i, text)",
+          "assemble()",
+          "showWrongOverlay(on)",
+          "pinReminder()",
+          "useLetters(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example overlaying the wrong version at values a child suggests and measuring the gap."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setSides(a, b)",
+        "setSplit(a)",
+        "labelTile(i, text)",
+        "assemble()",
+        "showWrongOverlay(on)",
+        "pinReminder()",
+        "useLetters(on)",
+        "predict(yesOrNo)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Square Of Sum Tiles",
+      "learn": "Learn · Square Of Sum Tiles",
+      "normal": "Free Play · Square Of Sum Tiles",
+      "practice": "Practice · Square Of Sum Tiles"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S10.T10.C82.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student produces the four term expansion of a squared sum from an area picture and rejects the two term version by pointing at the missing tiles.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Both edges are still split at the same point, so there are still four tiles.",
+              "6 squared is 36.",
+              "The two rectangle tiles are 6 by 0, so they have no area.",
+              "0 squared is 0.",
+              "The two empty tiles are drawn as outlines rather than removed."
+            ],
+            "answer": "36, 0, 0 and 0, giving a total of 36",
+            "method": "Read the four tiles when the second part of the side is zero",
+            "category": "Edge Case",
+            "question": "A square has side 6 plus 0. What are the four tile areas, and what is the total?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Read the four tiles when the second part of the side is zero",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The four tile structure survives even when two of the tiles have no area.",
+            "difficulty": "Easy",
+            "misconception": "Believing a zero part removes the structure, so the identity stops applying.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "All four tiles are now the same size.",
+              "7 squared is 49.",
+              "There are four such tiles.",
+              "4 times 49 is 196.",
+              "The two term version keeps only the two corner squares.",
+              "49 plus 49 is 98.",
+              "98 is exactly half of 196."
+            ],
+            "answer": "196, while the two term version claims 98, exactly half",
+            "method": "Compare the true area with the two term version when the two parts are equal",
+            "category": "Edge Case",
+            "question": "The split on a square of side 14 is dragged to the middle, so both parts are 7. What is the total, and what does the two term version claim?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Compare the true area with the two term version when the two parts are equal",
+              "mandatory_learn": true
+            },
+            "checkpoint": "When the two parts are equal the wrong version claims exactly half the square.",
+            "difficulty": "Medium",
+            "misconception": "The linear extrapolation error, where the square of a sum is written as the sum of the squares.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Splitting both edges at the same point makes two rectangle tiles, not one.",
+              "They sit on opposite corners and are the same size.",
+              "9 times 5 is 45.",
+              "The student has counted one of those tiles and left the other out.",
+              "So the answer is short by 45."
+            ],
+            "answer": "One of the two rectangle tiles, which is 45 here",
+            "method": "Identify the tile left out when the middle term is written as ab instead of 2ab",
+            "category": "Conceptual",
+            "question": "A student expands the square of a plus b as a squared plus ab plus b squared. Which tile is missing, and how much is that at a equal to 9 and b equal to 5?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Identify the tile left out when the middle term is written as ab instead of 2ab",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The middle term counts two congruent rectangles, which is why it is doubled.",
+            "difficulty": "Medium",
+            "misconception": "Believing the two ab tiles are one tile, so the middle term is written as ab.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "8 plus 3 is 11.",
+              "11 squared is 121.",
+              "8 squared is 64.",
+              "3 squared is 9.",
+              "64 plus 9 is 73.",
+              "121 minus 73 is 48.",
+              "The overlay leaves exactly the two rectangle tiles uncovered."
+            ],
+            "answer": "48 square units, which is the two rectangle tiles left uncovered",
+            "method": "Measure the area the two term version misses",
+            "category": "Edge Case",
+            "question": "A square has side 8 plus 3. How much area does the two term version miss, and where is it on the picture?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Measure the area the two term version misses",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The wrong identity is short by a measurable region, and that region is always the two ab tiles.",
+            "difficulty": "Hard",
+            "misconception": "Treating the two term version as a rounding or a shortcut rather than as a missing area.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The true area is the four tiles together.",
+              "The two term version keeps only the two corner squares.",
+              "What it drops is the two rectangle tiles, which measure 2ab.",
+              "The two forms agree only when 2ab is zero.",
+              "That happens only when a is zero or b is zero, which is a square with nothing added."
+            ],
+            "answer": "Only when a or b is 0, because the two forms differ by 2ab",
+            "method": "Reason about when the two forms could ever agree",
+            "category": "Conceptual",
+            "question": "With letters on the sides, is there any square of a plus b where the two term version is right?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Reason about when the two forms could ever agree",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The two forms differ by a fixed quantity, so they agree only in the degenerate case.",
+            "difficulty": "Hard",
+            "misconception": "Believing the two forms are the same rule written two different ways.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "5 squared is 25.",
+              "2 times 5 times 3 is 30.",
+              "3 squared is 9.",
+              "25 plus 30 is 55.",
+              "55 plus 9 is 64."
+            ],
+            "question": "A square has side 5 plus 3. What is its total area?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the area of a square of a sum by adding its four tiles"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "6 squared is 36.",
+              "2 times 6 times 2 is 24.",
+              "2 squared is 4.",
+              "36 plus 24 is 60.",
+              "60 plus 4 is 64."
+            ],
+            "question": "A square has side 6 plus 2. What is its total area?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the area of a square of a sum by adding its four tiles"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "4 squared is 16.",
+              "2 times 4 times 7 is 56.",
+              "7 squared is 49.",
+              "16 plus 56 is 72.",
+              "72 plus 49 is 121."
+            ],
+            "question": "A square has side 4 plus 7. What is its total area?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the area of a square of a sum by adding its four tiles"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 121,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "121"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "9 squared is 81.",
+              "2 times 9 times 4 is 72.",
+              "4 squared is 16.",
+              "81 plus 72 is 153.",
+              "153 plus 16 is 169."
+            ],
+            "question": "A square has side 9 plus 4. What is its total area?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the area of a square of a sum by adding its four tiles"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 169,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "169"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "8 squared is 64.",
+              "2 times 8 times 5 is 80.",
+              "5 squared is 25.",
+              "64 plus 80 is 144.",
+              "144 plus 25 is 169."
+            ],
+            "question": "A square has side 8 plus 5. What is its total area?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the area of a square of a sum by adding its four tiles"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 400,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 169,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "169"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The square splits into four tiles, not two.",
+              "7 squared is 49.",
+              "2 squared is 4.",
+              "7 times 2 is 14.",
+              "There are two rectangle tiles of that size.",
+              "2 times 14 is 28.",
+              "53 plus 28 is 81."
+            ],
+            "question": "A student writes the square of 7 plus 2 as 49 plus 4. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the square of a sum is the sum of the squares"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is wrong: the two rectangle tiles of area 14 each are missing, a total of 28."
+                },
+                {
+                  "id": "B",
+                  "text": "It is right, because squaring can be done term by term.",
+                  "misconception": "The linear extrapolation error, squaring each term of the sum separately."
+                },
+                {
+                  "id": "C",
+                  "text": "It is wrong, because one rectangle tile of area 14 is missing.",
+                  "misconception": "Counting one rectangle tile where the square has two."
+                },
+                {
+                  "id": "D",
+                  "text": "It is right, because the two rectangle tiles cancel each other out.",
+                  "misconception": "Believing the two congruent tiles cancel rather than add."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It is wrong: the two rectangle tiles of area 14 each are missing, a total of 28."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The square splits into four tiles, not two.",
+              "3 squared is 9.",
+              "6 squared is 36.",
+              "3 times 6 is 18.",
+              "There are two rectangle tiles of that size.",
+              "2 times 18 is 36.",
+              "45 plus 36 is 81."
+            ],
+            "question": "A student writes the square of 3 plus 6 as 9 plus 36. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the square of a sum is the sum of the squares"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is right, because squaring can be done term by term.",
+                  "misconception": "The linear extrapolation error, squaring each term of the sum separately."
+                },
+                {
+                  "id": "B",
+                  "text": "It is wrong: the two rectangle tiles of area 18 each are missing, a total of 36."
+                },
+                {
+                  "id": "C",
+                  "text": "It is wrong, because one rectangle tile of area 18 is missing.",
+                  "misconception": "Counting one rectangle tile where the square has two."
+                },
+                {
+                  "id": "D",
+                  "text": "It is right, because the two rectangle tiles cancel each other out.",
+                  "misconception": "Believing the two congruent tiles cancel rather than add."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "It is wrong: the two rectangle tiles of area 18 each are missing, a total of 36."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The square splits into four tiles, not two.",
+              "5 squared is 25.",
+              "4 squared is 16.",
+              "5 times 4 is 20.",
+              "There are two rectangle tiles of that size.",
+              "2 times 20 is 40.",
+              "41 plus 40 is 81."
+            ],
+            "question": "A student writes the square of 5 plus 4 as 25 plus 16. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the square of a sum is the sum of the squares"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is right, because squaring can be done term by term.",
+                  "misconception": "The linear extrapolation error, squaring each term of the sum separately."
+                },
+                {
+                  "id": "B",
+                  "text": "It is wrong, because one rectangle tile of area 20 is missing.",
+                  "misconception": "Counting one rectangle tile where the square has two."
+                },
+                {
+                  "id": "C",
+                  "text": "It is wrong: the two rectangle tiles of area 20 each are missing, a total of 40."
+                },
+                {
+                  "id": "D",
+                  "text": "It is right, because the two rectangle tiles cancel each other out.",
+                  "misconception": "Believing the two congruent tiles cancel rather than add."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It is wrong: the two rectangle tiles of area 20 each are missing, a total of 40."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The square splits into four tiles, not two.",
+              "8 squared is 64.",
+              "3 squared is 9.",
+              "8 times 3 is 24.",
+              "There are two rectangle tiles of that size.",
+              "2 times 24 is 48.",
+              "73 plus 48 is 121."
+            ],
+            "question": "A student writes the square of 8 plus 3 as 64 plus 9. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the square of a sum is the sum of the squares"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is right, because squaring can be done term by term.",
+                  "misconception": "The linear extrapolation error, squaring each term of the sum separately."
+                },
+                {
+                  "id": "B",
+                  "text": "It is wrong, because one rectangle tile of area 24 is missing.",
+                  "misconception": "Counting one rectangle tile where the square has two."
+                },
+                {
+                  "id": "C",
+                  "text": "It is right, because the two rectangle tiles cancel each other out.",
+                  "misconception": "Believing the two congruent tiles cancel rather than add."
+                },
+                {
+                  "id": "D",
+                  "text": "It is wrong: the two rectangle tiles of area 24 each are missing, a total of 48."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It is wrong: the two rectangle tiles of area 24 each are missing, a total of 48."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The square splits into four tiles, not two.",
+              "6 squared is 36.",
+              "5 squared is 25.",
+              "6 times 5 is 30.",
+              "There are two rectangle tiles of that size.",
+              "2 times 30 is 60.",
+              "61 plus 60 is 121."
+            ],
+            "question": "The square of 6 plus 5 is 36 plus 25.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge the claim that the square of a sum is the sum of the squares"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is 121"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "7 times 6 is 42.",
+              "The split is made at the same point on both edges, so there are two such tiles.",
+              "2 times 42 is 84."
+            ],
+            "question": "For a square of side 7 plus 6, what is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the total area of the two rectangle tiles from the two parts of the side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 84,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "84"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "9 times 5 is 45.",
+              "The split is made at the same point on both edges, so there are two such tiles.",
+              "2 times 45 is 90."
+            ],
+            "question": "For a square of side 9 plus 5, what is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the total area of the two rectangle tiles from the two parts of the side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 90,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "90"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "4 times 8 is 32.",
+              "The split is made at the same point on both edges, so there are two such tiles.",
+              "2 times 32 is 64."
+            ],
+            "question": "For a square of side 4 plus 8, what is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the total area of the two rectangle tiles from the two parts of the side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "11 times 3 is 33.",
+              "The split is made at the same point on both edges, so there are two such tiles.",
+              "2 times 33 is 66."
+            ],
+            "question": "For a square of side 11 plus 3, what is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the total area of the two rectangle tiles from the two parts of the side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 66,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "66"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "12 times 4 is 48.",
+              "The split is made at the same point on both edges, so there are two such tiles.",
+              "2 times 48 is 96."
+            ],
+            "question": "For a square of side 12 plus 4, the two rectangle tiles have a total area of ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the total area of the two rectangle tiles from the two parts of the side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "96"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "96"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "5 squared is 25.",
+              "There are four tiles of that size.",
+              "4 times 25 is 100.",
+              "The two term version keeps two of them.",
+              "2 times 25 is 50.",
+              "That is half of 100."
+            ],
+            "question": "When the split is dragged to the middle of a square of side 10, all four tiles are the same size and the two term version claims exactly half the area.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide what the two term version fails to count in a given square"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: 50 against 100"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "The two rectangle tiles are 6 by 0, so they have no area.",
+              "0 squared is 0.",
+              "6 squared is 36.",
+              "So the total is 36."
+            ],
+            "question": "When the second part of the side is 0, two tiles have no area and the square of the sum is just 36.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide what the two term version fails to count in a given square"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the total is 36"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "3 plus 9 is 12.",
+              "12 squared is 144.",
+              "9 plus 81 is 90.",
+              "The difference is the two rectangle tiles."
+            ],
+            "question": "The square of 3 plus 9 is 9 plus 81.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide what the two term version fails to count in a given square"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is 144, not 90"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "7 times 4 is 28.",
+              "There are two rectangle tiles of that size.",
+              "2 times 28 is 56.",
+              "That is the region the overlay leaves uncovered."
+            ],
+            "question": "For a square of side 7 plus 4, what exactly does the two term version fail to count?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide what the two term version fails to count in a given square"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "One rectangle tile, an area of 28.",
+                  "misconception": "Counting one rectangle tile where the square has two."
+                },
+                {
+                  "id": "B",
+                  "text": "The corner square of area 16.",
+                  "misconception": "Marking a tile the two term version does count."
+                },
+                {
+                  "id": "C",
+                  "text": "Nothing, because the two forms are equal.",
+                  "misconception": "The linear extrapolation error, treating the two forms as the same rule."
+                },
+                {
+                  "id": "D",
+                  "text": "The two rectangle tiles, a total area of 56."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The two rectangle tiles, a total area of 56."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "2 times 10 is 20.",
+              "There are two rectangle tiles of that size.",
+              "2 times 20 is 40.",
+              "That is the region the overlay leaves uncovered."
+            ],
+            "question": "For a square of side 2 plus 10, what exactly does the two term version fail to count?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide what the two term version fails to count in a given square"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The two rectangle tiles, a total area of 40."
+                },
+                {
+                  "id": "B",
+                  "text": "One rectangle tile, an area of 20.",
+                  "misconception": "Counting one rectangle tile where the square has two."
+                },
+                {
+                  "id": "C",
+                  "text": "The corner square of area 100.",
+                  "misconception": "Marking a tile the two term version does count."
+                },
+                {
+                  "id": "D",
+                  "text": "Nothing, because the two forms are equal.",
+                  "misconception": "The linear extrapolation error, treating the two forms as the same rule."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The two rectangle tiles, a total area of 40."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "17 minus 5 is 12.",
+              "5 times 12 is 60.",
+              "2 times 60 is 120."
+            ],
+            "question": "A square of side 17 is split at 5. What is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the second part of the side, then find the two rectangle tiles"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 120,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "120"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "20 minus 7 is 13.",
+              "7 times 13 is 91.",
+              "2 times 91 is 182."
+            ],
+            "question": "A square of side 20 is split at 7. What is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the second part of the side, then find the two rectangle tiles"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 182,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "182"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "15 minus 6 is 9.",
+              "6 times 9 is 54.",
+              "2 times 54 is 108."
+            ],
+            "question": "A square of side 15 is split at 6. What is the total area of the two rectangle tiles?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the second part of the side, then find the two rectangle tiles"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 108,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "108"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "2 times 3 times 8 is 48.",
+              "2 times 5 times 6 is 60.",
+              "2 times 2 times 9 is 36.",
+              "2 times 4 times 7 is 56."
+            ],
+            "question": "Put these squares in order of the area the two term version misses, smallest first: side 3 plus 8, side 5 plus 6, side 2 plus 9, side 4 plus 7.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the second part of the side, then find the two rectangle tiles"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "side 2 plus 9",
+                  "side 3 plus 8",
+                  "side 4 plus 7",
+                  "side 5 plus 6"
+                ]
+              }
+            },
+            "final_answer": "side 2 plus 9, side 3 plus 8, side 4 plus 7, side 5 plus 6"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "2 times 6 times 7 is 84.",
+              "2 times 3 times 11 is 66.",
+              "2 times 5 times 9 is 90.",
+              "2 times 4 times 8 is 64."
+            ],
+            "question": "Put these squares in order of the area the two term version misses, smallest first: side 6 plus 7, side 3 plus 11, side 5 plus 9, side 4 plus 8.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the second part of the side, then find the two rectangle tiles"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "side 4 plus 8",
+                  "side 3 plus 11",
+                  "side 6 plus 7",
+                  "side 5 plus 9"
+                ]
+              }
+            },
+            "final_answer": "side 4 plus 8, side 3 plus 11, side 6 plus 7, side 5 plus 9"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Splitting both edges at the same point cuts the square into four tiles.",
+              "Two of those tiles are congruent rectangles of area ab.",
+              "The two term version keeps only the corner squares, so it is short by 2ab."
+            ],
+            "question": "In one sentence, say what the two term version of the square of a sum leaves out.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the area the two term version misses and why"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it leaves out the two rectangle tiles",
+                  "it misses 2ab",
+                  "the two ab tiles are never counted"
+                ]
+              }
+            },
+            "final_answer": "It leaves out the two rectangle tiles, a total of 2ab"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Splitting both edges at the same point cuts the square into four tiles.",
+              "Two of those tiles are congruent rectangles of area ab.",
+              "The two term version keeps only the corner squares, so it is short by 2ab."
+            ],
+            "question": "A classmate says squaring a bracket means squaring each term. Say what that leaves out, in terms of the tiles.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the area the two term version misses and why"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it leaves out the two rectangle tiles",
+                  "it misses 2ab",
+                  "the two ab tiles are never counted"
+                ]
+              }
+            },
+            "final_answer": "It leaves out the two rectangle tiles, a total of 2ab"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Splitting both edges at the same point cuts the square into four tiles.",
+              "Two of those tiles are congruent rectangles of area ab.",
+              "The two term version keeps only the corner squares, so it is short by 2ab."
+            ],
+            "question": "Complete the sentence: a squared plus b squared falls short of the square of a plus b by ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the area the two term version misses and why"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "it leaves out the two rectangle tiles",
+                  "it misses 2ab",
+                  "the two ab tiles are never counted"
+                ]
+              }
+            },
+            "final_answer": "It leaves out the two rectangle tiles, a total of 2ab"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Splitting both edges at the same point cuts the square into four tiles.",
+              "Two of those tiles are congruent rectangles of area ab.",
+              "The two term version keeps only the corner squares, so it is short by 2ab."
+            ],
+            "question": "Which of these are true of the square of a plus b? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the area the two term version misses and why"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "it splits into two tiles, one for each part of the side",
+                  "misconception": "The linear extrapolation error, expecting one tile per term."
+                },
+                {
+                  "id": "B",
+                  "text": "the middle term is ab because the two rectangles are really one tile",
+                  "misconception": "Believing the two ab tiles are a single tile."
+                },
+                {
+                  "id": "C",
+                  "text": "it splits into four tiles"
+                },
+                {
+                  "id": "D",
+                  "text": "two of the tiles are congruent rectangles"
+                },
+                {
+                  "id": "E",
+                  "text": "the middle term counts both rectangle tiles"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "it splits into four tiles; two of the tiles are congruent rectangles; the middle term counts both rectangle tiles"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Splitting both edges at the same point cuts the square into four tiles.",
+              "Two of those tiles are congruent rectangles of area ab.",
+              "The two term version keeps only the corner squares, so it is short by 2ab."
+            ],
+            "question": "Which of these describe the area that a squared plus b squared misses? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the area the two term version misses and why"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "nothing, because the two forms are equal",
+                  "misconception": "Treating the two forms as the same rule written differently."
+                },
+                {
+                  "id": "B",
+                  "text": "the two rectangle tiles"
+                },
+                {
+                  "id": "C",
+                  "text": "an area of 2ab"
+                },
+                {
+                  "id": "D",
+                  "text": "the region the overlay leaves uncovered"
+                },
+                {
+                  "id": "E",
+                  "text": "the smaller corner square",
+                  "misconception": "Marking a tile the two term version does count."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "the two rectangle tiles; an area of 2ab; the region the overlay leaves uncovered"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "splits both edges together so the figure stays a square",
+        "control": "Drag the split point on the top edge"
+      },
+      {
+        "effect": "labels a tile, checked symbolically against its true area",
+        "control": "Type each tile area"
+      },
+      {
+        "effect": "reassembles the square, allowed only when all four labels are right",
+        "control": "Assemble"
+      },
+      {
+        "effect": "draws the two corner squares alone, to scale, over the full square",
+        "control": "Show the wrong version overlay"
+      },
+      {
+        "effect": "pins them into the corner reminder, which closes the reasoning stage",
+        "control": "Tap the two ab tiles"
+      },
+      {
+        "effect": "checks the expansion, the missing tile or the judgement and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not label any tile while a prediction is still open, and never draw the wrong version at anything but true scale. A schematic overlay would let the missing area look like a technicality.",
+      "scene": "A square with both edges split at the same point, giving an a by a corner, a b by b corner and two a by b rectangles. The two ab tiles carry the second accent; the corner squares carry the primary. The wrong version overlay is a translucent shape covering only the two corner squares.",
+      "layout": "Square fills the main panel with the corner reminder pinned in the top right and the expression readout beneath. On a 390 px frame the reminder shrinks but never leaves the screen.",
+      "readouts": [
+        "The two side parts and the whole side, always on screen",
+        "Each tile's area once labelled, and their running sum",
+        "The area the wrong version misses, once the overlay is shown"
+      ],
+      "animations": [
+        "Split: the two edge cuts travel together over 220 ms, so the square is seen forcing them to agree.",
+        "Overlay: the wrong version fades in over the square leaving two rectangles uncovered, and their combined area is measured on screen rather than described.",
+        "Pin: a tapped ab tile shrinks into the corner reminder and stays, which makes the missing area a persistent object rather than a moment."
+      ],
+      "scale_rule": "The square is scaled to the panel so all four tiles stay labelled and legible up to side 12 plus 12; above that the grid is dropped for labelled edges rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The two matching rectangles have to be seen and measured before the middle term is written, or 2ab reads as a coefficient somebody chose rather than as two tiles the picture has to have"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "The square of a plus b is a squared plus 2ab plus b squared",
+      "The two ab tiles are the same rectangle, which is why the middle term carries a 2",
+      "The sum of the two squares alone is short by 2ab, and that shortfall is an area on the screen"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the two parts of the side out of the question text and set a and b, leaving the tiles unlabelled. If the question offers an identity to judge, load it without a verdict. The square drawn must carry every value the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "sideA and sideB, the two parts of the side",
+        "useLetters, on when the question is stated generally",
+        "showWrongOverlay, on when the question is about the two term version"
+      ],
+      "sceneless_rule": "A general claim with no values in it ('why is the square of a sum not the sum of the squares?') has nothing to split. Render an authored, self consistent case that exhibits the claim, in this tool a square of side 3 plus 4 with the wrong version covering 25 of its 49, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "sideA",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 12",
+        "affects": "the first part of the side and two tile areas",
+        "default": 3
+      },
+      {
+        "name": "sideB",
+        "step": 1,
+        "type": "number",
+        "range": "0 to 12",
+        "affects": "the second part of the side and two tile areas",
+        "default": 4
+      },
+      {
+        "name": "showWrongOverlay",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the two term version is drawn to scale over the square",
+        "default": false
+      },
+      {
+        "name": "useLetters",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the sides carry letters instead of numbers",
+        "default": false
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S10.T10.C82",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Look at the whole square and decide whether the square of a sum is the sum of the squares. 2. Cut both edges at the same mark and count the tiles you get. 3. Type the area of each tile. 4. Tap the two tiles that are always the same size and say why they must be. 5. Turn on the two term overlay and read the area it leaves uncovered. 6. Drag one part to zero and say which term of the identity goes with each tile that vanishes. 7. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S10.T10.C82.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S10.T10.C82.2D1', toolKey: 'square_of_sum_tiles' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S10.T10.C82.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

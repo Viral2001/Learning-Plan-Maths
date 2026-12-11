@@ -1,0 +1,1234 @@
+{
+  "toolId": "M2.S3.T3.C8.2D1",
+  "toolKey": "tool_parity_pairing_board",
+  "title": "Parity Pairing Board",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M2.S3.T3.C8",
+  "conceptIds": [
+    "M2.S3.T3.C8"
+  ],
+  "objectiveIds": [],
+  "description": "Parity Pairing Board. One idea: numbers drawn as pairs of dots show why the parity of a sum depends only on how many odd numbers it has. Every number is a row of blue pairs with any extra dot in orange; the child predicts odd or even BEFORE Join, and Join slides the extra dots into a lane where they pair up two at a time; one left over glows. Take away lays one number's dots onto the other's and both vanish. No modes: an intro (bare mount only), then the session's book questions one step each on a difficulty ladder, then Finish and the celebration. The rows cover 6.2 and the end-of-chapter questions: the book's own sums (6 + 8 + 20, 7 + 9 + 19, 51 + 52), 'one less than a collection of pairs', Figure it Out 1 and 3, the five challenges (Kishor's cards, sums of 4, 5 and 6 odd numbers, Martin and Maria, Lakpa's coins, Dorjee's bulb) and Liswini's sheets, each first predicted, then joined, then (for the challenges) answered.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.2 'Picking Parity' up to 'Small Squares in Grids' (book file gegp106.pdf, pp.129-131) and the end-of-chapter Figure it Out Q1, Q2, Q5, Q6 (pp.143-144). Plan cbse_eng_maths7_ch6 v51, topic M2.S3.T3 'Picking Parity: Odd and Even Sums', the one Doer tool of the topic, placed at its end after the concept has been taught, worked through and watched.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: all five challenges are settled with a correct prediction made before joining. One sitting serves sessionSize items (props.defaults: 8 of its 18 rows; the authored fallback holds 25, default 6), unseen first, on the ladder; play again serves the rest first.",
+    "Say 'extra dot' and 'left over', never 'remainder'; the algebraic forms (2n, 2n + 1) come later in the chapter and are not used here."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Picking Parity: Odd and Even Sums (6.2), after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (only without initialMode)",
+      "walk",
+      "finish"
+    ],
+    "doneWhen": "the last slot of the session is answered and Finish is pressed",
+    "finish": "Finish opens the celebration: confetti, the Well done card with up to three stars and play again",
+    "hosted": "initialMode present (its value is ignored) mounts straight on step 1; a bare mount opens on the intro",
+    "session": "sessionSize questions (default 6; props.defaults sends 8) drawn unseen-first from the pool: the injected bank when it has drawable rows, else the 25 authored book rows",
+    "ladder": "Easy, Medium, Hard: one step up when a question closes solved, one down when the tool had to show an answer",
+    "surface": "every board item: Odd / Even chips, then Join (Take away for a difference); the challenges, 'one less than pairs' and Liswini then ask the book's own question (Yes / No, or On / Off) with Check. Kishor fills five boxes from a card tray; Martin and Maria and the how-many items have a − / + stepper. An injected row with no authored scene is graded by its answer's shape (parity chips, Yes / No, verdict chips, or the keypad)",
+    "tries": "two tries per stage: the 1st miss says why and leaves the board unjoined; the 2nd miss shows the answer in words, replays the join slowly and loses the question. Points: 100 first try, 50 after one miss; the first hint on a question costs 50"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The brief's shared_state keys are numbers, prediction, joined, challengeIndex.",
+    "fields": {
+      "walkthrough": "{active, mode:'practice', index, total, complete}",
+      "mode": "always 'practice' (there are no modes; the key is kept for the host)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the slot index, 0 to sessionSize - 1",
+      "questionKind": "'option-label' (odd/even, on/off, the verdict chips) | 'yes-no' | 'integer' for the open stage; 'none' with no question",
+      "currentQuestionText": "the task card's book text as drawn",
+      "truth": "the tool-computed answer for what is on screen now: the prediction's parity once the board is joined, the item's answer once the slot closes, null while the answer is still hidden",
+      "solutionLines": "the worked lines of the current item; [] until the slot is checked",
+      "numbers": "the numbers on the board, in order: a value, or 'even'/'odd' for a number known only by its parity ('50 odd' for Liswini's sheets and the odd numbers 1 to 99)",
+      "termParities": "'odd' | 'even' per number (the orange extra dots show it)",
+      "operation": "'add' | 'take away'",
+      "extraDots": "how many extra dots the board has (= how many odd numbers)",
+      "joined": "the extra dots have been joined (after a right prediction, the 2nd miss or reveal())",
+      "total": "the sum (or difference) when the numbers are known; null until joined or the slot closes",
+      "parity": "'odd' | 'even' of the result; null until joined or the slot closes",
+      "visibleNumbers": "every number drawn (the values, and the total once shown)",
+      "printedValues": "Kishor's target, 30",
+      "prediction": "the child's odd/even pick while the prediction stage is open; after it, that stage's answer",
+      "challengeIndex": "0 Kishor, 1 sums of 4/5/6 odd numbers, 2 Martin and Maria, 3 Lakpa, 4 Dorjee; null for the other items",
+      "challengeId": "the current item id",
+      "challengesSettled": "the challenge item ids this session settled with a correct prediction made before joining (the brief's done_when); also in the finished detail",
+      "stage": "0 = predict and join, 1 = the book's question, 2 = done",
+      "asks": "what the item asks, in order ('parity', then 'yesno' / 'onoff')",
+      "cards": "Kishor's five boxes (card values, null = empty)",
+      "stepValue": "the stepper: Martin's age, or how many numbers",
+      "chosen": "the answer selected, not yet checked",
+      "highlighted": "the highlight() target, or null",
+      "revealed": "the slot has been graded (same as checked)",
+      "checked": "the slot has been graded",
+      "phaseDone": "the slot is answered (closed)",
+      "score": "slots answered right (either try)",
+      "points": "the session's points",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: the agent watches, asks and hints, it never answers for the child.",
+    "windowMethods": [
+      "getState() - returns (and posts as {type:'state'}) the full state: screen, walkthrough, currentQuestion, questionKind, truth, numbers, termParities, extraDots, joined, total, parity, prediction, stage, asks, chosen, score; args: none",
+      "gotoStep(index) - goes to that ABSOLUTE question slot, clamped; from the intro or the celebration it opens the questions; the slot gets a fresh unanswered question; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1); args: none",
+      "prev() - gotoStep(index - 1); args: none",
+      "reveal() - opens the current stage's answer (a prediction: the board joins and 'The answer: odd/even', then the book question; a book question: its answer, and the slot closes with no points); emits solution_revealed; args: none",
+      "select(value) - chooses an answer without checking it; args: value in validIds.select (the open stage's chips, Kishor's five cards as an array of card values, or an integer for an injected integer row)",
+      "submit() - the task card's button (Join / Take away on a prediction, Check after it): grades the chosen answer; the 1st miss says why, the 2nd shows the answer; args: none",
+      "setValue(n) - sets the − / + stepper, clamped (Martin and Maria: the younger age; a how-many item: one of its counts); args: n in validIds.setValue",
+      "reset() - restarts the tool (step 1 when hosted, else the intro) and re-arms the finished event; args: none",
+      "start() - leaves the intro for step 1 (bare mount only); args: none",
+      "hint() - the next hint rung, then the working card; the first use on a question costs 50 points; args: none",
+      "say(line) - prints one line in the message pill; args: line, a short string",
+      "highlight(target) - outlines one number on the board, the lane of extra dots or the read-out; 'none' clears; args: target in validIds.highlightTargets",
+      "finish() - the same code path as the Finish button: opens the celebration and emits finished, only once the last slot is answered; args: none",
+      "setLang(lang) - host chrome: switches the words, keeps all progress; args: lang in validIds.langs",
+      "setParam(name, value) - host chrome: setParam('muted', bool) mutes the sounds; args: name 'muted', value true or false"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives every step: do not answer for them. To move a step use the absolute gotoStep(index), never next() where an index works. Before a Join, ask the class to say odd or even out loud and let the child pick it with the Odd / Even chips; highlight('lane') points at the extra dots and highlight('total') at the read-out once the board is joined. You may give one hint with hint(). Finish belongs to the student."
+  },
+  "studentControls": [
+    {
+      "control": "Start (the intro, bare mount only)",
+      "effect": "opens step 1"
+    },
+    {
+      "control": "the step dots (while a question is open)",
+      "effect": "jump to that step"
+    },
+    {
+      "control": "Odd / Even (the prediction)",
+      "effect": "chooses the prediction for the sum or difference on the board"
+    },
+    {
+      "control": "Join, or Take away for a difference (the task card)",
+      "effect": "grades the prediction; a right one plays the join: the extra dots slide into the lane and pair up. The 1st miss says why; the 2nd shows the answer and replays the join slowly, pair by pair"
+    },
+    {
+      "control": "Yes / No, or On / Off (the book's question after the join)",
+      "effect": "chooses the answer"
+    },
+    {
+      "control": "Always True / Only Sometimes True / Never True (an injected row of that shape only)",
+      "effect": "chooses the answer"
+    },
+    {
+      "control": "Check (the task card, after the join)",
+      "effect": "grades the answer: two tries, then the answer"
+    },
+    {
+      "control": "the keypad 0-9, clear and enter (an injected integer row only)",
+      "effect": "types and checks a whole-number answer"
+    },
+    {
+      "control": "the card tray and the five boxes (Kishor's puzzle)",
+      "effect": "tap a card to put it in the next empty box; tap a box to take its card back"
+    },
+    {
+      "control": "− / + (Martin and Maria; the how-many items)",
+      "effect": "changes the two ages, or how many numbers are added"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use costs 50 points"
+    },
+    {
+      "control": "the sound toggle and home (header)",
+      "effect": "mutes the sounds; home restarts (step 1 when hosted, else the intro)"
+    },
+    {
+      "control": "Next / Finish (after a question is answered)",
+      "effect": "the next step; Finish on the last opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session, serving the unseen items first"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "prediction": [
+        "odd",
+        "even"
+      ],
+      "yesNo": [
+        "yes",
+        "no"
+      ],
+      "onOff": [
+        "on",
+        "off"
+      ],
+      "cards": "an array of 5 card values from 1, 3, 5, 7, 9, 11, 13 (each value at most as many times as the book shows it: 13 x3, 11 x3, 1 x3, the rest x4)",
+      "integer": "0 to 99999 (an injected bank row)",
+      "verdict": [
+        "always",
+        "sometimes",
+        "never"
+      ]
+    },
+    "setValue": {
+      "ages": "10 to 80 (the younger age)",
+      "count": "one of the counts the question allows (5(a): 1, 3, 5, 7; 5(b), 5(c): 2, 4, 6, 8)"
+    },
+    "highlightTargets": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "term:1",
+      "term:2",
+      "term:3",
+      "term:4",
+      "term:5",
+      "term:6",
+      "term:7",
+      "term:8",
+      "lane",
+      "extras",
+      "total",
+      "none"
+    ],
+    "judgedKeys": [
+      "chosen",
+      "prediction"
+    ],
+    "numericDomains": {
+      "stepValue": {
+        "min": 1,
+        "max": 80,
+        "step": 1,
+        "integer": true
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "Even numbers are all pairs; an odd number is pairs and one extra dot. Joining puts the extra dots together: they pair up two at a time, so the sum is odd exactly when the number of odd numbers is odd. Taking away cancels dots one for one: odd − odd and even − even are even, even − odd and odd − even are odd.",
+    "ground_truth": "parityOfCount(number of odd numbers on the board); the book questions from DATA: cardsCanMake(30, 5) (Kishor), agesCanMake(112), coinsCanMake(205) (Lakpa), bulbAfter(77, 'on'), sheetsCanMake(6000, 50) (Liswini), rangeSum(1, 100).",
+    "practice": "Stage 1: the prediction is right when it equals the parity of the board on screen (the count of odd numbers). Stage 2 (the challenges, 'one less than pairs' and Liswini): one less than pairs 'Yes' (7 + 5 = 12), Kishor 'No' (5 odd cards always add to an odd number), Martin and Maria 'No' (consecutive ages add to an odd number), Lakpa 'Yes, a mistake' (odd + odd + even is even, ₹205 is odd), Dorjee 'Off' (77 toggles is odd), Liswini 'No' (see the notes: the answer key says it is possible). An injected bank row is graded by its answer's shape.",
+    "items": [
+      {
+        "id": "P.b_evens",
+        "source": "NCERT 6.2 p.129",
+        "difficulty": "Easy",
+        "question": "Add a few even numbers together. What kind of number do you get? Does it matter how many numbers are added?",
+        "prediction": "even",
+        "answer": "even",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.b_odds",
+        "source": "NCERT 6.2 p.129",
+        "difficulty": "Easy",
+        "question": "Now, add a few odd numbers together. What kind of number do you get? Does it matter how many odd numbers are added?",
+        "prediction": "odd",
+        "answer": "odd",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.b_evenOdd",
+        "source": "NCERT 6.2 p.130",
+        "difficulty": "Easy",
+        "question": "What would be the resulting sum of an even number and an odd number?",
+        "prediction": "odd",
+        "answer": "odd",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.less",
+        "source": "NCERT 6.2 p.130",
+        "difficulty": "Easy",
+        "question": "Can we also think of an odd number as one less than a collection of pairs?",
+        "prediction": "even",
+        "answer": "Yes",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.fio1a",
+        "source": "NCERT 6.2 Figure it Out 1(a)",
+        "difficulty": "Easy",
+        "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (a) Sum of 2 even numbers and 2 odd numbers (e.g., even + even + odd + odd)",
+        "prediction": "even",
+        "answer": "even",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.fio3d",
+        "source": "NCERT 6.2 Figure it Out 3(d)",
+        "difficulty": "Easy",
+        "question": "Similarly, find out the parity for the scenarios below: (d) even − even = ___",
+        "prediction": "even",
+        "answer": "even",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.q5d",
+        "source": "NCERT Ch 6 Figure it Out (end) 5(d)",
+        "difficulty": "Medium",
+        "question": "Fill in the following blanks with ‘odd’ or ‘even’: (d) Sum of an odd number of odd numbers is ______",
+        "prediction": "odd",
+        "answer": "odd",
+        "bank": "authored fallback only, not in props.defaults"
+      },
+      {
+        "id": "P.ex_a",
+        "source": "NCERT 6.2 p.130 Explore (a)",
+        "difficulty": "Easy",
+        "question": "Explore what happens to the sum of (a) 4 odd numbers",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.ex_b",
+        "source": "NCERT 6.2 p.130 Explore (b)",
+        "difficulty": "Easy",
+        "question": "Explore what happens to the sum of (b) 5 odd numbers",
+        "prediction": "odd",
+        "answer": "odd"
+      },
+      {
+        "id": "P.ex_c",
+        "source": "NCERT 6.2 p.130 Explore (c)",
+        "difficulty": "Easy",
+        "question": "Explore what happens to the sum of (c) 6 odd numbers",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.fio1b",
+        "source": "NCERT 6.2 Figure it Out 1(b)",
+        "difficulty": "Easy",
+        "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (b) Sum of 2 odd numbers and 3 even numbers",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.fio1c",
+        "source": "NCERT 6.2 Figure it Out 1(c)",
+        "difficulty": "Easy",
+        "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (c) Sum of 5 even numbers",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.q5c",
+        "source": "NCERT Ch 6 Figure it Out (end) 5(c)",
+        "difficulty": "Easy",
+        "question": "Fill in the following blanks with ‘odd’ or ‘even’: (c) Sum of an even number of even numbers is ______",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.fio1d",
+        "source": "NCERT 6.2 Figure it Out 1(d)",
+        "difficulty": "Medium",
+        "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (d) Sum of 8 odd numbers",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.fio3e",
+        "source": "NCERT 6.2 Figure it Out 3(e)",
+        "difficulty": "Medium",
+        "question": "Similarly, find out the parity for the scenarios below: (e) odd − odd = ___",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.fio3f",
+        "source": "NCERT 6.2 Figure it Out 3(f)",
+        "difficulty": "Medium",
+        "question": "Similarly, find out the parity for the scenarios below: (f) even − odd = ___",
+        "prediction": "odd",
+        "answer": "odd"
+      },
+      {
+        "id": "P.fio3g",
+        "source": "NCERT 6.2 Figure it Out 3(g)",
+        "difficulty": "Medium",
+        "question": "Similarly, find out the parity for the scenarios below: (g) odd − even = ___",
+        "prediction": "odd",
+        "answer": "odd"
+      },
+      {
+        "id": "P.q5a",
+        "source": "NCERT Ch 6 Figure it Out (end) 5(a)",
+        "difficulty": "Medium",
+        "question": "Fill in the following blanks with ‘odd’ or ‘even’: (a) Sum of an odd number of even numbers is ______",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.q5b",
+        "source": "NCERT Ch 6 Figure it Out (end) 5(b)",
+        "difficulty": "Medium",
+        "question": "Fill in the following blanks with ‘odd’ or ‘even’: (b) Sum of an even number of odd numbers is ______",
+        "prediction": "even",
+        "answer": "even"
+      },
+      {
+        "id": "P.ages",
+        "source": "NCERT 6.2 pp.130-131 Martin and Maria",
+        "difficulty": "Medium",
+        "question": "Two siblings, Martin and Maria, were born exactly one year apart. Today they are celebrating their birthday. Maria exclaims that the sum of their ages is 112. Is this possible? Why or why not?",
+        "prediction": "odd",
+        "answer": "No"
+      },
+      {
+        "id": "P.kishor",
+        "source": "NCERT 6.2 pp.129-130 Kishor’s puzzle",
+        "difficulty": "Hard",
+        "question": "There are 5 boxes, and each box should contain exactly 1 number card. The numbers in the boxes should sum to 30. Can you figure out which 5 cards add to 30? Is it possible?",
+        "prediction": "odd",
+        "answer": "No"
+      },
+      {
+        "id": "P.lakpa",
+        "source": "NCERT 6.2 Figure it Out 2",
+        "difficulty": "Hard",
+        "question": "Lakpa has an odd number of ₹1 coins, an odd number of ₹5 coins and an even number of ₹10 coins in his piggy bank. He calculated the total and got ₹205. Did he make a mistake? If he did, explain why. If he didn’t, how many coins of each type could he have?",
+        "prediction": "even",
+        "answer": "Yes"
+      },
+      {
+        "id": "P.bulb",
+        "source": "NCERT Ch 6 Figure it Out (end) 1",
+        "difficulty": "Hard",
+        "question": "A light bulb is ON. Dorjee toggles its switch 77 times. Will the bulb be on or off? Why?",
+        "prediction": "odd",
+        "answer": "Off"
+      },
+      {
+        "id": "P.pages",
+        "source": "NCERT Ch 6 Figure it Out (end) 2",
+        "difficulty": "Hard",
+        "question": "Liswini has a large old encyclopaedia. When she opened it, several loose pages fell out of it. She counted 50 sheets in total, each printed on both sides. Can the sum of the page numbers of the loose sheets be 6000? Why or why not?",
+        "prediction": "even",
+        "answer": "No"
+      },
+      {
+        "id": "P.range",
+        "source": "NCERT Ch 6 Figure it Out (end) 6",
+        "difficulty": "Hard",
+        "question": "What is the parity of the sum of the numbers from 1 to 100?",
+        "prediction": "even",
+        "answer": "even"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_parity_board.py: all 437 five-card hands, every rupee total to 300, sheets by brute force, parity rules over every choice of numbers. items = the 25 authored rows in AUTHORED_BANK order; the 7 marked 'bank' are not in props.defaults.questions."
+  },
+  "answerSurface": {
+    "shapes": [
+      "option-label",
+      "yes-no",
+      "integer"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 99999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "Odd",
+      "Even",
+      "On",
+      "Off",
+      "Always True",
+      "Only Sometimes True",
+      "Never True"
+    ],
+    "note": "Every book item first asks for a prediction with two chips, Odd / Even ('option-label'); the challenges then ask Yes / No ('yes-no') or On / Off ('option-label'). Kishor's cards are placed by tapping (graded only through the prediction and the Yes / No). 'integer' (keypad) and the verdict chips exist only for an injected bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every number is a whole number; parity is exact"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current stage's answer",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Join / Take away / Check",
+      "detail": "{ id, index, stage, correct, answer }"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right answer",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong answer",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a slot is answered (closed)",
+      "detail": "{ index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last slot of the session is answered (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "the board is joined, a card is placed or taken back, the stepper moves",
+      "detail": "{ joined } | { cards, value }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last slot (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, challengesSettled, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S3.T3.C8.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; play again does not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "Any even number can be arranged in pairs without leftovers; an odd number is one more than a collection of pairs (and one less than one). (6.2 pp.129-130)",
+    "Adding: only the odd numbers bring an extra dot, so the sum is odd exactly when it has an odd number of odd numbers. (6.2 pp.129-130; end Q5: odd number of evens even, even number of odds even, even number of evens even, odd number of odds odd)",
+    "6 + 8 + 20 = 34 (even), 7 + 9 + 19 = 35 (odd), 51 + 52 = 103 (odd), 7 + 5 = 12 (even): the book's own numbers.",
+    "Two consecutive numbers are one even and one odd, so their sum is odd: Martin and Maria's ages cannot add to 112. (6.2 pp.130-131)",
+    "Kishor's cards (p.129 figure: 13 x3, 9 x4, 1 x3, 7 x4, 11 x3, 5 x4, 3 x4) are all odd: any 5 add to an odd number (9 to 61), never 30. (6.2 p.130)",
+    "even − even = even, odd − odd = even, even − odd = odd, odd − even = odd. (Figure it Out 3, answer key p.22)",
+    "Lakpa: an odd number of ₹1 coins is an odd amount, an odd number of ₹5 coins is an odd amount (pairs of ₹5 make ₹10), any number of ₹10 coins is even: odd + odd + even = even, so ₹205 is a mistake and no coin counts make it. (answer key p.22)",
+    "Dorjee: 77 = 38 pairs of toggles + 1, so the bulb ends OFF. (answer key p.29)",
+    "Liswini: a sheet holds two consecutive pages, an odd page p and p + 1, adding to 2p + 1; 50 sheets add to 2 x (sum of the 50 odd pages) + 50. 6000 needs the 50 odd pages to add to 2975, which is odd, but 50 odd numbers add to an even number: impossible. (The total IS even, which is all the answer key checks.)",
+    "1 + 2 + ... + 100 = 5050: 50 odd numbers bring 50 extra dots, 25 pairs, so the sum is even. (answer key p.31)"
+  ],
+  "imagePrompts": {
+    "cutout_bulb": "A clear glass electric light bulb with a metal screw base, standing upright on its base, unlit, seen from the side. No text, no numbers.",
+    "cutout_piggy_bank": "A pink ceramic piggy bank standing on four short legs, side view facing right, with a coin slot on its back. No text, no numbers, no coins."
+  },
+  "imagePromptsNote": "Two cut-outs (batch lane, not yet run: the lead submits one batch for the chapter). Each has a drawn SVG fallback, which is what the tool shows today: the bulb is drawn lit (a yellow glow behind it) or unlit, the piggy bank stands at the right end of Lakpa's lane. Martin and Maria get no pictures: their ages (51 to 57) make them adults, so the chapter's child cut-outs would be wrong.",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.ex_a",
+          "kind": "sum",
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 p.130 Explore (a)",
+          "qk": [
+            "ex.stem",
+            "ex.a"
+          ],
+          "gen": [
+            "o",
+            "o",
+            "o",
+            "o"
+          ],
+          "answer": "even",
+          "hints0": [
+            "h.sum1",
+            "h.sum2"
+          ],
+          "steps": [
+            "4 odd numbers bring 4 extra dots",
+            "4 extra dots make 2 pairs",
+            "No dot is left over: the sum of 4 odd numbers is even"
+          ],
+          "question": "Explore what happens to the sum of (a) 4 odd numbers"
+        },
+        {
+          "id": "P.ex_b",
+          "kind": "sum",
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 p.130 Explore (b)",
+          "qk": [
+            "ex.stem",
+            "ex.b"
+          ],
+          "gen": [
+            "o",
+            "o",
+            "o",
+            "o",
+            "o"
+          ],
+          "answer": "odd",
+          "hints0": [
+            "h.sum1",
+            "h.sum2"
+          ],
+          "steps": [
+            "5 odd numbers bring 5 extra dots",
+            "5 extra dots make 2 pairs and 1 is left over",
+            "The sum of 5 odd numbers is odd"
+          ],
+          "question": "Explore what happens to the sum of (b) 5 odd numbers"
+        },
+        {
+          "id": "P.ex_c",
+          "kind": "sum",
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 p.130 Explore (c)",
+          "qk": [
+            "ex.stem",
+            "ex.c"
+          ],
+          "gen": [
+            "o",
+            "o",
+            "o",
+            "o",
+            "o",
+            "o"
+          ],
+          "answer": "even",
+          "hints0": [
+            "h.sum1",
+            "h.sum2"
+          ],
+          "steps": [
+            "6 odd numbers bring 6 extra dots",
+            "6 extra dots make 3 pairs",
+            "No dot is left over: the sum of 6 odd numbers is even"
+          ],
+          "question": "Explore what happens to the sum of (c) 6 odd numbers"
+        },
+        {
+          "id": "P.fio1b",
+          "kind": "sum",
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 Figure it Out 1(b)",
+          "qk": [
+            "fio1.stem",
+            "fio1.b"
+          ],
+          "gen": [
+            "o",
+            "o",
+            "e",
+            "e",
+            "e"
+          ],
+          "answer": "even",
+          "hints0": [
+            "h.even1",
+            "h.sum2"
+          ],
+          "steps": [
+            "The 3 even numbers are all pairs",
+            "The 2 odd numbers bring 2 extra dots, and they make a pair",
+            "No dot is left over: even"
+          ],
+          "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (b) Sum of 2 odd numbers and 3 even numbers"
+        },
+        {
+          "id": "P.fio1c",
+          "kind": "sum",
+          "difficulty": "Easy",
+          "source": "NCERT 6.2 Figure it Out 1(c)",
+          "qk": [
+            "fio1.stem",
+            "fio1.c"
+          ],
+          "gen": [
+            "e",
+            "e",
+            "e",
+            "e",
+            "e"
+          ],
+          "answer": "even",
+          "hints0": [
+            "h.even1",
+            "h.sum2"
+          ],
+          "steps": [
+            "Every even number is all pairs",
+            "Adding them gives more pairs and no extra dot",
+            "The sum of 5 even numbers is even"
+          ],
+          "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (c) Sum of 5 even numbers"
+        },
+        {
+          "id": "P.q5c",
+          "kind": "count",
+          "difficulty": "Easy",
+          "source": "NCERT Ch 6 Figure it Out (end) 5(c)",
+          "qk": [
+            "q5.stem",
+            "q5.c"
+          ],
+          "par": "e",
+          "opts": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "def": 4,
+          "answer": "even",
+          "hints0": [
+            "h.even1",
+            "h.count1"
+          ],
+          "steps": [
+            "Even numbers have no extra dot",
+            "Any number of them adds up to pairs only",
+            "The sum of an even number of even numbers is even"
+          ],
+          "question": "Fill in the following blanks with ‘odd’ or ‘even’: (c) Sum of an even number of even numbers is ______"
+        },
+        {
+          "id": "P.fio1d",
+          "kind": "sum",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 Figure it Out 1(d)",
+          "qk": [
+            "fio1.stem",
+            "fio1.d"
+          ],
+          "gen": [
+            "o",
+            "o",
+            "o",
+            "o",
+            "o",
+            "o",
+            "o",
+            "o"
+          ],
+          "answer": "even",
+          "hints0": [
+            "h.sum1",
+            "h.sum2"
+          ],
+          "steps": [
+            "8 odd numbers bring 8 extra dots",
+            "8 extra dots make 4 pairs",
+            "No dot is left over: the sum of 8 odd numbers is even"
+          ],
+          "question": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sums: (d) Sum of 8 odd numbers"
+        },
+        {
+          "id": "P.fio3e",
+          "kind": "diff",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 Figure it Out 3(e)",
+          "qk": [
+            "fio3.stem",
+            "fio3.e"
+          ],
+          "pair": "oo",
+          "answer": "even",
+          "hints0": [
+            "h.diff1",
+            "h.diff2"
+          ],
+          "steps": [
+            "Take the pairs of the second number away from pairs of the first",
+            "The extra dot of the second takes away the extra dot of the first",
+            "Only pairs are left: odd − odd = even"
+          ],
+          "question": "Similarly, find out the parity for the scenarios below: (e) odd − odd = ___"
+        },
+        {
+          "id": "P.fio3f",
+          "kind": "diff",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 Figure it Out 3(f)",
+          "qk": [
+            "fio3.stem",
+            "fio3.f"
+          ],
+          "pair": "eo",
+          "answer": "odd",
+          "hints0": [
+            "h.diff1",
+            "h.diff2"
+          ],
+          "steps": [
+            "Take the pairs of the odd number away from pairs of the even number",
+            "Its extra dot must take one dot out of another pair",
+            "That pair loses a partner: one dot is left over, so even − odd = odd"
+          ],
+          "question": "Similarly, find out the parity for the scenarios below: (f) even − odd = ___"
+        },
+        {
+          "id": "P.fio3g",
+          "kind": "diff",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 Figure it Out 3(g)",
+          "qk": [
+            "fio3.stem",
+            "fio3.g"
+          ],
+          "pair": "oe",
+          "answer": "odd",
+          "hints0": [
+            "h.diff1",
+            "h.diff2"
+          ],
+          "steps": [
+            "Take the pairs of the even number away from pairs of the odd number",
+            "The extra dot of the odd number is not touched",
+            "It is still left over: odd − even = odd"
+          ],
+          "question": "Similarly, find out the parity for the scenarios below: (g) odd − even = ___"
+        },
+        {
+          "id": "P.q5a",
+          "kind": "count",
+          "difficulty": "Medium",
+          "source": "NCERT Ch 6 Figure it Out (end) 5(a)",
+          "qk": [
+            "q5.stem",
+            "q5.a"
+          ],
+          "par": "e",
+          "opts": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "def": 3,
+          "answer": "even",
+          "hints0": [
+            "h.even1",
+            "h.count1"
+          ],
+          "steps": [
+            "Even numbers have no extra dot",
+            "However many of them, the sum is pairs only",
+            "The sum of an odd number of even numbers is even"
+          ],
+          "question": "Fill in the following blanks with ‘odd’ or ‘even’: (a) Sum of an odd number of even numbers is ______"
+        },
+        {
+          "id": "P.q5b",
+          "kind": "count",
+          "difficulty": "Medium",
+          "source": "NCERT Ch 6 Figure it Out (end) 5(b)",
+          "qk": [
+            "q5.stem",
+            "q5.b"
+          ],
+          "par": "o",
+          "opts": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "def": 4,
+          "answer": "even",
+          "hints0": [
+            "h.sum1",
+            "h.count1"
+          ],
+          "steps": [
+            "Each odd number brings one extra dot",
+            "An even number of odd numbers brings an even number of extra dots",
+            "They pair up with none left over: even"
+          ],
+          "question": "Fill in the following blanks with ‘odd’ or ‘even’: (b) Sum of an even number of odd numbers is ______"
+        },
+        {
+          "id": "P.ages",
+          "kind": "ages",
+          "difficulty": "Medium",
+          "source": "NCERT 6.2 pp.130-131 Martin and Maria",
+          "qk": [
+            "ages.q"
+          ],
+          "ask": "yesno",
+          "answer": "No",
+          "hints0": [
+            "h.ages1",
+            "h.ages2"
+          ],
+          "hints1": [
+            "h.ages3"
+          ],
+          "steps": [
+            "Born one year apart: their ages are consecutive numbers",
+            "Of two consecutive numbers one is even and one is odd",
+            "Even + odd = odd: one dot is left over (51 + 52 = 103)",
+            "112 is even, so their ages cannot add to 112"
+          ],
+          "question": "Two siblings, Martin and Maria, were born exactly one year apart. Today they are celebrating their birthday. Maria exclaims that the sum of their ages is 112. Is this possible? Why or why not?"
+        },
+        {
+          "id": "P.kishor",
+          "kind": "cards",
+          "difficulty": "Hard",
+          "source": "NCERT 6.2 pp.129-130 Kishor’s puzzle",
+          "qk": [
+            "kishor.q"
+          ],
+          "ask": "yesno",
+          "answer": "No",
+          "hints0": [
+            "h.kishor1",
+            "h.kishor2"
+          ],
+          "hints1": [
+            "h.kishor3"
+          ],
+          "steps": [
+            "All the cards are odd numbers: 1, 3, 5, 7, 9, 11, 13",
+            "There are 5 boxes: an odd number of odd numbers",
+            "Their 5 extra dots make 2 pairs and 1 is left over: the sum is always odd",
+            "30 is even, so no 5 cards add to 30: it is not possible, and nothing needs checking"
+          ],
+          "question": "There are 5 boxes, and each box should contain exactly 1 number card. The numbers in the boxes should sum to 30. Can you figure out which 5 cards add to 30? Is it possible?"
+        },
+        {
+          "id": "P.lakpa",
+          "kind": "coins",
+          "difficulty": "Hard",
+          "source": "NCERT 6.2 Figure it Out 2",
+          "qk": [
+            "lakpa.q"
+          ],
+          "ask": "yesno",
+          "answer": "Yes",
+          "hints0": [
+            "h.lakpa1",
+            "h.lakpa2"
+          ],
+          "hints1": [
+            "h.lakpa3"
+          ],
+          "steps": [
+            "An odd number of ₹1 coins: an odd amount",
+            "Pairs of ₹5 coins make ₹10 each; an odd number leaves one ₹5 over: an odd amount",
+            "Any number of ₹10 coins: an even amount",
+            "odd + odd + even = even, but ₹205 is odd",
+            "So ₹205 cannot be his total: yes, he made a mistake, and no coins of these kinds make ₹205"
+          ],
+          "question": "Lakpa has an odd number of ₹1 coins, an odd number of ₹5 coins and an even number of ₹10 coins in his piggy bank. He calculated the total and got ₹205. Did he make a mistake? If he did, explain why. If he didn’t, how many coins of each type could he have?"
+        },
+        {
+          "id": "P.bulb",
+          "kind": "bulb",
+          "difficulty": "Hard",
+          "source": "NCERT Ch 6 Figure it Out (end) 1",
+          "qk": [
+            "bulb.q"
+          ],
+          "ask": "onoff",
+          "answer": "Off",
+          "hints0": [
+            "h.bulb1",
+            "h.bulb2"
+          ],
+          "hints1": [
+            "h.bulb1"
+          ],
+          "steps": [
+            "Two toggles bring the bulb back: ON, OFF, ON",
+            "77 = 38 pairs + 1, so 77 is odd",
+            "The 38 pairs end with the bulb ON; the last toggle turns it OFF"
+          ],
+          "question": "A light bulb is ON. Dorjee toggles its switch 77 times. Will the bulb be on or off? Why?"
+        },
+        {
+          "id": "P.pages",
+          "kind": "pages",
+          "difficulty": "Hard",
+          "source": "NCERT Ch 6 Figure it Out (end) 2",
+          "qk": [
+            "pages.q"
+          ],
+          "ask": "yesno",
+          "answer": "No",
+          "hints0": [
+            "h.pages1",
+            "h.sum2"
+          ],
+          "hints1": [
+            "h.pages2",
+            "h.pages3"
+          ],
+          "steps": [
+            "A sheet has two pages next to each other: an odd page and the next even page",
+            "So a sheet adds to an odd number: 50 sheets bring 50 extra dots, 25 pairs, and the total is even",
+            "Even is needed for 6000, but look closer: each sheet adds to 2 × (its odd page) + 1",
+            "Total = 2 × (sum of the 50 odd pages) + 50 = 6000 needs the 50 odd pages to add to 2975",
+            "2975 is odd, but 50 odd numbers add to an even number",
+            "So the sum cannot be 6000"
+          ],
+          "question": "Liswini has a large old encyclopaedia. When she opened it, several loose pages fell out of it. She counted 50 sheets in total, each printed on both sides. Can the sum of the page numbers of the loose sheets be 6000? Why or why not?"
+        },
+        {
+          "id": "P.range",
+          "kind": "range",
+          "difficulty": "Hard",
+          "source": "NCERT Ch 6 Figure it Out (end) 6",
+          "qk": [
+            "range.q"
+          ],
+          "answer": "even",
+          "hints0": [
+            "h.range1",
+            "h.sum2"
+          ],
+          "steps": [
+            "From 1 to 100 there are 50 odd numbers and 50 even numbers",
+            "The 50 odd numbers bring 50 extra dots: 25 pairs, none left over",
+            "So the sum is even (1 + 2 + ... + 100 = 5050)"
+          ],
+          "question": "What is the parity of the sum of the numbers from 1 to 100?"
+        }
+      ],
+      "sessionSize": 8
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to no modes: intro (bare mount only), the session's questions one step each, Finish, the celebration. The book's three opening sums and the four items that used to open answered are now ordinary bank rows (P.b_evens, P.b_odds, P.b_evenOdd, P.less, P.fio1a, P.fio3d, P.q5d) in the authored fallback.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.2 pp.129-131 and the end-of-chapter Figure it Out pp.143-144; answers checked against the appended answer key (PDF pp.21-31). Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows) and the pipeline's `questions` found no bank, so the book items are authored as the bank (props.defaults).",
+    "KEY vs MATHS (Liswini, end Q2): the answer key says the sum 'could be 6000' because the total is even. Parity of the total is necessary, not sufficient: each sheet adds to 2 x (its odd page) + 1, so 6000 needs the 50 odd pages to add to 2975, an odd number, while 50 odd numbers always add to an even number. The tool grades 'No' (the maths). If the user prefers to follow the key, the item can become a prediction-only item (the total is even) with no Yes/No stage.",
+    "Two tries per stage: Join is the Check of the odd/even prediction. The 1st miss says why and leaves the board unjoined; the chips stay live, so a 2nd miss can happen: it shows 'The answer: ...', replays the join slowly, pair by pair, and the question is lost (no success animation). reveal() takes the same path.",
+    "Ladder: one step per question, up when it closes solved (either try), down when the tool had to show an answer.",
+    "Take Away is an item kind, Figure it Out 3(d)-(g), never a tab: the second number's dots land on the first one's and both vanish; a broken pair's partner glows.",
+    "Session from a pool: props.defaults sends 8 of its 18 rows (the authored fallback is 25, default 6), so one sitting does not serve every item; the draw is unseen-first and play again remembers what this mount has served (the api's reset() forgets it). 8 dots at a 49.5-unit pitch are 21 px apart on the 844x390 phone, under the 28 px floor.",
+    "Kishor's puzzle: the cards and their copies are read off the book's figure (p.129). The child fills the five boxes from the tray; the boxes and dots stay editable after the join, so any other hand can be tried (always odd).",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings, if any, are artefacts of that draw style.",
+    "Pictures: cutout_bulb and cutout_piggy_bank are declared but not rendered yet (no image job was run); the drawn fallbacks show today.",
+    "props.defaults.learnQuestions is a leftover of the old build: the tool never reads it (there are no modes). It stays only because props.defaults is kept unchanged."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.2 p.129 Kishor's puzzle: 'Can you help him find a way to do it?'",
+      "where": "P.kishor (Hard): the child tries to make 30 with the book's cards in the five boxes (the task card carries the book's next sentences, 'There are 5 boxes ... Can you figure out which 5 cards add to 30? Is it possible?', which ask the same; this sentence and the opening 'Kishor has some number cards and is working on a puzzle' are left off the card for room)",
+      "answer": "There is no way: any 5 of the cards add to an odd number"
+    },
+    {
+      "item": "6.2 p.129 'Can you figure out which 5 cards add to 30? Is it possible?'",
+      "where": "P.kishor (Hard; the task card holds this sentence)",
+      "answer": "No, it is not possible"
+    },
+    {
+      "item": "6.2 p.129 'Is there a way to find a solution without checking all possibilities?'",
+      "where": "Not printed on screen: answered by P.kishor's hint rungs and working card ('nothing needs checking')",
+      "answer": "Yes: parity. 5 odd numbers always add to an odd number, 30 is even"
+    },
+    {
+      "item": "6.2 p.129 'Add a few even numbers together. What kind of number do you get?'",
+      "where": "P.b_evens (Easy, authored fallback only, not in props.defaults): 6 + 8 + 20, the book figure numbers; the task card holds the book's question",
+      "answer": "even (34)"
+    },
+    {
+      "item": "6.2 p.129 'Does it matter how many numbers are added?'",
+      "where": "P.b_evens (authored fallback only, not in props.defaults), its last worked line; P.fio1c, P.q5a and P.q5c (the stepper changes how many)",
+      "answer": "No: any number of even numbers adds to an even number"
+    },
+    {
+      "item": "6.2 p.129 'Now, add a few odd numbers together. What kind of number do you get?'",
+      "where": "P.b_odds (Easy, authored fallback only, not in props.defaults): 7 + 9 + 19, the book figure numbers",
+      "answer": "It depends: 35 here (odd); two odd numbers give even"
+    },
+    {
+      "item": "6.2 p.129 'Does it matter how many odd numbers are added?'",
+      "where": "P.b_odds (authored fallback only, not in props.defaults), its last worked line; P.ex_a-P.ex_c and P.q5b",
+      "answer": "Yes: an even count gives even, an odd count gives odd"
+    },
+    {
+      "item": "6.2 p.130 'Can we also think of an odd number as one less than a collection of pairs?'",
+      "where": "P.less (Easy, authored fallback only, not in props.defaults): 7 + 5, the book figure; predict, Join, then Yes / No",
+      "answer": "Yes; 7 + 5 = 12, even (the sum of two odd numbers is always even)"
+    },
+    {
+      "item": "6.2 p.130 'What about adding 3 odd numbers? Can the resulting sum be arranged in pairs?' (the book: No.)",
+      "where": "P.b_odds (authored fallback only, not in props.defaults): three odd numbers, one extra dot left over; P.q5d draws three odd numbers too",
+      "answer": "No"
+    },
+    {
+      "item": "6.2 p.130 Explore the sum of (a) 4 odd numbers",
+      "where": "P.ex_a (Easy)",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 p.130 Explore the sum of (b) 5 odd numbers",
+      "where": "P.ex_b (Easy)",
+      "answer": "odd"
+    },
+    {
+      "item": "6.2 p.130 Explore the sum of (c) 6 odd numbers",
+      "where": "P.ex_c (Easy)",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 p.130 Kishor's puzzle resolved (5 odd numbers never make an even number)",
+      "where": "P.kishor: the working card and the right-answer line",
+      "answer": "Kishor cannot make 30"
+    },
+    {
+      "item": "6.2 p.130 Martin and Maria: 'Maria exclaims that the sum of their ages is 112. Is this possible? Why or why not?'",
+      "where": "P.ages (Medium): two ages a year apart, predict, Join, then Yes / No",
+      "answer": "No: consecutive numbers add to an odd number"
+    },
+    {
+      "item": "6.2 p.130 'Can their ages be 51 and 52? 51 + 52 = 103.'",
+      "where": "P.b_evenOdd (Easy, authored fallback only, not in props.defaults): 51 + 52 = 103",
+      "answer": "103, not 112"
+    },
+    {
+      "item": "6.2 p.130 'Try some other consecutive numbers and see if their sum is 112.'",
+      "where": "P.ages: the − / + stepper tries other ages (55 + 56 = 111, 56 + 57 = 113, ...)",
+      "answer": "Never 112: always odd"
+    },
+    {
+      "item": "6.2 p.130 'What would be the resulting sum of an even number and an odd number?'",
+      "where": "P.b_evenOdd (authored fallback only, not in props.defaults): the task card holds this question",
+      "answer": "odd"
+    },
+    {
+      "item": "6.2 p.131 the word parity: 'the parity of the sum of any two consecutive numbers is odd ... the parity of the sum of any two odd numbers is even'",
+      "where": "Every read-out names the parity of the result; P.b_evenOdd's worked lines (authored fallback only, not in props.defaults)",
+      "answer": "odd; even"
+    },
+    {
+      "item": "6.2 Figure it Out 1(a) Sum of 2 even numbers and 2 odd numbers",
+      "where": "P.fio1a (Easy, authored fallback only, not in props.defaults)",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 Figure it Out 1(b) Sum of 2 odd numbers and 3 even numbers",
+      "where": "P.fio1b (Easy)",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 Figure it Out 1(c) Sum of 5 even numbers",
+      "where": "P.fio1c (Easy)",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 Figure it Out 1(d) Sum of 8 odd numbers",
+      "where": "P.fio1d (Medium)",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 Figure it Out 2 Lakpa's coins: 'He calculated the total and got ₹205. Did he make a mistake? If he did, explain why.'",
+      "where": "P.lakpa (Hard): the coins drawn in pairs, the extra ₹1 and ₹5 coins pair up, predict, Join, then Yes / No",
+      "answer": "Yes: odd + odd + even = even, ₹205 is odd"
+    },
+    {
+      "item": "6.2 Figure it Out 2 'If he didn't, how many coins of each type could he have?'",
+      "where": "P.lakpa: the working card",
+      "answer": "Moot: no counts of these kinds make ₹205 (checked by brute force)"
+    },
+    {
+      "item": "6.2 Figure it Out 3(a)-(c) even + even = even, odd + odd = even, even + odd = odd (given)",
+      "where": "Given in the book, not asked as items of their own: P.b_evens, P.b_odds and P.b_evenOdd (authored fallback only, not in props.defaults) show the three rules",
+      "answer": "even; even; odd"
+    },
+    {
+      "item": "6.2 Figure it Out 3(d) even − even",
+      "where": "P.fio3d (Easy, authored fallback only, not in props.defaults), take away",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 Figure it Out 3(e) odd − odd",
+      "where": "P.fio3e (Medium), take away",
+      "answer": "even"
+    },
+    {
+      "item": "6.2 Figure it Out 3(f) even − odd",
+      "where": "P.fio3f (Medium), take away",
+      "answer": "odd"
+    },
+    {
+      "item": "6.2 Figure it Out 3(g) odd − even",
+      "where": "P.fio3g (Medium), take away",
+      "answer": "odd"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 1: 'A light bulb is ON. Dorjee toggles its switch 77 times. Will the bulb be on or off? Why?'",
+      "where": "P.bulb (Hard): 77 toggles as 38 pairs + 1, predict, Join, then On / Off",
+      "answer": "Off"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 2: Liswini's 50 loose sheets, 'Can the sum of the page numbers of the loose sheets be 6000? Why or why not?'",
+      "where": "P.pages (Hard): 50 sheets, each one extra dot, predict (even), Join, then Yes / No",
+      "answer": "No (the maths). CONFLICT: the answer key (p.29) says it is possible, from the parity of the total alone"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 5(a) Sum of an odd number of even numbers",
+      "where": "P.q5a (Medium), the stepper offers 1, 3, 5, 7 even numbers",
+      "answer": "even"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 5(b) Sum of an even number of odd numbers",
+      "where": "P.q5b (Medium), the stepper offers 2, 4, 6, 8 odd numbers",
+      "answer": "even"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 5(c) Sum of an even number of even numbers",
+      "where": "P.q5c (Easy), the stepper offers 2, 4, 6, 8 even numbers",
+      "answer": "even"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 5(d) Sum of an odd number of odd numbers",
+      "where": "P.q5d (Medium, authored fallback only, not in props.defaults)",
+      "answer": "odd"
+    },
+    {
+      "item": "End-of-chapter Figure it Out 6: 'What is the parity of the sum of the numbers from 1 to 100?'",
+      "where": "P.range (Hard): the 50 odd numbers bring 50 extra dots",
+      "answer": "even (5050)"
+    }
+  ]
+}

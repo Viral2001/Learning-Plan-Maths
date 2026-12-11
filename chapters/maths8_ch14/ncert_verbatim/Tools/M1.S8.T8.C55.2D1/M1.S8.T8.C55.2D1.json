@@ -1,0 +1,170 @@
+{
+  "id": "M1.S8.T8.C55.2D1",
+  "type": "2d_tool",
+  "title": "Median Splitter: Equal Areas",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (Rectangles, Squares and Triangles). Slide D. Split the triangle in two. Compare the areas. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_median_splitter",
+  "tool_name": "Median Splitter: Equal Areas",
+  "concept_id": "M1.S8.T8.C55",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Median Splitter: Equal Areas. Slide D. Split the triangle in two. Compare the areas. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A line from a corner of a triangle to the midpoint of the opposite side makes two triangles with equal bases and the same height, so equal areas, though the pieces need not match in shape. The same reasoning splits a rectangle into four triangles of equal area at the meeting point of its diagonals.",
+    "title": "Median Splitter: Equal Areas",
+    "screen": "A triangle on a grid with a point D that slides along the base BC, a midpoint marker, live area readouts of the two parts shown as bars, a corner that can slide along a parallel line, and a rectangle mode with both diagonals and the four triangles shaded.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_median_splitter",
+    "feedback": [
+      "The two bars level out and turn green when D reaches the midpoint.",
+      "Two parts of equal area that differ in shape are shown side by side with their bases and the shared height.",
+      "A wrong placement shows both areas as half base times height with the same height."
+    ],
+    "done_when": "All six cards are done and the student has found D for equal areas in the triangle and the rectangle.",
+    "challenges": [
+      "BC is 10 and the height is 6: place D so the two parts have equal areas.",
+      "Put D at 4 from B and read the two areas.",
+      "Place D so that the part on the left is a quarter of the triangle.",
+      "A rectangle 8 by 6 with both diagonals: find the area of each of the four triangles.",
+      "Keep D at the midpoint and slide the top corner along the parallel line: do the two areas stay equal?",
+      "BC is 12 and the height is 5: find BD so that the left part has area 10."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which two bases do the two parts stand on, and what height do they share?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Equal heights mean the areas are equal exactly when the bases are equal."
+      },
+      {
+        "rung": "specific",
+        "text": "With BC = 10 and height 6, the left part is 1/2 × BD × 6; set it equal to 15."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "D sits at 5 from B, so each part is 1/2 × 5 × 6 = 15 and a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "pointD",
+      "baseBC",
+      "height",
+      "topCornerX",
+      "mode",
+      "areaLeft",
+      "areaRight",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict where D must sit for the two parts to be equal.",
+      "Slide D along BC and watch the two area bars.",
+      "Slide the top corner along the parallel line with D at the midpoint.",
+      "Switch to the rectangle and read the four triangle areas."
+    ],
+    "misconceptions": [
+      "M_EQUAL_SHAPE",
+      "M_TOP_VERTEX"
+    ],
+    "tool_questions": [
+      "BC is 10 and the height is 6: place D so the two parts have equal areas.",
+      "Put D at 4 from B and read the two areas.",
+      "Place D so that the part on the left is a quarter of the triangle.",
+      "A rectangle 8 by 6 with both diagonals: find the area of each of the four triangles.",
+      "Keep D at the midpoint and slide the top corner along the parallel line: do the two areas stay equal?",
+      "BC is 12 and the height is 5: find BD so that the left part has area 10."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S8.T8.C55",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A line from a corner of a triangle to the midpoint of the opposite side makes two triangles with equal bases and the same height, so equal areas, though the pieces need not match in shape. The same reasoning splits a rectangle into four triangles of equal area at the meeting point of its diagonals.",
+  "toolId": "M1.S8.T8.C55.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S8.T8.C55.2D1', toolKey: 'median_splitter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S8.T8.C55.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "toolId": "M3.S8.T8.C23.2D1",
+  "toolKey": "circle-and-strike-grid",
+  "title": "Circle and Strike Grid",
+  "titleType": "simulation",
+  "subtype": "game",
+  "conceptId": "M3.S8.T8.C23",
+  "conceptIds": ["M3.S8.T8.C21", "M3.S8.T8.C22", "M3.S8.T8.C23"],
+  "objectiveIds": ["O20", "O21", "O22"],
+  "description": "Circle and Strike Grid. The book's 4 by 4 magic grid of integers. Tapping a number circles it and strikes out its row and column; a struck number cannot be circled, and the tool lights the row or column that blocks it and says why. A product strip writes the circled numbers side by side. Four questions in the book's order: play the book's grid and type the product (−30240); play again with different numbers and say whether the product changed (No); tap cells to see each is a row number times a column number and say where the magic is (Both); circle four numbers on a grid built from row numbers 1, −2, 3, −1 and column numbers 2, 5, −1, 4 and type the product (−240).",
+  "context": "Class 7 'Operations with Integers', 2.2, 'A Magic Grid of Integers' (Ganita Prakash 7 Part 2, pages 37 and 38). The one Doer tool of the topic, placed on its last concept after the teaching, worked examples and videos. It applies the idea; it does not teach it for the first time.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Done when: the book's grid is played, a second different choice gives the same product, the class says the magic is in both the numbers and their arrangement, and the built grid is played."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "Last concept of 'A Magic Grid of Integers', after the class has multiplied several integers and counted negative factors for the sign."
+  },
+  "flow": {
+    "screens": ["intro", "the questions (4 by default, one at a time, book order)", "done"],
+    "doneWhen": "Every question is closed (answered right, or revealed after a second miss), then the student presses Finish.",
+    "finish": "The Finish button replaces Next on the last closed question; it opens the done screen with stars and fires 'finished' once."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit. Numbers are plain integers with an ASCII sign. While a question is open, truth is null and the product of a play or build grid is null.",
+    "fields": [
+      "mode - always 'practice' (no modes)",
+      "screen - 'intro' | 'play' | 'done'",
+      "lang - 'en' | 'hi' | 'gu'",
+      "currentQuestion / cardIndex - the step index, 0 to sessionSize minus 1",
+      "questionKind - 'play' | 'again' | 'magic' | 'build'",
+      "currentQuestionText - the question as the book words it",
+      "level - 'Easy' | 'Medium' | 'Hard'",
+      "walkthrough - { active, mode, index, total, complete }",
+      "truth - once the step is closed: the integer product (play, build) or the English option label (again, magic); null while open",
+      "revealed / checked - whether the open step was revealed / closed",
+      "tries - 0 or 1 misses on the open step",
+      "chosen - the typed product or the chosen option label",
+      "hintRung - 0, 1 or 2",
+      "score / firstTry / total / points / finished",
+      "solutionLines - the worked lines once closed, else []",
+      "grid - the 16 cell values, row by row",
+      "circledCells / circled - indexes (0 to 15) and values of the circled numbers",
+      "struck - 16 booleans, true where a number is struck out",
+      "product - the circled product: live for 'again', null for 'play' and 'build' until closed",
+      "firstProduct - for 'again', the first time's product",
+      "prediction - the typed product (integer kinds), else null",
+      "rowNumbers / columnNumbers - shown only for 'magic' and 'build', else null",
+      "focusCell - the cell tapped on the 'magic' grid, or -1",
+      "lastAnswerCorrect - true / false / null",
+      "options - the option labels of the open step"
+    ]
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": ["{type:'ready', toolId, toolKey}", "{type:'state', state}", "{type:'event', name, detail}", "{type:'response', id, result}"],
+      "note": "Commands sent before 'ready' are dropped. Args are positional."
+    },
+    "operator_note": "The student operates every step: circling, typing on the keypad, choosing an option and Check. The agent narrates and asks questions; it does not answer for the class.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - opens that question; args: index in validIds.stepIndex",
+      "next() - opens the next question; args: none",
+      "prev() - opens the previous question; args: none",
+      "reveal() - closes the open question and shows the answer and the worked lines; args: none",
+      "select(value) - sets the answer: a product for 'play'/'build', an option for 'again'/'magic'; args: value in validIds.select",
+      "submit() - checks the answer (two tries, then reveal); args: none",
+      "reset() - starts the questions again from question 1; args: none",
+      "start() - leaves the intro and opens question 1; args: none",
+      "hint() - shows the next hint rung (the first costs 50 points once); on a closed step opens or closes How it works; args: none",
+      "say(text) - shows a line in the footer bubble; args: text",
+      "highlight(target) - rings a part of the screen for 2.6 s; args: target in validIds.highlightTargets",
+      "finish() - opens the done screen and fires 'finished' once; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - 'muted' true or false; args: key 'muted', value boolean",
+      "tapCell(a, b) - one tap on the grid: circles, un-circles, or says why a struck number is out; on 'magic' shows row number times column number; args: a = cell 0 to 15, or a = row 1 to 4 and b = column 1 to 4",
+      "clearGrid() - removes every circle on the open question; args: none"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives. To move to a question use gotoStep(index) with the absolute index; questions stay in the book's order because question 2 compares with question 1. On 'play' and 'build' the class circles four numbers (one per row and column) and types the product on the keypad; on 'again' they circle a different four and answer Yes or No; on 'magic' they tap cells to see each is a row number times a column number and choose The numbers, The arrangement or Both. Check with fewer than four circled, or on question 2 with the same four as the first time, shows a 'say' line and does not use a try. Ask before you tell: 'What stays the same about every choice?' A first miss shows 'Not yet.' with a reason; a second miss reveals the answer."
+  },
+  "studentControls": [
+    { "control": "Grid cells", "effect": "tap to circle a number and strike out its row and column; tap a circled number to remove it; tap a struck number to see which row or column blocks it; on 'magic', tap to see row number times column number" },
+    { "control": "Keypad (digits, minus, delete)", "effect": "types the product for 'play' and 'build'; the minus key switches the sign" },
+    { "control": "Option buttons", "effect": "Yes / No on 'again'; The numbers / The arrangement / Both on 'magic'" },
+    { "control": "Check", "effect": "grades the answer: two tries, then the answer and How it works" },
+    { "control": "? (hint)", "effect": "two hint rungs; on a closed question opens How it works" },
+    { "control": "Step dots", "effect": "move between the questions" },
+    { "control": "Next / Finish", "effect": "blinks once a question is closed; Finish on the last opens the done screen" },
+    { "control": "Sound, Home, Play again", "effect": "mute, back to the intro, start again" }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": ["en", "hi", "gu"],
+    "operatorModes": ["ai", "student"],
+    "stepIndex": "0 to sessionSize minus 1 (0 to 3 by default)",
+    "select": {
+      "play": "an integer, e.g. -30240 (ASCII or U+2212 minus)",
+      "build": "an integer, e.g. -240",
+      "again": ["yes", "no", 0, 1],
+      "magic": ["numbers", "arrangement", "both", 0, 1, 2]
+    },
+    "highlightTargets": ["check", "answer", "keypad", "grid", "strip", "next"],
+    "judgedKeys": ["prediction", "chosen"],
+    "numericDomains": { "product": "integer, -99999 to 99999", "cell": "0 to 15, or row 1 to 4 and column 1 to 4" }
+  },
+  "answerKey": {
+    "worked": "Cell (i, j) = row number i times column number j. Any legal choice takes one cell from each row and each column, so its product = (product of the 4 row numbers) times (product of the 4 column numbers).",
+    "ground_truth": "play / build: prod(rowNumbers) x prod(columnNumbers). Book grid: rows 2, -7, 3, 5 (= -210), columns 4, -2, 6, -3 (= 144), product -30240. Built grid: rows 1, -2, 3, -1 (= 6), columns 2, 5, -1, 4 (= -40), product -240. again: 'no' when every legal choice gives the same product (true for any such grid). magic: 'both'.",
+    "practice": "Integer kinds are graded by exact equality with the computed product; option kinds by the option value. Question 1 = -30240, question 2 = No, question 3 = Both, question 4 = -240.",
+    "note": "Answers are computed in code from the row and column numbers (answerFor) and were checked by hand: (-6) x 14 x 20 x 18 = -30240."
+  },
+  "answerSurface": {
+    "shapes": ["integer", "yes-no", "option-label"],
+    "integerRange": { "min": -99999, "max": 99999 },
+    "needsScene": true,
+    "optionLabels": ["The numbers", "The arrangement", "Both"],
+    "note": "The product is typed on a keypad that has a minus (sign) key and a delete key and no Enter; Check is in the question card. 'again' is Yes / No. Circling the four numbers first is required for 'play', 'again' and 'build', so these need the grid."
+  },
+  "precision": { "displayDecimals": 0, "tolerance": 0, "note": "integers only; equality is exact" },
+  "events": [
+    { "name": "ready", "when": "the tool has mounted and attached its command listener", "detail": "{ toolId, toolKey }" },
+    { "name": "answer_checked", "when": "Check grades an answer", "detail": "{ index, id, kind, correct, answer, attempt }" },
+    { "name": "answer_correct", "when": "the answer is right", "detail": "{ index, id, kind, firstTry }" },
+    { "name": "answer_incorrect", "when": "the answer is not right", "detail": "{ index, id, kind, attempt }" },
+    { "name": "solution_revealed", "when": "a second miss or reveal() closes the question", "detail": "{ index, id, answer, steps }" },
+    { "name": "step_done", "when": "a question closes", "detail": "{ index, id, kind, outcome, firstTry }" },
+    { "name": "bank_done", "when": "every question is closed (once)", "detail": "{ score, total, points }" },
+    { "name": "reset", "when": "reset() or Play again or Home", "detail": "{}" },
+    { "name": "finished", "when": "the student presses Finish", "detail": "{ toolId, doneId, score, firstTry, total, points, stars, results }" }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S8.T8.C23.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Guarded by a one-shot ref that only reset() re-arms. Never a bare 'completed'."
+  },
+  "mathFacts": [
+    { "fact": "The book's grid is 8 −4 12 −6 / −28 14 −42 21 / 12 −6 18 −9 / 20 −10 30 −15.", "source": "Ganita Prakash 7 Part 2, ch 2, p.37" },
+    { "fact": "The book's example circles −6, 14, 20, 18; (−6) x 14 x 20 x 18 = −30240.", "source": "p.37, computed" },
+    { "fact": "Each cell is a row number times a column number: rows 2, −7, 3, 5 and columns 4, −2, 6, −3.", "source": "p.38 'Is the magic in the numbers or the way they are arranged'; factors found by the tool and checked for all 16 cells" },
+    { "fact": "Every legal choice multiplies all eight factors: (−210) x 144 = −30240.", "source": "computed; all 24 legal choices checked in code" },
+    { "fact": "Built grid from rows 1, −2, 3, −1 and columns 2, 5, −1, 4: product 6 x (−40) = −240.", "source": "plan v58 writeup challenge, computed" },
+    { "fact": "An odd count of negative factors gives a negative product; an even count gives a positive one.", "source": "Ganita Prakash 7 Part 2, ch 2, multiplication of integers" }
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        { "id": "q1", "kind": "play", "v": [2, -7, 3, 5, 4, -2, 6, -3], "d": 0, "q": "Circle any number. Strike out the row and the column containing that number. Circle any unstruck number. When there are no more unstruck numbers, stop. Multiply the circled numbers." },
+        { "id": "q2", "kind": "again", "v": [2, -7, 3, 5, 4, -2, 6, -3], "d": 1, "q": "Try again, and choose different numbers this time. What product did you get? Was it different from the first time?" },
+        { "id": "q3", "kind": "magic", "v": [2, -7, 3, 5, 4, -2, 6, -3], "d": 1, "q": "What is so special about these grids? Is the magic in the numbers or the way they are arranged or both?" },
+        { "id": "q4", "kind": "build", "v": [1, -2, 3, -1, 2, 5, -1, 4], "d": 2, "q": "Can you make more such grids? Make one with row numbers 1, -2, 3, -1 and column numbers 2, 5, -1, 4. Circle four numbers and multiply them." }
+      ],
+      "sessionSize": 4
+    }
+  },
+  "notes": "Left out: 'Try a few more times with different numbers' (same interaction as question 2); 'Play the same game with the grid below' (the grid printed is the same one in this printing); the plan's 'build a grid whose product is positive' (not a book question). The plan's builder with hand-typed cells is simplified to one fixed built grid (question 4). Questions keep the book's order on purpose, because question 2 compares with question 1's product.",
+  "ncertCoverage": [
+    { "item": "Circle any number ... Multiply the circled numbers (the magic grid)", "where": "Ganita Prakash 7 Part 2, ch 2, 2.2, p.37", "answer": "−30240" },
+    { "item": "Try again, and choose different numbers this time. What product did you get? Was it different from the first time?", "where": "p.38", "answer": "No (−30240 again)" },
+    { "item": "Is the magic in the numbers or the way they are arranged or both?", "where": "p.38", "answer": "Both" },
+    { "item": "Can you make more such grids? (row numbers 1, −2, 3, −1; column numbers 2, 5, −1, 4)", "where": "p.38 question; the row and column numbers are from the plan v58 writeup", "answer": "−240" }
+  ],
+  "modes": { "order": [], "note": "No modes: intro, the questions, Finish." }
+}

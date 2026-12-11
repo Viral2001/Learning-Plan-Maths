@@ -1,0 +1,635 @@
+{
+ "toolId": "M3.S19.T19.C100.2D1",
+ "toolKey": "tool_kaprekar_machine",
+ "title": "Kaprekar Machine",
+ "titleType": "simulation",
+ "subtype": "simulation",
+ "conceptId": "M3.S19.T19.C100",
+ "conceptIds": [
+  "M3.S19.T19.C100"
+ ],
+ "objectiveIds": [
+  "M3.S9.T9"
+ ],
+ "description": "A number machine on one 1600 x 900 stage. The start's digits sit in a tray of tiles; the child taps (or drags) them into row A, largest digit first, then into row B, smallest digit first, and presses Subtract: C = A − B is written with its leading zeros kept (0558 is a smallest number here, 5058 is questioned) and C's digits drop back into the tray for the next round. A full row that is not in order is questioned with the out-of-order tile ringed; tapping a tile in the row sends it back. After two rounds by hand, Auto may run the rest. Phase 1 reproduces the chapter's 6382 table (8632 − 2368 = 6264, 6642 − 2466 = 4176, 7641 − 1467 = 6174) and the child fills the chapter's blank fourth column by hand (7641 − 1467 = 6174 again: 'What happens if we continue?'); every finished run is then shown as the chapter's table, A, B and C = A − B per round. Phase 2 runs 5683 and asks how many rounds it took (typed on the keypad: 7). Phase 3: the child types their birth year, runs it and types its number of rounds, checked against the machine's own count. Phase 4 runs 2013, a start with a 0 (B = 0123). Phase 5 runs 3333 to 0000 and asks why it stops (A = B). Phase 6, 3-digit mode, runs 321 to 495 (198, 792, 693, 594, 495), then a 3-digit start of the child's own, and asks which number starts repeating (495). Phase 7 is Pratibha's question: her digits 4, 7, 3, 2 give 7432 − 2347 = 5085 and 7432 + 2347 = 9779; for each of four parts the child types 4 digits, builds the largest 4-digit number A and the smallest 4-digit number B (which cannot start with 0) and presses Subtract or Add, and the difference or sum is checked against the part's condition (greater or less than 5085 or 9779), so every valid choice of digits is accepted. The finish card lists what each phase showed; free play is a live machine (reworked 2026-09-30): each digit of the start has its own up and down arrows (or is typed on the keyboard), 4-digit or 3-digit mode, and new start makes a random one; every round (A, B and C = A − B), the number of rounds and the number the machine ends at are redrawn at once, with nothing to get right. Every step of the phase bar, and every step chip on the intro, opens that step.",
+ "context": "CBSE Class 6, NCERT Ganita Prakash Ch.3 'Number Play', section 3.6 'The Magic Number of Kaprekar' (book pages 62 to 63: D. R. Kaprekar, the 6382 flow chart and table with its blank fourth column, 'Take different 4-digit numbers...', the Kaprekar constant 6174, and 'Carry out these same steps with a few 3-digit numbers. What number will start repeating?'), together with the chapter's Kaprekar exercises: 3.7 Figure it Out Q4 (how many rounds 5683 takes, page 65), 3.7 Figure it Out Q1 (Pratibha's largest and smallest 4-digit numbers, their difference and sum, pages 64 to 65) and 3.12 Figure it Out Q2 (how many rounds your year of birth takes, page 72). Converted from the self-contained HTML build in output/maths/std6/cbse_eng_maths6_ch3_new (tool_kaprekar_machine, M3.S19.T19.C100.2D1.html): the screen is the same 1600 x 900 stage drawn by the same code, then extended for full NCERT coverage.",
+ "teachingNotes": [
+  "Phase 1 (6382, the chapter's example): A = 8632, B = 2368, C = 6264; A = 6642, B = 2466, C = 4176; A = 7641, B = 1467, C = 6174. The chapter's fourth column is blank: the child runs it by hand, 7641 − 1467 = 6174 again, so the machine is stuck at 6174. Auto, if used for round 3, stops at 6174 so the fourth column stays the child's.",
+  "Phase 2 (5683, 3.7 Figure it Out Q4): 5085, 7992, 7173, 6354, 3087, 8352, 6174: 7 rounds. In round 2 the digits 8, 5, 5, 0 give B = 0558, because the machine keeps all four digits; 5058 is questioned. NCERT's answer section prints 8 rounds because it takes 5058 as B there (see notes).",
+  "Phase 3 (birth year, 3.12 Figure it Out Q2): any 4-digit year with at least two different digits; the child counts the numbered rows of the table (the 'again' row is not a round). 2014 takes 7 rounds, 1980 takes 3, 2006 takes 1; no 4-digit start takes more than 7.",
+  "Phase 4 (2013, a start with a 0): the 0 goes last in A and first in B: 3210 − 0123 = 3087, then 8352, then 6174: 3 rounds.",
+  "Phase 5 (3333): all four digits the same makes A = B, so C = 0000 and the machine stops; that is why the chapter asks for at least two different digits. The two other reasons (odd, too small) are answered with counterexamples (5683 is odd, 2013 is smaller, and both reach 6174).",
+  "Phase 6 (3-digit mode, the chapter's 3-digit question): 321 gives 198, 792, 693, 594, 495, and 954 − 459 = 495 again (NCERT's worked answer); then the child's own 3-digit start (100 gives 099, 891, 792, 693, 594, 495). The number that starts repeating is 495; every 3-digit start with at least two different digits reaches it within 6 rounds.",
+  "Phase 7 (Pratibha, 3.7 Figure it Out Q1): digits far apart make the difference large, digits close together make it small; large digits make the sum large, small digits make it small. B is the smallest 4-DIGIT number, so a 0 cannot stand in front here (0, 4, 7, 2 gives B = 2047), unlike the Kaprekar machine, which keeps 0247 as four digits. Each part is checked on its condition, not against one answer."
+ ],
+ "placement": {
+  "beat": "Explore",
+  "where": "Topic 'The Magic Number of Kaprekar' (NCERT 3.6). A self-paced lab the student plays from Start to the finish card, then free play."
+ },
+ "modes": {
+  "order": [],
+  "note": "NO MODES, by design (the user's decision for this conversion): the tool keeps the HTML build's own flow, intro -> seven phases -> finish card -> free play. There is no ai/learn/practice/normal split, no step dots and no gotoStep; any step can be opened from the phase bar or the intro chips."
+ },
+ "flow": {
+  "screens": [
+   "intro",
+   "walk",
+   "finish",
+   "free"
+  ],
+  "phases": [
+   {
+    "id": "p6382",
+    "ncert": "3.6 (p.63) worked example and table",
+    "kind": "run",
+    "start": "6382",
+    "digits": 4,
+    "rounds": 3,
+    "handRepeat": true,
+    "table": [
+     [
+      "8632",
+      "2368",
+      "6264"
+     ],
+     [
+      "6642",
+      "2466",
+      "4176"
+     ],
+     [
+      "7641",
+      "1467",
+      "6174"
+     ],
+     [
+      "7641",
+      "1467",
+      "6174",
+      "again: the chapter's blank fourth column, filled by the child"
+     ]
+    ]
+   },
+   {
+    "id": "p5683",
+    "ncert": "3.7 Figure it Out Q4 (p.65)",
+    "kind": "run",
+    "start": "5683",
+    "digits": 4,
+    "rounds": 7,
+    "ask": "rounds",
+    "answer": 7,
+    "trail": [
+     "5085",
+     "7992",
+     "7173",
+     "6354",
+     "3087",
+     "8352",
+     "6174"
+    ]
+   },
+   {
+    "id": "birth",
+    "ncert": "3.12 Figure it Out Q2 (p.72)",
+    "kind": "birth",
+    "digits": 4,
+    "ask": "rounds",
+    "answer": "the machine's own count for the typed year (1 to 7)"
+   },
+   {
+    "id": "p2013",
+    "ncert": "extension: a start with a 0 (the brief's challenge)",
+    "kind": "run",
+    "start": "2013",
+    "digits": 4,
+    "rounds": 3,
+    "trail": [
+     "3087",
+     "8352",
+     "6174"
+    ]
+   },
+   {
+    "id": "p3333",
+    "ncert": "3.6 condition 'at least two different digits'",
+    "kind": "same",
+    "start": "3333",
+    "digits": 4,
+    "reasons": [
+     "same",
+     "odd",
+     "small"
+    ],
+    "answer": "same"
+   },
+   {
+    "id": "three",
+    "ncert": "3.6 (p.63) 'a few 3-digit numbers: what number will start repeating?'",
+    "kind": "run",
+    "start": "321",
+    "digits": 3,
+    "rounds": 5,
+    "own": true,
+    "ask": "repeat",
+    "answer": 495,
+    "trail": [
+     "198",
+     "792",
+     "693",
+     "594",
+     "495"
+    ]
+   },
+   {
+    "id": "pratibha",
+    "ncert": "3.7 Figure it Out Q1 a to d (pp.64 to 65)",
+    "kind": "pratibha",
+    "digits": 4,
+    "given": "4732",
+    "givenWork": {
+     "A": "7432",
+     "B": "2347",
+     "difference": 5085,
+     "sum": 9779
+    },
+    "items": [
+     {
+      "key": "a",
+      "op": "−",
+      "cmp": ">",
+      "target": 5085
+     },
+     {
+      "key": "b",
+      "op": "−",
+      "cmp": "<",
+      "target": 5085
+     },
+     {
+      "key": "c",
+      "op": "+",
+      "cmp": ">",
+      "target": 9779
+     },
+     {
+      "key": "d",
+      "op": "+",
+      "cmp": "<",
+      "target": 9779
+     }
+    ]
+   }
+  ],
+  "doneWhen": "The child completes three starts, including one with a zero digit, and the 3-digit mode.",
+  "doneWhenPhases": [
+   "p6382",
+   "p5683",
+   "p2013",
+   "three"
+  ],
+  "finish": "Finish after phase 7 opens the finish card: stars from the share of judged events right first time (every A and B row built by hand, the two round counts, the repeat answer, the 3333 reason and Pratibha's four parts; 46 in a run that uses Auto after two hand rounds and four different digit choices for Pratibha), then free play."
+ },
+ "sharedState": {
+  "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+  "fields": {
+   "start": "string|null: the start being run ('6382', a typed year, a typed 3-digit start, or Pratibha's typed digits); null while a start is being typed",
+   "digits": "string: the tray's digits, i.e. the current C (or the typed digits in Pratibha's phase); '' while typing",
+   "slotA": "(number|null)[]: the digits placed in row A so far, one per box",
+   "slotB": "(number|null)[]: the digits placed in row B so far",
+   "C": "string|null: the last C (Kaprekar: A − B with leading zeros; Pratibha: the difference or sum), null before the first Subtract",
+   "round": "number|null: rounds counted so far (the machine's repeat of 6174 or 495 is not a round); null while 'how many rounds?' is open, so the answer is not given away",
+   "trail": "string[]: every C so far, including the repeat",
+   "numDigits": "3|4: digits per number (the page's shared-state key 'mode', renamed: in the pipeline 'mode' means the four-mode contract a host drives with setMode, and this tool has no modes)",
+   "question": "'rounds' | 'repeat' | 'why' | null: the question open after a run (how many rounds, which number repeats, why 3333 stops)",
+   "pratibha": "{ part: 'a'|'b'|'c'|'d', results: (number|null)[4] } | null: phase 7 only, the current part and the child's accepted difference or sum per part",
+   "screen": "'intro' | 'walk' | 'free' (the finish card is walk with done=true)",
+   "phaseDone": "boolean: the current phase is complete and Next is showing",
+   "done": "boolean: the finish card is showing",
+   "lang": "'en' | 'hi' | 'gu'",
+   "freePlay": "Free play only: { digits: number[] (the start, one per tile), rounds, endsAt: string ('6174', '495' or '0000'), atConstant: boolean }. In free play start and digits are the start as typed, C is the last C, round the number of rounds, trail every C including the repeat, numDigits 3 or 4."
+  }
+ },
+ "agentControl": {
+  "postmessage": {
+   "in": "{type:'command', id, method, args}",
+   "out": [
+    "{type:'ready', toolId, toolKey}",
+    "{type:'state', state}",
+    "{type:'event', name, detail}",
+    "{type:'response', id, result}"
+   ],
+   "note": "The tool emits {type:'ready'} on mount; commands sent before it are dropped. Messages go to window.parent only when the tool is framed."
+  },
+  "windowMethods": [
+   "getState() - returns the sharedState fields",
+   "start() - leaves the intro and opens phase 1",
+   "next() - after a phase is complete, moves to the next phase (or the finish card after phase 7)",
+   "hint() - prints the next rung of the current phase's hint ladder",
+   "reset() - back to the intro, progress cleared",
+   "say(text) - prints one line in the caption bubble (the tool does not speak)",
+   "setLang(lang) - args: lang in validIds.langs; progress is kept",
+   "setParam('muted', value) - silences the sound effects"
+  ]
+ },
+ "studentControls": [
+  {
+   "control": "Digit tiles in the tray",
+   "effect": "tap to place the tile in the next box of the active row (A, then B), or drag it onto a box of that row"
+  },
+  {
+   "control": "A tile placed in the active row",
+   "effect": "tap to send it back to the tray"
+  },
+  {
+   "control": "Subtract",
+   "effect": "C = A − B, written with its leading zeros; C's digits become the next tray"
+  },
+  {
+   "control": "Auto",
+   "effect": "after two rounds by hand, runs the remaining rounds (in phase 1 it stops at 6174 so the child fills the fourth column)"
+  },
+  {
+   "control": "Keypad 0 to 9, clear, go (and the entry slot)",
+   "effect": "type a birth year (phase 3), a 3-digit start of one's own (phase 6), 4 digits (phase 7), or the answer to 'how many rounds?' / 'what number will start repeating?'"
+  },
+  {
+   "control": "Why buttons (phase 5): three full-width rows under the rows of digits, one reason per row",
+   "effect": "choose why 3333 stops: all digits the same (A = B), odd, or too small"
+  },
+  {
+   "control": "your own number (phase 6)",
+   "effect": "after 321 is stuck at 495, opens the keypad for a 3-digit start of the child's own"
+  },
+  {
+   "control": "Subtract / Add, new digits, next part (phase 7)",
+   "effect": "compute A − B or A + B for the chosen digits; choose other digits; move to the next part once a part is met"
+  },
+  {
+   "control": "Next / Finish",
+   "effect": "appears in the footer once a phase is complete"
+  },
+  {
+   "control": "Step bar (the dots, bottom right)",
+   "effect": "open that step directly (the step starts fresh)"
+  },
+  {
+   "control": "Finish card: play again, free play",
+   "effect": "back to the intro, or the free-play sandbox"
+  },
+  {
+   "control": "Free play: up and down arrow on each digit of the start",
+   "effect": "raises or lowers that digit by 1 (9 goes on to 0 and 0 back to 9); the whole run is redrawn at once"
+  },
+  {
+   "control": "Free play: a digit tile",
+   "effect": "tap to select it; the digit keys 0 to 9 on a keyboard then type into it and move on to the next tile"
+  },
+  {
+   "control": "Free play: 4 digits / 3 digits",
+   "effect": "sets how many digits the start has (4 or 3); the machine and its constant (6174 or 495) follow at once"
+  },
+  {
+   "control": "Free play: new start",
+   "effect": "a random start with the chosen number of digits (first digit 1 to 9, never all the digits the same); the run is redrawn at once"
+  },
+  {
+   "control": "Free play: reset",
+   "effect": "back to 6382 in 4-digit mode, the chapter's own example"
+  },
+  {
+   "control": "Free play: read-outs",
+   "effect": "the table of rounds (A, B, C = A − B, then the same C again once it is stuck), the number of rounds, the number the machine ends at (the constant, or 0000) and one live sentence saying what this start shows; nothing is judged"
+  },
+  {
+   "control": "Header: ? (hint), sound, home",
+   "effect": "hint ladder, sound effects on or off, back to the intro"
+  },
+  {
+   "control": "Keyboard",
+   "effect": "Enter starts and moves on; ? asks for a hint; digits, Backspace, Escape/Delete and Enter type into the keypad entry"
+  }
+ ],
+ "validIds": {
+  "modes": [],
+  "langs": [
+   "en",
+   "hi",
+   "gu"
+  ],
+  "phases": [
+   "p6382",
+   "p5683",
+   "birth",
+   "p2013",
+   "p3333",
+   "three",
+   "pratibha"
+  ],
+  "reasons": [
+   "same",
+   "odd",
+   "small"
+  ],
+  "pratibhaParts": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "questions": [
+   "rounds",
+   "repeat",
+   "why"
+  ],
+  "controls": [
+   "tile:<0-3>",
+   "box:<A|B>:<0-3>",
+   "km:sub",
+   "km:auto",
+   "key:<0-9|clear|enter>",
+   "why:<same|odd|small>",
+   "km:own",
+   "km:op",
+   "km:newdigits",
+   "km:prnext",
+   "fp:up:<0-3>",
+   "fp:dn:<0-3>",
+   "fp:sel:<0-3>",
+   "fp:m4",
+   "fp:m3",
+   "fp:new",
+   "fp:reset",
+   "core:start",
+   "core:next",
+   "core:hint",
+   "core:sound",
+   "core:home",
+   "core:again",
+   "core:free",
+   "core:back",
+   "core:phase:<0-6>"
+  ],
+  "judgedKeys": [
+   "A:<phase>:<tray>",
+   "B:<phase>:<tray>",
+   "why3333",
+   "ask:p5683",
+   "ask:birth",
+   "ask:three",
+   "pr:a",
+   "pr:b",
+   "pr:c",
+   "pr:d"
+  ],
+  "numericDomains": {
+   "birthYear": {
+    "min": 1000,
+    "max": 9999,
+    "integer": true,
+    "maxDigits": 4,
+    "rule": "4 digits, first digit not 0, at least two different digits"
+   },
+   "ownStart3": {
+    "min": 100,
+    "max": 999,
+    "integer": true,
+    "maxDigits": 3,
+    "rule": "3 digits, first digit not 0, at least two different digits"
+   },
+   "freeStart": {
+    "rule": "4 digits (or 3 in 3-digit mode), each 0 to 9, leading zero allowed, all digits the same allowed (then C = 0000 and the machine stops); the random 'new start' never has a leading 0 or all the digits the same"
+   },
+   "pratibhaDigits": {
+    "rule": "exactly 4 digits 0 to 9, repeats allowed, not all 0"
+   },
+   "roundsAnswer": {
+    "min": 0,
+    "max": 999,
+    "integer": true,
+    "maxDigits": 3
+   },
+   "repeatAnswer": {
+    "min": 0,
+    "max": 999,
+    "integer": true,
+    "maxDigits": 3
+   },
+   "freeDigit": {
+    "min": 0,
+    "max": 9,
+    "integer": true,
+    "step": 1,
+    "wraps": true,
+    "rule": "up at 9 gives 0, down at 0 gives 9; a keyboard digit 0 to 9 sets the selected tile, any other key is ignored"
+   },
+   "freeDigits": {
+    "values": [
+     3,
+     4
+    ]
+   }
+  }
+ },
+ "answerKey": {
+  "rule": "A is the largest number the digits make, B the smallest (four digits kept, so B may start with 0: 0558), C = A − B written with 4 (or 3) digits. Repeat with C's digits. Pratibha's question alone uses 4-digit numbers, so there B cannot start with 0.",
+  "p6382": "8632 − 2368 = 6264; 6642 − 2466 = 4176; 7641 − 1467 = 6174 (3 rounds); fourth column 7641 − 1467 = 6174 again. The trail is 6264, 4176, 6174, 6174.",
+  "p5683": "8653 − 3568 = 5085; 8550 − 0558 = 7992; 9972 − 2799 = 7173; 7731 − 1377 = 6354; 6543 − 3456 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174: 7 rounds (typed answer 7).",
+  "birth": "The typed answer must equal the machine's own round count for the typed year, e.g. 2014: 7 (4086, 8172, 7443, 3996, 6264, 4176, 6174), 1980: 3 (9621, 8352, 6174), 2006: 1 (6200 − 0026 = 6174). Every 4-digit start with two different digits reaches 6174 in 7 rounds or fewer.",
+  "p2013": "3210 − 0123 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174: 3 rounds.",
+  "p3333": "3333 − 3333 = 0000: the reason is 'same' (all four digits are the same, so A = B).",
+  "three": "321: 321 − 123 = 198, 981 − 189 = 792, 972 − 279 = 693, 963 − 369 = 594, 954 − 459 = 495 (5 rounds), then 495 again; the child's own start also ends at 495 (e.g. 100: 099, 891, 792, 693, 594, 495). The typed answer is 495.",
+  "pratibha": "Given: 4, 7, 3, 2 make 7432 and 2347; 7432 − 2347 = 5085, 7432 + 2347 = 9779. a: any 4 digits whose largest minus smallest 4-digit number is greater than 5085 (NCERT: 7431 − 1347 = 6084; e.g. 9, 8, 7, 1: 9871 − 1789 = 8082); b: less than 5085 (NCERT: 7433 − 3347 = 4086); c: sum greater than 9779 (NCERT: 7433 + 3347 = 10780); d: sum less than 9779 (NCERT: 7431 + 1347 = 8778). Of the 714 choices of 4 digits (not all 0), 321 meet a, 373 meet b, 473 meet c and 235 meet d; Pratibha's own digits meet none (5085 and 9779 are not greater or less than themselves).",
+  "verifiedBy": "_src/tool_kaprekar_machine.recompute.py (the machine's rule and the 4-digit and 3-digit claims) and an independent recomputation of every value above (all 4-digit starts reach 6174 within 7 rounds, all 3-digit starts reach 495 within 6, Pratibha's conditions over every choice of digits), plus a real-input play-through in which the tool accepts each of these answers and refuses 8 rounds for 5683, 594 for the repeat, 5085 for part a and 5373 for part b.",
+  "freePlay": "Nothing is judged. The table is the machine's own run of largest minus smallest with all digits kept (A - B written with leading zeros), verified over every start: all 9,990 four-digit starts with two different digits reach 6174 in 1 to 7 rounds (384 in 1, 576 in 2, 2400 in 3, 1272 in 4, 1518 in 5, 1656 in 6, 2184 in 7), all 990 three-digit starts reach 495 in 1 to 6 rounds; equal digits give C = 0000 in 1 round."
+ },
+ "precision": {
+  "displayDecimals": 0,
+  "tolerance": 0,
+  "comparison": "exact integer equality (digit strings keep their leading zeros)"
+ },
+ "events": [
+  {
+   "name": "ready",
+   "when": "the tool has mounted",
+   "detail": "{ toolId, toolKey }"
+  },
+  {
+   "name": "phase_start",
+   "when": "a phase opens",
+   "detail": "{ phase } (1-based)"
+  },
+  {
+   "name": "phase_done",
+   "when": "a phase is complete (progress only, NOT terminal)",
+   "detail": "{ phase } (1-based)"
+  },
+  {
+   "name": "finished",
+   "when": "the finish card opens after phase 7",
+   "detail": "{ toolId, mediaId, doneId, score, maxScore, correctFirstTry, itemsAnswered, stars }"
+  }
+ ],
+ "terminalEvent": {
+  "name": "finished",
+  "doneId": "M3.S19.T19.C100.2D1.DONE",
+  "emittedOnce": true,
+  "firedBy": "reaching the finish card after phase 7; emitted at most once per mount, even after play again or a jump back to a step"
+ },
+ "mathFacts": [
+  "Kaprekar's routine: make the largest number A and the smallest number B from the digits, subtract, and repeat with the digits of C = A − B, always keeping four digits (a 0 may stand in front of B: 0558).",
+  "Every 4-digit number with at least two different digits reaches 6174, the Kaprekar constant, in at most 7 rounds; 6174 gives 7641 − 1467 = 6174 again.",
+  "A number whose four digits are all the same gives A = B, so C = 0000 and the routine stops.",
+  "For 3-digit numbers with at least two different digits the routine reaches 495 (954 − 459 = 495) in at most 6 rounds.",
+  "D. R. Kaprekar, a mathematics teacher in Devlali, Maharashtra, found the constant in 1949.",
+  "For the largest and smallest 4-digit numbers made from four digits, digits far apart give a large difference and large digits give a large sum."
+ ],
+ "notes": [
+  "Converted from output/maths/std6/cbse_eng_maths6_ch3_new/M3.S19.T19.C100.2D1/M3.S19.T19.C100.2D1.html (built from _core/core.js + _src/tool_kaprekar_machine.js + .data.json). The layout, colours, type tokens, controls, keypad and keyboard entry, sounds, hints, stars, finish card and free play are that page's own code (the whole Number Play core, ported), run inside the TSX on a React-owned <svg>, one instance per mount.",
+  "Equivalence (before the NCERT extension): the tool's perfect run from _test/solutions played side by side against the original page gave the same text nodes, shapes and controls on all 13 screens at 1366x768, 844x390 and 1920x1080; the only differences were the header icons (the voice button is gone and the hint '?' moved from x 1300 to 1380). The hi and gu runs completed with no console errors.",
+  "Embedded font: the DejaVu Sans subset the HTML page used, as a data: URI, so measured widths match; Hindi and Gujarati fall through to Noto Sans Devanagari / Noto Sans Gujarati. Digits stay Latin in every language.",
+  "Voice removed (the user's decision): no speech synthesis and no voice toggle; every line is printed in the caption bubble as the page did with voice off, and the bubble is no longer tappable. Sound effects stay: the header sound toggle, props.muted and setParam('muted').",
+  "Shared-state key renamed: the page's 'mode' (3 or 4 digits) is reported as 'numDigits', because in the pipeline 'mode' is the four-mode contract a host drives with setMode (the render gate's host drive read 4 as a mode that ignored setMode('practice')). 'question' and 'pratibha' are new with the NCERT parts; everything else in getState is the page's own.",
+  "Not in this tool, deliberately: modes, step dots, gotoStep, a question bank. The HTML build's test hooks (#test, #phase=, #screen=, #stress=, window.__tool, the tool's check, locate and stress) are dropped; the postMessage command bus is kept.",
+  "2026-09-29 NCERT coverage update: phase 1's fourth column is run by the child (Auto stops at 6174); a finished run shows the chapter's A, B, C table; 5683 and the birth year end with a typed round count; 3-digit mode adds a start of the child's own and a typed 'what number starts repeating' (495); new phase 7 covers Pratibha's question (3.7 Figure it Out Q1) with condition checks. The intro blurb was shortened to one line and three summaries (3333's, 2013's finish line, 3-digit mode's) were reworded so every line fits its box in all three languages; the page's own 3333 summary lost its last word in the caption bubble. Free play's 'new start' button is 210 wide instead of 250, because at 4 digits the C row's 'A − B' label reached into it.",
+  "Text is laid out exactly as it is measured: the core's measure() reads an unhinted canvas with kerning, and the stage text is drawn with text-rendering: geometricPrecision. The page measured hinted 28 px advances and drew hinted advances at the frame's own scale, so on the 844x390 frame a long line rendered up to 9% wider than measured and crossed its card. On the page's own screens this moves the header subtitle 1.8 units, the phase-bar segments and the finish-card stars by about a unit, and one word of the 6382 caption up a line; nothing else.",
+  "2026-09-29 UI rules: the root fills the frame with the stage ground (#F3EFE4) and the svg viewBox follows the frame's shape (no letterbox bars); every phase-bar segment and intro step chip (its number badge included) opens that step.",
+  "NCERT answer section differences, kept on purpose: for 3.7 Q4 it prints 8 rounds for 5683 because its working takes B = 5058 from 8, 5, 5, 0; the chapter's rule ('make the smallest number from these digits') and the standard Kaprekar routine give B = 0558, and 5683 then takes 7 rounds, which is what the machine shows and accepts. Likewise its birth-year example 1980 takes 6 rounds there (B = 1089) and 3 here (B = 0189). Both conventions reach 6174.",
+  "Free Play reworked 2026-09-30 (educator feedback: 'change the key parameters freely, generate new combinations, see the output change at once'): the hand-run Free Play (type a start on the keypad, place tiles, Subtract, Auto) is replaced by a live machine. Key parameters: the number of digits (4 or 3) and every digit of the start (its own up and down arrows, or select a tile and type); one 'new start' button draws a random start with the core's seeded rint and 'reset' returns to 6382. Outputs, redrawn in the same frame as every change: every round as the chapter's table (A, B, C = A − B, then the repeat), the number of rounds, the constant reached (or 0000) and one live sentence. All digits equal is now shown as the stop case instead of refused. Controls are 104x62 or larger stage units, every visible string is in en, hi and gu, nothing is judged (no Check, stars or 'not yet'). The old hand-run buttons km:new, km:m4 and km:m3 are removed from the code; the seven steps are unchanged.",
+  "Frameless check (2026-09-30): the header's home disc ends at x 1572, exactly on the right edge of the core's BOX_STAGE (x 28 to 1572), so a width-bound frame such as the Content-Validator's 850x550 area cropped its 1 unit stroke. BOX_STAGE in this tool is x 16 to 1584 (12 units of ground past the disc); nothing of the tool is drawn outside x 28 to 1572.",
+  "Std-6 kid cleanup (2026-10-01): no kicker pill on the task card (the step bar shows progress); the intro is the name, one round of the machine on a start no step uses (9632 - 2369 = 7263, then an arrow to a question mark, so no step's answer is given away), one short line ('Biggest minus smallest, again and again. Where does it end?') and Start; the caption says what to DO (tap tiles into A, press Subtract or Auto, type then press go, tap the reason that fits) and never repeats the card title; every line on screen, in en, hi and gu, is one line (caption pill with and without the hint chip, task card, buttons, finish findings in one column, free play); a finding that was long is two short caption lines (learned, learned2); the phase 3 finding is three short lines; phase 5's question moved into the task card and its three reasons are full-width one-line rows below the rows of digits (the rows move up while they are open); the working area runs down to y 806 (tiles and rows 128 x 108, table of rounds, trail, keypad, Pratibha's panel and every button, free-play controls and table were enlarged; the right column stays above y 790, clear of the progress line over the dots).",
+  "Two tries, then the answer (np-kid, 2026-10-02), counted per question and per visit to a step (a step-bar jump starts the count afresh). The 1st wrong answer only says why it does not fit (red pill, a cross) and never the answer, on screen or in getState (round is null while 'how many rounds?' is open). A question the child TYPES or CHOOSES is closed by the 2nd wrong answer: 'how many rounds?' (phases 2 and 3) and 'what number will start repeating?' (phase 6) fill the slot in green with the answer, and phase 5's 'why does 3333 stop?' picks the right reason in green; the pill says 'The answer: ...', the finding follows, Next appears, and no green tick, sparks or confetti play (core: NP.revealed()); the question still counts as not first time for the stars. A row the child BUILDS (A and B in phases 1 to 7) is never solved for them: the 2nd wrong order of the same row shows ONE working example (that row's digits in order) at the right end of the task card and the pill says 'Here is one way, on the right. Now make it yourself.'; the child's tiles do not move, and when they build it right that is their own success (green tick, example gone). Pratibha's parts (phase 7) work the same way: the 2nd part that fails the condition shows the digits of the chapter's own example (7431, 7433, 7433, 7431) until the part is met. Hints: rung 1 of phase 2 and of phase 4 and the 'Look at where the 0 is' line no longer give the answer away (0123 is only named by the later rungs and by the example)."
+ ],
+ "ncertCoverage": [
+  {
+   "item": "3.6 (p.62) D. R. Kaprekar, Devlali, 1949",
+   "where": "p6382 (opening line in the caption bubble)"
+  },
+  {
+   "item": "3.6 (p.63) flow chart: take a 4-digit number, largest A, smallest B, C = A − B, use the digits of C",
+   "where": "the machine itself, every phase"
+  },
+  {
+   "item": "3.6 (p.63) worked table 6382: 8632 − 2368 = 6264, 6642 − 2466 = 4176, 7641 − 1467 = 6174",
+   "where": "p6382",
+   "answer": [
+    "6264",
+    "4176",
+    "6174"
+   ]
+  },
+  {
+   "item": "3.6 (p.63) blank fourth column (A = , B = , C = ) and 'What happens if we continue doing this?'",
+   "where": "p6382 (filled by the child)",
+   "answer": "7641 − 1467 = 6174"
+  },
+  {
+   "item": "3.6 (p.63) Explore: take different 4-digit numbers, find out what happens, check with friends",
+   "where": "birth, p2013, p3333 and free play (4-digit mode)"
+  },
+  {
+   "item": "3.6 (p.63) 'at least two different digits' and 'You will always reach 6174'",
+   "where": "p3333 (why 3333 stops) and the birth-year check (1111 is refused)"
+  },
+  {
+   "item": "3.6 (p.63) Carry out these same steps with a few 3-digit numbers. What number will start repeating?",
+   "where": "three (321, then the child's own start, then the typed answer); more starts in free play (3-digit mode)",
+   "answer": 495
+  },
+  {
+   "item": "3.7 Figure it Out Q4 (p.65): How many rounds does 5683 take to reach the Kaprekar constant?",
+   "where": "p5683 (typed answer)",
+   "answer": 7
+  },
+  {
+   "item": "3.12 Figure it Out Q2 (p.72): How many rounds does your year of birth take to reach the Kaprekar constant?",
+   "where": "birth (typed answer, checked against the machine's own count)"
+  },
+  {
+   "item": "3.7 Figure it Out Q1 (pp.64 to 65) Pratibha's digits 4, 7, 3, 2: 2347, 7432, difference 5085, sum 9779",
+   "where": "pratibha (shown as the given)"
+  },
+  {
+   "item": "3.7 Figure it Out Q1a: difference greater than 5085",
+   "where": "pratibha part a",
+   "answer": "any digits meeting the condition, e.g. 7431 − 1347 = 6084"
+  },
+  {
+   "item": "3.7 Figure it Out Q1b: difference less than 5085",
+   "where": "pratibha part b",
+   "answer": "e.g. 7433 − 3347 = 4086"
+  },
+  {
+   "item": "3.7 Figure it Out Q1c: sum greater than 9779",
+   "where": "pratibha part c",
+   "answer": "e.g. 7433 + 3347 = 10780"
+  },
+  {
+   "item": "3.7 Figure it Out Q1d: sum less than 9779",
+   "where": "pratibha part d",
+   "answer": "e.g. 7431 + 1347 = 8778"
+  },
+  {
+   "item": "Extension (the brief's challenge, not an NCERT question): a start with a 0, 2013",
+   "where": "p2013"
+  }
+ ],
+ "freePlay": {
+  "reworked": "2026-09-30 (educator feedback: change the key parameters freely and see the output at once)",
+  "idea": "A live machine. The child sets the start number and the tool draws the whole run at once; every change (an arrow, a typed digit, 3 or 4 digits, a random start) redraws the table, the read-outs and the sentence in the same frame. Nothing is judged: no Check, no stars, no 'not yet'.",
+  "parameters": [
+   {
+    "id": "digits",
+    "control": "4 digits / 3 digits",
+    "ids": [
+     "fp:m4",
+     "fp:m3"
+    ],
+    "values": [
+     3,
+     4
+    ],
+    "default": 4
+   },
+   {
+    "id": "digit",
+    "control": "an up arrow, a down arrow and a tile for each digit of the start; on a keyboard, select a tile and type 0 to 9",
+    "ids": [
+     "fp:up:<0-3>",
+     "fp:dn:<0-3>",
+     "fp:sel:<0-3>"
+    ],
+    "min": 0,
+    "max": 9,
+    "integer": true,
+    "wraps": true,
+    "default": "6382"
+   },
+   {
+    "id": "start",
+    "control": "the digit tiles read together",
+    "rule": "4 digits, or 3 in 3-digit mode (then the last 3 of the 4 tiles are the start); a leading 0 and equal digits are allowed"
+   }
+  ],
+  "newButton": {
+   "id": "fp:new",
+   "effect": "a random start with the chosen number of digits, drawn with the core's seeded rint (first digit 1 to 9, never all digits equal)"
+  },
+  "resetButton": {
+   "id": "fp:reset",
+   "effect": "6382 in 4-digit mode"
+  },
+  "liveOutputs": [
+   "the table: one row per round, A (digits largest first), B (smallest first, a 0 may lead), C = A − B with its leading zeros, then an 'again' row once C is 6174 (or 495)",
+   "rounds: the number of rounds until C first equals the constant (or 0000)",
+   "constant: 6174 (4 digits) or 495 (3 digits); 'ends at 0000' when all digits are the same",
+   "one sentence: 'S reaches C in N rounds, then the same C comes again.' or, for equal digits, 'All the digits are the same, so A = B and C = 0000. The machine stops.'"
+  ],
+  "limits": [
+   "each digit is 0 to 9 and wraps, so no arrow ever stops working",
+   "a run is at most 7 rounds (4 digits) or 6 (3 digits), so the table has at most 8 rows and always fits",
+   "equal digits are allowed and shown as the stop case (0000, 1 round) instead of being refused"
+  ],
+  "judged": false
+ }
+}

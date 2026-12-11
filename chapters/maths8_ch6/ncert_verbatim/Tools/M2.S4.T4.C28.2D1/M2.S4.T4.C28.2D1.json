@@ -1,0 +1,2712 @@
+{
+  "id": "M2.S4.T4.C28.2D1",
+  "type": "2d_tool",
+  "title": "Binomial Tile Multiplier",
+  "context": "Class 8 NCERT Ganita Prakash ch 6 We Distribute, Yet Things Multiply (Distributing and Multiplying). Multiply each part of the rectangle. Sort the tiles into trays. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_binomial_tile_multiplier",
+  "tool_name": "Binomial Tile Multiplier",
+  "concept_id": "M2.S4.T4.C28",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Binomial Tile Multiplier. Multiply each part of the rectangle. Sort the tiles into trays. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with both side expressions set and the rectangle EMPTY, and asks how many separate pieces it will break into. Beat 2 fills the rectangle, showing the square tile, the two strips and the units as four distinct regions. Beat 3 drags the tiles into trays, where a strip refuses to sit with a unit, so collecting like terms is enforced by the tray rather than stated. The agent advances with next() / prev() / gotoStep and can compose a beat with setSides, fillTiles, collectTray and say. No drag: the agent moves tiles by naming the kind.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets both binomials from its own numbers, shows the question, then reveals the tiles, the trays and the expanded expression together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student sets either side, drags any tile to any tray, combines trays, and hides the tiles to work from the expression alone. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own rectangle. Expand a binomial product, check a given expansion, or give a missing region. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the tiled rectangle that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says two brackets multiplied give two products, and the tiles are asked to count the pieces",
+      "setting": "A tiling desk, with one rectangle frame on grid paper and three collection trays lined up beneath it",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the four regions that explain it."
+      },
+      "whatYouLearned": [
+        "Every term of one bracket must meet every term of the other, which gives four regions",
+        "The two strip regions collect together because they carry the same tile",
+        "An x tile and a unit tile are different sizes, so they can never be added into one term"
+      ]
+    },
+    "inputs": [
+      "the first side expression, a coefficient and a constant",
+      "the second side expression, a coefficient and a constant",
+      "which tiles the student has dragged into which tray"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the piece count",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the piece count",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit how many separate regions the rectangle breaks into, before a single tile is laid",
+        "onScreen": "A rectangle divided into four regions by both sides being split, filled with a large square tile, two strip tiles and a block of unit tiles, each kind in its own colour. Collection trays sit beneath, one per kind, each labelled with the term it holds. Predict: both sides are set and the rectangle is EMPTY. The class commits how many separate pieces it will break into, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both side expressions, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Fill every region"
+        ],
+        "title": "Fill every region",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See one square, two strips and a block of units, so every term of one side meets every term of the other",
+        "onScreen": "The rectangle with its four regions, the tile trays, the expression readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Fill: the tiles appear as four distinct regions, one square, two strips and a block of units.",
+        "animation": "Tray reject: an unlike tile shakes and springs back over 200 ms with the reason stated, so the rule is felt at the point of the attempt.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many tiles of each kind are in play and how many are collected; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Collect by kind"
+        ],
+        "title": "Collect by kind",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch a strip refuse to sit with a unit, so like terms are read off the tile sizes",
+        "onScreen": "The rectangle with its four regions, the tile trays, the expression readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Collect: tiles travel to trays and a strip refuses to sit with a unit, so the trays read as x squared, 5x and 6.",
+        "animation": "Cancellation: a negative tile and its positive partner fade together over 200 ms, so a sign is a pairing off rather than a symbol change.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The expanded expression, built from the trays once collection has started; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "One side is set to x plus 4 and the other to x plus 0. How many regions does the rectangle have, and what is the product?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The four region structure comes from both sides having two terms, not from the numbers being non zero.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rectangle, the question, then the tiles, the trays and the expansion together.",
+        "animation": "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Both sides are still split into two terms, so the rectangle still has four regions. | The square region is x times x, which is x squared. | One strip region is 4 times x, which is 4x. | The other strip region is x times 0, which has no area. | The units region is 4 times 0, which also has no area. | Two regions are drawn as empty outlines rather than removed. Answer: Four regions, two of them empty, giving x squared plus 4x"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A student multiplies x plus 6 and x plus 5 and writes x squared plus 30. Which regions are missing, and what do they come to?"
+        ],
+        "title": "ML2 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Two terms times two terms is four products, so an answer with two terms has visible holes.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rectangle, the question, then the tiles, the trays and the expansion together.",
+        "animation": "Tray reject: an unlike tile shakes and springs back over 200 ms with the reason stated, so the rule is felt at the point of the attempt.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Every term of one side has to meet every term of the other. | That gives four regions, and the student has kept two. | One missing strip region is 6 times x, which is 6x. | The other missing strip region is 5 times x, which is 5x. | 6 plus 5 is 11. | So the answer is short by 11x, a hole you can see in the rectangle. Answer: The two strip regions 6x and 5x, a total of 11x"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "The trays hold 7 strip tiles and 12 unit tiles. A student tries to write the answer as 19x. Why does the tray refuse them both?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Like terms means tiles of the same size, which is why an x term and a constant never join.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rectangle, the question, then the tiles, the trays and the expansion together.",
+        "animation": "Cancellation: a negative tile and its positive partner fade together over 200 ms, so a sign is a pairing off rather than a symbol change.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A strip tile has area x and a unit tile has area 1. | They are different sizes, so they do not stack into one slot. | Counting 7 and 12 together would be counting two different things as one. | So the answer keeps 7x and 12 as separate terms. Answer: Because a strip and a unit are different sizes, so 7x and 12 stay separate"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The sides are x plus 7 and x minus 3. Which tiles cancel, and what is the expansion?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A negative term is a cancellation you can count on the tiles, not a sign rule applied at the end.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rectangle, the question, then the tiles, the trays and the expansion together.",
+        "animation": "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The square region is x times x, which is x squared. | One strip region is 7 strips and the other is 3 negative strips. | Each negative strip cancels one positive strip. | 7 minus 3 leaves 4 strips, so the middle term is 4x. | 7 times 3 is 21. | One side of the units region is negative, so that region is minus 21. Answer: Three of the seven strips cancel, giving x squared plus 4x minus 21"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Both sides carry letters instead of numbers. Why does the rectangle always break into exactly four regions?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The number of products is fixed by the number of terms, not by the size of the numbers.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the rectangle, the question, then the tiles, the trays and the expansion together.",
+        "animation": "Tray reject: an unlike tile shakes and springs back over 200 ms with the reason stated, so the rule is felt at the point of the attempt.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: One side is split into two terms, so the rectangle is cut once across. | The other side is split into two terms, so it is cut once down. | Two cuts at right angles make two rows of two. | 2 times 2 is 4. | No step in that used the size of any number, so the count never changes. Answer: Four, because each of the two terms on one side meets each of the two on the other"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the middle coefficient of a binomial product by adding the two strip regions. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Tray reject: an unlike tile shakes and springs back over 200 ms with the reason stated, so the rule is felt at the point of the attempt.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge an expansion that keeps only the first and last regions. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cancellation: a negative tile and its positive partner fade together over 200 ms, so a sign is a pairing off rather than a symbol change.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the constant term of a product with one negative side. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide whether two tile counts of different kinds can be collected. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Tray reject: an unlike tile shakes and springs back over 200 ms with the reason stated, so the rule is felt at the point of the attempt.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find the middle coefficient when one side carries a coefficient on x. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cancellation: a negative tile and its positive partner fade together over 200 ms, so a sign is a pairing off rather than a symbol change.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State why tiles of different sizes cannot be collected. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Set each side's coefficient and constant",
+            "action": "changes the two binomials and the four regions they produce"
+          },
+          {
+            "label": "Drag tiles to trays",
+            "action": "collects tiles, allowed only when the tray already holds that kind"
+          },
+          {
+            "label": "Combine tray",
+            "action": "collapses a tray into one term whose coefficient is the tile count"
+          },
+          {
+            "label": "Show or hide tiles",
+            "action": "switches between the tile view and the expression only view"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the expansion or the missing region and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The rectangle, the tiles, the trays, the expression, every control, no score and no question. Sides x plus 3 and x plus 2 with the rectangle filled and every tile draggable.",
+        "animation": "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A square tile is x squared, a strip tile is x, and a unit tile is 1. A tray holds only one kind, so the trays read directly as the terms of the answer.",
+      "statement": "Multiplying two binomials means every term of the first must meet every term of the second, which gives four regions in the rectangle. Collecting them means putting tiles of the same kind together, and tiles of different kinds cannot be added because they are different sizes, which is exactly what like terms means.",
+      "prerequisites": [
+        "the distributive rule as an area split",
+        "the meaning of a term and a coefficient"
+      ],
+      "misconceptions": [
+        "Only the first and last terms multiplied, so two of the four regions are missing.",
+        "Unlike terms added, so an x tile and a unit tile are combined, and sign errors with negative tiles."
+      ],
+      "why_it_is_true": "The rectangle has both sides split, so it has two by two regions and each is one term of the first side times one term of the second. Missing any of the four leaves a visible hole in the rectangle. A strip tile and a unit tile have different areas and cannot be stacked into one slot, so they cannot be collected together, which is why an x term and a constant stay separate in the answer.",
+      "worked_numbers": [
+        "x plus 3 times x plus 2 gives one square, five strips and six units, so x squared plus 5x plus 6.",
+        "The two strip regions are 3x and 2x, and they collect because they are the same kind of tile.",
+        "The units region is 3 times 2, which is 6, and it cannot join the strips."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A garden bed of length x plus 3 metres and breadth x plus 2 metres, paved in four patches",
+        "A hall lengthened on one wall and widened on the next, costed as four separate floor pieces",
+        "A rectangular field whose two sides each rise by a small amount, measured piece by piece"
+      ],
+      "textbook": [
+        "The product of 3 plus u and v minus 3, expanded term by term",
+        "The product of 10a plus b and 10c plus d, which is the two digit multiplication written in letters",
+        "The product of 3 minus x and x minus 6, where two regions come out negative",
+        "The product of minus 5a plus b and c plus d, where the first region is negative",
+        "The product of 5 plus z and y plus 9",
+        "A fraction taken over a bracket, as two thirds of the sum of 15 and 6a",
+        "A three term bracket times a two term bracket, giving six regions rather than four"
+      ]
+    },
+    "toolName": "Binomial Tile Multiplier",
+    "placement": {
+      "beat": "Generalise",
+      "where": "After the split rectangle. Splitting both sides at once is the general case that every identity in the chapter is a special instance of."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the piece count",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Fill every region",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Collect by kind",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The four region structure comes from both sides having two terms, not from the numbers being non zero.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Two terms times two terms is four products, so an answer with two terms has visible holes.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Like terms means tiles of the same size, which is why an x term and a constant never join.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A negative term is a cancellation you can count on the tiles, not a sign rule applied at the end.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The number of products is fixed by the number of terms, not by the size of the numbers.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "moveTile": [
+        "square",
+        "strip",
+        "unit"
+      ],
+      "showTiles": [
+        "on",
+        "off"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "collectTray": [
+        "squareTray",
+        "stripTray",
+        "unitTray"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setSideAConstant": {
+          "max": 9,
+          "min": -9,
+          "step": 1,
+          "integer": true
+        },
+        "setSideBConstant": {
+          "max": 9,
+          "min": -9,
+          "step": 1,
+          "integer": true
+        },
+        "setSideACoefficient": {
+          "max": 9,
+          "min": -9,
+          "step": 1,
+          "integer": true
+        },
+        "setSideBCoefficient": {
+          "max": 9,
+          "min": -9,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "rectangleFrame",
+        "squareRegion",
+        "stripRegionTop",
+        "stripRegionSide",
+        "unitBlock",
+        "squareTray",
+        "stripTray",
+        "unitTray",
+        "expressionReadout",
+        "predictionPad"
+      ],
+      "moveTileOutcomes": {
+        "unit": "a unit tile lands in the unit tray; dropped in the strip tray it is refused and the reason is shown",
+        "strip": "an x tile lands in the strip tray and the tray count rises by one",
+        "square": "the x squared tile lands in the square tray and the tray reads one x squared"
+      },
+      "showTilesOutcomes": {
+        "on": "every region is drawn as tiles and can be counted",
+        "off": "the regions keep their labels only, so the expansion has to be written rather than counted"
+      },
+      "collectTrayOutcomes": {
+        "unitTray": "the unit tray closes and contributes the constant term",
+        "stripTray": "the strip tray closes and contributes one x term carrying the total strip count",
+        "squareTray": "the square tray closes and contributes the x squared term"
+      }
+    },
+    "answer_key": {
+      "worked": "Every term of one bracket meets every term of the other, giving four regions, and only tiles of the same kind collect.",
+      "practice": "Computed per item at runtime from the drawn rectangle: the four region expressions and the normalised expanded form after collection.",
+      "precision": "Tiles are typed objects with a kind field, and grading uses symbolic normalisation, so equivalent orderings pass. Exact integer coefficients only.",
+      "ground_truth": "regions(sideA, sideB) = the four products. expanded(regions) = the normalised sum after collecting by kind. sameKind(tileA, tileB) = their kind fields match, which is the only condition for sharing a tray."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A negative term on a side",
+        "tool_behaviour": "Drawn as a differently coloured tile that cancels its positive partner one for one, so a sign is a cancellation rather than a rule."
+      },
+      {
+        "case": "A coefficient of 1",
+        "tool_behaviour": "The tile is still drawn and the coefficient is still written, so the student does not learn that a missing number means nothing is there."
+      },
+      {
+        "case": "A constant of 0 on a side",
+        "tool_behaviour": "Two of the four regions have zero area and are drawn as empty outlines rather than omitted, so the four region structure survives."
+      },
+      {
+        "case": "Unlike tiles dropped in one tray",
+        "tool_behaviour": "The intruder springs back and the tool says the tray holds one kind, which is the like terms rule taught by refusal."
+      },
+      {
+        "case": "More tiles than the cap",
+        "tool_behaviour": "Tile counts are capped at 25 with the cap stated, and above it the region is drawn as a labelled block rather than as individual tiles, so touch dragging stays usable."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 9,
+        "min": -9
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'expand', sideA:object, sideB:object} | {kind:'check_expansion', sideA:object, sideB:object, offered:string} | {kind:'missing_region', sideA:object, sideB:object} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showTiles": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the tile view. Hidden at the last stage so the expansion is done from the expression, with the tiles available on request."
+        },
+        "startingSideA": {
+          "type": "object",
+          "default": "{coefficient: 1, constant: 3}",
+          "description": "The first binomial, as a coefficient of x and a constant."
+        },
+        "startingSideB": {
+          "type": "object",
+          "default": "{coefficient: 1, constant: 2}",
+          "description": "The second binomial, as a coefficient of x and a constant."
+        }
+      }
+    },
+    "constraints": [
+      "Unlike tiles cannot occupy the same tray and spring back with the reason stated, which is the like terms rule enforced by the interface.",
+      "Tiles are typed objects with a kind field, so a tray's contents are always one kind by construction.",
+      "Grading uses symbolic normalisation, so an equivalent ordering of terms passes.",
+      "Tile counts are capped at 25 with the cap stated; above it a region is drawn as a labelled block rather than as individual tiles.",
+      "A negative term is drawn as a differently coloured tile that cancels its positive partner one for one, never as a rule applied afterwards."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The rectangle with its four regions, the tile trays, the expression readout, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: both sides are set and the rectangle is EMPTY. The class commits how many separate pieces it will break into, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Fill: the tiles appear as four distinct regions, one square, two strips and a block of units.",
+          "Collect: tiles travel to trays and a strip refuses to sit with a unit, so the trays read as x squared, 5x and 6."
+        ],
+        "done_when": "Beat 3 has been reached and the trays read the expanded expression. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Sides x plus 3 and x plus 2 with an empty rectangle and empty trays, the predict pad open on 'How many separate pieces will the rectangle break into?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The four region structure comes from both sides having two terms, not from the numbers being non zero.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a zero or missing term means a region is not there at all."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Two terms times two terms is four products, so an answer with two terms has visible holes.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Only the first and last terms multiplied, so two of the four regions are missing."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Like terms means tiles of the same size, which is why an x term and a constant never join.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Unlike terms added, so an x tile and a unit tile are combined."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A negative term is a cancellation you can count on the tiles, not a sign rule applied at the end.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Sign errors with negative tiles, treated as a rule remembered rather than tiles removed."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The number of products is fixed by the number of terms, not by the size of the numbers.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing bigger numbers or negative terms change how many products there are."
+            }
+          ]
+        },
+        "shows": "One worked item: the rectangle, the question, then the tiles, the trays and the expansion together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: x plus 3 times x plus 2, a case with a coefficient above 1, a case with a negative term, a case with a zero constant, and an expression only case.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its two sides already set."
+      },
+      "normal": {
+        "shows": "The rectangle, the tiles, the trays, the expression, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Sides x plus 3 and x plus 2 with the rectangle filled and every tile draggable.",
+        "play_modes": [
+          "FOUR REGION HUNT: set a zero, a one and a negative on the sides and check the rectangle still has four regions.",
+          "CANCELLATION HUNT: find two sides whose strip tiles cancel completely, and say what the middle term becomes.",
+          "REFUSED TRAY: try to drop a unit tile into the strip tray and write down the reason the tool gives you.",
+          "HIDE THE TILES: predict an expansion with the tiles off, then turn them on and check region by region."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Find the middle coefficient of a binomial product by adding the two strip regions"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge an expansion that keeps only the first and last regions"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Find the constant term of a product with one negative side"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide whether two tile counts of different kinds can be collected"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Find the middle coefficient when one side carries a coefficient on x"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State why tiles of different sizes cannot be collected"
+            }
+          ]
+        },
+        "shows": "The item's own rectangle, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the four regions that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, sides set, rectangle empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Set a side coefficient or constant",
+        "feedback": "The region count stays at four whatever the numbers are, which is the structural fact the tool is built on.",
+        "response": "The rectangle resizes and the four regions are recomputed."
+      },
+      {
+        "trigger": "Drag a tile to a tray",
+        "feedback": "A refusal states that a tray holds one kind, so like terms is learnt from the constraint rather than from a definition.",
+        "response": "It settles if the tray holds its kind, and springs back if not."
+      },
+      {
+        "trigger": "Combine tray",
+        "feedback": "The coefficient is the tile count, so a collected term is visibly a count of equal pieces.",
+        "response": "The tiles in a tray collapse into one term with its coefficient."
+      },
+      {
+        "trigger": "Introduce a negative term",
+        "feedback": "The cancellation is drawn pair by pair, so a sign error becomes a miscount rather than a forgotten rule.",
+        "response": "Differently coloured tiles appear and cancel their positive partners one for one."
+      },
+      {
+        "trigger": "Hide the tiles",
+        "feedback": "The tile view stays available on request, so the scaffold fades without being removed.",
+        "response": "Only the two side expressions and the answer boxes remain."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "sideA",
+        "sideB",
+        "regions",
+        "tiles",
+        "trays",
+        "collectedTerms",
+        "expandedExpression",
+        "showTiles",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setSides(a, b)",
+          "fillTiles()",
+          "moveTile(kind, tray)",
+          "collectTray(tray)",
+          "showTiles(on)",
+          "clearTrays()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example trying to put a strip tile in the unit tray when a child claims they combine."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setSides(a, b)",
+        "fillTiles()",
+        "moveTile(kind, tray)",
+        "collectTray(tray)",
+        "showTiles(on)",
+        "clearTrays()",
+        "predict(count)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Binomial Tile Multiplier",
+      "learn": "Learn · Binomial Tile Multiplier",
+      "normal": "Free Play · Binomial Tile Multiplier",
+      "practice": "Practice · Binomial Tile Multiplier"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S4.T4.C28.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student multiplies two binomials by building the full four tile rectangle and collecting like terms, and says why an x tile cannot join a unit tile.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Both sides are still split into two terms, so the rectangle still has four regions.",
+              "The square region is x times x, which is x squared.",
+              "One strip region is 4 times x, which is 4x.",
+              "The other strip region is x times 0, which has no area.",
+              "The units region is 4 times 0, which also has no area.",
+              "Two regions are drawn as empty outlines rather than removed."
+            ],
+            "answer": "Four regions, two of them empty, giving x squared plus 4x",
+            "method": "Count the regions when one side has a constant of zero",
+            "category": "Edge Case",
+            "question": "One side is set to x plus 4 and the other to x plus 0. How many regions does the rectangle have, and what is the product?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Count the regions when one side has a constant of zero",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The four region structure comes from both sides having two terms, not from the numbers being non zero.",
+            "difficulty": "Easy",
+            "misconception": "Believing a zero or missing term means a region is not there at all.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Every term of one side has to meet every term of the other.",
+              "That gives four regions, and the student has kept two.",
+              "One missing strip region is 6 times x, which is 6x.",
+              "The other missing strip region is 5 times x, which is 5x.",
+              "6 plus 5 is 11.",
+              "So the answer is short by 11x, a hole you can see in the rectangle."
+            ],
+            "answer": "The two strip regions 6x and 5x, a total of 11x",
+            "method": "Name the regions left out when only the first and last terms are multiplied",
+            "category": "Conceptual",
+            "question": "A student multiplies x plus 6 and x plus 5 and writes x squared plus 30. Which regions are missing, and what do they come to?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Name the regions left out when only the first and last terms are multiplied",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Two terms times two terms is four products, so an answer with two terms has visible holes.",
+            "difficulty": "Medium",
+            "misconception": "Only the first and last terms multiplied, so two of the four regions are missing.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "A strip tile has area x and a unit tile has area 1.",
+              "They are different sizes, so they do not stack into one slot.",
+              "Counting 7 and 12 together would be counting two different things as one.",
+              "So the answer keeps 7x and 12 as separate terms."
+            ],
+            "answer": "Because a strip and a unit are different sizes, so 7x and 12 stay separate",
+            "method": "Explain why a tray refuses to hold two different kinds of tile",
+            "category": "Edge Case",
+            "question": "The trays hold 7 strip tiles and 12 unit tiles. A student tries to write the answer as 19x. Why does the tray refuse them both?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Explain why a tray refuses to hold two different kinds of tile",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Like terms means tiles of the same size, which is why an x term and a constant never join.",
+            "difficulty": "Medium",
+            "misconception": "Unlike terms added, so an x tile and a unit tile are combined.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The square region is x times x, which is x squared.",
+              "One strip region is 7 strips and the other is 3 negative strips.",
+              "Each negative strip cancels one positive strip.",
+              "7 minus 3 leaves 4 strips, so the middle term is 4x.",
+              "7 times 3 is 21.",
+              "One side of the units region is negative, so that region is minus 21."
+            ],
+            "answer": "Three of the seven strips cancel, giving x squared plus 4x minus 21",
+            "method": "Work out a product with a negative term by cancelling tiles one for one",
+            "category": "Edge Case",
+            "question": "The sides are x plus 7 and x minus 3. Which tiles cancel, and what is the expansion?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Work out a product with a negative term by cancelling tiles one for one",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A negative term is a cancellation you can count on the tiles, not a sign rule applied at the end.",
+            "difficulty": "Hard",
+            "misconception": "Sign errors with negative tiles, treated as a rule remembered rather than tiles removed.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "One side is split into two terms, so the rectangle is cut once across.",
+              "The other side is split into two terms, so it is cut once down.",
+              "Two cuts at right angles make two rows of two.",
+              "2 times 2 is 4.",
+              "No step in that used the size of any number, so the count never changes."
+            ],
+            "answer": "Four, because each of the two terms on one side meets each of the two on the other",
+            "method": "Justify why the region count is always four whatever the numbers are",
+            "category": "Conceptual",
+            "question": "Both sides carry letters instead of numbers. Why does the rectangle always break into exactly four regions?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Justify why the region count is always four whatever the numbers are",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The number of products is fixed by the number of terms, not by the size of the numbers.",
+            "difficulty": "Hard",
+            "misconception": "Believing bigger numbers or negative terms change how many products there are.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The two strip regions are 3x and 5x.",
+              "3 plus 5 is 8.",
+              "So the middle term is 8x."
+            ],
+            "question": "The rectangle has sides x plus 3 and x plus 5. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the middle coefficient of a binomial product by adding the two strip regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The two strip regions are 2x and 7x.",
+              "2 plus 7 is 9.",
+              "So the middle term is 9x."
+            ],
+            "question": "The rectangle has sides x plus 2 and x plus 7. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the middle coefficient of a binomial product by adding the two strip regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The two strip regions are 4x and 6x.",
+              "4 plus 6 is 10.",
+              "So the middle term is 10x."
+            ],
+            "question": "The rectangle has sides x plus 4 and x plus 6. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the middle coefficient of a binomial product by adding the two strip regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The two strip regions are x and 8x.",
+              "1 plus 8 is 9.",
+              "So the middle term is 9x."
+            ],
+            "question": "The rectangle has sides x plus 1 and x plus 8. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the middle coefficient of a binomial product by adding the two strip regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The two strip regions are 5x and 9x.",
+              "5 plus 9 is 14.",
+              "So the middle term is 14x."
+            ],
+            "question": "The rectangle has sides x plus 5 and x plus 9. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Find the middle coefficient of a binomial product by adding the two strip regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 30,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 14,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "14"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The rectangle has four regions, not two.",
+              "The square region is x squared.",
+              "The two strip regions are 2x and 5x.",
+              "2 plus 5 is 7.",
+              "2 times 5 is 10.",
+              "So the expansion is x squared plus 7x plus 10."
+            ],
+            "question": "A student multiplies x plus 2 and x plus 5 and writes x squared plus 10. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an expansion that keeps only the first and last regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is wrong: the two strip regions 2x and 5x are missing, a total of 7x."
+                },
+                {
+                  "id": "B",
+                  "text": "It is right, because only the first terms and the last terms are multiplied.",
+                  "misconception": "Multiplying only the first and last terms, so two of the four regions are missing."
+                },
+                {
+                  "id": "C",
+                  "text": "It is wrong, because the constant should be 7 rather than 10.",
+                  "misconception": "Swapping the roles of the sum and the product of the two constants."
+                },
+                {
+                  "id": "D",
+                  "text": "It is right, because the two strip regions cancel each other out.",
+                  "misconception": "Believing the two rectangle regions cancel instead of collecting."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It is wrong: the two strip regions 2x and 5x are missing, a total of 7x."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The rectangle has four regions, not two.",
+              "The square region is x squared.",
+              "The two strip regions are 3x and 4x.",
+              "3 plus 4 is 7.",
+              "3 times 4 is 12.",
+              "So the expansion is x squared plus 7x plus 12."
+            ],
+            "question": "A student multiplies x plus 3 and x plus 4 and writes x squared plus 12. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an expansion that keeps only the first and last regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is right, because only the first terms and the last terms are multiplied.",
+                  "misconception": "Multiplying only the first and last terms, so two of the four regions are missing."
+                },
+                {
+                  "id": "B",
+                  "text": "It is wrong: the two strip regions 3x and 4x are missing, a total of 7x."
+                },
+                {
+                  "id": "C",
+                  "text": "It is wrong, because the constant should be 7 rather than 12.",
+                  "misconception": "Swapping the roles of the sum and the product of the two constants."
+                },
+                {
+                  "id": "D",
+                  "text": "It is right, because the two strip regions cancel each other out.",
+                  "misconception": "Believing the two rectangle regions cancel instead of collecting."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "It is wrong: the two strip regions 3x and 4x are missing, a total of 7x."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The rectangle has four regions, not two.",
+              "The square region is x squared.",
+              "The two strip regions are 6x and 2x.",
+              "6 plus 2 is 8.",
+              "6 times 2 is 12.",
+              "So the expansion is x squared plus 8x plus 12."
+            ],
+            "question": "A student multiplies x plus 6 and x plus 2 and writes x squared plus 12. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an expansion that keeps only the first and last regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is right, because only the first terms and the last terms are multiplied.",
+                  "misconception": "Multiplying only the first and last terms, so two of the four regions are missing."
+                },
+                {
+                  "id": "B",
+                  "text": "It is wrong, because the constant should be 8 rather than 12.",
+                  "misconception": "Swapping the roles of the sum and the product of the two constants."
+                },
+                {
+                  "id": "C",
+                  "text": "It is wrong: the two strip regions 6x and 2x are missing, a total of 8x."
+                },
+                {
+                  "id": "D",
+                  "text": "It is right, because the two strip regions cancel each other out.",
+                  "misconception": "Believing the two rectangle regions cancel instead of collecting."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "It is wrong: the two strip regions 6x and 2x are missing, a total of 8x."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The rectangle has four regions, not two.",
+              "The square region is x squared.",
+              "The two strip regions are 4x and 7x.",
+              "4 plus 7 is 11.",
+              "4 times 7 is 28.",
+              "So the expansion is x squared plus 11x plus 28."
+            ],
+            "question": "A student multiplies x plus 4 and x plus 7 and writes x squared plus 28. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an expansion that keeps only the first and last regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It is right, because only the first terms and the last terms are multiplied.",
+                  "misconception": "Multiplying only the first and last terms, so two of the four regions are missing."
+                },
+                {
+                  "id": "B",
+                  "text": "It is wrong, because the constant should be 11 rather than 28.",
+                  "misconception": "Swapping the roles of the sum and the product of the two constants."
+                },
+                {
+                  "id": "C",
+                  "text": "It is right, because the two strip regions cancel each other out.",
+                  "misconception": "Believing the two rectangle regions cancel instead of collecting."
+                },
+                {
+                  "id": "D",
+                  "text": "It is wrong: the two strip regions 4x and 7x are missing, a total of 11x."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "It is wrong: the two strip regions 4x and 7x are missing, a total of 11x."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The rectangle has four regions, not two.",
+              "The square region is x squared.",
+              "The two strip regions are 3x and 8x.",
+              "3 plus 8 is 11.",
+              "3 times 8 is 24.",
+              "So the expansion is x squared plus 11x plus 24."
+            ],
+            "question": "Multiplying x plus 3 and x plus 8 gives x squared plus 24, because only the first terms and the last terms need multiplying.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge an expansion that keeps only the first and last regions"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is x squared plus 11x plus 24"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The units region is 3 on one side and 4 on the other, with one side negative.",
+              "3 times 4 is 12.",
+              "One side of that region is negative, so the constant term is minus 12."
+            ],
+            "question": "What is the constant term in the expansion of x plus 3 and x minus 4?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the constant term of a product with one negative side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": -12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "-12"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The units region is 5 on one side and 2 on the other, with one side negative.",
+              "5 times 2 is 10.",
+              "One side of that region is negative, so the constant term is minus 10."
+            ],
+            "question": "What is the constant term in the expansion of x plus 5 and x minus 2?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the constant term of a product with one negative side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": -10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "-10"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The units region is 6 on one side and 7 on the other, with one side negative.",
+              "6 times 7 is 42.",
+              "One side of that region is negative, so the constant term is minus 42."
+            ],
+            "question": "What is the constant term in the expansion of x plus 6 and x minus 7?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the constant term of a product with one negative side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": -42,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "-42"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The units region is 2 on one side and 9 on the other, with one side negative.",
+              "2 times 9 is 18.",
+              "One side of that region is negative, so the constant term is minus 18."
+            ],
+            "question": "What is the constant term in the expansion of x plus 2 and x minus 9?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the constant term of a product with one negative side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": -18,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "-18"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "There are 4 positive strips and 9 negative strips.",
+              "9 minus 4 is 5.",
+              "So 5 negative strips are left, and the middle term is minus 5x.",
+              "4 times 9 is 36.",
+              "One side of the units region is negative, so the constant is minus 36."
+            ],
+            "question": "The expansion of x plus 4 times x minus 9 is x squared minus 5x minus ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Find the constant term of a product with one negative side"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "36"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "36"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "A strip tile has area x and a unit tile has area 1.",
+              "Tiles of different sizes cannot be stacked into one slot.",
+              "So the two counts stay in their own trays.",
+              "The answer keeps 7x and 12 as separate terms."
+            ],
+            "question": "A tray holds 7 strip tiles and 12 unit tiles, so they collect into the single term 19x.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether two tile counts of different kinds can be collected"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: 7x and 12 stay separate"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "A strip tile has area x and a unit tile has area 1.",
+              "Tiles of different sizes cannot be stacked into one slot.",
+              "So the two counts stay in their own trays.",
+              "The answer keeps 5x and 8 as separate terms."
+            ],
+            "question": "A tray holds 5 strip tiles and 8 unit tiles, so they collect into the single term 13x.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether two tile counts of different kinds can be collected"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: 5x and 8 stay separate"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A strip tile has area x and a unit tile has area 1.",
+              "Tiles of different sizes cannot be stacked into one slot.",
+              "So the two counts stay in their own trays.",
+              "The answer keeps 9x and 4 as separate terms."
+            ],
+            "question": "A tray holds 9 strip tiles and 4 unit tiles, so they collect into the single term 13x.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether two tile counts of different kinds can be collected"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: 9x and 4 stay separate"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "A strip tile has area x and a unit tile has area 1.",
+              "Tiles of different sizes cannot be stacked into one slot.",
+              "So the two counts stay in their own trays.",
+              "The answer keeps 6x and 11 as separate terms."
+            ],
+            "question": "Why can 6 strip tiles and 11 unit tiles not be collected into one term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether two tile counts of different kinds can be collected"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because a tray is capped at 25 tiles.",
+                  "misconception": "Reading a display cap as a mathematical rule."
+                },
+                {
+                  "id": "B",
+                  "text": "Because 6 and 11 have no common factor.",
+                  "misconception": "Looking for a common factor instead of a common tile kind."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the strips came from a different side of the rectangle.",
+                  "misconception": "Attributing the rule to where the tiles came from rather than to their size."
+                },
+                {
+                  "id": "D",
+                  "text": "Because a strip has area x and a unit has area 1, so they are different sizes."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because a strip has area x and a unit has area 1, so they are different sizes."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "A strip tile has area x and a unit tile has area 1.",
+              "Tiles of different sizes cannot be stacked into one slot.",
+              "So the two counts stay in their own trays.",
+              "The answer keeps 3x and 10 as separate terms."
+            ],
+            "question": "Why can 3 strip tiles and 10 unit tiles not be collected into one term?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide whether two tile counts of different kinds can be collected"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because a strip has area x and a unit has area 1, so they are different sizes."
+                },
+                {
+                  "id": "B",
+                  "text": "Because a tray is capped at 25 tiles.",
+                  "misconception": "Reading a display cap as a mathematical rule."
+                },
+                {
+                  "id": "C",
+                  "text": "Because 3 and 10 have no common factor.",
+                  "misconception": "Looking for a common factor instead of a common tile kind."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the strips came from a different side of the rectangle.",
+                  "misconception": "Attributing the rule to where the tiles came from rather than to their size."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Because a strip has area x and a unit has area 1, so they are different sizes."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "One strip region is 2 times 5 lots of x.",
+              "2 times 5 is 10.",
+              "The other strip region is 3x.",
+              "10 plus 3 is 13."
+            ],
+            "question": "The rectangle has sides 2x plus 3 and x plus 5. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the middle coefficient when one side carries a coefficient on x"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 13,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "13"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "One strip region is 3 times 2 lots of x.",
+              "3 times 2 is 6.",
+              "The other strip region is 4x.",
+              "6 plus 4 is 10."
+            ],
+            "question": "The rectangle has sides 3x plus 4 and x plus 2. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the middle coefficient when one side carries a coefficient on x"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "One strip region is 5 times 6 lots of x.",
+              "5 times 6 is 30.",
+              "The other strip region is x.",
+              "30 plus 1 is 31."
+            ],
+            "question": "The rectangle has sides 5x plus 1 and x plus 6. What is the coefficient of x in the expansion?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the middle coefficient when one side carries a coefficient on x"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 31,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "31"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "3 plus 5 is 8.",
+              "2 plus 9 is 11.",
+              "6 plus 1 is 7.",
+              "4 plus 6 is 10."
+            ],
+            "question": "Put these products in order of the coefficient of x in their expansion, smallest first: x plus 3 times x plus 5, x plus 2 times x plus 9, x plus 6 times x plus 1, x plus 4 times x plus 6.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the middle coefficient when one side carries a coefficient on x"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "x plus 6 times x plus 1",
+                  "x plus 3 times x plus 5",
+                  "x plus 4 times x plus 6",
+                  "x plus 2 times x plus 9"
+                ]
+              }
+            },
+            "final_answer": "x plus 6 times x plus 1, x plus 3 times x plus 5, x plus 4 times x plus 6, x plus 2 times x plus 9"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "2 plus 4 is 6.",
+              "5 plus 8 is 13.",
+              "3 plus 6 is 9.",
+              "7 plus 4 is 11."
+            ],
+            "question": "Put these products in order of the coefficient of x in their expansion, smallest first: x plus 2 times x plus 4, x plus 5 times x plus 8, x plus 3 times x plus 6, x plus 7 times x plus 4.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find the middle coefficient when one side carries a coefficient on x"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "x plus 2 times x plus 4",
+                  "x plus 3 times x plus 6",
+                  "x plus 7 times x plus 4",
+                  "x plus 5 times x plus 8"
+                ]
+              }
+            },
+            "final_answer": "x plus 2 times x plus 4, x plus 3 times x plus 6, x plus 7 times x plus 4, x plus 5 times x plus 8"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Every term of one side meets every term of the other, which is four products.",
+              "A strip tile has area x and a unit tile has area 1.",
+              "Only tiles of the same size can be collected into one term."
+            ],
+            "question": "In one sentence, say why an x term and a constant term cannot be added together.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why tiles of different sizes cannot be collected"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "they are different sizes",
+                  "a strip has area x and a unit has area 1",
+                  "tiles of different sizes cannot be collected"
+                ]
+              }
+            },
+            "final_answer": "Because they are different sizes, so they are not the same kind of tile"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Every term of one side meets every term of the other, which is four products.",
+              "A strip tile has area x and a unit tile has area 1.",
+              "Only tiles of the same size can be collected into one term."
+            ],
+            "question": "A classmate collects 5x and 8 into 13x. Say what is wrong with that, in terms of the tiles.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why tiles of different sizes cannot be collected"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "they are different sizes",
+                  "a strip has area x and a unit has area 1",
+                  "tiles of different sizes cannot be collected"
+                ]
+              }
+            },
+            "final_answer": "Because they are different sizes, so they are not the same kind of tile"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Every term of one side meets every term of the other, which is four products.",
+              "A strip tile has area x and a unit tile has area 1.",
+              "Only tiles of the same size can be collected into one term."
+            ],
+            "question": "Complete the sentence: a strip tile and a unit tile cannot be collected because ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why tiles of different sizes cannot be collected"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "they are different sizes",
+                  "a strip has area x and a unit has area 1",
+                  "tiles of different sizes cannot be collected"
+                ]
+              }
+            },
+            "final_answer": "Because they are different sizes, so they are not the same kind of tile"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Every term of one side meets every term of the other, which is four products.",
+              "A strip tile has area x and a unit tile has area 1.",
+              "Only tiles of the same size can be collected into one term."
+            ],
+            "question": "Which of these are true of the four region rectangle? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why tiles of different sizes cannot be collected"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a negative term removes one of the four regions",
+                  "misconception": "Believing a sign changes how many products there are."
+                },
+                {
+                  "id": "B",
+                  "text": "the strip regions and the units region collect into one term",
+                  "misconception": "Unlike terms added, so an x tile is combined with a unit tile."
+                },
+                {
+                  "id": "C",
+                  "text": "there are four regions whatever the numbers are"
+                },
+                {
+                  "id": "D",
+                  "text": "the two strip regions collect because they are the same kind"
+                },
+                {
+                  "id": "E",
+                  "text": "the units region is the product of the two constants"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "there are four regions whatever the numbers are; the two strip regions collect because they are the same kind; the units region is the product of the two constants"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Every term of one side meets every term of the other, which is four products.",
+              "A strip tile has area x and a unit tile has area 1.",
+              "Only tiles of the same size can be collected into one term."
+            ],
+            "question": "Which of these explain why an x term and a constant stay separate? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why tiles of different sizes cannot be collected"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "one of them came from a negative side",
+                  "misconception": "Attributing the rule to signs rather than to tile size."
+                },
+                {
+                  "id": "B",
+                  "text": "a strip tile and a unit tile have different areas"
+                },
+                {
+                  "id": "C",
+                  "text": "one tray holds one kind of tile"
+                },
+                {
+                  "id": "D",
+                  "text": "counting them together would count two different sizes as one"
+                },
+                {
+                  "id": "E",
+                  "text": "their coefficients have no common factor",
+                  "misconception": "Looking for a common factor instead of a common tile kind."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a strip tile and a unit tile have different areas; one tray holds one kind of tile; counting them together would count two different sizes as one"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "changes the two binomials and the four regions they produce",
+        "control": "Set each side's coefficient and constant"
+      },
+      {
+        "effect": "collects tiles, allowed only when the tray already holds that kind",
+        "control": "Drag tiles to trays"
+      },
+      {
+        "effect": "collapses a tray into one term whose coefficient is the tile count",
+        "control": "Combine tray"
+      },
+      {
+        "effect": "switches between the tile view and the expression only view",
+        "control": "Show or hide tiles"
+      },
+      {
+        "effect": "checks the expansion or the missing region and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the expanded expression while a prediction is still open, and never let unlike tiles share a tray. A mixed tray would render the misconception as an allowed move.",
+      "scene": "A rectangle divided into four regions by both sides being split, filled with a large square tile, two strip tiles and a block of unit tiles, each kind in its own colour. Collection trays sit beneath, one per kind, each labelled with the term it holds.",
+      "layout": "Rectangle fills the upper main panel, trays in a row beneath, expression readout under those. On a 390 px frame the trays wrap to two rows and every tile keeps a 44 px hit target.",
+      "readouts": [
+        "Both side expressions, always on screen",
+        "How many tiles of each kind are in play and how many are collected",
+        "The expanded expression, built from the trays once collection has started"
+      ],
+      "animations": [
+        "Fill: the four regions tile in turn, largest first, so the structure of four products is seen before any counting.",
+        "Tray reject: an unlike tile shakes and springs back over 200 ms with the reason stated, so the rule is felt at the point of the attempt.",
+        "Cancellation: a negative tile and its positive partner fade together over 200 ms, so a sign is a pairing off rather than a symbol change."
+      ],
+      "scale_rule": "Tile size is derived from the panel width and the tile count so every tile keeps a 44 px hit target; above 25 tiles a region becomes a labelled block rather than individual tiles."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The four regions have to be seen filling before the expansion is written, or the middle term looks like an extra step somebody added rather than two regions of the same tile"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Multiplying two binomials gives four regions, one for each pair of terms",
+      "The two strip regions carry the same tile, so they collect into a single x term",
+      "A strip tile and a unit tile have different areas, so they can never be collected together"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read both binomials out of the question text as a coefficient and a constant each, and set the sides without filling the rectangle. If the question offers an expansion to check, load it separately from the sides. The rectangle drawn must carry every term the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "sideA and sideB, the two binomials",
+        "showTiles, off when the question is expression only",
+        "the offered expansion, when the question asks for a check"
+      ],
+      "sceneless_rule": "A general claim with no binomials in it ('why can an x term not be added to a number?') has nothing to tile. Render an authored, self consistent case that exhibits the claim, in this tool a strip tile beside a unit tile at their true relative sizes with the tray refusing to take both, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "sideA",
+        "type": "object",
+        "range": "coefficient and constant, each minus 9 to 9",
+        "affects": "one side of the rectangle and two of the four regions",
+        "default": {
+          "constant": 3,
+          "coefficient": 1
+        }
+      },
+      {
+        "name": "sideB",
+        "type": "object",
+        "range": "coefficient and constant, each minus 9 to 9",
+        "affects": "the other side and the other two regions",
+        "default": {
+          "constant": 2,
+          "coefficient": 1
+        }
+      },
+      {
+        "name": "showTiles",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the tile view is drawn",
+        "default": true
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast the regions fill in turn",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S4.T4.C28",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read both side expressions and predict how many regions the rectangle will have. 2. Fill the rectangle and name each region from its own two sides. 3. Drag every tile into the tray for its kind. 4. Try a unit tile in the strip tray and read the reason it is refused. 5. Combine each tray and read the expansion off the three trays. 6. Set a negative term on one side and say which region changes colour. 7. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M2.S4.T4.C28.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S4.T4.C28.2D1', toolKey: 'binomial_tile_multiplier' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S4.T4.C28.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

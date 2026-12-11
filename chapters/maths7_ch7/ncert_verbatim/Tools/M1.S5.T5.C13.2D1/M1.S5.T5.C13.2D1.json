@@ -1,0 +1,144 @@
+{
+  "id": "M1.S5.T5.C13.2D1",
+  "type": "2d_tool",
+  "title": "Compass Triangle Builder",
+  "context": "Class 7 NCERT Ganita Prakash ch 7 'A Tale of Three Intersecting Lines', section 7.1. A hands-on geometry board: construct an equilateral triangle of side 4 cm with a ruler, a compass and a pencil.",
+  "subtype": "interactive",
+  "tool_id": "tool_compass_triangle_builder",
+  "tool_name": "Compass Triangle Builder",
+  "concept_id": "M1.S5.T5.C13",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Compass Triangle Builder. The challenge: can you construct a triangle in which all three sides are 4 cm long? The child draws the base AB along a ruler with a pencil, puts the compass needle on A, opens the compass to 4 cm against the ruler and swings an arc, moves it to B with the same opening and swings a second arc, taps the point where the arcs cross as C, watches AC and BC being joined and checks the three sides with the ruler. Tapping any other point on an arc shows its distance from A and from B. Next Step, Undo and Reset; English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "tool_id": "tool_compass_triangle_builder",
+    "title": "Compass Triangle Builder",
+    "idea": "Two arcs of the same radius from the two ends of the base cross at the one point (above it) that is the right distance from both ends.",
+    "screen": "A drawing board with a ruler, a pencil and a movable compass; a compact side panel with the five steps and Next Step, Undo, Reset.",
+    "mode": "One guided construction (no modes, no question bank)",
+    "challenges": [
+      "Construct a triangle in which all three sides are 4 cm long."
+    ],
+    "tool_questions": [
+      "Can you construct a triangle in which all three sides are 4 cm long?"
+    ],
+    "student_does": [
+      "Draw AB exactly 4 cm along the ruler.",
+      "Put the compass needle on A and open it to 4 cm.",
+      "Swing an arc from A.",
+      "Move the needle to B without changing the opening and swing a second arc.",
+      "Tap the crossing point as C.",
+      "Check each side with the ruler."
+    ],
+    "hint_ladder": [],
+    "feedback": [
+      "A wrong length or opening is named in centimetres.",
+      "A short arc is asked to be swung further.",
+      "A wrong point shows its distance from A and from B."
+    ],
+    "misconceptions": [
+      "M_ANY_LENGTHS"
+    ],
+    "done_when": "The triangle is joined and the final check shows AB = AC = BC = 4 cm.",
+    "shared_state": [
+      "step",
+      "stage",
+      "baseCm",
+      "openingCm",
+      "arcFromA",
+      "arcFromB",
+      "vertexPicked"
+    ],
+    "regions": [
+      {
+        "id": "board",
+        "role": "drawing board"
+      },
+      {
+        "id": "panel",
+        "role": "steps and controls"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child performs every construction step; nothing is built for them.",
+    "Two arcs of the same radius are drawn because the third corner must be 4 cm from A and also 4 cm from B.",
+    "A tap on one arc away from the crossing shows 4 cm from one end only.",
+    "Next Step blinks until pressed (the house rule for this tool family)."
+  ],
+  "home_concept_id": "M1.S5.T5.C13",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Draw a 4 cm base, draw an arc of radius 4 cm from each end, and join the point where the arcs cross to both ends.",
+  "toolId": "M1.S5.T5.C13.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S5.T5.C13.2D1', toolKey: 'compass_triangle_builder' } once on mount",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } whenever the state changes",
+    "methods": {
+      "getState()": "{ lang, screen: start|play|finish, stage: line|place|open|arcA|moveB|arcB|pick|join|verify, step, index, total, done, baseCm, openingCm, arcFromA, arcFromB, vertexPicked, side, finished, walkthrough }",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "no-op (the tool has no sound)",
+      "start()": "leaves the challenge card",
+      "gotoStep(i)": "0..4; goes back or forward only to a step the child has already reached, otherwise nothing (the tool never constructs for them)",
+      "next()": "the Next Step button (only when the step is done)",
+      "prev()": "previous step",
+      "undo()": "the Undo button",
+      "reset()": "restarts the whole construction; re-arms the terminal event",
+      "finish()": "sends the terminal `finished` event once"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ toolId, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ toolId, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S5.T5.C13.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "pressing Next Step onto the final check screen (or the agent's finish() call); Play again / reset() re-arms it"
+  },
+  "mathFacts": [
+    "An equilateral triangle has all three sides equal.",
+    "Every point on a circle of radius 4 cm about A is 4 cm from A.",
+    "The crossing of the two 4 cm arcs is 4 cm from both A and B, so AB = AC = BC = 4 cm."
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ],
+  "instructionsForStudent": "Draw a 4 cm base, draw an arc of radius 4 cm from each end, and join the point where the arcs cross to both ends.",
+  "teachingNotes": [
+    "The child performs every construction step; nothing is built for them.",
+    "Two arcs of the same radius are drawn because the third corner must be 4 cm from A and also 4 cm from B.",
+    "A tap on one arc away from the crossing shows 4 cm from one end only.",
+    "Next Step blinks until pressed (the house rule for this tool family)."
+  ]
+}

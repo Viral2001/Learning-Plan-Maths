@@ -1,0 +1,775 @@
+{
+  "toolId": "M1.S4.T4.C22.2D1",
+  "toolKey": "tool_supercell_builder",
+  "title": "Supercell Builder",
+  "titleType": "simulation",
+  "subtype": "simulation",
+  "conceptId": "M1.S4.T4.C22",
+  "conceptIds": [
+    "M1.S4.T4.C22"
+  ],
+  "objectiveIds": [
+    "M1.S3.T3"
+  ],
+  "description": "A supercell is a cell whose number is bigger than every number next to it, and a crown sits on every supercell. The intro shows the textbook's two opening rows (43 ... 34 and 200 ... 198) with their coloured cells. Eight levels, in order, covering every question, table and activity of NCERT 3.2. Level 1 (Q1): in the row 6828, 670, 9435, 3780, 3708, 7308, 8000, 5583, 52 the child taps every supercell and presses Check. Level 2 (Q2): the child fills 5346, _, _, 1258, _, _, _, 9635, _ with 4-digit numbers so the crowns sit exactly on the shaded cells 2, 4 and 9 (any valid filling is accepted). Level 3 (Q3, Q4): nine different numbers from 100 to 1000 for as many crowns as possible (5), then the child types how many supercells the table has. Level 4 (Q5): for rows of 2 to 7 cells the child types the most supercells possible; each answer draws a big-small row that proves it and fills a pattern table; then the child picks the method (start with a supercell, then take turns). Level 5 (Q6 to Q9): three reasoned choices on a sample row (can a table have no supercells, is the largest always one, can the smallest be one), then the cards 1 to 9: make 8 lose (Q8), then make 8 lose and 2 win (Q9, possible). Level 6 (more rows, Table 1): the child taps the four neighbours of 8632, then every supercell of Table 1. Level 7 (Try This, Table 2): the child builds each empty cell from the digits 1, 0, 6, 3, 9 so that only the coloured cells win, taps the biggest number, the smallest even number and the smallest number greater than 50,000, then puts the comma after the thousands digit. Level 8 (chapter-end Q1): one swap of two digits makes the four shaded cells of a 3 by 3 grid supercells. A miss never says wrong: it names why, outlines or flashes the cells involved, and the hint ladder climbs. Q10 (make variations) is free play: the child sets the layout (a row of 2 to 9 cells, or a grid of 2 to 4 rows by 2 to 4 columns), types any numbers 1 to 9999 into the cells or presses new numbers for a fresh random fill, and reads the crowns, the supercell count and the most possible for that size live.",
+  "context": "CBSE Class 6, NCERT Ganita Prakash Ch.3 'Number Play', section 3.2 'Supercells' (pp.57-59: the opening tables, Figure it Out Q1-Q10, Table 1 and the Try This Table 2) and the chapter-end Figure it Out Q1 (the 3 by 3 swap). Converted from the self-contained HTML build (_core/core.js + _src/tool_supercell_builder.js) and extended to the full section.",
+  "teachingNotes": [
+    "Intro: the book's opening rows. 79, 29, 34 and 626, 790, 198 are coloured: 626 beats 577 and 345; 198 has one neighbour, 109.",
+    "Level 1 (Q1): 6828, 9435 and 8000. An end cell has only one neighbour: 6828 wins at the left end, 52 cannot.",
+    "Level 2 (Q2): shaded cells 2, 4 and 9 must win and nothing else. The last cell must beat 9635 (e.g. 9636); both neighbours of 1258 must be below it. NCERT's filling: 5346, 5347, 1000, 1258, 1100, 1200, 1300, 9635, 9636.",
+    "Level 3 (Q3, Q4): at most 5 supercells in nine cells (cells 1, 3, 5, 7, 9), e.g. 110, 100, 150, 130, 280, 200, 230, 210, 270; Q4 answer 5.",
+    "Level 4 (Q5): the most for n cells is n/2 when n is even and (n+1)/2 when n is odd: 2, 3, 4, 5, 6, 7 cells give 1, 2, 2, 3, 3, 4. Method: start with a supercell, then small, big, small, big.",
+    "Level 5 (Q6-Q9): no table is without a supercell, because the largest number always wins (Q6, Q7); the smallest never wins (Q7); 8 loses beside 9 (Q8, e.g. 1 2 3 4 5 6 7 9 8); 8 loses and 2 wins with 2, 1, 3, 4, 5, 6, 7, 9, 8 (Q9: possible).",
+    "Level 6 (Table 1): 8632's neighbours are 4580, 8280, 4795 and 1944. The book colours 7500, 9870, 8632 and 6034; 5785 (bottom left) also beats both its neighbours 4580 and 1944, so the rule gives five supercells and the tool says so.",
+    "Level 7 (Table 2): the top left cell must be 96,310. NCERT's filling gives biggest 96,310, smallest even 10,396, smallest above 50,000 60,193; the tool judges each against the child's own table. The child's numbers show bare until the comma step (96,310).",
+    "Level 8 (chapter-end Q1): swapping the 6 and 1 of 62,871 gives 12,876 and crowns the four shaded cells."
+  ],
+  "placement": {
+    "beat": "Explore",
+    "where": "Topic 'Supercells'. A self-paced lab the student plays from Start to the finish card, then free play."
+  },
+  "modes": {
+    "order": [],
+    "note": "NO MODES, by design: intro -> eight levels -> finish card -> free play. There is no ai/learn/practice/normal split, no step dots, no gotoStep and no question bank."
+  },
+  "flow": {
+    "screens": [
+      "intro",
+      "walk",
+      "finish",
+      "free"
+    ],
+    "phases": [
+      {
+        "id": "find",
+        "kind": "find",
+        "layout": "row",
+        "values": [
+          6828,
+          670,
+          9435,
+          3780,
+          3708,
+          7308,
+          8000,
+          5583,
+          52
+        ]
+      },
+      {
+        "id": "pattern",
+        "kind": "pattern",
+        "layout": "row",
+        "values": [
+          5346,
+          null,
+          null,
+          1258,
+          null,
+          null,
+          null,
+          9635,
+          null
+        ],
+        "targets": [
+          1,
+          3,
+          8
+        ],
+        "digits": 4
+      },
+      {
+        "id": "max",
+        "kind": "max",
+        "layout": "row",
+        "cells": 9,
+        "min": 100,
+        "max": 1000,
+        "best": 5,
+        "items": [
+          "maximise (Q3)",
+          "count (Q4)"
+        ]
+      },
+      {
+        "id": "cells",
+        "kind": "cells",
+        "layout": "row",
+        "sizes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "items": [
+          "most for 2..7 cells (Q5), keypad",
+          "method (Q5), choice m1"
+        ]
+      },
+      {
+        "id": "forced",
+        "kind": "forced",
+        "layout": "row",
+        "sample": [
+          4712,
+          1385,
+          6090,
+          8254,
+          2931,
+          7406,
+          5168,
+          3527,
+          9043
+        ],
+        "cards": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "second": 8,
+        "secondSmall": 2,
+        "items": [
+          "q6 choice",
+          "q7a choice",
+          "q7b choice",
+          "q8 cards",
+          "q9 cards"
+        ]
+      },
+      {
+        "id": "rows",
+        "kind": "rows",
+        "layout": "grid",
+        "rows": 4,
+        "cols": 4,
+        "values": [
+          2430,
+          7500,
+          7350,
+          9870,
+          3115,
+          4795,
+          9124,
+          9230,
+          4580,
+          8632,
+          8280,
+          3446,
+          5785,
+          1944,
+          5805,
+          6034
+        ],
+        "focus": 9,
+        "bookColoured": [
+          1,
+          3,
+          9,
+          15
+        ],
+        "items": [
+          "neighbours of 8632",
+          "every supercell"
+        ]
+      },
+      {
+        "id": "table",
+        "kind": "table",
+        "layout": "grid",
+        "rows": 4,
+        "cols": 4,
+        "values": [
+          null,
+          96301,
+          36109,
+          null,
+          null,
+          13609,
+          60319,
+          19306,
+          null,
+          null,
+          60193,
+          null,
+          null,
+          10963,
+          null,
+          null
+        ],
+        "targets": [
+          0,
+          3,
+          6,
+          13,
+          15
+        ],
+        "tiles": [
+          1,
+          0,
+          6,
+          3,
+          9
+        ],
+        "questions": [
+          "biggest",
+          "even",
+          "over",
+          "comma"
+        ]
+      },
+      {
+        "id": "swap",
+        "kind": "swap",
+        "layout": "grid",
+        "rows": 3,
+        "cols": 3,
+        "values": [
+          16200,
+          39344,
+          29765,
+          23609,
+          62871,
+          45306,
+          19381,
+          50319,
+          38408
+        ],
+        "targets": [
+          1,
+          3,
+          5,
+          7
+        ]
+      }
+    ],
+    "rule": "A filled cell is a supercell when it has at least one neighbour, every neighbour is filled, and every neighbour is smaller. Neighbours: left and right in a row; left, right, above and below in a grid. An empty neighbour says nothing yet, so it gives no crown.",
+    "doneWhen": "Levels 1 to 8 are completed, every item in each."
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "layout": "'row<n>' (a row of n cells, n 2 to 9 in free play) | 'grid<r>x<c>' (4x4 on levels 6 and 7, 3x3 on level 8, 2 to 4 by 2 to 4 in free play)",
+      "values": "(number | null)[]: every cell's number in reading order, null for an empty cell",
+      "targets": "number[]: the 0-based cells that must be the supercells (shaded or coloured); [] on level 1 until it is checked, on level 3 until the best is reached, on level 4, and in free play",
+      "crowns": "number[]: the 0-based cells that are supercells AND drawn on screen right now (so [] on level 1 and Table 1 until Check, and on level 2 until its first Check); in free play the number being typed already counts, before enter",
+      "level": "number: 1-based current level (1 to 8)",
+      "checked": "boolean: the current level's table has passed Check",
+      "screen": "'intro' | 'walk' | 'free' (the finish card is walk with done=true)",
+      "phaseDone": "boolean: the current level is met and Next is showing",
+      "done": "boolean: the finish card is showing",
+      "lang": "'en' | 'hi' | 'gu'",
+      "item": "number: 0-based item within the current level (max: 0 maximise, 1 count; cells: 0-5 row sizes, 6 method; forced: 0 Q6, 1 Q7a, 2 Q7b, 3 Q8, 4 Q9; rows: 0 neighbours, 1 all supercells)",
+      "count": "number | null: free play only, how many supercells there are right now (crowns.length); null in the walk, where it would be the answer to the level 3 count question",
+      "most": "number | null: free play only, the most supercells this size can have: ceil(cells / 2); null in the walk, where it would be the answer to the level 4 question",
+      "rows": "number: free play only, rows on screen (1 for a row)",
+      "cols": "number: free play only, columns on screen (the number of cells for a row)"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} on mount; commands sent before it are dropped. It posts to window.parent only when framed."
+    },
+    "windowMethods": [
+      "getState() - returns the sharedState fields",
+      "start() - leaves the intro and opens level 1",
+      "next() - after a level is met, moves to the next level (or the finish card after level 8)",
+      "hint() - prints the next rung of the current level's hint ladder",
+      "reset() - back to the intro, progress cleared",
+      "say(text) - prints one line in the caption bubble",
+      "setLang(lang) - args: lang in validIds.langs; progress is kept",
+      "setParam('muted', value) - silences the sound effects"
+    ]
+  },
+  "studentControls": [
+    {
+      "control": "Start",
+      "effect": "leaves the intro (Enter or space also starts)"
+    },
+    {
+      "control": "Levels 1 and 6: tap a cell",
+      "effect": "marks it (a dashed crown, or a dashed outline for the neighbours of 8632), tap again to unmark; Check judges"
+    },
+    {
+      "control": "Levels 2 and 3: tap an empty cell, then the keypad",
+      "effect": "types a number into it (4 digits on level 2, 100 to 1000 and no repeats on level 3); clear empties the typing, enter puts the number in; a dimmed keypad says 'tap a cell first'"
+    },
+    {
+      "control": "Level 3 count and level 4: the keypad",
+      "effect": "type a count and press enter (or Check on level 3); level 4 shows a proving row and a Next button after each right answer"
+    },
+    {
+      "control": "Levels 4 and 5: tall answer buttons",
+      "effect": "the method (Q5) and Q6, Q7a, Q7b; the first wrong choice says why and the choice can be made again; the second shows the answer (level 4: the right button turns green; level 5: 'The answer: Yes' or 'No' and the next item opens) and closes the question with no tick, sparks or confetti"
+    },
+    {
+      "control": "Level 5 (Q8, Q9): tap a card, then a cell (or drag the card onto a cell)",
+      "effect": "places the card; tapping a placed card's cell sends it back to the tray"
+    },
+    {
+      "control": "Level 7: tap an empty cell, then the digit tiles 1, 0, 6, 3, 9",
+      "effect": "builds a 5-digit number, each digit once, never starting with 0; clear cell empties it; after Check, tap the cell that answers the biggest, smallest even and smallest above 50,000 questions, then pick where the comma goes"
+    },
+    {
+      "control": "Level 8: tap a number, then two of its digits",
+      "effect": "swaps those two digits (one swap only); undo the swap puts the grid back"
+    },
+    {
+      "control": "Check",
+      "effect": "judges the level; a miss flashes a crown on an unshaded cell, outlines the neighbours it beats, or draws an arrow to the neighbour that beats a shaded cell, and prints a hint; two tries, then the answer: the first miss only says why, the second on something the child builds or marks (levels 1, 2, 3, 5 cards, 6, 7 and 8) shows one working example, small at the right end of the task card, and says so, never touching the child's work; the child's own right answer after that is their success"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "appears in the footer once a level is met"
+    },
+    {
+      "control": "Finish card: play again, free play",
+      "effect": "back to the intro, or the sandbox"
+    },
+    {
+      "control": "Free play: Row / Grid",
+      "effect": "switches between a row and a grid; the numbers already typed stay in their cells (reading order when the shape changes), and a table that was complete stays complete with fresh numbers in any new cell"
+    },
+    {
+      "control": "Free play: Cells - / + (row) or Rows - / + and Columns - / + (grid)",
+      "effect": "changes the size at once: a row has 2 to 9 cells, a grid 2 to 4 rows by 2 to 4 columns; a button at its limit is dimmed and, when tapped, the caption says the limit"
+    },
+    {
+      "control": "Free play: tap a cell, then the keypad (or the keyboard)",
+      "effect": "types a number from 1 to 9999 (up to 4 digits; a fifth digit or 0 says the limit); the crowns, the sentence and the count move with every digit, before enter; tapping another cell keeps the typed number"
+    },
+    {
+      "control": "Free play: new numbers",
+      "effect": "fills every cell with a fresh random 3-digit number, none repeated (seeded, never Math.random), and the crowns move at once"
+    },
+    {
+      "control": "Free play: clear all",
+      "effect": "empties every cell (a crown needs every neighbour filled, so none shows)"
+    },
+    {
+      "control": "Free play: live readout",
+      "effect": "the top card says which numbers wear a crown (or why none does) and shows the crown count and the most possible for this size; nothing is judged, no stars, no Check"
+    },
+    {
+      "control": "Free play: back to the start",
+      "effect": "leaves free play for the intro"
+    },
+    {
+      "control": "Header: ? (hint), sound, home",
+      "effect": "hint ladder, sound effects on or off, back to the intro"
+    },
+    {
+      "control": "Step bar / intro step chips",
+      "effect": "tap to jump to any step"
+    },
+    {
+      "control": "Keyboard",
+      "effect": "digits, Backspace, Escape or Delete (clear) and Enter drive the keypad while a cell is selected; Enter moves on after a level; ? asks for a hint"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "phases": [
+      "find",
+      "pattern",
+      "max",
+      "cells",
+      "forced",
+      "rows",
+      "table",
+      "swap"
+    ],
+    "cells": {
+      "row": "cell:0 ... cell:8",
+      "grid4x4": "cell:0 ... cell:15 (levels 6 and 7)",
+      "grid3x3": "cell:0 ... cell:8"
+    },
+    "keypad": [
+      "key:0",
+      "key:1",
+      "key:2",
+      "key:3",
+      "key:4",
+      "key:5",
+      "key:6",
+      "key:7",
+      "key:8",
+      "key:9",
+      "key:clear",
+      "key:enter"
+    ],
+    "cards": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "tiles": [
+      1,
+      0,
+      6,
+      3,
+      9
+    ],
+    "swapDigitPositions": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": [
+      "biggest",
+      "even",
+      "over",
+      "comma"
+    ],
+    "freeLayouts": [
+      "row",
+      "grid"
+    ],
+    "numericDomains": {
+      "pattern": {
+        "min": 1000,
+        "max": 9999,
+        "digits": 4,
+        "integer": true,
+        "note": "no leading 0"
+      },
+      "max": {
+        "min": 100,
+        "max": 1000,
+        "integer": true,
+        "distinct": true
+      },
+      "table": {
+        "digits": 5,
+        "integer": true,
+        "note": "the digits 1, 0, 6, 3 and 9 each once, never starting with 0"
+      },
+      "free": {
+        "min": 1,
+        "max": 9999,
+        "maxDigits": 4,
+        "integer": true,
+        "note": "typed into a cell; 0 and a fifth digit are refused with a caption"
+      },
+      "count": {
+        "min": 0,
+        "maxDigits": 2,
+        "integer": true
+      },
+      "freeCells": {
+        "min": 2,
+        "max": 9,
+        "integer": true,
+        "note": "cells in a row"
+      },
+      "freeRows": {
+        "min": 2,
+        "max": 4,
+        "integer": true
+      },
+      "freeCols": {
+        "min": 2,
+        "max": 4,
+        "integer": true
+      },
+      "freeRandom": {
+        "min": 100,
+        "max": 999,
+        "integer": true,
+        "distinct": true,
+        "note": "new numbers: every cell a fresh 3-digit number, none repeated"
+      }
+    },
+    "choices": {
+      "cells": [
+        "m:m1",
+        "m:m2",
+        "m:m3"
+      ],
+      "forced": [
+        "fq:q6yes",
+        "fq:q6no",
+        "fq:q7aYes",
+        "fq:q7aNo",
+        "fq:q7bYes",
+        "fq:q7bNo"
+      ],
+      "comma": [
+        "comma:9,6310",
+        "comma:96,310",
+        "comma:963,10"
+      ]
+    },
+    "buttons": [
+      "v:check",
+      "cells:next",
+      "tiles:clear",
+      "sw:undo",
+      "free:clear",
+      "free:new",
+      "fp:cells:m",
+      "fp:cells:p",
+      "fp:rows:m",
+      "fp:rows:p",
+      "fp:cols:m",
+      "fp:cols:p",
+      "freelay:row",
+      "freelay:grid"
+    ],
+    "freeSizes": {
+      "row": {
+        "cells": {
+          "min": 2,
+          "max": 9
+        }
+      },
+      "grid": {
+        "rows": {
+          "min": 2,
+          "max": 4
+        },
+        "cols": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    }
+  },
+  "answerKey": {
+    "rule": "A supercell is bigger than every neighbour it has (left and right in a row; left, right, above and below in a grid). An end or corner cell has fewer neighbours.",
+    "find": "The supercells are 6828, 9435 and 8000 (cells 1, 3 and 7; 0-based [0, 2, 6]).",
+    "pattern": "Crowns exactly on cells 2, 4 and 9 (0-based [1, 3, 8]), e.g. 5346, 5347, 1000, 1258, 1100, 1200, 1300, 9635, 9636: the last cell must beat 9635, both neighbours of 1258 must be below 1258, cell 2 must beat 5346.",
+    "max": "Q3: 5 is the most: supercells on cells 1, 3, 5, 7 and 9, e.g. 110, 100, 150, 130, 280, 200, 230, 210, 270 (NCERT's example; crowns [0, 2, 4, 6, 8]). Q4: 5 (the tool checks the typed count against the crowns of the child's own table).",
+    "forced": "Q6: No (fq:q6no), the largest number is always a supercell. Q7: the largest is always a supercell (fq:q7aYes); the smallest never is (fq:q7bNo). Q8: any placement where 9 is beside 8, e.g. 1 2 3 4 5 6 7 9 8. Q9: possible, e.g. 2 1 3 4 5 6 7 9 8 (8 beside 9, 2 at an end beside 1); checked by the condition, not one arrangement.",
+    "table": "Crowns exactly on [0, 3, 6, 13, 15]; the top left cell must be 96,310. The textbook filling: 96310, 96301, 36109, 39160 / 96103, 13609, 60319, 19306 / 13906, 10396, 60193, 60931 / 10369, 10963, 10936, 69031. For that filling the questions answer 96,310 (biggest), 10,396 (smallest even) and 60,193 (smallest above 50,000); the tool judges each against the child's own table. Commas: 96,310 (comma after the thousands digit; option comma:96,310).",
+    "swap": "Swap the 6 and the 1 in 62,871 (the centre, digit positions 0 and 4): 12,876 makes the four shaded cells [1, 3, 5, 7] the supercells. It is the only winning swap.",
+    "cells": "Q5: most supercells = n/2 for even n, (n+1)/2 for odd n: 2->1, 3->2, 4->2, 5->3, 6->3, 7->4. Method: m1, start with a supercell in the first cell, then alternate small and big.",
+    "rows": "Table 1: neighbours of 8632 = 4580, 8280, 4795, 1944 (cells [8, 10, 5, 13]). Supercells by the rule = 7500, 9870, 8632, 6034 (coloured in the book) and 5785 (beats 4580 and 1944; the book leaves it uncoloured): cells [1, 3, 9, 12, 15]."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "comparison": "exact integer equality"
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool has mounted",
+      "detail": "{ toolId, toolKey }"
+    },
+    {
+      "name": "phase_start",
+      "when": "a level opens",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "phase_done",
+      "when": "a level is met (progress only, NOT terminal)",
+      "detail": "{ phase } (1-based)"
+    },
+    {
+      "name": "finished",
+      "when": "the finish card opens after level 8",
+      "detail": "{ toolId, mediaId, doneId, score, maxScore, correctFirstTry, itemsAnswered, stars }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S4.T4.C22.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "reaching the finish card after level 8; emitted at most once per mount, even after play again"
+  },
+  "mathFacts": [
+    "A supercell is bigger than every one of its neighbours; in a row a cell's neighbours are the cells right beside it, in a grid they are left, right, above and below.",
+    "The largest number in a table is always a supercell and the smallest never is, but the second largest can lose and the second smallest can win.",
+    "Two neighbours cannot both be supercells: one of the pair is the bigger.",
+    "A row of nine cells holds at most 5 supercells: every other cell, starting and ending with one.",
+    "The most supercells in a row of n cells is n/2 for even n and (n+1)/2 for odd n.",
+    "In Table 1, 8632 beats all four neighbours 4580, 8280, 4795 and 1944; 5785 is also a supercell though the book leaves it uncoloured.",
+    "The biggest 5-digit number made from 1, 0, 6, 3 and 9 is 96,310, and it is the only one bigger than 96,301.",
+    "In the 3 by 3 grid, swapping the 6 and the 1 of 62,871 gives 12,876 and makes the four edge-middle cells supercells."
+  ],
+  "notes": [
+    "Converted from output/maths/std6/cbse_eng_maths6_ch3_new/M1.S4.T4.C22.2D1/M1.S4.T4.C22.2D1.html (built from _core/core.js + _src/tool_supercell_builder.js + .data.json). The core and the tool are that page's own code, pasted verbatim inside createLab() so every mount is its own instance, and run on a React-owned <svg>; the layout, colours, type tokens, controls, sounds, hints, stars, finish card and free play are unchanged.",
+    "Speech was removed (the user's decision): no speech synthesis and no voice toggle; every line is still printed in the caption bubble at the original's silent pace (a queued line follows after 900 + 55 ms per character). The header holds three buttons, hint, sound and home, right-aligned at x 1380, 1460, 1540; the caption bubble is no longer tappable and space no longer repeats a line. With the voice button gone the header's phase title has 80 more units, so the level 6 title now shows at the label size instead of micro.",
+    "Embedded font: the DejaVu Sans subset the HTML page used, as a data: URI, so measured widths match; Hindi and Gujarati fall through to Noto Sans Devanagari / Noto Sans Gujarati.",
+    "Every visible string is in English, Hindi and Gujarati (props.lang, or the setLang command, which keeps progress and re-translates the printed line). Digits stay Latin and the Indian grouping (96,310) is kept in every language; the keypad's clear and enter words are translated, its key ids are not.",
+    "Not in this tool, deliberately: modes, step dots, gotoStep, a question bank, pictures (it draws no person). The HTML build's test hooks (#test, #phase=, #screen=, #stress=, window.__tool, the check/stress hooks) are dropped; the postMessage command bus is kept and extended with start, hint, setLang and setParam('muted').",
+    "2026-09-29 NCERT coverage update: levels grew from 6 to 8 (cells, rows added; max gained the Q4 count, forced gained Q6, Q7, Q8, table gained the comma step). Typed digits now show in their cell while being typed (the conversion had left entry blind). The core's intro chips and finish card spacing were adjusted for eight phases.",
+    "Free Play reworked 2026-09-30 (educator feedback): the fixed row of 9 / 3 by 3 grid became a row of 2 to 9 cells or a grid of 2 to 4 by 2 to 4 (steppers), numbers 1 to 9999 typed into any cell with the crowns, the sentence and the count moving on every digit (before enter), a new numbers button (fresh random 3-digit table, seeded), clear all, and a live count with the most possible (ceil(cells / 2)) in the top card. Limits are dimmed and, when tapped, say themselves in the caption; a fifth digit or 0 says the 4-digit limit. Rows narrower than 9 cells get wider boxes in free play only. The levels are unchanged apart from shared helpers (cellBox width in free play, crowns() reads the typed number in free play only, an entry may say why it is full).",
+    "Two tries, then the answer (np-kid 2026-10-02): misses are counted per question (reset when a level or an item starts). The 1st wrong answer only says why, in the red pill; the answer stays off the screen and out of getState (crowns, count and most are masked while the screen hides them). The 2nd wrong answer on a single-answer question (the level 3 count, level 4 sizes and method, level 5 Q6 to Q7b, Table 2's three taps and the comma) shows the answer ('The answer: ...', the slot or option in green, the value filled in) and closes the question with NO tick, sparks or confetti (NP.revealed()); a build or mark question (levels 1, 2, 3, 5 cards, 6, 7, 8) shows one working example in the task card instead (bars at their rank for a row, cells shaded by rank for a grid, a crown on each supercell; no numbers fit at the type floor) and the child builds their own, which is then their success."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "3.2 opening tables (43 ... 34; 200 ... 198), 'Why are some numbers coloured?'",
+      "where": "intro (shown with crowns); rule restated in level 1 help"
+    },
+    {
+      "item": "3.2 Figure it Out Q1",
+      "where": "find"
+    },
+    {
+      "item": "3.2 Figure it Out Q2",
+      "where": "pattern"
+    },
+    {
+      "item": "3.2 Figure it Out Q3",
+      "where": "max (item 0)"
+    },
+    {
+      "item": "3.2 Figure it Out Q4",
+      "where": "max (item 1)"
+    },
+    {
+      "item": "3.2 Figure it Out Q5 (numbers of cells, pattern, method)",
+      "where": "cells"
+    },
+    {
+      "item": "3.2 Figure it Out Q6",
+      "where": "forced (item 0)"
+    },
+    {
+      "item": "3.2 Figure it Out Q7",
+      "where": "forced (items 1 and 2)"
+    },
+    {
+      "item": "3.2 Figure it Out Q8",
+      "where": "forced (item 3)"
+    },
+    {
+      "item": "3.2 Figure it Out Q9",
+      "where": "forced (item 4)"
+    },
+    {
+      "item": "3.2 Figure it Out Q10 (make variations)",
+      "where": "free play (row of 2 to 9 cells or a 2-4 by 2-4 grid, typed or random numbers, live crowns and count; the finish card prompts: exactly 4 supercells? more than 5?)"
+    },
+    {
+      "item": "3.2 More rows, Table 1 (8632 and its neighbours)",
+      "where": "rows"
+    },
+    {
+      "item": "3.2 Try This, Table 2 (fill from 1, 0, 6, 3, 9)",
+      "where": "table"
+    },
+    {
+      "item": "3.2 Try This: biggest number, smallest even number, smallest number greater than 50,000",
+      "where": "table (questions biggest, even, over)"
+    },
+    {
+      "item": "3.2 Try This: put commas after the thousands digit",
+      "where": "table (question comma)"
+    },
+    {
+      "item": "Chapter-end Figure it Out Q1 (3 by 3 swap)",
+      "where": "swap"
+    }
+  ],
+  "freePlay": {
+    "note": "Free Play: no Check, nothing judged, no stars. Every parameter has a direct control and the output updates on every change.",
+    "parameters": [
+      {
+        "key": "layout",
+        "control": "Row / Grid (freelay:row, freelay:grid)",
+        "values": [
+          "row",
+          "grid"
+        ],
+        "default": "row"
+      },
+      {
+        "key": "cells",
+        "control": "Cells stepper (fp:cells:m, fp:cells:p), row only",
+        "range": [
+          2,
+          9
+        ],
+        "default": 9
+      },
+      {
+        "key": "rows",
+        "control": "Rows stepper (fp:rows:m, fp:rows:p), grid only",
+        "range": [
+          2,
+          4
+        ],
+        "default": 3
+      },
+      {
+        "key": "cols",
+        "control": "Columns stepper (fp:cols:m, fp:cols:p), grid only",
+        "range": [
+          2,
+          4
+        ],
+        "default": 3
+      },
+      {
+        "key": "numbers",
+        "control": "tap a cell then the keypad or keyboard (cell:<i>, key:0..9, key:enter, key:clear)",
+        "range": [
+          1,
+          9999
+        ],
+        "maxDigits": 4,
+        "note": "the typed number counts live, before enter"
+      }
+    ],
+    "newButton": {
+      "id": "free:new",
+      "effect": "every cell gets a fresh random 3-digit number (100 to 999), none repeated; seeded with NP.rint (the mount seed), never Math.random"
+    },
+    "clearButton": {
+      "id": "free:clear",
+      "effect": "empties every cell"
+    },
+    "outputs": [
+      {
+        "key": "crowns",
+        "where": "a crown on every supercell, and getState().crowns (0-based cells)",
+        "rule": "a filled cell is a supercell when every neighbour is filled and smaller (row: left and right; grid: left, right, above, below); an end or corner cell has fewer neighbours"
+      },
+      {
+        "key": "count",
+        "where": "the big number in the top card, and getState().count"
+      },
+      {
+        "key": "most",
+        "where": "'at most n' under it, and getState().most",
+        "rule": "ceil(cells / 2): a row of n cells, or an r x c grid, can never have more supercells (no two neighbours can both win), and that many is always reachable"
+      },
+      {
+        "key": "sentence",
+        "where": "the top card's live sentence: the numbers wearing a crown (up to 4), how many (5 or more), why none (empty cells, or equal numbers)"
+      }
+    ],
+    "defaultOnEntry": "a row of 9 filled with a random 3-digit table, so a crown is on screen at once"
+  }
+}

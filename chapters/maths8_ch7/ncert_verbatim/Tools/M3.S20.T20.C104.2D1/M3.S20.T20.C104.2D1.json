@@ -1,0 +1,2713 @@
+{
+  "id": "M3.S20.T20.C104.2D1",
+  "type": "2d_tool",
+  "title": "Additive Vs Multiplicative Judge",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (The Rule of Three). Is it proportional? Test it and decide. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_additive_vs_multiplicative_judge",
+  "tool_name": "Additive Vs Multiplicative Judge",
+  "concept_id": "M3.S20.T20.C104",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Additive Vs Multiplicative Judge. Is it proportional? Test it and decide. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with a taxi fare of 50 rupees plus 12 a kilometre and asks whether the fare is proportional to distance. Beat 2 runs the doubling test, where doubling the distance does not double the fare. Beat 3 plots the pairs and the line misses the origin, which names the condition the doubling test was detecting. The agent advances with next() / prev() / gotoStep and can compose a beat with setSituation, runDoublingTest, plotPairs and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the situation from its own description or table, shows the question, then reveals the test, the plot and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student picks any situation, runs either test, and plots the pairs whenever they like. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own situation. Judge proportional or not, apply a test, or state the test you would always use. Scored, with a star finish and a Review phase that walks every item showing the student's judgement, the correct one and the plot that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says a bill that rises steadily with distance must be proportional to it, and the origin is asked to decide",
+      "setting": "A working ground with the situation written across the top, a table of pairs beneath it and a plot whose origin is always in view",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's judgement, the correct one, and the plot that settles it."
+      },
+      "whatYouLearned": [
+        "A relationship is proportional when one quantity is a constant multiple of the other",
+        "Doubling one quantity doubles the other in a proportional relationship",
+        "The graph of a proportional relationship is a straight line through the origin",
+        "A fixed charge makes the line miss the origin, so the relationship is not proportional"
+      ]
+    },
+    "inputs": [
+      "the situation, as a description or a table of pairs",
+      "which test the student applies",
+      "the pairs plotted on the graph"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the verdict",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the verdict",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit proportional or not, before anything is computed or plotted",
+        "onScreen": "The situation in words at the top, a pair table beneath, and a plot area with both axes and the origin clearly marked. Points are drawn from the data; a fitted line is shown only when the data really is straight, and its intercept is labelled. Predict: the taxi situation is stated and nothing is plotted. The class commits proportional or not, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The situation and the committed judgement, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Double it"
+        ],
+        "title": "Double it",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the second quantity fall short of double, and see the shortfall measured",
+        "onScreen": "The situation in words, the pair table, the plot area, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Double it: the distance doubles and the fare does not, so the test fails in numbers.",
+        "animation": "Plot reveal: points land in order and the line is drawn last, ending at the axis so the intercept is where the eye finishes.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The ratio for each pair, so a constant ratio can be read rather than guessed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Plot it"
+        ],
+        "title": "Plot it",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the straight line miss the origin, which names what the doubling test detected",
+        "onScreen": "The situation in words, the pair table, the plot area, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Plot it: the pairs plot as a straight line that misses the origin, which names the condition the doubling test detected.",
+        "animation": "Origin check: the origin pulses once as the line is completed, which is the moment the condition is decided.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The intercept, once the plot is shown; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A table has one pair only: 3 hours of work cost 450 rupees. Is the cost proportional to the hours?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "One pair never decides, because every single point lies on some line through the origin.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the situation, the question, then the test, the plot and the answer together.",
+        "animation": "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A single pair fixes one point and nothing else. | 450 divided by 3 is 150, so a rate of 150 rupees an hour fits it. | A fixed charge of 60 rupees with 130 rupees an hour also passes through that pair. | Both stories agree at 3 hours and disagree everywhere else. | So the tool asks for another pair rather than giving a verdict. Answer: It cannot be decided: one pair fits both a proportional and a fixed charge story"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A hire firm's table shows that 0 hours cost 200 rupees. Which single pair settles whether the charge is proportional to the time, and how?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The pair at zero is the most informative one, because it tests the origin directly.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the situation, the question, then the test, the plot and the answer together.",
+        "animation": "Plot reveal: points land in order and the line is drawn last, ending at the axis so the intercept is where the eye finishes.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The pair at zero hours is the one to read. | Proportional means the cost is a constant multiple of the time. | A constant multiple of 0 is 0, whatever the constant is. | The table says 200 rupees at 0 hours, which no constant multiple can give. | So the relationship is not proportional, and no other pair is needed. Answer: The pair at 0 hours: it should cost nothing, and it costs 200"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "A taxi charges 65 rupees plus 14 rupees a kilometre. A 4 kilometre trip costs 121 rupees. Does an 8 kilometre trip cost 242 rupees?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Doubling the input doubles the running part and never doubles the fixed part.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the situation, the question, then the test, the plot and the answer together.",
+        "animation": "Origin check: the origin pulses once as the line is completed, which is the moment the condition is decided.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: 14 times 8 is 112, which is the running part of the longer trip. | 65 plus 112 is 177, so the 8 kilometre fare is 177 rupees. | Doubling the shorter fare would give 242 rupees instead. | The gap between them is 65 rupees, which is exactly the fixed charge. | The fixed charge is paid once however far you go, so it does not double. Answer: No: it costs 177 rupees, and the 65 rupee gap is the fixed charge"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "Riya is 5 years older than her brother. When he is 7 she is 12, and when he is 14 she is 19. Is her age proportional to his?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A constant difference is the purest additive relationship and is never proportional.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the situation, the question, then the test, the plot and the answer together.",
+        "animation": "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Doubling his age from 7 to 14 would have to double hers if it were proportional. | Doubling 12 would give 24, but she is 19. | The gap between the two ages stays at 5 forever. | A constant gap is a different invariant from a constant ratio. | At his age 0 she is already 5, so the graph misses the origin. Answer: No: the difference stays at 5 while the ratio keeps changing"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A square's area is compared with its side. A side of 3 gives an area of 9 and a side of 6 gives an area of 36. Is the area proportional to the side, and is a fixed charge to blame?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Passing through the origin is necessary and not sufficient; a curve can fail on its own.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the situation, the question, then the test, the plot and the answer together.",
+        "animation": "Plot reveal: points land in order and the line is drawn last, ending at the axis so the intercept is where the eye finishes.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Doubling the side from 3 to 6 would have to double the area if it were proportional. | Doubling 9 would give 18, but the area is 36. | At a side of 0 the area is 0, so this graph does pass through the origin. | The origin condition holds and the relationship still fails. | The points do not lie on a straight line at all, so there is no fixed charge to blame. Answer: Not proportional, and there is no fixed charge: the graph is a curve through the origin"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute a value from a fixed charge plus a rate. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Plot reveal: points land in order and the line is drawn last, ending at the axis so the intercept is where the eye finishes.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge whether a described situation is proportional. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Origin check: the origin pulses once as the line is completed, which is the moment the condition is decided.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute the value at double the input and compare it with double the value. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about what makes a relationship proportional. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Plot reveal: points land in order and the line is drawn last, ending at the axis so the intercept is where the eye finishes.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Recover the fixed charge from two bills. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Origin check: the origin pulses once as the line is completed, which is the moment the condition is decided.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the test for a proportional situation. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Choose proportional or not",
+            "action": "commits a judgement and unlocks the tests"
+          },
+          {
+            "label": "Apply the doubling test",
+            "action": "doubles one quantity and computes the other from the situation"
+          },
+          {
+            "label": "Plot the pairs",
+            "action": "draws the points from the situation's own data with the origin marked"
+          },
+          {
+            "label": "Add a pair at zero",
+            "action": "computes and plots the value at zero, which tests the origin condition"
+          },
+          {
+            "label": "State the test you would use every time",
+            "action": "commits a general test, applied to a fresh situation"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the judgement and the test and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's judgement, the correct one, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The situation, the pairs, the plot, every control, no score and no question. The default situation with both tests available and the plot hidden.",
+        "animation": "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A relationship is proportional when one quantity is a constant multiple of the other. On a graph that is a straight line through the origin.",
+      "statement": "Not every relationship that increases is proportional. A proportional one has a constant ratio between the pairs, so doubling one doubles the other, and its graph is a straight line passing through the origin. A fixed charge added to a rate gives a straight line that misses the origin, which is exactly where the two are told apart.",
+      "prerequisites": [
+        "ratio of a pair of values",
+        "plotting pairs on a grid"
+      ],
+      "misconceptions": [
+        "The illusion of linearity, where any increasing relationship is treated as proportional.",
+        "Ignoring a constant term, so a fixed charge is left out of the judgement."
+      ],
+      "why_it_is_true": "If one quantity is a constant multiple of the other, then zero of one gives zero of the other, which puts the graph through the origin. A fixed charge means something is paid at zero distance, so the line starts above the origin and the ratio between the pairs is no longer constant. The doubling test detects this because the fixed part does not double.",
+      "worked_numbers": [
+        "Petrol at 100 rupees a litre: 2 litres cost 200 and 4 litres cost 400, so doubling doubles.",
+        "A taxi at 50 plus 12 a kilometre: 2 kilometres cost 74 and 4 cost 98, which is not double.",
+        "The age difference between two siblings never changes, so it is not proportional to age at all."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A phone plan with a monthly rental plus a charge for each call",
+        "A cycle hire with a deposit plus an hourly rate",
+        "A hall booking with a hire fee plus a charge for each chair",
+        "A courier with a base charge plus a rate for each kilogram",
+        "A plumber with a call out fee plus an hourly rate",
+        "The area of a square against its side, which rises but is not proportional",
+        "An age difference between two siblings, which never changes at all",
+        "Milk bought by the litre at one rate, which is proportional",
+        "Electricity billed with a fixed line charge plus a rate per unit"
+      ],
+      "textbook": [
+        "The ages compared when one is a fixed number of years older, whose ratio changes as they grow",
+        "The journey problem where a faster speed takes less time, which the proportion method cannot solve",
+        "The sachet and bottle table, where the ratio of prices is not proportional to the ratio of volumes",
+        "The conversion between two temperature scales, where one reads a non zero value while the other reads zero",
+        "The reasoning that adding the same number to both terms of a ratio does not keep it proportional"
+      ]
+    },
+    "toolName": "Additive Vs Multiplicative Judge",
+    "placement": {
+      "beat": "Judge",
+      "where": "Where the chapter's methods get a boundary. Every tool before this assumes proportionality, and this is where the student learns to check it."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the verdict",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Double it",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Plot it",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "One pair never decides, because every single point lies on some line through the origin.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The pair at zero is the most informative one, because it tests the origin directly.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Doubling the input doubles the running part and never doubles the fixed part.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "A constant difference is the purest additive relationship and is never proportional.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Passing through the origin is necessary and not sufficient; a curve can fail on its own.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "plotPairs": [
+        "on",
+        "off"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "showOrigin": [
+        "on",
+        "off"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "addPair": {
+          "max": 200,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "setPairCount": {
+          "max": 8,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "runDoublingTest": {
+          "max": 100,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "chooseJudgement": [
+        "proportional",
+        "not"
+      ],
+      "highlightTargets": [
+        "situationText",
+        "pairTable",
+        "plotArea",
+        "originMarker",
+        "interceptLabel",
+        "ratioColumn",
+        "doublingPanel",
+        "shortfallSpan",
+        "predictionPad"
+      ],
+      "plotPairsOutcomes": {
+        "on": "the points are drawn from the situation's own data with the origin marked and the intercept labelled",
+        "off": "the plot is cleared and the judgement rests on the table alone"
+      },
+      "showOriginOutcomes": {
+        "on": "the origin is marked and the pair at zero is computed and plotted",
+        "off": "the origin is kept in range but not called out"
+      },
+      "chooseJudgementOutcomes": {
+        "not": "the judgement is committed as not proportional and the tests unlock; no verdict is given yet",
+        "proportional": "the judgement is committed as proportional and the tests unlock; no verdict is given yet"
+      }
+    },
+    "answer_key": {
+      "worked": "A taxi fare of 50 plus 12 a kilometre is not proportional, because the graph is a straight line that misses the origin.",
+      "practice": "Computed per item at runtime from the situation's own data: whether the ratio is constant across all pairs, the constant of proportionality when it exists, and the intercept.",
+      "precision": "Proportionality is detected by checking the ratio across all pairs with exact arithmetic, and the intercept is checked separately. The plot is generated from the data and never drawn to match an expected answer.",
+      "ground_truth": "isProportional(pairs) = the ratio is identical across every pair, exactly. constant(pairs) = that ratio when it exists. intercept(pairs) = the value at zero, which must be zero for a proportional relationship."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A fixed charge plus a rate",
+        "tool_behaviour": "Straight but not through the origin. This is the near miss the tool exists for and is always in the bank."
+      },
+      {
+        "case": "A relationship that is not straight at all",
+        "tool_behaviour": "Plotted honestly as a curve, so the student sees that failing proportionality does not always mean a fixed charge."
+      },
+      {
+        "case": "A constant difference relationship",
+        "tool_behaviour": "Such as an age difference, which does not change at all. Included because it is the purest additive case."
+      },
+      {
+        "case": "A single pair",
+        "tool_behaviour": "The tool says one pair cannot decide, since any single point lies on some line through the origin. More data is requested rather than a verdict given."
+      },
+      {
+        "case": "A pair containing zero",
+        "tool_behaviour": "Used directly to test the origin condition, and the tool says why that pair is the most informative one."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 200,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "showPlot": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Plot the pairs. Off until the student has judged, since the plot gives the answer away."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'judge', situation:string, pairs:number[][]} | {kind:'apply_test', pairs:number[][]} | {kind:'state_test'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "situation": {
+          "type": "string",
+          "default": "\"A taxi charges 50 rupees plus 12 rupees a kilometre\"",
+          "description": "The situation described in words, from which the pairs are generated."
+        }
+      }
+    },
+    "constraints": [
+      "The plot is generated from the situation's own data and never drawn to match the expected answer.",
+      "Proportionality is detected by checking the ratio across all pairs with exact arithmetic, and the intercept is checked separately so the two conditions stay distinct.",
+      "A single pair never produces a verdict; the tool says one point cannot decide and asks for more data.",
+      "The origin is always drawn on the plot, because whether the line passes through it is the whole test.",
+      "A non straight relationship is plotted as it really is rather than forced into a line."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The situation in words, the pair table, the plot area, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the taxi situation is stated and nothing is plotted. The class commits proportional or not, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Double it: the distance doubles and the fare does not, so the test fails in numbers.",
+          "Plot it: the pairs plot as a straight line that misses the origin, which names the condition the doubling test detected."
+        ],
+        "done_when": "Beat 3 has been reached and the plot is on screen with the origin marked. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The taxi situation stated in words with an empty plot and no verdict, the predict pad open on 'A taxi charges 50 rupees plus 12 rupees a kilometre. Is the fare proportional to distance?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "One pair never decides, because every single point lies on some line through the origin.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing one matching pair is evidence of proportionality."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The pair at zero is the most informative one, because it tests the origin directly.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Ignoring a constant term, so a fixed charge is left out of the judgement."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Doubling the input doubles the running part and never doubles the fixed part.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "The illusion of linearity, where any increasing relationship is treated as proportional."
+            },
+            {
+              "slot": "ML4",
+              "tests": "A constant difference is the purest additive relationship and is never proportional.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Reading any pair of quantities that rise together as proportional."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Passing through the origin is necessary and not sufficient; a curve can fail on its own.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing every failure of proportionality is caused by a fixed charge."
+            }
+          ]
+        },
+        "shows": "One worked item: the situation, the question, then the test, the plot and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: petrol by litre, a taxi with a fixed charge, an age difference, a curved relationship, and the test statement.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its situation already loaded with its pairs."
+      },
+      "normal": {
+        "shows": "The situation, the pairs, the plot, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "The default situation with both tests available and the plot hidden.",
+        "play_modes": [
+          "ORIGIN HUNT: find two situations whose graphs are both straight, one through the origin and one not.",
+          "DOUBLE IT: pick a situation, double one quantity, and say how far the other lands from double.",
+          "NO FIXED CHARGE: find a situation that fails proportionality with nothing fixed at zero.",
+          "ONE PAIR ONLY: give a classmate a single pair and see whether they can decide anything from it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Compute a value from a fixed charge plus a rate"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge whether a described situation is proportional"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Compute the value at double the input and compare it with double the value"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about what makes a relationship proportional"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Recover the fixed charge from two bills"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the test for a proportional situation"
+            }
+          ]
+        },
+        "shows": "The item's own situation, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's judgement, the correct one, and the plot that settles it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, situation stated, plot hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Choose proportional or not",
+        "feedback": "No verdict is given yet, because the tool grades the test the student then applies as well as the judgement.",
+        "response": "The judgement is committed and the tests become available."
+      },
+      {
+        "trigger": "Apply the doubling test",
+        "feedback": "The two results sit side by side, so a fixed charge shows up as a shortfall rather than as a rule.",
+        "response": "One quantity is doubled and the other is computed from the situation."
+      },
+      {
+        "trigger": "Plot the pairs",
+        "feedback": "Whether the line passes through the origin is visible, which is the condition the student is asked to name.",
+        "response": "The points are plotted from the situation's own data with the origin marked."
+      },
+      {
+        "trigger": "Add a pair at zero",
+        "feedback": "It is the most informative point, and the tool says so, because it tests the origin condition directly.",
+        "response": "The value at zero is computed and plotted."
+      },
+      {
+        "trigger": "State the test you would use every time",
+        "feedback": "A test that passes the fixed charge case is named as insufficient, which is the point of stage three.",
+        "response": "The typed test is applied to a fresh situation."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "situation",
+        "pairs",
+        "judgement",
+        "testApplied",
+        "doublingResult",
+        "plotted",
+        "isProportional",
+        "constant",
+        "intercept",
+        "testText",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setSituation(text)",
+          "runDoublingTest(value)",
+          "plotPairs(on)",
+          "addPair(x)",
+          "showOrigin(on)",
+          "testStatedTest(text)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example doubling a value a child names and letting the shortfall answer."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setSituation(text)",
+        "runDoublingTest(value)",
+        "plotPairs(on)",
+        "addPair(x)",
+        "showOrigin(on)",
+        "chooseJudgement(v)",
+        "testStatedTest(text)",
+        "predict(yesOrNo)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Additive Vs Multiplicative Judge",
+      "learn": "Learn · Additive Vs Multiplicative Judge",
+      "normal": "Free Play · Additive Vs Multiplicative Judge",
+      "practice": "Practice · Additive Vs Multiplicative Judge"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S20.T20.C104.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student decides whether a situation is proportional and defends the decision with a test, naming the origin condition.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "A single pair fixes one point and nothing else.",
+              "450 divided by 3 is 150, so a rate of 150 rupees an hour fits it.",
+              "A fixed charge of 60 rupees with 130 rupees an hour also passes through that pair.",
+              "Both stories agree at 3 hours and disagree everywhere else.",
+              "So the tool asks for another pair rather than giving a verdict."
+            ],
+            "answer": "It cannot be decided: one pair fits both a proportional and a fixed charge story",
+            "method": "Decide what a single pair of values can settle",
+            "category": "Edge Case",
+            "question": "A table has one pair only: 3 hours of work cost 450 rupees. Is the cost proportional to the hours?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Decide what a single pair of values can settle",
+              "mandatory_learn": true
+            },
+            "checkpoint": "One pair never decides, because every single point lies on some line through the origin.",
+            "difficulty": "Easy",
+            "misconception": "Believing one matching pair is evidence of proportionality.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The pair at zero hours is the one to read.",
+              "Proportional means the cost is a constant multiple of the time.",
+              "A constant multiple of 0 is 0, whatever the constant is.",
+              "The table says 200 rupees at 0 hours, which no constant multiple can give.",
+              "So the relationship is not proportional, and no other pair is needed."
+            ],
+            "answer": "The pair at 0 hours: it should cost nothing, and it costs 200",
+            "method": "Use the pair at zero to settle the origin condition",
+            "category": "Edge Case",
+            "question": "A hire firm's table shows that 0 hours cost 200 rupees. Which single pair settles whether the charge is proportional to the time, and how?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Use the pair at zero to settle the origin condition",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The pair at zero is the most informative one, because it tests the origin directly.",
+            "difficulty": "Medium",
+            "misconception": "Ignoring a constant term, so a fixed charge is left out of the judgement.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "14 times 8 is 112, which is the running part of the longer trip.",
+              "65 plus 112 is 177, so the 8 kilometre fare is 177 rupees.",
+              "Doubling the shorter fare would give 242 rupees instead.",
+              "The gap between them is 65 rupees, which is exactly the fixed charge.",
+              "The fixed charge is paid once however far you go, so it does not double."
+            ],
+            "answer": "No: it costs 177 rupees, and the 65 rupee gap is the fixed charge",
+            "method": "Apply the doubling test to a rate with a fixed charge",
+            "category": "Conceptual",
+            "question": "A taxi charges 65 rupees plus 14 rupees a kilometre. A 4 kilometre trip costs 121 rupees. Does an 8 kilometre trip cost 242 rupees?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Apply the doubling test to a rate with a fixed charge",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Doubling the input doubles the running part and never doubles the fixed part.",
+            "difficulty": "Medium",
+            "misconception": "The illusion of linearity, where any increasing relationship is treated as proportional.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "Doubling his age from 7 to 14 would have to double hers if it were proportional.",
+              "Doubling 12 would give 24, but she is 19.",
+              "The gap between the two ages stays at 5 forever.",
+              "A constant gap is a different invariant from a constant ratio.",
+              "At his age 0 she is already 5, so the graph misses the origin."
+            ],
+            "answer": "No: the difference stays at 5 while the ratio keeps changing",
+            "method": "Judge a relationship whose difference rather than ratio is constant",
+            "category": "Edge Case",
+            "question": "Riya is 5 years older than her brother. When he is 7 she is 12, and when he is 14 she is 19. Is her age proportional to his?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Judge a relationship whose difference rather than ratio is constant",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A constant difference is the purest additive relationship and is never proportional.",
+            "difficulty": "Hard",
+            "misconception": "Reading any pair of quantities that rise together as proportional.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Doubling the side from 3 to 6 would have to double the area if it were proportional.",
+              "Doubling 9 would give 18, but the area is 36.",
+              "At a side of 0 the area is 0, so this graph does pass through the origin.",
+              "The origin condition holds and the relationship still fails.",
+              "The points do not lie on a straight line at all, so there is no fixed charge to blame."
+            ],
+            "answer": "Not proportional, and there is no fixed charge: the graph is a curve through the origin",
+            "method": "Judge a relationship that is not straight at all",
+            "category": "Conceptual",
+            "question": "A square's area is compared with its side. A side of 3 gives an area of 9 and a side of 6 gives an area of 36. Is the area proportional to the side, and is a fixed charge to blame?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Judge a relationship that is not straight at all",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Passing through the origin is necessary and not sufficient; a curve can fail on its own.",
+            "difficulty": "Hard",
+            "misconception": "Believing every failure of proportionality is caused by a fixed charge.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is 40 rupees, owed whatever the distance.",
+              "14 times 6 is 84.",
+              "40 plus 84 is 124."
+            ],
+            "question": "A taxi charges 40 rupees plus 14 rupees a kilometre. What is the fare for 6 kilometres?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute a value from a fixed charge plus a rate"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 124,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "124"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is 60 rupees, owed whatever the distance.",
+              "11 times 8 is 88.",
+              "60 plus 88 is 148."
+            ],
+            "question": "A taxi charges 60 rupees plus 11 rupees a kilometre. What is the fare for 8 kilometres?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute a value from a fixed charge plus a rate"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 148,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "148"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is 35 rupees, owed whatever the distance.",
+              "16 times 5 is 80.",
+              "35 plus 80 is 115."
+            ],
+            "question": "A taxi charges 35 rupees plus 16 rupees a kilometre. What is the fare for 5 kilometres?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute a value from a fixed charge plus a rate"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 115,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "115"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is 75 rupees, owed whatever the distance.",
+              "9 times 7 is 63.",
+              "75 plus 63 is 138."
+            ],
+            "question": "A taxi charges 75 rupees plus 9 rupees a kilometre. What is the fare for 7 kilometres?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute a value from a fixed charge plus a rate"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 138,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "138"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is 45 rupees, owed whatever the distance.",
+              "13 times 4 is 52.",
+              "45 plus 52 is 97."
+            ],
+            "question": "A taxi charges 45 rupees plus 13 rupees a kilometre. What is the fare for 4 kilometres?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute a value from a fixed charge plus a rate"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 400,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 97,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "97"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The situation is: Petrol costs 96 rupees a litre.",
+              "Proportional means one quantity is a constant multiple of the other.",
+              "Here no litres cost nothing, and every litre adds the same amount, so the answer is yes."
+            ],
+            "question": "Petrol costs 96 rupees a litre. Is the cost proportional to the number of litres?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a described situation is proportional"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because no litres cost nothing, and every litre adds the same amount."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because the two quantities rise together.",
+                  "misconception": "The illusion of linearity, where any increasing relationship is treated as proportional."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because the two quantities are never equal to each other.",
+                  "misconception": "Expecting the two quantities to match before calling them proportional."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because a straight line can be drawn near the points.",
+                  "misconception": "Reading straightness as proportionality and ignoring the origin."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Yes, because no litres cost nothing, and every litre adds the same amount."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The situation is: A taxi charges 65 rupees plus 14 rupees a kilometre.",
+              "Proportional means one quantity is a constant multiple of the other.",
+              "Here 65 rupees is owed at zero kilometres, so the graph misses the origin, so the answer is no."
+            ],
+            "question": "A taxi charges 65 rupees plus 14 rupees a kilometre. Is the fare proportional to the distance?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a described situation is proportional"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because the two quantities rise together.",
+                  "misconception": "The illusion of linearity, where any increasing relationship is treated as proportional."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because 65 rupees is owed at zero kilometres, so the graph misses the origin."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because the two quantities are never equal to each other.",
+                  "misconception": "Expecting the two quantities to match before calling them proportional."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because a straight line can be drawn near the points.",
+                  "misconception": "Reading straightness as proportionality and ignoring the origin."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "No, because 65 rupees is owed at zero kilometres, so the graph misses the origin."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The situation is: Riya is 5 years older than her brother.",
+              "Proportional means one quantity is a constant multiple of the other.",
+              "Here when her brother is 0 she is already 5, so the ratio between the ages keeps changing, so the answer is no."
+            ],
+            "question": "Riya is 5 years older than her brother. Is Riya's age proportional to her brother's age?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a described situation is proportional"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because the two quantities rise together.",
+                  "misconception": "The illusion of linearity, where any increasing relationship is treated as proportional."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because the two quantities are never equal to each other.",
+                  "misconception": "Expecting the two quantities to match before calling them proportional."
+                },
+                {
+                  "id": "C",
+                  "text": "No, because when her brother is 0 she is already 5, so the ratio between the ages keeps changing."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because a straight line can be drawn near the points.",
+                  "misconception": "Reading straightness as proportionality and ignoring the origin."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "No, because when her brother is 0 she is already 5, so the ratio between the ages keeps changing."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The situation is: A tap fills 45 bottles a minute.",
+              "Proportional means one quantity is a constant multiple of the other.",
+              "Here no minutes fill no bottles, and every minute adds the same number, so the answer is yes."
+            ],
+            "question": "A tap fills 45 bottles a minute. Is the number of bottles proportional to the minutes?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a described situation is proportional"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because the two quantities rise together.",
+                  "misconception": "The illusion of linearity, where any increasing relationship is treated as proportional."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because the two quantities are never equal to each other.",
+                  "misconception": "Expecting the two quantities to match before calling them proportional."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because a straight line can be drawn near the points.",
+                  "misconception": "Reading straightness as proportionality and ignoring the origin."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because no minutes fill no bottles, and every minute adds the same number."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, because no minutes fill no bottles, and every minute adds the same number."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The situation is: A square's area in square centimetres is compared with its side in centimetres.",
+              "Proportional means one quantity is a constant multiple of the other.",
+              "Here doubling the side multiplies the area by 4, so the ratio is not constant, so the answer is no."
+            ],
+            "question": "A square's area in square centimetres is compared with its side in centimetres. So the area is proportional to the side.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a described situation is proportional"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The 3 kilometre trip costs 86 rupees.",
+              "12 times 6 is 72, which is the running part of the longer trip.",
+              "50 plus 72 is 122.",
+              "Twice the shorter fare would have been 172 rupees instead.",
+              "The fixed charge is paid once however far you go, so it never doubles."
+            ],
+            "question": "A taxi charges 50 rupees plus 12 rupees a kilometre. A 3 kilometre trip costs 86 rupees. What does a trip of 6 kilometres cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the value at double the input and compare it with double the value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 122,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "122"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The 4 kilometre trip costs 130 rupees.",
+              "15 times 8 is 120, which is the running part of the longer trip.",
+              "70 plus 120 is 190.",
+              "Twice the shorter fare would have been 260 rupees instead.",
+              "The fixed charge is paid once however far you go, so it never doubles."
+            ],
+            "question": "A taxi charges 70 rupees plus 15 rupees a kilometre. A 4 kilometre trip costs 130 rupees. What does a trip of 8 kilometres cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the value at double the input and compare it with double the value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 190,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "190"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The 5 kilometre trip costs 120 rupees.",
+              "18 times 10 is 180, which is the running part of the longer trip.",
+              "30 plus 180 is 210.",
+              "Twice the shorter fare would have been 240 rupees instead.",
+              "The fixed charge is paid once however far you go, so it never doubles."
+            ],
+            "question": "A taxi charges 30 rupees plus 18 rupees a kilometre. A 5 kilometre trip costs 120 rupees. What does a trip of 10 kilometres cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the value at double the input and compare it with double the value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 210,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "210"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The 6 kilometre trip costs 134 rupees.",
+              "9 times 12 is 108, which is the running part of the longer trip.",
+              "80 plus 108 is 188.",
+              "Twice the shorter fare would have been 268 rupees instead.",
+              "The fixed charge is paid once however far you go, so it never doubles."
+            ],
+            "question": "A taxi charges 80 rupees plus 9 rupees a kilometre. A 6 kilometre trip costs 134 rupees. What does a trip of 12 kilometres cost?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the value at double the input and compare it with double the value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 188,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "188"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The 7 kilometre trip costs 146 rupees.",
+              "13 times 14 is 182, which is the running part of the longer trip.",
+              "55 plus 182 is 237.",
+              "Twice the shorter fare would have been 292 rupees instead.",
+              "The fixed charge is paid once however far you go, so it never doubles."
+            ],
+            "question": "A taxi charges 55 rupees plus 13 rupees a kilometre. A 7 kilometre trip costs 146 rupees, so a 14 kilometre trip costs ___ rupees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the value at double the input and compare it with double the value"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "237"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "237"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "A relationship is proportional when one quantity is a constant multiple of the other.",
+              "That puts its graph on a straight line through the origin.",
+              "A straight line that crosses the axis above the origin is not proportional."
+            ],
+            "question": "A relationship whose graph is a straight line must be proportional.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what makes a relationship proportional"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "A relationship is proportional when one quantity is a constant multiple of the other.",
+              "That puts its graph on a straight line through the origin.",
+              "Doubling together for every pair is exactly what a constant multiple does."
+            ],
+            "question": "If doubling one quantity doubles the other for every pair, the relationship is proportional.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what makes a relationship proportional"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A relationship is proportional when one quantity is a constant multiple of the other.",
+              "That puts its graph on a straight line through the origin.",
+              "None of one quantity has to go with none of the other."
+            ],
+            "question": "The graph of a proportional relationship passes through the origin.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what makes a relationship proportional"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "A relationship is proportional when one quantity is a constant multiple of the other.",
+              "That puts its graph on a straight line through the origin.",
+              "The fixed charge is owed when nothing has been used, so the origin is missed."
+            ],
+            "question": "A student claims: A relationship can be proportional even though a fixed charge is paid at zero. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what makes a relationship proportional"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The claim holds, because the fixed charge is only a small part of the bill.",
+                  "misconception": "Judging the condition by the size of the constant rather than by its presence."
+                },
+                {
+                  "id": "B",
+                  "text": "The claim holds, because the bill still rises steadily with the quantity.",
+                  "misconception": "The illusion of linearity, where any steady increase is read as proportional."
+                },
+                {
+                  "id": "C",
+                  "text": "The claim fails, because a proportional relationship must have a whole number rate.",
+                  "misconception": "Attaching the condition to the kind of number rather than to the constant ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "The claim fails, because a charge owed at zero lifts the whole graph off the origin."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The claim fails, because a charge owed at zero lifts the whole graph off the origin."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "A relationship is proportional when one quantity is a constant multiple of the other.",
+              "That puts its graph on a straight line through the origin.",
+              "Every single point lies on some line through the origin, so one pair settles nothing."
+            ],
+            "question": "A student claims: One pair of matching values is enough to show a relationship is proportional. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about what makes a relationship proportional"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The claim fails, because a single point sits on a fixed charge line as well as on a proportional one."
+                },
+                {
+                  "id": "B",
+                  "text": "The claim holds, because the ratio of that one pair can be worked out.",
+                  "misconception": "Reading one ratio as a constant ratio."
+                },
+                {
+                  "id": "C",
+                  "text": "The claim holds, because a line can always be drawn through one point and the origin.",
+                  "misconception": "Drawing the line the verdict wanted rather than the one the data supports."
+                },
+                {
+                  "id": "D",
+                  "text": "The claim fails, because a proportional relationship needs at least ten pairs.",
+                  "misconception": "Turning a question about evidence into a rule about how much data is needed."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The claim fails, because a single point sits on a fixed charge line as well as on a proportional one."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "475 minus 255 is 220, which is what the extra hours cost.",
+              "7 minus 3 is 4, which is how many extra hours those were.",
+              "220 divided by 4 is 55, so an hour costs 55 rupees.",
+              "55 times 3 is 165, which is the hourly part of the first bill.",
+              "255 minus 165 is 90."
+            ],
+            "question": "A repair firm bills 255 rupees for 3 hours and 475 rupees for 7 hours, at a fixed call out charge plus an hourly rate. What is the fixed charge?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the fixed charge from two bills"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 90,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "90"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "410 minus 170 is 240, which is what the extra hours cost.",
+              "6 minus 2 is 4, which is how many extra hours those were.",
+              "240 divided by 4 is 60, so an hour costs 60 rupees.",
+              "60 times 2 is 120, which is the hourly part of the first bill.",
+              "170 minus 120 is 50."
+            ],
+            "question": "A repair firm bills 170 rupees for 2 hours and 410 rupees for 6 hours, at a fixed call out charge plus an hourly rate. What is the fixed charge?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the fixed charge from two bills"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 50,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "50"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "563 minus 308 is 255, which is what the extra hours cost.",
+              "9 minus 4 is 5, which is how many extra hours those were.",
+              "255 divided by 5 is 51, so an hour costs 51 rupees.",
+              "51 times 4 is 204, which is the hourly part of the first bill.",
+              "308 minus 204 is 104."
+            ],
+            "question": "A repair firm bills 308 rupees for 4 hours and 563 rupees for 9 hours, at a fixed call out charge plus an hourly rate. What is the fixed charge?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the fixed charge from two bills"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 104,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "104"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is the part owed before any distance is covered.",
+              "The smallest fixed charge here is 20 rupees.",
+              "The largest is 90 rupees."
+            ],
+            "question": "Put these hire charges in order of fixed charge, smallest first: 90 rupees plus 8 a kilometre, 20 rupees plus 15 a kilometre, 35 rupees plus 12 a kilometre, 60 rupees plus 10 a kilometre.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the fixed charge from two bills"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the charge of 20 rupees plus 15 a kilometre",
+                  "the charge of 35 rupees plus 12 a kilometre",
+                  "the charge of 60 rupees plus 10 a kilometre",
+                  "the charge of 90 rupees plus 8 a kilometre"
+                ]
+              }
+            },
+            "final_answer": "the charge of 20 rupees plus 15 a kilometre, the charge of 35 rupees plus 12 a kilometre, the charge of 60 rupees plus 10 a kilometre, the charge of 90 rupees plus 8 a kilometre"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The fixed charge is the part owed before any distance is covered.",
+              "The smallest fixed charge here is 15 rupees.",
+              "The largest is 120 rupees."
+            ],
+            "question": "Put these hire charges in order of fixed charge, smallest first: 120 rupees plus 6 a kilometre, 15 rupees plus 18 a kilometre, 45 rupees plus 11 a kilometre, 75 rupees plus 9 a kilometre.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Recover the fixed charge from two bills"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the charge of 15 rupees plus 18 a kilometre",
+                  "the charge of 45 rupees plus 11 a kilometre",
+                  "the charge of 75 rupees plus 9 a kilometre",
+                  "the charge of 120 rupees plus 6 a kilometre"
+                ]
+              }
+            },
+            "final_answer": "the charge of 15 rupees plus 18 a kilometre, the charge of 45 rupees plus 11 a kilometre, the charge of 75 rupees plus 9 a kilometre, the charge of 120 rupees plus 6 a kilometre"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "The test is whether the ratio of the pair is the same for every pair, including at zero.",
+              "On the graph that is a straight line passing through the origin."
+            ],
+            "question": "In one sentence, write the test you would use every time to decide whether a situation is proportional.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the test for a proportional situation"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "check the ratio is the same for every pair and that zero goes with zero",
+                  "check the graph is a straight line through the origin",
+                  "check that none of one quantity means none of the other"
+                ]
+              }
+            },
+            "final_answer": "The ratio is the same for every pair, and none of one goes with none of the other"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "The test is whether the ratio of the pair is the same for every pair, including at zero.",
+              "On the graph that is a straight line passing through the origin."
+            ],
+            "question": "A classmate says any situation where both amounts go up is proportional. Write the test you would use instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the test for a proportional situation"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "check the ratio is the same for every pair and that zero goes with zero",
+                  "check the graph is a straight line through the origin",
+                  "check that none of one quantity means none of the other"
+                ]
+              }
+            },
+            "final_answer": "The ratio is the same for every pair, and none of one goes with none of the other"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "The test is whether the ratio of the pair is the same for every pair, including at zero.",
+              "On the graph that is a straight line passing through the origin."
+            ],
+            "question": "Complete the sentence: a relationship is proportional exactly when ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the test for a proportional situation"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "check the ratio is the same for every pair and that zero goes with zero",
+                  "check the graph is a straight line through the origin",
+                  "check that none of one quantity means none of the other"
+                ]
+              }
+            },
+            "final_answer": "The ratio is the same for every pair, and none of one goes with none of the other"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "The test is whether the ratio of the pair is the same for every pair, including at zero.",
+              "On the graph that is a straight line passing through the origin."
+            ],
+            "question": "Which of these tests would settle whether a relationship is proportional? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the test for a proportional situation"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "check that both quantities rise together",
+                  "misconception": "The illusion of linearity, where any increasing relationship is read as proportional."
+                },
+                {
+                  "id": "B",
+                  "text": "check that the points can be joined by a straight line",
+                  "misconception": "Reading straightness as proportionality and ignoring the origin."
+                },
+                {
+                  "id": "C",
+                  "text": "check that the ratio of every pair is the same"
+                },
+                {
+                  "id": "D",
+                  "text": "check that none of one quantity goes with none of the other"
+                },
+                {
+                  "id": "E",
+                  "text": "check that doubling one quantity doubles the other for every pair"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "check that the ratio of every pair is the same; check that none of one quantity goes with none of the other; check that doubling one quantity doubles the other for every pair"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "The test is whether the ratio of the pair is the same for every pair, including at zero.",
+              "On the graph that is a straight line passing through the origin."
+            ],
+            "question": "Which of these statements about proportional situations are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the test for a proportional situation"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "every failure of proportionality is caused by a fixed charge",
+                  "misconception": "Believing a curve through the origin must be proportional."
+                },
+                {
+                  "id": "B",
+                  "text": "a fixed charge added to a rate is not proportional"
+                },
+                {
+                  "id": "C",
+                  "text": "a relationship can pass through the origin and still not be proportional"
+                },
+                {
+                  "id": "D",
+                  "text": "one pair of values can never settle the question"
+                },
+                {
+                  "id": "E",
+                  "text": "every relationship that increases is proportional",
+                  "misconception": "The illusion of linearity."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "a fixed charge added to a rate is not proportional; a relationship can pass through the origin and still not be proportional; one pair of values can never settle the question"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "commits a judgement and unlocks the tests",
+        "control": "Choose proportional or not"
+      },
+      {
+        "effect": "doubles one quantity and computes the other from the situation",
+        "control": "Apply the doubling test"
+      },
+      {
+        "effect": "draws the points from the situation's own data with the origin marked",
+        "control": "Plot the pairs"
+      },
+      {
+        "effect": "computes and plots the value at zero, which tests the origin condition",
+        "control": "Add a pair at zero"
+      },
+      {
+        "effect": "commits a general test, applied to a fresh situation",
+        "control": "State the test you would use every time"
+      },
+      {
+        "effect": "checks the judgement and the test and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's judgement, the correct one, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not plot while a prediction is still open, and never draw a line the data does not support. A tidied line would make the origin test meaningless.",
+      "scene": "The situation in words at the top, a pair table beneath, and a plot area with both axes and the origin clearly marked. Points are drawn from the data; a fitted line is shown only when the data really is straight, and its intercept is labelled.",
+      "layout": "Situation and table left, plot right on a wide frame; stacked with the plot beneath on a 390 px frame. The origin is always inside the visible range.",
+      "readouts": [
+        "The situation and the committed judgement, always on screen",
+        "The ratio for each pair, so a constant ratio can be read rather than guessed",
+        "The intercept, once the plot is shown"
+      ],
+      "animations": [
+        "Doubling test: the two results appear side by side and the shortfall between them is drawn as a labelled span, so a fixed charge has a size.",
+        "Plot reveal: points land in order and the line is drawn last, ending at the axis so the intercept is where the eye finishes.",
+        "Origin check: the origin pulses once as the line is completed, which is the moment the condition is decided."
+      ],
+      "scale_rule": "The plot is scaled so the origin and every point fit with axis labels legible; the axes rescale rather than cropping the origin, which must always be visible."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The doubling test has to be run and seen to fail before the origin condition is stated, or the graph through the origin is a fact to memorise instead of the reason the test failed"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A relationship is proportional when one quantity is a constant multiple of the other",
+      "A proportional relationship doubles its second quantity when the first is doubled",
+      "The graph of a proportional relationship is a straight line through the origin",
+      "A fixed charge added to a rate gives a straight line that misses the origin, so it is not proportional"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the situation out of the question text and generate its pairs from the description, or load a supplied table directly. Never plot before a judgement is committed. The plot drawn must include the origin and every pair the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "situation, the described relationship",
+        "pairs, generated from it or supplied",
+        "showPlot, false until the judgement is in"
+      ],
+      "sceneless_rule": "A general claim with no situation in it ('why must a proportional graph pass through the origin?') has nothing to plot. Render an authored, self consistent case that exhibits the claim, in this tool a petrol cost line through the origin beside a taxi fare line meeting the axis at 50, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "situation",
+        "type": "string",
+        "range": "any described relationship in the bank",
+        "affects": "which pairs are generated and what is being judged",
+        "default": "A taxi charges 50 rupees plus 12 rupees a kilometre"
+      },
+      {
+        "name": "pairs",
+        "type": "number[][]",
+        "range": "2 to 8 pairs",
+        "affects": "the table and the plot",
+        "default": []
+      },
+      {
+        "name": "showPlot",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the points and the origin are drawn",
+        "default": false
+      },
+      {
+        "name": "judgement",
+        "type": "'proportional'|'not'|null",
+        "range": "three values",
+        "affects": "whether the tests are unlocked",
+        "default": null
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S20.T20.C104",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the situation and commit your judgement before you compute anything. 2. Apply the doubling test and read the shortfall between the result and double the first value. 3. Plot the pairs from the situation's own data. 4. Add the pair at zero and say why it is the most informative point. 5. Look at where the line meets the axis and decide whether it passes through the origin. 6. Read the ratio column and check whether it is the same for every pair. 7. State the test you would use every time, and let the tool try it on a fresh situation. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S20.T20.C104.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S20.T20.C104.2D1', toolKey: 'additive_vs_multiplicative_judge' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S20.T20.C104.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

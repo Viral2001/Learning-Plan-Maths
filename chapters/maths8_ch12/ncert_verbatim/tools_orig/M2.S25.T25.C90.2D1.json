@@ -1,0 +1,167 @@
+{
+  "id": "M2.S16.T16.C60.2D1",
+  "type": "2d_tool",
+  "title": "Activity Strip Painter",
+  "context": "Class 8 NCERT Ganita Prakash Part II ch 5 'Tales by Dots and Lines' (plan chapter 12, Visualising and Interpreting Data). Paint a day on a 48-box strip, then read what strips say! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_activity_strip",
+  "tool_name": "Activity Strip Painter",
+  "concept_id": "M2.S16.T16.C60",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Activity Strip Painter. Paint a day on a 48-box strip, then read what strips say! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A strip of 48 boxes of 30 minutes each holds a whole day. Colours stand for activities, and two boxes make an hour, so counting boxes gives the time spent.",
+    "title": "Activity Strip Painter",
+    "screen": "A strip of 48 boxes numbered from midnight, a colour key, a paint brush, and a read out of hours per activity, with a second strip to compare.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_activity_strip",
+    "feedback": [
+      "A wrong box count shows the boxes selected and the hours they make.",
+      "A mixed colour use is flagged against the key.",
+      "A comparison highlights the boxes that differ."
+    ],
+    "done_when": "All six cards are done with correct counts and a comparison sentence.",
+    "challenges": [
+      "Paint 8 hours of sleep and check it uses 16 boxes.",
+      "Paint a school day from 9:30 am to 4:30 pm and count 14 boxes.",
+      "Read the time at which box 19 starts (9:00 am).",
+      "Paint your own weekday and holiday and compare them.",
+      "Compare your strip with an adult's strip.",
+      "Find the longest block on a given strip and name the activity."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "How many boxes make one hour?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Two boxes are an hour, so count the boxes and divide by two."
+      },
+      {
+        "rung": "specific",
+        "text": "Boxes from the start of the block to the end give the hours."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The boxes are counted and the hours are shown; a new card follows."
+      }
+    ],
+    "shared_state": [
+      "boxes",
+      "key",
+      "hoursPerActivity",
+      "compareStrip",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Choose a colour and paint boxes for an activity.",
+      "Read the hours per activity from the box count.",
+      "Compare two strips box by box.",
+      "Guess the day or the activity a strip shows."
+    ],
+    "misconceptions": [
+      "M_STRIP_SAME",
+      "M_SMOOTH"
+    ],
+    "tool_questions": [
+      "Paint 8 hours of sleep and check it uses 16 boxes.",
+      "Paint a school day from 9:30 am to 4:30 pm and count 14 boxes.",
+      "Read the time at which box 19 starts (9:00 am).",
+      "Paint your own weekday and holiday and compare them.",
+      "Compare your strip with an adult's strip.",
+      "Find the longest block on a given strip and name the activity."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S16.T16.C60",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A strip of 48 boxes of 30 minutes each holds a whole day. Colours stand for activities, and two boxes make an hour, so counting boxes gives the time spent.",
+  "toolId": "M2.S16.T16.C60.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S16.T16.C60.2D1', toolKey: 'activity_strip_painter' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S16.T16.C60.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

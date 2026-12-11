@@ -1,0 +1,2679 @@
+{
+  "id": "M4.S16.T16.C104.2D1",
+  "type": "2d_tool",
+  "title": "Zero Exponent Staircase",
+  "context": "Class 8 NCERT Ganita Prakash ch 14 Area (The Other Side of Powers). Divide step by step. See where the staircase lands. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_zero_exponent_staircase",
+  "tool_name": "Zero Exponent Staircase",
+  "concept_id": "M4.S16.T16.C104",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Zero Exponent Staircase. Divide step by step. See where the staircase lands. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the staircase 16, 8, 4, 2 and the next step EMPTY, and asks what comes next and what 2 to the 0 will be. Beat 2 drops the next step into place and the halving arrow forces the value 1. Beat 3 changes the base to 5 and then to 10, and the class is asked whether the answer would still be one for base 7 before base 7 is shown. The agent advances with next() / prev() / gotoStep and can compose a beat with setBase, dropStep and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the base from its own numbers, shows the question, then reveals the staircase, the dividing arrow and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student changes the base, drags steps into place, and continues the staircase up or down as far as the range allows. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own staircase. Give the value of a zero exponent expression, give it inside a product, or say why the base does not matter. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct answer and the staircase that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class is split between a power with exponent zero being zero and being the base itself, and the dividing staircase is asked where the next step lands",
+      "setting": "A plain working ground carrying a staircase of value cards descending to the right, each pair of steps joined by a labelled dividing arrow",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the staircase that explains it."
+      },
+      "whatYouLearned": [
+        "Each step down the staircase divides by the base, because it removes one factor",
+        "a to the 0 is 1 for every base other than zero",
+        "The reason never mentions the base, which is why one argument settles them all"
+      ]
+    },
+    "inputs": [
+      "the base, 2 to 10",
+      "how far the staircase has been continued downward",
+      "an optional typed value for the next step"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the next step",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the next step",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit the next value and the value at the zero exponent, before either card is drawn",
+        "onScreen": "A vertical staircase of value cards descending to the right, each pair joined by a labelled arrow reading divide by the base. Filled steps take the primary accent, the step being set takes the second, and the empty next step is an outlined slot. Predict: the staircase reads 16, 8, 4, 2 with the next step EMPTY. The class commits what comes next and what 2 to the 0 will be, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The base and the current bottom exponent, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Land on one"
+        ],
+        "title": "Land on one",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the dividing arrow force the value rather than a rule announcing it",
+        "onScreen": "The staircase with its dividing arrows, the empty next step, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Land: the next step drops in and the divide by 2 arrow forces the value 1, with the committed guess held beside it.",
+        "animation": "Base rebuild: the values transform in place over 320 ms while the staircase shape and the landing point stay fixed, which is what makes the independence from the base visible.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The dividing rule as words on every arrow; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Change the base"
+        ],
+        "title": "Change the base",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See every value on the staircase change while the landing point stays exactly where it was",
+        "onScreen": "The staircase with its dividing arrows, the empty next step, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Any base: the base moves to 5 and then to 10, and before base 7 is drawn the class is asked whether the answer would still be one.",
+        "animation": "Landing: when the step reaches the exponent zero the card pulses once and holds, marking the end of the descent rather than announcing a rule.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Which bases have been tried and where each landed, once more than one has been used; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The staircase is built at base 1. What do its steps read, and where does it land at the exponent 0?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The landing at 1 does not depend on the values shrinking, so a flat staircase is not a broken one.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the staircase, the question, then the dividing arrow, the landing and the answer together.",
+        "animation": "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Each step down divides by the base, and dividing by 1 changes nothing. | So every step reads the same value, and the staircase is flat. | 1 divided by 1 is 1, so the step at the exponent 0 is 1. | The flat staircase still lands on 1. Answer: A flat staircase of ones, landing on 1"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "Can the staircase be built at base 0, and what would 0 to the power 0 be?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The rule a to the 0 is 1 holds for every base except 0, and the staircase shows exactly why.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the staircase, the question, then the dividing arrow, the landing and the answer together.",
+        "animation": "Base rebuild: the values transform in place over 320 ms while the staircase shape and the landing point stay fixed, which is what makes the independence from the base visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Each step down is the step above divided by the base. | At base 0 the next step would need a division by 0, which has no value. | So the staircase has no next step and cannot reach the exponent 0. | 0 to the power 0 is not defined here. Answer: No: dividing by 0 has no next step, so 0 to the power 0 is not defined here"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "One staircase runs at base 4 and another at base 9, and both land on the same value. Why does the base not change the landing?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The landing is forced by the dividing rule, not by the size of the base.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the staircase, the question, then the dividing arrow, the landing and the answer together.",
+        "animation": "Landing: when the step reaches the exponent zero the card pulses once and holds, marking the end of the descent rather than announcing a rule.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The last step down is the value at the exponent 1 divided by the base. | The value at the exponent 1 is the base itself. | So the last step is the base divided by itself, which is 1 for any base that is not 0. | The argument never names which number the base is, so it settles every base at once. Answer: Because the last step is the base divided by itself, which is 1 whatever the base is"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The base 3 staircase reads 27, 9, 3, 1. A student says the pattern stops here because there is nothing below 1. What comes next?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The exponent 0 is a step on the way down, not the bottom of the staircase.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the staircase, the question, then the dividing arrow, the landing and the answer together.",
+        "animation": "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The rule has not changed: each step is the one above divided by 3. | 1 divided by 3 is not a whole number, but it is still a value. | The next step is 1 over 3, and the step after that is 1 over 9. | The staircase continues into fractions rather than stopping. Answer: 1 over 3, and the staircase carries on into fractions"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A student says 2 to the power 0 is 0, because a zero exponent removes the number. Where would 0 have to sit on the staircase?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A zero exponent means no factors are multiplied, and the product of no factors is 1, never 0.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the staircase, the question, then the dividing arrow, the landing and the answer together.",
+        "animation": "Base rebuild: the values transform in place over 320 ms while the staircase shape and the landing point stay fixed, which is what makes the independence from the base visible.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The base 2 staircase reads 8, then 4, then 2. | Each step is the one above divided by 2. | 2 divided by 2 is 1, so the step at the exponent 0 is 1. | For a step to read 0, some value would have to be divided by 2 and give 0, and only 0 does that. | No step above is 0, so 0 cannot appear anywhere on this staircase. Answer: Nowhere: the step is 1, and no step of a staircase from a non zero start is ever 0"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Divide by the base to find the next step down the staircase. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Base rebuild: the values transform in place over 320 ms while the staircase shape and the landing point stay fixed, which is what makes the independence from the base visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Say what the step at the exponent 0 reads and why. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Landing: when the step reaches the exponent zero the card pulses once and holds, marking the end of the descent rather than announcing a rule.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Evaluate a product that carries a factor with the exponent 0. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about the staircase and the base it is built on. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Base rebuild: the values transform in place over 320 ms while the staircase shape and the landing point stay fixed, which is what makes the independence from the base visible.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Sum every step of a staircase down to the exponent 0. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Landing: when the step reaches the exponent zero the card pulses once and holds, marking the end of the descent rather than announcing a rule.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State why a power with the exponent 0 is 1. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag the next step",
+            "action": "docks an empty step under the last one with its dividing arrow"
+          },
+          {
+            "label": "Type the value",
+            "action": "checks the entry against the previous value divided by the base"
+          },
+          {
+            "label": "Change the base, 2 to 10",
+            "action": "rebuilds the whole staircase at the new base"
+          },
+          {
+            "label": "Extend the staircase down",
+            "action": "continues past zero into the fractions that open the next tool"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the zero exponent value and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct answer, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The staircase, the base selector, every control, no score and no question. A base 2 staircase at 16, 8, 4, 2 with the next step empty and every control live.",
+        "animation": "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Write a to the 0. The exponent 0 means no factors are multiplied, and the product of no factors is 1.",
+      "statement": "Each step down the staircase divides by the base, because dropping the exponent by one removes one factor. Continuing that from a to the 1, which is a, gives a divided by a, which is 1. So a to the 0 is 1 for every non zero base. Nothing about the base enters the argument, which is why the answer does not depend on it.",
+      "prerequisites": [
+        "a power as a count of factors",
+        "the quotient law and a fully cancelled fraction"
+      ],
+      "misconceptions": [
+        "2 to the 0 taken as 0, on the reading that a zero exponent removes the number.",
+        "2 to the 0 taken as 2, on the reading that a zero exponent does nothing at all."
+      ],
+      "why_it_is_true": "The staircase is built by one rule: each step is the previous divided by the base. That rule is not a convention, it is what removing a factor does. Applying it to the step a to the 1, whose value is a, gives a over a, and any non zero number divided by itself is 1. Because the argument never mentions which number a is, it settles every base at once.",
+      "worked_numbers": [
+        "Base 2: 16, 8, 4, 2, then 1, so 2 to the 0 is 1.",
+        "Base 5: 625, 125, 25, 5, then 1, so the same landing from a different height.",
+        "Base 10: 1000, 100, 10, then 1, which is the step that makes the place value columns line up."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A length halved again and again until the halvings run out",
+        "A price cut by the same fraction each week, read back to the week nothing had happened",
+        "A tank drained to a tenth each hour, traced back to the hour it was full",
+        "A folded sheet unfolded once for every fold, back to the flat sheet",
+        "A photocopy of a photocopy traced back to the original page",
+        "A savings amount stepped back year by year to the day it was deposited"
+      ],
+      "textbook": [
+        "The descending list of powers of 2 continued down to the exponent zero",
+        "A quotient of two equal powers, which is 1 and is also a power with exponent zero",
+        "The place value columns written as powers of ten, ending at the units column",
+        "The powers of ten in an expanded numeral, with the units digit carrying the zero exponent"
+      ]
+    },
+    "toolName": "Zero Exponent Staircase",
+    "placement": {
+      "beat": "Justify",
+      "where": "Immediately after the fully cancelled fraction. The student has met 1 over 1 and now watches the pattern arrive at the same place from above."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the next step",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Land on one",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Change the base",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "The landing at 1 does not depend on the values shrinking, so a flat staircase is not a broken one.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The rule a to the 0 is 1 holds for every base except 0, and the staircase shows exactly why.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The landing is forced by the dividing rule, not by the size of the base.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The exponent 0 is a step on the way down, not the bottom of the staircase.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A zero exponent means no factors are multiplied, and the product of no factors is 1, never 0.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "setBase": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "dropNextStep": [
+        "next",
+        "belowZero"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "setStepsShown": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "numericDomains": {
+        "setBase": {
+          "max": 10,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "setStepsShown": {
+          "max": 6,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        },
+        "typeNextValue": {
+          "max": 1000000,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "commitPrediction": {
+          "max": 1000000,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "setBaseOutcomes": {
+        "2": "the staircase reads 16, 8, 4, 2 above the empty slot",
+        "5": "the staircase reads 625, 125, 25, 5 above the empty slot, a different height and the same landing",
+        "7": "the staircase is rebuilt at base 7 and lands on 1 again",
+        "10": "the staircase reads 1000, 100, 10 above the empty slot, which is the place value column"
+      },
+      "highlightTargets": [
+        "staircase",
+        "stepCard",
+        "bottomStep",
+        "emptySlot",
+        "dividingArrow",
+        "arrowLabel",
+        "exponentColumn",
+        "baseSelector",
+        "landingRecord",
+        "predictionPad"
+      ],
+      "dropNextStepOutcomes": {
+        "next": "one more card falls into the empty slot with its dividing arrow drawn first",
+        "belowZero": "the descent continues past the exponent zero into the fractions the next tool takes up"
+      },
+      "setStepsShownOutcomes": {
+        "2": "only two cards sit above the empty slot, the shortest staircase that still shows the rule",
+        "4": "four cards above the empty slot, the opening staircase",
+        "6": "six cards above the empty slot, the tallest drawn"
+      }
+    },
+    "answer_key": {
+      "worked": "a to the 0 is 1 for every non zero base, because each step down divides by the base and a divided by a is 1.",
+      "practice": "Computed per item at runtime from the drawn staircase: the value of the zero exponent step, the value of a product containing one, or whether a stated reason appeals to the pattern rather than to a rule.",
+      "precision": "Exact integer arithmetic throughout, with BigInt above 2 to the 53. Each step is computed as the previous divided exactly by the base, never as a rounded quotient.",
+      "ground_truth": "step(a, k) = a to the k, computed exactly. nextStep(v, a) = v / a as an exact division, defined only when a is non zero. value(a, 0) = 1 for every a not equal to 0. 0 to the 0 is refused as undefined here."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Base 0",
+        "tool_behaviour": "Blocked explicitly with the reason on screen: 0 to the 0 is not defined here, and dividing by zero has no next step. The tool says this rather than failing silently or drawing a broken staircase."
+      },
+      {
+        "case": "Base 1",
+        "tool_behaviour": "Every step has the same value, so the staircase is flat. The tool draws it and notes that the pattern still lands on 1, which is a degenerate but honest case rather than one to hide."
+      },
+      {
+        "case": "A typed value that is not the previous divided by the base",
+        "tool_behaviour": "Refused with the halving arrow highlighted. The check is against the pattern rule, never against a stated fact, so the answer 1 is forced rather than recalled."
+      },
+      {
+        "case": "Continuing below zero",
+        "tool_behaviour": "The staircase carries on into fractions and hands over to the negative exponent tool. The tool does not stop at zero as though the pattern ended there."
+      },
+      {
+        "case": "A large base with a tall staircase",
+        "tool_behaviour": "Values switch to BigInt and the staircase scrolls its top steps out of view while keeping the last three and the empty step on screen, because the bottom is where the argument happens."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 10,
+        "min": 2
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'zero_value', base:number} | {kind:'in_product', base:number, other:number} | {kind:'why_any_base'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "stepsShown": {
+          "type": "number",
+          "default": "4",
+          "description": "How many steps are drawn above the empty one, clamped 2 to 6."
+        },
+        "startingBase": {
+          "type": "number",
+          "default": "2",
+          "description": "The base the staircase opens on, clamped 2 to 10."
+        }
+      }
+    },
+    "constraints": [
+      "Each step is exactly the previous divided by the base. A step that breaks that relation cannot be entered, and the refusal names the arrow rather than the answer.",
+      "Base 0 is blocked before any step is drawn, with 0 to the 0 stated on screen as not defined here.",
+      "The typed value is checked against the halving rule and never against a stored fact, so the value 1 is produced by the pattern.",
+      "Division between steps is exact integer or exact rational division; no step is ever a rounded quotient.",
+      "The base change in stage 2 asks for a prediction about base 7 before base 7 is drawn, so the generalisation is committed before it is confirmed."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The staircase with its dividing arrows, the empty next step, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the staircase reads 16, 8, 4, 2 with the next step EMPTY. The class commits what comes next and what 2 to the 0 will be, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Land: the next step drops in and the divide by 2 arrow forces the value 1, with the committed guess held beside it.",
+          "Any base: the base moves to 5 and then to 10, and before base 7 is drawn the class is asked whether the answer would still be one."
+        ],
+        "done_when": "Beat 3 has been reached and at least two bases have landed on 1. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A staircase reading 16, 8, 4, 2 with divide by 2 arrows and an empty next step, the predict pad open on 'The values so far are 16, 8, 4, 2. What comes next, and what will 2 to the 0 be?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "The landing at 1 does not depend on the values shrinking, so a flat staircase is not a broken one.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing the landing on 1 comes from the values getting smaller, so a staircase that never shrinks is read as failing."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The rule a to the 0 is 1 holds for every base except 0, and the staircase shows exactly why.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a to the 0 is 1 for absolutely every base, base 0 included."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The landing is forced by the dividing rule, not by the size of the base.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a to the 0 is a separate fact that has to be memorised for each base."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The exponent 0 is a step on the way down, not the bottom of the staircase.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the pattern ends at the exponent 0 because the whole numbers have run out."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A zero exponent means no factors are multiplied, and the product of no factors is 1, never 0.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "2 to the power 0 taken as 0, on the reading that a zero exponent removes the number."
+            }
+          ]
+        },
+        "shows": "One worked item: the staircase, the question, then the dividing arrow, the landing and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: base 2, base 5, base 10, a zero exponent inside a product, and the question of why the base does not matter.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its staircase already built from the question's own base."
+      },
+      "normal": {
+        "shows": "The staircase, the base selector, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A base 2 staircase at 16, 8, 4, 2 with the next step empty and every control live.",
+        "play_modes": [
+          "SAME LANDING: build the staircase at four different bases and say what every one of them lands on.",
+          "FLAT RUN: find the one base whose staircase never changes value, and say why it still lands on 1.",
+          "BLOCKED BASE: try to build the staircase at base 0 and say what the tool refuses and why.",
+          "PAST THE BOTTOM: continue a staircase below the exponent 0 and read the first three fractions."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Divide by the base to find the next step down the staircase"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Say what the step at the exponent 0 reads and why"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Evaluate a product that carries a factor with the exponent 0"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about the staircase and the base it is built on"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Sum every step of a staircase down to the exponent 0"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State why a power with the exponent 0 is 1"
+            }
+          ]
+        },
+        "shows": "The item's own staircase, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct answer, and the staircase that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, staircase drawn, next step empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag the next step into place",
+        "feedback": "The arrow states divide by the base, so the student is told the rule they must satisfy before they are asked for a number.",
+        "response": "The step docks under the last one with its dividing arrow drawn but its value still empty."
+      },
+      {
+        "trigger": "Type the value of the next step",
+        "feedback": "A value that breaks the rule is refused with the arrow highlighted, never with the correct answer given, so the pattern does the teaching.",
+        "response": "The value is checked against the previous divided by the base."
+      },
+      {
+        "trigger": "Change the base",
+        "feedback": "The values change completely while the landing stays at 1, which is the observation the generalisation rests on.",
+        "response": "The whole staircase rebuilds at the new base from the same top exponent."
+      },
+      {
+        "trigger": "Commit a prediction about base 7",
+        "feedback": "The tool compares the committed answer with what the staircase does, so the generalisation is tested rather than announced.",
+        "response": "The prediction is stored and only then is base 7 drawn."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the staircase open as the explanation; wrong replays the descent with the student's value shown alongside the true one.",
+        "response": "The zero exponent value or the product containing it is checked against the tool's own ground truth on the drawn staircase."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "base",
+        "steps",
+        "stepsShown",
+        "nextStepDocked",
+        "nextStepValue",
+        "landedOnOne",
+        "basesTried",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setBase(a)",
+          "dropStep()",
+          "setStepValue(v)",
+          "extendDown(k)",
+          "resetStaircase()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example rebuilding the staircase at a base a child names to test whether the landing moves."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setBase(a)",
+        "dropStep()",
+        "setStepValue(v)",
+        "extendDown(k)",
+        "resetStaircase()",
+        "predict(value)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Zero Exponent Staircase",
+      "learn": "Learn · Zero Exponent Staircase",
+      "normal": "Free Play · Zero Exponent Staircase",
+      "practice": "Practice · Zero Exponent Staircase"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M4.S16.T16.C104.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student continues a descending pattern to justify the value of a power with exponent zero, and says why the answer is one for any non zero base.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Each step down divides by the base, and dividing by 1 changes nothing.",
+              "So every step reads the same value, and the staircase is flat.",
+              "1 divided by 1 is 1, so the step at the exponent 0 is 1.",
+              "The flat staircase still lands on 1."
+            ],
+            "answer": "A flat staircase of ones, landing on 1",
+            "method": "Build the staircase at a base whose steps never shrink",
+            "category": "Edge Case",
+            "question": "The staircase is built at base 1. What do its steps read, and where does it land at the exponent 0?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Build the staircase at a base whose steps never shrink",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The landing at 1 does not depend on the values shrinking, so a flat staircase is not a broken one.",
+            "difficulty": "Easy",
+            "misconception": "Believing the landing on 1 comes from the values getting smaller, so a staircase that never shrinks is read as failing.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Each step down is the step above divided by the base.",
+              "At base 0 the next step would need a division by 0, which has no value.",
+              "So the staircase has no next step and cannot reach the exponent 0.",
+              "0 to the power 0 is not defined here."
+            ],
+            "answer": "No: dividing by 0 has no next step, so 0 to the power 0 is not defined here",
+            "method": "Reason about a base for which the dividing rule has no next step",
+            "category": "Edge Case",
+            "question": "Can the staircase be built at base 0, and what would 0 to the power 0 be?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Reason about a base for which the dividing rule has no next step",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The rule a to the 0 is 1 holds for every base except 0, and the staircase shows exactly why.",
+            "difficulty": "Medium",
+            "misconception": "Believing a to the 0 is 1 for absolutely every base, base 0 included.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "The last step down is the value at the exponent 1 divided by the base.",
+              "The value at the exponent 1 is the base itself.",
+              "So the last step is the base divided by itself, which is 1 for any base that is not 0.",
+              "The argument never names which number the base is, so it settles every base at once."
+            ],
+            "answer": "Because the last step is the base divided by itself, which is 1 whatever the base is",
+            "method": "Explain why the landing value does not depend on the base",
+            "category": "Conceptual",
+            "question": "One staircase runs at base 4 and another at base 9, and both land on the same value. Why does the base not change the landing?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Explain why the landing value does not depend on the base",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The landing is forced by the dividing rule, not by the size of the base.",
+            "difficulty": "Medium",
+            "misconception": "Believing a to the 0 is a separate fact that has to be memorised for each base.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The rule has not changed: each step is the one above divided by 3.",
+              "1 divided by 3 is not a whole number, but it is still a value.",
+              "The next step is 1 over 3, and the step after that is 1 over 9.",
+              "The staircase continues into fractions rather than stopping."
+            ],
+            "answer": "1 over 3, and the staircase carries on into fractions",
+            "method": "Continue the dividing pattern past the exponent 0",
+            "category": "Edge Case",
+            "question": "The base 3 staircase reads 27, 9, 3, 1. A student says the pattern stops here because there is nothing below 1. What comes next?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Continue the dividing pattern past the exponent 0",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The exponent 0 is a step on the way down, not the bottom of the staircase.",
+            "difficulty": "Hard",
+            "misconception": "Believing the pattern ends at the exponent 0 because the whole numbers have run out.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The base 2 staircase reads 8, then 4, then 2.",
+              "Each step is the one above divided by 2.",
+              "2 divided by 2 is 1, so the step at the exponent 0 is 1.",
+              "For a step to read 0, some value would have to be divided by 2 and give 0, and only 0 does that.",
+              "No step above is 0, so 0 cannot appear anywhere on this staircase."
+            ],
+            "answer": "Nowhere: the step is 1, and no step of a staircase from a non zero start is ever 0",
+            "method": "Test where a claimed value of 0 could sit on the staircase",
+            "category": "Conceptual",
+            "question": "A student says 2 to the power 0 is 0, because a zero exponent removes the number. Where would 0 have to sit on the staircase?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Test where a claimed value of 0 could sit on the staircase",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A zero exponent means no factors are multiplied, and the product of no factors is 1, never 0.",
+            "difficulty": "Hard",
+            "misconception": "2 to the power 0 taken as 0, on the reading that a zero exponent removes the number.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Each step down the staircase divides by 3.",
+              "27 divided by 3 is 9."
+            ],
+            "question": "The base 3 staircase reads 243, 81, 27. What is the next step down?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Divide by the base to find the next step down the staircase"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Each step down the staircase divides by 7.",
+              "7 divided by 7 is 1."
+            ],
+            "question": "The base 7 staircase reads 343, 49, 7. What is the next step down?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Divide by the base to find the next step down the staircase"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Each step down the staircase divides by 2.",
+              "8 divided by 2 is 4."
+            ],
+            "question": "The base 2 staircase reads 32, 16, 8. What is the next step down?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Divide by the base to find the next step down the staircase"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Each step down the staircase divides by 10.",
+              "10 divided by 10 is 1."
+            ],
+            "question": "The base 10 staircase reads 1000, 100, 10. What is the next step down?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Divide by the base to find the next step down the staircase"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Each step down the staircase divides by 6.",
+              "6 divided by 6 is 1."
+            ],
+            "question": "The base 6 staircase reads 216, 36, 6. What is the next step down?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Divide by the base to find the next step down the staircase"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 40,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 1,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "1"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The step at the exponent 1 is 2, the base itself.",
+              "The next step down divides that by the base.",
+              "2 divided by 2 is 1, so the step at the exponent 0 is 1."
+            ],
+            "question": "The base 2 staircase reaches the exponent 0. What does that step read, and why?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what the step at the exponent 0 reads and why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "1, because the step above is 2 and dividing it by 2 gives 1."
+                },
+                {
+                  "id": "B",
+                  "text": "0, because a zero exponent takes the number away.",
+                  "misconception": "A zero exponent read as removing the number, so the step is taken as 0."
+                },
+                {
+                  "id": "C",
+                  "text": "2, because a zero exponent does nothing at all.",
+                  "misconception": "A zero exponent read as doing nothing, so the base is left standing."
+                },
+                {
+                  "id": "D",
+                  "text": "Nothing, because there are no factors left to multiply.",
+                  "misconception": "Reading an empty product as absent rather than as 1."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "1, because the step above is 2 and dividing it by 2 gives 1."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The step at the exponent 1 is 5, the base itself.",
+              "The next step down divides that by the base.",
+              "5 divided by 5 is 1, so the step at the exponent 0 is 1."
+            ],
+            "question": "The base 5 staircase reaches the exponent 0. What does that step read, and why?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what the step at the exponent 0 reads and why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "0, because a zero exponent takes the number away.",
+                  "misconception": "A zero exponent read as removing the number, so the step is taken as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "1, because the step above is 5 and dividing it by 5 gives 1."
+                },
+                {
+                  "id": "C",
+                  "text": "5, because a zero exponent does nothing at all.",
+                  "misconception": "A zero exponent read as doing nothing, so the base is left standing."
+                },
+                {
+                  "id": "D",
+                  "text": "Nothing, because there are no factors left to multiply.",
+                  "misconception": "Reading an empty product as absent rather than as 1."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "1, because the step above is 5 and dividing it by 5 gives 1."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The step at the exponent 1 is 3, the base itself.",
+              "The next step down divides that by the base.",
+              "3 divided by 3 is 1, so the step at the exponent 0 is 1."
+            ],
+            "question": "The base 3 staircase reaches the exponent 0. What does that step read, and why?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what the step at the exponent 0 reads and why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "0, because a zero exponent takes the number away.",
+                  "misconception": "A zero exponent read as removing the number, so the step is taken as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "3, because a zero exponent does nothing at all.",
+                  "misconception": "A zero exponent read as doing nothing, so the base is left standing."
+                },
+                {
+                  "id": "C",
+                  "text": "1, because the step above is 3 and dividing it by 3 gives 1."
+                },
+                {
+                  "id": "D",
+                  "text": "Nothing, because there are no factors left to multiply.",
+                  "misconception": "Reading an empty product as absent rather than as 1."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "1, because the step above is 3 and dividing it by 3 gives 1."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The step at the exponent 1 is 9, the base itself.",
+              "The next step down divides that by the base.",
+              "9 divided by 9 is 1, so the step at the exponent 0 is 1."
+            ],
+            "question": "The base 9 staircase reaches the exponent 0. What does that step read, and why?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what the step at the exponent 0 reads and why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "0, because a zero exponent takes the number away.",
+                  "misconception": "A zero exponent read as removing the number, so the step is taken as 0."
+                },
+                {
+                  "id": "B",
+                  "text": "9, because a zero exponent does nothing at all.",
+                  "misconception": "A zero exponent read as doing nothing, so the base is left standing."
+                },
+                {
+                  "id": "C",
+                  "text": "Nothing, because there are no factors left to multiply.",
+                  "misconception": "Reading an empty product as absent rather than as 1."
+                },
+                {
+                  "id": "D",
+                  "text": "1, because the step above is 9 and dividing it by 9 gives 1."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "1, because the step above is 9 and dividing it by 9 gives 1."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The step at the exponent 1 is 7, the base itself.",
+              "The next step down divides that by the base.",
+              "7 divided by 7 is 1, so the step at the exponent 0 is 1."
+            ],
+            "question": "7 to the power 0 is 0, because a zero exponent takes the number away.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Say what the step at the exponent 0 reads and why"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is 1"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "9 to the power 0 is 1, because the base 9 staircase lands on 1.",
+              "So the product is 1 lot of 2 to the power 3.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8."
+            ],
+            "question": "What is 9 to the power 0 times 2 to the power 3?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a product that carries a factor with the exponent 0"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "6 to the power 0 is 1, because the base 6 staircase lands on 1.",
+              "So the product is 1 lot of 5 to the power 2.",
+              "5 times 5 is 25."
+            ],
+            "question": "What is 6 to the power 0 times 5 to the power 2?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a product that carries a factor with the exponent 0"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 25,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "25"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "12 to the power 0 is 1, because the base 12 staircase lands on 1.",
+              "So the product is 1 lot of 3 to the power 4.",
+              "3 times 3 is 9.",
+              "9 times 3 is 27.",
+              "27 times 3 is 81."
+            ],
+            "question": "What is 12 to the power 0 times 3 to the power 4?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a product that carries a factor with the exponent 0"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 81,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "81"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "15 to the power 0 is 1, because the base 15 staircase lands on 1.",
+              "So the product is 1 lot of 7 to the power 2.",
+              "7 times 7 is 49."
+            ],
+            "question": "What is 15 to the power 0 times 7 to the power 2?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a product that carries a factor with the exponent 0"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 49,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "49"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "8 to the power 0 is 1, because the base 8 staircase lands on 1.",
+              "So the product is 1 lot of 2 to the power 5.",
+              "2 times 2 is 4.",
+              "4 times 2 is 8.",
+              "8 times 2 is 16.",
+              "16 times 2 is 32."
+            ],
+            "question": "8 to the power 0 times 2 to the power 5 is equal to ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Evaluate a product that carries a factor with the exponent 0"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "32"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "32"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The last step is the base divided by itself.",
+              "Any number that is not 0 divided by itself is 1.",
+              "So the landing is the same whichever base was chosen."
+            ],
+            "question": "Two staircases built at different bases both land on 1 at the exponent 0.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the staircase and the base it is built on"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "At base 1 each step is the one above divided by 1.",
+              "Dividing by 1 changes nothing, so the steps repeat.",
+              "The rule has been obeyed exactly, so a flat staircase is honest and not broken."
+            ],
+            "question": "A staircase whose steps all read the same value has broken the dividing rule.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the staircase and the base it is built on"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "The dividing rule does not change at the exponent 0.",
+              "Dividing 1 by the base gives a fraction, which is still a value.",
+              "So the staircase carries on downward into fractions."
+            ],
+            "question": "The staircase stops at the exponent 0, because there is nothing below 1.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the staircase and the base it is built on"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Every step down needs a division by the base.",
+              "A division by 0 has no value, so no step can be built.",
+              "The tool states that 0 to the power 0 is not defined here rather than drawing a broken staircase."
+            ],
+            "question": "Why is base 0 blocked before any step of the staircase is drawn?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the staircase and the base it is built on"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because 0 is too small a number for the staircase to draw.",
+                  "misconception": "Reading the block as a drawing limit rather than as a mathematical one."
+                },
+                {
+                  "id": "B",
+                  "text": "Because the staircase would land on 0 instead of 1.",
+                  "misconception": "Assuming the pattern still runs and simply lands somewhere else."
+                },
+                {
+                  "id": "C",
+                  "text": "Because 0 has no exponents at all.",
+                  "misconception": "Believing zero cannot carry an exponent, rather than that this one step is undefined."
+                },
+                {
+                  "id": "D",
+                  "text": "Because each step needs a division by the base, and dividing by 0 has no value."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because each step needs a division by the base, and dividing by 0 has no value."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Every step is checked against the dividing arrow, not against a stored answer.",
+              "A value that breaks the rule fails that check.",
+              "The refusal highlights the arrow rather than giving the correct number away."
+            ],
+            "question": "A student types a value for the next step that is not the step above divided by the base. What does the staircase do?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about the staircase and the base it is built on"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It refuses the value and highlights the dividing arrow, without stating the right answer."
+                },
+                {
+                  "id": "B",
+                  "text": "It accepts the value, because the student is allowed to build any staircase.",
+                  "misconception": "Treating the staircase as free drawing rather than as a pattern with one rule."
+                },
+                {
+                  "id": "C",
+                  "text": "It replaces the value with the correct one straight away.",
+                  "misconception": "Expecting the tool to hand over the answer instead of making the pattern do the teaching."
+                },
+                {
+                  "id": "D",
+                  "text": "It ends the staircase there, because a broken step cannot be continued.",
+                  "misconception": "Reading a refused entry as a failure of the whole staircase."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It refuses the value and highlights the dividing arrow, without stating the right answer."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The steps read 16, 8, 4, 2, 1.",
+              "16 plus 8 is 24.",
+              "24 plus 4 is 28.",
+              "28 plus 2 is 30.",
+              "30 plus 1 is 31."
+            ],
+            "question": "A base 2 staircase runs from the exponent 4 down to the exponent 0. What is the sum of all its step values?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Sum every step of a staircase down to the exponent 0"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 31,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "31"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The steps read 81, 27, 9, 3, 1.",
+              "81 plus 27 is 108.",
+              "108 plus 9 is 117.",
+              "117 plus 3 is 120.",
+              "120 plus 1 is 121."
+            ],
+            "question": "A base 3 staircase runs from the exponent 4 down to the exponent 0. What is the sum of all its step values?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Sum every step of a staircase down to the exponent 0"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 121,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "121"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The steps read 125, 25, 5, 1.",
+              "125 plus 25 is 150.",
+              "150 plus 5 is 155.",
+              "155 plus 1 is 156."
+            ],
+            "question": "A base 5 staircase runs from the exponent 3 down to the exponent 0. What is the sum of all its step values?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Sum every step of a staircase down to the exponent 0"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 156,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "156"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "A power with the exponent 0 is 1, whatever its base.",
+              "The values are 1 for 7 to the power 0, 4 for 2 to the power 2, 9 for 3 to the power 2, 16 for 2 to the power 4."
+            ],
+            "question": "Put these powers in order of value, smallest first: 2 to the power 4, 7 to the power 0, 3 to the power 2, 2 to the power 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Sum every step of a staircase down to the exponent 0"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "7 to the power 0",
+                  "2 to the power 2",
+                  "3 to the power 2",
+                  "2 to the power 4"
+                ]
+              }
+            },
+            "final_answer": "7 to the power 0, 2 to the power 2, 3 to the power 2, 2 to the power 4"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "A power with the exponent 0 is 1, whatever its base.",
+              "The values are 1 for 9 to the power 0, 5 for 5 to the power 1, 8 for 2 to the power 3, 27 for 3 to the power 3."
+            ],
+            "question": "Put these powers in order of value, smallest first: 2 to the power 3, 9 to the power 0, 3 to the power 3, 5 to the power 1.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Sum every step of a staircase down to the exponent 0"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "9 to the power 0",
+                  "5 to the power 1",
+                  "2 to the power 3",
+                  "3 to the power 3"
+                ]
+              }
+            },
+            "final_answer": "9 to the power 0, 5 to the power 1, 2 to the power 3, 3 to the power 3"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Each step down the staircase removes one factor, which divides the value by the base.",
+              "Applying that to the step at the exponent 1 gives the base divided by itself, which is 1."
+            ],
+            "question": "In one sentence, say why a power with the exponent 0 is 1 whatever the base is.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why a power with the exponent 0 is 1"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "1",
+                  "one",
+                  "the value is 1",
+                  "1 for every base that is not 0"
+                ]
+              }
+            },
+            "final_answer": "It is 1, because the last step down is the base divided by itself"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Each step down the staircase removes one factor, which divides the value by the base.",
+              "Applying that to the step at the exponent 1 gives the base divided by itself, which is 1."
+            ],
+            "question": "A classmate says a zero exponent wipes the number out. Say what the staircase shows instead.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why a power with the exponent 0 is 1"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "1",
+                  "one",
+                  "the value is 1",
+                  "1 for every base that is not 0"
+                ]
+              }
+            },
+            "final_answer": "It is 1, because the last step down is the base divided by itself"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Each step down the staircase removes one factor, which divides the value by the base.",
+              "Applying that to the step at the exponent 1 gives the base divided by itself, which is 1."
+            ],
+            "question": "Complete the sentence: for any base that is not 0, a power with the exponent 0 is ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why a power with the exponent 0 is 1"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "1",
+                  "one",
+                  "the value is 1",
+                  "1 for every base that is not 0"
+                ]
+              }
+            },
+            "final_answer": "It is 1, because the last step down is the base divided by itself"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Each step down the staircase removes one factor, which divides the value by the base.",
+              "Applying that to the step at the exponent 1 gives the base divided by itself, which is 1."
+            ],
+            "question": "Which of these are true of a power with the exponent 0? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why a power with the exponent 0 is 1"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "it is 0, because the exponent takes the number away",
+                  "misconception": "A zero exponent read as removing the number."
+                },
+                {
+                  "id": "B",
+                  "text": "it is the base, because the exponent does nothing",
+                  "misconception": "A zero exponent read as doing nothing at all."
+                },
+                {
+                  "id": "C",
+                  "text": "it is 1 for every base except 0"
+                },
+                {
+                  "id": "D",
+                  "text": "it is forced by the dividing pattern rather than agreed as a convention"
+                },
+                {
+                  "id": "E",
+                  "text": "no factors are multiplied, and the product of no factors is 1"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "it is 1 for every base except 0; it is forced by the dividing pattern rather than agreed as a convention; no factors are multiplied, and the product of no factors is 1"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Each step down the staircase removes one factor, which divides the value by the base.",
+              "Applying that to the step at the exponent 1 gives the base divided by itself, which is 1."
+            ],
+            "question": "Which of these are true of the staircase itself? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State why a power with the exponent 0 is 1"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a base of 1 makes the staircase illegal",
+                  "misconception": "Reading a flat staircase as a broken one."
+                },
+                {
+                  "id": "B",
+                  "text": "each step is the step above divided by the base"
+                },
+                {
+                  "id": "C",
+                  "text": "the staircase carries on below the exponent 0 into fractions"
+                },
+                {
+                  "id": "D",
+                  "text": "base 0 is blocked because dividing by 0 has no value"
+                },
+                {
+                  "id": "E",
+                  "text": "the staircase ends at the exponent 0",
+                  "misconception": "Believing the pattern stops once the whole numbers run out."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "each step is the step above divided by the base; the staircase carries on below the exponent 0 into fractions; base 0 is blocked because dividing by 0 has no value"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "docks an empty step under the last one with its dividing arrow",
+        "control": "Drag the next step"
+      },
+      {
+        "effect": "checks the entry against the previous value divided by the base",
+        "control": "Type the value"
+      },
+      {
+        "effect": "rebuilds the whole staircase at the new base",
+        "control": "Change the base, 2 to 10"
+      },
+      {
+        "effect": "continues past zero into the fractions that open the next tool",
+        "control": "Extend the staircase down"
+      },
+      {
+        "effect": "checks the zero exponent value and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct answer, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not write the value of the zero exponent step while a prediction is still open, and never present it as a stated rule. The dividing arrow IS the justification.",
+      "scene": "A vertical staircase of value cards descending to the right, each pair joined by a labelled arrow reading divide by the base. Filled steps take the primary accent, the step being set takes the second, and the empty next step is an outlined slot.",
+      "layout": "Staircase fills the main panel with the exponent printed beside each step and the base selector beneath. On a 390 px frame the top steps scroll out of view while the last three and the empty slot stay pinned, because the bottom is where the argument is.",
+      "readouts": [
+        "The base and the current bottom exponent, always on screen",
+        "The dividing rule as words on every arrow",
+        "Which bases have been tried and where each landed, once more than one has been used"
+      ],
+      "animations": [
+        "Step drop: the new step falls into its slot over 200 ms and its arrow draws itself, so the rule arrives before the number.",
+        "Base rebuild: the values transform in place over 320 ms while the staircase shape and the landing point stay fixed, which is what makes the independence from the base visible.",
+        "Landing: when the step reaches the exponent zero the card pulses once and holds, marking the end of the descent rather than announcing a rule."
+      ],
+      "scale_rule": "Step card width is derived from the panel width and the longest value string so no value is ever truncated; when a value grows past the card the staircase scrolls its top out of view rather than shrinking the type."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The dividing arrow has to be watched forcing the next value before the zero exponent is named, or the answer arrives as a convention to be accepted rather than as the only value the pattern allows"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Each step down the staircase divides by the base, because dropping the exponent by one removes one factor",
+      "The step below a to the 1 is a divided by a, which is 1",
+      "a to the 0 is 1 for every base other than zero, and the argument never mentions which base it is",
+      "A power with exponent zero has no factors at all, and the product of no factors is 1"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the base out of the question text (the number being raised to zero, or the base of the staircase) and set base to it, refusing 0. If the question puts the zero exponent inside a product, read the other factor and show it beside the staircase. The staircase drawn must reach the exponent the question names.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "base, the number the staircase descends by",
+        "stepsShown, how much of the descent is drawn",
+        "the other factor, when the question embeds the zero exponent in a product"
+      ],
+      "sceneless_rule": "A general claim with no base in it ('why is any number to the power zero equal to one?') has nothing to descend. Render an authored, self consistent case that exhibits the claim, in this tool the base 2 and base 5 staircases side by side, both landing on 1 from different heights, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "base",
+        "step": 1,
+        "type": "number",
+        "range": "2 to 10",
+        "affects": "the value of every step and the divisor on every arrow",
+        "default": 2
+      },
+      {
+        "name": "stepsShown",
+        "step": 1,
+        "type": "number",
+        "range": "2 to 6",
+        "affects": "how many steps are drawn above the empty one",
+        "default": 4
+      },
+      {
+        "name": "nextStepValue",
+        "type": "number|null",
+        "range": "any value the student types",
+        "affects": "the entry checked against the dividing rule",
+        "default": null
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast an auto descent drops step after step",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M4.S16.T16.C104",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the values on the staircase and the rule written on each arrow. 2. Predict the next value and the value at the zero exponent. 3. Drag the next step into its slot, or type the value. 4. Check the value you gave against the previous value divided by the base. 5. Compare the landing with your prediction. 6. Change the base and watch the whole staircase rebuild. 7. Say whether the landing would change for a base you have not tried. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M4.S16.T16.C104.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M4.S16.T16.C104.2D1', toolKey: 'zero_exponent_staircase' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M4.S16.T16.C104.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

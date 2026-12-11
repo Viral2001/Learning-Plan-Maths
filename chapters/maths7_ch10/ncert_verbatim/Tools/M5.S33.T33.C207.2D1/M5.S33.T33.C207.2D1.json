@@ -1,0 +1,355 @@
+{
+  "toolId": "M5.S33.T33.C207.2D1",
+  "toolKey": "pibs-purse",
+  "title": "Pibs Purse",
+  "titleType": "tool",
+  "subtype": "puzzle",
+  "conceptId": "M5.S33.T33.C207",
+  "conceptIds": [
+    "M5.S33.T33.C207",
+    "M5.S13.T13.C36"
+  ],
+  "objectiveIds": [
+    "O36",
+    "TO13"
+  ],
+  "description": "Pibs Purse. A total is a signed combination of +13 and −9 coins. Two coin pads set how many of each coin are in the purse; a counter writes the coins as a number sentence; a number line shows the running total against the price; two ladders list the multiples of 13 and of −9 and set a coin count in one tap. Five NCERT questions, from +85 pibs to making +1 and paying 1568 pibs.",
+  "context": "Class 7 Operations with Integers, Figure it Out (end of chapter) question 10. The one Do tool of the topic 'Pibs: Totals from Two Coins', placed on its last concept after the teaching and worked examples. It applies the idea; it does not teach it for the first time.",
+  "teachingNotes": [
+    "Only after the recap and exercises. Let the student operate the tool; step in with a question, not an answer.",
+    "Ask before the first coin: how many +13 coins will you need, and why might a −9 coin help to pay a positive price?",
+    "The ladders show the plan: a multiple of 13 minus a multiple of 9 must equal the price.",
+    "Making +1 (7 coins of +13 and 10 coins of −9) means any price can be paid, which is why 1568 pibs can be bought."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic, after the recap and exercises"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (Start)",
+      "the questions, one per step, each with the coin pads, counter, number line and ladders",
+      "done (stars, Play again)"
+    ],
+    "doneWhen": "Every question is closed (made by the student, or revealed after two tries) and the student presses Finish.",
+    "finish": "Finish appears on the last step once it is closed; pressing it shows the done screen and emits finished once.",
+    "session": "sessionSize questions (default 5), drawn from the bank by a difficulty ladder that rises after a right answer and falls after a reveal.",
+    "tries": "Two tries: the first miss says Not yet with how far the total is from the price and in which direction; the second miss reveals the answer and the working."
+  },
+  "sharedState": {
+    "note": "getState() returns these fields; truth, solutionLines, wayPlus and wayMinus stay null or empty while a question is open.",
+    "fields": [
+      "toolId",
+      "screen",
+      "lang",
+      "currentQuestion",
+      "questionKind",
+      "currentQuestionText",
+      "level",
+      "walkthrough",
+      "truth",
+      "revealed",
+      "checked",
+      "tries",
+      "chosen",
+      "hintRung",
+      "score",
+      "firstTry",
+      "total",
+      "points",
+      "finished",
+      "solutionLines",
+      "cardIndex",
+      "target",
+      "plusCoins",
+      "minusCoins",
+      "counterTotal",
+      "prediction",
+      "wayPlus",
+      "wayMinus",
+      "lastAnswerCorrect",
+      "mediaId",
+      "mode",
+      "total_items",
+      "options",
+      "names"
+    ]
+  },
+  "agentControl": {
+    "postmessage": "window.postMessage({type:'command', method, args, id}); the tool answers {type:'response', id, result} and emits {type:'state'} and {type:'event'} messages.",
+    "operator_note": "The student operates every step: sets the coins, presses Check, Next and Finish. The agent watches state and events and talks.",
+    "windowMethods": [
+      "getState() - returns the shared state; args: none",
+      "gotoStep(index) - opens that question; args: index in validIds.stepIndex",
+      "next() - opens the next question; args: none",
+      "prev() - opens the previous question; args: none",
+      "reveal() - closes the open question and shows the answer and working; args: none",
+      "select(coins) - sets the coin counts; args: [plus, minus] or {plus, minus} or 'plus,minus', each in validIds.select.coins",
+      "submit() - checks the coins against the price; args: none",
+      "reset() - starts the session again at question 1; args: none",
+      "start() - leaves the intro screen; args: none",
+      "hint() - shows the next hint rung (1 then 2), or toggles the working on a closed question; args: none",
+      "say(text) - shows a line in the footer bubble; args: text string",
+      "highlight(target) - rings a part of the screen for 2.6s; args: target in validIds.highlightTargets",
+      "finish() - ends the session and emits finished once; args: none",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(key, value) - only 'muted' (true or false); args: key, value"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool: they set the +13 and −9 coins, press Check, then Next, and Finish at the end. Ask them to predict how many of each coin before they start, and when the total misses, ask which coin would move it the right way. To move to a question use the absolute gotoStep(index). Use hint() only when the student asks or is stuck; the second hint names the ladders."
+  },
+  "studentControls": [
+    {
+      "control": "Start",
+      "effect": "leaves the intro and opens question 1"
+    },
+    {
+      "control": "+13 coin / −9 coin (tap)",
+      "effect": "adds one coin of that kind"
+    },
+    {
+      "control": "−10 −1 +1 +10 buttons on each pad",
+      "effect": "change that coin count by 10 or 1"
+    },
+    {
+      "control": "ladder rungs (× 13 and × (−9))",
+      "effect": "set that coin count to the rung number"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the coins against the price"
+    },
+    {
+      "control": "? (hint)",
+      "effect": "shows hint 1 then hint 2; on a closed question shows the working"
+    },
+    {
+      "control": "step dots",
+      "effect": "open that question"
+    },
+    {
+      "control": "Next / Finish",
+      "effect": "open the next question, or end the session on the last one"
+    },
+    {
+      "control": "sound, home",
+      "effect": "mute or unmute; go back to the intro"
+    },
+    {
+      "control": "Play again",
+      "effect": "starts a new session from the done screen"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "coins": "two whole numbers, each 0 to 300: the count of +13 coins and the count of −9 coins"
+    },
+    "highlightTargets": [
+      "check",
+      "coins",
+      "counter",
+      "line",
+      "ladders",
+      "answer",
+      "next"
+    ],
+    "judgedKeys": [
+      "plusCoins",
+      "minusCoins",
+      "counterTotal"
+    ],
+    "numericDomains": {
+      "plusCoins": "0 to 300",
+      "minusCoins": "0 to 300",
+      "target": "a nonzero integer, size at most 5000"
+    }
+  },
+  "answerKey": {
+    "worked": "For a price t, the book's way takes the fewest +13 coins a with 13a − t a nonnegative multiple of 9, and b = (13a − t) / 9 coins of −9.",
+    "ground_truth": "+85: 10 × 13 + 5 × (−9) = 85. +20: 5 × 13 + 5 × (−9) = 20. −50: 1 × 13 + 7 × (−9) = −50. +1: 7 × 13 + 10 × (−9) = 1. 1568: 122 × 13 + 2 × (−9) = 1568, so yes.",
+    "practice": "Any coin counts a, b with a + b > 0 and 13a − 9b equal to the price are graded right; other ways than the book's are accepted.",
+    "note": "Answers are computed in code by wayFor and were checked by hand."
+  },
+  "answerSurface": {
+    "shapes": [
+      "integer"
+    ],
+    "integerRange": [
+      -5000,
+      5000
+    ],
+    "needsScene": true,
+    "note": "The answer is a pair of coin counts set on the pads or ladders (select([plus, minus])); the graded value is the total 13 × plus − 9 × minus, an integer that must equal the price."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "Whole coins and whole pibs only; the total must equal the price exactly."
+  },
+  "events": [
+    {
+      "name": "ready",
+      "when": "the tool mounts",
+      "detail": "{toolId, toolKey}"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check is pressed with at least one coin",
+      "detail": "{index, id, kind, correct, answer, attempt}"
+    },
+    {
+      "name": "answer_correct",
+      "when": "the total equals the price",
+      "detail": "{index, id, kind, firstTry}"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "the total misses the price",
+      "detail": "{index, id, kind, attempt}"
+    },
+    {
+      "name": "solution_revealed",
+      "when": "the second miss, or reveal()",
+      "detail": "{index, id, answer, steps}"
+    },
+    {
+      "name": "step_done",
+      "when": "a question closes",
+      "detail": "{index, id, kind, outcome, firstTry}"
+    },
+    {
+      "name": "bank_done",
+      "when": "every question in the session is closed",
+      "detail": "{score, total, points}"
+    },
+    {
+      "name": "reset",
+      "when": "reset(), home or Play again",
+      "detail": "{}"
+    },
+    {
+      "name": "finished",
+      "when": "the student presses Finish",
+      "detail": "{toolId, doneId, score, firstTry, total, points, stars, results}"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S33.T33.C207.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Guarded by a ref, so a second Finish or finish() call emits nothing."
+  },
+  "mathFacts": [
+    {
+      "fact": "A pibs total is 13 × (count of +13 coins) + (−9) × (count of −9 coins).",
+      "source": "NCERT Ganita Prakash Class 7 Part 2, ch 2 Operations with Integers, Figure it Out Q10"
+    },
+    {
+      "fact": "7 × 13 + 10 × (−9) = 91 − 90 = 1, so repeating that set of coins reaches any whole price.",
+      "source": "computed; NCERT Figure it Out Q10 (g) and (h)"
+    },
+    {
+      "fact": "1568 = 122 × 13 + 2 × (−9) = 1586 − 18.",
+      "source": "computed; NCERT Figure it Out Q10 (h)"
+    }
+  ],
+  "imagePrompts": {},
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "q85",
+          "kind": "buy",
+          "v": [
+            85
+          ],
+          "d": 0,
+          "q": "An alien society uses a peculiar currency called 'pibs' with just two denominations of coins: a +13 pibs coin and a −9 pibs coin. You have several of these coins. Is it possible to purchase an item that costs +85 pibs?"
+        },
+        {
+          "id": "qa",
+          "kind": "make",
+          "v": [
+            20
+          ],
+          "d": 0,
+          "q": "Using the two denominations, try to get the following totals: (a) +20"
+        },
+        {
+          "id": "qc",
+          "kind": "make",
+          "v": [
+            -50
+          ],
+          "d": 1,
+          "q": "Using the two denominations, try to get the following totals: (c) −50"
+        },
+        {
+          "id": "qg",
+          "kind": "make",
+          "v": [
+            1
+          ],
+          "d": 2,
+          "q": "Using the two denominations, try to get the following totals: (g) +1"
+        },
+        {
+          "id": "qh",
+          "kind": "buy",
+          "v": [
+            1568
+          ],
+          "d": 2,
+          "q": "Is it possible to purchase an item that costs 1568 pibs?"
+        }
+      ],
+      "sessionSize": 5
+    }
+  },
+  "notes": "Left out from Q10: (b) +40 and (d) +8 use the same equal-count interaction as (a) +20; (f) −2 repeats the negative case of (c) −50; (e) +10 repeats the small-total search of (g) +1.",
+  "ncertCoverage": [
+    {
+      "item": "Q10 intro: Is it possible to purchase an item that costs +85 pibs?",
+      "where": "Figure it Out (end of chapter), Q10",
+      "answer": "Yes: 10 × 13 + 5 × (−9) = 85"
+    },
+    {
+      "item": "Q10 (a) +20",
+      "where": "Figure it Out (end of chapter), Q10",
+      "answer": "5 × 13 + 5 × (−9) = 20"
+    },
+    {
+      "item": "Q10 (c) −50",
+      "where": "Figure it Out (end of chapter), Q10",
+      "answer": "1 × 13 + 7 × (−9) = −50"
+    },
+    {
+      "item": "Q10 (g) +1",
+      "where": "Figure it Out (end of chapter), Q10",
+      "answer": "7 × 13 + 10 × (−9) = 1"
+    },
+    {
+      "item": "Q10 (h) Is it possible to purchase an item that costs 1568 pibs?",
+      "where": "Figure it Out (end of chapter), Q10",
+      "answer": "Yes: 122 × 13 + 2 × (−9) = 1568"
+    }
+  ]
+}

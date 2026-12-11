@@ -1,0 +1,168 @@
+{
+  "id": "M2.S12.T12.C43.2D1",
+  "type": "2d_tool",
+  "title": "Place Chart to Decimal Writer",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Decimal Place Value and Units). Drop digits into the place chart. Add the point. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_place_chart_decimal_writer",
+  "tool_name": "Place Chart to Decimal Writer",
+  "concept_id": "M2.S12.T12.C43",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Place Chart to Decimal Writer. Drop digits into the place chart. Add the point. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A decimal is the place value chart written without its headings: each digit sits in a place worth ten times the place to its right, and the decimal point marks where the units end.",
+    "title": "Place Chart to Decimal Writer",
+    "screen": "A place chart with columns for Hundreds, Tens, Units, Tenths, Hundredths and Thousandths; digit cards to drop into the columns; a movable decimal point that sits after the Units column; a read-out that writes the number and says it aloud as digits after the point.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_place_chart_decimal_writer",
+    "feedback": [
+      "A missing zero column is shown by reading the number back: 4.6 is 4 ones and 6 tenths, not 6 hundredths.",
+      "A point placed at the wrong column is shown by reading the place value of the first digit after it.",
+      "A count of tenths dropped as digits in the Units column is flagged by the place headings."
+    ],
+    "done_when": "Six quantities are written and read aloud correctly.",
+    "challenges": [
+      "2 ones, 3 tenths and 5 hundredths (2.35).",
+      "1 ten and 5 tenths (10.5).",
+      "4 ones and 6 hundredths (4.06).",
+      "1 hundred, 1 one and 1 hundredth (101.01).",
+      "234 tenths (23.4) and 234 hundredths (2.34).",
+      "2 1/100, 4 1/10 and 7 7/1000 (2.01, 4.1, 7.007)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which columns does the quantity use, and which are empty?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Every empty column between two digits needs a zero."
+      },
+      {
+        "rung": "specific",
+        "text": "The decimal point goes right after the Units column."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The chart shows the number with the heading of each digit and reads it aloud; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "quantity",
+      "digitsPlaced",
+      "zerosAdded",
+      "pointPosition",
+      "readAloud",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Read the quantity and drop each digit into its column.",
+      "Put a zero in every empty column between the digits.",
+      "Place the decimal point after the Units column and read off the number.",
+      "Read it aloud, saying each digit after the point on its own."
+    ],
+    "misconceptions": [
+      "M_READ_PLACE",
+      "M_TWO_WHOLE"
+    ],
+    "tool_questions": [
+      "2 ones, 3 tenths and 5 hundredths (2.35).",
+      "1 ten and 5 tenths (10.5).",
+      "4 ones and 6 hundredths (4.06).",
+      "1 hundred, 1 one and 1 hundredth (101.01).",
+      "234 tenths (23.4) and 234 hundredths (2.34).",
+      "2 1/100, 4 1/10 and 7 7/1000 (2.01, 4.1, 7.007)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S12.T12.C43",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A decimal is the place value chart written without its headings: each digit sits in a place worth ten times the place to its right, and the decimal point marks where the units end.",
+  "toolId": "M2.S12.T12.C43.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S12.T12.C43.2D1', toolKey: 'place_chart_to_decimal_writer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S12.T12.C43.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

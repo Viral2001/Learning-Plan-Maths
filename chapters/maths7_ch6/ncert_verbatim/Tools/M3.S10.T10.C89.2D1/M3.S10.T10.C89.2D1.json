@@ -1,0 +1,600 @@
+{
+  "toolId": "M3.S10.T10.C89.2D1",
+  "toolKey": "tool_sum_grid_solver",
+  "title": "Sum Grid Solver",
+  "titleType": "manipulative",
+  "subtype": "manipulative",
+  "conceptId": "M3.S10.T10.C89",
+  "conceptIds": [
+    "M3.S5.T5.C13",
+    "M3.S5.T5.C14",
+    "M3.S10.T10.C89"
+  ],
+  "objectiveIds": [
+    "O12",
+    "O13",
+    "O14"
+  ],
+  "description": "Sum Grid Solver. One idea: row and column sums of a 1 to 9 grid lie between 6 and 24 and add to 45, which decides whether a grid can be filled. A 3 × 3 grid with yellow circled target sums beside the rows and below the columns, a tray of tiles 1 to 9, live sums beside each circle that turn green when met, and an Impossible button with a list of reasons. One path, no modes: the intro (bare mount only), then the session's book tasks one step each on the difficulty ladder (make your own grid, grid 1 with one answer, the impossible grid with its reason, the 2 × 3 parity grid of end Q3, grid 2 with both answers), then Finish. Without an injected bank the authored rows also ask what the circled numbers are, why the rows add to 45, and Kishor's and Vidya's check.",
+  "context": "NCERT Ganita Prakash Grade 7 Part 1, Chapter 6 'Number Play', 6.3 'Some Explorations in Grids', the row and column sums (book file gegp106.pdf, pp.133-134, up to the magic square definition) and Figure it Out (end) Q3 (p.144). Plan cbse_eng_maths7_ch6 v51, topic M3.S5.T5 'Grids with Row and Column Sums', the one Doer tool of the topic, placed at its end, after the consolidation.",
+  "teachingNotes": [
+    "Only after the consolidation. The student operates every step; step in with a question, not an answer.",
+    "Done when: the session's last task is answered and Finish is pressed. With the sidecar's bank that is grid 1 and the impossible grid with the right reason, a grid of the student's own, the parity grid (end Q3) and both answers to grid 2.",
+    "Magic squares (from the definition on p.134) belong to the next slots: this tool stops before them."
+  ],
+  "placement": {
+    "beat": "Do",
+    "where": "last concept of the topic Grids with Row and Column Sums (6.3), after the consolidation"
+  },
+  "modes": {
+    "order": [],
+    "note": "No modes: intro, the questions, Finish."
+  },
+  "flow": {
+    "screens": [
+      "intro (bare mount only; a hosted mount opens on step 1)",
+      "the questions, one step each",
+      "finish"
+    ],
+    "doneWhen": "the last task of the session is answered and Finish is pressed",
+    "finish": "Finish opens the celebration: confetti, the Well done card with stars and play again"
+  },
+  "sharedState": {
+    "note": "Exactly what getState() returns and what rides every {type:'state'} emit.",
+    "fields": {
+      "mode": "always 'practice' (there are no modes)",
+      "screen": "'intro' | 'walk' | 'finish'",
+      "lang": "'en' | 'hi' | 'gu'",
+      "currentQuestion": "the step index, 0 to sessionSize minus 1 (-1 on the intro)",
+      "questionKind": "'sequence' (a grid) | 'option-label' (the reason list open, a pick row's chips, or a bank row's options) | 'yes-no' | 'integer'; 'none' off the questions",
+      "currentQuestionText": "the task as drawn",
+      "walkthrough": "{active, mode: 'practice', index, total, complete}",
+      "truth": "the tool-computed answer for the current task (every filling that meets the circles, the impossibility and its reasons, the parity patterns, a made question, a pick row's answer); null until the answer is checked",
+      "solutionLines": "the worked lines of the current item; [] until the answer is checked",
+      "cells": "the grid, row-major, null for an empty box (the student's own work)",
+      "rowTargets": "the circles beside the rows (numbers; 'o'/'e' on the parity grid; null while a question is being made)",
+      "colTargets": "the circles below the columns",
+      "liveSums": "{rows, cols, rowFull, colFull, rowMet, colMet}: the live sums beside each circle and which are met (green)",
+      "verdict": "null, 'filled', 'impossible' or 'made' once the task is answered",
+      "puzzleIndex": "the step index",
+      "puzzleId": "'A', 'B', 'X', 'Q', 'own' (grids); 'example' / 'made' (the pick rows' grids)",
+      "givens": "the boxes the book prints a number in (locked)",
+      "tray": "the tiles still in the tray",
+      "selectedTile": "the tile picked by a tap",
+      "picker": "the reason list is open",
+      "reasonChosen": "the reason selected, not yet checked",
+      "reasonsTried": "reasons already tried on this grid",
+      "stage": "grid 2: 'first' | 'second' | 'done'",
+      "answersFound": "grid 2: answers found so far",
+      "answersNeeded": "answers the grid asks for: 2 on grid 2 (its task says so); otherwise null until Check, then 1, or 0 for the impossible grid (never told before Check)",
+      "example": "the one-way grid shown after a 2nd miss",
+      "ringed": "circles ringed as out of range",
+      "madeQuestion": "the child's made question {rows, cols}",
+      "visibleNumbers": "the numbers in the grid",
+      "printedValues": "the circled numbers",
+      "highlighted": "the lit row or column {kind, k} or null",
+      "revealed": "false only while the answer is unchecked",
+      "checked": "the question has been graded",
+      "phaseDone": "the task is answered",
+      "score": "tasks answered right (either try)",
+      "points": "the session's points",
+      "sessionSize": "the session size",
+      "finished": "the celebration has opened",
+      "done": "the celebration is showing",
+      "choices": "a pick row's chip ids, or a bank row's options",
+      "chosen": "the chip, reason or value selected, not yet checked"
+    }
+  },
+  "agentControl": {
+    "postmessage": {
+      "in": "{type:'command', id, method, args}",
+      "out": [
+        "{type:'ready', toolId, toolKey}",
+        "{type:'state', state}",
+        "{type:'event', name, detail}",
+        "{type:'response', id, result}"
+      ],
+      "note": "The tool emits {type:'ready'} once on mount, after its command listener is attached."
+    },
+    "operator_note": "The student operates every step: the tool takes the student's input on every task. The agent navigates with gotoStep(index), points with highlight, offers one hint, and never answers for the student.",
+    "windowMethods": [
+      "getState() - returns (and emits) the full state: step index, walkthrough, truth, cells, rowTargets, colTargets, liveSums, verdict, solutionLines",
+      "gotoStep(index) - the ABSOLUTE step, clamped to 0..sessionSize-1; leaves the intro or the celebration and restages that task; args: index in validIds.stepIndex",
+      "next() - gotoStep(index + 1)",
+      "prev() - gotoStep(index - 1)",
+      "reveal() - opens the current task: a grid that can be filled shows one way as a small grid on the right and the student builds it; the impossible grid closes with its reason; a pick or bank row closes with its answer; a no-op on make-your-own and on a closed task; args: none",
+      "select(value) - chooses without committing; args: a whole grid (an array of 9 or 6 numbers, null for an empty box), 'impossible', 'grid' / 'back', a reason id, a pick row's chip id, or a bank row's option / number in validIds.select",
+      "submit() - Check, the same function as the Check button: grades the grid, the reason or the chip; two tries, then the answer",
+      "reset() - restarts the tool and re-arms the finished event; emits reset",
+      "start() - leaves the intro for step 1 (bare mount only)",
+      "hint() - the next hint rung, then toggles the working card; the first use on a task costs 50 points",
+      "say(line) - prints one line in the message pill (during the questions)",
+      "highlight(target) - outlines one row or column of the grid and its circle; args: target in validIds.highlightTargets",
+      "finish() - the same code path as the Finish button; only when the last task is answered",
+      "setLang(lang) - switches the language; args: lang in validIds.langs",
+      "setParam(name, value) - setParam('muted', bool) mutes the sounds; args: name in validIds.setParam"
+    ],
+    "hostMethods": []
+  },
+  "agentInstructions": {
+    "teacherToolInstruction": "The student drives this tool: one task per step, intro, the questions, Finish. Navigate with the absolute gotoStep(index), never next() where an index works. Point at a row or a column with highlight('row:k') / highlight('col:k'). Do not answer for the student; you may give one hint with hint(). Finish belongs to the student, on the last task."
+  },
+  "studentControls": [
+    {
+      "control": "Start (intro, bare mount only)",
+      "effect": "opens step 1"
+    },
+    {
+      "control": "the step dots",
+      "effect": "jump to that task"
+    },
+    {
+      "control": "drag a tile into a box, or tap a tile then a box",
+      "effect": "places the tile; a tile already there swaps; dropped on the tray (or tapped, then the tray tapped) it goes back"
+    },
+    {
+      "control": "Impossible (3 × 3 grids with circles)",
+      "effect": "opens the list of reasons: choose one, then Check; go back to the grid closes it"
+    },
+    {
+      "control": "the answer chips (a pick row's choices; Always / Sometimes / Never, Yes / No or Odd / Even on a bank row)",
+      "effect": "choose one, then Check"
+    },
+    {
+      "control": "the keypad 0-9, clear, OK (a bank row with a number answer)",
+      "effect": "types the number; OK checks it"
+    },
+    {
+      "control": "Check",
+      "effect": "grades the full grid, the chosen reason or the chip: two tries, then the answer"
+    },
+    {
+      "control": "the hint ?",
+      "effect": "the next hint rung, then the working card; the first use costs 50 points"
+    },
+    {
+      "control": "sound and home (header)",
+      "effect": "mutes the sounds; home restarts the session"
+    },
+    {
+      "control": "Next / Finish (after a task is answered)",
+      "effect": "the next task; Finish on the last opens the celebration"
+    },
+    {
+      "control": "play again (celebration)",
+      "effect": "a fresh session"
+    }
+  ],
+  "validIds": {
+    "modes": [],
+    "langs": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "operatorModes": [
+      "ai",
+      "student"
+    ],
+    "stepIndex": "0 to sessionSize minus 1",
+    "select": {
+      "grid": "an array of 9 numbers (6 on the parity grid), row-major, null for an empty box; the printed numbers stay, every other number is a tray tile used once",
+      "impossible": "'impossible' opens the reason list (3 × 3 grids with circles); 'grid' or 'back' closes it",
+      "reason": [
+        "bounds",
+        "rows45",
+        "cols45",
+        "given"
+      ],
+      "pick": {
+        "P.circles": [
+          "circ.big",
+          "circ.sum",
+          "circ.count"
+        ],
+        "P.why45": [
+          "w45.fifteen",
+          "w45.same",
+          "w45.once"
+        ],
+        "P.check": [
+          "chk.kishor",
+          "chk.vidya",
+          "chk.both",
+          "chk.neither"
+        ]
+      },
+      "statement": [
+        "always",
+        "sometimes",
+        "never"
+      ],
+      "yesNo": [
+        "yes",
+        "no"
+      ],
+      "parity": [
+        "odd",
+        "even"
+      ],
+      "integer": "0 to 999 (an injected bank row)",
+      "reasonNote": "a reason id, optionally prefixed 'why:'"
+    },
+    "highlightTargets": [
+      "row:1",
+      "row:2",
+      "row:3",
+      "col:1",
+      "col:2",
+      "col:3",
+      "none"
+    ],
+    "setParam": {
+      "muted": [
+        true,
+        false
+      ]
+    },
+    "judgedKeys": [
+      "cells",
+      "reasonChosen",
+      "chosen"
+    ],
+    "tiles": {
+      "grid3x3": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "parity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "numericDomains": {
+      "lineSum": {
+        "min": 6,
+        "max": 24,
+        "step": 1,
+        "integer": true,
+        "note": "a row or column of three different numbers from 1 to 9"
+      },
+      "rowSumsTotal": {
+        "min": 45,
+        "max": 45,
+        "note": "1 + 2 + … + 9"
+      }
+    }
+  },
+  "answerKey": {
+    "worked": "Each circled number is the sum of its row or column. The three rows (or columns) hold 1 to 9 once each, so they add to 45 and all six circles to 90. A sum of three different numbers from 1 to 9 lies between 6 = 1 + 2 + 3 and 24 = 9 + 8 + 7, so a circle outside that range cannot be met.",
+    "ground_truth": "solve(puzzle): every filling of the free boxes with the tray's tiles (the printed numbers locked) whose rows and columns meet their circles (equal; on the parity grid, the same parity). reasonHolds(id, puzzle): 'bounds' = some circle below 6 or above 24; 'rows45' / 'cols45' = the three row / column circles do not add to 45. lineSums(cells) feeds the live sums, the circles of a made question and the grade.",
+    "practice": "Grid 1 and grid 2: right when the full grid meets every circle with the printed numbers in place (grid 2 asks for both of its answers; the same answer twice is not counted). The impossible grid: right when Impossible is chosen with a reason that holds ('A circle is less than 6 or more than 24' or 'The three column sums do not add to 45'); 'The three row sums do not add to 45' (5 + 21 + 19 = 45) and 'A printed number cannot stay in its box' (it cannot be filled even with every box empty) do not hold. Impossible on grid 1 or grid 2 is a miss. Make your own: right when all nine tiles are placed (any filling of 1 to 9 is a question). Parity grid: right when every row and column sum has its circle's parity. The authored pick rows: right when the chip is P.circles 'The sum of each row and column', P.why45 'Each of 1 to 9 is used once: total 45', P.check 'Both are true'. An injected bank row is graded by its answer's shape.",
+    "items": [
+      {
+        "id": "P.make",
+        "source": "NCERT 6.3 p.134 \"Make a couple of questions like this on your own and challenge your peers.\"",
+        "question": "Make your own question: fill the grid with 1 to 9.",
+        "answer": "any filling of 1 to 9; its sums are the question"
+      },
+      {
+        "id": "P.gridA",
+        "source": "NCERT 6.3 p.133 \"Fill the grids below\", grid 1",
+        "question": "Fill the grid based on the rule: use numbers from 1 to 9 without repeating any of them.",
+        "answer": "9, 1, 3 / 8, 2, 4 / 7, 6, 5"
+      },
+      {
+        "id": "P.impossible",
+        "source": "NCERT 6.3 p.134 \"Try solving the problem below.\" (its \"Why is this the case?\" is the reason list, \"Why is it impossible?\")",
+        "question": "Try solving the problem below.",
+        "answer": "Impossible: 5 and 26 lie outside 6 to 24"
+      },
+      {
+        "id": "P.parity",
+        "source": "NCERT Figure it Out (end) Q3, p.144",
+        "question": "Here is a 2 × 3 grid. For each row and column, the parity of the sum is written in the circle; ‘e’ for even and ‘o’ for odd. Fill the 6 boxes with 3 odd numbers (‘o’) and 3 even numbers (‘e’) to satisfy the parity of the row and column sums.",
+        "answer": "o, e, e / o, e, o or e, o, e / e, o, o (by parity)"
+      },
+      {
+        "id": "P.gridB",
+        "source": "NCERT 6.3 p.133 \"Fill the grids below\", grid 2 (two answers)",
+        "question": "Fill the grid based on the rule. This grid has two answers: find both.",
+        "answer": "7, 8, 9 / 4, 6, 5 / 1, 2, 3 or 7, 9, 8 / 4, 5, 6 / 1, 2, 3"
+      }
+    ],
+    "note": "Every answer recomputed by ops/gates/check_maths7_ch6_sum_grid.py over all 362,880 fillings of 1 to 9 (and every placement of 3 odd and 3 even numbers for Q3)."
+  },
+  "answerSurface": {
+    "shapes": [
+      "sequence",
+      "option-label",
+      "yes-no",
+      "integer"
+    ],
+    "integerRange": {
+      "min": 0,
+      "max": 999
+    },
+    "needsScene": true,
+    "optionLabels": [
+      "A circle is less than 6 or more than 24",
+      "The three row sums do not add to 45",
+      "The three column sums do not add to 45",
+      "A printed number cannot stay in its box",
+      "The largest number in each line",
+      "The sum of each row and column",
+      "How many boxes each line has",
+      "Every row adds to 15",
+      "The circles never change",
+      "Each of 1 to 9 is used once: total 45",
+      "Only Kishor is right",
+      "Only Vidya is right",
+      "Both are true",
+      "Neither is right",
+      "Always True",
+      "Only Sometimes True",
+      "Never True",
+      "Yes",
+      "No",
+      "Odd",
+      "Even"
+    ],
+    "note": "The book tasks are picture answers graded from the authored grids: a grid filled by dragging tiles ('sequence': the cells, row-major) or Impossible plus a reason ('option-label', the reason list). The authored pick rows (what the circles are, why 45, Kishor and Vidya) are 'option-label' chips. 'yes-no', 'integer' (keypad) and the Odd / Even and verdict chips exist only for an injected bank row whose answer has that shape."
+  },
+  "precision": {
+    "displayDecimals": 0,
+    "tolerance": 0,
+    "note": "every number is a whole number; exact integer equality"
+  },
+  "events": [
+    {
+      "name": "solution_revealed",
+      "when": "reveal() opens the current task",
+      "detail": "{ index }"
+    },
+    {
+      "name": "answer_checked",
+      "when": "Check",
+      "detail": "{ id, index, correct, answer } (answer: the cells, { impossible: reasonId } or the chosen chip / value)"
+    },
+    {
+      "name": "answer_correct",
+      "when": "a right Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "answer_incorrect",
+      "when": "a wrong Check",
+      "detail": "{ id, index }"
+    },
+    {
+      "name": "step_done",
+      "when": "a task is answered",
+      "detail": "{ mode: 'practice', index }"
+    },
+    {
+      "name": "bank_done",
+      "when": "the last task is answered (progress, not terminal)",
+      "detail": "{ answered, correct, total }"
+    },
+    {
+      "name": "value_changed",
+      "when": "a tile moves",
+      "detail": "{ cells, liveSums }"
+    },
+    {
+      "name": "reset",
+      "when": "reset()",
+      "detail": "{ what: 'tool' }"
+    },
+    {
+      "name": "finished",
+      "when": "Finish on the last task (once per mount)",
+      "detail": "{ toolId, mediaId, doneId, evaluated, score, maxScore, total, correctFirstTry, itemsAnswered, stars, points, breakdown, interactions, learned }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S10.T10.C89.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the student pressing Finish",
+    "note": "Emitted at most once per mount; play again does not re-arm it, only the api's reset() does. There is no 'completed' event."
+  },
+  "mathFacts": [
+    "The book's grid 4, 7, 5 / 6, 1, 2 / 3, 9, 8 has row sums 16, 9, 20 and column sums 13, 17, 15: the circled numbers. (6.3 p.133)",
+    "Over all 362,880 fillings of 1 to 9: the three row sums add to 45, the three column sums add to 45, all six to 90 (Kishor, Vidya, p.134); every row and column sum lies between 6 = 1 + 2 + 3 and 24 = 9 + 8 + 7, and both ends are reached. (p.134)",
+    "Grid 1 (rows 13, 14, 18; columns 24, 9, 12; 9 top-left, 5 bottom-right) has exactly one answer, 9, 1, 3 / 8, 2, 4 / 7, 6, 5, as in the key; without its two printed numbers it would have 14.",
+    "Grid 2 (rows 24, 15, 6; columns 12, 16, 17; 4 middle-left, 3 bottom-right) has exactly two answers, 7, 8, 9 / 4, 6, 5 / 1, 2, 3 (the key's) and 7, 9, 8 / 4, 5, 6 / 1, 2, 3; without its printed numbers, three.",
+    "The impossible grid (rows 5, 21, 19; columns 9, 11, 26; 6 middle-right) has no filling: 5 < 6 and 26 > 24 (the book's reason); its columns also add to 46, not 45.",
+    "End Q3 (rows o, e; columns e, e, o; 3 odd and 3 even numbers): exactly two parity patterns, o, e, e / o, e, o (the key's) and e, o, e / e, o, o; with the tiles 1 to 6, 72 fillings.",
+    "Only 9 + 8 + 7 makes 24 and only 1 + 2 + 3 makes 6 (the hints for grids 1 and 2)."
+  ],
+  "imagePrompts": {},
+  "imagePromptsNote": "No pictures: everything on screen carries a digit or is maths (grids, tiles, circles, a number line), so it is SVG (STD_6_7 section 16).",
+  "props": {
+    "defaults": {
+      "questions": [
+        {
+          "id": "P.make",
+          "kind": "make",
+          "task": "make.task",
+          "difficulty": "Easy",
+          "source": "NCERT 6.3 p.134 \"Make a couple of questions like this on your own and challenge your peers.\"",
+          "question": "Make your own question: fill the grid with 1 to 9.",
+          "answer": "any filling of 1 to 9; its sums are the question",
+          "hints": [
+            "O.hint1",
+            "O.hint2"
+          ],
+          "steps": [
+            "Place each of 1 to 9 once",
+            "Add each row and each column",
+            "Keep the circles and clear the boxes: that is your question"
+          ]
+        },
+        {
+          "id": "P.gridA",
+          "kind": "grid",
+          "puzzle": "A",
+          "task": "fill.task",
+          "difficulty": "Easy",
+          "source": "NCERT 6.3 p.133 \"Fill the grids below\", grid 1",
+          "question": "Fill the grid based on the rule: use numbers from 1 to 9 without repeating any of them.",
+          "answer": "9, 1, 3 / 8, 2, 4 / 7, 6, 5",
+          "hints": [
+            "A.hint1",
+            "A.hint2"
+          ],
+          "steps": [
+            "Column 1 is 24 with 9 on top, so the two boxes below add to 15: 8 and 7",
+            "Row 3 is 18 with 5 at the end, so its first two boxes add to 13: with 8 the middle would be 5, which is used, so 7 and 6",
+            "So row 3 is 7, 6, 5 and the middle of column 1 is 8",
+            "Column 2 is 9 with 6 at the bottom, so the top two add to 3: 1 on top, 2 in the middle",
+            "Row 1 is 9, 1 and 13 − 10 = 3; row 2 is 8, 2 and 14 − 10 = 4",
+            "Check column 3: 3 + 4 + 5 = 12"
+          ]
+        },
+        {
+          "id": "P.impossible",
+          "kind": "grid",
+          "puzzle": "X",
+          "task": "imp.task",
+          "difficulty": "Medium",
+          "source": "NCERT 6.3 p.134 \"Try solving the problem below.\" (its \"Why is this the case?\" is the reason list, \"Why is it impossible?\")",
+          "question": "Try solving the problem below.",
+          "answer": "Impossible: 5 and 26 lie outside 6 to 24",
+          "hints": [
+            "X.hint1",
+            "X.hint2"
+          ],
+          "steps": [
+            "The smallest sum possible is 6 = 1 + 2 + 3",
+            "The largest sum possible is 24 = 9 + 8 + 7",
+            "This grid has 5 and 26, so it is impossible",
+            "Also: the columns add to 9 + 11 + 26 = 46, not 45"
+          ]
+        },
+        {
+          "id": "P.parity",
+          "kind": "grid",
+          "puzzle": "Q",
+          "task": "par.task",
+          "difficulty": "Medium",
+          "source": "NCERT Figure it Out (end) Q3, p.144",
+          "question": "Here is a 2 × 3 grid. For each row and column, the parity of the sum is written in the circle; ‘e’ for even and ‘o’ for odd. Fill the 6 boxes with 3 odd numbers (‘o’) and 3 even numbers (‘e’) to satisfy the parity of the row and column sums.",
+          "answer": "o, e, e / o, e, o or e, o, e / e, o, o (by parity)",
+          "hints": [
+            "Q.hint1",
+            "Q.hint2"
+          ],
+          "steps": [
+            "A sum is odd exactly when it holds an odd count of odd numbers",
+            "Column 3 must hold one odd number; columns 1 and 2 hold two odd numbers or none",
+            "Row 1 is odd, so it holds one odd number; row 2 is even, so it holds two",
+            "One way: o, e, e / o, e, o; the other: e, o, e / e, o, o"
+          ]
+        },
+        {
+          "id": "P.gridB",
+          "kind": "grid",
+          "puzzle": "B",
+          "task": "fill2.task",
+          "both": true,
+          "difficulty": "Hard",
+          "source": "NCERT 6.3 p.133 \"Fill the grids below\", grid 2 (two answers)",
+          "question": "Fill the grid based on the rule. This grid has two answers: find both.",
+          "answer": "7, 8, 9 / 4, 6, 5 / 1, 2, 3 or 7, 9, 8 / 4, 5, 6 / 1, 2, 3",
+          "hints": [
+            "B.hint1",
+            "B.hint2"
+          ],
+          "steps": [
+            "Row 1 is 24, which needs 7, 8 and 9",
+            "Row 3 is 6 with 3 at the end, so the other two boxes are 1 and 2",
+            "Column 1 is 12 with 4 in the middle: top + bottom = 8, so the top is 7 and the bottom is 1",
+            "Row 3 is 1, 2, 3 and row 2 needs 5 and 6 beside the 4",
+            "Column 2 is 16 with 2 at the bottom: 8 on top and 6 in the middle, or 9 on top and 5 in the middle; both work"
+          ]
+        }
+      ],
+      "sessionSize": 5
+    }
+  },
+  "notes": [
+    "Built 2026-10-02 by hand from STD_6_7_TOOL_PROMPT_CLAUDE.md, on the Line-Up Builder core (white page, flat buttons, one-line authored text in en/hi/gu, red miss with a shake, green tick with sparks, two tries then the answer, Finish into confetti). Converted 2026-10-03 to the no-modes contract: intro, the questions, Finish.",
+    "Source: the book, NCERT Ganita Prakash Grade 7 Ch 6 (gegp106.pdf) 6.3 pp.133-134 and end Q3 p.144, every grid read off the page images; key pp.135 and 143-44. Plan cbse_eng_maths7_ch6 v51: the slot's tool_questions are a placeholder (0 rows) and the pipeline's `questions` finds no bank for this slot, so the book items are authored as the bank (props.defaults: 5 grid tasks). An injected bank wins and is graded by answer shape (verdict, yes/no, integer, odd/even); there is no known injected-bank risk today.",
+    "AUTHORED_BANK holds 8 rows: the 5 in props.defaults plus 3 pick rows (P.circles, P.why45, P.check) that are served only when nothing is injected (session 6 of 8, unseen first).",
+    "P.check's grid 8, 3, 6 / 1, 9, 2 / 5, 4, 7 is authored: the book's 'make a couple of questions' is open-ended, so this is one example (chosen not to be a magic square, which belongs to the next slots).",
+    "The impossible grid has a second true reason the book does not give: its columns add to 9 + 11 + 26 = 46, not 45 (all six circles 91, not 90). The reason list offers four: the book's reason and this one are accepted; 'the three row sums do not add to 45' (5 + 21 + 19 = 45) and 'a printed number cannot stay in its box' (it cannot be filled even with every box empty) are not. So a pure guess picks an accepted reason 2 times in 4 on the first try.",
+    "The circles outside 6 to 24 (5 and 26) are ringed on the 2nd hint rung, after the right 'outside 6 to 24' reason, and with the answer after two misses; never when the list opens, which would answer the question.",
+    "Impossible is offered on every 3 × 3 grid with circles (grids 1 and 2 as well), so its presence never gives the impossible grid away; on grids 1 and 2 it is a miss.",
+    "The key prints one answer for grid 2 ('Try to find out other possible ways'); the brief asks for both, and the brute force finds exactly two, so the task stays open after the first. The printed numbers (9 and 5; 4 and 3; 6) are locked in place: without them grid 1 would have 14 fillings.",
+    "End Q3 uses the tiles 1 to 6 (3 odd, 3 even); the book allows any odd and even numbers and the key writes o/e letters. Any filling whose rows and columns have the circled parity is right.",
+    "After a 2nd miss on a grid that can be filled, 'one way' is drawn as a small grid under the tray on the right, not at the right end of the task card: a 3 × 3 grid of digits does not fit legibly in that 70-unit slot. The student's own tiles never move.",
+    "Session 5 = the whole sidecar bank: one sitting serves every book task (unseen first). 5 dots at the 66-unit pitch meet the 28 px floor on the phone.",
+    "The tool is drawn imperatively (createElementNS), like Line-Up Lab: the validator's 'no hand-built artwork' / 'no framer-motion' findings are artefacts of that draw style.",
+    "Magic squares (from the definition on p.134) are left to the next two slots."
+  ],
+  "ncertCoverage": [
+    {
+      "item": "6.3 p.133 'Observe this 3 × 3 grid. It is filled following a simple rule: use numbers from 1 – 9 without repeating any of them.' (grid 4 7 5 / 6 1 2 / 3 9 8, circles 16, 9, 20 and 13, 17, 15)",
+      "where": "the intro picture (bare mount), and the grid of the AUTHORED_BANK rows P.circles and P.why45 (authored fallback only (AUTHORED_BANK; not in props.defaults.questions): served only when no bank is injected, where the session draws 6 of the 8 authored rows, unseen first)",
+      "answer": "each of 1 to 9 is used once"
+    },
+    {
+      "item": "6.3 p.133 'Are you able to see what the circled numbers represent?'",
+      "where": "AUTHORED_BANK row P.circles (Easy, pick) - authored fallback only (AUTHORED_BANK; not in props.defaults.questions): served only when no bank is injected, where the session draws 6 of the 8 authored rows, unseen first",
+      "answer": "The sum of each row and column (worked lines 4 + 7 + 5 = 16 … 5 + 2 + 8 = 15)"
+    },
+    {
+      "item": "6.3 p.133 'Fill the grids below based on the rule mentioned above', grid 1: 9 top-left, 5 bottom-right; rows 13, 14, 18; columns 24, 9, 12",
+      "where": "bank row P.gridA (Easy), in props.defaults.questions and AUTHORED_BANK",
+      "answer": "9, 1, 3 / 8, 2, 4 / 7, 6, 5 (the only answer; the key agrees)"
+    },
+    {
+      "item": "6.3 p.133 'Fill the grids below', grid 2: 4 middle-left, 3 bottom-right; rows 24, 15, 6; columns 12, 16, 17",
+      "where": "bank row P.gridB (Hard), in props.defaults.questions and AUTHORED_BANK: both answers are asked for",
+      "answer": "7, 8, 9 / 4, 6, 5 / 1, 2, 3 and 7, 9, 8 / 4, 5, 6 / 1, 2, 3 (the key prints the first and says try other ways)"
+    },
+    {
+      "item": "6.3 p.134 'Make a couple of questions like this on your own and challenge your peers.'",
+      "where": "bank row P.make (Easy), in props.defaults.questions and AUTHORED_BANK: the student places all nine tiles and the tool shows the question",
+      "answer": "any filling of 1 to 9; its row and column sums are the question"
+    },
+    {
+      "item": "6.3 p.134 'Try solving the problem below.' (6 middle-right; rows 5, 21, 19; columns 9, 11, 26) 'You might have realised that it is not possible to find a solution for this grid. Why is this the case?'",
+      "where": "bank row P.impossible (Medium), in props.defaults.questions and AUTHORED_BANK: fill it or press Impossible and choose the reason",
+      "answer": "impossible: 5 is less than 6 = 1 + 2 + 3 and 26 is more than 24 = 9 + 8 + 7 (also accepted: the columns add to 46, not 45); the book's 'Why is this the case?' is the reason list's 'Why is it impossible?'"
+    },
+    {
+      "item": "6.3 p.134 'The smallest sum possible is 6 = 1 + 2 + 3. The largest sum possible is 24 = 9 + 8 + 7. Clearly, any number in a circle cannot be less than 6 or greater than 24.'",
+      "where": "bank row P.impossible (Medium): its accepted reason 'A circle is less than 6 or more than 24', hint X.hint2 and its worked lines; also the hints of P.gridA and P.gridB (24 = 9 + 8 + 7, 6 = 1 + 2 + 3)",
+      "answer": "every circle lies between 6 and 24"
+    },
+    {
+      "item": "6.3 p.134 Kishor: 'the sum of all the numbers in the circles was always 90'; Vidya: 'the sum of the circled numbers for all three rows, or for all three columns, was always 45. Check if this is true in the previous grids you have solved.'",
+      "where": "AUTHORED_BANK row P.check (Easy, pick, on the grid 8, 3, 6 / 1, 9, 2 / 5, 4, 7) - authored fallback only (AUTHORED_BANK; not in props.defaults.questions): served only when no bank is injected, where the session draws 6 of the 8 authored rows, unseen first",
+      "answer": "Both are true: rows 17 + 12 + 16 = 45, columns 14 + 16 + 15 = 45, all six 90"
+    },
+    {
+      "item": "6.3 p.134 'Why should the row sums and column sums always add to 45?'",
+      "where": "AUTHORED_BANK row P.why45 (Medium, pick) - authored fallback only (AUTHORED_BANK; not in props.defaults.questions): served only when no bank is injected, where the session draws 6 of the 8 authored rows, unseen first",
+      "answer": "Each of 1 to 9 is used once: total 45 (1 + 2 + … + 9 = 45; the same for the columns)"
+    },
+    {
+      "item": "Figure it Out (end) Q3, p.144: the 2 × 3 grid, rows o, e; columns e, e, o; 'Fill the 6 boxes with 3 odd numbers (‘o’) and 3 even numbers (‘e’)'",
+      "where": "bank row P.parity (Medium), in props.defaults.questions and AUTHORED_BANK, with the tiles 1 to 6",
+      "answer": "o, e, e / o, e, o (the key) or e, o, e / e, o, o; any filling with those parities"
+    }
+  ]
+}

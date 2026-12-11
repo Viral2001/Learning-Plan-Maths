@@ -1,0 +1,172 @@
+{
+  "id": "M3.S22.T22.C161.2D1",
+  "type": "2d_tool",
+  "title": "Place by Place Comparator",
+  "context": "Class 7 NCERT Ganita Prakash ch 3 'A Peek Beyond the Point' (Locating, Comparing and Computing). Line up the points. Slide the marker. Find the greater decimal. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_place_by_place_comparator",
+  "tool_name": "Place by Place Comparator",
+  "concept_id": "M3.S22.T22.C161",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Place by Place Comparator. Line up the points. Slide the marker. Find the greater decimal. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Two decimals are compared by lining up their places and reading from the left: the first place where the digits differ decides which is greater, and zeroes at the end of the decimal part change nothing.",
+    "title": "Place by Place Comparator",
+    "screen": "Two number cards set on a shared place chart with columns from Tens to Thousandths; a glowing marker that moves left to right along the columns; a verdict box; a closeness meter showing the gap between each decimal and a target number.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_place_by_place_comparator",
+    "feedback": [
+      "Comparing the digits after the point as whole numbers is shown on the chart: 0.9 is 9 tenths, while 0.12 is 1 tenth and 2 hundredths.",
+      "A longer decimal chosen as greater is tested by padding the shorter one with zeroes.",
+      "A closeness answer chosen by first digit is checked on the closeness meter."
+    ],
+    "done_when": "Six comparisons and closeness questions are answered with the deciding place named.",
+    "challenges": [
+      "6.456 and 6.465 (6.465 is greater).",
+      "1.009 and 1.090 (1.090 is greater).",
+      "3.81 and 13.800 (13.800 is greater).",
+      "0.2, 0.20 and 0.200 (all equal).",
+      "Closest to 1 among 0.9, 1.1, 1.01 and 1.11 (1.01).",
+      "Closest to 4 among 3.56, 3.65 and 3.099 (3.65)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Are the points lined up, and which digit comes first on the left?"
+      },
+      {
+        "rung": "strategic",
+        "text": "Compare place by place from the left and stop at the first place where the digits differ."
+      },
+      {
+        "rung": "specific",
+        "text": "That place decides: the bigger digit there means the greater number."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The marker stops at the deciding column and the verdict is shown; a similar card follows."
+      }
+    ],
+    "shared_state": [
+      "numberA",
+      "numberB",
+      "deciderPlace",
+      "verdict",
+      "target",
+      "gapA",
+      "gapB",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Drop both numbers on the chart so their decimal points line up.",
+      "Move the marker from the left until the digits differ.",
+      "Say which number is greater and why.",
+      "Switch to closeness mode and find the number nearest to the target."
+    ],
+    "misconceptions": [
+      "M_MORE_DIGITS_BIGGER",
+      "M_RIGHT_ZERO",
+      "M_TWO_WHOLE",
+      "M_FIRST_DIGIT"
+    ],
+    "tool_questions": [
+      "6.456 and 6.465 (6.465 is greater).",
+      "1.009 and 1.090 (1.090 is greater).",
+      "3.81 and 13.800 (13.800 is greater).",
+      "0.2, 0.20 and 0.200 (all equal).",
+      "Closest to 1 among 0.9, 1.1, 1.01 and 1.11 (1.01).",
+      "Closest to 4 among 3.56, 3.65 and 3.099 (3.65)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S22.T22.C161",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two decimals are compared by lining up their places and reading from the left: the first place where the digits differ decides which is greater, and zeroes at the end of the decimal part change nothing.",
+  "toolId": "M3.S22.T22.C161.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S22.T22.C161.2D1', toolKey: 'place_by_place_comparator' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S22.T22.C161.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

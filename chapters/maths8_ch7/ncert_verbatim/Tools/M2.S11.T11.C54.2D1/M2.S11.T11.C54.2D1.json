@@ -1,0 +1,2702 @@
+{
+  "id": "M2.S11.T11.C54.2D1",
+  "type": "2d_tool",
+  "title": "Ratio Mixer",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (Ratios and Proportions). Mix glasses. Does a bigger glass taste the same? Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_ratio_mixer",
+  "tool_name": "Ratio Mixer",
+  "concept_id": "M2.S11.T11.C54",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Ratio Mixer. Mix glasses. Does a bigger glass taste the same? Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with two matching glasses and asks whether adding one spoon of each to one of them keeps the taste. Beat 2 adds one to each and the swatches visibly part, so the additive strategy fails in front of the class. Beat 3 doubles both parts instead and the swatches match again, so multiplying is identified as the operation that preserves the mixture. The agent advances with next() / prev() / gotoStep and can compose a beat with setGlass, addToBoth, multiplyBoth and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets both glasses from its own numbers, shows the question, then reveals the swatches, the reduced ratios and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student adds or removes blocks from either glass, compares with the target, and watches the swatches. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own glasses. Build an equivalent mixture, judge whether two mixtures match, or name the operation used. Scored, with a star finish and a Review phase that walks every item showing the student's mixture, the correct one and the swatches that settle it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class says that adding one spoon of concentrate and one spoon of water keeps the drink tasting exactly the same, and the two swatches are asked to settle it",
+      "setting": "A plain counter with two glasses drawn as stacked unit blocks and a solid colour swatch above each",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's mixture, the correct one, and the swatches that explain it."
+      },
+      "whatYouLearned": [
+        "A mixture is decided by the ratio of its parts, not by how much of it there is",
+        "Multiplying both parts by the same number keeps the mixture exactly",
+        "Adding the same amount to both parts changes the mixture, however fair it looks",
+        "Two mixtures are equal exactly when their terms cross multiply to the same product"
+      ]
+    },
+    "inputs": [
+      "the concentrate and water blocks in the first glass",
+      "the concentrate and water blocks in the second glass",
+      "which glass is being compared with the target"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the taste",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the taste",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit whether adding one to each part keeps the drink, before either swatch moves",
+        "onScreen": "Two glasses drawn as stacked unit blocks, concentrate in one colour and water in another, with a solid colour swatch above each showing the resulting shade. The target mixture, when set, appears as a third swatch above the pair. Predict: two matching glasses stand side by side. The class commits whether adding one spoon of each to one glass keeps the taste, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both block counts for each glass, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Add one to each"
+        ],
+        "title": "Add one to each",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the swatches part when the same amount goes into both parts",
+        "onScreen": "Both glasses as stacked blocks, both swatches, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Add one each: the second glass changes and its swatch visibly parts from the first.",
+        "animation": "Additive failure: after adding one to each, both swatches are held side by side with the gap between the shades marked, so the failure is measured.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Whether the two swatches currently match; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Double instead"
+        ],
+        "title": "Double instead",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the swatch hold perfectly still while the glass grows",
+        "onScreen": "Both glasses as stacked blocks, both swatches, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Double instead: both parts of the second glass are doubled and the swatches match again.",
+        "animation": "Multiplicative success: after doubling, the swatch is held completely still while the stack visibly grows, which is the invariant made watchable.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Each reduced ratio, once revealed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A glass is filled with 4 water blocks and no concentrate. What mixture is that, and does the tool allow it?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A zero concentrate is a real mixture, and the swatch still follows the ratio.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both glasses, the question, then the swatches, the reduced ratios and the answer together.",
+        "animation": "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The concentrate count is 0 and the water count is 4. | So the mixture is 0 to 4, which reduces to 0 to 1. | The swatch is computed from the ratio, so it shows plain water. | Nothing is undefined here, because only the water is allowed to be zero. Answer: 0 to 4, plain water, and the tool allows it"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A glass holds 2 concentrate to 3 water. One spoon of each is added. Does the taste stay the same?"
+        ],
+        "title": "ML2 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Adding the same amount to both parts keeps the difference and destroys the ratio.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both glasses, the question, then the swatches, the reduced ratios and the answer together.",
+        "animation": "Additive failure: after adding one to each, both swatches are held side by side with the gap between the shades marked, so the failure is measured.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Adding one to each part gives 3 concentrate to 4 water. | Cross multiply: 2 times 4 is 8. | And 3 times 3 is 9. | The two products differ, so the mixture is not the one it started as. | The gap between the parts stayed at 1, but a ratio is not about the gap. Answer: No: it becomes 3 to 4, which is a stronger mixture"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "One glass holds 4 concentrate to 6 water and another holds 2 to 3. The first glass holds more liquid. Do they taste the same?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The mixture is fixed by the ratio, so a bigger glass can hold exactly the same drink.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both glasses, the question, then the swatches, the reduced ratios and the answer together.",
+        "animation": "Multiplicative success: after doubling, the swatch is held completely still while the stack visibly grows, which is the invariant made watchable.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Cross multiply: 4 times 3 is 12. | And 6 times 2 is 12. | The two products agree, so the two mixtures are the same. | The first glass holds 10 blocks and the second holds 5, which changes the amount and not the taste. Answer: Yes: both reduce to 2 to 3, so the swatches match"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A student sets the water to 0 and keeps 3 concentrate. Why does the tool refuse this glass?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The two zero cases are not symmetric: no concentrate is a drink, no water is not a mixture at all.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both glasses, the question, then the swatches, the reduced ratios and the answer together.",
+        "animation": "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The mixture would be written 3 to 0. | Testing it against any other mixture needs the water count as a multiplier. | Anything multiplied by 0 is 0, so every comparison would pass at once. | The swatch has no shade to compute, because there is nothing to dilute the concentrate. Answer: Because 3 to 0 has no mixture to show; the comparison would be meaningless"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Is there any mixture where adding one block of each part leaves the taste unchanged?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The additive move works in exactly one family of cases, which is why it looks convincing.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: both glasses, the question, then the swatches, the reduced ratios and the answer together.",
+        "animation": "Additive failure: after adding one to each, both swatches are held side by side with the gap between the shades marked, so the failure is measured.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Take a glass of a concentrate to b water and add one to each part. | Cross multiply the old against the new: a times the quantity b plus 1. | The other product is b times the quantity a plus 1. | Those two agree only when a and b are equal. | So a glass of 5 to 5 survives the move and a glass of 2 to 5 does not. Answer: Only when the two parts are already equal, such as 5 to 5"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Multiply both parts of a mixture by a factor and give the new water count. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Additive failure: after adding one to each, both swatches are held side by side with the gap between the shades marked, so the failure is measured.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge whether adding one to each part keeps the mixture. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Multiplicative success: after doubling, the swatch is held completely still while the stack visibly grows, which is the invariant made watchable.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Match a mixture in a second glass from its concentrate count. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Decide by cross multiplication whether two glasses hold the same mixture. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Additive failure: after adding one to each, both swatches are held side by side with the gap between the shades marked, so the failure is measured.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Build a stated mixture to a stated total by finding the value of one part. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Multiplicative success: after doubling, the swatch is held completely still while the stack visibly grows, which is the invariant made watchable.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Name the operation that preserves a mixture. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Add or remove concentrate blocks, 1 to 12",
+            "action": "changes one part of the mixture and recomputes the swatch"
+          },
+          {
+            "label": "Add or remove water blocks, 1 to 12",
+            "action": "changes the other part and recomputes the swatch"
+          },
+          {
+            "label": "Compare with the target",
+            "action": "tests the two mixtures by cross multiplication and reports an exact verdict"
+          },
+          {
+            "label": "Show the reduced ratio",
+            "action": "prints each glass's simplest form beside it"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the built mixture or the judgement and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's mixture, the correct one, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Both glasses, both swatches, every control, no score and no question. Two glasses at 2 to 3 with every block control live.",
+        "animation": "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A mixture is written as concentrate to water, for example 2 to 3. Two mixtures taste the same when their ratios are equivalent.",
+      "statement": "A mixture is decided by the ratio of its two parts and not by their totals. Multiplying both parts by the same number keeps the ratio and therefore the taste. Adding the same amount to both changes the ratio, because the same amount is a different share of a small part than of a large one, so the taste changes.",
+      "prerequisites": [
+        "comparing two quantities",
+        "equivalent fractions"
+      ],
+      "misconceptions": [
+        "The additive strategy applied to a proportional situation, so adding one to each part is expected to keep the mixture.",
+        "Judging a mixture by its total volume rather than by the ratio of its parts."
+      ],
+      "why_it_is_true": "Doubling both parts doubles the whole, so each part keeps the same share of the mixture and the shade cannot move. Adding one to each keeps the difference between the parts but changes their ratio, because a fixed amount is proportionally larger for the smaller part. The swatch is computed from the ratio alone, which is why it exposes the difference immediately.",
+      "worked_numbers": [
+        "2 concentrate to 3 water doubled is 4 to 6, and the shades match.",
+        "2 to 3 with one added to each is 3 to 4, and the shade is visibly stronger.",
+        "4 to 6 reduces to 2 to 3, so a bigger glass can hold the same mixture."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Tea made with milk and water to the same strength in a bigger pot",
+        "Squash diluted for a single glass and then for a whole jug",
+        "Cement and sand mixed for a small repair and for a whole wall",
+        "Salt and water for a small bowl of brine and for a large jar",
+        "Two shades of poster paint mixed for a chart and then for a banner",
+        "Sugar and lemon juice measured for one bottle and for a party's worth",
+        "Coconut and jaggery in a sweet filling made for four pieces and for twenty",
+        "Buttermilk thinned with water in a glass and in a pitcher",
+        "Dye and water for one length of cloth and for a full roll"
+      ],
+      "textbook": [
+        "The lemonade made to a fixed ratio of sugar to water, then made again in a larger quantity",
+        "Testing whether two written ratios are proportional by reducing both to their simplest form",
+        "The orange juice and apple juice fruit drink, with the mixture written in simplest form",
+        "The blue and yellow paint mixed to a stated ratio, and the new ratio once more yellow is added",
+        "The acid and water solution mixed to a stated ratio inside a bottle of known volume",
+        "The rice and urad dal batter mixed to a stated ratio for a required number of cups"
+      ]
+    },
+    "toolName": "Ratio Mixer",
+    "placement": {
+      "beat": "Contrast",
+      "where": "The chapter's central contrast. Additive and multiplicative reasoning are put side by side before any ratio notation is introduced."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the taste",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Add one to each",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Double instead",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A zero concentrate is a real mixture, and the swatch still follows the ratio.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "Adding the same amount to both parts keeps the difference and destroys the ratio.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "The mixture is fixed by the ratio, so a bigger glass can hold exactly the same drink.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The two zero cases are not symmetric: no concentrate is a drink, no water is not a mixture at all.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The additive move works in exactly one family of cases, which is why it looks convincing.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "glasses": [
+        "A",
+        "B"
+      ],
+      "addToBoth": [
+        "1",
+        "2"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "multiplyBoth": [
+        "2",
+        "3",
+        "4"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "setWater": {
+          "max": 12,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "addToBoth": {
+          "max": 6,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "multiplyBoth": {
+          "max": 6,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setConcentrate": {
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "glassesOutcomes": {
+        "A": "the left glass, held as the reference mixture through the demonstration",
+        "B": "the right glass, the one the additive and the multiplicative moves are made on"
+      },
+      "highlightTargets": [
+        "glassA",
+        "glassB",
+        "swatchA",
+        "swatchB",
+        "concentrateStack",
+        "waterStack",
+        "reducedRatioA",
+        "reducedRatioB",
+        "compareVerdict",
+        "predictionPad"
+      ],
+      "addToBothOutcomes": {
+        "1": "one block joins each part and the swatch visibly strengthens",
+        "2": "two blocks join each part and the swatch moves further still"
+      },
+      "multiplyBothOutcomes": {
+        "2": "both parts double, the stack grows and the swatch does not move at all",
+        "3": "both parts triple, with the same unmoved swatch",
+        "4": "both parts quadruple, the largest scaling the block cap allows from 2 to 3"
+      }
+    },
+    "answer_key": {
+      "worked": "Multiplying both parts by the same number keeps the mixture; adding the same amount to both changes it.",
+      "practice": "Computed per item at runtime from the drawn glasses: the reduced ratio of each, and whether the two are equivalent by cross multiplication.",
+      "precision": "The swatch is computed from the exact reduced ratio, and mixtures are compared by cross multiplication of integers, never by comparing decimal shades.",
+      "ground_truth": "reduced(c, w) = the ratio divided by its highest common factor. equivalent(g1, g2) = c1 times w2 equals c2 times w1, as exact integers. swatch(c, w) = a colour derived from the reduced ratio only."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A glass with no water",
+        "tool_behaviour": "Blocked with the reason on screen, because a ratio to zero has no meaning here and the swatch would be undefined."
+      },
+      {
+        "case": "A glass with no concentrate",
+        "tool_behaviour": "Allowed and drawn as plain water, with the ratio 0 to n stated. It is the boundary case that shows the swatch really does follow the ratio."
+      },
+      {
+        "case": "Two glasses with different totals but the same ratio",
+        "tool_behaviour": "The swatches match exactly, which is the whole point, and the tool says the totals differ while the mixture does not."
+      },
+      {
+        "case": "Adding the same amount to both",
+        "tool_behaviour": "Allowed, and the swatch moves. The tool never blocks the additive move, because watching it fail is the argument."
+      },
+      {
+        "case": "A ratio that does not reduce",
+        "tool_behaviour": "Shown in its own terms with the reduction stated as already simplest, so simplest form is a result rather than a required step."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 12,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "glassA": {
+          "type": "number[]",
+          "default": "[2, 3]",
+          "description": "The first glass, as concentrate and water block counts."
+        },
+        "glassB": {
+          "type": "number[]",
+          "default": "[2, 3]",
+          "description": "The second glass, as concentrate and water block counts."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'build_equivalent', c:number, w:number} | {kind:'do_they_match', g1:number[], g2:number[]} | {kind:'name_operation'} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showReducedRatio": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Print each glass's reduced ratio. Off until the student has predicted, since the reduced form gives the comparison away."
+        }
+      }
+    },
+    "constraints": [
+      "The swatch colour is computed from the exact reduced ratio only, never from the totals, so two glasses of different sizes with the same mixture look identical.",
+      "Mixtures are compared by cross multiplication of integers, never by comparing decimal shades, so no rounding decides an equivalence.",
+      "A glass with no water is blocked with the reason on screen, since the swatch would be undefined.",
+      "The additive move is always available and never blocked, because watching it fail is the chapter's central argument.",
+      "Block counts are capped at 12 per part so both glasses stay legible on a 390 px frame."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "Both glasses as stacked blocks, both swatches, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: two matching glasses stand side by side. The class commits whether adding one spoon of each to one glass keeps the taste, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Add one each: the second glass changes and its swatch visibly parts from the first.",
+          "Double instead: both parts of the second glass are doubled and the swatches match again."
+        ],
+        "done_when": "Beat 3 has been reached and the swatches match after a multiplication. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Two glasses both at 2 concentrate to 3 water with matching swatches and no reduced ratios shown, the predict pad open on 'You add one spoon of concentrate and one spoon of water to this glass. Will the taste stay the same?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A zero concentrate is a real mixture, and the swatch still follows the ratio.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Believing a ratio needs both parts to be present before it means anything."
+            },
+            {
+              "slot": "ML2",
+              "tests": "Adding the same amount to both parts keeps the difference and destroys the ratio.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "The additive strategy applied to a proportional situation."
+            },
+            {
+              "slot": "ML3",
+              "tests": "The mixture is fixed by the ratio, so a bigger glass can hold exactly the same drink.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Judging a mixture by its total volume rather than by the ratio of its parts."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The two zero cases are not symmetric: no concentrate is a drink, no water is not a mixture at all.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating the two parts of a ratio as interchangeable when one of them is zero."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The additive move works in exactly one family of cases, which is why it looks convincing.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Generalising from an equal parts glass, where adding to both happens to keep the ratio."
+            }
+          ]
+        },
+        "shows": "One worked item: both glasses, the question, then the swatches, the reduced ratios and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: 2 to 3 doubled, 2 to 3 with one added to each, 4 to 6 against 2 to 3, a glass of plain water, and an equivalence judgement.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its glasses already filled from the question's own numbers."
+      },
+      "normal": {
+        "shows": "Both glasses, both swatches, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Two glasses at 2 to 3 with every block control live.",
+        "play_modes": [
+          "SAME SHADE HUNT: build three glasses of different sizes whose swatches match exactly, then say what the three share.",
+          "ADD ONE TO EACH: find the only kind of glass whose taste survives adding one block to each part.",
+          "BLOCKED GLASS: find the one setting the tool refuses, and say why the swatch could not be drawn.",
+          "STRONGEST FIRST: build four glasses and put them in order of strength without looking at the swatches."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Multiply both parts of a mixture by a factor and give the new water count"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge whether adding one to each part keeps the mixture"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Match a mixture in a second glass from its concentrate count"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Decide by cross multiplication whether two glasses hold the same mixture"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Build a stated mixture to a stated total by finding the value of one part"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "Name the operation that preserves a mixture"
+            }
+          ]
+        },
+        "shows": "The item's own glasses, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's mixture, the correct one, and the swatches that explain it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, glasses filled, swatches hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Add or remove a concentrate block",
+        "feedback": "The swatch is the only feedback, so the student judges by the mixture rather than by a number they were told.",
+        "response": "The stack changes and the swatch recomputes from the new ratio."
+      },
+      {
+        "trigger": "Add or remove a water block",
+        "feedback": "Changing one part alone always moves the swatch, which is what makes the two part change meaningful.",
+        "response": "The stack changes and the swatch recomputes."
+      },
+      {
+        "trigger": "Add one to both parts",
+        "feedback": "The tool names the new ratio beside the old one, so the failure is a number as well as a colour.",
+        "response": "Both stacks grow by one block and the swatch moves."
+      },
+      {
+        "trigger": "Multiply both parts",
+        "feedback": "The unmoved swatch is held for a moment, so the contrast with the additive move is unmistakable.",
+        "response": "Both stacks scale and the swatch does not move at all."
+      },
+      {
+        "trigger": "Compare with the target",
+        "feedback": "The verdict is exact, so a very close but unequal mixture is reported as different rather than as near enough.",
+        "response": "The two mixtures are tested by cross multiplication."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "glassA",
+        "glassB",
+        "reducedA",
+        "reducedB",
+        "swatchA",
+        "swatchB",
+        "equivalent",
+        "lastOperation",
+        "showReducedRatio",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setGlass(which, c, w)",
+          "addToBoth(which, d)",
+          "multiplyBoth(which, k)",
+          "compare()",
+          "showReducedRatio(on)",
+          "reset()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example running a change a child proposes and letting the swatch answer."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setGlass(which, c, w)",
+        "addToBoth(which, d)",
+        "multiplyBoth(which, k)",
+        "compare()",
+        "showReducedRatio(on)",
+        "reset()",
+        "predict(yesOrNo)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Ratio Mixer",
+      "learn": "Learn · Ratio Mixer",
+      "normal": "Free Play · Ratio Mixer",
+      "practice": "Practice · Ratio Mixer"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S11.T11.C54.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student changes both quantities so the mixture stays the same and states the operation that preserves it.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The concentrate count is 0 and the water count is 4.",
+              "So the mixture is 0 to 4, which reduces to 0 to 1.",
+              "The swatch is computed from the ratio, so it shows plain water.",
+              "Nothing is undefined here, because only the water is allowed to be zero."
+            ],
+            "answer": "0 to 4, plain water, and the tool allows it",
+            "method": "Read the mixture of a glass holding no concentrate",
+            "category": "Edge Case",
+            "question": "A glass is filled with 4 water blocks and no concentrate. What mixture is that, and does the tool allow it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Read the mixture of a glass holding no concentrate",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A zero concentrate is a real mixture, and the swatch still follows the ratio.",
+            "difficulty": "Easy",
+            "misconception": "Believing a ratio needs both parts to be present before it means anything.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Adding one to each part gives 3 concentrate to 4 water.",
+              "Cross multiply: 2 times 4 is 8.",
+              "And 3 times 3 is 9.",
+              "The two products differ, so the mixture is not the one it started as.",
+              "The gap between the parts stayed at 1, but a ratio is not about the gap."
+            ],
+            "answer": "No: it becomes 3 to 4, which is a stronger mixture",
+            "method": "Test the additive move on a mixture by comparing the two ratios",
+            "category": "Conceptual",
+            "question": "A glass holds 2 concentrate to 3 water. One spoon of each is added. Does the taste stay the same?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Test the additive move on a mixture by comparing the two ratios",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Adding the same amount to both parts keeps the difference and destroys the ratio.",
+            "difficulty": "Medium",
+            "misconception": "The additive strategy applied to a proportional situation.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Cross multiply: 4 times 3 is 12.",
+              "And 6 times 2 is 12.",
+              "The two products agree, so the two mixtures are the same.",
+              "The first glass holds 10 blocks and the second holds 5, which changes the amount and not the taste."
+            ],
+            "answer": "Yes: both reduce to 2 to 3, so the swatches match",
+            "method": "Compare two glasses of different totals for the same mixture",
+            "category": "Edge Case",
+            "question": "One glass holds 4 concentrate to 6 water and another holds 2 to 3. The first glass holds more liquid. Do they taste the same?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Compare two glasses of different totals for the same mixture",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The mixture is fixed by the ratio, so a bigger glass can hold exactly the same drink.",
+            "difficulty": "Medium",
+            "misconception": "Judging a mixture by its total volume rather than by the ratio of its parts.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The mixture would be written 3 to 0.",
+              "Testing it against any other mixture needs the water count as a multiplier.",
+              "Anything multiplied by 0 is 0, so every comparison would pass at once.",
+              "The swatch has no shade to compute, because there is nothing to dilute the concentrate."
+            ],
+            "answer": "Because 3 to 0 has no mixture to show; the comparison would be meaningless",
+            "method": "Reason about a glass with no water at all",
+            "category": "Edge Case",
+            "question": "A student sets the water to 0 and keeps 3 concentrate. Why does the tool refuse this glass?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Reason about a glass with no water at all",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The two zero cases are not symmetric: no concentrate is a drink, no water is not a mixture at all.",
+            "difficulty": "Hard",
+            "misconception": "Treating the two parts of a ratio as interchangeable when one of them is zero.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Take a glass of a concentrate to b water and add one to each part.",
+              "Cross multiply the old against the new: a times the quantity b plus 1.",
+              "The other product is b times the quantity a plus 1.",
+              "Those two agree only when a and b are equal.",
+              "So a glass of 5 to 5 survives the move and a glass of 2 to 5 does not."
+            ],
+            "answer": "Only when the two parts are already equal, such as 5 to 5",
+            "method": "Find the mixtures for which the additive move happens to work",
+            "category": "Conceptual",
+            "question": "Is there any mixture where adding one block of each part leaves the taste unchanged?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Find the mixtures for which the additive move happens to work",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The additive move works in exactly one family of cases, which is why it looks convincing.",
+            "difficulty": "Hard",
+            "misconception": "Generalising from an equal parts glass, where adding to both happens to keep the ratio.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Multiplying both parts by the same number keeps the mixture.",
+              "3 times 2 is 6.",
+              "The concentrate takes the same multiplier, so the swatch does not move."
+            ],
+            "question": "A glass holds 2 concentrate to 3 water. Both parts are multiplied by 2. How many water blocks does the new glass hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Multiply both parts of a mixture by a factor and give the new water count"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Multiplying both parts by the same number keeps the mixture.",
+              "4 times 3 is 12.",
+              "The concentrate takes the same multiplier, so the swatch does not move."
+            ],
+            "question": "A glass holds 1 concentrate to 4 water. Both parts are multiplied by 3. How many water blocks does the new glass hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Multiply both parts of a mixture by a factor and give the new water count"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Multiplying both parts by the same number keeps the mixture.",
+              "2 times 4 is 8.",
+              "The concentrate takes the same multiplier, so the swatch does not move."
+            ],
+            "question": "A glass holds 3 concentrate to 2 water. Both parts are multiplied by 4. How many water blocks does the new glass hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Multiply both parts of a mixture by a factor and give the new water count"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Multiplying both parts by the same number keeps the mixture.",
+              "5 times 2 is 10.",
+              "The concentrate takes the same multiplier, so the swatch does not move."
+            ],
+            "question": "A glass holds 2 concentrate to 5 water. Both parts are multiplied by 2. How many water blocks does the new glass hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Multiply both parts of a mixture by a factor and give the new water count"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Multiplying both parts by the same number keeps the mixture.",
+              "3 times 3 is 9.",
+              "The concentrate takes the same multiplier, so the swatch does not move."
+            ],
+            "question": "A glass holds 4 concentrate to 3 water. Both parts are multiplied by 3. How many water blocks does the new glass hold?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Multiply both parts of a mixture by a factor and give the new water count"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 12,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Adding one to each part gives 3 concentrate to 8 water.",
+              "Cross multiply: 2 times 8 is 16.",
+              "And 7 times 3 is 21.",
+              "The two products differ, so the mixture has changed."
+            ],
+            "question": "A glass holds 2 to 7. One spoon of each part is added. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether adding one to each part keeps the mixture"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The mixture changes, because the two parts no longer stand in the same ratio."
+                },
+                {
+                  "id": "B",
+                  "text": "The mixture stays the same, because both parts grew by the same amount.",
+                  "misconception": "The additive strategy applied to a proportional situation."
+                },
+                {
+                  "id": "C",
+                  "text": "The mixture stays the same, because the gap between the parts is unchanged.",
+                  "misconception": "Reading the difference as the thing a ratio preserves."
+                },
+                {
+                  "id": "D",
+                  "text": "The mixture gets weaker, because the glass now holds more liquid.",
+                  "misconception": "Judging the mixture by its total volume rather than by the ratio of its parts."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The mixture changes, because the two parts no longer stand in the same ratio."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Adding one to each part gives 4 concentrate to 5 water.",
+              "Cross multiply: 3 times 5 is 15.",
+              "And 4 times 4 is 16.",
+              "The two products differ, so the mixture has changed."
+            ],
+            "question": "A glass holds 3 to 4. One spoon of each part is added. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether adding one to each part keeps the mixture"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The mixture stays the same, because both parts grew by the same amount.",
+                  "misconception": "The additive strategy applied to a proportional situation."
+                },
+                {
+                  "id": "B",
+                  "text": "The mixture changes, because the two parts no longer stand in the same ratio."
+                },
+                {
+                  "id": "C",
+                  "text": "The mixture stays the same, because the gap between the parts is unchanged.",
+                  "misconception": "Reading the difference as the thing a ratio preserves."
+                },
+                {
+                  "id": "D",
+                  "text": "The mixture gets weaker, because the glass now holds more liquid.",
+                  "misconception": "Judging the mixture by its total volume rather than by the ratio of its parts."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The mixture changes, because the two parts no longer stand in the same ratio."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "Adding one to each part gives 2 concentrate to 6 water.",
+              "Cross multiply: 1 times 6 is 6.",
+              "And 5 times 2 is 10.",
+              "The two products differ, so the mixture has changed."
+            ],
+            "question": "A glass holds 1 to 5. One spoon of each part is added. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether adding one to each part keeps the mixture"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The mixture stays the same, because both parts grew by the same amount.",
+                  "misconception": "The additive strategy applied to a proportional situation."
+                },
+                {
+                  "id": "B",
+                  "text": "The mixture stays the same, because the gap between the parts is unchanged.",
+                  "misconception": "Reading the difference as the thing a ratio preserves."
+                },
+                {
+                  "id": "C",
+                  "text": "The mixture changes, because the two parts no longer stand in the same ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "The mixture gets weaker, because the glass now holds more liquid.",
+                  "misconception": "Judging the mixture by its total volume rather than by the ratio of its parts."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The mixture changes, because the two parts no longer stand in the same ratio."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "Adding one to each part gives 5 concentrate to 10 water.",
+              "Cross multiply: 4 times 10 is 40.",
+              "And 9 times 5 is 45.",
+              "The two products differ, so the mixture has changed."
+            ],
+            "question": "A glass holds 4 to 9. One spoon of each part is added. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether adding one to each part keeps the mixture"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The mixture stays the same, because both parts grew by the same amount.",
+                  "misconception": "The additive strategy applied to a proportional situation."
+                },
+                {
+                  "id": "B",
+                  "text": "The mixture stays the same, because the gap between the parts is unchanged.",
+                  "misconception": "Reading the difference as the thing a ratio preserves."
+                },
+                {
+                  "id": "C",
+                  "text": "The mixture gets weaker, because the glass now holds more liquid.",
+                  "misconception": "Judging the mixture by its total volume rather than by the ratio of its parts."
+                },
+                {
+                  "id": "D",
+                  "text": "The mixture changes, because the two parts no longer stand in the same ratio."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The mixture changes, because the two parts no longer stand in the same ratio."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "Adding one to each part gives 6 concentrate to 3 water.",
+              "Cross multiply: 5 times 3 is 15.",
+              "And 2 times 6 is 12.",
+              "The two products differ, so the mixture has changed."
+            ],
+            "question": "Adding one block of concentrate and one block of water to a 5 to 2 glass leaves the taste unchanged.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether adding one to each part keeps the mixture"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The concentrate went from 2 to 6.",
+              "6 divided by 2 is 3, so the multiplier is 3.",
+              "The water has to take that same multiplier.",
+              "3 times 3 is 9."
+            ],
+            "question": "Glass A is 2 to 3. Glass B must taste the same and holds 6 concentrate blocks. How many water blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Match a mixture in a second glass from its concentrate count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The concentrate went from 3 to 9.",
+              "9 divided by 3 is 3, so the multiplier is 3.",
+              "The water has to take that same multiplier.",
+              "4 times 3 is 12."
+            ],
+            "question": "Glass A is 3 to 4. Glass B must taste the same and holds 9 concentrate blocks. How many water blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Match a mixture in a second glass from its concentrate count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The concentrate went from 2 to 4.",
+              "4 divided by 2 is 2, so the multiplier is 2.",
+              "The water has to take that same multiplier.",
+              "5 times 2 is 10."
+            ],
+            "question": "Glass A is 2 to 5. Glass B must taste the same and holds 4 concentrate blocks. How many water blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Match a mixture in a second glass from its concentrate count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The concentrate went from 4 to 8.",
+              "8 divided by 4 is 2, so the multiplier is 2.",
+              "The water has to take that same multiplier.",
+              "3 times 2 is 6."
+            ],
+            "question": "Glass A is 4 to 3. Glass B must taste the same and holds 8 concentrate blocks. How many water blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Match a mixture in a second glass from its concentrate count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The concentrate went from 3 to 6.",
+              "6 divided by 3 is 2, so the multiplier is 2.",
+              "The water has to take that same multiplier.",
+              "2 times 2 is 4."
+            ],
+            "question": "Glass A is 3 to 2. Glass B must taste the same and holds 6 concentrate blocks, so its water count is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Match a mixture in a second glass from its concentrate count"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "4"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 2 times 6 is 12.",
+              "And 3 times 4 is 12.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "A glass of 2 to 3 tastes the same as a glass of 4 to 6.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide by cross multiplication whether two glasses hold the same mixture"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 1 times 8 is 8.",
+              "And 4 times 3 is 12.",
+              "The two products differ, so the ratios are not the same."
+            ],
+            "question": "A glass of 1 to 4 tastes the same as a glass of 3 to 8.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide by cross multiplication whether two glasses hold the same mixture"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 3 times 15 is 45.",
+              "And 5 times 9 is 45.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "A glass of 3 to 5 tastes the same as a glass of 9 to 15.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide by cross multiplication whether two glasses hold the same mixture"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 2 times 9 is 18.",
+              "And 7 times 4 is 28.",
+              "The two products differ, so the ratios are not the same."
+            ],
+            "question": "Glass A is 2 to 7 and glass B is 4 to 9. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide by cross multiplication whether two glasses hold the same mixture"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "They taste the same, because both glasses hold more water than concentrate.",
+                  "misconception": "Comparing which part is larger instead of comparing the ratios."
+                },
+                {
+                  "id": "B",
+                  "text": "They taste the same, because the second glass is just a bigger version.",
+                  "misconception": "Assuming any larger glass must be a scaled copy."
+                },
+                {
+                  "id": "C",
+                  "text": "They taste different, because the second glass holds more liquid.",
+                  "misconception": "Judging the mixture by its total volume rather than by the ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "They taste different, because the two cross products do not agree."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "They taste different, because the two cross products do not agree."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 5 times 4 is 20.",
+              "And 2 times 10 is 20.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "Glass A is 5 to 2 and glass B is 10 to 4. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Decide by cross multiplication whether two glasses hold the same mixture"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "They taste the same, because the two cross products agree."
+                },
+                {
+                  "id": "B",
+                  "text": "They taste different, because the glasses hold different amounts of liquid.",
+                  "misconception": "Judging the mixture by its total volume rather than by the ratio."
+                },
+                {
+                  "id": "C",
+                  "text": "They taste different, because the four numbers are not the same numbers.",
+                  "misconception": "Requiring identical counts rather than an equivalent ratio."
+                },
+                {
+                  "id": "D",
+                  "text": "They taste the same, because both glasses gained the same number of blocks.",
+                  "misconception": "The additive strategy standing in for a check on the ratio."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "They taste the same, because the two cross products agree."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The mixture needs 2 parts of concentrate and 3 parts of water.",
+              "2 plus 3 is 5, so the glass is 5 equal parts.",
+              "20 divided by 5 is 4, so one part is 4 blocks.",
+              "2 times 4 is 8."
+            ],
+            "question": "A glass must hold 20 blocks in total and taste of 2 to 3. How many concentrate blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Build a stated mixture to a stated total by finding the value of one part"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The mixture needs 3 parts of concentrate and 5 parts of water.",
+              "3 plus 5 is 8, so the glass is 8 equal parts.",
+              "16 divided by 8 is 2, so one part is 2 blocks.",
+              "3 times 2 is 6."
+            ],
+            "question": "A glass must hold 16 blocks in total and taste of 3 to 5. How many concentrate blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Build a stated mixture to a stated total by finding the value of one part"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The mixture needs 1 parts of concentrate and 4 parts of water.",
+              "1 plus 4 is 5, so the glass is 5 equal parts.",
+              "15 divided by 5 is 3, so one part is 3 blocks.",
+              "1 times 3 is 3."
+            ],
+            "question": "A glass must hold 15 blocks in total and taste of 1 to 4. How many concentrate blocks does it need?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Build a stated mixture to a stated total by finding the value of one part"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 3,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "A mixture is stronger when the concentrate takes a bigger share of the whole glass.",
+              "Compare each concentrate count against its own total, not against its water.",
+              "The weakest here is 1 to 4 and the strongest is 5 to 3."
+            ],
+            "question": "Put these mixtures in order from weakest to strongest: 1 to 4, 2 to 5, 3 to 4, 5 to 3.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Build a stated mixture to a stated total by finding the value of one part"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "1 to 4",
+                  "2 to 5",
+                  "3 to 4",
+                  "5 to 3"
+                ]
+              }
+            },
+            "final_answer": "1 to 4, 2 to 5, 3 to 4, 5 to 3"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "A mixture is stronger when the concentrate takes a bigger share of the whole glass.",
+              "Compare each concentrate count against its own total, not against its water.",
+              "The weakest here is 1 to 6 and the strongest is 7 to 2."
+            ],
+            "question": "Put these mixtures in order from weakest to strongest: 1 to 6, 2 to 3, 4 to 5, 7 to 2.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Build a stated mixture to a stated total by finding the value of one part"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "1 to 6",
+                  "2 to 3",
+                  "4 to 5",
+                  "7 to 2"
+                ]
+              }
+            },
+            "final_answer": "1 to 6, 2 to 3, 4 to 5, 7 to 2"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A mixture survives exactly when both parts are multiplied or divided by the same number.",
+              "Adding to both parts keeps the gap between them and moves the ratio."
+            ],
+            "question": "In one sentence, name the operation that leaves a mixture tasting the same.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the operation that preserves a mixture"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply both parts by the same number",
+                  "both parts are multiplied or divided by the same number",
+                  "scale both parts by the same factor"
+                ]
+              }
+            },
+            "final_answer": "Both parts are multiplied by the same number"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A mixture survives exactly when both parts are multiplied or divided by the same number.",
+              "Adding to both parts keeps the gap between them and moves the ratio."
+            ],
+            "question": "A classmate says any change made to both parts of a glass keeps the taste. Say which changes actually do.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the operation that preserves a mixture"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply both parts by the same number",
+                  "both parts are multiplied or divided by the same number",
+                  "scale both parts by the same factor"
+                ]
+              }
+            },
+            "final_answer": "Both parts are multiplied by the same number"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A mixture survives exactly when both parts are multiplied or divided by the same number.",
+              "Adding to both parts keeps the gap between them and moves the ratio."
+            ],
+            "question": "Complete the sentence: a mixture is unchanged exactly when ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the operation that preserves a mixture"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply both parts by the same number",
+                  "both parts are multiplied or divided by the same number",
+                  "scale both parts by the same factor"
+                ]
+              }
+            },
+            "final_answer": "Both parts are multiplied by the same number"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A mixture survives exactly when both parts are multiplied or divided by the same number.",
+              "Adding to both parts keeps the gap between them and moves the ratio."
+            ],
+            "question": "Which moves leave a mixture tasting exactly the same? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the operation that preserves a mixture"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "adding one block to each part",
+                  "misconception": "The additive strategy applied to a proportional situation."
+                },
+                {
+                  "id": "B",
+                  "text": "adding water only, to make more of it",
+                  "misconception": "Changing one part alone and expecting the mixture to hold."
+                },
+                {
+                  "id": "C",
+                  "text": "multiplying both parts by the same number"
+                },
+                {
+                  "id": "D",
+                  "text": "dividing both parts by the same number"
+                },
+                {
+                  "id": "E",
+                  "text": "pouring the same mixture into a bigger glass"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "multiplying both parts by the same number; dividing both parts by the same number; pouring the same mixture into a bigger glass"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A mixture survives exactly when both parts are multiplied or divided by the same number.",
+              "Adding to both parts keeps the gap between them and moves the ratio."
+            ],
+            "question": "Which of these statements about the mixer are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "Name the operation that preserves a mixture"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a glass with no water is a mixture like any other",
+                  "misconception": "Treating the two parts as interchangeable when one is zero."
+                },
+                {
+                  "id": "B",
+                  "text": "two glasses of different sizes can hold the same mixture"
+                },
+                {
+                  "id": "C",
+                  "text": "a glass with no concentrate is still a legal mixture"
+                },
+                {
+                  "id": "D",
+                  "text": "adding one to each part keeps the mixture only when the parts are already equal"
+                },
+                {
+                  "id": "E",
+                  "text": "the glass holding more liquid always tastes stronger",
+                  "misconception": "Judging the mixture by its total volume."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "two glasses of different sizes can hold the same mixture; a glass with no concentrate is still a legal mixture; adding one to each part keeps the mixture only when the parts are already equal"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "changes one part of the mixture and recomputes the swatch",
+        "control": "Add or remove concentrate blocks, 1 to 12"
+      },
+      {
+        "effect": "changes the other part and recomputes the swatch",
+        "control": "Add or remove water blocks, 1 to 12"
+      },
+      {
+        "effect": "tests the two mixtures by cross multiplication and reports an exact verdict",
+        "control": "Compare with the target"
+      },
+      {
+        "effect": "prints each glass's simplest form beside it",
+        "control": "Show the reduced ratio"
+      },
+      {
+        "effect": "checks the built mixture or the judgement and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's mixture, the correct one, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not show the reduced ratios while a prediction is still open, and never derive a swatch from the totals. A swatch that follows volume would destroy the entire contrast.",
+      "scene": "Two glasses drawn as stacked unit blocks, concentrate in one colour and water in another, with a solid colour swatch above each showing the resulting shade. The target mixture, when set, appears as a third swatch above the pair.",
+      "layout": "Glasses side by side in the main panel with their swatches above and the block controls beneath. On a 390 px frame the glasses narrow but stay side by side, because the comparison needs both visible.",
+      "readouts": [
+        "Both block counts for each glass, always on screen",
+        "Whether the two swatches currently match",
+        "Each reduced ratio, once revealed"
+      ],
+      "animations": [
+        "Block add: a block slides onto the stack over 140 ms and the swatch cross fades to its new shade, so cause and effect are one movement.",
+        "Additive failure: after adding one to each, both swatches are held side by side with the gap between the shades marked, so the failure is measured.",
+        "Multiplicative success: after doubling, the swatch is held completely still while the stack visibly grows, which is the invariant made watchable."
+      ],
+      "scale_rule": "Block size is derived from the panel width and the tallest stack so both glasses fit at 12 blocks per part; the blocks never shrink below a 24 px height."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The additive move has to be watched failing beside the multiplicative one on the same pair of glasses, or the rule that both parts must be multiplied is a sentence with nothing behind it"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A mixture is fixed by the ratio of its two parts and not by the total volume",
+      "Multiplying both parts by the same number leaves the ratio unchanged",
+      "Adding the same amount to both parts keeps the difference and changes the ratio",
+      "Two mixtures are the same when the terms cross multiply to equal products"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read both mixtures out of the question text as concentrate and water counts and fill the glasses. If the question names only one mixture and asks for an equivalent, set the second glass empty. The glasses drawn must hold every count the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "glassA and glassB, the two mixtures",
+        "the target, when the question sets one",
+        "showReducedRatio, off until a prediction is committed"
+      ],
+      "sceneless_rule": "A general claim with no mixture in it ('why does adding one to each part change the taste?') has nothing to mix. Render an authored, self consistent case that exhibits the claim, in this tool 2 to 3 beside 3 to 4 with both swatches shown and the shades visibly different, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "glassA",
+        "type": "number[]",
+        "range": "concentrate 0 to 12, water 1 to 12",
+        "affects": "the first mixture and its swatch",
+        "default": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "glassB",
+        "type": "number[]",
+        "range": "concentrate 0 to 12, water 1 to 12",
+        "affects": "the second mixture and its swatch",
+        "default": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "showReducedRatio",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether each simplest form is printed",
+        "default": false
+      },
+      {
+        "name": "speed",
+        "type": "'slow'|'normal'|'fast'",
+        "range": "three values",
+        "affects": "how fast a multiply both animation scales the stacks",
+        "default": "normal"
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S11.T11.C54",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A mixture is decided by the ratio of its two parts, not by how much of it there is. Build a glass by adding or removing concentrate and water blocks, and watch the taste bar above it. When two glasses hold the same mixture their halves of the bar become one unbroken colour, with no seam between them. Multiply BOTH parts by the same number and the colour will not move, however big the glass gets. Add the same amount to both parts and it will, even though that feels fair.",
+  "toolId": "M2.S11.T11.C54.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S11.T11.C54.2D1', toolKey: 'ratio_mixer' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "prediction_made",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "value_changed",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S11.T11.C54.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

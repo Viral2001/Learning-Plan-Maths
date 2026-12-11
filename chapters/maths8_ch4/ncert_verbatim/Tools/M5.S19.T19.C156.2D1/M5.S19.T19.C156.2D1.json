@@ -1,0 +1,2770 @@
+{
+  "id": "M5.S19.T19.C156.2D1",
+  "type": "2d_tool",
+  "title": "Diagonal Lab",
+  "context": "Class 8 NCERT Ganita Prakash ch 4 Quadrilaterals (Kites, Trapeziums and the Family). Move the diagonals. Watch the lights. Name the shape. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_diagonal_lab",
+  "tool_name": "Diagonal Lab",
+  "concept_id": "M5.S19.T19.C156",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Diagonal Lab. Move the diagonals. Watch the lights. Name the shape. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with two diagonals that are equal and bisect each other, the outline HIDDEN, and asks what shape this must be. Beat 2 reveals the outline as a rectangle and the three readouts are read back as the reason. Beat 3 adds the right angle lock, the outline becomes a square, and the tool says that the earlier answer was a set and not a single shape. The agent advances with next() / prev() / gotoStep and can compose a beat with setDiagonals, toggleRightAngle, revealOutline and say. No drag: the agent sets endpoints by position, never by sweeping.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the diagonal conditions from its own values, shows the question, then reveals the readouts, the outline and the family set together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student drags either diagonal endpoint or the crossing point, toggles the right angle lock, and reveals the outline whenever they choose. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own diagonals. Name the family from the diagonals, set the diagonals to hit a target family, or say why one condition set names more than one family. Scored, with a star finish and a Review phase that walks every item showing the student's answer, the correct family set and the outline that settles it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class is told only that the two diagonals are equal and cut each other in half, and is asked to name the shape before anything is drawn",
+      "setting": "Two crossing segments alone on a plain ground with no figure drawn around them, the way two rubber bands are stretched across a pegboard",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct family set, and the revealed outline that explains it."
+      },
+      "whatYouLearned": [
+        "Diagonals that bisect each other give a parallelogram",
+        "Equal diagonals add the rectangle condition and a right angled crossing adds the rhombus condition",
+        "A condition set can name a set of families, because a square is a rectangle and a rhombus at once"
+      ]
+    },
+    "inputs": [
+      "the four diagonal endpoints",
+      "the position of the crossing point",
+      "whether the right angle lock is on"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict from the diagonals alone",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict from the diagonals alone",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit a family name with the outline hidden, so the three conditions are the only evidence available",
+        "onScreen": "Two crossing line segments with draggable endpoints and a draggable crossing point, drawn without any surrounding figure. The three condition readouts sit beside them, each a labelled boolean. The revealed outline is drawn as a thin stroke joining the four endpoints in order. Predict: two equal diagonals bisect each other, the outline is HIDDEN, and the three readouts are on. The class commits a family, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Bisect each other, equal in length, meet at right angles, each shown as a live boolean; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Reveal the outline"
+        ],
+        "title": "Reveal the outline",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the outline arrive as a consequence of the conditions, read back one condition at a time",
+        "onScreen": "The two diagonals and their crossing point, the three condition readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Reveal: the outline appears as a rectangle and the three readouts are read back as the reason it had to be one.",
+        "animation": "Outline reveal: the four endpoints join in order over 300 ms, so the outline is seen to be built from the diagonals rather than to appear behind them.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Both diagonal lengths and the crossing angle, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Add one more condition"
+        ],
+        "title": "Add one more condition",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch the right angle lock turn the rectangle into a square, so the earlier answer is seen to have been a set of families",
+        "onScreen": "The two diagonals and their crossing point, the three condition readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Add a condition: the right angle lock goes on, the outline becomes a square, and the tool names the earlier answer as a set containing this one.",
+        "animation": "Right angle lock: the crossing snaps to 90 over 180 ms and a small square marks the corner, which makes the added condition a visible object.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The family set the current conditions allow, once the prediction has been committed; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "The diagonals are equal and bisect each other. Is the answer square, and if not what is it?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A condition set names a family, and the family named here contains the square rather than being it.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the diagonals, the readouts, the question, then the outline and the family set together.",
+        "animation": "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Bisecting diagonals force the outline to be a parallelogram. | Equal diagonals then force its angles to be right angles, so it is a rectangle. | Nothing here forces the diagonals to cross at right angles. | Without that the sides need not be equal, so most of these outlines are not squares. | The guaranteed families are parallelogram and rectangle, and the most specific of them is rectangle. Answer: Not square: the answer is the rectangle family, which contains the square as one case"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "The two diagonals cross, but the crossing is not the midpoint of either. What does the tool report about the outline?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A failed family test is reported as a named missing condition, not as no answer.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the diagonals, the readouts, the question, then the outline and the family set together.",
+        "animation": "Outline reveal: the four endpoints join in order over 300 ms, so the outline is seen to be built from the diagonals rather than to appear behind them.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Bisecting is the condition that makes the two halves of each diagonal equal. | Without it nothing forces the opposite sides to match. | So the outline is a general quadrilateral rather than a member of the parallelogram families. | The tool names bisect each other as the condition that is missing. Answer: A general quadrilateral, with bisect each other named as the missing condition"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "Why is the answer to a naming item a set of names rather than a single name?"
+        ],
+        "title": "ML3 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Diagonal conditions guarantee a whole chain of families, so the honest answer is a set.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the diagonals, the readouts, the question, then the outline and the family set together.",
+        "animation": "Right angle lock: the crossing snaps to 90 over 180 ms and a small square marks the corner, which makes the added condition a visible object.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Each condition adds one constraint to the outline. | A figure satisfying more conditions still satisfies the fewer. | So every square outline is also a rectangle outline. | A set of conditions therefore guarantees every family whose own conditions it contains. | Reporting one name would hide the families that contain it. Answer: Because the families nest, so conditions that guarantee one family guarantee every wider one too"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "The crossing point is dragged until it sits off one of the two diagonals and the tool refuses the position. Why?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The crossing point is defined by both diagonals, so it cannot be moved off either of them.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the diagonals, the readouts, the question, then the outline and the family set together.",
+        "animation": "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The crossing point is where the two diagonals meet. | A point off one of them is not on both, so it is not a crossing at all. | Every condition readout is measured from that meeting. | So the readouts would describe a figure that does not exist, and the position is refused. Answer: Because a point that is not on both diagonals is not their crossing, so no condition could be measured from it"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "The two diagonals are dragged towards lying on the same straight line and the tool stops before they get there. What would be lost if it allowed it?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The outline exists only because the four endpoints are not all on one line.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the diagonals, the readouts, the question, then the outline and the family set together.",
+        "animation": "Outline reveal: the four endpoints join in order over 300 ms, so the outline is seen to be built from the diagonals rather than to appear behind them.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The outline is the figure formed by joining the four endpoints in order. | If both diagonals lie on one line, all four endpoints lie on that line. | Four points on one line enclose nothing, so there is no outline to reveal. | The crossing angle would also have no value to report. | So a minimum crossing angle is enforced instead. Answer: The outline itself: four collinear endpoints enclose nothing and the crossing angle has no value"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute the half diagonal produced by a bisecting crossing. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Outline reveal: the four endpoints join in order over 300 ms, so the outline is seen to be built from the diagonals rather than to appear behind them.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Decide whether a set of diagonal conditions guarantees a named family. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Right angle lock: the crossing snaps to 90 over 180 ms and a small square marks the corner, which makes the added condition a visible object.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute the side of the outline from two perpendicular bisecting diagonals. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge how diagonal conditions compose into a family set. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Outline reveal: the four endpoints join in order over 300 ms, so the outline is seen to be built from the diagonals rather than to appear behind them.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Compute the second diagonal from the side and the first diagonal. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Right angle lock: the crossing snaps to 90 over 180 ms and a small square marks the corner, which makes the added condition a visible object.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the family set that equal bisecting diagonals guarantee. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag each diagonal endpoint",
+            "action": "changes a half diagonal and recomputes all three conditions"
+          },
+          {
+            "label": "Drag the intersection point",
+            "action": "moves the crossing along both diagonals and drives the bisecting readout"
+          },
+          {
+            "label": "Toggle right angle lock",
+            "action": "forces the diagonals to cross at 90 and hold there"
+          },
+          {
+            "label": "Reveal the outline",
+            "action": "draws the quadrilateral the four endpoints form, as a check on the reading"
+          },
+          {
+            "label": "Set the diagonals to a target family",
+            "action": "asks the tool to compare the current conditions with the target's condition set"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the family set or the built conditions and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's answer, the correct family set, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "Both diagonals, the crossing point, all three readouts, every control, no score and no question. Two equal bisecting diagonals with the outline hidden and every endpoint draggable.",
+        "animation": "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "The three diagonal conditions are written as bisect each other, equal in length and meet at right angles. A family answer may be a set of names, not a single name.",
+      "statement": "The diagonals decide the family. Diagonals that bisect each other give a parallelogram. Add equal lengths and it is a rectangle; add a right angle crossing instead and it is a rhombus; add both and it is a square. Because a square is a rectangle, a condition set can name more than one family at once, so the answer is a set.",
+      "prerequisites": [
+        "the diagonal properties of the special quadrilaterals",
+        "the quadrilateral family hierarchy"
+      ],
+      "misconceptions": [
+        "Diagonals treated as decoration rather than as a defining condition, so they are read off a shape and never used to make one.",
+        "Equal diagonals assumed to force a square, ignoring every non square rectangle."
+      ],
+      "why_it_is_true": "The outline is always the quadrilateral formed by joining the four diagonal endpoints in order, so the diagonals fully determine it. Bisecting makes the two halves of each diagonal equal, which forces the opposite sides to match. Equal lengths then force equal diagonals in the outline, and a right angled crossing forces equal sides. Each condition adds exactly one constraint to the outline, which is why they compose.",
+      "worked_numbers": [
+        "Diagonals of 10 and 10 bisecting each other give a rectangle, and only some of those are squares.",
+        "Diagonals of 10 and 6 bisecting at right angles give a rhombus that is not a square.",
+        "Diagonals of 8 and 8 bisecting at right angles give a square, which is in both of the earlier sets."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "Two ribbons of the same length pinned at their middles with their ends joined",
+        "A folding umbrella whose ribs all cross at the centre",
+        "A criss cross luggage strap tightened over a suitcase",
+        "The two braces behind a wooden gate, crossing at the middle",
+        "A kite made from two sticks tied where they cross",
+        "A tent frame with two poles crossing above the middle",
+        "The crossing wires inside a badminton racquet frame, each halving the other",
+        "A cardboard star made from two equal strips pinned at their centres",
+        "A junction where two equal straight roads cross at their midpoints",
+        "A cloth pattern marked with two diagonal fold lines meeting at the centre",
+        "Two chopsticks tied at the middle so that they meet at a right angle",
+        "A wheel with two equal spokes drawn straight through the hub"
+      ],
+      "textbook": [
+        "Drawing a quadrilateral whose diagonals are equal, bisect each other and meet at a stated angle",
+        "Joining the ends of two perpendicular diameters of a circle and naming the figure",
+        "Constructing a parallelogram from two diagonal lengths and the angle between them",
+        "Constructing a rhombus from the lengths of its two diagonals",
+        "Constructing a square from its diagonal without using a protractor",
+        "Constructing a kite from the lengths of its two diagonals",
+        "Judging whether equal diagonals that bisect each other must give a square",
+        "Placing two equal rubber bands perpendicular to each other on a pegboard and joining their ends"
+      ]
+    },
+    "toolName": "Diagonal Lab",
+    "placement": {
+      "beat": "Diagnose",
+      "where": "Where the diagonals stop being a feature and become the evidence. The student has seen each family's diagonals and now has to run the reading backwards."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict from the diagonals alone",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Reveal the outline",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Add one more condition",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A condition set names a family, and the family named here contains the square rather than being it.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "A failed family test is reported as a named missing condition, not as no answer.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Diagonal conditions guarantee a whole chain of families, so the honest answer is a set.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The crossing point is defined by both diagonals, so it cannot be moved off either of them.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "The outline exists only because the four endpoints are not all on one line.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "revealOutline": [
+        "on",
+        "off"
+      ],
+      "numericDomains": {
+        "crossingAngle": {
+          "max": 175,
+          "min": 5,
+          "step": 1,
+          "integer": true
+        },
+        "moveEndpointX": {
+          "max": 20,
+          "min": -10,
+          "step": 0.5,
+          "integer": false
+        },
+        "moveEndpointY": {
+          "max": 20,
+          "min": -10,
+          "step": 0.5,
+          "integer": false
+        },
+        "setDiagonalLength": {
+          "max": 20,
+          "min": 2,
+          "step": 0.5,
+          "integer": false
+        }
+      },
+      "setTargetFamily": [
+        "parallelogram",
+        "rectangle",
+        "rhombus",
+        "square",
+        "kite",
+        "none"
+      ],
+      "highlightTargets": [
+        "diagonalOne",
+        "diagonalTwo",
+        "crossingPoint",
+        "endpointOne",
+        "endpointTwo",
+        "endpointThree",
+        "endpointFour",
+        "outline",
+        "bisectReadout",
+        "equalLengthReadout",
+        "rightAngleReadout",
+        "lengthReadout",
+        "crossingAngleReadout",
+        "familySetReadout",
+        "predictionPad"
+      ],
+      "toggleRightAngle": [
+        "on",
+        "off"
+      ],
+      "revealOutlineOutcomes": {
+        "on": "the four endpoints are joined in order by a thin stroke, and the family set readout is filled in",
+        "off": "only the two crossing segments and the three condition readouts are on screen, which is the state a prediction is made in"
+      },
+      "setTargetFamilyOutcomes": {
+        "kite": "the target is met when one diagonal is bisected by the other and they meet at right angles, which the tool marks as the only target the bisect both condition must be dropped for",
+        "none": "no target is set and the tool simply reports the family set the current conditions allow",
+        "square": "the target needs all three conditions at once, and the tool reports the square as sitting inside both earlier sets",
+        "rhombus": "the target is met when the diagonals bisect each other and the crossing angle readout reaches 90",
+        "rectangle": "the target is met when the diagonals bisect each other and their two length readouts agree",
+        "parallelogram": "the target is met as soon as the crossing point is the midpoint of both diagonals, whatever their lengths"
+      },
+      "toggleRightAngleOutcomes": {
+        "on": "the crossing is locked at 90 degrees and the crossing angle readout freezes there, so the outline gains four equal sides",
+        "off": "the crossing angle is free again and the outline loses its equal sides unless the endpoints happen to keep them"
+      }
+    },
+    "answer_key": {
+      "worked": "Diagonals that are equal and bisect each other name the rectangle family, which includes the square, so the answer is a set and not one shape.",
+      "practice": "Computed per item at runtime from the drawn diagonals: the three boolean conditions, the family set they imply, and whether a target family has been produced.",
+      "precision": "Every condition is measured from the endpoint coordinates with a tolerance of 0.5 degrees and 0.01 units, stated in the feedback. The ground truth is a set of family names, never a single name.",
+      "ground_truth": "bisect(d1, d2) = the crossing point is the midpoint of both. equal(d1, d2) = the two lengths agree within tolerance. perpendicular(d1, d2) = the crossing angle is 90 within tolerance. familySet(conditions) = every family name consistent with them, so a square condition set returns square inside rectangle and rhombus."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "Equal diagonals that bisect each other",
+        "tool_behaviour": "The answer is the rectangle family, which contains the square. The ground truth is a set, so naming rectangle is right and naming square alone is not."
+      },
+      {
+        "case": "Diagonals that do not bisect each other",
+        "tool_behaviour": "The outline is a general quadrilateral or a kite, and the tool says which conditions are missing rather than reporting no family."
+      },
+      {
+        "case": "The crossing point dragged off one diagonal",
+        "tool_behaviour": "Blocked. The crossing point must lie on both diagonals, so a position off either is refused with the reason on screen."
+      },
+      {
+        "case": "Two diagonals lying on the same line",
+        "tool_behaviour": "Blocked with a minimum crossing angle, because four collinear endpoints give no outline to reveal."
+      },
+      {
+        "case": "A target family the current conditions cannot reach",
+        "tool_behaviour": "The tool names which condition is still missing rather than only reporting failure, so the construction stage stays a reasoning task."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 20,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'name_family', bisect:boolean, equal:boolean, perpendicular:boolean} | {kind:'build_target', family:string} | {kind:'why_a_set', family:string} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showOutline": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Draw the quadrilateral formed by the four diagonal endpoints. Off at the naming stage, which is the point of the tool."
+        },
+        "rightAngleLock": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Force the two diagonals to cross at a right angle."
+        },
+        "startingDiagonals": {
+          "type": "[[number,number],[number,number]]",
+          "default": "[[10,10],[10,10]]",
+          "description": "The two diagonal half lengths on each side of the crossing point."
+        }
+      }
+    },
+    "constraints": [
+      "The outline is always the quadrilateral formed by the four diagonal endpoints taken in order, computed and never drawn independently.",
+      "The ground truth for a naming item is a set of family names, because equal bisecting diagonals give a rectangle which includes the square.",
+      "The crossing point must lie on both diagonals; a position off either is refused with the reason on screen.",
+      "Two diagonals may not become collinear, enforced by a minimum crossing angle, because four collinear points give no figure.",
+      "Conditions are measured from the endpoint coordinates with a stated tolerance, so a near miss is reported as a near miss rather than silently rounded."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The two diagonals and their crossing point, the three condition readouts, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: two equal diagonals bisect each other, the outline is HIDDEN, and the three readouts are on. The class commits a family, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Reveal: the outline appears as a rectangle and the three readouts are read back as the reason it had to be one.",
+          "Add a condition: the right angle lock goes on, the outline becomes a square, and the tool names the earlier answer as a set containing this one."
+        ],
+        "done_when": "Beat 3 has been reached and the family set has been named. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "Two equal diagonals bisecting each other with no outline drawn and all three readouts on, the predict pad open on 'The diagonals are equal and bisect each other. What shape must this be?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A condition set names a family, and the family named here contains the square rather than being it.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Equal diagonals assumed to force a square, ignoring every non square rectangle."
+            },
+            {
+              "slot": "ML2",
+              "tests": "A failed family test is reported as a named missing condition, not as no answer.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Diagonals treated as decoration, so a figure whose diagonals fail a condition is thought to have no family at all."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Diagonal conditions guarantee a whole chain of families, so the honest answer is a set.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing each condition set picks out exactly one shape name."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The crossing point is defined by both diagonals, so it cannot be moved off either of them.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating the crossing point as a free handle rather than as the meeting the conditions are measured from."
+            },
+            {
+              "slot": "ML5",
+              "tests": "The outline exists only because the four endpoints are not all on one line.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Forgetting that the outline is built from the diagonals, so a degenerate crossing is expected to draw something."
+            }
+          ]
+        },
+        "shows": "One worked item: the diagonals, the readouts, the question, then the outline and the family set together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: equal and bisecting, bisecting at right angles, equal and bisecting at right angles, bisecting only, and a pair that does not bisect.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its diagonals already set from the question's own conditions."
+      },
+      "normal": {
+        "shows": "Both diagonals, the crossing point, all three readouts, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "Two equal bisecting diagonals with the outline hidden and every endpoint draggable.",
+        "play_modes": [
+          "BUILD THE FAMILY: set the diagonals so the outline is a rhombus that is not a square, then say which condition you left out.",
+          "ONE CONDITION AT A TIME: start from a general crossing and turn on one condition at a time, naming what each buys.",
+          "NOT A SQUARE: make equal bisecting diagonals give three different rectangles, none of them square.",
+          "MISSING PIECE: aim at a target family, get it wrong on purpose, and read which condition the tool names."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Compute the half diagonal produced by a bisecting crossing"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Decide whether a set of diagonal conditions guarantees a named family"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Compute the side of the outline from two perpendicular bisecting diagonals"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge how diagonal conditions compose into a family set"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Compute the second diagonal from the side and the first diagonal"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the family set that equal bisecting diagonals guarantee"
+            }
+          ]
+        },
+        "shows": "The item's own diagonals, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's answer, the correct family set, and the revealed outline that explains it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, diagonals drawn, outline hidden, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a diagonal endpoint",
+        "feedback": "A condition that stops holding says so immediately, so the student is steering a set of conditions rather than a picture.",
+        "response": "That half diagonal changes length and all three condition readouts recompute."
+      },
+      {
+        "trigger": "Drag the crossing point",
+        "feedback": "Bisecting turns on only when the point is the midpoint of both, which makes the condition a position rather than a word.",
+        "response": "The point moves along both diagonals and the bisecting readout follows."
+      },
+      {
+        "trigger": "Toggle the right angle lock",
+        "feedback": "The family set narrows live as the condition is added, so composing conditions is visible.",
+        "response": "The diagonals are forced to cross at 90 and stay there under further dragging."
+      },
+      {
+        "trigger": "Reveal the outline",
+        "feedback": "The outline is only ever a consequence of the diagonals, so revealing it confirms a reading rather than supplying an answer.",
+        "response": "The quadrilateral formed by the four endpoints is drawn."
+      },
+      {
+        "trigger": "Build a target family",
+        "feedback": "A missing condition is named rather than only reported as a failure, so the construction stage stays a piece of reasoning.",
+        "response": "The tool checks the current conditions against the target's condition set."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "diagonalEndpoints",
+        "crossingPoint",
+        "bisect",
+        "equal",
+        "perpendicular",
+        "familySet",
+        "showOutline",
+        "rightAngleLock",
+        "targetFamily",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setDiagonals(d1, d2)",
+          "moveEndpoint(i, x, y)",
+          "moveCrossing(x, y)",
+          "toggleRightAngle(on)",
+          "revealOutline(on)",
+          "setTargetFamily(name)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example setting the diagonal conditions a child proposes and revealing what outline they force."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setDiagonals(d1, d2)",
+        "moveEndpoint(i, x, y)",
+        "moveCrossing(x, y)",
+        "toggleRightAngle(on)",
+        "revealOutline(on)",
+        "setTargetFamily(name)",
+        "predict(names)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Diagonal Lab",
+      "learn": "Learn · Diagonal Lab",
+      "normal": "Free Play · Diagonal Lab",
+      "practice": "Practice · Diagonal Lab"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M5.S19.T19.C156.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student identifies a quadrilateral family from its diagonal behaviour alone, and sets the diagonals to produce a stated target family.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "Bisecting diagonals force the outline to be a parallelogram.",
+              "Equal diagonals then force its angles to be right angles, so it is a rectangle.",
+              "Nothing here forces the diagonals to cross at right angles.",
+              "Without that the sides need not be equal, so most of these outlines are not squares.",
+              "The guaranteed families are parallelogram and rectangle, and the most specific of them is rectangle."
+            ],
+            "answer": "Not square: the answer is the rectangle family, which contains the square as one case",
+            "method": "Report the family set that a pair of diagonal conditions guarantees",
+            "category": "Edge Case",
+            "question": "The diagonals are equal and bisect each other. Is the answer square, and if not what is it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Report the family set that a pair of diagonal conditions guarantees",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A condition set names a family, and the family named here contains the square rather than being it.",
+            "difficulty": "Easy",
+            "misconception": "Equal diagonals assumed to force a square, ignoring every non square rectangle.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "Bisecting is the condition that makes the two halves of each diagonal equal.",
+              "Without it nothing forces the opposite sides to match.",
+              "So the outline is a general quadrilateral rather than a member of the parallelogram families.",
+              "The tool names bisect each other as the condition that is missing."
+            ],
+            "answer": "A general quadrilateral, with bisect each other named as the missing condition",
+            "method": "Diagnose which diagonal condition is missing",
+            "category": "Edge Case",
+            "question": "The two diagonals cross, but the crossing is not the midpoint of either. What does the tool report about the outline?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Diagnose which diagonal condition is missing",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A failed family test is reported as a named missing condition, not as no answer.",
+            "difficulty": "Medium",
+            "misconception": "Diagonals treated as decoration, so a figure whose diagonals fail a condition is thought to have no family at all.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Each condition adds one constraint to the outline.",
+              "A figure satisfying more conditions still satisfies the fewer.",
+              "So every square outline is also a rectangle outline.",
+              "A set of conditions therefore guarantees every family whose own conditions it contains.",
+              "Reporting one name would hide the families that contain it."
+            ],
+            "answer": "Because the families nest, so conditions that guarantee one family guarantee every wider one too",
+            "method": "Explain why a condition set can name more than one family",
+            "category": "Conceptual",
+            "question": "Why is the answer to a naming item a set of names rather than a single name?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Explain why a condition set can name more than one family",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Diagonal conditions guarantee a whole chain of families, so the honest answer is a set.",
+            "difficulty": "Medium",
+            "misconception": "Believing each condition set picks out exactly one shape name.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "The crossing point is where the two diagonals meet.",
+              "A point off one of them is not on both, so it is not a crossing at all.",
+              "Every condition readout is measured from that meeting.",
+              "So the readouts would describe a figure that does not exist, and the position is refused."
+            ],
+            "answer": "Because a point that is not on both diagonals is not their crossing, so no condition could be measured from it",
+            "method": "Explain why the crossing point may not leave either diagonal",
+            "category": "Edge Case",
+            "question": "The crossing point is dragged until it sits off one of the two diagonals and the tool refuses the position. Why?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Explain why the crossing point may not leave either diagonal",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The crossing point is defined by both diagonals, so it cannot be moved off either of them.",
+            "difficulty": "Hard",
+            "misconception": "Treating the crossing point as a free handle rather than as the meeting the conditions are measured from.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The outline is the figure formed by joining the four endpoints in order.",
+              "If both diagonals lie on one line, all four endpoints lie on that line.",
+              "Four points on one line enclose nothing, so there is no outline to reveal.",
+              "The crossing angle would also have no value to report.",
+              "So a minimum crossing angle is enforced instead."
+            ],
+            "answer": "The outline itself: four collinear endpoints enclose nothing and the crossing angle has no value",
+            "method": "Explain why two collinear diagonals give no outline",
+            "category": "Conceptual",
+            "question": "The two diagonals are dragged towards lying on the same straight line and the tool stops before they get there. What would be lost if it allowed it?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Explain why two collinear diagonals give no outline",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The outline exists only because the four endpoints are not all on one line.",
+            "difficulty": "Hard",
+            "misconception": "Forgetting that the outline is built from the diagonals, so a degenerate crossing is expected to draw something.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting means each diagonal is cut into two equal pieces at the crossing.",
+              "24 divided by 2 is 12."
+            ],
+            "question": "Two diagonals bisect each other and one of them is 24 units long. How long is each piece of that diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute the half diagonal produced by a bisecting crossing"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting means each diagonal is cut into two equal pieces at the crossing.",
+              "30 divided by 2 is 15."
+            ],
+            "question": "Two diagonals bisect each other and one of them is 30 units long. How long is each piece of that diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute the half diagonal produced by a bisecting crossing"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting means each diagonal is cut into two equal pieces at the crossing.",
+              "46 divided by 2 is 23."
+            ],
+            "question": "Two diagonals bisect each other and one of them is 46 units long. How long is each piece of that diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute the half diagonal produced by a bisecting crossing"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 23,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "23"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting means each diagonal is cut into two equal pieces at the crossing.",
+              "38 divided by 2 is 19."
+            ],
+            "question": "Two diagonals bisect each other and one of them is 38 units long. How long is each piece of that diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute the half diagonal produced by a bisecting crossing"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 19,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "19"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting means each diagonal is cut into two equal pieces at the crossing.",
+              "52 divided by 2 is 26."
+            ],
+            "question": "Two diagonals bisect each other and one of them is 52 units long. How long is each piece of that diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Compute the half diagonal produced by a bisecting crossing"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 60,
+                "min": 0,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 26,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "26"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "The conditions on screen are that the diagonals are equal in length and bisect each other.",
+              "A square needs that the diagonals are equal in length, bisect each other and meet at right angles.",
+              "Nothing on screen forces the diagonals to meet at right angles.",
+              "The most specific family these conditions guarantee is the rectangle family."
+            ],
+            "question": "The diagonals are equal in length and bisect each other. Must the outline be a square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a set of diagonal conditions guarantees a named family"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because nothing here forces the diagonals to meet at right angles, so it is only guaranteed to be a rectangle."
+                },
+                {
+                  "id": "B",
+                  "text": "Yes, because these are the conditions that family is known for.",
+                  "misconception": "Matching a family to a familiar condition without checking the full list."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because every outline built from crossing diagonals has that name.",
+                  "misconception": "Reading one family name onto every outline the diagonals produce."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because crossing diagonals never determine the outline at all.",
+                  "misconception": "Treating diagonals as decoration rather than as a defining condition."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "No, because nothing here forces the diagonals to meet at right angles, so it is only guaranteed to be a rectangle."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The conditions on screen are that the diagonals bisect each other.",
+              "A rectangle needs that the diagonals are equal in length and bisect each other.",
+              "Nothing on screen forces the diagonals to be equal in length.",
+              "The most specific family these conditions guarantee is the parallelogram family."
+            ],
+            "question": "The diagonals bisect each other. Must the outline be a rectangle?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a set of diagonal conditions guarantees a named family"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, because these are the conditions that family is known for.",
+                  "misconception": "Matching a family to a familiar condition without checking the full list."
+                },
+                {
+                  "id": "B",
+                  "text": "No, because nothing here forces the diagonals to be equal in length, so it is only guaranteed to be a parallelogram."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because every outline built from crossing diagonals has that name.",
+                  "misconception": "Reading one family name onto every outline the diagonals produce."
+                },
+                {
+                  "id": "D",
+                  "text": "No, because crossing diagonals never determine the outline at all.",
+                  "misconception": "Treating diagonals as decoration rather than as a defining condition."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "No, because nothing here forces the diagonals to be equal in length, so it is only guaranteed to be a parallelogram."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "The conditions on screen are that the diagonals bisect each other and meet at right angles.",
+              "A rhombus needs that the diagonals bisect each other and meet at right angles, and every one of those is present.",
+              "The most specific family these conditions guarantee is the rhombus family."
+            ],
+            "question": "The diagonals bisect each other and meet at right angles. Must the outline be a rhombus?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a set of diagonal conditions guarantees a named family"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because a rhombus needs a condition about its sides as well.",
+                  "misconception": "Looking for a side condition when the diagonals already decide the family."
+                },
+                {
+                  "id": "B",
+                  "text": "Only when the two diagonals are the same length as each other.",
+                  "misconception": "Adding a condition that is not part of the family test."
+                },
+                {
+                  "id": "C",
+                  "text": "Yes, because a rhombus needs exactly the conditions that are present."
+                },
+                {
+                  "id": "D",
+                  "text": "Only when the figure is drawn with a level base.",
+                  "misconception": "Deciding the family from the orientation of the drawing."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "Yes, because a rhombus needs exactly the conditions that are present."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The conditions on screen are that the diagonals are equal in length, bisect each other and meet at right angles.",
+              "A square needs that the diagonals are equal in length, bisect each other and meet at right angles, and every one of those is present.",
+              "The most specific family these conditions guarantee is the square family."
+            ],
+            "question": "The diagonals are equal in length, bisect each other and meet at right angles. Must the outline be a square?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a set of diagonal conditions guarantees a named family"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "No, because a square needs a condition about its sides as well.",
+                  "misconception": "Looking for a side condition when the diagonals already decide the family."
+                },
+                {
+                  "id": "B",
+                  "text": "Only when the two diagonals are the same length as each other.",
+                  "misconception": "Adding a condition that is not part of the family test."
+                },
+                {
+                  "id": "C",
+                  "text": "Only when the figure is drawn with a level base.",
+                  "misconception": "Deciding the family from the orientation of the drawing."
+                },
+                {
+                  "id": "D",
+                  "text": "Yes, because a square needs exactly the conditions that are present."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Yes, because a square needs exactly the conditions that are present."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The conditions on screen are that the diagonals are equal in length and bisect each other.",
+              "A rhombus needs that the diagonals bisect each other and meet at right angles.",
+              "Nothing on screen forces the diagonals to meet at right angles.",
+              "The most specific family these conditions guarantee is the rectangle family."
+            ],
+            "question": "The diagonals are equal in length and bisect each other, so the outline must be a rhombus.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Decide whether a set of diagonal conditions guarantees a named family"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: it is only guaranteed to be a rectangle"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting cuts the first diagonal into halves of 9 units.",
+              "It cuts the second into halves of 12 units.",
+              "The two halves meet at right angles, so a side closes a right angled corner on them.",
+              "9 times 9 is 81.",
+              "12 times 12 is 144.",
+              "81 plus 144 is 225.",
+              "The length whose square is 225 is 15."
+            ],
+            "question": "Two diagonals of 18 units and 24 units bisect each other at right angles. How long is each side of the outline?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the side of the outline from two perpendicular bisecting diagonals"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting cuts the first diagonal into halves of 7 units.",
+              "It cuts the second into halves of 24 units.",
+              "The two halves meet at right angles, so a side closes a right angled corner on them.",
+              "7 times 7 is 49.",
+              "24 times 24 is 576.",
+              "49 plus 576 is 625.",
+              "The length whose square is 625 is 25."
+            ],
+            "question": "Two diagonals of 14 units and 48 units bisect each other at right angles. How long is each side of the outline?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the side of the outline from two perpendicular bisecting diagonals"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 25,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "25"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting cuts the first diagonal into halves of 20 units.",
+              "It cuts the second into halves of 21 units.",
+              "The two halves meet at right angles, so a side closes a right angled corner on them.",
+              "20 times 20 is 400.",
+              "21 times 21 is 441.",
+              "400 plus 441 is 841.",
+              "The length whose square is 841 is 29."
+            ],
+            "question": "Two diagonals of 40 units and 42 units bisect each other at right angles. How long is each side of the outline?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the side of the outline from two perpendicular bisecting diagonals"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 29,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "29"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting cuts the first diagonal into halves of 8 units.",
+              "It cuts the second into halves of 6 units.",
+              "The two halves meet at right angles, so a side closes a right angled corner on them.",
+              "8 times 8 is 64.",
+              "6 times 6 is 36.",
+              "64 plus 36 is 100.",
+              "The length whose square is 100 is 10."
+            ],
+            "question": "Two diagonals of 16 units and 12 units bisect each other at right angles. How long is each side of the outline?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the side of the outline from two perpendicular bisecting diagonals"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "Bisecting cuts the first diagonal into halves of 10 units.",
+              "It cuts the second into halves of 24 units.",
+              "The two halves meet at right angles, so a side closes a right angled corner on them.",
+              "10 times 10 is 100.",
+              "24 times 24 is 576.",
+              "100 plus 576 is 676.",
+              "The length whose square is 676 is 26."
+            ],
+            "question": "Two diagonals of 20 units and 48 units bisect each other at right angles. Each side of the outline is ___ units.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Compute the side of the outline from two perpendicular bisecting diagonals"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "26"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "26"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Those two conditions force a rectangle.",
+              "Nothing in them makes the diagonals cross at right angles.",
+              "So the sides need not be equal and most such outlines are not squares."
+            ],
+            "question": "Diagonals that are equal and bisect each other force the outline to be a square.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge how diagonal conditions compose into a family set"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: they force a rectangle, and the square is one case of it"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "A square needs bisecting, equal and right angled diagonals.",
+              "A rectangle needs bisecting and equal diagonals.",
+              "Every rectangle condition is already in the square list."
+            ],
+            "question": "A condition set that guarantees a square also guarantees a rectangle.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge how diagonal conditions compose into a family set"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the square conditions contain the rectangle conditions"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A rhombus needs both bisecting and a right angled crossing.",
+              "Only one of the two is present here.",
+              "So the outline is a kite or a general quadrilateral instead."
+            ],
+            "question": "Diagonals that meet at right angles but do not bisect each other force a rhombus.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge how diagonal conditions compose into a family set"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: bisecting is missing"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The outline is built by joining the four endpoints in order.",
+              "So it is a consequence of the diagonals and never an extra piece of information.",
+              "Revealing it early would answer the question the readouts are meant to settle."
+            ],
+            "question": "Why is the outline drawn only after the conditions have been read?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge how diagonal conditions compose into a family set"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the outline takes longer to compute than the readouts do.",
+                  "misconception": "Reading a teaching decision as a performance limit."
+                },
+                {
+                  "id": "B",
+                  "text": "Because the outline is only accurate once the conditions are all true.",
+                  "misconception": "Believing the outline needs conditions to exist rather than being their consequence."
+                },
+                {
+                  "id": "C",
+                  "text": "Because the diagonals would be hidden behind it.",
+                  "misconception": "Offering a drawing detail in place of the reason."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the outline is a consequence of the diagonals, so revealing it early answers the question for the student."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Because the outline is a consequence of the diagonals, so revealing it early answers the question for the student."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Before the lock the conditions guarantee the rectangle family.",
+              "The lock adds a right angled crossing.",
+              "All three conditions together are exactly the square list."
+            ],
+            "question": "The right angle lock is switched on while the diagonals already bisect each other and are equal. What does the family set become?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge how diagonal conditions compose into a family set"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It narrows to the square, which was already one of the outlines the earlier set allowed."
+                },
+                {
+                  "id": "B",
+                  "text": "It changes to the rhombus, because a right angled crossing is the rhombus condition.",
+                  "misconception": "Reading one added condition as replacing the earlier ones."
+                },
+                {
+                  "id": "C",
+                  "text": "It stays the rectangle family, because a lock cannot change a family.",
+                  "misconception": "Believing an added condition leaves the family set alone."
+                },
+                {
+                  "id": "D",
+                  "text": "It becomes a general quadrilateral, because too many conditions conflict.",
+                  "misconception": "Treating composing conditions as producing a contradiction."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It narrows to the square, which was already one of the outlines the earlier set allowed."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The diagonals bisect each other at right angles, so a side closes a right angled corner on the two halves.",
+              "24 divided by 2 is 12.",
+              "13 times 13 is 169.",
+              "12 times 12 is 144.",
+              "169 minus 144 is 25.",
+              "The length whose square is 25 is 5.",
+              "5 times 2 is 10."
+            ],
+            "question": "The diagonals bisect each other at right angles, each side of the outline is 13 units and one diagonal is 24 units. How long is the other diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compute the second diagonal from the side and the first diagonal"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The diagonals bisect each other at right angles, so a side closes a right angled corner on the two halves.",
+              "14 divided by 2 is 7.",
+              "25 times 25 is 625.",
+              "7 times 7 is 49.",
+              "625 minus 49 is 576.",
+              "The length whose square is 576 is 24.",
+              "24 times 2 is 48."
+            ],
+            "question": "The diagonals bisect each other at right angles, each side of the outline is 25 units and one diagonal is 14 units. How long is the other diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compute the second diagonal from the side and the first diagonal"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 48,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "48"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The diagonals bisect each other at right angles, so a side closes a right angled corner on the two halves.",
+              "16 divided by 2 is 8.",
+              "17 times 17 is 289.",
+              "8 times 8 is 64.",
+              "289 minus 64 is 225.",
+              "The length whose square is 225 is 15.",
+              "15 times 2 is 30."
+            ],
+            "question": "The diagonals bisect each other at right angles, each side of the outline is 17 units and one diagonal is 16 units. How long is the other diagonal?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compute the second diagonal from the side and the first diagonal"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 30,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "30"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "A set with no condition guarantees nothing beyond a quadrilateral.",
+              "Bisecting alone guarantees the parallelogram family.",
+              "Bisecting with equal lengths guarantees the rectangle family.",
+              "All three together guarantee the square."
+            ],
+            "question": "Order these condition sets by how many of the three diagonal conditions they carry, fewest first: no condition at all; the diagonals bisect each other; the diagonals bisect each other and are equal in length; the diagonals bisect each other, are equal in length and meet at right angles.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compute the second diagonal from the side and the first diagonal"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "no condition at all",
+                  "the diagonals bisect each other",
+                  "the diagonals bisect each other and are equal in length",
+                  "the diagonals bisect each other, are equal in length and meet at right angles"
+                ]
+              }
+            },
+            "final_answer": "no condition at all, the diagonals bisect each other, the diagonals bisect each other and are equal in length, the diagonals bisect each other, are equal in length and meet at right angles"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "A parallelogram needs 1 of the three conditions.",
+              "A rectangle needs 2 of the three conditions.",
+              "A square needs 3 of the three conditions."
+            ],
+            "question": "Order these families by how many diagonal conditions their test needs, fewest first: parallelogram; rectangle; square.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Compute the second diagonal from the side and the first diagonal"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "parallelogram",
+                  "rectangle",
+                  "square"
+                ]
+              }
+            },
+            "final_answer": "parallelogram, rectangle, square"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Bisecting diagonals give a parallelogram, equal lengths add the rectangle condition and a right angled crossing adds the rhombus one.",
+              "Because the families nest, a condition set names every family whose own conditions it contains."
+            ],
+            "question": "In one sentence, say which family a pair of equal bisecting diagonals guarantees.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the family set that equal bisecting diagonals guarantee"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the rectangle family, which contains the square",
+                  "a rectangle, and the square is one case of it",
+                  "the rectangle family rather than the square alone"
+                ]
+              }
+            },
+            "final_answer": "The rectangle family, which contains the square as one case"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Bisecting diagonals give a parallelogram, equal lengths add the rectangle condition and a right angled crossing adds the rhombus one.",
+              "Because the families nest, a condition set names every family whose own conditions it contains."
+            ],
+            "question": "A classmate says diagonals that are equal and bisect each other must give a square. Say what they actually give.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the family set that equal bisecting diagonals guarantee"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the rectangle family, which contains the square",
+                  "a rectangle, and the square is one case of it",
+                  "the rectangle family rather than the square alone"
+                ]
+              }
+            },
+            "final_answer": "The rectangle family, which contains the square as one case"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Bisecting diagonals give a parallelogram, equal lengths add the rectangle condition and a right angled crossing adds the rhombus one.",
+              "Because the families nest, a condition set names every family whose own conditions it contains."
+            ],
+            "question": "Complete the sentence: diagonals that are equal and bisect each other guarantee ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the family set that equal bisecting diagonals guarantee"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "the rectangle family, which contains the square",
+                  "a rectangle, and the square is one case of it",
+                  "the rectangle family rather than the square alone"
+                ]
+              }
+            },
+            "final_answer": "The rectangle family, which contains the square as one case"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Bisecting diagonals give a parallelogram, equal lengths add the rectangle condition and a right angled crossing adds the rhombus one.",
+              "Because the families nest, a condition set names every family whose own conditions it contains."
+            ],
+            "question": "The diagonals are equal and bisect each other. Which of these are guaranteed? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the family set that equal bisecting diagonals guarantee"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "the outline is a square",
+                  "misconception": "Equal diagonals assumed to force a square."
+                },
+                {
+                  "id": "B",
+                  "text": "the four sides of the outline are equal",
+                  "misconception": "Reading the right angled crossing condition into a set that does not have it."
+                },
+                {
+                  "id": "C",
+                  "text": "the outline is a parallelogram"
+                },
+                {
+                  "id": "D",
+                  "text": "the outline is a rectangle"
+                },
+                {
+                  "id": "E",
+                  "text": "the four angles of the outline are right angles"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "the outline is a parallelogram; the outline is a rectangle; the four angles of the outline are right angles"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Bisecting diagonals give a parallelogram, equal lengths add the rectangle condition and a right angled crossing adds the rhombus one.",
+              "Because the families nest, a condition set names every family whose own conditions it contains."
+            ],
+            "question": "Which of these does the tool refuse to do? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the family set that equal bisecting diagonals guarantee"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "let the diagonals have different lengths",
+                  "misconception": "Reading unequal diagonals as an illegal configuration."
+                },
+                {
+                  "id": "B",
+                  "text": "place the crossing point off one of the diagonals"
+                },
+                {
+                  "id": "C",
+                  "text": "let the two diagonals lie on one straight line"
+                },
+                {
+                  "id": "D",
+                  "text": "report a single family name where the conditions allow several"
+                },
+                {
+                  "id": "E",
+                  "text": "draw an outline whose sides are of different lengths",
+                  "misconception": "Believing the tool only draws figures with equal sides."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "place the crossing point off one of the diagonals; let the two diagonals lie on one straight line; report a single family name where the conditions allow several"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "slider": 1,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "changes a half diagonal and recomputes all three conditions",
+        "control": "Drag each diagonal endpoint"
+      },
+      {
+        "effect": "moves the crossing along both diagonals and drives the bisecting readout",
+        "control": "Drag the intersection point"
+      },
+      {
+        "effect": "forces the diagonals to cross at 90 and hold there",
+        "control": "Toggle right angle lock"
+      },
+      {
+        "effect": "draws the quadrilateral the four endpoints form, as a check on the reading",
+        "control": "Reveal the outline"
+      },
+      {
+        "effect": "asks the tool to compare the current conditions with the target's condition set",
+        "control": "Set the diagonals to a target family"
+      },
+      {
+        "effect": "checks the family set or the built conditions and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's answer, the correct family set, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not reveal the outline while a prediction is still open, and never report a single family name where the conditions allow more than one. A single name would teach that equal diagonals force a square.",
+      "scene": "Two crossing line segments with draggable endpoints and a draggable crossing point, drawn without any surrounding figure. The three condition readouts sit beside them, each a labelled boolean. The revealed outline is drawn as a thin stroke joining the four endpoints in order.",
+      "layout": "Diagonals fill the main panel with the readouts to the right on a wide frame and beneath on a 390 px frame. Every endpoint keeps a 44 px hit target and no two are drawn closer than 60 px.",
+      "readouts": [
+        "Bisect each other, equal in length, meet at right angles, each shown as a live boolean",
+        "Both diagonal lengths and the crossing angle, live",
+        "The family set the current conditions allow, once the prediction has been committed"
+      ],
+      "animations": [
+        "Condition flip: a readout that changes state flashes once over 140 ms, so the moment a condition turns on is tied to the drag that caused it.",
+        "Outline reveal: the four endpoints join in order over 300 ms, so the outline is seen to be built from the diagonals rather than to appear behind them.",
+        "Right angle lock: the crossing snaps to 90 over 180 ms and a small square marks the corner, which makes the added condition a visible object."
+      ],
+      "scale_rule": "The diagonals are scaled so both fit whole with every endpoint at a 44 px hit target; the panel rescales rather than the handles shrinking below that."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The outline has to stay hidden while the three conditions are read, or the family is named from the picture and the diagonals slide back into being decoration"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Diagonals that bisect each other give a parallelogram",
+      "Diagonals that bisect each other and are equal in length give a rectangle",
+      "Diagonals that bisect each other and meet at right angles give a rhombus",
+      "Diagonals that bisect each other, are equal and meet at right angles give a square, which is both a rectangle and a rhombus"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the three diagonal conditions out of the question text and set the endpoints and crossing point to satisfy exactly those, no more. If the question names a target family instead, set the diagonals to a general position and load the target. The diagonals drawn must exhibit every condition the question states and none it does not.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "the three conditions, bisect, equal and perpendicular",
+        "targetFamily, when the question asks for a construction",
+        "showOutline, always false until the family has been named"
+      ],
+      "sceneless_rule": "A general claim with no conditions in it ('why can equal diagonals not tell you it is a square?') has nothing to drag. Render an authored, self consistent case that exhibits the claim, in this tool equal bisecting diagonals shown at two crossing angles, one giving a long rectangle and one a square, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "diagonalEndpoints",
+        "type": "[number,number][]",
+        "range": "four points on a 20 by 20 grid",
+        "affects": "both diagonal lengths and so every condition",
+        "default": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            10,
+            -10
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      {
+        "name": "rightAngleLock",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the crossing is forced to 90 degrees",
+        "default": false
+      },
+      {
+        "name": "showOutline",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the quadrilateral the endpoints form is drawn",
+        "default": false
+      },
+      {
+        "name": "targetFamily",
+        "type": "string|null",
+        "range": "any family name",
+        "affects": "which condition set the current diagonals are compared against",
+        "default": null
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M5.S19.T19.C156",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Two diagonals cross at O. Drag A, B, C or D to change a half diagonal, and drag O to slide the crossing along a diagonal. Watch the three conditions: do the diagonals bisect each other, are they equal in length, do they meet at right angles? The tool names every family those conditions guarantee - and that is often more than one name, because a square is a rectangle and a rhombus at the same time. Show the outline when you want to check your reading, and set a target family to be told which condition you are still missing.",
+  "toolId": "M5.S19.T19.C156.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M5.S19.T19.C156.2D1', toolKey: 'diagonal_lab' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M5.S19.T19.C156.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "M1.S2.T2.C4.2D1",
+  "type": "2d_tool",
+  "title": "Idli-Vada Caller",
+  "context": "Class 6 NCERT Ganita Prakash ch 5 'Prime Time' (Common Multiples and Common Factors). Call idli and vada round the ring. Find the gold children! Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_m1s1t2c4",
+  "tool_name": "Idli-Vada Caller",
+  "concept_id": "M1.S2.T2.C4",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Idli-Vada Caller. Call idli and vada round the ring. Find the gold children! Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "Idli is said at multiples of one number, vada at multiples of the other, and idli-vada at the numbers that are both: the common multiples.",
+    "title": "Idli-Vada Caller",
+    "screen": "A ring of numbered children from 1 to 60; two steppers pick the idli number and the vada number, each from 2 to 12; a Play button calls the game; idli numbers glow orange, vada numbers glow green, both glow gold; a tally of each call.",
+    "same_as": null,
+    "subtype": "simulation",
+    "tool_id": "tool_m1s1t2c4",
+    "feedback": [
+      "A gold number is always in both lists, so the tool shows the two multiples side by side.",
+      "A wrong first number is checked against the glowing numbers one by one.",
+      "A solved card shows the list of gold numbers as multiples of the first one."
+    ],
+    "done_when": "All six cards are solved.",
+    "challenges": [
+      "Idli 3 and vada 5: first idli-vada number (15).",
+      "Idli 4 and vada 6: first idli-vada number (12).",
+      "Idli 2 and vada 5 up to 60: how many idli-vada calls (6).",
+      "Idli 3 and vada 7: first idli-vada number (21).",
+      "Choose two numbers so that nobody ever says just vada (idli 4 and vada 8, or similar).",
+      "Choose two numbers below 10 whose first idli-vada is after 50 (7 and 8, or similar)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "Which numbers does each child call? Read the colours."
+      },
+      {
+        "rung": "strategic",
+        "text": "The idli-vada numbers are the numbers that are in both lists."
+      },
+      {
+        "rung": "specific",
+        "text": "Press Play and look at the first gold number."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "The first gold number is shown and the rest of the gold numbers follow it; a similar card comes next."
+      }
+    ],
+    "shared_state": [
+      "idliNumber",
+      "vadaNumber",
+      "goldNumbers",
+      "answer",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Predict the first gold number before pressing Play.",
+      "Choose the two numbers and press Play.",
+      "Type the first idli-vada number or the count of gold numbers."
+    ],
+    "misconceptions": [
+      "M_ONLY_FIRST_COMMON",
+      "M_MULTIPLE_FACTOR"
+    ],
+    "tool_questions": [
+      "Idli 3 and vada 5: first idli-vada number (15).",
+      "Idli 4 and vada 6: first idli-vada number (12).",
+      "Idli 2 and vada 5 up to 60: how many idli-vada calls (6).",
+      "Idli 3 and vada 7: first idli-vada number (21).",
+      "Choose two numbers so that nobody ever says just vada (idli 4 and vada 8, or similar).",
+      "Choose two numbers below 10 whose first idli-vada is after 50 (7 and 8, or similar)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M1.S2.T2.C4",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "Idli is said at multiples of one number, vada at multiples of the other, and idli-vada at the numbers that are both: the common multiples.",
+  "toolId": "M1.S2.T2.C4.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M1.S2.T2.C4.2D1', toolKey: 'idli_vada_caller' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M1.S2.T2.C4.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

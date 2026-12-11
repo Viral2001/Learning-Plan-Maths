@@ -1,0 +1,167 @@
+{
+  "id": "M2.S13.T13.C99.2D1",
+  "type": "2d_tool",
+  "title": "Minus Bracket Sign Flipper",
+  "context": "Class 7 NCERT Ganita Prakash ch 4 'Expressions using Letter-Numbers' (Simplifying Expressions). A minus before a bracket flips every sign inside it. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "interactive",
+  "tool_id": "tool_minus_sign_flipper",
+  "tool_name": "Minus Bracket Sign Flipper",
+  "concept_id": "M2.S13.T13.C99",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Minus Bracket Sign Flipper. A minus before a bracket flips every sign inside it. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "idea": "A minus sign before a bracket flips the sign of every term inside it, a plus sign leaves them alone, and a number outside multiplies every term; after that, like terms are gathered.",
+    "title": "Minus Bracket Sign Flipper",
+    "screen": "An expression with a bracket and a sign or number in front; each term inside the bracket is a card with a sign; a Flip button for a minus sign and a Multiply button for a number; a result line where like terms are gathered; a number test to compare values.",
+    "same_as": null,
+    "subtype": "manipulative",
+    "tool_id": "tool_minus_sign_flipper",
+    "feedback": [
+      "Flipping only the first term inside the bracket is shown with the test values not matching.",
+      "A plus sign before the bracket that is flipped by mistake is shown with the values not matching.",
+      "A number outside that multiplies only the first term is shown with the unmultiplied terms highlighted."
+    ],
+    "done_when": "All six expressions are opened and gathered correctly and each passes the number test.",
+    "challenges": [
+      "(40x + 75y) − (6x + 10y) (34x + 65y).",
+      "23p − 7q − (21p − 9q) (2p + 2q).",
+      "4(x + y) − y (4x + 3y).",
+      "5 − (2 − 6z) (3 + 6z).",
+      "2 + (x + 3) (x + 5).",
+      "(6a + 9b − 18) − (9a − 6b + 14) (−3a + 15b − 32)."
+    ],
+    "hint_ladder": [
+      {
+        "rung": "orienting",
+        "text": "What is in front of the bracket: a plus, a minus or a number?"
+      },
+      {
+        "rung": "strategic",
+        "text": "A minus changes the sign of every term inside. A plus changes nothing. A number multiplies every term."
+      },
+      {
+        "rung": "specific",
+        "text": "Write each term with its new sign, then gather the like terms."
+      },
+      {
+        "rung": "bottom-out",
+        "text": "Every term inside is changed as the sign says, the like terms are gathered, the test confirms the values, and a new expression follows."
+      }
+    ],
+    "shared_state": [
+      "bracketTerms",
+      "outsideSign",
+      "result",
+      "testValue",
+      "cardIndex"
+    ],
+    "student_does": [
+      "Look at what stands in front of the bracket.",
+      "Press Flip for a minus sign, or Multiply for a number, and watch every term inside change.",
+      "Gather the like terms on the result line.",
+      "Test the result against the original with a chosen number."
+    ],
+    "misconceptions": [
+      "M_BRACKET_SIGN",
+      "M_DISTRIB_FIRST"
+    ],
+    "tool_questions": [
+      "(40x + 75y) − (6x + 10y) (34x + 65y).",
+      "23p − 7q − (21p − 9q) (2p + 2q).",
+      "4(x + y) − y (4x + 3y).",
+      "5 − (2 − 6z) (3 + 6z).",
+      "2 + (x + 3) (x + 5).",
+      "(6a + 9b − 18) − (9a − 6b + 14) (−3a + 15b − 32)."
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S13.T13.C99",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "A minus sign before a bracket flips the sign of every term inside it, a plus sign leaves them alone, and a number outside multiplies every term; after that, like terms are gathered.",
+  "toolId": "M2.S13.T13.C99.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S13.T13.C99.2D1', toolKey: 'minus_bracket_sign_flipper' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S13.T13.C99.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

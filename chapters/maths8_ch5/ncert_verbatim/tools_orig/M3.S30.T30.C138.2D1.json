@@ -1,0 +1,2726 @@
+{
+  "id": "M3.S30.T30.C138.2D1",
+  "type": "2d_tool",
+  "title": "Digit Puzzle Solver",
+  "context": "Class 8 NCERT Ganita Prakash ch 5 (Digits in Disguise). Every letter hides a digit. Solve it column by column. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_digit_puzzle_solver",
+  "tool_name": "Digit Puzzle Solver",
+  "concept_id": "M3.S30.T30.C138",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Digit Puzzle Solver. Every letter hides a digit. Solve it column by column. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with the puzzle and every letter empty, and asks which digit a named letter definitely cannot be. Beat 2 places a digit that follows from the ones column and that column turns green, with the carry shown above the next one. Beat 3 uses the leading letter and the fact that a carry cannot exceed one to fix it, so a deduction rather than a search does the work. The agent advances with next() / prev() / gotoStep and can compose a beat with placeDigit, showCarry, checkColumns and say. No drag: the agent places a digit by naming the letter.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the puzzle from its own letters, shows the question, then reveals the deduction chain, the filled grid and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student assigns any digit to any letter, records ruled out digits in the notes panel, and checks whenever they like. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own puzzle. Assign digits to letters and check, or explain one deduction in words. Scored, with a star finish and a Review phase that walks every item showing the student's grid, the solution and the column that decided it."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "Every letter hides a digit, and the class is asked to fix one of them without trying a single assignment",
+      "setting": "A vertical addition written with letters in place of digits, a carry row above it and a tray of digits beneath, the way a puzzle is set out in a notebook",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's grid, the solution, and the column that decided it."
+      },
+      "whatYouLearned": [
+        "Different letters hold different digits and a leading letter is never 0",
+        "A carry in an addition of two numbers is only ever 0 or 1",
+        "Columns are solved in order from the units, which is shorter than any search"
+      ]
+    },
+    "inputs": [
+      "the puzzle, as a vertical addition of letters",
+      "the digit assigned to each letter",
+      "the digits the student has ruled out in notes"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict what is impossible",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict what is impossible",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit one digit a named letter cannot be, and a reason, before anything is placed",
+        "onScreen": "A vertical addition with letters in place of digits, a carry row above the columns, and a digit tray beneath. A consistent column takes the primary accent behind it; an unjudged column stays neutral. The notes panel lists each letter with the digits ruled out against it. Predict: the puzzle is on screen with every letter empty. The class commits which digit a named letter definitely cannot be, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "How many letters are assigned and how many columns are consistent, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Units first"
+        ],
+        "title": "Units first",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Place the digit the units column forces and watch that column turn green with its carry appearing above the next",
+        "onScreen": "The vertical addition, the carry row, the notes panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Units first: a digit that follows from the units column is placed and that column turns green, with its carry appearing above the next.",
+        "animation": "Carry travel: a carry moves from the top of one column to the next over 160 ms, which makes the chain a movement instead of a notation.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The carry into and out of each column, live; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "The leading letter"
+        ],
+        "title": "The leading letter",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Fix the leading letter at 1 from the bound on the carry, with no searching at all",
+        "onScreen": "The vertical addition, the carry row, the notes panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. The leading letter: a carry cannot exceed one, so the leading letter is fixed at 1 by deduction rather than by search.",
+        "animation": "Refusal: a duplicate digit or a leading zero springs back over 200 ms with the rule stated, so the constraint is felt at the point of the attempt.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Which column is failing, when one is; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A student drags the digit 0 onto the leading letter of a three digit number. Why is it refused?"
+        ],
+        "title": "ML1 · Easy · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A leading letter is never 0, because that would change the length of the number.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the puzzle, the question, then the deduction chain, the filled grid and the answer together.",
+        "animation": "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: A leading zero would leave the number with fewer digits than the puzzle draws. | The puzzle sets three columns, so the leading letter stands for a real hundreds digit. | The placement is refused and 0 stays available for the other letters. Answer: Because a leading zero would change how many digits the number has"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "In an addition of two numbers, why must a leading letter created by a carry be 1?"
+        ],
+        "title": "ML2 · Medium · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The carry out of a column of two digits never exceeds 1, which fixes a new leading letter at once.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the puzzle, the question, then the deduction chain, the filled grid and the answer together.",
+        "animation": "Carry travel: a carry moves from the top of one column to the next over 160 ms, which makes the chain a movement instead of a notation.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The largest a column of two digits plus an incoming carry can reach is 9 plus 9 plus 1. | 9 plus 9 is 18. | 18 plus 1 is 19. | So the carry out of any column is 0 or 1. | A new leading column holds only that carry, so its letter is 1. Answer: Because the carry out of a column is at most 1, so the new leading digit can only be 1"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "The digit 4 already sits on the letter T. A student drags 4 onto R as well. What happens?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Distinct letters take distinct digits, which is what makes each placement informative.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the puzzle, the question, then the deduction chain, the filled grid and the answer together.",
+        "animation": "Refusal: a duplicate digit or a leading zero springs back over 200 ms with the rule stated, so the constraint is felt at the point of the attempt.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Different letters stand for different digits in this puzzle. | If T and R both held 4, a placement would rule nothing out for the other letters. | The tool refuses and names both letters, so the rule is learnt at the attempt. Answer: It is refused, with both letters named, because different letters take different digits"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A check reports that column 2 fails. Why does the tool not say which letter is wrong?"
+        ],
+        "title": "ML4 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The failing column is the evidence; finding the failing letter inside it is the reasoning.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the puzzle, the question, then the deduction chain, the filled grid and the answer together.",
+        "animation": "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Naming the letter would hand over the deduction the puzzle exists to ask for. | A column is a small equation in the letters it holds plus a known carry. | Working out which of those letters cannot fit is the whole task. | So the report stops at the column. Answer: Because naming the letter would replace the deduction with a correction"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "A puzzle turns out to have two different valid assignments. What should the tool do?"
+        ],
+        "title": "ML5 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A puzzle without a unique solution is flagged, never graded as though one answer were the only one.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the puzzle, the question, then the deduction chain, the filled grid and the answer together.",
+        "animation": "Carry travel: a carry moves from the top of one column to the next over 160 ms, which makes the chain a movement instead of a notation.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The solver runs over every puzzle before it is served. | Two assignments satisfy every column and both standing rules. | Marking one of them wrong would reject a genuinely valid answer. | So the puzzle is flagged and any valid assignment counts. Answer: Flag it and accept any valid assignment, because more than one answer is correct"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Deduce a digit from the units column of an addition. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Carry travel: a carry moves from the top of one column to the next over 160 ms, which makes the chain a movement instead of a notation.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: State a standing rule of the puzzle and why it holds. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refusal: a duplicate digit or a leading zero springs back over 200 ms with the rule stated, so the constraint is felt at the point of the attempt.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Deduce a digit from a column with an incoming carry. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Judge a claim about carries, placements and the checker. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Carry travel: a carry moves from the top of one column to the next over 160 ms, which makes the chain a movement instead of a notation.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Solve a letter puzzle by the carry bound and the distinct digit rule. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Refusal: a duplicate digit or a leading zero springs back over 200 ms with the rule stated, so the constraint is felt at the point of the attempt.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State how the constraints replace testing every assignment. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Drag a digit to a letter",
+            "action": "assigns it everywhere that letter appears, subject to the two standing rules"
+          },
+          {
+            "label": "Tap to clear a letter",
+            "action": "removes the assignment and returns affected columns to unjudged"
+          },
+          {
+            "label": "Mark a digit as ruled out in notes",
+            "action": "records the deduction without feeding it to the checker"
+          },
+          {
+            "label": "Check",
+            "action": "judges every column that can be judged and names only the failing column"
+          },
+          {
+            "label": "Explain one deduction in words",
+            "action": "stores the reasoning for the agent, which grades it rather than the grid"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "submits the assignment or the explanation and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's grid, the solution, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The puzzle, the carry row, the notes panel, every control, no score and no question. The first authored puzzle with every letter assignable and the notes panel empty.",
+        "animation": "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "Each letter stands for one digit, the same digit everywhere it appears. A carry is written above the column it enters and is always 0 or 1 in an addition of two numbers.",
+      "statement": "A cryptarithm is solved by constraints, not by trying every assignment. Two rules always hold: different letters take different digits, and a leading letter is never 0. Working column by column from the units, each column plus its incoming carry fixes what is possible, and in an addition of two numbers the carry out of any column can only be 0 or 1.",
+      "prerequisites": [
+        "column addition with carrying",
+        "place value"
+      ],
+      "misconceptions": [
+        "Trial and error without using the constraints, so every assignment is tested in turn.",
+        "Ignoring carries, and allowing a leading zero."
+      ],
+      "why_it_is_true": "The largest sum in a column of two digits plus an incoming carry is 9 plus 9 plus 1, which is 19, so the carry out is at most 1. That single fact fixes a leading letter created by a carry to be 1 immediately. Each column is then a small equation in the letters it contains plus a known carry, and solving those in order is far shorter than searching, which is why the tool reports the failing column rather than the failing letter.",
+      "worked_numbers": [
+        "A leading letter produced by a carry must be 1, because a carry cannot exceed one.",
+        "In the units column, the sum of the two letters ends in the answer's units digit, which rules out most digits at once.",
+        "Two different letters can never take the same digit, so each placement removes a digit from every other letter."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A shop receipt with two smudged digits that have to be recovered from the total",
+        "A scoreboard with two columns covered and only the final total readable",
+        "A padlock code in which each symbol stands for one digit and no digit repeats",
+        "A stamped parcel date with the units column readable and the rest inked over",
+        "A ledger addition whose carry row is intact while the digits have faded",
+        "A puzzle page where letters replace the digits of two added house numbers"
+      ],
+      "textbook": [
+        "The printed cryptarithms in which one two digit number is added to another and each letter stands for one digit",
+        "The printed rule that each digit is represented by at most one letter and the first digit of a number is never 0",
+        "The printed cryptarithm in which the same two digit number is added to itself three times",
+        "The printed multiplication cryptarithms where a two digit number times a one digit number is given",
+        "The printed reasoning that fixes a leading letter at 1 because any larger value would make the answer too long"
+      ]
+    },
+    "toolName": "Digit Puzzle Solver",
+    "placement": {
+      "beat": "Deduce",
+      "where": "Where place value and carrying become tools for reasoning rather than for calculating. The puzzle cannot be brute forced by hand, so deduction is the only route."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict what is impossible",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Units first",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "The leading letter",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A leading letter is never 0, because that would change the length of the number.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The carry out of a column of two digits never exceeds 1, which fixes a new leading letter at once.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "Distinct letters take distinct digits, which is what makes each placement informative.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The failing column is the evidence; finding the failing letter inside it is the reasoning.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "A puzzle without a unique solution is flagged, never graded as though one answer were the only one.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "showCarry": [
+        "on",
+        "off"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "placeDigit": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "placeDigit": {
+          "max": 9,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "columnIndex": {
+          "max": 3,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "predictDigit": {
+          "max": 9,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        },
+        "ruleOutDigit": {
+          "max": 9,
+          "min": 0,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "puzzle",
+        "carryRow",
+        "unitsColumn",
+        "tensColumn",
+        "leadingLetter",
+        "digitTray",
+        "notesPanel",
+        "letterCell",
+        "columnVerdict"
+      ],
+      "showCarryOutcomes": {
+        "on": "draws the carry above each column, so the chain can be followed",
+        "off": "hides the carry row and leaves the columns to be judged without it"
+      },
+      "placeDigitOutcomes": {
+        "0": "accepted only on a letter that does not lead a number, and refused on one that does",
+        "1": "accepted, and the only value a leading letter created by a carry can take",
+        "2": "accepted on any letter that no other letter already holds",
+        "3": "accepted on any letter that no other letter already holds",
+        "4": "accepted on any letter that no other letter already holds",
+        "5": "accepted on any letter that no other letter already holds",
+        "6": "accepted on any letter that no other letter already holds",
+        "7": "accepted on any letter that no other letter already holds",
+        "8": "accepted on any letter that no other letter already holds",
+        "9": "accepted on any letter that no other letter already holds"
+      }
+    },
+    "answer_key": {
+      "worked": "The leading letter must be 1 because a carry cannot exceed one, and each column then fixes its letters in turn.",
+      "practice": "Computed per item at runtime from the drawn puzzle: which columns are currently consistent, and whether the full assignment solves the addition.",
+      "precision": "Solved by constraint propagation at load time to confirm uniqueness. The carry chain is checked explicitly column by column and never inferred from the final total.",
+      "ground_truth": "columnConsistent(i, assignment) = the column sum plus its incoming carry matches the answer digit and produces the stated outgoing carry. solution = the letter to digit map found by constraint propagation. isUnique = whether propagation found exactly one."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A leading letter assigned 0",
+        "tool_behaviour": "Refused with the reason on screen, because a leading zero would change how many digits the number has."
+      },
+      {
+        "case": "Two letters assigned the same digit",
+        "tool_behaviour": "Refused, with both letters named. Different letters hold different digits, and enforcing it is what makes each placement informative."
+      },
+      {
+        "case": "A partly filled puzzle",
+        "tool_behaviour": "Columns that can already be judged turn green or stay neutral, and columns that cannot are left plainly unjudged rather than marked wrong."
+      },
+      {
+        "case": "A wrong assignment",
+        "tool_behaviour": "The tool names the failing column, never the failing letter, so the student has to work out which letter in that column is at fault."
+      },
+      {
+        "case": "A puzzle with more than one solution",
+        "tool_behaviour": "Flagged at load by the constraint solver and either replaced or presented as a find any solution task, with that stated on screen."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 9,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'solve', puzzle:object, unique:boolean} | {kind:'explain_deduction', puzzle:object} | {kind:'rule_out', letter:string} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showCarries": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the carry above each column, which is what makes the carry chain part of the reasoning rather than hidden work."
+        },
+        "startingPuzzle": {
+          "type": "object",
+          "default": "{}",
+          "description": "The addition to solve, as rows of letters with a result row."
+        }
+      }
+    },
+    "constraints": [
+      "Different letters always hold different digits, and no leading digit may be zero. Both are enforced at placement with the reason stated.",
+      "The tool never says which letter is wrong, only which column fails, so deduction rather than correction is required.",
+      "Column checking handles the carry chain explicitly, so a column is judged on its own terms and not by whether the final total came out.",
+      "Every puzzle is solved by constraint propagation at load time to confirm uniqueness, and a non unique puzzle is flagged rather than served silently.",
+      "The notes panel records ruled out digits and is never used by the checker, so the student's reasoning aids stay theirs."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The vertical addition, the carry row, the notes panel, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the puzzle is on screen with every letter empty. The class commits which digit a named letter definitely cannot be, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Units first: a digit that follows from the units column is placed and that column turns green, with its carry appearing above the next.",
+          "The leading letter: a carry cannot exceed one, so the leading letter is fixed at 1 by deduction rather than by search."
+        ],
+        "done_when": "Beat 3 has been reached and the leading letter has been fixed by the carry argument. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "The puzzle with every letter unassigned, no columns green and the carry row empty, the predict pad open on 'Look at the ones column. Which digit can M definitely not be?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A leading letter is never 0, because that would change the length of the number.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Ignoring carries, and allowing a leading zero."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The carry out of a column of two digits never exceeds 1, which fixes a new leading letter at once.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Ignoring carries, so the leading letter is searched for rather than deduced."
+            },
+            {
+              "slot": "ML3",
+              "tests": "Distinct letters take distinct digits, which is what makes each placement informative.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Treating letters as labels that may repeat, so a placement rules nothing out."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The failing column is the evidence; finding the failing letter inside it is the reasoning.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Trial and error without using the constraints, so feedback is used in place of deduction."
+            },
+            {
+              "slot": "ML5",
+              "tests": "A puzzle without a unique solution is flagged, never graded as though one answer were the only one.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Assuming every digit puzzle has exactly one answer."
+            }
+          ]
+        },
+        "shows": "One worked item: the puzzle, the question, then the deduction chain, the filled grid and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: a two column puzzle with one unknown, a three column puzzle, one with a leading letter, one needing the carry bound, and a deduction to explain.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its puzzle already laid out with every letter empty."
+      },
+      "normal": {
+        "shows": "The puzzle, the carry row, the notes panel, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "The first authored puzzle with every letter assignable and the notes panel empty.",
+        "play_modes": [
+          "UNITS FIRST: solve a puzzle using only the units column and the carry, and see how far that alone gets you.",
+          "BREAK A RULE: try a leading zero and a repeated digit on purpose, and read the two refusals.",
+          "CARRY HUNT: build a puzzle whose total has one more digit than the addends, and say what its leading letter must be.",
+          "EXPLAIN ONE: solve any puzzle, then write the single deduction you are surest of."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Deduce a digit from the units column of an addition"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "State a standing rule of the puzzle and why it holds"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Deduce a digit from a column with an incoming carry"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Judge a claim about carries, placements and the checker"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Solve a letter puzzle by the carry bound and the distinct digit rule"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State how the constraints replace testing every assignment"
+            }
+          ]
+        },
+        "shows": "The item's own puzzle, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's grid, the solution, and the column that decided it.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, puzzle laid out, letters empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Drag a digit to a letter",
+        "feedback": "A refusal names the rule it broke, so the two standing constraints are learnt from the interface rather than from a preamble.",
+        "response": "The digit is assigned everywhere that letter appears, or refused if it duplicates another letter or leads with zero."
+      },
+      {
+        "trigger": "Tap to clear a letter",
+        "feedback": "Columns return to unjudged rather than to wrong, so clearing is a step back and not a mistake.",
+        "response": "The assignment is removed everywhere that letter appears and affected columns are re-judged."
+      },
+      {
+        "trigger": "Check",
+        "feedback": "Only the failing column is named, never the failing letter, so the student has to find which letter in it is at fault.",
+        "response": "Every column that can be judged turns green or stays neutral."
+      },
+      {
+        "trigger": "Mark a digit as ruled out in notes",
+        "feedback": "The notes are never used by the checker, so they stay a record of the student's reasoning rather than an input to the answer.",
+        "response": "The digit is recorded against that letter in the notes panel."
+      },
+      {
+        "trigger": "Explain one deduction in words",
+        "feedback": "The agent grades the deduction rather than the final grid, so a solved puzzle with no reasoning does not score full.",
+        "response": "The typed explanation is stored verbatim and passed to the agent."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "puzzle",
+        "assignment",
+        "columnStates",
+        "carries",
+        "ruledOut",
+        "isSolved",
+        "failingColumn",
+        "deductionText",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setPuzzle(obj)",
+          "placeDigit(letter, d)",
+          "clearLetter(letter)",
+          "checkColumns()",
+          "showCarry(on)",
+          "clearAll()",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example placing a digit a child proposes and letting the column verdict answer it."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setPuzzle(obj)",
+        "placeDigit(letter, d)",
+        "clearLetter(letter)",
+        "checkColumns()",
+        "showCarry(on)",
+        "ruleOut(letter, d)",
+        "submitDeduction(text)",
+        "predict(letter, d)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Digit Puzzle Solver",
+      "learn": "Learn · Digit Puzzle Solver",
+      "normal": "Free Play · Digit Puzzle Solver",
+      "practice": "Practice · Digit Puzzle Solver"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M3.S4.T4.C36.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student uses place value and carrying constraints to deduce digits rather than testing all options, and explains one deduction in words.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "A leading zero would leave the number with fewer digits than the puzzle draws.",
+              "The puzzle sets three columns, so the leading letter stands for a real hundreds digit.",
+              "The placement is refused and 0 stays available for the other letters."
+            ],
+            "answer": "Because a leading zero would change how many digits the number has",
+            "method": "Apply the leading digit rule to a refused placement",
+            "category": "Edge Case",
+            "question": "A student drags the digit 0 onto the leading letter of a three digit number. Why is it refused?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Easy",
+              "type_method": "Apply the leading digit rule to a refused placement",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A leading letter is never 0, because that would change the length of the number.",
+            "difficulty": "Easy",
+            "misconception": "Ignoring carries, and allowing a leading zero.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The largest a column of two digits plus an incoming carry can reach is 9 plus 9 plus 1.",
+              "9 plus 9 is 18.",
+              "18 plus 1 is 19.",
+              "So the carry out of any column is 0 or 1.",
+              "A new leading column holds only that carry, so its letter is 1."
+            ],
+            "answer": "Because the carry out of a column is at most 1, so the new leading digit can only be 1",
+            "method": "Bound the carry out of a column and fix a leading letter by deduction",
+            "category": "Conceptual",
+            "question": "In an addition of two numbers, why must a leading letter created by a carry be 1?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Medium",
+              "type_method": "Bound the carry out of a column and fix a leading letter by deduction",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The carry out of a column of two digits never exceeds 1, which fixes a new leading letter at once.",
+            "difficulty": "Medium",
+            "misconception": "Ignoring carries, so the leading letter is searched for rather than deduced.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "Different letters stand for different digits in this puzzle.",
+              "If T and R both held 4, a placement would rule nothing out for the other letters.",
+              "The tool refuses and names both letters, so the rule is learnt at the attempt."
+            ],
+            "answer": "It is refused, with both letters named, because different letters take different digits",
+            "method": "Apply the distinct letters rule to a duplicate placement",
+            "category": "Edge Case",
+            "question": "The digit 4 already sits on the letter T. A student drags 4 onto R as well. What happens?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Apply the distinct letters rule to a duplicate placement",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Distinct letters take distinct digits, which is what makes each placement informative.",
+            "difficulty": "Medium",
+            "misconception": "Treating letters as labels that may repeat, so a placement rules nothing out.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "Naming the letter would hand over the deduction the puzzle exists to ask for.",
+              "A column is a small equation in the letters it holds plus a known carry.",
+              "Working out which of those letters cannot fit is the whole task.",
+              "So the report stops at the column."
+            ],
+            "answer": "Because naming the letter would replace the deduction with a correction",
+            "method": "Explain why the checker names a column and never a letter",
+            "category": "Conceptual",
+            "question": "A check reports that column 2 fails. Why does the tool not say which letter is wrong?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Explain why the checker names a column and never a letter",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The failing column is the evidence; finding the failing letter inside it is the reasoning.",
+            "difficulty": "Hard",
+            "misconception": "Trial and error without using the constraints, so feedback is used in place of deduction.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "The solver runs over every puzzle before it is served.",
+              "Two assignments satisfy every column and both standing rules.",
+              "Marking one of them wrong would reject a genuinely valid answer.",
+              "So the puzzle is flagged and any valid assignment counts."
+            ],
+            "answer": "Flag it and accept any valid assignment, because more than one answer is correct",
+            "method": "Decide what to do with a puzzle that has more than one solution",
+            "category": "Edge Case",
+            "question": "A puzzle turns out to have two different valid assignments. What should the tool do?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Decide what to do with a puzzle that has more than one solution",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A puzzle without a unique solution is flagged, never graded as though one answer were the only one.",
+            "difficulty": "Hard",
+            "misconception": "Assuming every digit puzzle has exactly one answer.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The units column adds 8 and P, and the total shows 5 there.",
+              "So 8 plus P has to end in 5.",
+              "8 plus 7 is 15.",
+              "That ends in 5, so P is 7."
+            ],
+            "question": "In the units column of an addition of two numbers the digits are 8 and P, and the total's units digit is 5. What digit is P?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Deduce a digit from the units column of an addition"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The units column adds 5 and P, and the total shows 9 there.",
+              "So 5 plus P has to end in 9.",
+              "5 plus 4 is 9.",
+              "That ends in 9, so P is 4."
+            ],
+            "question": "In the units column of an addition of two numbers the digits are 5 and P, and the total's units digit is 9. What digit is P?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Deduce a digit from the units column of an addition"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 4,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "4"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The units column adds 3 and P, and the total shows 2 there.",
+              "So 3 plus P has to end in 2.",
+              "3 plus 9 is 12.",
+              "That ends in 2, so P is 9."
+            ],
+            "question": "In the units column of an addition of two numbers the digits are 3 and P, and the total's units digit is 2. What digit is P?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Deduce a digit from the units column of an addition"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The units column adds 9 and P, and the total shows 5 there.",
+              "So 9 plus P has to end in 5.",
+              "9 plus 6 is 15.",
+              "That ends in 5, so P is 6."
+            ],
+            "question": "In the units column of an addition of two numbers the digits are 9 and P, and the total's units digit is 5. What digit is P?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Deduce a digit from the units column of an addition"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The units column adds 6 and P, and the total shows 9 there.",
+              "So 6 plus P has to end in 9.",
+              "6 plus 3 is 9.",
+              "That ends in 9, so P is 3."
+            ],
+            "question": "Drag the right digit onto P. The units column adds 6 and P, and the total's units digit is 9.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Deduce a digit from the units column of an addition"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "drag_drop",
+              "tool_kind": "place",
+              "answer_key": {
+                "mapping": {
+                  "P": "3"
+                }
+              }
+            },
+            "final_answer": "P takes the digit 3"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "A leading zero would leave the number shorter than the puzzle draws it.",
+              "The columns are set by how many digits each number has.",
+              "So the placement is refused at the point of the attempt."
+            ],
+            "question": "Why is a leading letter never allowed to take the digit 0?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "State a standing rule of the puzzle and why it holds"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because it would change how many digits the number has."
+                },
+                {
+                  "id": "B",
+                  "text": "Because 0 is not a digit that can be used in a puzzle at all.",
+                  "misconception": "Removing a digit from the tray rather than from one position."
+                },
+                {
+                  "id": "C",
+                  "text": "Because 0 added to anything leaves it unchanged.",
+                  "misconception": "Reading a property of addition as a rule about placement."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the leading letter always has to be 1.",
+                  "misconception": "Applying the carry deduction where no carry has been made."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "Because it would change how many digits the number has."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "The largest column is 9 plus 9 plus an incoming carry of 1.",
+              "9 plus 9 is 18.",
+              "18 plus 1 is 19, so at most 1 carries out."
+            ],
+            "question": "In an addition of two numbers, how large can the carry out of a column be?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "State a standing rule of the puzzle and why it holds"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "At most 9, because a digit can be as large as 9.",
+                  "misconception": "Reading the carry as a digit rather than as an overflow."
+                },
+                {
+                  "id": "B",
+                  "text": "At most 1, because the biggest column total is 19."
+                },
+                {
+                  "id": "C",
+                  "text": "At most 2, because two numbers are being added.",
+                  "misconception": "Counting the addends instead of bounding the total."
+                },
+                {
+                  "id": "D",
+                  "text": "There is no limit once the numbers are large enough.",
+                  "misconception": "Ignoring carries as something that cannot be pinned down."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "At most 1, because the biggest column total is 19."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "Different letters stand for different digits in this puzzle.",
+              "A digit already used cannot appear again.",
+              "So each placement narrows the choices for every remaining letter."
+            ],
+            "question": "Why does placing a digit on one letter remove it from every other letter?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "State a standing rule of the puzzle and why it holds"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Because the tray only holds one copy of each digit as a picture.",
+                  "misconception": "Reading a rule of the puzzle as a limitation of the interface."
+                },
+                {
+                  "id": "B",
+                  "text": "Because a repeated digit would make the columns add up wrongly.",
+                  "misconception": "Attaching the rule to the arithmetic rather than to the notation."
+                },
+                {
+                  "id": "C",
+                  "text": "Because different letters take different digits, so a used digit is gone."
+                },
+                {
+                  "id": "D",
+                  "text": "Because the notes panel forbids it.",
+                  "misconception": "Confusing the student's own record with the checker."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "Because different letters take different digits, so a used digit is gone."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "The units column has no incoming carry to guess at.",
+              "Its two letters and the total's units digit form one small equation.",
+              "Solving it produces the carry into the next column."
+            ],
+            "question": "Which column is worked first when a puzzle is solved by constraints?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "State a standing rule of the puzzle and why it holds"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The leading column, because it has the largest place value.",
+                  "misconception": "Starting where the value is largest rather than where the information is."
+                },
+                {
+                  "id": "B",
+                  "text": "Whichever column has the fewest letters, wherever it sits.",
+                  "misconception": "Counting letters instead of following the carry chain."
+                },
+                {
+                  "id": "C",
+                  "text": "Any column at all, since the order makes no difference.",
+                  "misconception": "Trial and error without using the constraints."
+                },
+                {
+                  "id": "D",
+                  "text": "The units column, because it has no incoming carry to guess at."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "The units column, because it has no incoming carry to guess at."
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "The puzzle states that different letters take different digits.",
+              "A repeated digit would make a placement rule nothing out.",
+              "So the tool refuses it and names both letters."
+            ],
+            "question": "Two different letters in the same puzzle may stand for the same digit.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "State a standing rule of the puzzle and why it holds"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: different letters always take different digits"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The tens column adds Q and 6 together with a carry of 1 from the units.",
+              "6 plus 1 is 7.",
+              "So 7 plus Q has to end in 4.",
+              "7 plus 7 is 14.",
+              "That ends in 4, so Q is 7."
+            ],
+            "question": "The tens column of an addition adds Q and 6 together with a carry of 1, and the total's tens digit is 4. What digit is Q?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Deduce a digit from a column with an incoming carry"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 7,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "7"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The tens column adds Q and 9 together with a carry of 1 from the units.",
+              "9 plus 1 is 10.",
+              "So 10 plus Q has to end in 2.",
+              "10 plus 2 is 12.",
+              "That ends in 2, so Q is 2."
+            ],
+            "question": "The tens column of an addition adds Q and 9 together with a carry of 1, and the total's tens digit is 2. What digit is Q?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Deduce a digit from a column with an incoming carry"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 2,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "2"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The tens column adds Q and 4 together with a carry of 1 from the units.",
+              "4 plus 1 is 5.",
+              "So 5 plus Q has to end in 3.",
+              "5 plus 8 is 13.",
+              "That ends in 3, so Q is 8."
+            ],
+            "question": "The tens column of an addition adds Q and 4 together with a carry of 1, and the total's tens digit is 3. What digit is Q?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Deduce a digit from a column with an incoming carry"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The tens column adds Q and 7 together with a carry of 1 from the units.",
+              "7 plus 1 is 8.",
+              "So 8 plus Q has to end in 3.",
+              "8 plus 5 is 13.",
+              "That ends in 3, so Q is 5."
+            ],
+            "question": "The tens column of an addition adds Q and 7 together with a carry of 1, and the total's tens digit is 3. What digit is Q?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Deduce a digit from a column with an incoming carry"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 5,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "5"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The tens column adds Q and 8 together with a carry of 1 from the units.",
+              "8 plus 1 is 9.",
+              "So 9 plus Q has to end in 2.",
+              "9 plus 3 is 12.",
+              "That ends in 2, so Q is 3."
+            ],
+            "question": "The tens column adds Q and 8 plus a carry of 1, and the total's tens digit is 2. The digit Q is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Deduce a digit from a column with an incoming carry"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "3"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "3"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "The largest column total is 9 plus 9 plus 1.",
+              "9 plus 9 is 18, and one more makes 19.",
+              "19 carries 1, so the carry is never 2."
+            ],
+            "question": "In an addition of two numbers, a column can carry 2 into the next column.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about carries, placements and the checker"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: the carry out is always 0 or 1"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "That column holds nothing but the carry.",
+              "The carry out of a column of two digits is 0 or 1.",
+              "A leading letter is never 0, so it is 1."
+            ],
+            "question": "A leading letter that exists only because of a carry must be 1.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about carries, placements and the checker"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True: the carry bound fixes it at 1"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "A leading zero shortens the number.",
+              "The puzzle draws a fixed number of columns.",
+              "So the placement is refused whatever the columns do."
+            ],
+            "question": "A leading letter may take the digit 0 as long as the columns still add up.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about carries, placements and the checker"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False: a leading letter is never 0"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "The report names the column and not the letter.",
+              "Column 3 is a small equation in its own letters plus a known carry.",
+              "Testing those letters against that equation finds the fault."
+            ],
+            "question": "The check reports that column 3 fails. What is the best next move?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about carries, placements and the checker"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Clear every letter and start the puzzle again.",
+                  "misconception": "Trial and error without using the constraints."
+                },
+                {
+                  "id": "B",
+                  "text": "Ask the tool which letter is wrong.",
+                  "misconception": "Using feedback in place of deduction."
+                },
+                {
+                  "id": "C",
+                  "text": "Change a letter in column 1, since the carry travels from there.",
+                  "misconception": "Following the carry backwards rather than reading the failing column."
+                },
+                {
+                  "id": "D",
+                  "text": "Look at the letters in column 3 and work out which of them cannot fit."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "D"
+              }
+            },
+            "final_answer": "Look at the letters in column 3 and work out which of them cannot fit."
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "The note records the deduction the student has made.",
+              "The checker reads only the assignment.",
+              "So the notes stay a record of reasoning and never an input."
+            ],
+            "question": "What does the notes panel do when a digit is ruled out against a letter?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Judge a claim about carries, placements and the checker"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It records the deduction without ever feeding it to the checker."
+                },
+                {
+                  "id": "B",
+                  "text": "It removes that digit from the tray for every letter.",
+                  "misconception": "Confusing a private note with a placement."
+                },
+                {
+                  "id": "C",
+                  "text": "It tells the checker to reject that digit on that letter.",
+                  "misconception": "Treating a note as an input to the grading."
+                },
+                {
+                  "id": "D",
+                  "text": "It scores a mark for the reasoning shown.",
+                  "misconception": "Reading the notes panel as a graded field."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "It records the deduction without ever feeding it to the checker."
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "The total has three digits while both addends have two, so a carry made the leading column.",
+              "A carry out of a column of two digits is never more than 1, so B is 1.",
+              "With B fixed, the units column and the tens column leave one assignment only.",
+              "That assignment is A is 5, B is 1, C is 6.",
+              "So C is 6."
+            ],
+            "question": "In the puzzle A B plus C A equals B B C, each letter is one digit and different letters take different digits. What digit is C?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Solve a letter puzzle by the carry bound and the distinct digit rule"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 6,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "6"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "The total has three digits while both addends have two, so a carry made the leading column.",
+              "A carry out of a column of two digits is never more than 1, so C is 1.",
+              "With C fixed, the units column and the tens column leave one assignment only.",
+              "That assignment is A is 2, B is 9, C is 1.",
+              "So B is 9."
+            ],
+            "question": "In the puzzle A B plus B A equals C A C, each letter is one digit and different letters take different digits. What digit is B?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Solve a letter puzzle by the carry bound and the distinct digit rule"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 9,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "9"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "The total has three digits while both addends have two, so a carry made the leading column.",
+              "A carry out of a column of two digits is never more than 1, so B is 1.",
+              "With B fixed, the units column and the tens column leave one assignment only.",
+              "That assignment is A is 9, B is 1, C is 8.",
+              "So C is 8."
+            ],
+            "question": "In the puzzle A B plus A C equals B C A, each letter is one digit and different letters take different digits. What digit is C?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Solve a letter puzzle by the carry bound and the distinct digit rule"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 8,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "8"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "The total has three digits while both addends have two, so a carry made the leading column.",
+              "A carry out of a column of two digits is never more than 1, so C is 1.",
+              "With C fixed, the units column and the tens column leave one assignment only.",
+              "That assignment is A is 5, B is 6, C is 1.",
+              "No two letters share a digit, so the order is settled."
+            ],
+            "question": "In the puzzle A A plus B C equals C C B, put the letters in order of the digit each one takes, smallest first.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Solve a letter puzzle by the carry bound and the distinct digit rule"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "C",
+                  "A",
+                  "B"
+                ]
+              }
+            },
+            "final_answer": "C, A, B"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "The total has three digits while both addends have two, so a carry made the leading column.",
+              "A carry out of a column of two digits is never more than 1, so C is 1.",
+              "With C fixed, the units column and the tens column leave one assignment only.",
+              "That assignment is A is 5, B is 0, C is 1.",
+              "No two letters share a digit, so the order is settled."
+            ],
+            "question": "In the puzzle A B plus A A equals C B A, put the letters in order of the digit each one takes, smallest first.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Solve a letter puzzle by the carry bound and the distinct digit rule"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "B",
+                  "C",
+                  "A"
+                ]
+              }
+            },
+            "final_answer": "B, C, A"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "Each column is a small equation in its own letters plus the carry coming into it.",
+              "The carry out of a column of two digits is 0 or 1, which fixes a new leading letter.",
+              "Different letters take different digits, so every placement narrows the rest.",
+              "Working the columns from the units end is far shorter than testing assignments."
+            ],
+            "question": "In one sentence, say how a column addition puzzle is solved without testing every assignment.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the constraints replace testing every assignment"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "work the columns from the units end using the carries",
+                  "use the constraints column by column instead of testing every assignment",
+                  "the carry bound and the distinct digit rule cut the search down"
+                ]
+              }
+            },
+            "final_answer": "Work the columns from the units end, using the carry bound and the distinct digit rule"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "Each column is a small equation in its own letters plus the carry coming into it.",
+              "The carry out of a column of two digits is 0 or 1, which fixes a new leading letter.",
+              "Different letters take different digits, so every placement narrows the rest.",
+              "Working the columns from the units end is far shorter than testing assignments."
+            ],
+            "question": "A classmate is testing every assignment in turn. Say what to use instead of testing them all.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the constraints replace testing every assignment"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "work the columns from the units end using the carries",
+                  "use the constraints column by column instead of testing every assignment",
+                  "the carry bound and the distinct digit rule cut the search down"
+                ]
+              }
+            },
+            "final_answer": "Work the columns from the units end, using the carry bound and the distinct digit rule"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "Each column is a small equation in its own letters plus the carry coming into it.",
+              "The carry out of a column of two digits is 0 or 1, which fixes a new leading letter.",
+              "Different letters take different digits, so every placement narrows the rest.",
+              "Working the columns from the units end is far shorter than testing assignments."
+            ],
+            "question": "Complete the sentence: a new leading letter must be 1 because ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the constraints replace testing every assignment"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "work the columns from the units end using the carries",
+                  "use the constraints column by column instead of testing every assignment",
+                  "the carry bound and the distinct digit rule cut the search down"
+                ]
+              }
+            },
+            "final_answer": "Work the columns from the units end, using the carry bound and the distinct digit rule"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "Each column is a small equation in its own letters plus the carry coming into it.",
+              "The carry out of a column of two digits is 0 or 1, which fixes a new leading letter.",
+              "Different letters take different digits, so every placement narrows the rest.",
+              "Working the columns from the units end is far shorter than testing assignments."
+            ],
+            "question": "Which of these rules always hold in this kind of puzzle? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the constraints replace testing every assignment"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "two letters may share a digit if the columns still add up",
+                  "misconception": "Treating letters as labels that may repeat."
+                },
+                {
+                  "id": "B",
+                  "text": "a leading letter may be 0 when the total is large",
+                  "misconception": "Allowing a leading zero and changing the length of the number."
+                },
+                {
+                  "id": "C",
+                  "text": "different letters take different digits"
+                },
+                {
+                  "id": "D",
+                  "text": "a leading letter is never 0"
+                },
+                {
+                  "id": "E",
+                  "text": "the carry out of a column of two digits is 0 or 1"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "different letters take different digits; a leading letter is never 0; the carry out of a column of two digits is 0 or 1"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "Each column is a small equation in its own letters plus the carry coming into it.",
+              "The carry out of a column of two digits is 0 or 1, which fixes a new leading letter.",
+              "Different letters take different digits, so every placement narrows the rest.",
+              "Working the columns from the units end is far shorter than testing assignments."
+            ],
+            "question": "Which of these are good first moves on a fresh puzzle? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State how the constraints replace testing every assignment"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "start from the leading column, because its place value is largest",
+                  "misconception": "Starting where the value is largest rather than where the information is."
+                },
+                {
+                  "id": "B",
+                  "text": "work the units column first, because no carry comes into it"
+                },
+                {
+                  "id": "C",
+                  "text": "fix a leading letter created by a carry at 1"
+                },
+                {
+                  "id": "D",
+                  "text": "record the digits ruled out for each letter in the notes"
+                },
+                {
+                  "id": "E",
+                  "text": "try every assignment of digits to letters in turn",
+                  "misconception": "Trial and error without using the constraints."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "work the units column first, because no carry comes into it; fix a leading letter created by a carry at 1; record the digits ruled out for each letter in the notes"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 6,
+          "ordering": 2,
+          "drag_drop": 1,
+          "mcq_multi": 2,
+          "fill_blank": 1,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 11
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "assigns it everywhere that letter appears, subject to the two standing rules",
+        "control": "Drag a digit to a letter"
+      },
+      {
+        "effect": "removes the assignment and returns affected columns to unjudged",
+        "control": "Tap to clear a letter"
+      },
+      {
+        "effect": "records the deduction without feeding it to the checker",
+        "control": "Mark a digit as ruled out in notes"
+      },
+      {
+        "effect": "judges every column that can be judged and names only the failing column",
+        "control": "Check"
+      },
+      {
+        "effect": "stores the reasoning for the agent, which grades it rather than the grid",
+        "control": "Explain one deduction in words"
+      },
+      {
+        "effect": "submits the assignment or the explanation and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's grid, the solution, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not name a wrong letter, and do not reveal any digit while a prediction is still open. Naming the letter would replace the deduction with a correction.",
+      "scene": "A vertical addition with letters in place of digits, a carry row above the columns, and a digit tray beneath. A consistent column takes the primary accent behind it; an unjudged column stays neutral. The notes panel lists each letter with the digits ruled out against it.",
+      "layout": "Addition centred in the main panel with the carry row above and the digit tray below. Notes panel to the right on a wide frame and collapsed to an expandable strip beneath on a 390 px frame. Every letter cell keeps a 44 px hit target.",
+      "readouts": [
+        "How many letters are assigned and how many columns are consistent, always on screen",
+        "The carry into and out of each column, live",
+        "Which column is failing, when one is"
+      ],
+      "animations": [
+        "Column green: a column that becomes consistent fills behind its digits over 180 ms, so progress is per column rather than per letter.",
+        "Carry travel: a carry moves from the top of one column to the next over 160 ms, which makes the chain a movement instead of a notation.",
+        "Refusal: a duplicate digit or a leading zero springs back over 200 ms with the rule stated, so the constraint is felt at the point of the attempt."
+      ],
+      "scale_rule": "Letter cells are derived from the panel width and the column count so each stays at least 20 px and keeps a 44 px hit target; the puzzle caps at four columns rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The first digit has to be forced out of a column before any digit is tried, or the puzzle becomes a search and the constraints are never used at all"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "Different letters take different digits, and a leading letter is never 0",
+      "In an addition of two numbers the carry out of a column is 0 or 1, because 9 plus 9 plus 1 is 19",
+      "A leading letter created by a carry is therefore 1"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the puzzle out of the item as rows of letters with a result row, and confirm uniqueness by constraint propagation before serving it. Assign nothing. The grid drawn must contain every letter and column the question supplies.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "puzzle, the rows of letters",
+        "assignment, whatever the student has placed",
+        "showCarries, on whenever the question involves the carry chain"
+      ],
+      "sceneless_rule": "A general claim with no puzzle in it ('why must a leading letter be 1?') has nothing to solve. Render an authored, self consistent case that exhibits the claim, in this tool a three column addition whose leading letter comes from a carry, with the largest possible column sum shown as 19, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "puzzle",
+        "type": "object",
+        "range": "2 to 4 columns",
+        "affects": "which letters and columns are in play",
+        "default": {}
+      },
+      {
+        "name": "assignment",
+        "type": "object",
+        "range": "letter to digit, each digit used once",
+        "affects": "which columns can be judged",
+        "default": {}
+      },
+      {
+        "name": "showCarries",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether the carry row is drawn",
+        "default": true
+      },
+      {
+        "name": "ruledOut",
+        "type": "object",
+        "range": "letter to a set of digits",
+        "affects": "the notes panel only, never the checker",
+        "default": {}
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M3.S30.T30.C138",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the puzzle and pick a column you can already say something about. 2. Mark in the notes any digit you have ruled out for a letter, with your reason. 3. Drag a digit onto a letter and watch it fill everywhere that letter appears. 4. Press Check and read which columns turned green. 5. Follow the carry from one column to the top of the next. 6. Fix the leading letter from the bound on the carry rather than by trying values. 7. Write out the single deduction you are surest of. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M3.S30.T30.C138.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M3.S30.T30.C138.2D1', toolKey: 'digit_puzzle_solver' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M3.S30.T30.C138.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}

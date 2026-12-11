@@ -1,0 +1,2630 @@
+{
+  "id": "M2.S9.T9.C33.2D1",
+  "type": "2d_tool",
+  "title": "Ratio Table Filler",
+  "context": "Class 8 NCERT Ganita Prakash ch 7 Proportional Reasoning (Ratios and Proportions). Fill the table. Keep the ratio. Label the arrow. Viral_V3 tool, ported from its standalone HTML.",
+  "subtype": "simulation",
+  "tool_id": "tool_ratio_table_filler",
+  "tool_name": "Ratio Table Filler",
+  "concept_id": "M2.S9.T9.C33",
+  "2d_tool_url": "",
+  "2d_tool_json": "",
+  "description": "Ratio Table Filler. Fill the table. Keep the ratio. Label the arrow. Authored rounds, no modes and no question bank: the child acts on the board, then answers; a header with points, hint, sound and home; a task card with Check; a message pill; step dots; Next / Finish; a finish screen with stars. Everything starts raw and changes only when the child acts. English, Hindi and Gujarati.",
+  "media_group": [
+    "B"
+  ],
+  "tool_config": {
+    "modes": {
+      "ai": "Concept, agent driven, 3 teaching beats. Beat 1 opens with a table whose top row jumps from 4 to 10 and the bottom cell BLANK, and asks what must happen to the bottom row. Beat 2 fills the cell and labels the arrow with the multiplier actually used. Beat 3 puts up a column built by adding a constant and shows the ratio drifting numerically, so the additive route is refuted in the table. The agent advances with next() / prev() / gotoStep and can compose a beat with fillCell, labelArrow, checkTable and say.",
+      "learn": "Learn, teacher operated. The worked items arrive in props.learnQuestions, mandatory checkpoints first. Each item sets the table from its own numbers, shows the question, then reveals the filled cells, the arrow labels and the answer together as one beat. Prev / Next move between items.",
+      "order": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "normal": "Free Play, student operated. The student types into any blank cell, labels any arrow, checks the table, and adds columns. Nothing is scored and nothing is mandatory.",
+      "practice": "Practice, student operated. The bank from props.questions, one item at a time, each rendering its own table. Fill a blank cell, label an arrow, or find the planted bad column. Scored, with a star finish and a Review phase that walks every item showing the student's entries, the correct ones and the base ratio that settles them."
+    },
+    "theme": {
+      "mascot": "none",
+      "premise": "A class continues a ratio table by carrying on the pattern along the top row, and the base ratio is asked whether the new column still belongs",
+      "setting": "A two row table laid across the working ground with labelled arrows arcing between adjacent columns",
+      "character": "none",
+      "themeColor": "#4A4DC9",
+      "visualStyle": "Class 8 register: clean geometric line work, one accent plus one second accent, no decoration",
+      "studentPalette": "The warmer accent of the same family, with the score and the Finish button carrying it",
+      "teacherPalette": "The cool indigo accent, low chrome, high contrast, so a projected board stays readable"
+    },
+    "events": [
+      "ready",
+      "mode_changed",
+      "prediction_made",
+      "value_changed",
+      "question_changed",
+      "example_shown",
+      "solution_revealed",
+      "answer_checked",
+      "answer_correct",
+      "answer_incorrect",
+      "reset",
+      "bank_done",
+      "finished"
+    ],
+    "finish": {
+      "normal": {
+        "type": "none",
+        "evaluated": false
+      },
+      "practice": {
+        "type": "star",
+        "rating": "all correct 3, 60 per cent or more 2, else 1, never 0",
+        "review": "The star screen offers Review, which walks every item showing the student's entries, the correct ones, and the base ratio that settles them."
+      },
+      "whatYouLearned": [
+        "A column belongs in a ratio table only when both entries were multiplied or divided by the same number",
+        "The multiplier can be a fraction and the column is still exact",
+        "The ratio holds between any two columns, not only between neighbours",
+        "A right entry with a wrong account of how it was made is still a wrong method"
+      ]
+    },
+    "inputs": [
+      "the base ratio the table is built from",
+      "the values typed into the blank cells",
+      "the operation labels written on the arrows"
+    ],
+    "scenes": [
+      {
+        "n": 1,
+        "id": "concept1",
+        "mode": "ai",
+        "text": [
+          "Predict the partner",
+          "Step 1 of every mode that teaches opens with the CONTENT HIDDEN."
+        ],
+        "title": "Predict the partner",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Commit what must happen to the bottom row when the top row jumps, before the blank is filled",
+        "onScreen": "A two row table with columns of paired entries, blanks drawn as outlined boxes. Arrows arc between adjacent columns with a label slot on each. An equivalent column carries the primary accent; a drifting one carries the warning tone with its drift printed beneath. Predict: the top row jumps from 4 to 10 and the bottom cell is BLANK. The class commits what must happen to the bottom row, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+        "animation": "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The base ratio, always on screen; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 2,
+        "id": "concept2",
+        "mode": "ai",
+        "text": [
+          "Fill and label"
+        ],
+        "title": "Fill and label",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "See the entry land and the arrow carry the multiplier that actually produced it",
+        "onScreen": "The two row table, the arrows between columns, the base ratio, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Fill and label: the cell is filled and the arrow is labelled with the multiplier actually used.",
+        "animation": "Arrow label: a correct label locks onto the arrow; a wrong one is replaced by the true operation, so the method is corrected in place.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "Which columns are equivalent and which are not; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 3,
+        "id": "concept3",
+        "mode": "ai",
+        "text": [
+          "Break it on purpose"
+        ],
+        "title": "Break it on purpose",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Watch a column built by adding get flagged, with its drift printed as a number",
+        "onScreen": "The two row table, the arrows between columns, the base ratio, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar. Break it: a column built by adding a constant is shown, with the ratio drift printed beside it.",
+        "animation": "Drift display: a flagged column's ratio slides from the base value to its actual value, which turns the drift into a movement.",
+        "interaction": "The agent calls the absolute gotoStep for this beat, one step per turn, then narrates one short sentence. The class answers out loud; nobody taps.",
+        "valuesShown": "The ratio drift of any flagged column, as a number; every number the agent says is read from state.truth"
+      },
+      {
+        "n": 1,
+        "id": "learn_ml1",
+        "mode": "learn",
+        "text": [
+          "A table is built on 4 to 6 and already shows the column 8 and 12. A student makes the next column by adding 4 to both entries, giving 12 and 16. Does that column belong?"
+        ],
+        "title": "ML1 · Easy · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A table is a ratio, not a pattern, so a column has to be earned by multiplying.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the table, the question, then the filled cells, the arrow labels and the answer together.",
+        "animation": "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The base ratio is 4 to 6, which reduces to 2 to 3. | Cross multiply the base against the new column: 2 times 16 is 32. | And 3 times 12 is 36. | The two products differ, so 12 and 16 is not in the ratio. | Adding the same amount to both rows keeps their difference and moves their ratio. Answer: No: 12 and 16 is not equivalent to 4 to 6"
+      },
+      {
+        "n": 2,
+        "id": "learn_ml2",
+        "mode": "learn",
+        "text": [
+          "A table on 4 to 6 has a column with 10 in the top row. Is the table broken, since 4 does not divide 10?"
+        ],
+        "title": "ML2 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The multiplier between columns may be a fraction, and the column is still exact.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the table, the question, then the filled cells, the arrow labels and the answer together.",
+        "animation": "Arrow label: a correct label locks onto the arrow; a wrong one is replaced by the true operation, so the method is corrected in place.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The column has to keep the ratio 4 to 6. | Cross multiply: 10 times 6 is 60. | 60 divided by 4 is 15. | So the entry beneath 10 is 15, and the multiplier is 5 over 2. | A multiplier that is not a whole number is an ordinary move, not a broken table. Answer: No: the entry is 15, from a multiplier of 5 over 2"
+      },
+      {
+        "n": 3,
+        "id": "learn_ml3",
+        "mode": "learn",
+        "text": [
+          "In a table on 4 to 6, a student writes 15 beneath 10 and labels the arrow 'add 6'. The 15 is right. Is the label right?"
+        ],
+        "title": "ML3 · Medium · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "A correct entry can arrive with a wrong account of how it was made, and the account is graded too.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the table, the question, then the filled cells, the arrow labels and the answer together.",
+        "animation": "Drift display: a flagged column's ratio slides from the base value to its actual value, which turns the drift into a movement.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: The column 10 and 15 keeps the ratio, so the entry is correct. | On the top row 4 gained 6 to reach 10. | On the bottom row 6 gained 9 to reach 15. | The two rows gained different amounts, so no single addition made this column. | What made it was the multiplier 5 over 2, applied to both rows. Answer: The 15 is right and the label is wrong: the column came from multiplying by 5 over 2"
+      },
+      {
+        "n": 4,
+        "id": "learn_ml4",
+        "mode": "learn",
+        "text": [
+          "A table's second column reads 6 and 15. A much later column has 14 in the top row and a blank beneath, and there is no arrow between the two. What is the blank?"
+        ],
+        "title": "ML4 · Hard · Edge Case",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "The ratio holds between any two columns, not only between neighbours.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the table, the question, then the filled cells, the arrow labels and the answer together.",
+        "animation": "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: With no arrow there is no multiplier to read, so it has to be worked out. | The column must keep the ratio 6 to 15, which reduces to 2 to 5. | Cross multiply: 14 times 5 is 70. | 70 divided by 2 is 35. | So the blank is 35, from a multiplier of 7 over 3 on the original column. Answer: 35"
+      },
+      {
+        "n": 5,
+        "id": "learn_ml5",
+        "mode": "learn",
+        "text": [
+          "Why does multiplying both entries of a column by the same number always keep the ratio, when adding the same number to both never does?"
+        ],
+        "title": "ML5 · Hard · Conceptual",
+        "buttons": [
+          {
+            "label": "Prev",
+            "action": "step back one beat; the agent uses the absolute gotoStep"
+          },
+          {
+            "label": "Step k of N",
+            "action": "shows position in this mode's sequence, read from walkthrough"
+          },
+          {
+            "label": "Next",
+            "action": "step forward one beat"
+          }
+        ],
+        "subGoal": "Multiplying preserves the ratio; adding preserves the difference, which is a different invariant.",
+        "onScreen": "The scene built from this checkpoint's own numbers, the question set cleanly above it, and nothing else. One worked item: the table, the question, then the filled cells, the arrow labels and the answer together.",
+        "animation": "Arrow label: a correct label locks onto the arrow; a wrong one is replaced by the true operation, so the method is corrected in place.",
+        "interaction": "The agent lands this step with gotoStep, the animation plays, the class predicts out loud, then the agent calls reveal(). The board then fills one line per step.",
+        "valuesShown": "Blackboard lines, in order: Multiplying both entries by the same number puts that number into both sides of the comparison. | It cancels between the two, so the ratio is left exactly where it was. | Adding leaves the gap between the entries the same instead of the ratio. | On a small entry a fixed amount is a large share, and on a large entry it is a small one. | So the two entries move by different proportions and the ratio drifts. Answer: Because a common multiplier cancels between the two entries, while a common addition does not"
+      },
+      {
+        "n": 1,
+        "id": "slot1",
+        "mode": "practice",
+        "text": [
+          "Question 1 of 6",
+          "Score"
+        ],
+        "title": "Slot 1 · Easy · Procedural Application",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Warm-up win on the method just modelled",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Fill a ratio table column from a whole number multiplier. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 2,
+        "id": "slot2",
+        "mode": "practice",
+        "text": [
+          "Question 2 of 6",
+          "Score"
+        ],
+        "title": "Slot 2 · Easy · any",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Near transfer; the first slot dropped when the pool is thin",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Arrow label: a correct label locks onto the arrow; a wrong one is replaced by the true operation, so the method is corrected in place.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: any, source Extra Question, method: Judge whether a single column is equivalent to the base ratio. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 3,
+        "id": "slot3",
+        "mode": "practice",
+        "text": [
+          "Question 3 of 6",
+          "Score"
+        ],
+        "title": "Slot 3 · Medium · Procedural Application",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Core practice, parallel to the worked example",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Drift display: a flagged column's ratio slides from the base value to its actual value, which turns the drift into a movement.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Fill a ratio table column whose multiplier is not a whole number. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 4,
+        "id": "slot4",
+        "mode": "practice",
+        "text": [
+          "Question 4 of 6",
+          "Score"
+        ],
+        "title": "Slot 4 · Medium · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Reasoning demanded unaided for the first time",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: Find the one column of a table that is not equivalent to the base ratio. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 5,
+        "id": "slot5",
+        "mode": "practice",
+        "text": [
+          "Question 5 of 6",
+          "Score"
+        ],
+        "title": "Slot 5 · Hard · Procedural Application",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Stretch: the ceiling of the method",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Arrow label: a correct label locks onto the arrow; a wrong one is replaced by the true operation, so the method is corrected in place.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Procedural Application, source Value Changed, method: Find an entry in a distant column with no arrow to read the multiplier from. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 6,
+        "id": "slot6",
+        "mode": "practice",
+        "text": [
+          "Question 6 of 6",
+          "Score"
+        ],
+        "title": "Slot 6 · Hard · Conceptual Reasoning",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          }
+        ],
+        "subGoal": "Capstone: a claim to justify",
+        "onScreen": "The drawn item's own scene, the question, the answer affordance its interaction asks for, the running score, and the Finish button. The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "animation": "Drift display: a flagged column's ratio slides from the base value to its actual value, which turns the drift into a movement.",
+        "interaction": "The student answers unaided. One question is drawn at random from this slot's five item type: Conceptual Reasoning, source Extra Question, method: State the rule that keeps a new column in the ratio. The agent does not drive this mode.",
+        "valuesShown": "The item's own numbers, the running score, and truth carrying the drawn item's answer"
+      },
+      {
+        "n": 1,
+        "id": "sandbox",
+        "mode": "normal",
+        "text": [
+          "Free Play"
+        ],
+        "title": "Sandbox",
+        "buttons": [
+          {
+            "label": "Type into any blank cell",
+            "action": "fills an entry and checks the whole column against the base ratio"
+          },
+          {
+            "label": "Label the arrow between two columns",
+            "action": "names the operation, checked against what actually happened"
+          },
+          {
+            "label": "Check the table",
+            "action": "tests every column and flags any that is not equivalent"
+          },
+          {
+            "label": "Add a column",
+            "action": "extends the table so a new multiplier can be tried"
+          },
+          {
+            "label": "Answer the question (Practice)",
+            "action": "checks the cell, the label or the bad column and reveals the reasoning"
+          },
+          {
+            "label": "Review answers (Practice star screen)",
+            "action": "walks every question showing the student's entries, the correct ones, and why"
+          },
+          {
+            "label": "Finish",
+            "action": "ends the session and emits finished once; no star"
+          }
+        ],
+        "subGoal": "Explore the picture with nothing scored and nothing required",
+        "onScreen": "The table, the arrows, the base ratio, every control, no score and no question. A table on the base ratio 2 to 3 with several blank cells and every control live.",
+        "animation": "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "interaction": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus.",
+        "valuesShown": "Every readout stays live, so the invariants keep being computed while the student explores"
+      }
+    ],
+    "concept": {
+      "notation": "A ratio table has two rows. A column is a pair in the ratio, and an arrow between columns is labelled with the operation that produced the second from the first.",
+      "statement": "A column of a ratio table stays equivalent to the base ratio only if both entries are multiplied or divided by the same number. Adding a constant to one row, or different numbers to the two rows, produces a column that is no longer in the ratio, and the drift can be measured.",
+      "prerequisites": [
+        "equivalent ratios by scaling",
+        "multiplying and dividing whole numbers and fractions"
+      ],
+      "misconceptions": [
+        "Filling a table by continuing an additive pattern along one row.",
+        "Using different operations on the two rows, so the column is no longer in the ratio."
+      ],
+      "why_it_is_true": "Multiplying both entries by the same number leaves the ratio unchanged, because the multiplier cancels between the two. Adding leaves the difference unchanged instead, which is a different invariant and not the one a ratio is about. Labelling the arrow forces the operation into the open, so a right number reached by an additive route is caught.",
+      "worked_numbers": [
+        "From 4 to 10 in the top row the multiplier is 2.5, so a bottom entry of 6 becomes 15.",
+        "Adding 6 to the top row instead would send 6 to 12, and the ratio drifts from 2 to 3 towards 5 to 6.",
+        "Dividing a column of 20 and 30 by 10 gives 2 and 3, which is the same ratio."
+      ]
+    },
+    "examples": {
+      "extra": [
+        "A recipe card scaled from four servings to ten, both quantities together",
+        "A wage table showing pay against hours worked at one rate",
+        "A conversion table between two units of length, built by one multiplier",
+        "A tuck shop price list showing the cost of two, five and ten of the same item",
+        "A pattern of coloured and plain tiles counted along a longer and longer border",
+        "A dosage table giving quantity against body mass at a single rate",
+        "A cloth table giving price against metres bought",
+        "A fuel table giving distance against litres for one vehicle"
+      ],
+      "textbook": [
+        "Filling the missing terms of ratios that must be proportional to a given ratio",
+        "Circling which of a list of written proportions are true and which are not",
+        "Giving three fresh ratios proportional to a stated one",
+        "The mid day meal table, where fewer students means the weight of rice is multiplied by the same factor",
+        "The factor of change read off the first row and then applied to the second"
+      ]
+    },
+    "toolName": "Ratio Table Filler",
+    "placement": {
+      "beat": "Scale",
+      "where": "After the mixer. The same preserving operation is now written down as a table so it can be used to find values rather than only to compare them."
+    },
+    "step_plan": {
+      "ai": {
+        "count": 3,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Predict the partner",
+            "kind": "predict"
+          },
+          {
+            "n": 2,
+            "does": "Fill and label",
+            "kind": "observe"
+          },
+          {
+            "n": 3,
+            "does": "Break it on purpose",
+            "kind": "conclude"
+          }
+        ]
+      },
+      "learn": {
+        "count": 5,
+        "steps": [
+          {
+            "n": 1,
+            "does": "A table is a ratio, not a pattern, so a column has to be earned by multiplying.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 2,
+            "does": "The multiplier between columns may be a fraction, and the column is still exact.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 3,
+            "does": "A correct entry can arrive with a wrong account of how it was made, and the account is graded too.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 4,
+            "does": "The ratio holds between any two columns, not only between neighbours.",
+            "kind": "checkpoint"
+          },
+          {
+            "n": 5,
+            "does": "Multiplying preserves the ratio; adding preserves the difference, which is a different invariant.",
+            "kind": "checkpoint"
+          }
+        ]
+      },
+      "normal": {
+        "count": 0,
+        "steps": []
+      },
+      "practice": {
+        "count": 6,
+        "steps": [
+          {
+            "n": 1,
+            "does": "Warm-up win on the method just modelled",
+            "kind": "slot"
+          },
+          {
+            "n": 2,
+            "does": "Near transfer; the first slot dropped when the pool is thin",
+            "kind": "slot"
+          },
+          {
+            "n": 3,
+            "does": "Core practice, parallel to the worked example",
+            "kind": "slot"
+          },
+          {
+            "n": 4,
+            "does": "Reasoning demanded unaided for the first time",
+            "kind": "slot"
+          },
+          {
+            "n": 5,
+            "does": "Stretch: the ceiling of the method",
+            "kind": "slot"
+          },
+          {
+            "n": 6,
+            "does": "Capstone: a claim to justify",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    "valid_ids": {
+      "modes": [
+        "ai",
+        "learn",
+        "practice",
+        "normal"
+      ],
+      "showDrift": [
+        "on",
+        "off"
+      ],
+      "stepIndex": {
+        "ai": [
+          0,
+          1,
+          2
+        ],
+        "learn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal": [],
+        "practice": "0 to bank length minus 1"
+      },
+      "labelArrow": [
+        "multiply by a whole number",
+        "multiply by a fraction",
+        "divide by a whole number",
+        "add a constant"
+      ],
+      "operatorModes": [
+        "ai",
+        "student"
+      ],
+      "numericDomains": {
+        "fillCell": {
+          "max": 1000,
+          "min": 0,
+          "step": 1,
+          "integer": false
+        },
+        "setBaseTerm": {
+          "max": 100,
+          "min": 1,
+          "step": 1,
+          "integer": true
+        },
+        "setColumnCount": {
+          "max": 6,
+          "min": 2,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "highlightTargets": [
+        "table",
+        "baseRatio",
+        "columnHead",
+        "blankCell",
+        "arrow",
+        "arrowLabel",
+        "driftReadout",
+        "checkButton",
+        "predictionPad"
+      ],
+      "showDriftOutcomes": {
+        "on": "a flagged column prints how far its ratio has moved from the base",
+        "off": "a flagged column is marked without its drift being stated"
+      },
+      "labelArrowOutcomes": {
+        "add a constant": "rejected on an equivalent column, and the tool names the multiplier that actually produced it",
+        "multiply by a fraction": "accepted and kept exactly, with the fraction shown unreduced if that is how it was typed",
+        "divide by a whole number": "accepted, and reported as the same move written the other way round",
+        "multiply by a whole number": "accepted when the two columns really are related by that whole multiplier"
+      }
+    },
+    "answer_key": {
+      "worked": "Every column must be equivalent to the base ratio, and the arrow label must name the operation that actually produced it.",
+      "practice": "Computed per item at runtime from the drawn table: each correct cell as an exact fraction, the multiplier between any two columns, and whether a column is equivalent to the base.",
+      "precision": "Exact rational arithmetic throughout. Any form equivalent to the correct value is accepted, including unsimplified fractions.",
+      "ground_truth": "cellValue(base, column) = the exact rational entry. multiplier(colA, colB) = the exact ratio between them. equivalent(column, base) = cross multiplication of the two pairs."
+    },
+    "blackboard": {
+      "rule": "Any theorem, derivation, proof, formula or numerical calculation that takes MORE THAN TWO mathematical steps is written on the blackboard step by step, one step below the previous one, in logical order.",
+      "modes": {
+        "ai": "The agent narrates while the board fills; the board never runs ahead of the narration.",
+        "learn": "The board is the reveal. Before reveal() it is empty; on reveal it fills line by line, then the answer lands last.",
+        "normal": "No board unless the student asks the tool to settle something, then the same line by line fill.",
+        "practice": "The board stays empty until the answer is checked, then fills line by line as the explanation."
+      },
+      "for_a_proof": "State the claim first, then write and explain each step in sequence, then close on the conclusion.",
+      "readability": "Keep the board clean and uncrowded, at Class 8 reading level, with the same symbols the scene uses.",
+      "applies_when": "The explanation runs to more than two mathematical steps. Two steps or fewer may be written together.",
+      "for_a_calculation": "Show the complete working line by line, including every intermediate value, before the final answer is shown.",
+      "one_step_per_line": "Never show all the steps at once and never combine two calculations into one line. One calculation per line.",
+      "source_of_the_lines": "The `steps` array of the Learn checkpoint or Practice question on screen IS the blackboard, in order. Render one array entry per line. It is gated at build time: no entry carries two calculations.",
+      "builds_progressively": "The board fills line by line as the explanation is given, so the student can see how each step follows from the one above it. A line already written stays on the board."
+    },
+    "edge_cases": [
+      {
+        "case": "A non whole multiplier",
+        "tool_behaviour": "Accepted and kept as an exact fraction, so scaling by two and a half is a legitimate move rather than an error."
+      },
+      {
+        "case": "A right value with a wrong arrow label",
+        "tool_behaviour": "The cell is accepted and the label is rejected, and the tool says which operation actually produced the value. A correct number reached by luck is caught here."
+      },
+      {
+        "case": "A column built by adding",
+        "tool_behaviour": "Flagged with the ratio drift shown numerically, so the failure is a measured change rather than a red mark."
+      },
+      {
+        "case": "Non adjacent columns",
+        "tool_behaviour": "The multiplier is not on any arrow and must be worked out, which the tool checks against the exact ratio between the two columns."
+      },
+      {
+        "case": "An unsimplified fraction typed",
+        "tool_behaviour": "Accepted, because any form equivalent to the correct value passes. The tool notes the simplest form rather than requiring it."
+      }
+    ],
+    "parameters": {
+      "range": {
+        "max": 100,
+        "min": 0
+      },
+      "defaults": {
+        "device": "mobile",
+        "darkMode": false,
+        "themeColor": "#4A4DC9",
+        "initialMode": "ai",
+        "enabledModes": [
+          "ai",
+          "learn",
+          "practice",
+          "normal"
+        ],
+        "showModeSelector": true
+      },
+      "hostProps": {
+        "muted": "Sound off. Honour it at the source, not by muting an element later.",
+        "device": "mobile / web / smartboard. Lay out for the 390 px frame first.",
+        "darkMode": "Render the dark palette.",
+        "questions": "TOP LEVEL. The Practice bank the platform drew for this concept, from question_bank_v2 where delivery_mode = 'Practice'. Read it as props.questions ?? props.additionalProps?.questions, top level first. When it is non empty it REPLACES the authored practice bank.",
+        "themeColor": "The accent to theme against.",
+        "initialMode": "The mode the tool must open in, fully set up, first beat ready.",
+        "enabledModes": "Which of the four modes exist this session.",
+        "learnQuestions": "TOP LEVEL. The Learn bank for this concept, from question_bank_v2 where delivery_mode = 'Learn', mandatory checkpoints first. Read it as props.learnQuestions ?? props.additionalProps?.learnQuestions. When it is non empty those items ARE the Learn steps; the authored scene examples are only the fallback for a thin pool.",
+        "showModeSelector": "false in production for every maths tool. Honour it, defaulting to true (const showSelector = props.showModeSelector ?? true) so the selector still works in preview and review, and disappears live.",
+        "additionalProps.exampleSeed": "A 32 bit int the tool's mulberry32 PRNG consumes directly. The teacher agent builds its own copy of the example set from the SAME seed, so Math.random(), Date.now() or ignoring the seed desynchronises the narration from the screen in every single session."
+      },
+      "additionalProps": {
+        "columns": {
+          "type": "object[]",
+          "default": "[]",
+          "description": "The table columns, some with blank entries for the student to fill."
+        },
+        "baseRatio": {
+          "type": "number[]",
+          "default": "[2, 3]",
+          "description": "The ratio every column must be equivalent to."
+        },
+        "questions": {
+          "type": "PracticeQuestion[]|null",
+          "default": "null",
+          "description": "Replaces the built in practice bank. Items are {kind:'fill_cell', base:number[], columns:object[]} | {kind:'label_arrow', from:number[], to:number[]} | {kind:'find_bad_column', columns:object[]} | {kind:'choice', prompt, options[], correct, explain}."
+        },
+        "showDrift": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the numeric ratio drift on a column that is not equivalent, so the failure is measured."
+        }
+      }
+    },
+    "constraints": [
+      "A column is accepted only if it is equivalent to the base ratio, checked by exact cross multiplication.",
+      "Exact rational arithmetic throughout, so a non whole multiplier is a legitimate move rather than a rounding problem.",
+      "Any form equivalent to the correct value is accepted, including unsimplified fractions.",
+      "The arrow label is checked against the operation that actually produced the column, so a right number with a wrong method is caught.",
+      "A column built by adding is flagged with its ratio drift shown numerically rather than only marked wrong."
+    ],
+    "mode_detail": {
+      "ai": {
+        "extra": {
+          "concept_only": "Concept carries no questions of its own. Its beats reveal the idea and then run one reasoning beat each, and every number the agent says is read from state.truth."
+        },
+        "shows": "The two row table, the arrows between columns, the base ratio, the teacher caption, and discrete step navigation (Prev / Step k of 3 / Next) with a progress bar.",
+        "steps": [
+          "Predict: the top row jumps from 4 to 10 and the bottom cell is BLANK. The class commits what must happen to the bottom row, out loud, and the teacher commits it on the pad. prediction_made unlocks the beat.",
+          "Fill and label: the cell is filled and the arrow is labelled with the multiplier actually used.",
+          "Break it: a column built by adding a constant is shown, with the ratio drift printed beside it."
+        ],
+        "done_when": "Beat 3 has been reached and a drifting column is on screen with its numbers. Concept has no Finish button.",
+        "driven_by": "The teaching agent, through next() / prev() / gotoStep(index) and the component calls.",
+        "opens_with": "A two row table with 4 and 6 in the first column, 10 in the top of the second and a blank beneath, the predict pad open on 'This table jumps from 4 to 10 in the top row. What must happen to the bottom row?'."
+      },
+      "learn": {
+        "extra": {
+          "checkpoint_plan": [
+            {
+              "slot": "ML1",
+              "tests": "A table is a ratio, not a pattern, so a column has to be earned by multiplying.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Easy",
+              "misconception": "Filling a table by continuing an additive pattern along the rows."
+            },
+            {
+              "slot": "ML2",
+              "tests": "The multiplier between columns may be a fraction, and the column is still exact.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a ratio table only works when one column divides into the next."
+            },
+            {
+              "slot": "ML3",
+              "tests": "A correct entry can arrive with a wrong account of how it was made, and the account is graded too.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Medium",
+              "misconception": "Believing a right number proves a right method."
+            },
+            {
+              "slot": "ML4",
+              "tests": "The ratio holds between any two columns, not only between neighbours.",
+              "category": "Edge Case",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Believing the table can only be extended one step at a time along the arrows."
+            },
+            {
+              "slot": "ML5",
+              "tests": "Multiplying preserves the ratio; adding preserves the difference, which is a different invariant.",
+              "category": "Conceptual",
+              "shown_as": "Solved",
+              "selection": "ALWAYS, no random draw, no fallback",
+              "difficulty": "Hard",
+              "misconception": "Treating adding and multiplying as two equally good ways of extending a table."
+            }
+          ]
+        },
+        "shows": "One worked item: the table, the question, then the filled cells, the arrow labels and the answer together.",
+        "steps": [
+          "One beat per bank item, in the order the bank supplies: every mandatory checkpoint first in Easy, Medium, Hard order, then the random Learn slots."
+        ],
+        "fallback": "If props.learnQuestions arrives empty, fall back to the authored set: scaling up by a whole number, scaling down, a non whole multiplier, non adjacent columns, and a planted bad column.",
+        "done_when": "The last Learn item has been revealed. No Finish button renders in Learn.",
+        "driven_by": "The teaching agent, through next() / prev(); the on screen Prev / Next also work for a reviewer.",
+        "opens_with": "The first mandatory checkpoint from props.learnQuestions, its table already built from the question's own numbers."
+      },
+      "normal": {
+        "shows": "The table, the arrows, the base ratio, every control, no score and no question.",
+        "steps": [
+          "No steps. Nothing is mandatory and nothing is scored."
+        ],
+        "done_when": "The student presses Finish, which emits finished once.",
+        "driven_by": "The student.",
+        "opens_with": "A table on the base ratio 2 to 3 with several blank cells and every control live.",
+        "play_modes": [
+          "DRIFT HUNT: build a column by adding to both rows and read how far its ratio has drifted.",
+          "FRACTION JUMP: find a column whose multiplier is not a whole number and check it two different ways.",
+          "NO ARROW: hide the arrows and fill a column from a distant one, then say what multiplier you used.",
+          "PLANT ONE: build a table with exactly one bad column and let a classmate find it."
+        ],
+        "parameter_freedom": "Every adjustable parameter is unlocked inside its invariant limits, nothing is scored, nothing progresses, and no question is posed. The student sets the values, and may pose their own question and let the tool settle it, because the tool keeps computing and showing its invariants the whole time. The hunts below are starting points, not a syllabus."
+      },
+      "practice": {
+        "extra": {
+          "slot_plan": [
+            {
+              "role": "Warm-up win on the method just modelled",
+              "slot": 1,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 1",
+              "type_method": "Fill a ratio table column from a whole number multiplier"
+            },
+            {
+              "role": "Near transfer; the first slot dropped when the pool is thin",
+              "slot": 2,
+              "source": "Extra Question",
+              "subtype": "any",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Easy",
+              "draws_from": "Easy Type 2",
+              "type_method": "Judge whether a single column is equivalent to the base ratio"
+            },
+            {
+              "role": "Core practice, parallel to the worked example",
+              "slot": 3,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 1",
+              "type_method": "Fill a ratio table column whose multiplier is not a whole number"
+            },
+            {
+              "role": "Reasoning demanded unaided for the first time",
+              "slot": 4,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Medium",
+              "draws_from": "Medium Type 2",
+              "type_method": "Find the one column of a table that is not equivalent to the base ratio"
+            },
+            {
+              "role": "Stretch: the ceiling of the method",
+              "slot": 5,
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "mandatory": true,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 1",
+              "type_method": "Find an entry in a distant column with no arrow to read the multiplier from"
+            },
+            {
+              "role": "Capstone: a claim to justify",
+              "slot": 6,
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "mandatory": false,
+              "selection": "Random within the slot's category",
+              "difficulty": "Hard",
+              "draws_from": "Hard Type 2",
+              "type_method": "State the rule that keeps a new column in the ratio"
+            }
+          ]
+        },
+        "shows": "The item's own table, the question, the answer affordance, a running score, and the Finish button.",
+        "steps": [
+          "One item at a time from props.questions; the tool never re-orders or filters the bank."
+        ],
+        "review": "The star screen offers Review, which walks every item showing the student's entries, the correct ones, and the base ratio that settles them.",
+        "done_when": "The bank is exhausted (emit bank_done, not terminal) or the student presses Finish (emit finished, once).",
+        "driven_by": "The student.",
+        "opens_with": "Item 1 of the bank, table drawn, blanks empty, score at 0."
+      }
+    },
+    "interactions": [
+      {
+        "trigger": "Type into a blank cell",
+        "feedback": "The check is on the column, not the cell, so the student learns that the pair is what has to be right.",
+        "response": "The whole column is checked against the base ratio."
+      },
+      {
+        "trigger": "Label the arrow between two columns",
+        "feedback": "A mismatch names the true operation, which separates a correct number from a correct method.",
+        "response": "The label is compared with the operation that actually produced the second column."
+      },
+      {
+        "trigger": "Check the table",
+        "feedback": "A flagged column shows its ratio drift as a number, so the failure has a size.",
+        "response": "Every column is tested and any that is not equivalent is flagged."
+      },
+      {
+        "trigger": "Work with non adjacent columns",
+        "feedback": "The student has to compute the multiplier, which is what stops the table being filled by stepping.",
+        "response": "The multiplier between them is requested with no arrow to read it from."
+      },
+      {
+        "trigger": "Answer a practice item",
+        "feedback": "Correct locks the column open as the explanation; wrong shows the student's column beside an equivalent one.",
+        "response": "The cell, the label or the bad column is checked against the tool's own ground truth on the drawn table."
+      }
+    ],
+    "shared_state": {
+      "note": "Exactly what getState() returns and what rides every {type:'state'} emit. The teacher agent reads these field names, so they are a contract: renaming one silently breaks narration.",
+      "fields": [
+        "mode",
+        "phase",
+        "stepIndex",
+        "baseRatio",
+        "columns",
+        "blankCells",
+        "arrowLabels",
+        "columnEquivalent",
+        "ratioDrift",
+        "badColumnIndex",
+        "prediction",
+        "predictionMade",
+        "currentQuestion",
+        "questionKind",
+        "lastAnswerCorrect",
+        "score",
+        "total"
+      ]
+    },
+    "agent_control": {
+      "aiModeCalls": {
+        "steps": "next() / prev() / gotoStep(index) over the Concept beats; playDemo() auto runs them all",
+        "components": [
+          "setBase(a, b)",
+          "setColumns(list)",
+          "fillCell(col, row, value)",
+          "labelArrow(index, text)",
+          "checkTable()",
+          "showDrift(on)",
+          "highlight(target)",
+          "say(text)"
+        ],
+        "description": "In Concept the agent orchestrates the demonstration from these calls. next() / prev() / gotoStep drive the 3 built in beats; the component calls let the agent branch a beat, for example filling a cell the way a child suggests and letting the column check answer."
+      },
+      "postmessage": {
+        "in": "{type:'command', id, method, args}",
+        "out": [
+          "{type:'ready', toolId}",
+          "{type:'state', state}",
+          "{type:'event', name, detail}",
+          "{type:'response', id, result}"
+        ],
+        "note": "The tool emits {type:'ready', toolId} on mount and commands sent before it are DROPPED. Every windowMethod is also reachable as a command method."
+      },
+      "operator_note": "Concept (ai) and Learn are TEACHER operated. The agent calls the step verbs and narrates; the class watches and answers out loud. No beat in these two modes may carry operate-the-control copy (no 'tap your guess', 'press Check', 'drag the marker'). Keep the thinking half of the sentence ('Predict first', 'Say your answer out loud first') and drop the device half. Practice and Free Play are student operated and address the student directly.",
+      "windowMethods": [
+        "setParam(name,value)",
+        "setMode(mode)",
+        "getState()",
+        "reset()",
+        "next()",
+        "prev()",
+        "gotoStep(index)",
+        "playDemo()",
+        "highlight(target)",
+        "say(text)",
+        "answer(value)",
+        "check()",
+        "setBase(a, b)",
+        "setColumns(list)",
+        "fillCell(col, row, value)",
+        "labelArrow(index, text)",
+        "checkTable()",
+        "showDrift(on)",
+        "predict(value)"
+      ]
+    },
+    "image_prompts": {},
+    "predict_first": {
+      "rule": "Step 1 of every mode that teaches opens with the CONTENT HIDDEN. The student commits a prediction before the tool shows any result, marked answer, filled table or read out. Committing emits prediction_made, which unlocks step 1 so the real result animates in BESIDE the guess.",
+      "scope": "Step 1 only. Steps 2..N use the ordinary reveal gate: scene and question shown, answer hidden until reveal.",
+      "mechanism": [
+        "a prediction state field on the shared state",
+        "a predict verb in windowMethods",
+        "a prediction_made event listed in events[]",
+        "the emit fires once per step 1, never re-asked on later steps"
+      ]
+    },
+    "title_framing": {
+      "ai": "Concept · Ratio Table Filler",
+      "learn": "Learn · Ratio Table Filler",
+      "normal": "Free Play · Ratio Table Filler",
+      "practice": "Practice · Ratio Table Filler"
+    },
+    "terminal_event": {
+      "name": "finished",
+      "note": "The host treats name === 'completed' || name === 'finished' as end of activity and writes the lesson summary. Emit 'finished' exactly once, guarded by a one shot ref that only reset() re-arms; the celebration overlay and chime sit OUTSIDE the guard so a second tap re-opens them. Never emit a bare 'completed', and never name a progress event '*_completed'. Progress events are named for what happened (step_done, example_done, bank_done). The Finish button renders ONLY in practice and normal, gated on the MODE, never on operatorMode.",
+      "doneId": "M2.S3.T3.C9.2D1.DONE",
+      "firedBy": "the last item of the active bank being answered, or the student pressing Finish",
+      "emittedOnce": true
+    },
+    "tool_objective": "The student completes a ratio table by multiplying or dividing both entries, names the operation used, and rejects row operations that break the ratio.",
+    "tool_questions": {
+      "learn": {
+        "count": 5,
+        "items": [
+          {
+            "slot": "ML1",
+            "steps": [
+              "The base ratio is 4 to 6, which reduces to 2 to 3.",
+              "Cross multiply the base against the new column: 2 times 16 is 32.",
+              "And 3 times 12 is 36.",
+              "The two products differ, so 12 and 16 is not in the ratio.",
+              "Adding the same amount to both rows keeps their difference and moves their ratio."
+            ],
+            "answer": "No: 12 and 16 is not equivalent to 4 to 6",
+            "method": "Test a column built by adding a constant to both rows",
+            "category": "Conceptual",
+            "question": "A table is built on 4 to 6 and already shows the column 8 and 12. A student makes the next column by adding 4 to both entries, giving 12 and 16. Does that column belong?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Easy",
+              "type_method": "Test a column built by adding a constant to both rows",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A table is a ratio, not a pattern, so a column has to be earned by multiplying.",
+            "difficulty": "Easy",
+            "misconception": "Filling a table by continuing an additive pattern along the rows.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML2",
+            "steps": [
+              "The column has to keep the ratio 4 to 6.",
+              "Cross multiply: 10 times 6 is 60.",
+              "60 divided by 4 is 15.",
+              "So the entry beneath 10 is 15, and the multiplier is 5 over 2.",
+              "A multiplier that is not a whole number is an ordinary move, not a broken table."
+            ],
+            "answer": "No: the entry is 15, from a multiplier of 5 over 2",
+            "method": "Fill a column whose multiplier is not a whole number",
+            "category": "Edge Case",
+            "question": "A table on 4 to 6 has a column with 10 in the top row. Is the table broken, since 4 does not divide 10?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Fill a column whose multiplier is not a whole number",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The multiplier between columns may be a fraction, and the column is still exact.",
+            "difficulty": "Medium",
+            "misconception": "Believing a ratio table only works when one column divides into the next.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML3",
+            "steps": [
+              "The column 10 and 15 keeps the ratio, so the entry is correct.",
+              "On the top row 4 gained 6 to reach 10.",
+              "On the bottom row 6 gained 9 to reach 15.",
+              "The two rows gained different amounts, so no single addition made this column.",
+              "What made it was the multiplier 5 over 2, applied to both rows."
+            ],
+            "answer": "The 15 is right and the label is wrong: the column came from multiplying by 5 over 2",
+            "method": "Separate a correct entry from a correct account of how it was made",
+            "category": "Edge Case",
+            "question": "In a table on 4 to 6, a student writes 15 beneath 10 and labels the arrow 'add 6'. The 15 is right. Is the label right?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Medium",
+              "type_method": "Separate a correct entry from a correct account of how it was made",
+              "mandatory_learn": true
+            },
+            "checkpoint": "A correct entry can arrive with a wrong account of how it was made, and the account is graded too.",
+            "difficulty": "Medium",
+            "misconception": "Believing a right number proves a right method.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML4",
+            "steps": [
+              "With no arrow there is no multiplier to read, so it has to be worked out.",
+              "The column must keep the ratio 6 to 15, which reduces to 2 to 5.",
+              "Cross multiply: 14 times 5 is 70.",
+              "70 divided by 2 is 35.",
+              "So the blank is 35, from a multiplier of 7 over 3 on the original column."
+            ],
+            "answer": "35",
+            "method": "Work between two columns that have no arrow between them",
+            "category": "Edge Case",
+            "question": "A table's second column reads 6 and 15. A much later column has 14 in the top row and a blank beneath, and there is no arrow between the two. What is the blank?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Edge Case",
+              "difficulty": "Hard",
+              "type_method": "Work between two columns that have no arrow between them",
+              "mandatory_learn": true
+            },
+            "checkpoint": "The ratio holds between any two columns, not only between neighbours.",
+            "difficulty": "Hard",
+            "misconception": "Believing the table can only be extended one step at a time along the arrows.",
+            "mandatory_learn": true
+          },
+          {
+            "slot": "ML5",
+            "steps": [
+              "Multiplying both entries by the same number puts that number into both sides of the comparison.",
+              "It cancels between the two, so the ratio is left exactly where it was.",
+              "Adding leaves the gap between the entries the same instead of the ratio.",
+              "On a small entry a fixed amount is a large share, and on a large entry it is a small one.",
+              "So the two entries move by different proportions and the ratio drifts."
+            ],
+            "answer": "Because a common multiplier cancels between the two entries, while a common addition does not",
+            "method": "Explain why multiplying both rows preserves the ratio and adding does not",
+            "category": "Conceptual",
+            "question": "Why does multiplying both entries of a column by the same number always keep the ratio, when adding the same number to both never does?",
+            "shown_as": "Solved",
+            "stickers": {
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "category": "Conceptual",
+              "difficulty": "Hard",
+              "type_method": "Explain why multiplying both rows preserves the ratio and adding does not",
+              "mandatory_learn": true
+            },
+            "checkpoint": "Multiplying preserves the ratio; adding preserves the difference, which is a different invariant.",
+            "difficulty": "Hard",
+            "misconception": "Treating adding and multiplying as two equally good ways of extending a table.",
+            "mandatory_learn": true
+          }
+        ],
+        "shape": "5 (Easy 1, Medium 2, Hard 2)",
+        "shown_as": "Solved",
+        "selection": "ALWAYS. Every checkpoint is served, every time the tool loads in Learn mode, shown solved, in Easy then Medium then Hard order, ahead of any randomly drawn Learn slot of the same tier. There is no random pick and no fallback, because a fallback would mean the concept went untaught. Never served in Practice.",
+        "source_prop": "props.learnQuestions, mandatory checkpoints first, never re-ordered",
+        "content_criterion": "Edge cases, impossible configurations, extremal arrangements, justified reasoning, and questions that break a named misconception. Not drill."
+      },
+      "practice": {
+        "count": 30,
+        "items": [
+          {
+            "q_no": 1,
+            "type": "Type 1",
+            "steps": [
+              "The top row went from 2 to 8.",
+              "8 divided by 2 is 4, so the multiplier is 4.",
+              "The bottom entry takes that same multiplier.",
+              "3 times 4 is 12."
+            ],
+            "question": "A ratio table is built on 2 to 3. One column reads 8 in the top row with a blank beneath it. What goes in the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Fill a ratio table column from a whole number multiplier"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 12,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "12"
+          },
+          {
+            "q_no": 2,
+            "type": "Type 1",
+            "steps": [
+              "The top row went from 4 to 20.",
+              "20 divided by 4 is 5, so the multiplier is 5.",
+              "The bottom entry takes that same multiplier.",
+              "5 times 5 is 25."
+            ],
+            "question": "A ratio table is built on 4 to 5. One column reads 20 in the top row with a blank beneath it. What goes in the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Fill a ratio table column from a whole number multiplier"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 25,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "25"
+          },
+          {
+            "q_no": 3,
+            "type": "Type 1",
+            "steps": [
+              "The top row went from 3 to 12.",
+              "12 divided by 3 is 4, so the multiplier is 4.",
+              "The bottom entry takes that same multiplier.",
+              "7 times 4 is 28."
+            ],
+            "question": "A ratio table is built on 3 to 7. One column reads 12 in the top row with a blank beneath it. What goes in the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Fill a ratio table column from a whole number multiplier"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 28,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "28"
+          },
+          {
+            "q_no": 4,
+            "type": "Type 1",
+            "steps": [
+              "The top row went from 5 to 25.",
+              "25 divided by 5 is 5, so the multiplier is 5.",
+              "The bottom entry takes that same multiplier.",
+              "2 times 5 is 10."
+            ],
+            "question": "A ratio table is built on 5 to 2. One column reads 25 in the top row with a blank beneath it. What goes in the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Fill a ratio table column from a whole number multiplier"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 10,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 5,
+            "type": "Type 1",
+            "steps": [
+              "The top row went from 6 to 18.",
+              "18 divided by 6 is 3, so the multiplier is 3.",
+              "The bottom entry takes that same multiplier.",
+              "5 times 3 is 15."
+            ],
+            "question": "A ratio table is built on 6 to 5. One column reads 18 in the top row with a blank beneath it. What goes in the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Easy",
+              "type_method": "Fill a ratio table column from a whole number multiplier"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "slider",
+              "range": {
+                "max": 60,
+                "min": 1,
+                "step": 1
+              },
+              "tool_kind": "dial",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 6,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 2 times 15 is 30.",
+              "And 5 times 6 is 30.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "A table is built on 2 to 5 and one column reads 6 and 15. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a single column is equivalent to the base ratio"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The column belongs, because both entries were multiplied by the same number."
+                },
+                {
+                  "id": "B",
+                  "text": "The column does not belong, because its entries are larger than the base pair.",
+                  "misconception": "Judging a column by its size rather than by its ratio."
+                },
+                {
+                  "id": "C",
+                  "text": "The column belongs, because the same amount was added to both entries.",
+                  "misconception": "Reading a multiplication as an addition."
+                },
+                {
+                  "id": "D",
+                  "text": "The column does not belong, because it is not next to the base column.",
+                  "misconception": "Believing the ratio only holds between neighbouring columns."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "A"
+              }
+            },
+            "final_answer": "The column belongs, because both entries were multiplied by the same number."
+          },
+          {
+            "q_no": 7,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 3 times 16 is 48.",
+              "And 4 times 9 is 36.",
+              "The two products differ, so the ratios are not the same."
+            ],
+            "question": "A table is built on 3 to 4 and one column reads 9 and 16. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a single column is equivalent to the base ratio"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The column belongs, because both entries are bigger than the base pair.",
+                  "misconception": "Judging a column by its size rather than by its ratio."
+                },
+                {
+                  "id": "B",
+                  "text": "The column does not belong, because the two entries took different multipliers."
+                },
+                {
+                  "id": "C",
+                  "text": "The column belongs, because the same amount was added to both entries.",
+                  "misconception": "Filling a table by continuing an additive pattern along the rows."
+                },
+                {
+                  "id": "D",
+                  "text": "The column belongs, because the top entry is a multiple of the base top entry.",
+                  "misconception": "Checking one row and never checking the other."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "B"
+              }
+            },
+            "final_answer": "The column does not belong, because the two entries took different multipliers."
+          },
+          {
+            "q_no": 8,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 4 times 21 is 84.",
+              "And 7 times 12 is 84.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "A table is built on 4 to 7 and one column reads 12 and 21. Which statement is right?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a single column is equivalent to the base ratio"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "mcq",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The column does not belong, because its entries are larger than the base pair.",
+                  "misconception": "Judging a column by its size rather than by its ratio."
+                },
+                {
+                  "id": "B",
+                  "text": "The column belongs, because the same amount was added to both entries.",
+                  "misconception": "Reading a multiplication as an addition."
+                },
+                {
+                  "id": "C",
+                  "text": "The column belongs, because both entries were multiplied by the same number."
+                },
+                {
+                  "id": "D",
+                  "text": "The column does not belong, because it is not next to the base column.",
+                  "misconception": "Believing the ratio only holds between neighbouring columns."
+                }
+              ],
+              "tool_kind": "choice",
+              "answer_key": {
+                "correct_option_id": "C"
+              }
+            },
+            "final_answer": "The column belongs, because both entries were multiplied by the same number."
+          },
+          {
+            "q_no": 9,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 5 times 12 is 60.",
+              "And 3 times 15 is 45.",
+              "The two products differ, so the ratios are not the same."
+            ],
+            "question": "In a table built on 5 to 3, the column 15 and 12 is equivalent to the base ratio.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a single column is equivalent to the base ratio"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": false
+              }
+            },
+            "final_answer": "False"
+          },
+          {
+            "q_no": 10,
+            "type": "Type 2",
+            "steps": [
+              "Cross multiply: 6 times 15 is 90.",
+              "And 5 times 18 is 90.",
+              "The two products agree, so the ratios are the same."
+            ],
+            "question": "In a table built on 6 to 5, the column 18 and 15 is equivalent to the base ratio.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Easy",
+              "type_method": "Judge whether a single column is equivalent to the base ratio"
+            },
+            "difficulty": "Easy",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 11,
+            "type": "Type 1",
+            "steps": [
+              "The column has to keep the ratio 4 to 10.",
+              "Cross multiply: 6 times 10 is 60.",
+              "60 divided by 4 is 15.",
+              "So the entry beneath 6 is 15."
+            ],
+            "question": "A table on 4 to 10 has a column with 6 in the top row, and the multiplier is not a whole number. What is the entry beneath it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Fill a ratio table column whose multiplier is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 12,
+            "type": "Type 1",
+            "steps": [
+              "The column has to keep the ratio 6 to 9.",
+              "Cross multiply: 10 times 9 is 90.",
+              "90 divided by 6 is 15.",
+              "So the entry beneath 10 is 15."
+            ],
+            "question": "A table on 6 to 9 has a column with 10 in the top row, and the multiplier is not a whole number. What is the entry beneath it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Fill a ratio table column whose multiplier is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 13,
+            "type": "Type 1",
+            "steps": [
+              "The column has to keep the ratio 8 to 12.",
+              "Cross multiply: 10 times 12 is 120.",
+              "120 divided by 8 is 15.",
+              "So the entry beneath 10 is 15."
+            ],
+            "question": "A table on 8 to 12 has a column with 10 in the top row, and the multiplier is not a whole number. What is the entry beneath it?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Fill a ratio table column whose multiplier is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 15,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "15"
+          },
+          {
+            "q_no": 14,
+            "type": "Type 1",
+            "steps": [
+              "The column has to keep the ratio 10 to 4.",
+              "Cross multiply: 25 times 4 is 100.",
+              "100 divided by 10 is 10.",
+              "So the entry beneath 25 is 10."
+            ],
+            "question": "A table on 10 to 4 has a column with 25 in the top row. The entry beneath it is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Fill a ratio table column whose multiplier is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "10"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 15,
+            "type": "Type 1",
+            "steps": [
+              "The column has to keep the ratio 6 to 15.",
+              "Cross multiply: 4 times 15 is 60.",
+              "60 divided by 6 is 10.",
+              "So the entry beneath 4 is 10."
+            ],
+            "question": "A table on 6 to 15 has a column with 4 in the top row. The entry beneath it is ___.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Medium",
+              "type_method": "Fill a ratio table column whose multiplier is not a whole number"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "fill_blank",
+              "tool_kind": "value",
+              "answer_key": {
+                "blanks": [
+                  {
+                    "index": 0,
+                    "accepted": [
+                      "10"
+                    ]
+                  }
+                ]
+              }
+            },
+            "final_answer": "10"
+          },
+          {
+            "q_no": 16,
+            "type": "Type 2",
+            "steps": [
+              "Every column is tested against the base ratio 3 to 4.",
+              "Cross multiply column 3: 3 times 15 is 45.",
+              "And 4 times 12 is 48.",
+              "Those two differ, so column 3 has drifted off the ratio.",
+              "Every other column passes the same test."
+            ],
+            "question": "A table on 3 to 4 shows column 1 is 6 and 8; column 2 is 9 and 12; column 3 is 12 and 15; column 4 is 15 and 20. Which column is not equivalent to the base ratio?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Find the one column of a table that is not equivalent to the base ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "hotspot",
+              "tool_kind": "spot",
+              "answer_key": {
+                "region": "column3"
+              }
+            },
+            "final_answer": "column 3"
+          },
+          {
+            "q_no": 17,
+            "type": "Type 2",
+            "steps": [
+              "Every column is tested against the base ratio 2 to 5.",
+              "Cross multiply column 2: 2 times 16 is 32.",
+              "And 5 times 7 is 35.",
+              "Those two differ, so column 2 has drifted off the ratio.",
+              "Every other column passes the same test."
+            ],
+            "question": "A table on 2 to 5 shows column 1 is 4 and 10; column 2 is 7 and 16; column 3 is 8 and 20; column 4 is 12 and 30. Which column is not equivalent to the base ratio?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Find the one column of a table that is not equivalent to the base ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "hotspot",
+              "tool_kind": "spot",
+              "answer_key": {
+                "region": "column2"
+              }
+            },
+            "final_answer": "column 2"
+          },
+          {
+            "q_no": 18,
+            "type": "Type 2",
+            "steps": [
+              "Every column is tested against the base ratio 5 to 3.",
+              "Cross multiply column 4: 5 times 16 is 80.",
+              "And 3 times 25 is 75.",
+              "Those two differ, so column 4 has drifted off the ratio.",
+              "Every other column passes the same test."
+            ],
+            "question": "A table on 5 to 3 shows column 1 is 10 and 6; column 2 is 15 and 9; column 3 is 20 and 12; column 4 is 25 and 16. Which column is not equivalent to the base ratio?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Find the one column of a table that is not equivalent to the base ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "hotspot",
+              "tool_kind": "spot",
+              "answer_key": {
+                "region": "column4"
+              }
+            },
+            "final_answer": "column 4"
+          },
+          {
+            "q_no": 19,
+            "type": "Type 2",
+            "steps": [
+              "Every column is tested against the base ratio 4 to 7.",
+              "Cross multiply column 1: 4 times 15 is 60.",
+              "And 7 times 8 is 56.",
+              "Those two differ, so column 1 has drifted off the ratio.",
+              "Every other column passes the same test."
+            ],
+            "question": "A table on 4 to 7 shows column 1 is 8 and 15; column 2 is 12 and 21; column 3 is 16 and 28; column 4 is 20 and 35. Column 2 is one of the columns that is equivalent to the base ratio.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Find the one column of a table that is not equivalent to the base ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 20,
+            "type": "Type 2",
+            "steps": [
+              "Every column is tested against the base ratio 6 to 5.",
+              "Cross multiply column 3: 6 times 21 is 126.",
+              "And 5 times 24 is 120.",
+              "Those two differ, so column 3 has drifted off the ratio.",
+              "Every other column passes the same test."
+            ],
+            "question": "A table on 6 to 5 shows column 1 is 12 and 10; column 2 is 18 and 15; column 3 is 24 and 21; column 4 is 30 and 25. Column 1 is one of the columns that is equivalent to the base ratio.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Medium",
+              "type_method": "Find the one column of a table that is not equivalent to the base ratio"
+            },
+            "difficulty": "Medium",
+            "interaction": {
+              "kind": "true_false",
+              "tool_kind": "claim",
+              "answer_key": {
+                "value": true
+              }
+            },
+            "final_answer": "True"
+          },
+          {
+            "q_no": 21,
+            "type": "Type 1",
+            "steps": [
+              "With no arrow there is no multiplier to read off, so it has to be worked out.",
+              "The ratio 15 to 24 reduces to 5 to 8.",
+              "Cross multiply: 40 times 8 is 320.",
+              "320 divided by 5 is 64."
+            ],
+            "question": "A ratio table's second column reads 15 and 24. A later column has 40 in the top row and a blank beneath, with no arrow drawn between them. What is the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an entry in a distant column with no arrow to read the multiplier from"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 64,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "64"
+          },
+          {
+            "q_no": 22,
+            "type": "Type 1",
+            "steps": [
+              "With no arrow there is no multiplier to read off, so it has to be worked out.",
+              "The ratio 12 to 18 reduces to 2 to 3.",
+              "Cross multiply: 30 times 3 is 90.",
+              "90 divided by 2 is 45."
+            ],
+            "question": "A ratio table's second column reads 12 and 18. A later column has 30 in the top row and a blank beneath, with no arrow drawn between them. What is the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an entry in a distant column with no arrow to read the multiplier from"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 45,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "45"
+          },
+          {
+            "q_no": 23,
+            "type": "Type 1",
+            "steps": [
+              "With no arrow there is no multiplier to read off, so it has to be worked out.",
+              "The ratio 14 to 21 reduces to 2 to 3.",
+              "Cross multiply: 26 times 3 is 78.",
+              "78 divided by 2 is 39."
+            ],
+            "question": "A ratio table's second column reads 14 and 21. A later column has 26 in the top row and a blank beneath, with no arrow drawn between them. What is the blank?",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an entry in a distant column with no arrow to read the multiplier from"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "numeric_input",
+              "tool_kind": "value",
+              "answer_key": {
+                "unit": "",
+                "value": 39,
+                "tolerance": 0
+              }
+            },
+            "final_answer": "39"
+          },
+          {
+            "q_no": 24,
+            "type": "Type 1",
+            "steps": [
+              "Each multiplier is the top entry of the column divided by 4.",
+              "The column 2 and 3 took the smallest multiplier.",
+              "The column 14 and 21 took the largest."
+            ],
+            "question": "A table is built on 4 and 6. Put these columns in order of the multiplier that made them, smallest first: 2 and 3, 10 and 15, 6 and 9, 14 and 21.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an entry in a distant column with no arrow to read the multiplier from"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the column 2 and 3",
+                  "the column 6 and 9",
+                  "the column 10 and 15",
+                  "the column 14 and 21"
+                ]
+              }
+            },
+            "final_answer": "the column 2 and 3, the column 6 and 9, the column 10 and 15, the column 14 and 21"
+          },
+          {
+            "q_no": 25,
+            "type": "Type 1",
+            "steps": [
+              "Each multiplier is the top entry of the column divided by 6.",
+              "The column 3 and 5 took the smallest multiplier.",
+              "The column 24 and 40 took the largest."
+            ],
+            "question": "A table is built on 6 and 10. Put these columns in order of the multiplier that made them, smallest first: 3 and 5, 15 and 25, 9 and 15, 24 and 40.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 1",
+              "source": "Value Changed",
+              "subtype": "Procedural Application",
+              "difficulty": "Hard",
+              "type_method": "Find an entry in a distant column with no arrow to read the multiplier from"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "ordering",
+              "tool_kind": "order",
+              "answer_key": {
+                "order": [
+                  "the column 3 and 5",
+                  "the column 9 and 15",
+                  "the column 15 and 25",
+                  "the column 24 and 40"
+                ]
+              }
+            },
+            "final_answer": "the column 3 and 5, the column 9 and 15, the column 15 and 25, the column 24 and 40"
+          },
+          {
+            "q_no": 26,
+            "type": "Type 2",
+            "steps": [
+              "A column stays in the ratio when both entries are multiplied or divided by the same number.",
+              "Adding to a row keeps a difference, which is not what a ratio compares."
+            ],
+            "question": "In one sentence, state what must be done to both entries of a column to keep the ratio.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule that keeps a new column in the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply or divide both entries by the same number",
+                  "both entries take the same multiplier",
+                  "scale the whole column by one number"
+                ]
+              }
+            },
+            "final_answer": "Both entries are multiplied or divided by the same number"
+          },
+          {
+            "q_no": 27,
+            "type": "Type 2",
+            "steps": [
+              "A column stays in the ratio when both entries are multiplied or divided by the same number.",
+              "Adding to a row keeps a difference, which is not what a ratio compares."
+            ],
+            "question": "A classmate fills a table by adding the same number to both rows each time. Say what the rule for a new column actually is.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule that keeps a new column in the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply or divide both entries by the same number",
+                  "both entries take the same multiplier",
+                  "scale the whole column by one number"
+                ]
+              }
+            },
+            "final_answer": "Both entries are multiplied or divided by the same number"
+          },
+          {
+            "q_no": 28,
+            "type": "Type 2",
+            "steps": [
+              "A column stays in the ratio when both entries are multiplied or divided by the same number.",
+              "Adding to a row keeps a difference, which is not what a ratio compares."
+            ],
+            "question": "Complete the sentence: a new column of a ratio table is correct exactly when ___. Name what fills the gap.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule that keeps a new column in the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "short_text",
+              "tool_kind": "text",
+              "answer_key": {
+                "accepted": [
+                  "multiply or divide both entries by the same number",
+                  "both entries take the same multiplier",
+                  "scale the whole column by one number"
+                ]
+              }
+            },
+            "final_answer": "Both entries are multiplied or divided by the same number"
+          },
+          {
+            "q_no": 29,
+            "type": "Type 2",
+            "steps": [
+              "A column stays in the ratio when both entries are multiplied or divided by the same number.",
+              "Adding to a row keeps a difference, which is not what a ratio compares."
+            ],
+            "question": "Which moves produce a column that is still in the ratio? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule that keeps a new column in the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "adding the same number to both entries",
+                  "misconception": "Filling a table by continuing an additive pattern."
+                },
+                {
+                  "id": "B",
+                  "text": "adding a different number to each row so the top row looks right",
+                  "misconception": "Using different operations on the two rows."
+                },
+                {
+                  "id": "C",
+                  "text": "multiplying both entries by the same number"
+                },
+                {
+                  "id": "D",
+                  "text": "dividing both entries by the same number"
+                },
+                {
+                  "id": "E",
+                  "text": "multiplying both entries by a fraction such as 5 over 2"
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "C",
+                  "D",
+                  "E"
+                ]
+              }
+            },
+            "final_answer": "multiplying both entries by the same number; dividing both entries by the same number; multiplying both entries by a fraction such as 5 over 2"
+          },
+          {
+            "q_no": 30,
+            "type": "Type 2",
+            "steps": [
+              "A column stays in the ratio when both entries are multiplied or divided by the same number.",
+              "Adding to a row keeps a difference, which is not what a ratio compares."
+            ],
+            "question": "Which of these statements about a ratio table are true? Select all that apply.",
+            "shown_as": "Unsolved",
+            "stickers": {
+              "type": "Type 2",
+              "source": "Extra Question",
+              "subtype": "Conceptual Reasoning",
+              "difficulty": "Hard",
+              "type_method": "State the rule that keeps a new column in the ratio"
+            },
+            "difficulty": "Hard",
+            "interaction": {
+              "kind": "mcq_multi",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "a right number always means a right method",
+                  "misconception": "Grading the entry and never grading the account of it."
+                },
+                {
+                  "id": "B",
+                  "text": "the ratio holds between any two columns, not only between neighbours"
+                },
+                {
+                  "id": "C",
+                  "text": "a correct entry can still come with a wrong arrow label"
+                },
+                {
+                  "id": "D",
+                  "text": "a multiplier that is not a whole number is a legitimate move"
+                },
+                {
+                  "id": "E",
+                  "text": "the table can only be extended one step at a time",
+                  "misconception": "Believing the ratio lives on the arrows rather than in the columns."
+                }
+              ],
+              "tool_kind": "pick_many",
+              "answer_key": {
+                "correct_option_ids": [
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            },
+            "final_answer": "the ratio holds between any two columns, not only between neighbours; a correct entry can still come with a wrong arrow label; a multiplier that is not a whole number is a legitimate move"
+          }
+        ],
+        "slots": [
+          {
+            "role": "Warm-up win on the method just modelled",
+            "slot": 1,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 1"
+          },
+          {
+            "role": "Near transfer; the first slot dropped when the pool is thin",
+            "slot": 2,
+            "source": "Extra Question",
+            "subtype": "any",
+            "mandatory": false,
+            "difficulty": "Easy",
+            "draws_from": "Easy Type 2"
+          },
+          {
+            "role": "Core practice, parallel to the worked example",
+            "slot": 3,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 1"
+          },
+          {
+            "role": "Reasoning demanded unaided for the first time",
+            "slot": 4,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": true,
+            "difficulty": "Medium",
+            "draws_from": "Medium Type 2"
+          },
+          {
+            "role": "Stretch: the ceiling of the method",
+            "slot": 5,
+            "source": "Value Changed",
+            "subtype": "Procedural Application",
+            "mandatory": true,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 1"
+          },
+          {
+            "role": "Capstone: a claim to justify",
+            "slot": 6,
+            "source": "Extra Question",
+            "subtype": "Conceptual Reasoning",
+            "mandatory": false,
+            "difficulty": "Hard",
+            "draws_from": "Hard Type 2"
+          }
+        ],
+        "selection": "Six served per load, one drawn at random from each slot's five item type. Composition is fixed and the specific question inside a slot is random, so repeat visits to the same tool show different questions.",
+        "exclusions": "Nothing shown solved in Learn is ever served here, checkpoints included. No question text repeats inside this mount. Practice values differ from the textbook's own printed problem values.",
+        "source_prop": "props.questions, drawn at random inside each slot's difficulty and subtype",
+        "difficulties": {
+          "easy": 10,
+          "hard": 10,
+          "medium": 10
+        },
+        "interaction_mix": {
+          "mcq": 3,
+          "slider": 1,
+          "hotspot": 3,
+          "ordering": 2,
+          "mcq_multi": 2,
+          "fill_blank": 2,
+          "short_text": 3,
+          "true_false": 4,
+          "numeric_input": 10
+        },
+        "served_per_load": 6,
+        "interaction_rules": "At least 4 distinct interactions, none above 40 per cent, at least 2 per difficulty band, at most 4 the same inside one type of five.",
+        "questions_per_type": 5,
+        "fallback_precedence": "DIFFICULTY is fixed and never traded: a Hard slot serves a Hard question or nothing. SUBTYPE gives way second, because it decides what thinking the slot does. SOURCE gives way first, because provenance matters less than the kind of thinking.",
+        "types_per_difficulty": 2
+      }
+    },
+    "student_controls": [
+      {
+        "effect": "fills an entry and checks the whole column against the base ratio",
+        "control": "Type into any blank cell"
+      },
+      {
+        "effect": "names the operation, checked against what actually happened",
+        "control": "Label the arrow between two columns"
+      },
+      {
+        "effect": "tests every column and flags any that is not equivalent",
+        "control": "Check the table"
+      },
+      {
+        "effect": "extends the table so a new multiplier can be tried",
+        "control": "Add a column"
+      },
+      {
+        "effect": "checks the cell, the label or the bad column and reveals the reasoning",
+        "control": "Answer the question (Practice)"
+      },
+      {
+        "effect": "walks every question showing the student's entries, the correct ones, and why",
+        "control": "Review answers (Practice star screen)"
+      }
+    ],
+    "visual_behaviour": {
+      "never": "Do not fill any blank while a prediction is still open, and never accept a column that is not equivalent to the base. An accepted bad column would teach that the table is a pattern rather than a ratio.",
+      "scene": "A two row table with columns of paired entries, blanks drawn as outlined boxes. Arrows arc between adjacent columns with a label slot on each. An equivalent column carries the primary accent; a drifting one carries the warning tone with its drift printed beneath.",
+      "layout": "Table across the main panel with the base ratio pinned to the left. On a 390 px frame the table scrolls horizontally and the arrows scroll with it, so a label never separates from its columns.",
+      "readouts": [
+        "The base ratio, always on screen",
+        "Which columns are equivalent and which are not",
+        "The ratio drift of any flagged column, as a number"
+      ],
+      "animations": [
+        "Cell fill: the entry lands and its column outline fills or flags over 180 ms, so the check reads as a response to the pair.",
+        "Arrow label: a correct label locks onto the arrow; a wrong one is replaced by the true operation, so the method is corrected in place.",
+        "Drift display: a flagged column's ratio slides from the base value to its actual value, which turns the drift into a movement."
+      ],
+      "scale_rule": "Column width is derived from the panel width and the column count so every entry stays at least 16 px; the table scrolls horizontally rather than shrinking."
+    },
+    "teaching_sequence": {
+      "order": "tool_first",
+      "rationale": "The arrow label has to be written and then checked against what actually happened, or a right number reached by an additive route passes unnoticed and the table becomes a pattern instead of a ratio"
+    },
+    "image_prompts_note": "Empty by design. This mount is a mechanism, not a depiction, and the standard mandates hand-built inline SVG with no external asset dependency, so no depictive picture is declared.",
+    "mathematical_facts": [
+      "A column stays in the ratio only when both entries are multiplied or divided by the same number",
+      "The multiplier between two columns may be a fraction, and the column is still exact",
+      "The ratio holds between any two columns of the table, not only between neighbours",
+      "Adding a constant to both rows preserves the difference, which is a different invariant from the ratio"
+    ],
+    "question_integration": {
+      "test": "Freeze any injected step and ask: could the teacher read every number in this question off THIS screen? If not, fix the scene, not the words.",
+      "parse_rule": "Read the base ratio and the table columns out of the question text, leaving the stated blanks empty. If the question plants a bad column, load it without flagging it. The table drawn must contain every value the question mentions.",
+      "compute_rule": "Build the scene from the parsed numbers, then compute the answer with the tool's own ground truth function ON THE DRAWN SCENE. Never carry the bank's answer as truth while drawing a different scene. The two must agree by construction; if they disagree the scene is wrong, not the bank.",
+      "learn_source": "props.learnQuestions (delivery_mode = 'Learn'). Mandatory checkpoints (stickers.mandatory_learn = true) come first, in Easy then Medium then Hard order, and every one of them is served every time the tool loads. The randomly drawn Learn slots follow. The tool NEVER invents a Learn item while the prop is non empty, and never re-orders the mandatory block.",
+      "scene_fields": [
+        "baseRatio, the ratio every column must match",
+        "columns, including the blanks",
+        "badColumnIndex, held hidden until the table is checked"
+      ],
+      "sceneless_rule": "A general claim with no table in it ('why does adding along a row break the ratio?') has nothing to fill. Render an authored, self consistent case that exhibits the claim, in this tool a column produced by multiplying beside one produced by adding, with both ratios printed, rather than fabricating a scene the question does not describe.",
+      "practice_source": "props.questions (delivery_mode = 'Practice'), drawn at random by the platform inside the difficulty and subtype targets. Mandatory checkpoints are never served here."
+    },
+    "adjustable_parameters": [
+      {
+        "name": "baseRatio",
+        "type": "number[]",
+        "range": "each term 1 to 100",
+        "affects": "what every column is checked against",
+        "default": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "columns",
+        "type": "object[]",
+        "range": "2 to 6 columns",
+        "affects": "the table shown and where the blanks are",
+        "default": []
+      },
+      {
+        "name": "showDrift",
+        "type": "boolean",
+        "range": "true or false",
+        "affects": "whether a flagged column prints its ratio drift",
+        "default": true
+      },
+      {
+        "name": "arrowLabels",
+        "type": "object",
+        "range": "index to typed operation",
+        "affects": "the named method between columns",
+        "default": {}
+      }
+    ],
+    "mode": "Rounds (no modes)",
+    "regions": [
+      {
+        "id": "board",
+        "role": "play surface (marigold frame, cream cloth)"
+      }
+    ]
+  },
+  "build_status": "built",
+  "teaching_notes": [
+    "The child acts first; the tool never shows the finished answer first.",
+    "Hints cost 50 points once per round; the working appears after two misses."
+  ],
+  "home_concept_id": "M2.S9.T9.C33",
+  "reused_in_topics": [],
+  "related_concept_ids": [],
+  "instructions_for_student": "1. Read the base ratio and the first complete column of the table. 2. Predict what must happen to the bottom row when the top row jumps to a new value. 3. Type your entry into the blank cell and let the whole column be checked. 4. Label the arrow with the operation you used, and read what the tool says actually happened. 5. Add a column by adding the same number to both rows, then check the table. 6. Read the drift printed beneath the flagged column and say what it measures. 7. Fill a cell in a distant column with no arrow to read the multiplier from, and state the multiplier you used. 8. In Practice, answer each item and press Finish when the bank is done.",
+  "toolId": "M2.S9.T9.C33.2D1",
+  "props": {
+    "lang": "'en' | 'hi' | 'gu' (anything else falls back to 'en')",
+    "muted": "optional boolean; silences the synthesised cues"
+  },
+  "agentControl": {
+    "protocol": "postMessage",
+    "ready": "{ type: 'ready', toolId: 'M2.S9.T9.C33.2D1', toolKey: 'ratio_table_filler' } once on mount, after the listener is attached",
+    "command": "{ type: 'command', id, method, args } -> { type: 'response', id, result }",
+    "state": "{ type: 'state', state } on every render",
+    "methods": {
+      "getState": "returns and emits the state snapshot (screen, stage, currentQuestion, score, points, revealed, checked, finished, lang, walkthrough); the answer (`truth`) appears only once the stage is closed",
+      "gotoStep(i)": "jumps to round i",
+      "next()": "next round",
+      "prev()": "previous round",
+      "reveal()": "shows the working for the current stage (counts as not solved)",
+      "select(v)": "chooses an answer option by value or index",
+      "submit()": "the Check button",
+      "start()": "leaves the start page",
+      "hint()": "asks for the next hint rung (costs 50 points once per round)",
+      "say(text)": "puts a line in the message pill",
+      "highlight()": "no-op (the board has no teacher highlight regions)",
+      "finish()": "the Finish button: sends the terminal `finished` event once",
+      "reset()": "back to the start page; re-arms the terminal event",
+      "setLang(lang)": "en | hi | gu",
+      "setParam(name, value)": "'muted' silences the synthesised cues"
+    }
+  },
+  "events": [
+    {
+      "name": "answer_checked",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_correct",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "answer_incorrect",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "bank_done",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "finished",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "solution_revealed",
+      "detail": "{ index, stage, ... }"
+    },
+    {
+      "name": "step_done",
+      "detail": "{ index, stage, ... }"
+    }
+  ],
+  "terminalEvent": {
+    "name": "finished",
+    "doneId": "M2.S9.T9.C33.2D1.DONE",
+    "emittedOnce": true,
+    "firedBy": "the child pressing Finish (or the teacher agent's finish() call); only reset() re-arms it"
+  },
+  "mathFacts": [],
+  "languages": [
+    "en",
+    "hi",
+    "gu"
+  ]
+}
